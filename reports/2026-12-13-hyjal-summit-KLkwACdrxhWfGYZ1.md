@@ -1,21 +1,29 @@
-# Raid Analysis: Hyjal Summit - Sunday 2026-12-13 (`KLkwACdrxhWfGYZ1`)
+# Raid Analysis: Hyjal Summit - 2026-12-13 (`KLkwACdrxhWfGYZ1`)
 
-- **Source:** https://forever.warcraftlogs.com/reports/KLkwACdrxhWfGYZ1 · **Zone:** Hyjal Summit · **Uploader:** Døgx · **Fetched:** 2026-12-15T17:13:33+00:00
+- **Source:** https://forever.warcraftlogs.com/reports/KLkwACdrxhWfGYZ1 · **Zone:** Hyjal Summit · **Uploader:** Døgx · **Fetched:** 2026-12-15T18:35:18+00:00
 - **Summary:** 20 boss pulls · 0 kills · 20 wipes · Best pull: Fight #25 (4.87% left, 5m26s)
 
 ## Executive Action Plan (What Will Kill the Boss)
 
-1. **You are within kill range:** Best pull (Fight #25) reached **4.87%** boss HP left in 5m26s.
-2. **Cut avoidable Spore Explosion** (749,126 total): biggest hits on Jahaa Jahaa (127,219), Sukuna Sama (78,092), Bauern Milch (72,870).
-3. **Cut avoidable Rotting Breath** (220,457 total): biggest hits on Firedust Asheborn (32,853), Kenpachi Zaaraki (31,630), Oldy Jr (28,532).
-4. **Missing flask/elixirs on best pull (8 players):** Holy Bapa, Sukuna Sama, Illinari Moonshadow, Eir Natt, Zazza Jr, Jahaa Jahaa (+2 more).
-5. **Near-zero Healthstone usage:** only 1 Healthstones used across 20 pulls.
-6. **Protection potions unused:** only 1 Nature Protection Potions used across 20 pulls.
-7. **Free stats left on the table (standard enchants):** Evo Godslayer (4/6 missing), Eir Natt (5/6 missing), Expansia Forlife (6/6 missing), Erzdruide Ranni (6/6 missing), Holy Bapa (5/6 missing).
-8. **Low boss raid-debuff uptime:** Faerie Fire (50% vs 85%), Demoralizing Shout (43% vs 80%), Curse of Recklessness (62% vs 80%).
-9. **Mycosis dispel discipline:** 44/711 dispels happened in <2.0s (risks dropping puddles inside the raid) while 74 deaths were directly to Mycosis.
+1. **You are within kill range:** Best pull (Fight #25) left only **4.87%** (~77,006 HP, ~16.7s of raid DPS).
+2. **Tank survivability — Iron Mîke:** TAKING MELEE CRITS (1x in death windows — check crit cap!).
+3. **Tank survivability — Barf Yznarf:** UNDER-HEALED (71.0% coverage, 178,320 deficit); TAKING MELEE CRITS (3x in death windows — check crit cap!).
+4. **Healing gaps on wipe-trigger deaths:** 10/57 early deaths lasted >=3s with <25% healed (3 received **0 healing**; 41 early deaths were <1,000 overkill — literally one heal away).
+5. **Cut avoidable Spore Explosion** (749,126 total): biggest hits on Jahaa Jahaa (127,219), Sukuna Sama (78,092), Bauern Milch (72,870).
+6. **Cut avoidable Rotting Breath** (220,457 total): biggest hits on Firedust Asheborn (32,853), Kenpachi Zaaraki (31,630), Oldy Jr (28,532).
+7. **Missing flask/elixirs on best pull (8 players):** Holy Bapa, Sukuna Sama, Illinari Moonshadow, Eir Natt, Zazza Jr, Jahaa Jahaa (+2 more).
+8. **Unused Healthstones on slow deaths:** only 1 Healthstones used across 20 pulls while 34 slow early deaths (>=3s) had no HS/pot.
+9. **Free stats left on the table (standard enchants):** Evo Godslayer (4/6 missing), Eir Natt (5/6 missing), Expansia Forlife (6/6 missing), Erzdruide Ranni (6/6 missing), Holy Bapa (5/6 missing).
+10. **Low boss raid-debuff uptime:** Faerie Fire (50% vs 85%), Demoralizing Shout (43% vs 80%), Curse of Recklessness (62% vs 80%).
+11. **Mycosis dispel discipline:** 44/711 dispels happened in <2.0s while 74 deaths were directly to Mycosis.
 
-## 1. Pull Progression & Wipe Causes
+## 1. Pull Progression, Pacing & Wipe Causes
+
+> **Kill-Gap Math (Fight #25, 4.87% left):** The boss survived with an estimated **~77,006 HP** left — only **~16.7s** of raid boss DPS (4,614 DPS).
+
+- **Raid Pacing:** 61m00s active boss combat out of 140m09s (**44%** combat uptime) · Avg reset between wipes: **4m10s** · Longest break: 12m39s (between #13 and #14)
+- **Session Trend (improving):** 1st half avg **55.4%** left (2m28s) -> 2nd half avg **36.1%** left (3m38s)
+- **First-Death Cascade Impact:** dps dies 1st (8 pulls -> wipe in avg 2m29s) · healer dies 1st (4 pulls -> wipe in avg 2m08s) · tank dies 1st (7 pulls -> wipe in avg 1m51s)
 
 Separating the **first 3 deaths per pull** (actual wipe triggers) from post-wipe cleanup deaths.
 
@@ -56,21 +64,21 @@ Separating the **first 3 deaths per pull** (actual wipe triggers) from post-wipe
 
 ### DPS (sorted by Best Pull #25 DPS)
 
-| Player | Spec | iLvl | Best DPS | Avg DPS | Active% | vs Top-50 Forever | Flags |
-|---|---|---:|---:|---:|---:|---:|---|
-| Kenpachi Zaaraki | Rogue-Subtlety | 58 | 589 | 584 | 92% | 63% (940) | - |
-| Apollinari Arrowsong | Hunter-Marksmanship | 61 | 432 | 388 | 87% | 57% (758) | - |
-| Left Boost | Warrior-Fury | 61 | 422 | 363 | 88% | 58% (732) | - |
-| Holy Bapa | Paladin-Retribution | 61 | 390 | 270 | 65% | 52% (744) | 52% of Forever top-50 Paladin-Retribution; low uptime (65%) |
-| Illinari Moonshadow | Hunter-BeastMastery | 56 | 369 | 345 | 84% | 52% (717) | 52% of Forever top-50 Hunter-BeastMastery |
-| Oldy Jr | Warrior-Fury | 61 | 337 | 291 | 81% | 46% (732) | 46% of Forever top-50 Warrior-Fury |
-| Ziz Questionable | Shaman-Elemental | 62 | 326 | 259 | 88% | 51% (639) | 51% of Forever top-50 Shaman-Elemental |
-| Firedust Asheborn | Warrior-Fury | 60 | 306 | 277 | 82% | 42% (732) | 42% of Forever top-50 Warrior-Fury |
-| Jahaa Jahaa | Shaman-Enhancement | 62 | 301 | 330 | 82% | 39% (779) | 39% of Forever top-50 Shaman-Enhancement |
-| Expansia Forlife | Mage-Frost | 61 | 296 | 240 | 58% | 54% (544) | 54% of Forever top-50 Mage-Frost; low uptime (58%) |
-| Sukuna Sama | Warlock-Demonology | 60 | 285 | 248 | 81% | 41% (701) | 41% of Forever top-50 Warlock-Demonology |
-| Evo Godslayer | Rogue-Subtlety | 49 | 136 | 365 | 75% | 14% (940) | 14% of Forever top-50 Rogue-Subtlety; low gear (ilvl 49) |
-| Eir Natt | Priest-Shadow | 59 | 16 | 118 | 54% | 2% (724) | 2% of Forever top-50 Priest-Shadow; low uptime (54%) |
+| Player | Spec | iLvl | Best DPS | Avg DPS | Active% (Alive%) | CPM | vs Top-50 Forever | Flags |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Kenpachi Zaaraki | Rogue-Subtlety | 58 | 589 | 584 | 92% (93%) | 28.3 | 63% (940) | - |
+| Apollinari Arrowsong | Hunter-Marksmanship | 61 | 432 | 388 | 87% (92%) | 32.7 | 57% (758) | - |
+| Left Boost | Warrior-Fury | 61 | 422 | 363 | 88% (94%) | 22.0 | 58% (732) | - |
+| Holy Bapa | Paladin-Retribution | 61 | 390 | 270 | 65% (98%) | 21.6 | 52% (744) | 52% of Forever top-50 Paladin-Retribution; low uptime (65% total, 67% while alive) |
+| Illinari Moonshadow | Hunter-BeastMastery | 56 | 369 | 345 | 84% (88%) | 29.6 | 52% (717) | 52% of Forever top-50 Hunter-BeastMastery |
+| Oldy Jr | Warrior-Fury | 61 | 337 | 291 | 81% (95%) | 20.4 | 46% (732) | 46% of Forever top-50 Warrior-Fury |
+| Ziz Questionable | Shaman-Elemental | 62 | 326 | 259 | 88% (96%) | 20.4 | 51% (639) | 51% of Forever top-50 Shaman-Elemental |
+| Firedust Asheborn | Warrior-Fury | 60 | 306 | 277 | 82% (88%) | 24.0 | 42% (732) | 42% of Forever top-50 Warrior-Fury |
+| Jahaa Jahaa | Shaman-Enhancement | 62 | 301 | 330 | 82% (90%) | 20.0 | 39% (779) | 39% of Forever top-50 Shaman-Enhancement |
+| Expansia Forlife | Mage-Frost | 61 | 296 | 240 | 58% (93%) | 22.9 | 54% (544) | 54% of Forever top-50 Mage-Frost; low uptime (58% total, 62% while alive) |
+| Sukuna Sama | Warlock-Demonology | 60 | 285 | 248 | 81% (80%) | 20.5 | 41% (701) | 41% of Forever top-50 Warlock-Demonology |
+| Evo Godslayer | Rogue-Subtlety | 49 | 136 | 365 | 75% (78%) | 19.2 | 14% (940) | 14% of Forever top-50 Rogue-Subtlety; low gear (ilvl 49) |
+| Eir Natt | Priest-Shadow | 59 | 16 | 118 | 54% (97%) | 16.5 | 2% (724) | healed/dispelled on best pull (87 HPS, 223 dispels) |
 
 ### Tanks
 
@@ -236,3 +244,138 @@ Standard enchants = Chest, Wrist, Hands, Feet, Back, Main Hand (cheap/mandatory)
 > Stacking Nature damage taken debuff from stepping on mushroom patches left on the floor. High applications indicate poor floor awareness or mushrooms dropped in raid movement lanes.
 
 Top offenders: Left Boost (47x, max 6 stacks), Sukuna Sama (46x, max 6 stacks), Bauern Milch (45x, max 9 stacks), Erzdruide Ranni (43x, max 8 stacks), Oldy Jr (41x, max 6 stacks), Eir Natt (41x, max 8 stacks), Ziz Questionable (39x, max 5 stacks), Mr Loverlover (39x, max 4 stacks), Jahaa Jahaa (39x, max 7 stacks), Kenpachi Zaaraki (38x, max 6 stacks)
+
+## 6. Forensic Death Autopsies (Why Players Died & Healing Received)
+
+Analyzed **57 wipe-trigger deaths** (first 3/pull across 196 total deaths):
+- **Avoidable-triggered:** 26 (46%) — took avoidable mechanic damage inside their death window (even if finished by another spell)
+- **Starved / Healing Gap (>=3s, <25% healed):** 10 (18%) — **3** died slowly (>=3s) with **ZERO healing received**
+- **Burst / One-Shot (<1.5s):** 3 (5%)
+- **Healed but Overwhelmed (>=3s, >=25% healed):** 15 (26%)
+- **Close Calls ("One Heal Away", <1,000 overkill):** **41** / 57 early deaths
+- **Slow Deaths (>=3s) Without Healthstone / Healing Pot:** **34**
+
+### Best Pull (Fight #25) Death Play-by-Play
+
+| # | Time | Player (Role) | Window | Damage Taken | Healing Received | Diagnosis |
+|---:|---:|---|---:|---|---|---|
+| 1 | @1m04s | Barf Yznarf (tank) | 5.7s | Melee 7,260 + Putrid Strike 3,768 | **0** | ZERO HEALS, ONE HEAL AWAY (910 OK), CRUSH x1 |
+| 2 | @1m11s | Evo Godslayer (dps) | 9.0s | Mycosis 4,120 + Rotting Breath 3,163 | 1,330 (Bauern Milch 1,330) | AVOIDABLE (Rotting Breath), ONE HEAL AWAY (165 OK), NO HS/POT |
+| 3 | @2m41s | Green Ka (tank) | 20.7s | Mycosis 13,444 + Putrid Strike 7,696 + Rotting Breath 5,060 | 18,697 (Erzdruide Ranni 6,405, Mr Loverlover 6,347) | HEALED BUT OVERWHELMED, ONE HEAL AWAY (531 OK), NO HS/POT |
+| 4 | @3m15s | Barf Yznarf (tank) | 4.7s | Putrid Strike 5,604 + Melee 5,291 + Mycosis 1,632 | 3,667 (Mr Loverlover 2,888, Bauern Milch 779) | HEALED BUT OVERWHELMED, ONE HEAL AWAY (927 OK), CRIT x1 |
+| 5 | @4m10s | Iron Mîke (tank) | 19.5s | Melee 7,261 + Putrid Strike 3,938 | 1,117 (Mr Loverlover 957, Shahram 100) | LOW HEALS (10%), NO HS/POT |
+| 6 | @4m11s | Illinari Moonshadow (dps) | 6.0s | Mycosis 4,706 | **0** | ZERO HEALS, ONE HEAL AWAY (144 OK), NO HS/POT |
+| 7 | @4m17s | Green Ka (tank) | 10.3s | Mycosis 4,622 + Melee 4,174 + Putrid Strike 4,028 | 2,793 (Erzdruide Ranni 1,484, Mr Loverlover 1,309) | LOW HEALS (22%), NO HS/POT |
+| 8 | @4m19s | Oldy Jr (dps) | 0.0s | Melee 6,810 | **0** | BURST / ONE-SHOT |
+
+### Healing-Gap / Starved Early Deaths (Died >=3s With <25% Healed, Non-Avoidable)
+
+| Pull | Time | Player (Role) | Window | Damage Taken | Healing Received | Overkill | Tags |
+|---:|---:|---|---:|---|---|---:|---|
+| #25 | @1m04s | Barf Yznarf (tank) | 5.7s | Melee 7,260 + Putrid Strike 3,768 | **0** | 910 | ZERO HEALS, ONE HEAL AWAY (910 OK) |
+| #31 | @2m26s | Green Ka (tank) | 4.8s | Putrid Strike 4,299 + Rotting Breath 3,795 + Melee 3,333 | **0** | 97 | ZERO HEALS, ONE HEAL AWAY (97 OK) |
+| #18 | @1m30s | Iron Mîke (tank) | 4.4s | Melee 3,250 + Rotting Breath 3,163 + Mycosis 2,060 | 61 (Iron Mîke 61) | 276 | LOW HEALS (1%), ONE HEAL AWAY (276 OK) |
+| #24 | @2m31s | Iron Mîke (tank) | 5.3s | Melee 4,814 + Putrid Strike 3,591 | 190 (Iron Mîke 190) | 79 | LOW HEALS (2%), ONE HEAL AWAY (79 OK) |
+| #14 | @1m33s | Iron Mîke (tank) | 3.1s | Melee 5,538 + Rotting Breath 3,897 | 990 (Bauern Milch 990) | 534 | LOW HEALS (10%), ONE HEAL AWAY (534 OK) |
+| #29 | @48s | Iron Mîke (tank) | 4.3s | Melee 4,851 + Putrid Strike 3,546 + Mycosis 1,704 | 1,522 (Mr Loverlover 1,343, Iron Mîke 179) | 443 | LOW HEALS (15%), ONE HEAL AWAY (443 OK) |
+| #24 | @3m46s | Barf Yznarf (tank) | 3.6s | Melee 4,152 + Putrid Strike 3,814 + Rotting Breath 3,796 | 1,558 (Erzdruide Ranni 864, Mr Loverlover 694) | 86 | LOW HEALS (13%), ONE HEAL AWAY (86 OK) |
+| #15 | @2m44s | Iron Mîke (tank) | 10.9s | Melee 7,701 + Rotting Breath 3,139 | 1,964 (Bauern Milch 1,687, Iron Mîke 277) | 965 | LOW HEALS (18%), ONE HEAL AWAY (965 OK) |
+| #15 | @2m57s | Erzdruide Ranni (healer) | 9.8s | Mycosis 6,977 | 339 (Erzdruide Ranni 339) | 815 | LOW HEALS (5%), ONE HEAL AWAY (815 OK) |
+| #17 | @3m11s | Sukuna Sama (dps) | 7.0s | Mycosis 9,064 | 2,147 (Erzdruide Ranni 1,907, Sukuna Sama 240) | 450 | LOW HEALS (24%), ONE HEAL AWAY (450 OK) |
+
+### Notable Self-Damage Deaths
+
+- Pull #9 @35s: **Kenpachi Zaaraki** — Mycosis 10,300 + Rotting Breath 3,163 + Goblin Sapper Charge 375 (SELF-DMG (Goblin Sapper Charge), NO HS/POT)
+- Pull #17 @4m32s: **Mr Loverlover** — Mycosis 23,839 + Dark Rune 1,086 (SELF-DMG (Dark Rune), ONE HEAL AWAY (276 OK), NO HS/POT)
+- Pull #19 @5m07s: **Mr Loverlover** — Mycosis 18,852 + Dark Rune 921 (SELF-DMG (Dark Rune), ONE HEAL AWAY (24 OK), NO HS/POT)
+
+
+## 7. Healing, Triage & Tank Survivability
+
+- **Raid Healing Output:** 6,256,919 effective (1709 raid HPS) · **Raid Overheal:** 34.7%
+
+### Healer Breakdown, Triage & Spell Profile
+
+| Healer | Spec | Best HPS | Avg HPS | Overheal% | Tank% | CPM | Dispels | Triage (Dying) | Top Spells |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| Mr Loverlover | Druid-Restoration | 493 | 611 | 37.8% | 41% | 22.7 | 0 | 22x (118,934) | Rejuvenation 49%/38%OH, Regrowth 30%/28%OH, Swiftmend 10%/2%OH |
+| Bauern Milch | Priest-Holy | 348 | 402 | 13.8% | 38% | 18.6 | 102 | 22x (87,988) | Prayer of Mending 32%/19%OH, Flash Heal 31%/6%OH, Greater Heal 24%/6%OH |
+| Zazza Jr | Priest-Holy | 269 | 274 | 27.9% | 32% | 16.1 | 130 | 17x (40,839) | Prayer of Mending 42%/20%OH, Flash Heal 15%/12%OH, Renew 12%/48%OH |
+| Erzdruide Ranni | Druid-Restoration | 281 | 250 | 50.6% | 59% | 11.8 | 0 | 18x (62,940) | Regrowth 44%/42%OH, Rejuvenation 23%/56%OH, Wild Growth 12%/68%OH |
+| Eir Natt | Priest-Shadow | 87 | 54 | 47.7% | 23% | 16.5 | 223 | 7x (13,810) | Prayer of Mending 39%/29%OH, Renew 19%/51%OH, Greater Heal 15%/27%OH |
+
+- **Healer Mana Recovery Used:** **Mr Loverlover**: Restore Mana x15, Innervate x14, Dark Rune x3, Demonic Rune x1 · **Bauern Milch**: Restore Mana x11, Demonic Rune x7 · **Zazza Jr**: Restore Mana x10, Dark Rune x4 · **Erzdruide Ranni**: Restore Mana x9, Innervate x6 · **Eir Natt**: Restore Mana x2
+
+### Tank Healing Coverage & Physical Survivability
+
+| Tank | Spec | Dmg Taken | Heal Recv | Coverage% | Melee Mit% | Crits / Crush | Top Healers | Flags |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| Green Ka | Druid-Guardian | 1,801,509 | 1,581,476 | 87.8% | 58.7% | 0 / 6 | Mr Loverlover (557,234), Erzdruide Ranni (397,151), Bauern Milch (360,462) | OK |
+| Iron Mîke | Paladin-Protection | 761,751 | 606,647 | 79.6% | 62.2% | 1 / 3 | Mr Loverlover (204,649), Bauern Milch (109,806), Erzdruide Ranni (92,934) | TAKING MELEE CRITS (1x in death windows — check crit cap!) |
+| Barf Yznarf | Druid-Guardian | 613,952 | 435,632 | 71.0% | 48.7% | 3 / 2 | Mr Loverlover (150,987), Bauern Milch (89,552), Barf Yznarf (69,579) | UNDER-HEALED (71.0% coverage, 178,320 deficit); TAKING MELEE CRITS (3x in death windows — check crit cap!) |
+
+### Non-Tanks With Low Healing Coverage (<70% of Damage Taken)
+
+- **Evo Godslayer** (Rogue-Subtlety): took 262,410, received 166,814 (**63.6%** coverage)
+- **Jahaa Jahaa** (Shaman-Enhancement): took 347,713, received 227,976 (**65.6%** coverage)
+- **Erzdruide Ranni** (Druid-Restoration): took 361,143, received 242,992 (**67.3%** coverage)
+
+### Self-Sustain & Off-Healing (Non-Healers)
+
+- **Iron Mîke** (90,838: Templar's Bulwark, Lay on Hands) · **Barf Yznarf** (72,137: Frenzied Regeneration, Healing Potion) · **Ziz Questionable** (61,589: Chain Heal, Lesser Healing Wave) · **Sukuna Sama** (47,705: Demonic Energies, Death Coil) · **Expansia Forlife** (41,606: Ice Barrier, First Aid) · **Green Ka** (37,624: Frenzied Regeneration, Holy Strength) · **Jahaa Jahaa** (16,399: Lesser Healing Wave, Holy Strength) · **Holy Bapa** (14,424: Lay on Hands, Blessing of Shahram)
+
+
+## 8. Raid Buffs, Cooldowns & Raid MVPs
+
+### Raid Buff Coverage (Boss Pulls)
+
+| Raid Buff | Coverage | Eligible | Missing (0 logged) | Low Combat Uptime (<65%) |
+|---|---:|---:|---|---|
+| Fortitude | 20/20 (100%) | 20 | - | - |
+| Mark of the Wild | 20/20 (100%) | 20 | - | - |
+| Arcane Intellect | 13/13 (100%) | 13 | - | - |
+| Divine Spirit | 13/13 (100%) | 13 | - | - |
+| Blessing of Kings | 20/20 (100%) | 20 | - | - |
+| Blessing of Wisdom | 13/13 (100%) | 13 | - | - |
+| Blessing of Might | 7/12 (58%) | 12 | Apollinari Arrowsong, Holy Bapa, Illinari Moonshadow, Iron Mîke, Jahaa Jahaa | - |
+| Battle Shout | 73% avg uptime | 10 | - | Evo Godslayer (58%), Green Ka (65%), Iron Mîke (63%) |
+| Aspect of the Wild | 45% avg uptime | 20 | - | Apollinari Arrowsong (48%), Barf Yznarf (35%), Bauern Milch (51%), Eir Natt (54%), Erzdruide Ranni (47%) (+15) |
+
+### Major Cooldowns, Battle Rezzes & Defensives
+
+| Cooldown | Category | Total Casts | Used By | Unused By (Eligible) |
+|---|---|---:|---|---|
+| Rebirth | battle_rez | 14 | Barf Yznarf (4), Erzdruide Ranni (4), Mr Loverlover (4), Green Ka (2) | - |
+| Soulstone Resurrection | battle_rez | 4 | pre-pull buff: on Bauern Milch (4) | - |
+| Innervate | mana_utility | 26 | Mr Loverlover (14), Erzdruide Ranni (6), Barf Yznarf (4), Green Ka (2) | - |
+| Evocation | mana_utility | 1 | Expansia Forlife (1) | - |
+| Nature's Swiftness | healer_cd | 21 | Erzdruide Ranni (14), Mr Loverlover (7) | - |
+| Barkskin | defensive | 39 | Barf Yznarf (19), Green Ka (18), Mr Loverlover (2) | Erzdruide Ranni |
+| Frenzied Regeneration | tank_defensive | 15 | Barf Yznarf (9), Green Ka (6) | - |
+| Lay on Hands | raid_defensive | 5 | Iron Mîke (4), Holy Bapa (1) | - |
+| Blessing of Protection | raid_defensive | 1 | Holy Bapa (1) | Iron Mîke |
+| Divine Shield | defensive | 7 | Holy Bapa (4), Iron Mîke (3) | - |
+| Ice Block | defensive | 4 | Expansia Forlife (4) | - |
+| Ice Barrier | defensive | 62 | Expansia Forlife (62) | - |
+| Evasion | defensive | 4 | Evo Godslayer (3), Kenpachi Zaaraki (1) | - |
+| Vanish | defensive | 32 | Kenpachi Zaaraki (25), Evo Godslayer (7) | - |
+| Fade | defensive | 13 | Eir Natt (12), Bauern Milch (1) | Zazza Jr |
+| Death Wish | dps_cd | 37 | Firedust Asheborn (17), Left Boost (17), Oldy Jr (3) | - |
+| Recklessness | dps_cd | 5 | Left Boost (2), Oldy Jr (2), Firedust Asheborn (1) | - |
+| Rapid Fire | dps_cd | 35 | Apollinari Arrowsong (21), Illinari Moonshadow (14) | - |
+| Bestial Wrath | dps_cd | 24 | Illinari Moonshadow (24) | - |
+
+**High-Impact Cooldowns Left Unused:**
+- **Barkskin** (defensive): 0 casts by Erzdruide Ranni
+- **Blessing of Protection** (raid_defensive): 0 casts by Iron Mîke
+
+### Raid MVPs & Shoutouts
+
+- **Cleanest Mechanics:** **Apollinari Arrowsong** — 18,982 avoidable dmg across 20 pulls, 1 early deaths
+- **Top Boss DPS (Best Pull):** **Kenpachi Zaaraki** — 589 DPS (Rogue-Subtlety)
+- **Triage & Healing MVP:** **Mr Loverlover** — 611 avg HPS, 22x heals on dying teammates (118,934)
+- **Preparedness / Consumes MVP:** **Kenpachi Zaaraki** — score 100/100, 56 combat consumes used
+- **Dispel Workhorse:** **Eir Natt** — 223 dispels (Priest-Shadow)
+
+**Top 5 Overall Reliability (Survival + Clean Mechanics + Consumes + Output):** **Ziz Questionable** (79/100), **Left Boost** (75/100), **Apollinari Arrowsong** (75/100), **Mr Loverlover** (72/100), **Oldy Jr** (70/100)
+

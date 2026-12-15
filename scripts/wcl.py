@@ -203,10 +203,10 @@ PLAYER_DETAILS_Q = """query($c: String!, $f: [Int]) {
   rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
 }"""
 
-TABLE_Q = """query($c: String!, $t: TableDataType!, $f: [Int], $h: HostilityType) {
+TABLE_Q = """query($c: String!, $t: TableDataType!, $f: [Int], $h: HostilityType, $v: ViewType) {
   reportData {
     report(code: $c) {
-      table(dataType: $t, fightIDs: $f, hostilityType: $h)
+      table(dataType: $t, fightIDs: $f, hostilityType: $h, viewBy: $v)
     }
   }
   rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
@@ -244,9 +244,98 @@ def fetch_table(
     dtype: str,
     fights: list[int],
     hostility: str = "Friendlies",
+    view_by: str | None = None,
 ) -> dict[str, Any]:
-    data = cli.query(TABLE_Q, {"c": code, "t": dtype, "f": fights, "h": hostility})
+    vars_d: dict[str, Any] = {"c": code, "t": dtype, "f": fights, "h": hostility}
+    if view_by:
+        vars_d["v"] = view_by
+    data = cli.query(TABLE_Q, vars_d)
     return ((data.get("reportData") or {}).get("report") or {}).get("table") or {"data": {}}
+
+
+def fetch_player_casts_batch(
+    cli: WclClient,
+    code: str,
+    fights: list[int],
+    player_ids: list[int],
+    chunk_size: int = 8,
+) -> dict[str, list[dict[str, Any]]]:
+    """Fetch complete per-player Casts tables (all spells, cooldowns, utility, CPM)."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    for i in range(0, len(player_ids), chunk_size):
+        chunk = player_ids[i : i + chunk_size]
+        aliases = "\n".join(
+            f"      p_{pid}: table(dataType: Casts, fightIDs: $f, sourceID: {pid})"
+            for pid in chunk
+        )
+        doc = (
+            "query($c: String!, $f: [Int]) {\n"
+            "  reportData { report(code: $c) {\n"
+            f"{aliases}\n"
+            "  } }\n"
+            "  rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }\n"
+            "}"
+        )
+        data = cli.query(doc, {"c": code, "f": fights})
+        rep = (data.get("reportData") or {}).get("report") or {}
+        for pid in chunk:
+            tbl = rep.get(f"p_{pid}") or {}
+            entries = ((tbl.get("data") or {}).get("entries")) or []
+            out[str(pid)] = [
+                {
+                    "guid": e.get("guid"),
+                    "name": e.get("name"),
+                    "total": e.get("total", 0),
+                    "type": e.get("type"),
+                }
+                for e in entries
+                if isinstance(e, dict)
+            ]
+    return out
+
+
+def fetch_player_healing_batch(
+    cli: WclClient,
+    code: str,
+    fights: list[int],
+    player_ids: list[int],
+    chunk_size: int = 8,
+) -> dict[str, list[dict[str, Any]]]:
+    """Fetch complete per-player Healing spell breakdowns (including per-spell overheal & crits)."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    for i in range(0, len(player_ids), chunk_size):
+        chunk = player_ids[i : i + chunk_size]
+        aliases = "\n".join(
+            f"      p_{pid}: table(dataType: Healing, fightIDs: $f, sourceID: {pid})"
+            for pid in chunk
+        )
+        doc = (
+            "query($c: String!, $f: [Int]) {\n"
+            "  reportData { report(code: $c) {\n"
+            f"{aliases}\n"
+            "  } }\n"
+            "  rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }\n"
+            "}"
+        )
+        data = cli.query(doc, {"c": code, "f": fights})
+        rep = (data.get("reportData") or {}).get("report") or {}
+        for pid in chunk:
+            tbl = rep.get(f"p_{pid}") or {}
+            entries = ((tbl.get("data") or {}).get("entries")) or []
+            out[str(pid)] = [
+                {
+                    "guid": e.get("guid"),
+                    "name": e.get("name"),
+                    "total": e.get("total", 0),
+                    "overheal": e.get("overheal") or 0,
+                    "hitCount": e.get("hitCount") or 0,
+                    "critCount": e.get("critCount") or 0,
+                    "uses": e.get("uses") or 0,
+                }
+                for e in entries
+                if isinstance(e, dict)
+            ]
+    return out
 
 
 def fetch_player_buffs_batch(

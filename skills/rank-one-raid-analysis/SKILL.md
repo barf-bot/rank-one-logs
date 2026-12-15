@@ -1,7 +1,7 @@
 ---
 name: rank-one-raid-analysis
-description: "Analyze Rank One WoW: Forever Warcraft Logs raids: wipe causes, underperformers, gear/enchants vs Pre-BiS, consumables, and avoidable damage."
-version: 1.1.0
+description: "Analyze Rank One WoW: Forever Warcraft Logs raids: wipe causes, death autopsies, healing & tank survivability, underperformers, gear/enchants vs Pre-BiS, consumables, avoidable damage, cooldowns, and raid MVPs."
+version: 1.2.0
 author: NoTaubsi
 license: MIT
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 # Rank One Raid Analysis
 
-Use this skill whenever someone asks to analyze a **Rank One** raid log, check who is underperforming, audit gear/enchants vs Pre-BiS, check consumables, inspect avoidable damage, or review a specific player's performance from a `forever.warcraftlogs.com` link or archived report.
+Use this skill whenever someone asks to analyze a **Rank One** raid log, ask why people died, audit healers / healing / tank survivability, check who is underperforming, audit gear/enchants vs Pre-BiS, check consumables, inspect avoidable damage, check raid buffs/cooldowns, compare two raids, or review a specific player's performance from a `forever.warcraftlogs.com` link or archived report.
 
 The repo lives at `/opt/data/repos/rank-one-logs` (pure Python stdlib; reads WCL credentials from `/opt/data/.env` in-process without printing them).
 
@@ -28,7 +28,7 @@ Boss-specific mechanics do **not** live in this skill — they live per encounte
 
 ## Step 2: Archive & analyze (exec-user pipeline)
 
-1. **Archive a new report** (skip if `/opt/data/repos/rank-one-logs/data/<code>/manifest.json` already exists with `"schema_version": 2`):
+1. **Archive a new report** (skip if `/opt/data/repos/rank-one-logs/data/<code>/manifest.json` already exists with `"schema_version": 3`):
    ```bash
    python3 /opt/data/repos/rank-one-logs/scripts/fetch_report.py "<WCL_URL_OR_CODE>" --label "<Zone> - <Date>"
    ```
@@ -42,20 +42,24 @@ Boss-specific mechanics do **not** live in this skill — they live per encounte
      ```bash
      python3 /opt/data/repos/rank-one-logs/scripts/analyze.py <code> --discord --write
      ```
-   - Specific topic (`wipes`, `performance`, `gear`, `consumes`, `mechanics`):
+   - Specific topic (`wipes`, `performance`, `gear`, `consumes`, `mechanics`, `deaths`, `healing`, `utility`, `summary`):
      ```bash
      python3 /opt/data/repos/rank-one-logs/scripts/analyze.py <code> --section <section>
      ```
-   - Single-player deep dive (slot-by-slot gear & enchants, consumes, avoidable dmg, DPS/HPS):
+   - Single-player deep dive (performance, healing/tank survivability, cooldowns, consumes, death autopsies, slot-by-slot gear & enchants):
      ```bash
      python3 /opt/data/repos/rank-one-logs/scripts/analyze.py <code> --player "<name>"
+     ```
+   - Compare two archived raids week-over-week:
+     ```bash
+     python3 /opt/data/repos/rank-one-logs/scripts/compare.py <old_code> <new_code>
      ```
 
 ## General interpretation rules (all bosses)
 
 1. **Follow the encounter config's notes:** Always respect the `Encounter-specific interpretation notes` emitted by `analyze.py --section mechanics` (loaded from `reference/encounters/<encounter_id>-*.json`). If a boss has no config yet, inspect `data/<code>/tables/damagetaken.json` and `tables/debuffs.json` (or search WoW: Forever guides) before judging mechanics.
-2. **Wipe triggers vs post-wipe deaths:** Always cite **first-3-deaths per pull**, never raw total deaths (people die after a wipe is called).
-3. **Respect roles & hybrid flexes:** Never blame tanks/off-tanks for tank mechanics (frontal cones, melee, tank slams); only flag tank-swap over-stacks or *non-tanks* taking frontal hits. Note when a hybrid DPS switched to healing/dispelling on the best pull.
+2. **Wipe triggers vs post-wipe deaths & healing gaps:** Always cite **first-3-deaths per pull**, never raw total deaths. Use `--section deaths` and `--section healing` to separate **avoidable-triggered deaths** from **healing gaps (died >=3s with 0 or <25% healed)**, **one-shots**, **under-healed tanks**, and **un-crit-capped tanks taking melee crits**.
+3. **Respect roles & hybrid flexes:** Never blame tanks/off-tanks for tank mechanics (frontal cones, melee, tank slams); only flag tank-swap over-stacks or *non-tanks* taking frontal hits. Note when a hybrid DPS switched to healing/dispelling on the best pull, and balance healer HPS against their dispel workload and triage saves.
 4. **Separate gear gaps from execution gaps:** Call out low item level or missing enchants separately from low active uptime or standing in avoidable damage.
 5. **Consumables accuracy:** Never judge consumes from `CombatantInfo` alone (it drops several WoW: Forever elixirs and raid buffs). `analyze.py` merges `player_buffs`, `CombatantInfo`, and `consumable_casts` and excludes `Well Fed XP Boost`. Distinguish **missing all raid** vs **dropped on late pulls** vs **zero combat potions/runes/healthstones**.
 6. **Tone for guild Discord:** Constructive, factual, prioritized ("what gets us the kill next raid"), with exact numbers and player names when asked. Keep Discord replies concise and scannable.

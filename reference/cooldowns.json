@@ -1,0 +1,110 @@
+{
+  "_comment": "Boss-agnostic Classic / WoW: Forever raid buffs and major class cooldowns/utility tracked by utility.py.",
+  "raid_buffs": [
+    {
+      "name": "Fortitude",
+      "kind": "long_buff",
+      "required_classes": ["Priest"],
+      "applies_to": "all",
+      "match_names": ["Prayer of Fortitude", "Power Word: Fortitude"]
+    },
+    {
+      "name": "Mark of the Wild",
+      "kind": "long_buff",
+      "required_classes": ["Druid"],
+      "applies_to": "all",
+      "match_names": ["Gift of the Wild", "Mark of the Wild"]
+    },
+    {
+      "name": "Arcane Intellect",
+      "kind": "long_buff",
+      "required_classes": ["Mage"],
+      "applies_to": "mana_users",
+      "match_names": ["Arcane Brilliance", "Arcane Intellect"]
+    },
+    {
+      "name": "Divine Spirit",
+      "kind": "long_buff",
+      "required_classes": ["Priest"],
+      "applies_to": "mana_users",
+      "match_names": ["Prayer of Spirit", "Divine Spirit"]
+    },
+    {
+      "name": "Blessing of Kings",
+      "kind": "long_buff",
+      "required_classes": ["Paladin"],
+      "applies_to": "all",
+      "match_names": ["Greater Blessing of Kings", "Blessing of Kings"]
+    },
+    {
+      "name": "Blessing of Wisdom",
+      "kind": "long_buff",
+      "required_classes": ["Paladin"],
+      "applies_to": "mana_users",
+      "match_names": ["Greater Blessing of Wisdom", "Blessing of Wisdom"]
+    },
+    {
+      "name": "Blessing of Might",
+      "kind": "long_buff",
+      "required_classes": ["Paladin"],
+      "applies_to": "physical",
+      "match_names": ["Greater Blessing of Might", "Blessing of Might"]
+    },
+    {
+      "name": "Battle Shout",
+      "kind": "combat_buff",
+      "required_classes": ["Warrior"],
+      "applies_to": "melee",
+      "match_names": ["Battle Shout"]
+    },
+    {
+      "name": "Aspect of the Wild",
+      "kind": "combat_buff",
+      "required_classes": ["Hunter"],
+      "applies_to": "all",
+      "optional": true,
+      "match_names": ["Aspect of the Wild"]
+    },
+    {
+      "name": "Shadow Protection",
+      "kind": "long_buff",
+      "required_classes": ["Priest"],
+      "applies_to": "all",
+      "optional": true,
+      "match_names": ["Prayer of Shadow Protection", "Shadow Protection"]
+    }
+  ],
+  "cooldowns": [
+    {"name": "Rebirth", "category": "battle_rez", "classes": ["Druid"], "roles": ["all"], "cooldown_s": 1800, "high_impact": true},
+    {"name": "Soulstone Resurrection", "category": "battle_rez", "classes": ["Warlock"], "roles": ["all"], "cooldown_s": 1800, "high_impact": true, "check_raid_buff": true},
+    {"name": "Innervate", "category": "mana_utility", "classes": ["Druid"], "roles": ["all"], "cooldown_s": 360, "high_impact": true},
+    {"name": "Mana Tide Totem", "category": "mana_utility", "classes": ["Shaman"], "specs": ["Shaman-Restoration"], "roles": ["healer"], "cooldown_s": 300, "high_impact": true},
+    {"name": "Shadowfiend", "category": "mana_utility", "classes": ["Priest"], "roles": ["all"], "cooldown_s": 300, "high_impact": false},
+    {"name": "Evocation", "category": "mana_utility", "classes": ["Mage"], "roles": ["dps"], "cooldown_s": 480, "high_impact": false},
+    {"name": "Power Infusion", "category": "raid_cd", "classes": ["Priest"], "specs": ["Priest-Discipline"], "roles": ["healer", "dps"], "cooldown_s": 180, "high_impact": false},
+    {"name": "Tranquility", "category": "healer_cd", "classes": ["Druid"], "roles": ["healer"], "cooldown_s": 300, "high_impact": false},
+    {"name": "Nature's Swiftness", "category": "healer_cd", "classes": ["Druid", "Shaman"], "roles": ["healer"], "cooldown_s": 180, "high_impact": false},
+    {"name": "Shield Wall", "category": "tank_defensive", "classes": ["Warrior"], "roles": ["tank"], "cooldown_s": 1800, "high_impact": true},
+    {"name": "Last Stand", "category": "tank_defensive", "classes": ["Warrior"], "roles": ["tank"], "cooldown_s": 600, "high_impact": true},
+    {"name": "Barkskin", "category": "defensive", "classes": ["Druid"], "roles": ["tank", "healer", "dps"], "cooldown_s": 60, "high_impact": true},
+    {"name": "Frenzied Regeneration", "category": "tank_defensive", "classes": ["Druid"], "roles": ["tank"], "cooldown_s": 180, "high_impact": true},
+    {"name": "Lay on Hands", "category": "raid_defensive", "classes": ["Paladin"], "roles": ["all"], "cooldown_s": 3600, "high_impact": true},
+    {"name": "Blessing of Protection", "category": "raid_defensive", "classes": ["Paladin"], "roles": ["all"], "cooldown_s": 300, "high_impact": true},
+    {"name": "Blessing of Sacrifice", "category": "raid_defensive", "classes": ["Paladin"], "roles": ["all"], "cooldown_s": 30, "high_impact": false},
+    {"name": "Divine Shield", "category": "defensive", "classes": ["Paladin"], "roles": ["all"], "cooldown_s": 300, "high_impact": false},
+    {"name": "Ice Block", "category": "defensive", "classes": ["Mage"], "roles": ["dps"], "cooldown_s": 300, "high_impact": true},
+    {"name": "Ice Barrier", "category": "defensive", "classes": ["Mage"], "specs": ["Mage-Frost"], "roles": ["dps"], "cooldown_s": 30, "high_impact": false},
+    {"name": "Evasion", "category": "defensive", "classes": ["Rogue"], "roles": ["dps"], "cooldown_s": 300, "high_impact": false},
+    {"name": "Vanish", "category": "defensive", "classes": ["Rogue"], "roles": ["dps"], "cooldown_s": 300, "high_impact": false},
+    {"name": "Feign Death", "category": "defensive", "classes": ["Hunter"], "roles": ["dps"], "cooldown_s": 30, "high_impact": false},
+    {"name": "Fade", "category": "defensive", "classes": ["Priest"], "roles": ["all"], "cooldown_s": 30, "high_impact": false},
+    {"name": "Death Wish", "category": "dps_cd", "classes": ["Warrior"], "specs": ["Warrior-Fury"], "roles": ["dps"], "cooldown_s": 180, "high_impact": false},
+    {"name": "Recklessness", "category": "dps_cd", "classes": ["Warrior"], "roles": ["dps"], "cooldown_s": 1800, "high_impact": false},
+    {"name": "Adrenaline Rush", "category": "dps_cd", "classes": ["Rogue"], "specs": ["Rogue-Combat"], "roles": ["dps"], "cooldown_s": 300, "high_impact": false},
+    {"name": "Blade Flurry", "category": "dps_cd", "classes": ["Rogue"], "specs": ["Rogue-Combat"], "roles": ["dps"], "cooldown_s": 120, "high_impact": false},
+    {"name": "Rapid Fire", "category": "dps_cd", "classes": ["Hunter"], "roles": ["dps"], "cooldown_s": 300, "high_impact": false},
+    {"name": "Bestial Wrath", "category": "dps_cd", "classes": ["Hunter"], "specs": ["Hunter-BeastMastery"], "roles": ["dps"], "cooldown_s": 120, "high_impact": false},
+    {"name": "Arcane Power", "category": "dps_cd", "classes": ["Mage"], "specs": ["Mage-Arcane"], "roles": ["dps"], "cooldown_s": 180, "high_impact": false},
+    {"name": "Combustion", "category": "dps_cd", "classes": ["Mage"], "specs": ["Mage-Fire"], "roles": ["dps"], "cooldown_s": 180, "high_impact": false}
+  ]
+}

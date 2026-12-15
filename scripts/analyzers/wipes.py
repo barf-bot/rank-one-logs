@@ -1,10 +1,10 @@
-"""Wipe progression and early (wipe-trigger) death analysis."""
+"""Wipe progression, kill-gap math, raid pacing/downtime, and first-death cascade analysis."""
 from __future__ import annotations
 
 import collections
 from typing import Any
 
-from .common import fmt_dur
+from .common import fmt_dur, fmt_num
 
 
 def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
@@ -50,10 +50,14 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
     early_tank_deaths = 0
     early_healer_deaths = 0
 
+    # Cascade tracking: how long does the pull last after the 1st death, grouped by 1st victim's role?
+    cascade_by_role: dict[str, list[float]] = collections.defaultdict(list)
+
     for f in boss_fights:
         fid = f["id"]
         f_deaths = deaths_by_fight.get(fid, [])
         early = f_deaths[:early_death_n]
+        dur_s = f.get("duration_s") or 0
         for idx, d in enumerate(f_deaths):
             all_by_player[d["player"]] += 1
             all_by_ability[d["ability"]] += 1
@@ -66,6 +70,9 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                     early_healer_deaths += 1
             if idx == 0:
                 first_by_player[d["player"]] += 1
+                if not f.get("kill") and dur_s > 0:
+                    surv_after = max(0.0, dur_s - d["offset_s"])
+                    cascade_by_role[d["role"]].append(surv_after)
 
         pulls.append(
             {
@@ -79,6 +86,83 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
             }
         )
 
+    # Raid pacing & downtime between boss pulls
+    pacing = None
+    sorted_boss = sorted(boss_fights, key=lambda x: x.get("startTime") or 0)
+    if len(sorted_boss) >= 2:
+        total_span_s = max(1.0, ((sorted_boss[-1].get("endTime") or 0) - (sorted_boss[0].get("startTime") or 0)) / 1000.0)
+        combat_s = sum(max(0.0, ((f.get("endTime") or 0) - (f.get("startTime") or 0)) / 1000.0) for f in sorted_boss)
+        gaps = []
+        for i in range(1, len(sorted_boss)):
+            g = max(0.0, ((sorted_boss[i].get("startTime") or 0) - (sorted_boss[i - 1].get("endTime") or 0)) / 1000.0)
+            gaps.append({"gap_s": round(g), "after_fight": sorted_boss[i - 1]["id"], "before_fight": sorted_boss[i]["id"]})
+        avg_gap_s = round(sum(x["gap_s"] for x in gaps) / len(gaps)) if gaps else 0
+        longest_gaps = sorted(gaps, key=lambda x: -x["gap_s"])[:3]
+
+        # First-half vs second-half trend (improving vs fatiguing?)
+        mid = len(pulls) // 2
+        first_half = [p for p in pulls[:mid] if p["hp_left_pct"] is not None]
+        second_half = [p for p in pulls[mid:] if p["hp_left_pct"] is not None]
+        trend = None
+        if first_half and second_half:
+            fh_hp = sum(p["hp_left_pct"] for p in first_half) / len(first_half)
+            sh_hp = sum(p["hp_left_pct"] for p in second_half) / len(second_half)
+            fh_dur = sum(p["duration_s"] or 0 for p in first_half) / len(first_half)
+            sh_dur = sum(p["duration_s"] or 0 for p in second_half) / len(second_half)
+            trend = {
+                "first_half_avg_hp_pct": round(fh_hp, 1),
+                "second_half_avg_hp_pct": round(sh_hp, 1),
+                "first_half_avg_dur_s": round(fh_dur),
+                "second_half_avg_dur_s": round(sh_dur),
+                "improving": sh_hp < fh_hp - 3.0,
+            }
+
+        pacing = {
+            "total_span_s": round(total_span_s),
+            "combat_s": round(combat_s),
+            "combat_pct": round(combat_s / total_span_s * 100.0, 1),
+            "avg_gap_s": avg_gap_s,
+            "longest_gaps": longest_gaps,
+            "trend": trend,
+        }
+
+    # Cascade summary
+    cascade_summary = {}
+    for role, vals in cascade_by_role.items():
+        if vals:
+            cascade_summary[role] = {
+                "pulls": len(vals),
+                "avg_survival_after_s": round(sum(vals) / len(vals)),
+            }
+
+    # Close-wipe Kill-Gap Math on best pull (when best pull is a wipe <= 20% left)
+    kill_gap = None
+    best_meta = bundle["manifest"].get("best_pull") or {}
+    if best_meta and not best_meta.get("kill") and best_meta.get("boss_hp_left_pct") is not None:
+        hp_left = float(best_meta["boss_hp_left_pct"])
+        dur_s = float(best_meta.get("duration_s") or 0)
+        if 0 < hp_left <= 20.0 and dur_s > 0:
+            boss_dmg = 0
+            for e in bundle["best_pull"].get("damagedone") or []:
+                for t in e.get("targets") or []:
+                    if t.get("type") == "Boss":
+                        boss_dmg += int(t.get("total") or 0)
+            if boss_dmg <= 0:
+                boss_dmg = sum(int(e.get("total") or 0) for e in bundle["best_pull"].get("damagedone") or [])
+            if boss_dmg > 0:
+                est_max_hp = boss_dmg / (1.0 - hp_left / 100.0)
+                est_rem_hp = est_max_hp * (hp_left / 100.0)
+                raid_dps = boss_dmg / dur_s
+                kill_gap = {
+                    "fight": best_meta["fight"],
+                    "hp_left_pct": hp_left,
+                    "boss_dmg_dealt": boss_dmg,
+                    "est_boss_max_hp": round(est_max_hp),
+                    "est_remaining_hp": round(est_rem_hp),
+                    "raid_boss_dps": round(raid_dps),
+                    "seconds_short": round(est_rem_hp / raid_dps, 1) if raid_dps > 0 else None,
+                }
+
     deep_pulls = [p for p in pulls if not p["kill"] and (p["hp_left_pct"] or 100) <= 25.0]
     return {
         "early_death_n": early_death_n,
@@ -91,12 +175,50 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
         "all_by_ability": all_by_ability.most_common(),
         "early_tank_deaths": early_tank_deaths,
         "early_healer_deaths": early_healer_deaths,
+        "pacing": pacing,
+        "cascade": cascade_summary,
+        "kill_gap": kill_gap,
     }
 
 
 def render_markdown(res: dict[str, Any]) -> str:
     n = res["early_death_n"]
-    lines = ["## 1. Pull Progression & Wipe Causes\n"]
+    lines = ["## 1. Pull Progression, Pacing & Wipe Causes\n"]
+
+    kg = res.get("kill_gap")
+    if kg:
+        lines.append(
+            f"> **Kill-Gap Math (Fight #{kg['fight']}, {kg['hp_left_pct']:.2f}% left):** "
+            f"The boss survived with an estimated **~{fmt_num(kg['est_remaining_hp'])} HP** left — "
+            f"only **~{kg['seconds_short']}s** of raid boss DPS ({fmt_num(kg['raid_boss_dps'])} DPS).\n"
+        )
+
+    pc = res.get("pacing")
+    if pc:
+        lg = pc["longest_gaps"][0] if pc["longest_gaps"] else None
+        lg_s = f" · Longest break: {fmt_dur(lg['gap_s'])} (between #{lg['after_fight']} and #{lg['before_fight']})" if lg else ""
+        lines.append(
+            f"- **Raid Pacing:** {fmt_dur(pc['combat_s'])} active boss combat out of {fmt_dur(pc['total_span_s'])} "
+            f"(**{pc['combat_pct']:.0f}%** combat uptime) · Avg reset between wipes: **{fmt_dur(pc['avg_gap_s'])}**{lg_s}"
+        )
+        tr = pc.get("trend")
+        if tr:
+            direction = "improving" if tr["improving"] else "flat/fatiguing"
+            lines.append(
+                f"- **Session Trend ({direction}):** 1st half avg **{tr['first_half_avg_hp_pct']:.1f}%** left "
+                f"({fmt_dur(tr['first_half_avg_dur_s'])}) -> 2nd half avg **{tr['second_half_avg_hp_pct']:.1f}%** left "
+                f"({fmt_dur(tr['second_half_avg_dur_s'])})"
+            )
+
+    cas = res.get("cascade") or {}
+    if cas:
+        bits = [
+            f"{role} dies 1st ({v['pulls']} pulls -> wipe in avg {fmt_dur(v['avg_survival_after_s'])})"
+            for role, v in sorted(cas.items())
+        ]
+        lines.append("- **First-Death Cascade Impact:** " + " · ".join(bits))
+    lines.append("")
+
     lines.append(
         f"Separating the **first {n} deaths per pull** (actual wipe triggers) from post-wipe cleanup deaths.\n"
     )

@@ -10,8 +10,11 @@ Captures:
   - abilities.json           masterData.abilities spell ID -> name map
   - tables/*.json            UNCOMPACTED boss-pull tables (DamageDone, Healing, DamageTaken,
                              Deaths, Casts, Buffs, Debuffs, EnemyDebuffs, Interrupts, Dispels)
-  - tables/player_buffs.json per-player Buffs tables (catches all Forever elixirs & raid buffs)
-  - tables/best_pull/*.json  uncompacted DamageDone/Healing/DamageTaken/PlayerBuffs for the best pull
+  - tables/player_buffs.json   per-player Buffs tables (catches all Forever elixirs & raid buffs)
+  - tables/player_casts.json   per-player complete Casts (cooldowns, defensives, utility, CPM)
+  - tables/player_healing.json per-healer complete spell healing & overheal breakdown
+  - tables/healing_received.json  Healing viewBy:Target (exact healing received per player/tank)
+  - tables/best_pull/*.json  uncompacted DamageDone/Healing/HealingReceived/DamageTaken/Deaths/PlayerBuffs for best pull
   - events/combatant_info.json  per-pull CombatantInfo (pull-by-pull auras, gear, temp enchants)
   - events/deaths.json       raw death events with timestamps
   - events/dispels.json      raw dispel events
@@ -229,13 +232,22 @@ def main() -> None:
 
     # 3. Uncompacted tables across all boss pulls
     dd_entries: list[dict[str, Any]] = []
+    hd_entries: list[dict[str, Any]] = []
     for dtype, hostility, fname in TABLES:
         tbl = wcl.fetch_table(cli, code, dtype, boss_ids, hostility=hostility)
         wcl.dump_json(os.path.join(out, "tables", fname), tbl)
         rows = (tbl.get("data") or {}).get("entries") or (tbl.get("data") or {}).get("auras") or []
         if fname == "damagedone.json":
             dd_entries = rows
+        elif fname == "healing.json":
+            hd_entries = rows
         print(f"  table {fname:20s}: {len(rows)} rows")
+
+    # 3b. Healing Received by target (exposes tank/raid healing coverage gaps)
+    hr_tbl = wcl.fetch_table(cli, code, "Healing", boss_ids, view_by="Target")
+    wcl.dump_json(os.path.join(out, "tables", "healing_received.json"), hr_tbl)
+    hr_rows = (hr_tbl.get("data") or {}).get("entries") or []
+    print(f"  table healing_received.json: {len(hr_rows)} rows")
 
     # 4. Players roster merged from actors + playerDetails + DamageDone
     players = _merge_players((raw.get("masterData") or {}).get("actors") or [], pd, dd_entries)
@@ -243,10 +255,30 @@ def main() -> None:
     player_ids = [p["id"] for p in players]
     print(f"  players.json: {len(players)} active raiders")
 
-    # 5. Per-player Buffs tables (all boss pulls) — catches all WoW: Forever elixirs & raid buffs
+    # 5. Per-player Buffs, Casts, and Healer Spell tables (batched)
     pbuffs = wcl.fetch_player_buffs_batch(cli, code, boss_ids, player_ids)
     wcl.dump_json(os.path.join(out, "tables", "player_buffs.json"), pbuffs)
     print(f"  table player_buffs.json   : {len(pbuffs)} players")
+
+    pcasts = wcl.fetch_player_casts_batch(cli, code, boss_ids, player_ids)
+    wcl.dump_json(os.path.join(out, "tables", "player_casts.json"), pcasts)
+    print(f"  table player_casts.json   : {len(pcasts)} players")
+
+    healer_like_ids = sorted(
+        {
+            p["id"]
+            for p in players
+            if "healer" in (p.get("roles") or [])
+        }
+        | {
+            e["id"]
+            for e in hd_entries
+            if isinstance(e.get("id"), int) and (e.get("total") or 0) >= 25_000
+        }
+    )
+    pheal = wcl.fetch_player_healing_batch(cli, code, boss_ids, healer_like_ids)
+    wcl.dump_json(os.path.join(out, "tables", "player_healing.json"), pheal)
+    print(f"  table player_healing.json : {len(pheal)} players")
 
     # 6. Identify best pull (or last kill) per encounter and snapshot clean tables + buffs for overall best pull
     kills = [f for f in boss_fights if f.get("kill")]
@@ -267,6 +299,8 @@ def main() -> None:
         ]:
             tbl = wcl.fetch_table(cli, code, dtype, bid)
             wcl.dump_json(os.path.join(out, "tables", "best_pull", fname), tbl)
+        best_hr = wcl.fetch_table(cli, code, "Healing", bid, view_by="Target")
+        wcl.dump_json(os.path.join(out, "tables", "best_pull", "healing_received.json"), best_hr)
         best_pbuffs = wcl.fetch_player_buffs_batch(cli, code, bid, player_ids)
         wcl.dump_json(os.path.join(out, "tables", "best_pull", "player_buffs.json"), best_pbuffs)
         best_pd = wcl.fetch_player_details(cli, code, bid)
@@ -294,7 +328,7 @@ def main() -> None:
     start_date = (_iso(raw.get("startTime")) or "")[:10]
     default_label = f"{(raw.get('zone') or {}).get('name') or raw.get('title') or code} - {start_date}"
     manifest = {
-        "schema_version": 2,
+        "schema_version": 3,
         "code": code,
         "label": args.label or default_label,
         "source_url": f"https://forever.warcraftlogs.com/reports/{code}",

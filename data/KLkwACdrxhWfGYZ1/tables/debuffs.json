@@ -2,6 +2,390 @@
  "data": {
   "auras": [
    {
+    "abilityIcon": "spell_holy_removecurse.jpg",
+    "bands": [
+     {
+      "endTime": 878586,
+      "startTime": 861324
+     },
+     {
+      "endTime": 1231937,
+      "startTime": 1227918
+     },
+     {
+      "endTime": 1704047,
+      "startTime": 1666146
+     },
+     {
+      "endTime": 2022106,
+      "startTime": 1972086
+     },
+     {
+      "endTime": 2917329,
+      "startTime": 2857333
+     },
+     {
+      "endTime": 2942427,
+      "startTime": 2931632
+     },
+     {
+      "endTime": 3221305,
+      "startTime": 3171281
+     },
+     {
+      "endTime": 3793900,
+      "startTime": 3733894
+     },
+     {
+      "endTime": 3863702,
+      "startTime": 3813710
+     },
+     {
+      "endTime": 4371004,
+      "startTime": 4345535
+     },
+     {
+      "endTime": 4671304,
+      "startTime": 4621300
+     },
+     {
+      "endTime": 5217343,
+      "startTime": 5204286
+     },
+     {
+      "endTime": 5634313,
+      "startTime": 5584304
+     },
+     {
+      "endTime": 5725253,
+      "startTime": 5694873
+     },
+     {
+      "endTime": 5985041,
+      "startTime": 5971998
+     },
+     {
+      "endTime": 6449936,
+      "startTime": 6399929
+     },
+     {
+      "endTime": 7063859,
+      "startTime": 7013855
+     },
+     {
+      "endTime": 7469126,
+      "startTime": 7419116
+     },
+     {
+      "endTime": 7693964,
+      "startTime": 7667221
+     },
+     {
+      "endTime": 8604937,
+      "startTime": 8554946
+     },
+     {
+      "endTime": 9237013,
+      "startTime": 9176998
+     }
+    ],
+    "guid": 25771,
+    "name": "Forbearance",
+    "totalUptime": 808747,
+    "totalUses": 22,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_shadow_callofbone.jpg",
+    "bands": [
+     {
+      "endTime": 7695657,
+      "startTime": 7694719
+     }
+    ],
+    "guid": 1289531,
+    "name": "Blooming Rot",
+    "totalUptime": 938,
+    "totalUses": 1,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_deathknight_necroticplague.jpg",
+    "bands": [
+     {
+      "endTime": 905254,
+      "startTime": 860293
+     },
+     {
+      "endTime": 1231937,
+      "startTime": 1138905
+     },
+     {
+      "endTime": 1462514,
+      "startTime": 1432514
+     },
+     {
+      "endTime": 1477020,
+      "startTime": 1472557
+     },
+     {
+      "endTime": 1606591,
+      "startTime": 1576587
+     },
+     {
+      "endTime": 1659963,
+      "startTime": 1612953
+     },
+     {
+      "endTime": 1695158,
+      "startTime": 1665155
+     },
+     {
+      "endTime": 1928105,
+      "startTime": 1898101
+     },
+     {
+      "endTime": 2005448,
+      "startTime": 1953933
+     },
+     {
+      "endTime": 2087089,
+      "startTime": 2038090
+     },
+     {
+      "endTime": 2895371,
+      "startTime": 2865371
+     },
+     {
+      "endTime": 2961078,
+      "startTime": 2904209
+     },
+     {
+      "endTime": 3163259,
+      "startTime": 3113861
+     },
+     {
+      "endTime": 3197209,
+      "startTime": 3167258
+     },
+     {
+      "endTime": 3291527,
+      "startTime": 3250831
+     },
+     {
+      "endTime": 3320254,
+      "startTime": 3312179
+     },
+     {
+      "endTime": 3578062,
+      "startTime": 3548059
+     },
+     {
+      "endTime": 3585623,
+      "startTime": 3582105
+     },
+     {
+      "endTime": 3739870,
+      "startTime": 3709859
+     },
+     {
+      "endTime": 3778298,
+      "startTime": 3748294
+     },
+     {
+      "endTime": 3811667,
+      "startTime": 3800897
+     },
+     {
+      "endTime": 3846688,
+      "startTime": 3816687
+     },
+     {
+      "endTime": 3923961,
+      "startTime": 3854361
+     },
+     {
+      "endTime": 3976876,
+      "startTime": 3961095
+     },
+     {
+      "endTime": 4226965,
+      "startTime": 4196955
+     },
+     {
+      "endTime": 4319198,
+      "startTime": 4234561
+     },
+     {
+      "endTime": 4365362,
+      "startTime": 4335346
+     },
+     {
+      "endTime": 4629704,
+      "startTime": 4545084
+     },
+     {
+      "endTime": 4664888,
+      "startTime": 4634893
+     },
+     {
+      "endTime": 4729243,
+      "startTime": 4683467
+     },
+     {
+      "endTime": 4762063,
+      "startTime": 4732059
+     },
+     {
+      "endTime": 4816600,
+      "startTime": 4781845
+     },
+     {
+      "endTime": 5219467,
+      "startTime": 5123747
+     },
+     {
+      "endTime": 5245975,
+      "startTime": 5239611
+     },
+     {
+      "endTime": 5555550,
+      "startTime": 5525551
+     },
+     {
+      "endTime": 5678377,
+      "startTime": 5565658
+     },
+     {
+      "endTime": 5732852,
+      "startTime": 5702845
+     },
+     {
+      "endTime": 5987189,
+      "startTime": 5936971
+     },
+     {
+      "endTime": 6068914,
+      "startTime": 6023114
+     },
+     {
+      "endTime": 6106105,
+      "startTime": 6076091
+     },
+     {
+      "endTime": 6157800,
+      "startTime": 6139606
+     },
+     {
+      "endTime": 6428754,
+      "startTime": 6398754
+     },
+     {
+      "endTime": 6526438,
+      "startTime": 6468334
+     },
+     {
+      "endTime": 6987053,
+      "startTime": 6957038
+     },
+     {
+      "endTime": 7075680,
+      "startTime": 6995504
+     },
+     {
+      "endTime": 7105755,
+      "startTime": 7075741
+     },
+     {
+      "endTime": 7142454,
+      "startTime": 7112443
+     },
+     {
+      "endTime": 7167032,
+      "startTime": 7144803
+     },
+     {
+      "endTime": 7182397,
+      "startTime": 7181263
+     },
+     {
+      "endTime": 7420140,
+      "startTime": 7390127
+     },
+     {
+      "endTime": 7457735,
+      "startTime": 7427731
+     },
+     {
+      "endTime": 7527705,
+      "startTime": 7461317
+     },
+     {
+      "endTime": 7534698,
+      "startTime": 7534084
+     },
+     {
+      "endTime": 7580270,
+      "startTime": 7550261
+     },
+     {
+      "endTime": 7625148,
+      "startTime": 7585465
+     },
+     {
+      "endTime": 7670938,
+      "startTime": 7640935
+     },
+     {
+      "endTime": 8485879,
+      "startTime": 8455876
+     },
+     {
+      "endTime": 8579327,
+      "startTime": 8493541
+     },
+     {
+      "endTime": 8641276,
+      "startTime": 8595480
+     },
+     {
+      "endTime": 8693399,
+      "startTime": 8663390
+     },
+     {
+      "endTime": 8970559,
+      "startTime": 8965530
+     },
+     {
+      "endTime": 9004217,
+      "startTime": 9000294
+     },
+     {
+      "endTime": 9137394,
+      "startTime": 9107381
+     },
+     {
+      "endTime": 9241368,
+      "startTime": 9143775
+     },
+     {
+      "endTime": 9254100,
+      "startTime": 9250478
+     }
+    ],
+    "guid": 1258572,
+    "name": "Rotting Breath",
+    "stackUptime": [
+     1186700,
+     1729808,
+     631671,
+     112208
+    ],
+    "totalUptime": 2473687,
+    "totalUses": 159,
+    "type": 8
+   },
+   {
     "abilityIcon": "inv_mushroom_09.jpg",
     "bands": [
      {
@@ -465,134 +849,6 @@
     "totalUptime": 2946784,
     "totalUses": 924,
     "type": 8
-   },
-   {
-    "abilityIcon": "spell_shadow_deathpact.jpg",
-    "bands": [
-     {
-      "endTime": 884713,
-      "startTime": 855043
-     },
-     {
-      "endTime": 1172700,
-      "startTime": 1136039
-     },
-     {
-      "endTime": 1472399,
-      "startTime": 1432856
-     },
-     {
-      "endTime": 1663158,
-      "startTime": 1633161
-     },
-     {
-      "endTime": 1933591,
-      "startTime": 1903582
-     },
-     {
-      "endTime": 2939041,
-      "startTime": 2907122
-     },
-     {
-      "endTime": 3147074,
-      "startTime": 3113384
-     },
-     {
-      "endTime": 3335682,
-      "startTime": 3305649
-     },
-     {
-      "endTime": 3584455,
-      "startTime": 3554448
-     },
-     {
-      "endTime": 3775322,
-      "startTime": 3745314
-     },
-     {
-      "endTime": 3960395,
-      "startTime": 3947130
-     },
-     {
-      "endTime": 4221782,
-      "startTime": 4191787
-     },
-     {
-      "endTime": 4269454,
-      "startTime": 4239456
-     },
-     {
-      "endTime": 4584665,
-      "startTime": 4549751
-     },
-     {
-      "endTime": 5183875,
-      "startTime": 5124747
-     },
-     {
-      "endTime": 5614922,
-      "startTime": 5584917
-     },
-     {
-      "endTime": 5972306,
-      "startTime": 5938829
-     },
-     {
-      "endTime": 6457715,
-      "startTime": 6426291
-     },
-     {
-      "endTime": 7015571,
-      "startTime": 6968244
-     },
-     {
-      "endTime": 7414510,
-      "startTime": 7384502
-     },
-     {
-      "endTime": 7448953,
-      "startTime": 7418947
-     },
-     {
-      "endTime": 7633163,
-      "startTime": 7631013
-     },
-     {
-      "endTime": 8527042,
-      "startTime": 8497032
-     },
-     {
-      "endTime": 8702367,
-      "startTime": 8688768
-     },
-     {
-      "endTime": 8994061,
-      "startTime": 8964058
-     },
-     {
-      "endTime": 9166889,
-      "startTime": 9136885
-     }
-    ],
-    "guid": 12328,
-    "name": "Death Wish",
-    "totalUptime": 796850,
-    "totalUses": 37,
-    "type": 1
-   },
-   {
-    "abilityIcon": "spell_shadow_callofbone.jpg",
-    "bands": [
-     {
-      "endTime": 7695657,
-      "startTime": 7694719
-     }
-    ],
-    "guid": 1289531,
-    "name": "Blooming Rot",
-    "totalUptime": 938,
-    "totalUses": 1,
-    "type": 32
    },
    {
     "abilityIcon": "ability_warrior_bloodfrenzy.jpg",
@@ -1922,6 +2178,20 @@
     "type": 2
    },
    {
+    "abilityIcon": "spell_frost_stun.jpg",
+    "bands": [
+     {
+      "endTime": 7697124,
+      "startTime": 7697107
+     }
+    ],
+    "guid": 1604,
+    "name": "Dazed",
+    "totalUptime": 17,
+    "totalUses": 1,
+    "type": 1
+   },
+   {
     "abilityIcon": "ability_creature_disease_03.jpg",
     "bands": [
      {
@@ -2024,282 +2294,6 @@
     "type": 8
    },
    {
-    "abilityIcon": "spell_deathknight_necroticplague.jpg",
-    "bands": [
-     {
-      "endTime": 905254,
-      "startTime": 860293
-     },
-     {
-      "endTime": 1231937,
-      "startTime": 1138905
-     },
-     {
-      "endTime": 1462514,
-      "startTime": 1432514
-     },
-     {
-      "endTime": 1477020,
-      "startTime": 1472557
-     },
-     {
-      "endTime": 1606591,
-      "startTime": 1576587
-     },
-     {
-      "endTime": 1659963,
-      "startTime": 1612953
-     },
-     {
-      "endTime": 1695158,
-      "startTime": 1665155
-     },
-     {
-      "endTime": 1928105,
-      "startTime": 1898101
-     },
-     {
-      "endTime": 2005448,
-      "startTime": 1953933
-     },
-     {
-      "endTime": 2087089,
-      "startTime": 2038090
-     },
-     {
-      "endTime": 2895371,
-      "startTime": 2865371
-     },
-     {
-      "endTime": 2961078,
-      "startTime": 2904209
-     },
-     {
-      "endTime": 3163259,
-      "startTime": 3113861
-     },
-     {
-      "endTime": 3197209,
-      "startTime": 3167258
-     },
-     {
-      "endTime": 3291527,
-      "startTime": 3250831
-     },
-     {
-      "endTime": 3320254,
-      "startTime": 3312179
-     },
-     {
-      "endTime": 3578062,
-      "startTime": 3548059
-     },
-     {
-      "endTime": 3585623,
-      "startTime": 3582105
-     },
-     {
-      "endTime": 3739870,
-      "startTime": 3709859
-     },
-     {
-      "endTime": 3778298,
-      "startTime": 3748294
-     },
-     {
-      "endTime": 3811667,
-      "startTime": 3800897
-     },
-     {
-      "endTime": 3846688,
-      "startTime": 3816687
-     },
-     {
-      "endTime": 3923961,
-      "startTime": 3854361
-     },
-     {
-      "endTime": 3976876,
-      "startTime": 3961095
-     },
-     {
-      "endTime": 4226965,
-      "startTime": 4196955
-     },
-     {
-      "endTime": 4319198,
-      "startTime": 4234561
-     },
-     {
-      "endTime": 4365362,
-      "startTime": 4335346
-     },
-     {
-      "endTime": 4629704,
-      "startTime": 4545084
-     },
-     {
-      "endTime": 4664888,
-      "startTime": 4634893
-     },
-     {
-      "endTime": 4729243,
-      "startTime": 4683467
-     },
-     {
-      "endTime": 4762063,
-      "startTime": 4732059
-     },
-     {
-      "endTime": 4816600,
-      "startTime": 4781845
-     },
-     {
-      "endTime": 5219467,
-      "startTime": 5123747
-     },
-     {
-      "endTime": 5245975,
-      "startTime": 5239611
-     },
-     {
-      "endTime": 5555550,
-      "startTime": 5525551
-     },
-     {
-      "endTime": 5678377,
-      "startTime": 5565658
-     },
-     {
-      "endTime": 5732852,
-      "startTime": 5702845
-     },
-     {
-      "endTime": 5987189,
-      "startTime": 5936971
-     },
-     {
-      "endTime": 6068914,
-      "startTime": 6023114
-     },
-     {
-      "endTime": 6106105,
-      "startTime": 6076091
-     },
-     {
-      "endTime": 6157800,
-      "startTime": 6139606
-     },
-     {
-      "endTime": 6428754,
-      "startTime": 6398754
-     },
-     {
-      "endTime": 6526438,
-      "startTime": 6468334
-     },
-     {
-      "endTime": 6987053,
-      "startTime": 6957038
-     },
-     {
-      "endTime": 7075680,
-      "startTime": 6995504
-     },
-     {
-      "endTime": 7105755,
-      "startTime": 7075741
-     },
-     {
-      "endTime": 7142454,
-      "startTime": 7112443
-     },
-     {
-      "endTime": 7167032,
-      "startTime": 7144803
-     },
-     {
-      "endTime": 7182397,
-      "startTime": 7181263
-     },
-     {
-      "endTime": 7420140,
-      "startTime": 7390127
-     },
-     {
-      "endTime": 7457735,
-      "startTime": 7427731
-     },
-     {
-      "endTime": 7527705,
-      "startTime": 7461317
-     },
-     {
-      "endTime": 7534698,
-      "startTime": 7534084
-     },
-     {
-      "endTime": 7580270,
-      "startTime": 7550261
-     },
-     {
-      "endTime": 7625148,
-      "startTime": 7585465
-     },
-     {
-      "endTime": 7670938,
-      "startTime": 7640935
-     },
-     {
-      "endTime": 8485879,
-      "startTime": 8455876
-     },
-     {
-      "endTime": 8579327,
-      "startTime": 8493541
-     },
-     {
-      "endTime": 8641276,
-      "startTime": 8595480
-     },
-     {
-      "endTime": 8693399,
-      "startTime": 8663390
-     },
-     {
-      "endTime": 8970559,
-      "startTime": 8965530
-     },
-     {
-      "endTime": 9004217,
-      "startTime": 9000294
-     },
-     {
-      "endTime": 9137394,
-      "startTime": 9107381
-     },
-     {
-      "endTime": 9241368,
-      "startTime": 9143775
-     },
-     {
-      "endTime": 9254100,
-      "startTime": 9250478
-     }
-    ],
-    "guid": 1258572,
-    "name": "Rotting Breath",
-    "stackUptime": [
-     1186700,
-     1729808,
-     631671,
-     112208
-    ],
-    "totalUptime": 2473687,
-    "totalUses": 159,
-    "type": 8
-   },
-   {
     "abilityIcon": "inv_misc_bandage_08.jpg",
     "bands": [
      {
@@ -2350,112 +2344,118 @@
     "type": 1
    },
    {
-    "abilityIcon": "spell_frost_stun.jpg",
+    "abilityIcon": "spell_shadow_deathpact.jpg",
     "bands": [
      {
-      "endTime": 7697124,
-      "startTime": 7697107
+      "endTime": 884713,
+      "startTime": 855043
+     },
+     {
+      "endTime": 1172700,
+      "startTime": 1136039
+     },
+     {
+      "endTime": 1472399,
+      "startTime": 1432856
+     },
+     {
+      "endTime": 1663158,
+      "startTime": 1633161
+     },
+     {
+      "endTime": 1933591,
+      "startTime": 1903582
+     },
+     {
+      "endTime": 2939041,
+      "startTime": 2907122
+     },
+     {
+      "endTime": 3147074,
+      "startTime": 3113384
+     },
+     {
+      "endTime": 3335682,
+      "startTime": 3305649
+     },
+     {
+      "endTime": 3584455,
+      "startTime": 3554448
+     },
+     {
+      "endTime": 3775322,
+      "startTime": 3745314
+     },
+     {
+      "endTime": 3960395,
+      "startTime": 3947130
+     },
+     {
+      "endTime": 4221782,
+      "startTime": 4191787
+     },
+     {
+      "endTime": 4269454,
+      "startTime": 4239456
+     },
+     {
+      "endTime": 4584665,
+      "startTime": 4549751
+     },
+     {
+      "endTime": 5183875,
+      "startTime": 5124747
+     },
+     {
+      "endTime": 5614922,
+      "startTime": 5584917
+     },
+     {
+      "endTime": 5972306,
+      "startTime": 5938829
+     },
+     {
+      "endTime": 6457715,
+      "startTime": 6426291
+     },
+     {
+      "endTime": 7015571,
+      "startTime": 6968244
+     },
+     {
+      "endTime": 7414510,
+      "startTime": 7384502
+     },
+     {
+      "endTime": 7448953,
+      "startTime": 7418947
+     },
+     {
+      "endTime": 7633163,
+      "startTime": 7631013
+     },
+     {
+      "endTime": 8527042,
+      "startTime": 8497032
+     },
+     {
+      "endTime": 8702367,
+      "startTime": 8688768
+     },
+     {
+      "endTime": 8994061,
+      "startTime": 8964058
+     },
+     {
+      "endTime": 9166889,
+      "startTime": 9136885
      }
     ],
-    "guid": 1604,
-    "name": "Dazed",
-    "totalUptime": 17,
-    "totalUses": 1,
+    "guid": 12328,
+    "name": "Death Wish",
+    "totalUptime": 796850,
+    "totalUses": 37,
     "type": 1
-   },
-   {
-    "abilityIcon": "spell_holy_removecurse.jpg",
-    "bands": [
-     {
-      "endTime": 878586,
-      "startTime": 861324
-     },
-     {
-      "endTime": 1231937,
-      "startTime": 1227918
-     },
-     {
-      "endTime": 1704047,
-      "startTime": 1666146
-     },
-     {
-      "endTime": 2022106,
-      "startTime": 1972086
-     },
-     {
-      "endTime": 2917329,
-      "startTime": 2857333
-     },
-     {
-      "endTime": 2942427,
-      "startTime": 2931632
-     },
-     {
-      "endTime": 3221305,
-      "startTime": 3171281
-     },
-     {
-      "endTime": 3793900,
-      "startTime": 3733894
-     },
-     {
-      "endTime": 3863702,
-      "startTime": 3813710
-     },
-     {
-      "endTime": 4371004,
-      "startTime": 4345535
-     },
-     {
-      "endTime": 4671304,
-      "startTime": 4621300
-     },
-     {
-      "endTime": 5217343,
-      "startTime": 5204286
-     },
-     {
-      "endTime": 5634313,
-      "startTime": 5584304
-     },
-     {
-      "endTime": 5725253,
-      "startTime": 5694873
-     },
-     {
-      "endTime": 5985041,
-      "startTime": 5971998
-     },
-     {
-      "endTime": 6449936,
-      "startTime": 6399929
-     },
-     {
-      "endTime": 7063859,
-      "startTime": 7013855
-     },
-     {
-      "endTime": 7469126,
-      "startTime": 7419116
-     },
-     {
-      "endTime": 7693964,
-      "startTime": 7667221
-     },
-     {
-      "endTime": 8604937,
-      "startTime": 8554946
-     },
-     {
-      "endTime": 9237013,
-      "startTime": 9176998
-     }
-    ],
-    "guid": 25771,
-    "name": "Forbearance",
-    "totalUptime": 808747,
-    "totalUses": 22,
-    "type": 2
    }
   ],
   "endTime": 9623955,

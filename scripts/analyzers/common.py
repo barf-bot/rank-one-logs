@@ -161,12 +161,16 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
         "enemy_debuffs": (load_json(os.path.join(tables_dir, "enemy_debuffs.json"), {}).get("data") or {}).get("auras", []),
         "interrupts": (load_json(os.path.join(tables_dir, "interrupts.json"), {}).get("data") or {}).get("entries", []),
         "dispels": (load_json(os.path.join(tables_dir, "dispels.json"), {}).get("data") or {}).get("entries", []),
+        "healing_received": (load_json(os.path.join(tables_dir, "healing_received.json"), {}).get("data") or {}).get("entries", []),
         "player_buffs": load_json(os.path.join(tables_dir, "player_buffs.json"), {}),
+        "player_casts": load_json(os.path.join(tables_dir, "player_casts.json"), {}),
+        "player_healing": load_json(os.path.join(tables_dir, "player_healing.json"), {}),
     }
 
     best_pull = {
         "damagedone": (load_json(os.path.join(best_dir, "damagedone.json"), {}).get("data") or {}).get("entries", []),
         "healing": (load_json(os.path.join(best_dir, "healing.json"), {}).get("data") or {}).get("entries", []),
+        "healing_received": (load_json(os.path.join(best_dir, "healing_received.json"), {}).get("data") or {}).get("entries", []),
         "damagetaken": (load_json(os.path.join(best_dir, "damagetaken.json"), {}).get("data") or {}).get("entries", []),
         "deaths": (load_json(os.path.join(best_dir, "deaths.json"), {}).get("data") or {}).get("entries", []),
         "player_buffs": load_json(os.path.join(best_dir, "player_buffs.json"), {}),
@@ -269,6 +273,7 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
         "ref_consumes": load_json(os.path.join(ref_dir, "consumes.json"), {}),
         "ref_enchants": load_json(os.path.join(ref_dir, "enchants.json"), {}),
         "ref_raid_debuffs": load_json(os.path.join(ref_dir, "raid_debuffs.json"), {}),
+        "ref_cooldowns": load_json(os.path.join(ref_dir, "cooldowns.json"), {}),
     }
 
 

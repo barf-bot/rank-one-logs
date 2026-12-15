@@ -23,6 +23,32 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     hd_all = {e["id"]: e for e in bundle["tables"]["healing"] if "id" in e}
     dd_best = {e["id"]: e for e in bundle["best_pull"]["damagedone"] if "id" in e}
     hd_best = {e["id"]: e for e in bundle["best_pull"]["healing"] if "id" in e}
+    pcasts = bundle["tables"].get("player_casts") or {}
+    total_boss_min = total_boss_ms / 60_000.0
+
+    # Estimate each player's alive time across boss pulls so we can separate
+    # "low active% because they died early" from "low active% while alive (idle)".
+    alive_ms_by_pid: dict[int, int] = {p["id"]: 0 for p in bundle["players"]}
+    first_death_by_fight_pid: dict[tuple[int, int], int] = {}
+    for ev in bundle["events"].get("deaths") or []:
+        fid = ev.get("fight")
+        tid = ev.get("targetID")
+        ts = int(ev.get("timestamp") or 0)
+        if fid in bundle["boss_fights_by_id"] and tid in players_by_id:
+            k = (fid, tid)
+            if k not in first_death_by_fight_pid or ts < first_death_by_fight_pid[k]:
+                first_death_by_fight_pid[k] = ts
+    for f in bundle["boss_fights"]:
+        fid = f["id"]
+        fs = int(f.get("startTime") or 0)
+        fe = int(f.get("endTime") or 0)
+        fdur = max(0, fe - fs)
+        for pid in alive_ms_by_pid:
+            dts = first_death_by_fight_pid.get((fid, pid))
+            if dts is not None and fs <= dts <= fe:
+                alive_ms_by_pid[pid] += max(0, dts - fs)
+            else:
+                alive_ms_by_pid[pid] += fdur
 
     dispels_by_player: collections.Counter = collections.Counter()
     for ev in bundle["events"]["dispels"]:
@@ -49,6 +75,11 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         all_active_ms = da.get("activeTime") or 0
         all_dps_active = (all_dmg / all_active_ms * 1000.0) if all_active_ms > 0 else 0.0
         active_pct = min(100.0, all_active_ms / total_boss_ms * 100.0)
+        alive_ms = max(1, alive_ms_by_pid.get(pid, total_boss_ms))
+        alive_pct = min(100.0, alive_ms / total_boss_ms * 100.0)
+        active_while_alive_pct = min(100.0, all_active_ms / alive_ms * 100.0)
+        pc = pcasts.get(str(pid)) or []
+        cpm = round(sum(int(x.get("total") or 0) for x in pc) / total_boss_min, 1) if (pc and total_boss_min > 0) else None
 
         best_dmg = db.get("total", 0)
         best_dps = best_dmg / best_dur_ms * 1000.0 if best_fight else 0.0
@@ -112,7 +143,9 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         else:
             bench_pct = (best_dps / bench_top50 * 100.0) if (bench_top50 and best_dps > 0) else None
             # Detect hybrid DPS who healed/dispelled on the best pull (e.g. Shadow Priest swapping to Holy/dispel duty)
-            healed_best = best_hps > best_dps * 2 and best_hps > 100
+            healed_best = (best_hps > best_dps * 2 and best_hps > 60) or (
+                dispels_by_player[pid] >= 80 and best_hps > best_dps * 2
+            )
             dps_rows.append(
                 {
                     "id": pid,
@@ -126,6 +159,9 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                     "total_dmg": all_dmg,
                     "boss_pct": round(boss_pct, 1),
                     "active_pct": round(active_pct, 1),
+                    "alive_pct": round(alive_pct, 1),
+                    "active_while_alive_pct": round(active_while_alive_pct, 1),
+                    "cpm": cpm,
                     "dispels": dispels_by_player[pid],
                     "best_hps": round(best_hps, 1),
                     "healed_best_pull": healed_best,
@@ -152,7 +188,10 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         elif median_best_dps > 0 and r["best_dps"] < median_best_dps * 0.72:
             r["flags"].append(f"below 72% of raid DPS median ({median_best_dps:.0f})")
         if r["active_pct"] < 75.0:
-            r["flags"].append(f"low uptime ({r['active_pct']:.0f}%)")
+            if r["alive_pct"] < 78.0 and r["active_while_alive_pct"] >= 82.0:
+                r["flags"].append(f"died early ({r['alive_pct']:.0f}% alive; {r['active_while_alive_pct']:.0f}% active while alive)")
+            else:
+                r["flags"].append(f"low uptime ({r['active_pct']:.0f}% total, {r['active_while_alive_pct']:.0f}% while alive)")
         if r["ilvl"] and r["ilvl"] < 55:
             r["flags"].append(f"low gear (ilvl {r['ilvl']})")
 
@@ -218,14 +257,15 @@ def render_markdown(res: dict[str, Any]) -> str:
         )
 
     lines.append(f"### DPS (sorted by Best Pull #{bf} DPS)\n")
-    lines.append("| Player | Spec | iLvl | Best DPS | Avg DPS | Active% | vs Top-50 Forever | Flags |")
-    lines.append("|---|---|---:|---:|---:|---:|---:|---|")
+    lines.append("| Player | Spec | iLvl | Best DPS | Avg DPS | Active% (Alive%) | CPM | vs Top-50 Forever | Flags |")
+    lines.append("|---|---|---:|---:|---:|---:|---:|---:|---|")
     for r in res["dps"]:
         bstr = f"{r['bench_pct']:.0f}% ({r['bench_top50']:.0f})" if r["bench_pct"] is not None else "-"
+        cpm_s = f"{r['cpm']:.1f}" if r.get("cpm") is not None else "-"
         flags = "; ".join(r["flags"]) or "-"
         lines.append(
             f"| {r['name']} | {r['spec']} | {r['ilvl'] or '-'} | {r['best_dps']:.0f} | "
-            f"{r['overall_dps']:.0f} | {r['active_pct']:.0f}% | {bstr} | {flags} |"
+            f"{r['overall_dps']:.0f} | {r['active_pct']:.0f}% ({r['alive_pct']:.0f}%) | {cpm_s} | {bstr} | {flags} |"
         )
 
     if res["tanks"]:

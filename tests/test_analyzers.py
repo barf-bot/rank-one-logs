@@ -27,7 +27,7 @@ def _build_fixture(tmpdir: str) -> str:
     _write(
         os.path.join(base, "manifest.json"),
         {
-            "schema_version": 2,
+            "schema_version": 3,
             "code": code,
             "label": "Hyjal Summit - Test",
             "source_url": f"https://forever.warcraftlogs.com/reports/{code}",
@@ -124,6 +124,47 @@ def _build_fixture(tmpdir: str) -> str:
     ]}})
     _write(os.path.join(base, "tables", "best_pull", "healing.json"), {"data": {"entries": [
         {"id": 4, "name": "Healy", "total": 150000, "overheal": 30000, "activeTime": 290000},
+    ]}})
+    _write(os.path.join(base, "tables", "healing_received.json"), {"data": {"entries": [
+        {"id": 1, "name": "Tanky", "total": 130000, "overheal": 20000, "sources": [{"name": "Healy", "total": 130000}]},
+        {"id": 2, "name": "Slacker", "total": 50000, "overheal": 10000, "sources": [{"name": "Healy", "total": 50000}]},
+    ]}})
+    _write(os.path.join(base, "tables", "player_healing.json"), {
+        "4": [
+            {"guid": 10965, "name": "Greater Heal", "total": 140000, "overheal": 20000, "hitCount": 80, "critCount": 10, "uses": 80},
+            {"guid": 10929, "name": "Renew", "total": 60000, "overheal": 30000, "hitCount": 200, "critCount": 0, "uses": 50},
+        ],
+    })
+    _write(os.path.join(base, "tables", "player_casts.json"), {
+        "1": [{"guid": 20748, "name": "Rebirth", "total": 2}, {"guid": 22812, "name": "Barkskin", "total": 4}],
+        "2": [{"guid": 11958, "name": "Ice Block", "total": 1}],
+        "3": [{"guid": 1856, "name": "Vanish", "total": 3}],
+        "4": [{"guid": 10965, "name": "Greater Heal", "total": 80}, {"guid": 17531, "name": "Restore Mana", "total": 4}],
+    })
+    _write(os.path.join(base, "tables", "deaths.json"), {"data": {"entries": [
+        {
+            "fight": 1, "id": 2, "name": "Slacker", "timestamp": 40000, "deathWindow": 4500, "overkill": 400,
+            "killingBlow": {"guid": 1315458, "name": "Spore Explosion"},
+            "damage": {"total": 6000, "abilities": [{"guid": 1315458, "name": "Spore Explosion", "total": 6000}]},
+            "healing": {"total": 500, "sources": [{"name": "Healy", "total": 500}], "abilities": []},
+            "events": [{"type": "damage", "hitType": 1, "ability": {"name": "Spore Explosion"}, "amount": 6000}],
+        },
+        {
+            "fight": 2, "id": 2, "name": "Slacker", "timestamp": 250000, "deathWindow": 5000, "overkill": 200,
+            "killingBlow": {"guid": 1258971, "name": "Mycosis"},
+            "damage": {"total": 5000, "abilities": [{"guid": 1258971, "name": "Mycosis", "total": 5000}]},
+            "healing": {"total": 0, "sources": [], "abilities": []},
+            "events": [{"type": "damage", "hitType": 1, "ability": {"name": "Mycosis"}, "amount": 5000}],
+        },
+        {
+            "fight": 2, "id": 1, "name": "Tanky", "timestamp": 260000, "deathWindow": 4000, "overkill": 500,
+            "killingBlow": {"guid": 1, "name": "Melee"},
+            "damage": {"total": 10000, "abilities": [{"guid": 1, "name": "Melee", "total": 10000}]},
+            "healing": {"total": 1000, "sources": [{"name": "Healy", "total": 1000}], "abilities": []},
+            "events": [
+                {"type": "damage", "hitType": 2, "ability": {"name": "Melee"}, "amount": 5000, "mitigated": 5000, "unmitigatedAmount": 10000},
+            ],
+        },
     ]}})
     _write(os.path.join(base, "tables", "damagetaken.json"), {"data": {"entries": [
         {"id": 1, "name": "Tanky", "total": 200000, "abilities": [
@@ -251,13 +292,47 @@ class TestAnalyzers(unittest.TestCase):
             self.assertEqual(out["mechanics"]["dispel"]["good_window_count"], 1)
             self.assertEqual(out["mechanics"]["penalty_debuff"]["by_player"][0]["max_stacks"], 4)
 
-            # 6. Renderers produce non-empty valid output
+            # 6. Deaths autopsies: Pull #1 Slacker = avoidable, Pull #2 Slacker = starved (0 heals), both close calls (<1k OK)
+            self.assertEqual(out["deaths"]["category_counts"].get("avoidable"), 1)
+            self.assertEqual(out["deaths"]["category_counts"].get("starved"), 2)
+            self.assertEqual(out["deaths"]["zero_heal_slow_count"], 1)
+            self.assertEqual(out["deaths"]["close_call_count"], 3)
+
+            # 7. Healing & Tank Survivability: Tanky 65% coverage (<75% UNDER-HEALED!) + 1 melee crit + 50% mitigation
+            tank_cov = {t["name"]: t for t in out["healing"]["tank_coverage"]}
+            self.assertAlmostEqual(tank_cov["Tanky"]["coverage_pct"], 65.0)
+            self.assertAlmostEqual(tank_cov["Tanky"]["melee_mit_pct"], 50.0)
+            self.assertEqual(tank_cov["Tanky"]["melee_crits"], 1)
+            self.assertTrue(any("UNDER-HEALED" in f for f in tank_cov["Tanky"]["flags"]))
+            self.assertTrue(any("MELEE CRITS" in f for f in tank_cov["Tanky"]["flags"]))
+            healy_row = next(h for h in out["healing"]["healers"] if h["name"] == "Healy")
+            self.assertEqual(healy_row["triage_attempts"], 2)
+            self.assertEqual(healy_row["triage_healing"], 1500)
+
+            # 8. Wipes kill-gap math & pacing
+            self.assertIsNotNone(out["wipes"]["kill_gap"])
+            self.assertGreater(out["wipes"]["kill_gap"]["est_remaining_hp"], 0)
+            self.assertIsNotNone(out["wipes"]["pacing"])
+            self.assertEqual(out["wipes"]["pacing"]["avg_gap_s"], 100)
+
+            # 9. Utility: cooldowns & MVPs populated
+            cd_map = {c["name"]: c for c in out["utility"]["cooldowns"]}
+            self.assertEqual(cd_map["Rebirth"]["total_casts"], 2)
+            self.assertEqual(cd_map["Ice Block"]["total_casts"], 1)
+            self.assertTrue(len(out["utility"]["awards"]) >= 2)
+
+            # 10. Renderers produce non-empty valid output across all 8 sections
             md = analyze.render_full_markdown(out)
             disc = analyze.render_discord_summary(out)
             card = analyze.render_player_card(out, "slack")
+            tank_card = analyze.render_player_card(out, "tank")
             self.assertIn("Executive Action Plan", md)
+            self.assertIn("Forensic Death Autopsies", md)
+            self.assertIn("Healing, Triage & Tank Survivability", md)
+            self.assertIn("Raid Buffs, Cooldowns & Raid MVPs", md)
             self.assertIn("Slacker", disc)
             self.assertIn("Green Robe", card)
+            self.assertIn("Tank Survivability", tank_card)
 
 
 if __name__ == "__main__":
