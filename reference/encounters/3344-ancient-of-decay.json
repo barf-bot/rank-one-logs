@@ -41,5 +41,10 @@
     "name": "Spore-Scarred",
     "id": 1258753,
     "explanation": "Stacking Nature damage taken debuff from stepping on mushroom patches left on the floor. High applications indicate poor floor awareness or mushrooms dropped in raid movement lanes."
-  }
+  },
+  "analysis_notes": [
+    "Do NOT treat faster Mycosis dispels as always better: instant dispels (<2s) drop permanent mushroom puddles inside the raid before the player can run out, while slow dispels (>8s) cause lethal ticks.",
+    "Tanks (including off-tanks) taking Rotting Breath is expected; only flag tank over-stacks (>2 stacks) or non-tanks getting hit by the frontal cone.",
+    "Floor space is the soft enrage: long pulls (well past the ~3.5 min Forever median kill) fill the room with mushrooms, so DPS uptime, enchants, and consumes directly buy survivability."
+  ]
 }

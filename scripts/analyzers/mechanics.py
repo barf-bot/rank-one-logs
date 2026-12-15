@@ -226,6 +226,7 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     return {
         "encounter_name": cfg["name"] if cfg else None,
         "has_config": bool(cfg),
+        "analysis_notes": (cfg or {}).get("analysis_notes", []),
         "avoidable": avoidable_sections,
         "tank_swap": tank_swap_out,
         "dispel": dispel_out,
@@ -235,6 +236,11 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
 
 def render_markdown(res: dict[str, Any]) -> str:
     lines = ["## 5. Avoidable Damage & Boss Mechanics\n"]
+    if res.get("analysis_notes"):
+        lines.append("**Encounter-specific interpretation notes:**")
+        for note in res["analysis_notes"]:
+            lines.append(f"- {note}")
+        lines.append("")
     for sec in res["avoidable"]:
         lines.append(
             f"### {sec['ability']} (applies to: {sec['applies_to']} · raid total: {fmt_num(sec['total_raid_dmg'])})\n"

@@ -13,10 +13,10 @@ This repo archives **Rank One** guild Warcraft Logs reports (`forever.warcraftlo
 - **Forever uses WCL's `vanilla` host.** `forever.warcraftlogs.com` reports are served by `vanilla.warcraftlogs.com/api/v2/client` under `reportData { report(code: $code) { ... } }`. `scripts/wcl.py` maps `site="forever"` -> `vanilla.warcraftlogs.com`.
 - **Keep tables uncompacted in `data/<code>/tables/`.** Never pass report tables through `wcl_tool.compact_table()` before saving: compacting strips per-ability breakdowns (`abilities`, `targets`, `gear`), which breaks avoidable damage and gear audits.
 - **Do not judge consumes from `CombatantInfo` alone.** Classic/Forever `CombatantInfo` omits several custom elixirs and raid buffs (e.g. *Greater Cleric's Elixir*, *Greater Mageblood Elixir*, *Arcane Elixir*). Always combine `tables/player_buffs.json` + `events/combatant_info.json` + `events/consumable_casts.json`.
-- **Encounter nuance matters.**
+- **Encounter nuance lives in `reference/encounters/`, not in the skill.**
   - Separate first-3-deaths (wipe triggers) from post-wipe deaths.
-  - Never penalize tanks for tank-only mechanics (`Rotting Breath` hits).
-  - On *Ancient of Decay* (`3344`), instant `<2s` dispels of `Mycosis` can drop mushroom puddles inside the raid; do not treat "faster dispel = always better".
+  - Never penalize tanks for tank-only mechanics.
+  - Keep `skills/rank-one-raid-analysis/SKILL.md` boss-agnostic; put per-boss spell IDs, thresholds, and `analysis_notes` in `reference/encounters/<encounter_id>-<slug>.json` so `analyze.py` surfaces only the active boss's rules.
 - **Run tests before committing code changes:**
   ```bash
   python3 -m pytest -c tests/pytest.ini tests

@@ -174,6 +174,11 @@ Standard enchants = Chest, Wrist, Hands, Feet, Back, Main Hand (cheap/mandatory)
 
 ## 5. Avoidable Damage & Boss Mechanics
 
+**Encounter-specific interpretation notes:**
+- Do NOT treat faster Mycosis dispels as always better: instant dispels (<2s) drop permanent mushroom puddles inside the raid before the player can run out, while slow dispels (>8s) cause lethal ticks.
+- Tanks (including off-tanks) taking Rotting Breath is expected; only flag tank over-stacks (>2 stacks) or non-tanks getting hit by the frontal cone.
+- Floor space is the soft enrage: long pulls (well past the ~3.5 min Forever median kill) fill the room with mushrooms, so DPS uptime, enchants, and consumes directly buy survivability.
+
 ### Spore Explosion (applies to: all · raid total: 749,126)
 
 > 5-second cast AoE burst from floor mushrooms spawned during Putrefaction. 100% avoidable by moving out before detonation.

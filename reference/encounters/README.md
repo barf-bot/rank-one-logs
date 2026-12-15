@@ -5,8 +5,9 @@ Each file `<encounter_id>-<slug>.json` describes boss-specific mechanics for
 
 - **Avoidable damage** (`applies_to`: `"all"` or `"non_tanks"`)
 - **Tank-swap debuffs** (`max_safe_stacks`)
-- **Dispel mechanics** (including whether instant dispels are dangerous, like Ancient of Decay's Mycosis)
-- **Stacking penalty debuffs** (like Spore-Scarred)
+- **Dispel mechanics** (including safe timing windows, e.g. when instant dispels are dangerous)
+- **Stacking penalty debuffs** (e.g. floor/stacking mistakes)
+- **Boss-specific `analysis_notes`** (printed right into the report so `barf-bot` gets per-boss context on demand without bloating its skill file)
 
 When analyzing a boss without a config file here, `mechanics.py` falls back to
 generic avoidable-damage heuristics (flagging top non-melee damage taken abilities
