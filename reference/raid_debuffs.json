@@ -1,0 +1,62 @@
+{
+  "notes": "Key raid debuffs that should be maintained on raid bosses in WoW: Forever (20-man).",
+  "debuffs": [
+    {
+      "name": "Sunder Armor",
+      "ids": [11597, 7386, 8380, 11596],
+      "required_classes": ["Warrior"],
+      "target_uptime_pct": 85,
+      "impact": "Major armor shred (~2250 armor) for all physical DPS"
+    },
+    {
+      "name": "Faerie Fire",
+      "ids": [9907, 17392, 770, 16857],
+      "required_classes": ["Druid"],
+      "target_uptime_pct": 85,
+      "impact": "Armor shred (-505 armor) for all physical DPS"
+    },
+    {
+      "name": "Demoralizing Shout",
+      "ids": [11556, 6190, 11554, 11555],
+      "required_classes": ["Warrior"],
+      "target_uptime_pct": 80,
+      "impact": "Reduces boss melee attack power on tanks"
+    },
+    {
+      "name": "Curse of Recklessness",
+      "ids": [11717, 704, 7658, 7659],
+      "required_classes": ["Warlock"],
+      "target_uptime_pct": 80,
+      "impact": "Major armor shred (-640 armor) for physical DPS (or Curse of Elements/Shadow depending on comp)"
+    },
+    {
+      "name": "Curse of the Elements",
+      "ids": [1311680, 11722, 1490],
+      "required_classes": ["Warlock"],
+      "target_uptime_pct": 80,
+      "optional_if_other_curse": true,
+      "impact": "Boosts Fire/Frost/Nature/Arcane caster DPS"
+    },
+    {
+      "name": "Judgement of Wisdom",
+      "ids": [20355, 20186],
+      "required_classes": ["Paladin"],
+      "target_uptime_pct": 85,
+      "impact": "Mana sustain for healers and casters"
+    },
+    {
+      "name": "Judgement of the Crusader",
+      "ids": [20303, 21183],
+      "required_classes": ["Paladin"],
+      "target_uptime_pct": 80,
+      "impact": "Holy damage / Paladin raid buff"
+    },
+    {
+      "name": "Hunter's Mark",
+      "ids": [14325, 1130, 14323, 14324],
+      "required_classes": ["Hunter"],
+      "target_uptime_pct": 85,
+      "impact": "Boosts ranged attack power for all Hunters"
+    }
+  ]
+}

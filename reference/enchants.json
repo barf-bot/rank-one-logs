@@ -1,0 +1,74 @@
+{
+  "notes": "WoW Classic / WoW: Forever equipment slot numbering from WCL playerDetails/CombatantInfo.",
+  "slots": {
+    "0":  {"name": "Head",      "enchant_tier": "rep",      "enchantable": true},
+    "1":  {"name": "Neck",      "enchant_tier": "none",     "enchantable": false},
+    "2":  {"name": "Shoulder",  "enchant_tier": "rep",      "enchantable": true},
+    "3":  {"name": "Shirt",     "enchant_tier": "none",     "enchantable": false},
+    "4":  {"name": "Chest",     "enchant_tier": "standard", "enchantable": true},
+    "5":  {"name": "Waist",     "enchant_tier": "none",     "enchantable": false},
+    "6":  {"name": "Legs",      "enchant_tier": "rep",      "enchantable": true},
+    "7":  {"name": "Feet",      "enchant_tier": "standard", "enchantable": true},
+    "8":  {"name": "Wrist",     "enchant_tier": "standard", "enchantable": true},
+    "9":  {"name": "Hands",     "enchant_tier": "standard", "enchantable": true},
+    "10": {"name": "Finger 1",  "enchant_tier": "none",     "enchantable": false},
+    "11": {"name": "Finger 2",  "enchant_tier": "none",     "enchantable": false},
+    "12": {"name": "Trinket 1", "enchant_tier": "none",     "enchantable": false},
+    "13": {"name": "Trinket 2", "enchant_tier": "none",     "enchantable": false},
+    "14": {"name": "Back",      "enchant_tier": "standard", "enchantable": true},
+    "15": {"name": "Main Hand", "enchant_tier": "standard", "enchantable": true},
+    "16": {"name": "Off Hand",  "enchant_tier": "optional", "enchantable": false},
+    "17": {"name": "Ranged",    "enchant_tier": "optional", "enchantable": false},
+    "18": {"name": "Tabard",    "enchant_tier": "none",     "enchantable": false}
+  },
+  "quality_names": {
+    "1": "Common",
+    "2": "Uncommon (Green)",
+    "3": "Rare (Blue)",
+    "4": "Epic (Purple)",
+    "5": "Legendary"
+  },
+  "min_expected_ilvl": 55,
+  "recommended_standard_enchants": {
+    "tank": {
+      "Chest": "+100 HP / +4 All Stats",
+      "Wrist": "+9 Stamina / +9 Strength",
+      "Hands": "+7 Agility / +15 Agility / Threat",
+      "Feet": "+7 Stamina / Minor Speed",
+      "Back": "+70 Armor / +3 Agility / Dodge",
+      "Main Hand": "Crusader / +15 Agility / Spellpower (Paladin)"
+    },
+    "melee_dps": {
+      "Chest": "+4 All Stats / +3 All Stats",
+      "Wrist": "+9 Strength",
+      "Hands": "+7/+15 Agility / +7 Strength / +1% Haste",
+      "Feet": "+7 Agility / Minor Speed",
+      "Back": "+3 Agility / +5 All Res",
+      "Main Hand": "Crusader / +15 Agility / +5 Weapon Damage"
+    },
+    "ranged_physical": {
+      "Chest": "+4 All Stats / +3 All Stats",
+      "Wrist": "+9 Stamina / +9 Intellect",
+      "Hands": "+7/+15 Agility",
+      "Feet": "+7 Agility / Minor Speed",
+      "Back": "+3 Agility",
+      "Main Hand": "+15 Agility / +25 Agility (2H)"
+    },
+    "caster_dps": {
+      "Chest": "+4 All Stats / +100 Mana",
+      "Wrist": "+7 Intellect / +9 Stamina / +4 MP5",
+      "Hands": "Spellpower / +7 Stamina",
+      "Feet": "Minor Speed / +7 Stamina",
+      "Back": "+5 All Res / Subtlety",
+      "Main Hand": "+30 Spell Power / +22 Intellect"
+    },
+    "healer": {
+      "Chest": "+4 All Stats / +100 Mana",
+      "Wrist": "+24 Healing / +4 MP5 / +7 Intellect",
+      "Hands": "+30 Healing / Minor",
+      "Feet": "Minor Speed / +5 Spirit",
+      "Back": "+5 All Res / Subtlety",
+      "Main Hand": "+55 Healing / +22 Intellect / +20 Spirit"
+    }
+  }
+}

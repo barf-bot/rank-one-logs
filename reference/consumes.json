@@ -1,0 +1,188 @@
+{
+  "notes": "WoW: Forever (Classic+) consumables taxonomy. Used by scripts/analyzers/consumes.py and scripts/fetch_report.py. Add new Forever flasks/elixirs/potions here as they appear in masterData.abilities.",
+  "excluded_buff_names": [
+    "Well Fed XP Boost"
+  ],
+  "categories": {
+    "flask": {
+      "label": "Flask",
+      "ids": [17626, 17627, 17628, 17629, 1293740, 1293741, 1293742],
+      "name_exact": [
+        "Flask of the Titans",
+        "Distilled Wisdom",
+        "Supreme Power",
+        "Flask of Chromatic Resistance",
+        "Flask of Natural Aggression",
+        "Flask of Natural Accuracy",
+        "Flask of Natural Precision"
+      ],
+      "name_contains": ["Flask of "]
+    },
+    "elixir_physical": {
+      "label": "Physical Elixir",
+      "ids": [17538, 11405, 11334, 17038, 16323, 16329, 10669, 1250984, 1250985, 1250986, 1250918, 12179, 12174],
+      "name_exact": [
+        "Elixir of the Mongoose",
+        "Greater Strength",
+        "Greater Agility",
+        "Winterfall Firewater",
+        "Juju Power",
+        "Juju Might",
+        "Strike of the Scorpok",
+        "Elixir of Strength",
+        "Elixir of Ferocity",
+        "Elixir of the Grizzly",
+        "Elixir of Cunning",
+        "Strength",
+        "Agility"
+      ],
+      "name_contains": ["Elixir of the Mongoose", "Elixir of Giants", "Elixir of Ferocity", "Elixir of the Grizzly", "Elixir of Cunning", "Winterfall Firewater", "Juju Power", "Juju Might"]
+    },
+    "elixir_caster": {
+      "label": "Spell / Healing Elixir",
+      "ids": [17539, 11390, 1250971, 1250972, 1250926, 1250924, 1250948, 1250944, 1250940, 1250941, 17535, 11474, 21920, 7844, 26276, 1326159],
+      "name_exact": [
+        "Greater Arcane Elixir",
+        "Arcane Elixir",
+        "Lesser Arcane Elixir",
+        "Elixir of Nature Power",
+        "Greater Cleric's Elixir",
+        "Lesser Cleric's Elixir",
+        "Greater Mageblood Elixir",
+        "Lesser Mageblood Elixir",
+        "Elixir of the Owl",
+        "Elixir of Sages",
+        "Elixir of the Sages",
+        "Shadow Power",
+        "Frost Power",
+        "Fire Power",
+        "Greater Firepower",
+        "Dark Inspiration"
+      ],
+      "name_contains": ["Arcane Elixir", "Cleric's Elixir", "Mageblood", "Elixir of Shadow Power", "Elixir of Frost Power", "Elixir of Greater Firepower", "Elixir of Nature Power", "Elixir of the Owl", "Elixir of Sages", "Elixir of the Sages"]
+    },
+    "elixir_defensive": {
+      "label": "Defensive / Tank Elixir",
+      "ids": [1250920, 11348, 1250931, 1250981, 3223, 24363, 12175, 11371],
+      "name_exact": [
+        "Elixir of the Phalanx",
+        "Greater Armor",
+        "Elixir of Greater Fortitude",
+        "Elixir of the Whale",
+        "Troll's Blood Elixir",
+        "Mana Regeneration",
+        "Armor",
+        "Gift of Arthas"
+      ],
+      "name_contains": ["Elixir of the Phalanx", "Elixir of Superior Defense", "Elixir of Fortitude", "Elixir of Greater Fortitude", "Elixir of the Whale", "Troll's Blood"]
+    },
+    "food": {
+      "label": "Food (Well Fed)",
+      "ids": [1249520, 1248422, 1248420, 1249927, 1249926, 1248406, 1249519, 19710, 18192, 18194, 24799, 25661, 22730],
+      "name_exact": ["Well Fed", "Increased Stamina", "Increased Intellect", "Increased Agility", "Blessed Sunfruit", "Blessed Sunfruit Juice"],
+      "name_contains": ["Well Fed"]
+    },
+    "stamina_drink": {
+      "label": "Stamina Alcohol (Grog/Rum)",
+      "ids": [22789, 25804, 20875, 460332, 25722],
+      "name_exact": ["Gordok Green Grog", "Rumsey Rum Black Label", "Rumsey Rum", "Warmed Rumsey with Cream", "Rumsey Rum Dark"],
+      "name_contains": ["Rumsey Rum", "Gordok Green Grog"]
+    },
+    "raid_buffs": {
+      "label": "Core Raid Buffs",
+      "ids": [21850, 21564, 23028, 25898, 25894, 25890, 25899, 27681, 27683],
+      "name_exact": [
+        "Gift of the Wild",
+        "Mark of the Wild",
+        "Prayer of Fortitude",
+        "Power Word: Fortitude",
+        "Arcane Brilliance",
+        "Arcane Intellect",
+        "Greater Blessing of Kings",
+        "Blessing of Kings",
+        "Greater Blessing of Wisdom",
+        "Blessing of Wisdom",
+        "Greater Blessing of Might",
+        "Blessing of Might",
+        "Greater Blessing of Salvation",
+        "Blessing of Salvation",
+        "Prayer of Spirit",
+        "Prayer of Shadow Protection"
+      ],
+      "name_contains": []
+    }
+  },
+  "combat_consumables": [
+    {
+      "key": "mana_potion",
+      "label": "Mana Potion",
+      "ids": [17531, 17530, 11903, 17533],
+      "name_contains": ["restore mana", "mana potion", "rejuvenation potion"]
+    },
+    {
+      "key": "rune",
+      "label": "Dark / Demonic Rune",
+      "ids": [27869, 16666],
+      "name_contains": ["dark rune", "demonic rune"]
+    },
+    {
+      "key": "healing_potion",
+      "label": "Healing Potion",
+      "ids": [17534, 4042],
+      "name_contains": ["healing potion"]
+    },
+    {
+      "key": "healthstone",
+      "label": "Healthstone",
+      "ids": [11732, 11731, 11730],
+      "name_contains": ["healthstone"]
+    },
+    {
+      "key": "dps_potion",
+      "label": "DPS / Haste / Rage Potion",
+      "ids": [1251936, 1252554, 17528, 9512],
+      "name_contains": ["frenzy potion", "dragonfire potion", "mighty rage", "restore energy"]
+    },
+    {
+      "key": "protection_potion",
+      "label": "Protection / Utility Potion",
+      "ids": [17546, 17543, 17544, 17548, 17549, 3169, 6615, 24364],
+      "name_contains": ["nature protection", "shadow protection", "fire protection", "frost protection", "arcane protection", "invulnerability", "free action", "living action"]
+    },
+    {
+      "key": "explosive",
+      "label": "Sapper / Explosive",
+      "ids": [13241, 23063, 19784, 12421],
+      "name_contains": ["sapper", "dynamite", "bomb"]
+    }
+  ],
+  "role_expectations": {
+    "tank": {
+      "want_flask_or_elixir": ["flask", "elixir_defensive", "elixir_physical"],
+      "want_food": true,
+      "want_weapon_enchant": false,
+      "notes": "Guardian Druids can use counterweight/weightstone or nothing in bear form; Paladin/Warrior tanks want Wizard/Mana Oil or Sharpening/Weightstone."
+    },
+    "melee_dps": {
+      "want_flask_or_elixir": ["flask", "elixir_physical"],
+      "want_food": true,
+      "want_weapon_enchant": true
+    },
+    "ranged_physical": {
+      "want_flask_or_elixir": ["flask", "elixir_physical"],
+      "want_food": true,
+      "want_weapon_enchant": false,
+      "notes": "Hunters benefit from Mana Oil on melee stat-sticks but sharpening stones don't affect ranged attacks."
+    },
+    "caster_dps": {
+      "want_flask_or_elixir": ["flask", "elixir_caster"],
+      "want_food": true,
+      "want_weapon_enchant": true
+    },
+    "healer": {
+      "want_flask_or_elixir": ["flask", "elixir_caster"],
+      "want_food": true,
+      "want_weapon_enchant": true
+    }
+  }
+}

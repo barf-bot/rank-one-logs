@@ -1,0 +1,4928 @@
+[
+ {
+  "class": "Paladin",
+  "gear": [
+   {
+    "icon": "inv_helmet_01.jpg",
+    "id": 22411,
+    "itemLevel": 63,
+    "name": "Helm of the Executioner",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_amulet_05.jpg",
+    "id": 22150,
+    "itemLevel": 63,
+    "name": "Beads of Ogre Might",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_10.jpg",
+    "id": 226969,
+    "itemLevel": 65,
+    "name": "Soulforge Spaulders",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_02.jpg",
+    "id": 859,
+    "itemLevel": 17,
+    "name": "Fine Cloth Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_plate03.jpg",
+    "id": 226973,
+    "itemLevel": 60,
+    "name": "Soulforge Breastplate",
+    "quality": 4,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_11.jpg",
+    "id": 226971,
+    "itemLevel": 65,
+    "name": "Soulforge Belt",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_04.jpg",
+    "id": 226972,
+    "itemLevel": 66,
+    "name": "Soulforge Legplates",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_plate_03.jpg",
+    "id": 226974,
+    "itemLevel": 60,
+    "name": "Soulforge Warboots",
+    "quality": 4,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_14.jpg",
+    "id": 280010,
+    "itemLevel": 63,
+    "name": "Gargantuan Wristguards",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_19.jpg",
+    "id": 226975,
+    "itemLevel": 55,
+    "name": "Soulforge Gauntlets",
+    "quality": 4,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_16.jpg",
+    "id": 22433,
+    "itemLevel": 63,
+    "name": "Don Mauricio's Band of Domination",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_05.jpg",
+    "id": 12548,
+    "itemLevel": 60,
+    "name": "Magni's Will",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_gem_pearl_04.jpg",
+    "id": 20512,
+    "itemLevel": 52,
+    "name": "Sanctified Orb",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_armorkit_09.jpg",
+    "id": 13965,
+    "itemLevel": 63,
+    "name": "Blackhand's Breadth",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_18.jpg",
+    "id": 280045,
+    "itemLevel": 63,
+    "name": "Regal Direhorn Drape",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_sword_29.jpg",
+    "id": 12592,
+    "itemLevel": 63,
+    "name": "Blackblade of Shahram",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 4,
+    "slot": 15
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "icon": "inv_misc_book_04.jpg",
+    "id": 272435,
+    "itemLevel": 65,
+    "name": "Libram of Law",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+    "id": 275042,
+    "itemLevel": 20,
+    "name": "Farholde Keep Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 1,
+  "item_level": 61,
+  "max_item_level": 61,
+  "min_item_level": 61,
+  "name": "Holy Bapa",
+  "primary_role": "dps",
+  "primary_spec": "Paladin-Retribution",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Paladin-Retribution"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 173,
+    "min": 89
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 56,
+    "min": 56
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 238,
+    "min": 238
+   },
+   "Item Level": {
+    "max": 61,
+    "min": 61
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 179,
+    "min": 164
+   },
+   "Stamina": {
+    "max": 441,
+    "min": 368
+   },
+   "Strength": {
+    "max": 313,
+    "min": 262
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Shaman",
+  "gear": [
+   {
+    "icon": "inv_helmet_57.jpg",
+    "id": 20134,
+    "itemLevel": 62,
+    "name": "Skyfury Helm",
+    "quality": 4,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_necklace_13.jpg",
+    "id": 276740,
+    "itemLevel": 54,
+    "name": "Sentimental Locket",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_28.jpg",
+    "id": 279903,
+    "itemLevel": 62,
+    "name": "Diemetradon Scale Spaulders",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_misc_cape_14.jpg",
+    "id": 154,
+    "itemLevel": 1,
+    "name": "Primitive Mantle",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "bonusIDs": [
+     13899
+    ],
+    "icon": "inv_chest_chain_16.jpg",
+    "id": 274194,
+    "itemLevel": 60,
+    "name": "Premier Flatmail Hauberk",
+    "permanentEnchant": 1892,
+    "permanentEnchantName": "+10 Stamina",
+    "quality": 3,
+    "setID": 2088,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_24.jpg",
+    "id": 279497,
+    "itemLevel": 75,
+    "name": "Warbelt of the Wildlord",
+    "quality": 4,
+    "slot": 5
+   },
+   {
+    "bonusIDs": [
+     13899
+    ],
+    "icon": "inv_pants_09.jpg",
+    "id": 274180,
+    "itemLevel": 60,
+    "name": "Premier Flatmail Leggings",
+    "quality": 3,
+    "setID": 2088,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_plate_06.jpg",
+    "id": 274183,
+    "itemLevel": 65,
+    "name": "Premier Knight-Champion's Flatmail Boots",
+    "permanentEnchant": 929,
+    "permanentEnchantName": "Stamina +7",
+    "quality": 4,
+    "setID": 2089,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_16.jpg",
+    "id": 274209,
+    "itemLevel": 65,
+    "name": "Premier Knight-Captain's Linkmail Bracers",
+    "permanentEnchant": 1886,
+    "permanentEnchantName": "Stamina +9",
+    "quality": 4,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_11.jpg",
+    "id": 274184,
+    "itemLevel": 65,
+    "name": "Premier Lieutenant Commander's Flatmail Gauntlets",
+    "quality": 4,
+    "setID": 2089,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_35.jpg",
+    "id": 19325,
+    "itemLevel": 60,
+    "name": "Don Julio's Band",
+    "quality": 4,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_05.jpg",
+    "id": 12548,
+    "itemLevel": 60,
+    "name": "Magni's Will",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_armorkit_09.jpg",
+    "id": 13965,
+    "itemLevel": 63,
+    "name": "Blackhand's Breadth",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_gem_bloodstone_01.jpg",
+    "id": 22321,
+    "itemLevel": 61,
+    "name": "Heart of Wyrmthalak",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_18.jpg",
+    "id": 280045,
+    "itemLevel": 63,
+    "name": "Regal Direhorn Drape",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_hammer_13.jpg",
+    "id": 19323,
+    "itemLevel": 60,
+    "name": "The Unstoppable Force",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 4,
+    "slot": 15,
+    "temporaryEnchant": 26,
+    "temporaryEnchantName": "Frost Oil"
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "icon": "inv_relics_totemofrage.jpg",
+    "id": 22395,
+    "itemLevel": 57,
+    "name": "Totem of Rage",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 2,
+  "item_level": 62,
+  "max_item_level": 62,
+  "min_item_level": 62,
+  "name": "Jahaa Jahaa",
+  "primary_role": "dps",
+  "primary_spec": "Shaman-Enhancement",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Shaman-Enhancement"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 168,
+    "min": 83
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 91,
+    "min": 91
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 236,
+    "min": 236
+   },
+   "Item Level": {
+    "max": 62,
+    "min": 62
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 183,
+    "min": 183
+   },
+   "Stamina": {
+    "max": 492,
+    "min": 492
+   },
+   "Strength": {
+    "max": 341,
+    "min": 276
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Druid",
+  "gear": [
+   {
+    "icon": "inv_helmet_32.jpg",
+    "id": 252561,
+    "itemLevel": 61,
+    "name": "Living Crown",
+    "quality": 4,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_necklace_01.jpg",
+    "id": 18723,
+    "itemLevel": 62,
+    "name": "Animated Chain Necklace",
+    "permanentEnchant": 8219,
+    "permanentEnchantName": "Healing Spells +11, Damage Spells +4",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_01.jpg",
+    "id": 226785,
+    "itemLevel": 65,
+    "name": "Feralheart Mantle",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_cloth_08.jpg",
+    "id": 13346,
+    "itemLevel": 63,
+    "name": "Robes of the Exalted",
+    "permanentEnchant": 928,
+    "permanentEnchantName": "All Stats +3",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_15.jpg",
+    "id": 226780,
+    "itemLevel": 65,
+    "name": "Feralheart Cord",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_08.jpg",
+    "id": 226787,
+    "itemLevel": 66,
+    "name": "Feralheart Pants",
+    "permanentEnchant": 8489,
+    "permanentEnchantName": "Spell Power +5 and Armor +32",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_08.jpg",
+    "id": 226781,
+    "itemLevel": 60,
+    "name": "Feralheart Sandals",
+    "permanentEnchant": 8737,
+    "permanentEnchantName": "Speed Increase",
+    "quality": 4,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_09.jpg",
+    "id": 226782,
+    "itemLevel": 65,
+    "name": "Feralheart Bindings",
+    "permanentEnchant": 1884,
+    "permanentEnchantName": "Spirit +9",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_17.jpg",
+    "id": 226784,
+    "itemLevel": 55,
+    "name": "Feralheart Gauntlets",
+    "permanentEnchant": 8492,
+    "permanentEnchantName": "Spell Power +6 and Armor +40",
+    "quality": 4,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_60.jpg",
+    "id": 272407,
+    "itemLevel": 65,
+    "name": "Blessed Band of Light",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_11.jpg",
+    "id": 18395,
+    "itemLevel": 62,
+    "name": "Emerald Flame Ring",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_enggizmos_36.jpg",
+    "id": 272439,
+    "itemLevel": 65,
+    "name": "Serenity Field",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_ticket_tarot_bluedragon_01.jpg",
+    "id": 19288,
+    "itemLevel": 65,
+    "name": "Darkmoon Card: Blue Dragon",
+    "quality": 4,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_01.jpg",
+    "id": 18389,
+    "itemLevel": 62,
+    "name": "Cloak of the Cosmos",
+    "permanentEnchant": 1888,
+    "permanentEnchantName": "+5 All Resistances",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_staff_29.jpg",
+    "id": 812,
+    "itemLevel": 54,
+    "name": "Glowing Brightwood Staff",
+    "permanentEnchant": 8216,
+    "permanentEnchantName": "Insight",
+    "quality": 4,
+    "slot": 15,
+    "temporaryEnchant": 2625,
+    "temporaryEnchantName": "Lesser Mana Oil"
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "icon": "inv_elemental_primal_life.jpg",
+    "id": 272429,
+    "itemLevel": 65,
+    "name": "Idol of Synthesis",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_shirt_guildtabard_01.jpg",
+    "id": 5976,
+    "itemLevel": 1,
+    "name": "Guild Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 3,
+  "item_level": 61,
+  "max_item_level": 61,
+  "min_item_level": 61,
+  "name": "Mr Loverlover",
+  "primary_role": "healer",
+  "primary_spec": "Druid-Restoration",
+  "roles": [
+   "healer"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Druid-Restoration"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 177,
+    "min": 92
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 0,
+    "min": 0
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 370,
+    "min": 370
+   },
+   "Item Level": {
+    "max": 61,
+    "min": 61
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 455,
+    "min": 430
+   },
+   "Stamina": {
+    "max": 300,
+    "min": 300
+   },
+   "Strength": {
+    "max": 135,
+    "min": 89
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Rogue",
+  "gear": [
+   {
+    "icon": "inv_helmet_30.jpg",
+    "id": 19984,
+    "itemLevel": 52,
+    "name": "Ebon Mask",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_talisman_07.jpg",
+    "id": 15411,
+    "itemLevel": 63,
+    "name": "Mark of Fordring",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_07.jpg",
+    "id": 22241,
+    "itemLevel": 57,
+    "name": "Dark Warder's Pauldrons",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_05.jpg",
+    "id": 49,
+    "itemLevel": 1,
+    "name": "Footpad's Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_leather_08.jpg",
+    "id": 252483,
+    "itemLevel": 61,
+    "name": "Dawn Armor",
+    "permanentEnchant": 928,
+    "permanentEnchantName": "All Stats +3",
+    "quality": 4,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_26.jpg",
+    "id": 272395,
+    "itemLevel": 60,
+    "name": "Assassin's Waistguard",
+    "quality": 4,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_wolf.jpg",
+    "id": 15062,
+    "itemLevel": 60,
+    "name": "Devilsaur Leggings",
+    "quality": 3,
+    "setID": 143,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_08.jpg",
+    "id": 16711,
+    "itemLevel": 59,
+    "name": "Shadowcraft Boots",
+    "permanentEnchant": 852,
+    "permanentEnchantName": "Stamina +5",
+    "quality": 3,
+    "setID": 184,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_07.jpg",
+    "id": 226830,
+    "itemLevel": 65,
+    "name": "Darkmantle Bracers",
+    "permanentEnchant": 7656,
+    "permanentEnchantName": "+9 Agility",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_26.jpg",
+    "id": 15063,
+    "itemLevel": 58,
+    "name": "Devilsaur Gauntlets",
+    "permanentEnchant": 1887,
+    "permanentEnchantName": "Agility +7",
+    "quality": 3,
+    "setID": 143,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_17.jpg",
+    "id": 17713,
+    "itemLevel": 54,
+    "name": "Blackstone Ring",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "bonusIDs": [
+     13022
+    ],
+    "icon": "inv_stone_15.jpg",
+    "id": 11118,
+    "itemLevel": 47,
+    "name": "Archaedic Stone",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_coin_09.jpg",
+    "id": 270275,
+    "itemLevel": 51,
+    "name": "Cleansed Vilebranch Medallion",
+    "quality": 2,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_gem_bloodstone_01.jpg",
+    "id": 22321,
+    "itemLevel": 61,
+    "name": "Heart of Wyrmthalak",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_20.jpg",
+    "id": 22269,
+    "itemLevel": 63,
+    "name": "Shadow Prowler's Cloak",
+    "permanentEnchant": 7667,
+    "permanentEnchantName": "+5 Agility",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_sword_39.jpg",
+    "id": 6622,
+    "itemLevel": 63,
+    "name": "Sword of Zeal",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "slot": 15,
+    "temporaryEnchant": 1643,
+    "temporaryEnchantName": "Sharpened +8"
+   },
+   {
+    "icon": "inv_sword_40.jpg",
+    "id": 12939,
+    "itemLevel": 63,
+    "name": "Dal'Rend's Tribal Guardian",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "setID": 41,
+    "slot": 16,
+    "temporaryEnchant": 1643,
+    "temporaryEnchantName": "Sharpened +8"
+   },
+   {
+    "icon": "inv_weapon_bow_08.jpg",
+    "id": 12653,
+    "itemLevel": 59,
+    "name": "Riphook",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+    "id": 275042,
+    "itemLevel": 20,
+    "name": "Farholde Keep Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 4,
+  "item_level": 58,
+  "max_item_level": 58,
+  "min_item_level": 58,
+  "name": "Kenpachi Zaaraki",
+  "primary_role": "dps",
+  "primary_spec": "Rogue-Subtlety",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Rogue-Subtlety"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 464,
+    "min": 379
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 70,
+    "min": 70
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 96,
+    "min": 62
+   },
+   "Item Level": {
+    "max": 58,
+    "min": 58
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 124,
+    "min": 124
+   },
+   "Stamina": {
+    "max": 280,
+    "min": 280
+   },
+   "Strength": {
+    "max": 189,
+    "min": 143
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Paladin",
+  "gear": [
+   {
+    "icon": "inv_helmet_08.jpg",
+    "id": 226989,
+    "itemLevel": 60,
+    "name": "Soulforge Faceguard",
+    "quality": 4,
+    "slot": 0
+   },
+   {
+    "icon": "inv_misc_horn_03.jpg",
+    "id": 275736,
+    "itemLevel": 61,
+    "name": "Horn of Ve'han",
+    "permanentEnchant": 856,
+    "permanentEnchantName": "Strength +5",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_10.jpg",
+    "id": 226987,
+    "itemLevel": 65,
+    "name": "Soulforge Pauldrons",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_01.jpg",
+    "id": 45,
+    "itemLevel": 1,
+    "name": "Squire's Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_plate11.jpg",
+    "id": 278207,
+    "itemLevel": 65,
+    "name": "Ironoak Breastplate",
+    "quality": 4,
+    "slot": 4
+   },
+   {
+    "icon": "inv_chest_plate03.jpg",
+    "id": 226992,
+    "itemLevel": 60,
+    "name": "Soulforge Chestguards",
+    "permanentEnchant": 908,
+    "permanentEnchantName": "Stamina +8",
+    "quality": 4,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_29.jpg",
+    "id": 250573,
+    "itemLevel": 55,
+    "name": "Warder's Waistguard",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_04.jpg",
+    "id": 226988,
+    "itemLevel": 66,
+    "name": "Soulforge Legguards",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_plate_03.jpg",
+    "id": 226991,
+    "itemLevel": 60,
+    "name": "Soulforge Sabatons",
+    "quality": 4,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_14.jpg",
+    "id": 226985,
+    "itemLevel": 65,
+    "name": "Soulforge Wristguards",
+    "permanentEnchant": 7665,
+    "permanentEnchantName": "+16 Spell Power",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_19.jpg",
+    "id": 226990,
+    "itemLevel": 55,
+    "name": "Soulforge Handguards",
+    "quality": 4,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_01.jpg",
+    "id": 272409,
+    "itemLevel": 65,
+    "name": "Ring of Awareness",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_33.jpg",
+    "id": 22331,
+    "itemLevel": 62,
+    "name": "Band of the Steadfast Hero",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_jewelry_ring_35.jpg",
+    "id": 19325,
+    "itemLevel": 60,
+    "name": "Don Julio's Band",
+    "quality": 4,
+    "slot": 11
+   },
+   {
+    "icon": "ui_profession_engineering.jpg",
+    "id": 272440,
+    "itemLevel": 65,
+    "name": "Defender's Grip Stabilizer",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_armorkit_02.jpg",
+    "id": 276743,
+    "itemLevel": 53,
+    "name": "Fingerbreaker Stamp",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_gem_pearl_04.jpg",
+    "id": 20512,
+    "itemLevel": 52,
+    "name": "Sanctified Orb",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_05.jpg",
+    "id": 12967,
+    "itemLevel": 63,
+    "name": "Bloodmoon Cloak",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_misc_cape_05.jpg",
+    "id": 272411,
+    "itemLevel": 65,
+    "name": "Arcanoweave Cloak",
+    "permanentEnchant": 7667,
+    "permanentEnchantName": "+5 Agility",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_sword_25.jpg",
+    "id": 22332,
+    "itemLevel": 62,
+    "name": "Blade of Necromancy",
+    "quality": 3,
+    "slot": 15,
+    "temporaryEnchant": 2627,
+    "temporaryEnchantName": "Wizard Oil"
+   },
+   {
+    "icon": "spell_frost_chillingarmor.jpg",
+    "id": 19321,
+    "itemLevel": 60,
+    "name": "The Immovable Object",
+    "quality": 4,
+    "slot": 16
+   },
+   {
+    "icon": "inv_relics_libramoftruth.jpg",
+    "id": 23203,
+    "itemLevel": 65,
+    "name": "Libram of Fervor",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+    "id": 275042,
+    "itemLevel": 20,
+    "name": "Farholde Keep Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 5,
+  "item_level": 61,
+  "max_item_level": 61,
+  "min_item_level": 61,
+  "name": "Iron Mîke",
+  "primary_role": "tank",
+  "primary_spec": "Paladin-Protection",
+  "roles": [
+   "tank",
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Paladin-Protection",
+   "Paladin-Retribution"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 179,
+    "min": 89
+   },
+   "Armor": {
+    "max": 8769,
+    "min": 7866
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Block": {
+    "max": 5,
+    "min": 5
+   },
+   "Crit": {
+    "max": 14,
+    "min": 0
+   },
+   "Dodge": {
+    "max": 0,
+    "min": 0
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 242,
+    "min": 163
+   },
+   "Item Level": {
+    "max": 61,
+    "min": 61
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Parry": {
+    "max": 12,
+    "min": 12
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 158,
+    "min": 144
+   },
+   "Stamina": {
+    "max": 529,
+    "min": 469
+   },
+   "Strength": {
+    "max": 212,
+    "min": 147
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Druid",
+  "gear": [
+   {
+    "icon": "inv_helmet_14.jpg",
+    "id": 14539,
+    "itemLevel": 62,
+    "name": "Bone Ring Helm",
+    "permanentEnchant": 2545,
+    "permanentEnchantName": "Dodge +1%",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_amulet_04.jpg",
+    "id": 13177,
+    "itemLevel": 60,
+    "name": "Talisman of Evasion",
+    "permanentEnchant": 904,
+    "permanentEnchantName": "Agility +5",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_01.jpg",
+    "id": 226798,
+    "itemLevel": 65,
+    "name": "Feralheart Pauldrons",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_leather_03.jpg",
+    "id": 14637,
+    "itemLevel": 61,
+    "name": "Cadaverous Armor",
+    "permanentEnchant": 928,
+    "permanentEnchantName": "All Stats +3",
+    "quality": 3,
+    "setID": 121,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_15.jpg",
+    "id": 226797,
+    "itemLevel": 65,
+    "name": "Feralheart Waistguard",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_08.jpg",
+    "id": 226799,
+    "itemLevel": 66,
+    "name": "Feralheart Legguards",
+    "permanentEnchant": 2545,
+    "permanentEnchantName": "Dodge +1%",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_08.jpg",
+    "id": 226803,
+    "itemLevel": 60,
+    "name": "Feralheart Treads",
+    "permanentEnchant": 1887,
+    "permanentEnchantName": "Agility +7",
+    "quality": 4,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_09.jpg",
+    "id": 226796,
+    "itemLevel": 65,
+    "name": "Feralheart Wristguards",
+    "permanentEnchant": 1886,
+    "permanentEnchantName": "Stamina +9",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_17.jpg",
+    "id": 226802,
+    "itemLevel": 55,
+    "name": "Feralheart Grips",
+    "permanentEnchant": 8206,
+    "permanentEnchantName": "Agility +10",
+    "quality": 4,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_05.jpg",
+    "id": 11669,
+    "itemLevel": 59,
+    "name": "Naglering",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_21.jpg",
+    "id": 276396,
+    "itemLevel": 59,
+    "name": "Ezra's Seal of Authenticity",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_engineering_90_lightningbox.jpg",
+    "id": 272437,
+    "itemLevel": 65,
+    "name": "Adaptive Combat Assistant",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "ability_hunter_pet_boar.jpg",
+    "id": 280060,
+    "itemLevel": 60,
+    "name": "Lucky Shovelnose Tuft",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_16.jpg",
+    "id": 272415,
+    "itemLevel": 65,
+    "name": "Stalwart Cloak",
+    "permanentEnchant": 884,
+    "permanentEnchantName": "Armor +60",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_spear_04.jpg",
+    "id": 19106,
+    "itemLevel": 63,
+    "name": "Ice Barbed Spear",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "slot": 15
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "icon": "inv_relics_idolofferocity.jpg",
+    "id": 23198,
+    "itemLevel": 65,
+    "name": "Idol of Brutality",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_misc_cape_18.jpg",
+    "id": 23192,
+    "itemLevel": 1,
+    "name": "Tabard of the Scarlet Crusade",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 6,
+  "item_level": 62,
+  "max_item_level": 62,
+  "min_item_level": 61,
+  "name": "Erzdruide Ranni",
+  "primary_role": "tank",
+  "primary_spec": "Druid-Guardian",
+  "roles": [
+   "tank",
+   "healer",
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Druid-Guardian",
+   "Druid-Restoration",
+   "Druid-Feral"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 253,
+    "min": 253
+   },
+   "Armor": {
+    "max": 9014,
+    "min": 9014
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 0,
+    "min": 0
+   },
+   "Dodge": {
+    "max": 36,
+    "min": 36
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 188,
+    "min": 188
+   },
+   "Item Level": {
+    "max": 62,
+    "min": 62
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Parry": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 198,
+    "min": 198
+   },
+   "Stamina": {
+    "max": 510,
+    "min": 510
+   },
+   "Strength": {
+    "max": 209,
+    "min": 209
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Shaman",
+  "gear": [
+   {
+    "icon": "inv_helmet_62.jpg",
+    "id": 22267,
+    "itemLevel": 63,
+    "name": "Spellweaver's Turban",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_necklace_10.jpg",
+    "id": 22403,
+    "itemLevel": 61,
+    "name": "Nacreous Shell Necklace",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_29.jpg",
+    "id": 227003,
+    "itemLevel": 65,
+    "name": "Pauldrons of The Five Thunders",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_05.jpg",
+    "id": 270334,
+    "itemLevel": 1,
+    "name": "Sweat-Stained Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_chain_11.jpg",
+    "id": 16666,
+    "itemLevel": 63,
+    "name": "Vest of Elements",
+    "permanentEnchant": 8492,
+    "permanentEnchantName": "Spell Power +6 and Armor +40",
+    "quality": 3,
+    "setID": 187,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_16.jpg",
+    "id": 227008,
+    "itemLevel": 65,
+    "name": "Cord of The Five Thunders",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_03.jpg",
+    "id": 227005,
+    "itemLevel": 66,
+    "name": "Kilt of The Five Thunders",
+    "permanentEnchant": 8492,
+    "permanentEnchantName": "Spell Power +6 and Armor +40",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_wolf.jpg",
+    "id": 227007,
+    "itemLevel": 60,
+    "name": "Slippers of The Five Thunders",
+    "permanentEnchant": 8492,
+    "permanentEnchantName": "Spell Power +6 and Armor +40",
+    "quality": 4,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_02.jpg",
+    "id": 227001,
+    "itemLevel": 65,
+    "name": "Bindings of The Five Thunders",
+    "permanentEnchant": 7665,
+    "permanentEnchantName": "+16 Spell Power",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_11.jpg",
+    "id": 227006,
+    "itemLevel": 55,
+    "name": "Gauntlets of The Five Thunders",
+    "permanentEnchant": 8492,
+    "permanentEnchantName": "Spell Power +6 and Armor +40",
+    "quality": 4,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_05.jpg",
+    "id": 12543,
+    "itemLevel": 60,
+    "name": "Songstone of Ironforge",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_24.jpg",
+    "id": 272406,
+    "itemLevel": 65,
+    "name": "Channeler's Ring",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_jewelry_talisman_09.jpg",
+    "id": 22268,
+    "itemLevel": 63,
+    "name": "Draconic Infused Emblem",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_jewelry_talisman_10.jpg",
+    "id": 18471,
+    "itemLevel": 62,
+    "name": "Royal Seal of Eldre'Thalas",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_05.jpg",
+    "id": 272411,
+    "itemLevel": 65,
+    "name": "Arcanoweave Cloak",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_hammer_06.jpg",
+    "id": 18048,
+    "itemLevel": 60,
+    "name": "Mastersmith's Hammer",
+    "permanentEnchant": 8217,
+    "permanentEnchantName": "Revelation",
+    "quality": 3,
+    "slot": 15,
+    "temporaryEnchant": 2627,
+    "temporaryEnchantName": "Wizard Oil"
+   },
+   {
+    "icon": "inv_shield_14.jpg",
+    "id": 13205,
+    "itemLevel": 61,
+    "name": "Rhombeard Protector",
+    "permanentEnchant": 1886,
+    "permanentEnchantName": "Stamina +9",
+    "quality": 3,
+    "slot": 16
+   },
+   {
+    "icon": "inv_relics_totemofrage.jpg",
+    "id": 23199,
+    "itemLevel": 65,
+    "name": "Totem of the Storm",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 7,
+  "item_level": 62,
+  "max_item_level": 62,
+  "min_item_level": 62,
+  "name": "Ziz Questionable",
+  "primary_role": "dps",
+  "primary_spec": "Shaman-Elemental",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Shaman-Elemental"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 155,
+    "min": 52
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 14,
+    "min": 14
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 315,
+    "min": 281
+   },
+   "Item Level": {
+    "max": 62,
+    "min": 62
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 226,
+    "min": 209
+   },
+   "Stamina": {
+    "max": 317,
+    "min": 300
+   },
+   "Strength": {
+    "max": 162,
+    "min": 99
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Priest",
+  "gear": [
+   {
+    "bonusIDs": [
+     12989
+    ],
+    "icon": "inv_helmet_27.jpg",
+    "id": 22225,
+    "itemLevel": 60,
+    "name": "Dragonskin Cowl",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_stone_01.jpg",
+    "id": 17707,
+    "itemLevel": 54,
+    "name": "Gemshard Heart",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_02.jpg",
+    "id": 22405,
+    "itemLevel": 61,
+    "name": "Mantle of the Scarlet Crusade",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_cloth_42.jpg",
+    "id": 10021,
+    "itemLevel": 45,
+    "name": "Dreamweave Vest",
+    "permanentEnchant": 857,
+    "permanentEnchantName": "Intellect +6",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_10.jpg",
+    "id": 16696,
+    "itemLevel": 58,
+    "name": "Devout Belt",
+    "quality": 3,
+    "setID": 182,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_06.jpg",
+    "id": 12965,
+    "itemLevel": 63,
+    "name": "Spiritshroud Leggings",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_cloth_03.jpg",
+    "id": 22247,
+    "itemLevel": 63,
+    "name": "Faith Healer's Boots",
+    "quality": 3,
+    "slot": 7
+   },
+   {
+    "icon": "inv_belt_31.jpg",
+    "id": 16697,
+    "itemLevel": 57,
+    "name": "Devout Bracers",
+    "quality": 3,
+    "setID": 182,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_14.jpg",
+    "id": 16692,
+    "itemLevel": 59,
+    "name": "Devout Gloves",
+    "quality": 3,
+    "setID": 182,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_11.jpg",
+    "id": 275740,
+    "itemLevel": 61,
+    "name": "Ring of Nature's Cycles",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_16.jpg",
+    "id": 13345,
+    "itemLevel": 63,
+    "name": "Seal of Rivendare",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_jewelry_talisman_08.jpg",
+    "id": 13968,
+    "itemLevel": 63,
+    "name": "Eye of the Beast",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_stonetablet_03.jpg",
+    "id": 274641,
+    "itemLevel": 47,
+    "name": "Theka's Last Breath",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_10.jpg",
+    "id": 275711,
+    "itemLevel": 61,
+    "name": "Chimaera Wing Cape",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_staff_30.jpg",
+    "id": 11932,
+    "itemLevel": 59,
+    "name": "Guiding Stave of Wisdom",
+    "quality": 3,
+    "slot": 15,
+    "temporaryEnchant": 2625,
+    "temporaryEnchantName": "Lesser Mana Oil"
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "bonusIDs": [
+     12745
+    ],
+    "icon": "inv_staff_06.jpg",
+    "id": 15283,
+    "itemLevel": 64,
+    "name": "Lunar Wand",
+    "quality": 2,
+    "slot": 17
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 9,
+  "item_level": 59,
+  "max_item_level": 59,
+  "min_item_level": 58,
+  "name": "Eir Natt",
+  "primary_role": "healer",
+  "primary_spec": "Priest-Holy",
+  "roles": [
+   "healer",
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Priest-Holy",
+   "Priest-Shadow"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 151,
+    "min": 49
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 0,
+    "min": 0
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 372,
+    "min": 315
+   },
+   "Item Level": {
+    "max": 58,
+    "min": 58
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 324,
+    "min": 306
+   },
+   "Stamina": {
+    "max": 317,
+    "min": 300
+   },
+   "Strength": {
+    "max": 99,
+    "min": 35
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Warlock",
+  "gear": [
+   {
+    "icon": "inv_helmet_62.jpg",
+    "id": 22267,
+    "itemLevel": 63,
+    "name": "Spellweaver's Turban",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_necklace_10.jpg",
+    "id": 22403,
+    "itemLevel": 61,
+    "name": "Nacreous Shell Necklace",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_02.jpg",
+    "id": 13374,
+    "itemLevel": 60,
+    "name": "Soulstealer Mantle",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_14.jpg",
+    "id": 3342,
+    "itemLevel": 15,
+    "name": "Captain Sander's Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_cloth_25.jpg",
+    "id": 280057,
+    "itemLevel": 59,
+    "name": "Robes of Dark Summons",
+    "permanentEnchant": 913,
+    "permanentEnchantName": "Intellect +8",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_13.jpg",
+    "id": 18740,
+    "itemLevel": 61,
+    "name": "Thuzadin Sash",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_06.jpg",
+    "id": 16687,
+    "itemLevel": 61,
+    "name": "Magister's Leggings",
+    "quality": 3,
+    "setID": 181,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_cloth_05.jpg",
+    "id": 22311,
+    "itemLevel": 61,
+    "name": "Ironweave Boots",
+    "quality": 3,
+    "setID": 520,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_07.jpg",
+    "id": 14629,
+    "itemLevel": 61,
+    "name": "Necropile Cuffs",
+    "permanentEnchant": 1883,
+    "permanentEnchantName": "Intellect +7",
+    "quality": 3,
+    "setID": 122,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_32.jpg",
+    "id": 16705,
+    "itemLevel": 59,
+    "name": "Dreadmist Wraps",
+    "permanentEnchant": 931,
+    "permanentEnchantName": "Haste +1%",
+    "quality": 3,
+    "setID": 183,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_16.jpg",
+    "id": 275738,
+    "itemLevel": 61,
+    "name": "Jereman's Bauble",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_24.jpg",
+    "id": 272406,
+    "itemLevel": 65,
+    "name": "Channeler's Ring",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_jewelry_talisman_09.jpg",
+    "id": 22268,
+    "itemLevel": 63,
+    "name": "Draconic Infused Emblem",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_gem_pearl_01.jpg",
+    "id": 13213,
+    "itemLevel": 60,
+    "name": "Smolderweb's Eye",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_20.jpg",
+    "id": 11623,
+    "itemLevel": 52,
+    "name": "Spritecaster Cape",
+    "permanentEnchant": 884,
+    "permanentEnchantName": "Armor +60",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_weapon_shortblade_25.jpg",
+    "id": 13964,
+    "itemLevel": 62,
+    "name": "Witchblade",
+    "permanentEnchant": 8217,
+    "permanentEnchantName": "Revelation",
+    "quality": 3,
+    "slot": 15
+   },
+   {
+    "icon": "inv_misc_bone_humanskull_01.jpg",
+    "id": 13524,
+    "itemLevel": 62,
+    "name": "Skull of Burning Shadows",
+    "quality": 3,
+    "slot": 16
+   },
+   {
+    "icon": "inv_wand_07.jpg",
+    "id": 287036,
+    "itemLevel": 59,
+    "name": "Satyr's Touch",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+    "id": 275042,
+    "itemLevel": 20,
+    "name": "Farholde Keep Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 10,
+  "item_level": 60,
+  "max_item_level": 60,
+  "min_item_level": 60,
+  "name": "Sukuna Sama",
+  "primary_role": "dps",
+  "primary_spec": "Warlock",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Warlock"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 160,
+    "min": 75
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 0,
+    "min": 0
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 332,
+    "min": 298
+   },
+   "Item Level": {
+    "max": 60,
+    "min": 60
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 271,
+    "min": 227
+   },
+   "Stamina": {
+    "max": 367,
+    "min": 334
+   },
+   "Strength": {
+    "max": 107,
+    "min": 61
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Mage",
+  "gear": [
+   {
+    "icon": "inv_helmet_62.jpg",
+    "id": 22267,
+    "itemLevel": 63,
+    "name": "Spellweaver's Turban",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_amulet_05.jpg",
+    "id": 22149,
+    "itemLevel": 63,
+    "name": "Beads of Ogre Mojo",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_02.jpg",
+    "id": 13374,
+    "itemLevel": 60,
+    "name": "Soulstealer Mantle",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_01.jpg",
+    "id": 6096,
+    "itemLevel": 1,
+    "name": "Apprentice's Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_cloth_16.jpg",
+    "id": 11924,
+    "itemLevel": 60,
+    "name": "Robes of the Royal Crown",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_12.jpg",
+    "id": 13956,
+    "itemLevel": 61,
+    "name": "Clutch of Andros",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_06.jpg",
+    "id": 226933,
+    "itemLevel": 66,
+    "name": "Sorcerer's Leggings",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_02.jpg",
+    "id": 226931,
+    "itemLevel": 60,
+    "name": "Sorcerer's Sandals",
+    "quality": 4,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_13.jpg",
+    "id": 22313,
+    "itemLevel": 61,
+    "name": "Ironweave Bracers",
+    "quality": 3,
+    "setID": 520,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_17.jpg",
+    "id": 226930,
+    "itemLevel": 55,
+    "name": "Sorcerer's Gauntlets",
+    "quality": 4,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_31.jpg",
+    "id": 18314,
+    "itemLevel": 59,
+    "name": "Ring of Demonic Guile",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_05.jpg",
+    "id": 12543,
+    "itemLevel": 60,
+    "name": "Songstone of Ironforge",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_blizzcon09_graphicscard.jpg",
+    "id": 272438,
+    "itemLevel": 65,
+    "name": "Weakness Analyzer",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_jewelry_talisman_09.jpg",
+    "id": 22268,
+    "itemLevel": 63,
+    "name": "Draconic Infused Emblem",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_05.jpg",
+    "id": 272411,
+    "itemLevel": 65,
+    "name": "Arcanoweave Cloak",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_weapon_shortblade_15.jpg",
+    "id": 11922,
+    "itemLevel": 57,
+    "name": "Blood-Etched Blade",
+    "quality": 3,
+    "slot": 15
+   },
+   {
+    "icon": "inv_wand_07.jpg",
+    "id": 22329,
+    "itemLevel": 63,
+    "name": "Scepter of Interminable Focus",
+    "quality": 3,
+    "slot": 16
+   },
+   {
+    "icon": "inv_wand_07.jpg",
+    "id": 287036,
+    "itemLevel": 59,
+    "name": "Satyr's Touch",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_misc_tabardpvp_03.jpg",
+    "id": 272695,
+    "itemLevel": 40,
+    "name": "Knight's Colors",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 11,
+  "item_level": 61,
+  "max_item_level": 61,
+  "min_item_level": 61,
+  "name": "Expansia Forlife",
+  "primary_role": "dps",
+  "primary_spec": "Mage-Frost",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Mage-Frost"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 144,
+    "min": 59
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 14,
+    "min": 14
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 359,
+    "min": 359
+   },
+   "Item Level": {
+    "max": 61,
+    "min": 61
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 272,
+    "min": 261
+   },
+   "Stamina": {
+    "max": 337,
+    "min": 261
+   },
+   "Strength": {
+    "max": 91,
+    "min": 45
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Hunter",
+  "gear": [
+   {
+    "icon": "inv_helmet_09.jpg",
+    "id": 252605,
+    "itemLevel": 61,
+    "name": "Black Dragonscale Helm",
+    "quality": 4,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_necklace_04.jpg",
+    "id": 22340,
+    "itemLevel": 63,
+    "name": "Pendant of Celerity",
+    "permanentEnchant": 904,
+    "permanentEnchantName": "Agility +5",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_14.jpg",
+    "id": 18742,
+    "itemLevel": 60,
+    "name": "Stratholme Militia Shoulderguard",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_01.jpg",
+    "id": 148,
+    "itemLevel": 1,
+    "name": "Rugged Trapper's Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_plate06.jpg",
+    "id": 12603,
+    "itemLevel": 61,
+    "name": "Nightbrace Tunic",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_25.jpg",
+    "id": 272397,
+    "itemLevel": 60,
+    "name": "Ranger's Belt",
+    "quality": 4,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_wolf.jpg",
+    "id": 15062,
+    "itemLevel": 60,
+    "name": "Devilsaur Leggings",
+    "quality": 3,
+    "setID": 143,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_plate_07.jpg",
+    "id": 16675,
+    "itemLevel": 59,
+    "name": "Beaststalker's Boots",
+    "permanentEnchant": 1887,
+    "permanentEnchantName": "Agility +7",
+    "quality": 3,
+    "setID": 186,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_17.jpg",
+    "id": 226885,
+    "itemLevel": 65,
+    "name": "Beastmaster's Bindings",
+    "permanentEnchant": 7656,
+    "permanentEnchantName": "+9 Agility",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_26.jpg",
+    "id": 15063,
+    "itemLevel": 58,
+    "name": "Devilsaur Gauntlets",
+    "permanentEnchant": 1887,
+    "permanentEnchantName": "Agility +7",
+    "quality": 3,
+    "setID": 143,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_zulgurub_01.jpg",
+    "id": 260217,
+    "itemLevel": 62,
+    "name": "Eagle's Head Signet",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_01.jpg",
+    "id": 272408,
+    "itemLevel": 65,
+    "name": "Cutthroat's Signet",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_armorkit_09.jpg",
+    "id": 13965,
+    "itemLevel": 63,
+    "name": "Blackhand's Breadth",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_stonetablet_10.jpg",
+    "id": 260205,
+    "itemLevel": 55,
+    "name": "Highborne Research Tablet",
+    "quality": 2,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_10.jpg",
+    "id": 272414,
+    "itemLevel": 65,
+    "name": "Howler's Furs",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_spear_04.jpg",
+    "id": 279910,
+    "itemLevel": 62,
+    "name": "Beastslayer's Trident",
+    "permanentEnchant": 2646,
+    "permanentEnchantName": "Agility +25",
+    "quality": 3,
+    "slot": 15,
+    "temporaryEnchant": 2625,
+    "temporaryEnchantName": "Lesser Mana Oil"
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "icon": "inv_weapon_rifle_04.jpg",
+    "id": 280020,
+    "itemLevel": 63,
+    "name": "Deep Jungle Rifle",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+    "id": 275042,
+    "itemLevel": 20,
+    "name": "Farholde Keep Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 12,
+  "item_level": 61,
+  "max_item_level": 61,
+  "min_item_level": 61,
+  "name": "Apollinari Arrowsong",
+  "primary_role": "dps",
+  "primary_spec": "Hunter-Marksmanship",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Hunter-Marksmanship"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 541,
+    "min": 407
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 42,
+    "min": 42
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 203,
+    "min": 203
+   },
+   "Item Level": {
+    "max": 61,
+    "min": 61
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 151,
+    "min": 151
+   },
+   "Stamina": {
+    "max": 290,
+    "min": 290
+   },
+   "Strength": {
+    "max": 140,
+    "min": 74
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Druid",
+  "gear": [
+   {
+    "bonusIDs": [
+     13899
+    ],
+    "icon": "inv_helmet_41.jpg",
+    "id": 272733,
+    "itemLevel": 60,
+    "name": "Premier Beasthide Shroud",
+    "quality": 3,
+    "setID": 381,
+    "slot": 0
+   },
+   {
+    "icon": "inv_misc_horn_03.jpg",
+    "id": 275736,
+    "itemLevel": 61,
+    "name": "Horn of Ve'han",
+    "permanentEnchant": 925,
+    "permanentEnchantName": "Defense +5",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_24.jpg",
+    "id": 13358,
+    "itemLevel": 63,
+    "name": "Wyrmtongue Shoulders",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_leather_04.jpg",
+    "id": 15064,
+    "itemLevel": 55,
+    "name": "Warbear Harness",
+    "permanentEnchant": 8490,
+    "permanentEnchantName": "Stamina +5 and Armor +40",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_26.jpg",
+    "id": 19093,
+    "itemLevel": 60,
+    "name": "Stormpike Leather Girdle",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_11.jpg",
+    "id": 270115,
+    "itemLevel": 55,
+    "name": "Leggings of Freedom and Sorrow",
+    "permanentEnchant": 8490,
+    "permanentEnchantName": "Stamina +5 and Armor +40",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_08.jpg",
+    "id": 18716,
+    "itemLevel": 61,
+    "name": "Ash Covered Boots",
+    "permanentEnchant": 929,
+    "permanentEnchantName": "Stamina +7",
+    "quality": 3,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_09.jpg",
+    "id": 226788,
+    "itemLevel": 65,
+    "name": "Feralheart Bands",
+    "permanentEnchant": 7656,
+    "permanentEnchantName": "+9 Agility",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_18.jpg",
+    "id": 18744,
+    "itemLevel": 58,
+    "name": "Plaguebat Fur Gloves",
+    "permanentEnchant": 1887,
+    "permanentEnchantName": "Agility +7",
+    "quality": 3,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_35.jpg",
+    "id": 19325,
+    "itemLevel": 60,
+    "name": "Don Julio's Band",
+    "quality": 4,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_40.jpg",
+    "id": 260216,
+    "itemLevel": 62,
+    "name": "Ouroboros Ring",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_armorkit_09.jpg",
+    "id": 13965,
+    "itemLevel": 63,
+    "name": "Blackhand's Breadth",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_coin_09.jpg",
+    "id": 270275,
+    "itemLevel": 51,
+    "name": "Cleansed Vilebranch Medallion",
+    "quality": 2,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_16.jpg",
+    "id": 272415,
+    "itemLevel": 65,
+    "name": "Stalwart Cloak",
+    "permanentEnchant": 1889,
+    "permanentEnchantName": "Armor +70",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_hammer_13.jpg",
+    "id": 19323,
+    "itemLevel": 60,
+    "name": "The Unstoppable Force",
+    "permanentEnchant": 1896,
+    "permanentEnchantName": "Weapon Damage +9",
+    "quality": 4,
+    "slot": 15,
+    "temporaryEnchant": 1703,
+    "temporaryEnchantName": "Weighted +8"
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "icon": "inv_relics_idolofrejuvenation.jpg",
+    "id": 263411,
+    "itemLevel": 16,
+    "name": "Idol of Shifting Tides",
+    "quality": 2,
+    "slot": 17
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 13,
+  "item_level": 60,
+  "max_item_level": 60,
+  "min_item_level": 59,
+  "name": "Barf Yznarf",
+  "primary_role": "tank",
+  "primary_spec": "Druid-Guardian",
+  "roles": [
+   "tank",
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Druid-Guardian",
+   "Druid-Feral"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 359,
+    "min": 275
+   },
+   "Armor": {
+    "max": 7887,
+    "min": 2801
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 42,
+    "min": 42
+   },
+   "Dodge": {
+    "max": 12,
+    "min": 12
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 188,
+    "min": 188
+   },
+   "Item Level": {
+    "max": 59,
+    "min": 59
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Parry": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 182,
+    "min": 182
+   },
+   "Stamina": {
+    "max": 485,
+    "min": 404
+   },
+   "Strength": {
+    "max": 261,
+    "min": 210
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Druid",
+  "gear": [
+   {
+    "icon": "inv_helmet_13.jpg",
+    "id": 270117,
+    "itemLevel": 54,
+    "name": "Shapeshifter's Helm",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_talisman_08.jpg",
+    "id": 13091,
+    "itemLevel": 57,
+    "name": "Medallion of Grand Marshal Morris",
+    "permanentEnchant": 925,
+    "permanentEnchantName": "Defense +5",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "bonusIDs": [
+     12753
+    ],
+    "icon": "inv_shoulder_15.jpg",
+    "id": 10263,
+    "itemLevel": 63,
+    "name": "Adventurer's Shoulders",
+    "quality": 2,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_05.jpg",
+    "id": 49,
+    "itemLevel": 1,
+    "name": "Footpad's Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_cloth_38.jpg",
+    "id": 13378,
+    "itemLevel": 58,
+    "name": "Songbird Blouse",
+    "permanentEnchant": 8719,
+    "permanentEnchantName": "Defense +4 and Stamina +10",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_11.jpg",
+    "id": 11866,
+    "itemLevel": 55,
+    "name": "Nagmara's Whipping Belt",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_11.jpg",
+    "id": 18298,
+    "itemLevel": 56,
+    "name": "Unbridled Leggings",
+    "permanentEnchant": 8719,
+    "permanentEnchantName": "Defense +4 and Stamina +10",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_05.jpg",
+    "id": 279905,
+    "itemLevel": 62,
+    "name": "Ravasaur Hide Footpads",
+    "permanentEnchant": 8719,
+    "permanentEnchantName": "Defense +4 and Stamina +10",
+    "quality": 3,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_09.jpg",
+    "id": 226796,
+    "itemLevel": 65,
+    "name": "Feralheart Wristguards",
+    "permanentEnchant": 8214,
+    "permanentEnchantName": "Defense +9",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_18.jpg",
+    "id": 18744,
+    "itemLevel": 58,
+    "name": "Plaguebat Fur Gloves",
+    "permanentEnchant": 8719,
+    "permanentEnchantName": "Defense +4 and Stamina +10",
+    "quality": 3,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_10.jpg",
+    "id": 275971,
+    "itemLevel": 63,
+    "name": "Initiate's Signet of Vigilance",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_01.jpg",
+    "id": 272409,
+    "itemLevel": 65,
+    "name": "Ring of Awareness",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "ui_profession_engineering.jpg",
+    "id": 272440,
+    "itemLevel": 65,
+    "name": "Defender's Grip Stabilizer",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_jewelry_amulet_01.jpg",
+    "id": 11810,
+    "itemLevel": 60,
+    "name": "Force of Will",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_06.jpg",
+    "id": 18413,
+    "itemLevel": 62,
+    "name": "Cloak of Warding",
+    "permanentEnchant": 1889,
+    "permanentEnchantName": "Armor +70",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_staff_29.jpg",
+    "id": 943,
+    "itemLevel": 48,
+    "name": "Warden Staff",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 4,
+    "slot": 15
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "icon": "inv_relics_idolofferocity.jpg",
+    "id": 23198,
+    "itemLevel": 65,
+    "name": "Idol of Brutality",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_shirt_guildtabard_01.jpg",
+    "id": 5976,
+    "itemLevel": 1,
+    "name": "Guild Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 14,
+  "item_level": 58,
+  "max_item_level": 58,
+  "min_item_level": 58,
+  "name": "Green Ka",
+  "primary_role": "tank",
+  "primary_spec": "Druid-Guardian",
+  "roles": [
+   "tank"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Druid-Guardian"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 251,
+    "min": 167
+   },
+   "Armor": {
+    "max": 10774,
+    "min": 9192
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 0,
+    "min": 0
+   },
+   "Dodge": {
+    "max": 0,
+    "min": 0
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 205,
+    "min": 205
+   },
+   "Item Level": {
+    "max": 58,
+    "min": 58
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Parry": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 182,
+    "min": 182
+   },
+   "Stamina": {
+    "max": 512,
+    "min": 472
+   },
+   "Strength": {
+    "max": 233,
+    "min": 187
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Warrior",
+  "gear": [
+   {
+    "icon": "inv_helmet_01.jpg",
+    "id": 20521,
+    "itemLevel": 52,
+    "name": "Fury Visor",
+    "permanentEnchant": 2543,
+    "permanentEnchantName": "Attack Speed +1%",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_talisman_07.jpg",
+    "id": 17044,
+    "itemLevel": 61,
+    "name": "Will of the Martyr",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_30.jpg",
+    "id": 16733,
+    "itemLevel": 60,
+    "name": "Spaulders of Valor",
+    "quality": 3,
+    "setID": 189,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_red_01.jpg",
+    "id": 2575,
+    "itemLevel": 10,
+    "name": "Red Linen Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_fur.jpg",
+    "id": 252484,
+    "itemLevel": 61,
+    "name": "Timbermaw Tunic",
+    "permanentEnchant": 866,
+    "permanentEnchantName": "All Stats +2",
+    "quality": 4,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_13.jpg",
+    "id": 13959,
+    "itemLevel": 60,
+    "name": "Omokk's Girth Restrainer",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_wolf.jpg",
+    "id": 15062,
+    "itemLevel": 60,
+    "name": "Devilsaur Leggings",
+    "permanentEnchant": 2543,
+    "permanentEnchantName": "Attack Speed +1%",
+    "quality": 3,
+    "setID": 143,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_01.jpg",
+    "id": 11731,
+    "itemLevel": 57,
+    "name": "Savage Gladiator Greaves",
+    "quality": 3,
+    "setID": 1,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_17.jpg",
+    "id": 12936,
+    "itemLevel": 63,
+    "name": "Battleborn Armbraces",
+    "permanentEnchant": 927,
+    "permanentEnchantName": "Strength +7",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_26.jpg",
+    "id": 15063,
+    "itemLevel": 58,
+    "name": "Devilsaur Gauntlets",
+    "permanentEnchant": 8207,
+    "permanentEnchantName": "Strength +10",
+    "quality": 3,
+    "setID": 143,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_01.jpg",
+    "id": 272408,
+    "itemLevel": 65,
+    "name": "Cutthroat's Signet",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_25.jpg",
+    "id": 275968,
+    "itemLevel": 63,
+    "name": "Initiate's Signet of Ferocity",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_armorkit_09.jpg",
+    "id": 13965,
+    "itemLevel": 63,
+    "name": "Blackhand's Breadth",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_drink_01.jpg",
+    "id": 20130,
+    "itemLevel": 52,
+    "name": "Diamond Flask",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_stonetablet_10.jpg",
+    "id": 260205,
+    "itemLevel": 55,
+    "name": "Highborne Research Tablet",
+    "quality": 2,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_10.jpg",
+    "id": 272414,
+    "itemLevel": 65,
+    "name": "Howler's Furs",
+    "permanentEnchant": 849,
+    "permanentEnchantName": "Agility +3",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_axe_07.jpg",
+    "id": 10837,
+    "itemLevel": 56,
+    "name": "Tooth of Eranikus",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "slot": 15
+   },
+   {
+    "icon": "inv_sword_34.jpg",
+    "id": 15806,
+    "itemLevel": 61,
+    "name": "Mirah's Song",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "slot": 16
+   },
+   {
+    "icon": "inv_weapon_crossbow_04.jpg",
+    "id": 12651,
+    "itemLevel": 59,
+    "name": "Blackcrow",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+    "id": 275042,
+    "itemLevel": 20,
+    "name": "Farholde Keep Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 15,
+  "item_level": 60,
+  "max_item_level": 60,
+  "min_item_level": 59,
+  "name": "Firedust Asheborn",
+  "primary_role": "dps",
+  "primary_spec": "Warrior-Fury",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Warrior-Fury"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 270,
+    "min": 169
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 84,
+    "min": 84
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 86,
+    "min": 48
+   },
+   "Item Level": {
+    "max": 60,
+    "min": 59
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 143,
+    "min": 130
+   },
+   "Stamina": {
+    "max": 323,
+    "min": 294
+   },
+   "Strength": {
+    "max": 381,
+    "min": 300
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Hunter",
+  "gear": [
+   {
+    "icon": "inv_helmet_19.jpg",
+    "id": 18421,
+    "itemLevel": 63,
+    "name": "Backwood Helm",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_talisman_07.jpg",
+    "id": 15411,
+    "itemLevel": 63,
+    "name": "Mark of Fordring",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_16.jpg",
+    "id": 12082,
+    "itemLevel": 58,
+    "name": "Wyrmhide Spaulders",
+    "quality": 2,
+    "slot": 2
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_leather_02.jpg",
+    "id": 11193,
+    "itemLevel": 57,
+    "name": "Blazewind Breastplate",
+    "quality": 2,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_25.jpg",
+    "id": 17778,
+    "itemLevel": 49,
+    "name": "Sagebrush Girdle",
+    "quality": 2,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_wolf.jpg",
+    "id": 17754,
+    "itemLevel": 50,
+    "name": "Infernal Trickster Leggings",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_05.jpg",
+    "id": 17728,
+    "itemLevel": 53,
+    "name": "Albino Crocscale Boots",
+    "permanentEnchant": 8204,
+    "permanentEnchantName": "Agility +4",
+    "quality": 3,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_18.jpg",
+    "id": 270125,
+    "itemLevel": 57,
+    "name": "Satyrhide Armbands",
+    "permanentEnchant": 8204,
+    "permanentEnchantName": "Agility +4",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_12.jpg",
+    "id": 18349,
+    "itemLevel": 61,
+    "name": "Gauntlets of Accuracy",
+    "permanentEnchant": 1887,
+    "permanentEnchantName": "Agility +7",
+    "quality": 3,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_03.jpg",
+    "id": 9533,
+    "itemLevel": 49,
+    "name": "Masons Fraternity Ring",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_23.jpg",
+    "id": 275831,
+    "itemLevel": 58,
+    "name": "Highfeather Bangle",
+    "quality": 2,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_bone_07.jpg",
+    "id": 19992,
+    "itemLevel": 52,
+    "name": "Devilsaur Tooth",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_eye_01.jpg",
+    "id": 19991,
+    "itemLevel": 52,
+    "name": "Devilsaur Eye",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_coin_09.jpg",
+    "id": 270275,
+    "itemLevel": 51,
+    "name": "Cleansed Vilebranch Medallion",
+    "quality": 2,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_18.jpg",
+    "id": 11626,
+    "itemLevel": 53,
+    "name": "Blackveil Cape",
+    "permanentEnchant": 247,
+    "permanentEnchantName": "Agility +3",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_spear_04.jpg",
+    "id": 279910,
+    "itemLevel": 62,
+    "name": "Beastslayer's Trident",
+    "permanentEnchant": 2618,
+    "permanentEnchantName": "Agility +15",
+    "quality": 3,
+    "slot": 15
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 16
+   },
+   {
+    "icon": "inv_weapon_rifle_07.jpg",
+    "id": 11629,
+    "itemLevel": 53,
+    "name": "Houndmaster's Rifle",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 16,
+  "item_level": 56,
+  "max_item_level": 56,
+  "min_item_level": 56,
+  "name": "Illinari Moonshadow",
+  "primary_role": "dps",
+  "primary_spec": "Hunter-BeastMastery",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Hunter-BeastMastery"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 489,
+    "min": 397
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 28,
+    "min": 28
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 165,
+    "min": 150
+   },
+   "Item Level": {
+    "max": 56,
+    "min": 56
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 179,
+    "min": 163
+   },
+   "Stamina": {
+    "max": 258,
+    "min": 225
+   },
+   "Strength": {
+    "max": 130,
+    "min": 84
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Priest",
+  "gear": [
+   {
+    "icon": "inv_helmet_50.jpg",
+    "id": 260212,
+    "itemLevel": 56,
+    "name": "Bad Hat",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_misc_orb_03.jpg",
+    "id": 13960,
+    "itemLevel": 61,
+    "name": "Heart of the Fiend",
+    "permanentEnchant": 8219,
+    "permanentEnchantName": "Healing Spells +11, Damage Spells +4",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_02.jpg",
+    "id": 22405,
+    "itemLevel": 61,
+    "name": "Mantle of the Scarlet Crusade",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_05.jpg",
+    "id": 270334,
+    "itemLevel": 1,
+    "name": "Sweat-Stained Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_shirt_03.jpg",
+    "id": 270113,
+    "itemLevel": 50,
+    "name": "Singed Cloth Robe",
+    "permanentEnchant": 928,
+    "permanentEnchantName": "All Stats +3",
+    "quality": 2,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_09.jpg",
+    "id": 19047,
+    "itemLevel": 58,
+    "name": "Wisdom of the Timbermaw",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_08.jpg",
+    "id": 16694,
+    "itemLevel": 61,
+    "name": "Devout Skirt",
+    "quality": 3,
+    "setID": 182,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_05.jpg",
+    "id": 11822,
+    "itemLevel": 59,
+    "name": "Omnicast Boots",
+    "quality": 3,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_13.jpg",
+    "id": 22313,
+    "itemLevel": 61,
+    "name": "Ironweave Bracers",
+    "permanentEnchant": 8209,
+    "permanentEnchantName": "Healing Spells +16, Damage Spells +6",
+    "quality": 3,
+    "setID": 520,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_14.jpg",
+    "id": 16692,
+    "itemLevel": 59,
+    "name": "Devout Gloves",
+    "permanentEnchant": 931,
+    "permanentEnchantName": "Haste +1%",
+    "quality": 3,
+    "setID": 182,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_19.jpg",
+    "id": 16058,
+    "itemLevel": 63,
+    "name": "Fordring's Seal",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_16.jpg",
+    "id": 13345,
+    "itemLevel": 63,
+    "name": "Seal of Rivendare",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_enggizmos_36.jpg",
+    "id": 272439,
+    "itemLevel": 65,
+    "name": "Serenity Field",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_jewelry_talisman_10.jpg",
+    "id": 18469,
+    "itemLevel": 62,
+    "name": "Royal Seal of Eldre'Thalas",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_01.jpg",
+    "id": 18510,
+    "itemLevel": 62,
+    "name": "Hide of the Wild",
+    "quality": 4,
+    "slot": 14
+   },
+   {
+    "icon": "inv_weapon_shortblade_15.jpg",
+    "id": 13360,
+    "itemLevel": 63,
+    "name": "Gift of the Elven Magi",
+    "permanentEnchant": 8216,
+    "permanentEnchantName": "Insight",
+    "quality": 3,
+    "slot": 15,
+    "temporaryEnchant": 2626,
+    "temporaryEnchantName": "Lesser Wizard Oil"
+   },
+   {
+    "icon": "inv_misc_flower_04.jpg",
+    "id": 15805,
+    "itemLevel": 61,
+    "name": "Penelope's Rose",
+    "permanentEnchant": 7661,
+    "permanentEnchantName": "+6 Intellect and +5 Spirit",
+    "quality": 3,
+    "slot": 16
+   },
+   {
+    "icon": "inv_wand_07.jpg",
+    "id": 22408,
+    "itemLevel": 63,
+    "name": "Ritssyn's Wand of Bad Mojo",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_shirt_guildtabard_01.jpg",
+    "id": 5976,
+    "itemLevel": 1,
+    "name": "Guild Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 17,
+  "item_level": 60,
+  "max_item_level": 60,
+  "min_item_level": 60,
+  "name": "Zazza Jr",
+  "primary_role": "healer",
+  "primary_spec": "Priest-Holy",
+  "roles": [
+   "healer"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Priest-Holy"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 152,
+    "min": 68
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 0,
+    "min": 0
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 405,
+    "min": 405
+   },
+   "Item Level": {
+    "max": 60,
+    "min": 60
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 323,
+    "min": 306
+   },
+   "Stamina": {
+    "max": 247,
+    "min": 247
+   },
+   "Strength": {
+    "max": 100,
+    "min": 53
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Priest",
+  "gear": [
+   {
+    "icon": "inv_crown_01.jpg",
+    "id": 16693,
+    "itemLevel": 62,
+    "name": "Devout Crown",
+    "quality": 3,
+    "setID": 182,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_necklace_01.jpg",
+    "id": 18723,
+    "itemLevel": 62,
+    "name": "Animated Chain Necklace",
+    "permanentEnchant": 8219,
+    "permanentEnchantName": "Healing Spells +11, Damage Spells +4",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_09.jpg",
+    "id": 22234,
+    "itemLevel": 53,
+    "name": "Mantle of Lost Hope",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_cloth_08.jpg",
+    "id": 13346,
+    "itemLevel": 63,
+    "name": "Robes of the Exalted",
+    "permanentEnchant": 928,
+    "permanentEnchantName": "All Stats +3",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_37b.jpg",
+    "id": 272394,
+    "itemLevel": 60,
+    "name": "Penitent's Cinch",
+    "quality": 4,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_06.jpg",
+    "id": 13206,
+    "itemLevel": 61,
+    "name": "Wolfshear Leggings",
+    "permanentEnchant": 8489,
+    "permanentEnchantName": "Spell Power +5 and Armor +32",
+    "quality": 3,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_cloth_03.jpg",
+    "id": 22247,
+    "itemLevel": 63,
+    "name": "Faith Healer's Boots",
+    "permanentEnchant": 8489,
+    "permanentEnchantName": "Spell Power +5 and Armor +32",
+    "quality": 3,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_04.jpg",
+    "id": 13958,
+    "itemLevel": 60,
+    "name": "Wyrmthalak's Shackles",
+    "permanentEnchant": 2566,
+    "permanentEnchantName": "Healing Spells +24",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_32.jpg",
+    "id": 12554,
+    "itemLevel": 59,
+    "name": "Hands of the Exalted Herald",
+    "permanentEnchant": 8489,
+    "permanentEnchantName": "Spell Power +5 and Armor +32",
+    "quality": 3,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_19.jpg",
+    "id": 16058,
+    "itemLevel": 63,
+    "name": "Fordring's Seal",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_60.jpg",
+    "id": 272407,
+    "itemLevel": 65,
+    "name": "Blessed Band of Light",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_enggizmos_36.jpg",
+    "id": 272439,
+    "itemLevel": 65,
+    "name": "Serenity Field",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_jewelry_necklace_11.jpg",
+    "id": 19990,
+    "itemLevel": 52,
+    "name": "Blessed Prayer Beads",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_01.jpg",
+    "id": 18510,
+    "itemLevel": 62,
+    "name": "Hide of the Wild",
+    "permanentEnchant": 903,
+    "permanentEnchantName": "+3 All Resistances",
+    "quality": 4,
+    "slot": 14
+   },
+   {
+    "icon": "inv_weapon_shortblade_21.jpg",
+    "id": 18491,
+    "itemLevel": 57,
+    "name": "Lorespinner",
+    "permanentEnchant": 8216,
+    "permanentEnchantName": "Insight",
+    "quality": 3,
+    "slot": 15
+   },
+   {
+    "icon": "inv_misc_flower_04.jpg",
+    "id": 19312,
+    "itemLevel": 60,
+    "name": "Lei of the Lifegiver",
+    "permanentEnchant": 7661,
+    "permanentEnchantName": "+6 Intellect and +5 Spirit",
+    "quality": 4,
+    "slot": 16
+   },
+   {
+    "icon": "inv_wand_02.jpg",
+    "id": 22254,
+    "itemLevel": 57,
+    "name": "Wand of Eternal Light",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 18,
+  "item_level": 60,
+  "max_item_level": 60,
+  "min_item_level": 60,
+  "name": "Bauern Milch",
+  "primary_role": "healer",
+  "primary_spec": "Priest-Holy",
+  "roles": [
+   "healer"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Priest-Holy"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 149,
+    "min": 64
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 0,
+    "min": 0
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 329,
+    "min": 329
+   },
+   "Item Level": {
+    "max": 60,
+    "min": 60
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 407,
+    "min": 407
+   },
+   "Stamina": {
+    "max": 261,
+    "min": 261
+   },
+   "Strength": {
+    "max": 105,
+    "min": 59
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Warrior",
+  "gear": [
+   {
+    "icon": "inv_helmet_01.jpg",
+    "id": 20521,
+    "itemLevel": 52,
+    "name": "Fury Visor",
+    "quality": 3,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_talisman_07.jpg",
+    "id": 15411,
+    "itemLevel": 63,
+    "name": "Mark of Fordring",
+    "permanentEnchant": 856,
+    "permanentEnchantName": "Strength +5",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_10.jpg",
+    "id": 12927,
+    "itemLevel": 61,
+    "name": "Truestrike Shoulders",
+    "quality": 3,
+    "slot": 2
+   },
+   {
+    "icon": "inv_axe_02.jpg",
+    "id": 0,
+    "itemLevel": 0,
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_fur.jpg",
+    "id": 252484,
+    "itemLevel": 61,
+    "name": "Timbermaw Tunic",
+    "permanentEnchant": 928,
+    "permanentEnchantName": "All Stats +3",
+    "quality": 4,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_33.jpg",
+    "id": 272403,
+    "itemLevel": 60,
+    "name": "Valiant's Waistguard",
+    "quality": 4,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_wolf.jpg",
+    "id": 15062,
+    "itemLevel": 60,
+    "name": "Devilsaur Leggings",
+    "permanentEnchant": 8491,
+    "permanentEnchantName": "Attack Power +10 and Armor +40",
+    "quality": 3,
+    "setID": 143,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_wolf.jpg",
+    "id": 13210,
+    "itemLevel": 60,
+    "name": "Pads of the Dread Wolf",
+    "permanentEnchant": 911,
+    "permanentEnchantName": "Minor Speed Increase",
+    "quality": 3,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_17.jpg",
+    "id": 12936,
+    "itemLevel": 63,
+    "name": "Battleborn Armbraces",
+    "permanentEnchant": 1885,
+    "permanentEnchantName": "Strength +9",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_26.jpg",
+    "id": 15063,
+    "itemLevel": 58,
+    "name": "Devilsaur Gauntlets",
+    "permanentEnchant": 8207,
+    "permanentEnchantName": "Strength +10",
+    "quality": 3,
+    "setID": 143,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_18.jpg",
+    "id": 13098,
+    "itemLevel": 63,
+    "name": "Painweaver Band",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_01.jpg",
+    "id": 272408,
+    "itemLevel": 65,
+    "name": "Cutthroat's Signet",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_ticket_tarot_maelstrom_01.jpg",
+    "id": 19289,
+    "itemLevel": 65,
+    "name": "Darkmoon Card: Maelstrom",
+    "quality": 4,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_gem_bloodstone_01.jpg",
+    "id": 22321,
+    "itemLevel": 61,
+    "name": "Heart of Wyrmthalak",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_10.jpg",
+    "id": 272414,
+    "itemLevel": 65,
+    "name": "Howler's Furs",
+    "permanentEnchant": 7667,
+    "permanentEnchantName": "+5 Agility",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_sword_43.jpg",
+    "id": 12940,
+    "itemLevel": 63,
+    "name": "Dal'Rend's Sacred Charge",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "setID": 41,
+    "slot": 15,
+    "temporaryEnchant": 1643,
+    "temporaryEnchantName": "Sharpened +8"
+   },
+   {
+    "icon": "inv_sword_40.jpg",
+    "id": 12939,
+    "itemLevel": 63,
+    "name": "Dal'Rend's Tribal Guardian",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "setID": 41,
+    "slot": 16,
+    "temporaryEnchant": 1643,
+    "temporaryEnchantName": "Sharpened +8"
+   },
+   {
+    "icon": "inv_weapon_crossbow_04.jpg",
+    "id": 12651,
+    "itemLevel": 59,
+    "name": "Blackcrow",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_shirt_guildtabard_01.jpg",
+    "id": 5976,
+    "itemLevel": 1,
+    "name": "Guild Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 20,
+  "item_level": 61,
+  "max_item_level": 61,
+  "min_item_level": 61,
+  "name": "Left Boost",
+  "primary_role": "dps",
+  "primary_spec": "Warrior-Fury",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Warrior-Fury"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 291,
+    "min": 206
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 112,
+    "min": 112
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 88,
+    "min": 53
+   },
+   "Item Level": {
+    "max": 61,
+    "min": 61
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 145,
+    "min": 145
+   },
+   "Stamina": {
+    "max": 357,
+    "min": 324
+   },
+   "Strength": {
+    "max": 350,
+    "min": 304
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Rogue",
+  "gear": [
+   {
+    "icon": "inv_misc_bandana_03.jpg",
+    "id": 287019,
+    "itemLevel": 53,
+    "name": "Defias Enforcer's Mask",
+    "quality": 3,
+    "setID": 2136,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_necklace_13.jpg",
+    "id": 276740,
+    "itemLevel": 54,
+    "name": "Sentimental Locket",
+    "permanentEnchant": 904,
+    "permanentEnchantName": "Agility +5",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "icon": "inv_shoulder_08.jpg",
+    "id": 276741,
+    "itemLevel": 53,
+    "name": "Defias Enforcer's Shoulderpads",
+    "quality": 3,
+    "setID": 2136,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_05.jpg",
+    "id": 49,
+    "itemLevel": 1,
+    "name": "Footpad's Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_leather_10.jpg",
+    "id": 275708,
+    "itemLevel": 61,
+    "name": "Ghansurok Hide Tunic",
+    "quality": 3,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_09.jpg",
+    "id": 6468,
+    "itemLevel": 23,
+    "name": "Deviate Scale Belt",
+    "quality": 3,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_06.jpg",
+    "id": 276746,
+    "itemLevel": 55,
+    "name": "Defias Enforcer's Legguards",
+    "quality": 3,
+    "setID": 2136,
+    "slot": 6
+   },
+   {
+    "icon": "inv_boots_cloth_05.jpg",
+    "id": 20255,
+    "itemLevel": 52,
+    "name": "Whisperwalk Boots",
+    "quality": 3,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_02.jpg",
+    "id": 272186,
+    "itemLevel": 43,
+    "name": "Overgrown Cuffs",
+    "permanentEnchant": 1887,
+    "permanentEnchantName": "Agility +7",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "bonusIDs": [
+     12752
+    ],
+    "icon": "inv_gauntlets_24.jpg",
+    "id": 10110,
+    "itemLevel": 55,
+    "name": "Wanderer's Gloves",
+    "quality": 2,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_02.jpg",
+    "id": 277210,
+    "itemLevel": 25,
+    "name": "Pyrewood Signet Ring",
+    "quality": 3,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_04.jpg",
+    "id": 22255,
+    "itemLevel": 57,
+    "name": "Magma Forged Band",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_coin_09.jpg",
+    "id": 270275,
+    "itemLevel": 51,
+    "name": "Cleansed Vilebranch Medallion",
+    "quality": 2,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_armorkit_09.jpg",
+    "id": 13965,
+    "itemLevel": 63,
+    "name": "Blackhand's Breadth",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_15.jpg",
+    "id": 274612,
+    "itemLevel": 40,
+    "name": "Waterlogged Burial Shroud",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_sword_36.jpg",
+    "id": 17705,
+    "itemLevel": 53,
+    "name": "Thrash Blade",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "slot": 15,
+    "temporaryEnchant": 1643,
+    "temporaryEnchantName": "Sharpened +8"
+   },
+   {
+    "bonusIDs": [
+     12751
+    ],
+    "icon": "inv_axe_16.jpg",
+    "id": 15238,
+    "itemLevel": 58,
+    "name": "Warlord's Axe",
+    "quality": 2,
+    "slot": 16,
+    "temporaryEnchant": 1643,
+    "temporaryEnchantName": "Sharpened +8"
+   },
+   {
+    "icon": "inv_weapon_shortblade_17.jpg",
+    "id": 287071,
+    "itemLevel": 41,
+    "name": "Goblin Switchblade",
+    "quality": 2,
+    "slot": 17
+   },
+   {
+    "icon": "inv_shirt_guildtabard_01.jpg",
+    "id": 5976,
+    "itemLevel": 1,
+    "name": "Guild Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 21,
+  "item_level": 49,
+  "max_item_level": 49,
+  "min_item_level": 49,
+  "name": "Evo Godslayer",
+  "primary_role": "dps",
+  "primary_spec": "Rogue-Subtlety",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Rogue-Subtlety"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 423,
+    "min": 338
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 14,
+    "min": 14
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 90,
+    "min": 56
+   },
+   "Item Level": {
+    "max": 49,
+    "min": 49
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 128,
+    "min": 128
+   },
+   "Stamina": {
+    "max": 303,
+    "min": 303
+   },
+   "Strength": {
+    "max": 204,
+    "min": 158
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ },
+ {
+  "class": "Warrior",
+  "gear": [
+   {
+    "icon": "inv_helmet_36.jpg",
+    "id": 12640,
+    "itemLevel": 61,
+    "name": "Lionheart Helm",
+    "permanentEnchant": 2543,
+    "permanentEnchantName": "Attack Speed +1%",
+    "quality": 4,
+    "slot": 0
+   },
+   {
+    "icon": "inv_jewelry_talisman_07.jpg",
+    "id": 15411,
+    "itemLevel": 63,
+    "name": "Mark of Fordring",
+    "quality": 3,
+    "slot": 1
+   },
+   {
+    "bonusIDs": [
+     13899
+    ],
+    "icon": "inv_shoulder_20.jpg",
+    "id": 272741,
+    "itemLevel": 60,
+    "name": "Premier Plate Pauldrons",
+    "quality": 3,
+    "setID": 282,
+    "slot": 2
+   },
+   {
+    "icon": "inv_shirt_grey_01.jpg",
+    "id": 3428,
+    "itemLevel": 20,
+    "name": "Common Gray Shirt",
+    "quality": 1,
+    "slot": 3
+   },
+   {
+    "icon": "inv_chest_fur.jpg",
+    "id": 252484,
+    "itemLevel": 61,
+    "name": "Timbermaw Tunic",
+    "permanentEnchant": 928,
+    "permanentEnchantName": "All Stats +3",
+    "quality": 4,
+    "slot": 4
+   },
+   {
+    "icon": "inv_belt_33.jpg",
+    "id": 272403,
+    "itemLevel": 60,
+    "name": "Valiant's Waistguard",
+    "quality": 4,
+    "slot": 5
+   },
+   {
+    "icon": "inv_pants_wolf.jpg",
+    "id": 15062,
+    "itemLevel": 60,
+    "name": "Devilsaur Leggings",
+    "permanentEnchant": 2543,
+    "permanentEnchantName": "Attack Speed +1%",
+    "quality": 3,
+    "setID": 143,
+    "slot": 6
+   },
+   {
+    "bonusIDs": [
+     13899
+    ],
+    "icon": "inv_boots_plate_09.jpg",
+    "id": 272716,
+    "itemLevel": 60,
+    "name": "Premier Plate Boots",
+    "permanentEnchant": 1887,
+    "permanentEnchantName": "Agility +7",
+    "quality": 3,
+    "setID": 282,
+    "slot": 7
+   },
+   {
+    "icon": "inv_bracer_17.jpg",
+    "id": 12936,
+    "itemLevel": 63,
+    "name": "Battleborn Armbraces",
+    "permanentEnchant": 1885,
+    "permanentEnchantName": "Strength +9",
+    "quality": 3,
+    "slot": 8
+   },
+   {
+    "icon": "inv_gauntlets_26.jpg",
+    "id": 15063,
+    "itemLevel": 58,
+    "name": "Devilsaur Gauntlets",
+    "permanentEnchant": 8207,
+    "permanentEnchantName": "Strength +10",
+    "quality": 3,
+    "setID": 143,
+    "slot": 9
+   },
+   {
+    "icon": "inv_jewelry_ring_35.jpg",
+    "id": 19325,
+    "itemLevel": 60,
+    "name": "Don Julio's Band",
+    "quality": 4,
+    "slot": 10
+   },
+   {
+    "icon": "inv_jewelry_ring_01.jpg",
+    "id": 272408,
+    "itemLevel": 65,
+    "name": "Cutthroat's Signet",
+    "quality": 3,
+    "slot": 11
+   },
+   {
+    "icon": "inv_misc_armorkit_09.jpg",
+    "id": 13965,
+    "itemLevel": 63,
+    "name": "Blackhand's Breadth",
+    "quality": 3,
+    "slot": 12
+   },
+   {
+    "icon": "inv_misc_gem_bloodstone_01.jpg",
+    "id": 22321,
+    "itemLevel": 61,
+    "name": "Heart of Wyrmthalak",
+    "quality": 3,
+    "slot": 13
+   },
+   {
+    "icon": "inv_misc_cape_10.jpg",
+    "id": 272414,
+    "itemLevel": 65,
+    "name": "Howler's Furs",
+    "permanentEnchant": 7667,
+    "permanentEnchantName": "+5 Agility",
+    "quality": 3,
+    "slot": 14
+   },
+   {
+    "icon": "inv_hammer_21.jpg",
+    "id": 19104,
+    "itemLevel": 65,
+    "name": "Stormstrike Hammer",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "slot": 15,
+    "temporaryEnchant": 1703,
+    "temporaryEnchantName": "Weighted +8"
+   },
+   {
+    "icon": "inv_sword_05.jpg",
+    "id": 13246,
+    "itemLevel": 62,
+    "name": "Argent Avenger",
+    "permanentEnchant": 1900,
+    "permanentEnchantName": "Crusader",
+    "quality": 3,
+    "slot": 16,
+    "temporaryEnchant": 1643,
+    "temporaryEnchantName": "Sharpened +8"
+   },
+   {
+    "icon": "inv_weapon_crossbow_07.jpg",
+    "id": 19107,
+    "itemLevel": 63,
+    "name": "Bloodseeker",
+    "quality": 3,
+    "slot": 17
+   },
+   {
+    "icon": "inv_shirt_guildtabard_01.jpg",
+    "id": 5976,
+    "itemLevel": 1,
+    "name": "Guild Tabard",
+    "quality": 1,
+    "slot": 18
+   }
+  ],
+  "id": 22,
+  "item_level": 61,
+  "max_item_level": 61,
+  "min_item_level": 61,
+  "name": "Oldy Jr",
+  "primary_role": "dps",
+  "primary_spec": "Warrior-Fury",
+  "roles": [
+   "dps"
+  ],
+  "server": "PvP",
+  "specs": [
+   "Warrior-Fury"
+  ],
+  "stats": {
+   "Agility": {
+    "max": 315,
+    "min": 203
+   },
+   "Avoidance": {
+    "max": 0,
+    "min": 0
+   },
+   "Crit": {
+    "max": 119,
+    "min": 119
+   },
+   "Haste": {
+    "max": 0,
+    "min": 0
+   },
+   "Intellect": {
+    "max": 91,
+    "min": 57
+   },
+   "Item Level": {
+    "max": 61,
+    "min": 61
+   },
+   "Leech": {
+    "max": 0,
+    "min": 0
+   },
+   "Mastery": {
+    "max": 0,
+    "min": 0
+   },
+   "Speed": {
+    "max": 0,
+    "min": 0
+   },
+   "Spirit": {
+    "max": 122,
+    "min": 122
+   },
+   "Stamina": {
+    "max": 368,
+    "min": 324
+   },
+   "Strength": {
+    "max": 383,
+    "min": 288
+   },
+   "Versatility": {
+    "max": 0,
+    "min": 0
+   }
+  }
+ }
+]

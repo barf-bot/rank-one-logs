@@ -1,0 +1,45 @@
+{
+  "encounter_id": 3344,
+  "name": "Ancient of Decay",
+  "zone": "Hyjal Summit",
+  "wing": "Verdant Labyrinth",
+  "raid_size": 20,
+  "summary": "Positioning, floor-space, and dispel-discipline fight. Every Mycosis dispel drops a permanent mushroom patch under the player; Putrefaction spawns exploding mushrooms (Spore Explosion). Soft-enrages as the room fills with mushrooms.",
+  "target_kill_duration_s": 210,
+  "avoidable_abilities": [
+    {
+      "name": "Spore Explosion",
+      "ids": [1315458],
+      "applies_to": "all",
+      "severity": "high",
+      "threshold_dmg_per_pull": 500,
+      "explanation": "5-second cast AoE burst from floor mushrooms spawned during Putrefaction. 100% avoidable by moving out before detonation."
+    },
+    {
+      "name": "Rotting Breath",
+      "ids": [1258572],
+      "applies_to": "non_tanks",
+      "severity": "high",
+      "threshold_dmg_per_pull": 1,
+      "explanation": "Frontal Nature cone aimed at the active tank (-25% healing received per stack). Non-tanks should never be in front of the boss."
+    }
+  ],
+  "tank_swap_debuff": {
+    "name": "Rotting Breath",
+    "id": 1258572,
+    "max_safe_stacks": 2,
+    "explanation": "Each stack reduces healing received by 25%. Tanks should taunt-swap at 1-2 stacks so stacks drop off."
+  },
+  "dispel_mechanic": {
+    "name": "Mycosis",
+    "id": 1258971,
+    "too_fast_s": 2.0,
+    "too_slow_s": 8.0,
+    "explanation": "Dispelling Mycosis drops a mushroom puddle at the player's feet. Instant dispels (<2s) risk dropping mushrooms inside the raid before the player runs out; slow dispels (>8s) cause lethal Nature ticks."
+  },
+  "stacking_penalty_debuff": {
+    "name": "Spore-Scarred",
+    "id": 1258753,
+    "explanation": "Stacking Nature damage taken debuff from stepping on mushroom patches left on the floor. High applications indicate poor floor awareness or mushrooms dropped in raid movement lanes."
+  }
+}
