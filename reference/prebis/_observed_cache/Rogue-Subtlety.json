@@ -1,19 +1,14 @@
 {
  "class": "Rogue",
- "median_ilvl": 61,
- "sampled_players": 3,
+ "median_ilvl": 62.0,
+ "sampled_players": 4,
  "slots": {
   "0": {
    "enchants": [
     {
-     "count": 1,
+     "count": 3,
      "name": "Agility +8",
-     "pct": 33
-    },
-    {
-     "count": 1,
-     "name": "Attack Speed +1%",
-     "pct": 33
+     "pct": 75
     }
    ],
    "items": [
@@ -22,7 +17,15 @@
      "id": 226829,
      "itemLevel": 60,
      "name": "Darkmantle Cap",
-     "pct": 100,
+     "pct": 75,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 278237,
+     "itemLevel": 65,
+     "name": "Mask of Festering Madness",
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -30,19 +33,43 @@
   "1": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Agility +5",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 1,
      "id": 15411,
      "itemLevel": 63,
      "name": "Mark of Fordring",
-     "pct": 100,
+     "pct": 25,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 18404,
+     "itemLevel": 65,
+     "name": "Onyxia Tooth Pendant",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 22150,
+     "itemLevel": 63,
+     "name": "Beads of Ogre Might",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 18205,
+     "itemLevel": 68,
+     "name": "Eskhandar's Collar",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
@@ -50,20 +77,20 @@
    "enchants": [],
    "items": [
     {
-     "count": 2,
-     "id": 19325,
-     "itemLevel": 60,
-     "name": "Don Julio's Band",
-     "pct": 67,
-     "quality": 4
-    },
-    {
-     "count": 1,
+     "count": 3,
      "id": 272408,
      "itemLevel": 65,
      "name": "Cutthroat's Signet",
-     "pct": 33,
+     "pct": 75,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 19325,
+     "itemLevel": 60,
+     "name": "Don Julio's Band",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
@@ -71,19 +98,19 @@
    "enchants": [],
    "items": [
     {
-     "count": 2,
-     "id": 272408,
-     "itemLevel": 65,
-     "name": "Cutthroat's Signet",
-     "pct": 67,
-     "quality": 3
+     "count": 3,
+     "id": 19325,
+     "itemLevel": 60,
+     "name": "Don Julio's Band",
+     "pct": 75,
+     "quality": 4
     },
     {
      "count": 1,
-     "id": 13098,
-     "itemLevel": 63,
-     "name": "Painweaver Band",
-     "pct": 33,
+     "id": 272408,
+     "itemLevel": 65,
+     "name": "Cutthroat's Signet",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -92,28 +119,28 @@
    "enchants": [],
    "items": [
     {
+     "count": 2,
+     "id": 22321,
+     "itemLevel": 61,
+     "name": "Heart of Wyrmthalak",
+     "pct": 50,
+     "quality": 3
+    },
+    {
      "count": 1,
-     "id": 19120,
-     "itemLevel": 51,
-     "name": "Rune of the Guard Captain",
-     "pct": 33,
-     "quality": 2
+     "id": 278487,
+     "itemLevel": 72,
+     "name": "Wild God's Favor",
+     "pct": 25,
+     "quality": 4
     },
     {
      "count": 1,
      "id": 11815,
      "itemLevel": 58,
      "name": "Hand of Justice",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 270275,
-     "itemLevel": 51,
-     "name": "Cleansed Vilebranch Medallion",
-     "pct": 33,
-     "quality": 2
     }
    ]
   },
@@ -121,19 +148,27 @@
    "enchants": [],
    "items": [
     {
-     "count": 3,
+     "count": 2,
      "id": 22321,
      "itemLevel": 61,
      "name": "Heart of Wyrmthalak",
-     "pct": 100,
+     "pct": 50,
      "quality": 3
+    },
+    {
+     "count": 2,
+     "id": 19289,
+     "itemLevel": 65,
+     "name": "Darkmoon Card: Maelstrom",
+     "pct": 50,
+     "quality": 4
     }
    ]
   },
   "14": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "+5 Agility",
      "pct": 100
     }
@@ -144,26 +179,50 @@
      "id": 272414,
      "itemLevel": 65,
      "name": "Howler's Furs",
-     "pct": 100,
+     "pct": 75,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 278215,
+     "itemLevel": 65,
+     "name": "Drape of the Black Thorn",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
   "15": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Crusader",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 2,
      "id": 22384,
      "itemLevel": 63,
      "name": "Persuader",
-     "pct": 100,
+     "pct": 50,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 12590,
+     "itemLevel": 63,
+     "name": "Felstriker",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 278461,
+     "itemLevel": 70,
+     "name": "Secare'alas, Edge of Shattering Skies",
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -171,69 +230,71 @@
   "16": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Crusader",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 1,
-     "id": 13368,
+     "count": 2,
+     "id": 18392,
      "itemLevel": 62,
-     "name": "Bonescraper",
-     "pct": 33,
+     "name": "Distracting Dagger",
+     "pct": 50,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 18202,
-     "itemLevel": 65,
-     "name": "Eskhandar's Left Claw",
-     "pct": 33,
+     "id": 12590,
+     "itemLevel": 63,
+     "name": "Felstriker",
+     "pct": 25,
      "quality": 4
     },
     {
      "count": 1,
-     "id": 871,
-     "itemLevel": 47,
-     "name": "Flurry Axe",
-     "pct": 33,
-     "quality": 4
+     "id": 15806,
+     "itemLevel": 61,
+     "name": "Mirah's Song",
+     "pct": 25,
+     "quality": 3
     }
    ]
   },
   "17": {
-   "enchants": [
-    {
-     "count": 1,
-     "name": "Scope (+7 Damage)",
-     "pct": 33
-    }
-   ],
+   "enchants": [],
    "items": [
     {
      "count": 1,
      "id": 280020,
      "itemLevel": 63,
      "name": "Deep Jungle Rifle",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 2100,
-     "itemLevel": 48,
-     "name": "Precisely Calibrated Boomstick",
-     "pct": 33,
-     "quality": 4
     },
     {
      "count": 1,
      "id": 12651,
      "itemLevel": 59,
      "name": "Blackcrow",
-     "pct": 33,
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 19107,
+     "itemLevel": 63,
+     "name": "Bloodseeker",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 18323,
+     "itemLevel": 58,
+     "name": "Satyr's Bow",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -242,11 +303,19 @@
    "enchants": [],
    "items": [
     {
+     "count": 2,
+     "id": 5976,
+     "itemLevel": 1,
+     "name": "Guild Tabard",
+     "pct": 50,
+     "quality": 1
+    },
+    {
      "count": 1,
-     "id": 19032,
+     "id": 275042,
      "itemLevel": 20,
-     "name": "Stormpike Battle Tabard",
-     "pct": 33,
+     "name": "Farholde Keep Tabard",
+     "pct": 25,
      "quality": 1
     }
    ]
@@ -254,14 +323,19 @@
   "2": {
    "enchants": [
     {
-     "count": 1,
+     "count": 2,
      "name": "+5 Nature Resistance",
-     "pct": 33
+     "pct": 50
+    },
+    {
+     "count": 1,
+     "name": "+5 Shadow Resistance",
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 226826,
      "itemLevel": 65,
      "name": "Darkmantle Spaulders",
@@ -275,26 +349,26 @@
    "items": [
     {
      "count": 1,
-     "id": 271675,
-     "itemLevel": 1,
-     "name": "Grove Scoundrel's Shirt",
-     "pct": 33,
-     "quality": 1
-    },
-    {
-     "count": 1,
      "id": 11840,
      "itemLevel": 55,
      "name": "Master Builder's Shirt",
-     "pct": 33,
+     "pct": 25,
      "quality": 1
     },
     {
      "count": 1,
-     "id": 49,
+     "id": 270334,
      "itemLevel": 1,
-     "name": "Footpad's Shirt",
-     "pct": 33,
+     "name": "Sweat-Stained Shirt",
+     "pct": 25,
+     "quality": 1
+    },
+    {
+     "count": 1,
+     "id": 2105,
+     "itemLevel": 1,
+     "name": "Thug Shirt",
+     "pct": 25,
      "quality": 1
     }
    ]
@@ -303,22 +377,35 @@
    "enchants": [
     {
      "count": 2,
-     "name": "All Stats +3",
-     "pct": 67
+     "name": "All Stats +4",
+     "pct": 50
     },
     {
      "count": 1,
-     "name": "All Stats +4",
-     "pct": 33
+     "name": "All Stats +3",
+     "pct": 25
+    },
+    {
+     "count": 1,
+     "name": "Attack Power +10 and Armor +40",
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 2,
      "id": 252483,
      "itemLevel": 61,
      "name": "Dawn Armor",
-     "pct": 100,
+     "pct": 50,
+     "quality": 4
+    },
+    {
+     "count": 2,
+     "id": 226825,
+     "itemLevel": 60,
+     "name": "Darkmantle Tunic",
+     "pct": 50,
      "quality": 4
     }
    ]
@@ -327,7 +414,7 @@
    "enchants": [],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 272395,
      "itemLevel": 60,
      "name": "Assassin's Waistguard",
@@ -341,12 +428,17 @@
     {
      "count": 2,
      "name": "Agility +8",
-     "pct": 67
+     "pct": 50
+    },
+    {
+     "count": 1,
+     "name": "Attack Power +8 and Armor +32",
+     "pct": 25
     },
     {
      "count": 1,
      "name": "Attack Speed +1%",
-     "pct": 33
+     "pct": 25
     }
    ],
    "items": [
@@ -355,7 +447,15 @@
      "id": 15062,
      "itemLevel": 60,
      "name": "Devilsaur Leggings",
-     "pct": 100,
+     "pct": 75,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 226827,
+     "itemLevel": 66,
+     "name": "Darkmantle Pants",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -363,19 +463,19 @@
   "7": {
    "enchants": [
     {
-     "count": 2,
-     "name": "Agility +7",
-     "pct": 67
+     "count": 3,
+     "name": "Speed Increase",
+     "pct": 75
     },
     {
      "count": 1,
-     "name": "Speed Increase",
-     "pct": 33
+     "name": "Minor Speed Increase",
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 226831,
      "itemLevel": 60,
      "name": "Darkmantle Footpads",
@@ -387,14 +487,14 @@
   "8": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "+9 Agility",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 226830,
      "itemLevel": 65,
      "name": "Darkmantle Bracers",
@@ -406,7 +506,7 @@
   "9": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Agility +10",
      "pct": 100
     }
@@ -417,8 +517,16 @@
      "id": 15063,
      "itemLevel": 58,
      "name": "Devilsaur Gauntlets",
-     "pct": 100,
+     "pct": 75,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 226828,
+     "itemLevel": 55,
+     "name": "Darkmantle Grips",
+     "pct": 25,
+     "quality": 4
     }
    ]
   }
@@ -426,5 +534,5 @@
  "source": "wcl_top_kills_observed",
  "spec": "Rogue-Subtlety",
  "spec_name": "Subtlety",
- "updated_at": "2026-12-15T17:14:27+00:00"
+ "updated_at": "2026-12-19T22:05:50+00:00"
 }

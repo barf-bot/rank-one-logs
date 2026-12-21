@@ -1,24 +1,24 @@
 {
  "class": "Warrior",
- "median_ilvl": 61,
- "sampled_players": 3,
+ "median_ilvl": 62.0,
+ "sampled_players": 4,
  "slots": {
   "0": {
    "enchants": [
     {
-     "count": 2,
+     "count": 3,
      "name": "Attack Speed +1%",
-     "pct": 67
+     "pct": 75
     },
     {
      "count": 1,
      "name": "Strength +8",
-     "pct": 33
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 12640,
      "itemLevel": 61,
      "name": "Lionheart Helm",
@@ -30,7 +30,7 @@
   "1": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Strength +5",
      "pct": 100
     }
@@ -41,8 +41,16 @@
      "id": 15411,
      "itemLevel": 63,
      "name": "Mark of Fordring",
-     "pct": 100,
+     "pct": 75,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 278271,
+     "itemLevel": 65,
+     "name": "Seed of Unreason",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
@@ -50,20 +58,20 @@
    "enchants": [],
    "items": [
     {
-     "count": 2,
-     "id": 19325,
-     "itemLevel": 60,
-     "name": "Don Julio's Band",
-     "pct": 67,
-     "quality": 4
+     "count": 3,
+     "id": 272408,
+     "itemLevel": 65,
+     "name": "Cutthroat's Signet",
+     "pct": 75,
+     "quality": 3
     },
     {
      "count": 1,
-     "id": 13098,
-     "itemLevel": 63,
-     "name": "Painweaver Band",
-     "pct": 33,
-     "quality": 3
+     "id": 19325,
+     "itemLevel": 60,
+     "name": "Don Julio's Band",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
@@ -72,10 +80,18 @@
    "items": [
     {
      "count": 3,
+     "id": 19325,
+     "itemLevel": 60,
+     "name": "Don Julio's Band",
+     "pct": 75,
+     "quality": 4
+    },
+    {
+     "count": 1,
      "id": 272408,
      "itemLevel": 65,
      "name": "Cutthroat's Signet",
-     "pct": 100,
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -84,27 +100,27 @@
    "enchants": [],
    "items": [
     {
-     "count": 1,
-     "id": 13965,
-     "itemLevel": 63,
-     "name": "Blackhand's Breadth",
-     "pct": 33,
+     "count": 2,
+     "id": 22321,
+     "itemLevel": 61,
+     "name": "Heart of Wyrmthalak",
+     "pct": 50,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 19289,
-     "itemLevel": 65,
-     "name": "Darkmoon Card: Maelstrom",
-     "pct": 33,
+     "id": 278487,
+     "itemLevel": 72,
+     "name": "Wild God's Favor",
+     "pct": 25,
      "quality": 4
     },
     {
      "count": 1,
-     "id": 22321,
-     "itemLevel": 61,
-     "name": "Heart of Wyrmthalak",
-     "pct": 33,
+     "id": 13965,
+     "itemLevel": 63,
+     "name": "Blackhand's Breadth",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -117,15 +133,23 @@
      "id": 22321,
      "itemLevel": 61,
      "name": "Heart of Wyrmthalak",
-     "pct": 67,
+     "pct": 50,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 13965,
-     "itemLevel": 63,
-     "name": "Blackhand's Breadth",
-     "pct": 33,
+     "id": 19289,
+     "itemLevel": 65,
+     "name": "Darkmoon Card: Maelstrom",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 11815,
+     "itemLevel": 58,
+     "name": "Hand of Justice",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -133,7 +157,7 @@
   "14": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "+5 Agility",
      "pct": 100
     }
@@ -144,77 +168,53 @@
      "id": 272414,
      "itemLevel": 65,
      "name": "Howler's Furs",
-     "pct": 100,
+     "pct": 75,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 278962,
+     "itemLevel": 65,
+     "name": "Omenfur Pelt",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
   "15": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Crusader",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 1,
+     "count": 4,
      "id": 22384,
      "itemLevel": 63,
      "name": "Persuader",
-     "pct": 33,
+     "pct": 100,
      "quality": 4
-    },
-    {
-     "count": 1,
-     "id": 11684,
-     "itemLevel": 60,
-     "name": "Ironfoe",
-     "pct": 33,
-     "quality": 4
-    },
-    {
-     "count": 1,
-     "id": 12940,
-     "itemLevel": 63,
-     "name": "Dal'Rend's Sacred Charge",
-     "pct": 33,
-     "quality": 3
     }
    ]
   },
   "16": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Crusader",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 1,
+     "count": 4,
      "id": 871,
      "itemLevel": 47,
      "name": "Flurry Axe",
-     "pct": 33,
-     "quality": 4
-    },
-    {
-     "count": 1,
-     "id": 19103,
-     "itemLevel": 65,
-     "name": "Frostbite",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 12590,
-     "itemLevel": 63,
-     "name": "Felstriker",
-     "pct": 33,
+     "pct": 100,
      "quality": 4
     }
    ]
@@ -223,28 +223,12 @@
    "enchants": [],
    "items": [
     {
-     "count": 1,
+     "count": 4,
      "id": 19107,
      "itemLevel": 63,
      "name": "Bloodseeker",
-     "pct": 33,
+     "pct": 100,
      "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 18323,
-     "itemLevel": 58,
-     "name": "Satyr's Bow",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 278666,
-     "itemLevel": 65,
-     "name": "Crystalstring Hornbow",
-     "pct": 33,
-     "quality": 4
     }
    ]
   },
@@ -252,32 +236,67 @@
    "enchants": [],
    "items": [
     {
-     "count": 1,
-     "id": 272449,
+     "count": 3,
+     "id": 275042,
      "itemLevel": 20,
-     "name": "Scout's Tabard",
-     "pct": 33,
+     "name": "Farholde Keep Tabard",
+     "pct": 75,
+     "quality": 1
+    },
+    {
+     "count": 1,
+     "id": 23192,
+     "itemLevel": 1,
+     "name": "Tabard of the Scarlet Crusade",
+     "pct": 25,
      "quality": 1
     }
    ]
   },
   "2": {
-   "enchants": [],
+   "enchants": [
+    {
+     "count": 1,
+     "name": "+5 Nature Resistance",
+     "pct": 25
+    },
+    {
+     "count": 1,
+     "name": "+5 Fire Resistance",
+     "pct": 25
+    }
+   ],
    "items": [
     {
-     "count": 2,
-     "id": 272637,
-     "itemLevel": 60,
-     "name": "Premier Mortarplate Shoulders",
-     "pct": 67,
+     "count": 1,
+     "id": 226858,
+     "itemLevel": 65,
+     "name": "Spaulders of Heroism",
+     "pct": 25,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 22241,
-     "itemLevel": 57,
-     "name": "Dark Warder's Pauldrons",
-     "pct": 33,
+     "id": 280903,
+     "itemLevel": 70,
+     "name": "Shoulders of Glory",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 226867,
+     "itemLevel": 65,
+     "name": "Pauldrons of Heroism",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 272741,
+     "itemLevel": 60,
+     "name": "Premier Plate Pauldrons",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -286,11 +305,19 @@
    "enchants": [],
    "items": [
     {
+     "count": 2,
+     "id": 6120,
+     "itemLevel": 1,
+     "name": "Recruit's Shirt",
+     "pct": 50,
+     "quality": 1
+    },
+    {
      "count": 1,
-     "id": 221316,
-     "itemLevel": 55,
-     "name": "Premo's Poise-Demanding Uniform",
-     "pct": 33,
+     "id": 270334,
+     "itemLevel": 1,
+     "name": "Sweat-Stained Shirt",
+     "pct": 25,
      "quality": 1
     }
    ]
@@ -298,19 +325,19 @@
   "4": {
    "enchants": [
     {
-     "count": 2,
+     "count": 3,
      "name": "All Stats +4",
-     "pct": 67
+     "pct": 75
     },
     {
      "count": 1,
      "name": "All Stats +3",
-     "pct": 33
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 252484,
      "itemLevel": 61,
      "name": "Timbermaw Tunic",
@@ -327,7 +354,15 @@
      "id": 272403,
      "itemLevel": 60,
      "name": "Valiant's Waistguard",
-     "pct": 100,
+     "pct": 75,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 279517,
+     "itemLevel": 65,
+     "name": "Frost Giant Belt",
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -335,55 +370,82 @@
   "6": {
    "enchants": [
     {
-     "count": 2,
+     "count": 3,
      "name": "Attack Speed +1%",
-     "pct": 67
+     "pct": 75
     },
     {
      "count": 1,
      "name": "Strength +8",
-     "pct": 33
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 2,
      "id": 15062,
      "itemLevel": 60,
      "name": "Devilsaur Leggings",
-     "pct": 100,
+     "pct": 50,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 226859,
+     "itemLevel": 66,
+     "name": "Legplates of Heroism",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 14554,
+     "itemLevel": 62,
+     "name": "Cloudkeeper Legplates",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
   "7": {
    "enchants": [
     {
-     "count": 2,
+     "count": 4,
      "name": "Speed Increase",
-     "pct": 67
-    },
-    {
-     "count": 1,
-     "name": "Agility +7",
-     "pct": 33
+     "pct": 100
     }
    ],
    "items": [
     {
-     "count": 2,
-     "id": 272477,
+     "count": 1,
+     "id": 226857,
      "itemLevel": 60,
-     "name": "Premier Mortarplate Boots",
-     "pct": 67,
-     "quality": 3
+     "name": "Battleboots of Heroism",
+     "pct": 25,
+     "quality": 4
     },
     {
      "count": 1,
      "id": 287033,
      "itemLevel": 58,
      "name": "Furbolg Berserker's Boots",
-     "pct": 33,
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 278214,
+     "itemLevel": 65,
+     "name": "Rootbreaker Boots",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 272716,
+     "itemLevel": 60,
+     "name": "Premier Plate Boots",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -393,12 +455,17 @@
     {
      "count": 3,
      "name": "Strength +9",
-     "pct": 100
+     "pct": 75
+    },
+    {
+     "count": 1,
+     "name": "+9 Agility",
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 12936,
      "itemLevel": 63,
      "name": "Battleborn Armbraces",
@@ -410,19 +477,35 @@
   "9": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Strength +10",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 2,
      "id": 15063,
      "itemLevel": 58,
      "name": "Devilsaur Gauntlets",
-     "pct": 100,
+     "pct": 50,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 226861,
+     "itemLevel": 55,
+     "name": "Gauntlets of Heroism",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 278537,
+     "itemLevel": 70,
+     "name": "Great-Horn Gauntlets",
+     "pct": 25,
+     "quality": 4
     }
    ]
   }
@@ -430,5 +513,5 @@
  "source": "wcl_top_kills_observed",
  "spec": "Warrior-Fury",
  "spec_name": "Fury",
- "updated_at": "2026-12-15T17:14:33+00:00"
+ "updated_at": "2026-12-19T22:05:57+00:00"
 }

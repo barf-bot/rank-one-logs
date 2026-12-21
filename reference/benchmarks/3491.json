@@ -1,0 +1,99 @@
+{
+ "encounter_id": 3491,
+ "encounter_name": "Chillhowl",
+ "fetched_at": "2026-12-19T22:05:33+00:00",
+ "median_kill_duration_s": 106.5,
+ "site": "forever",
+ "specs": {
+  "Druid-Guardian": {
+   "count": 100,
+   "median_kill_duration_s": 115.1,
+   "metric": "dps",
+   "top1": 732.1,
+   "top10": 636.0,
+   "top100": 503.3,
+   "top50": 542.0
+  },
+  "Druid-Restoration": {
+   "count": 100,
+   "median_kill_duration_s": 163.7,
+   "metric": "hps",
+   "top1": 1330.7,
+   "top10": 1095.2,
+   "top100": 970.8,
+   "top50": 1009.8
+  },
+  "Hunter-BeastMastery": {
+   "count": 100,
+   "median_kill_duration_s": 106.5,
+   "metric": "dps",
+   "top1": 997.4,
+   "top10": 884.4,
+   "top100": 767.9,
+   "top50": 802.8
+  },
+  "Mage-Arcane": {
+   "count": 100,
+   "median_kill_duration_s": 101.8,
+   "metric": "dps",
+   "top1": 1026.5,
+   "top10": 907.1,
+   "top100": 810.1,
+   "top50": 835.8
+  },
+  "Paladin-Protection": {
+   "count": 100,
+   "median_kill_duration_s": 104.9,
+   "metric": "dps",
+   "top1": 592.4,
+   "top10": 487.5,
+   "top100": 390.6,
+   "top50": 421.2
+  },
+  "Priest-Holy": {
+   "count": 100,
+   "median_kill_duration_s": 156.4,
+   "metric": "hps",
+   "top1": 1050.2,
+   "top10": 1002.1,
+   "top100": 891.2,
+   "top50": 925.4
+  },
+  "Rogue-Subtlety": {
+   "count": 100,
+   "median_kill_duration_s": 98.5,
+   "metric": "dps",
+   "top1": 1279.8,
+   "top10": 1130.8,
+   "top100": 1023.6,
+   "top50": 1067.3
+  },
+  "Shaman-Enhancement": {
+   "count": 100,
+   "median_kill_duration_s": 98.2,
+   "metric": "dps",
+   "top1": 1093.1,
+   "top10": 993.3,
+   "top100": 866.7,
+   "top50": 905.9
+  },
+  "Warlock-Affliction": {
+   "count": 100,
+   "median_kill_duration_s": 98.3,
+   "metric": "dps",
+   "top1": 996.8,
+   "top10": 947.0,
+   "top100": 873.0,
+   "top50": 895.1
+  },
+  "Warrior-Fury": {
+   "count": 100,
+   "median_kill_duration_s": 96.9,
+   "metric": "dps",
+   "top1": 1210.9,
+   "top10": 1073.4,
+   "top100": 879.7,
+   "top50": 927.9
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "encounter_id": 3487,
+ "encounter_name": "Del'lynar Songwood",
+ "fetched_at": "2026-12-19T22:04:21+00:00",
+ "median_kill_duration_s": 171.0,
+ "site": "forever",
+ "specs": {
+  "Druid-Guardian": {
+   "count": 100,
+   "median_kill_duration_s": 166.7,
+   "metric": "dps",
+   "top1": 510.2,
+   "top10": 458.3,
+   "top100": 341.3,
+   "top50": 374.7
+  },
+  "Druid-Restoration": {
+   "count": 100,
+   "median_kill_duration_s": 223.6,
+   "metric": "hps",
+   "top1": 1017.6,
+   "top10": 852.0,
+   "top100": 732.7,
+   "top50": 769.0
+  },
+  "Hunter-BeastMastery": {
+   "count": 100,
+   "median_kill_duration_s": 167.0,
+   "metric": "dps",
+   "top1": 805.0,
+   "top10": 707.0,
+   "top100": 619.5,
+   "top50": 643.2
+  },
+  "Mage-Arcane": {
+   "count": 100,
+   "median_kill_duration_s": 165.0,
+   "metric": "dps",
+   "top1": 711.9,
+   "top10": 657.2,
+   "top100": 578.2,
+   "top50": 605.9
+  },
+  "Paladin-Protection": {
+   "count": 100,
+   "median_kill_duration_s": 171.5,
+   "metric": "dps",
+   "top1": 387.5,
+   "top10": 321.1,
+   "top100": 246.9,
+   "top50": 266.7
+  },
+  "Priest-Holy": {
+   "count": 100,
+   "median_kill_duration_s": 218.4,
+   "metric": "hps",
+   "top1": 875.8,
+   "top10": 777.9,
+   "top100": 674.8,
+   "top50": 705.5
+  },
+  "Rogue-Subtlety": {
+   "count": 100,
+   "median_kill_duration_s": 165.8,
+   "metric": "dps",
+   "top1": 948.6,
+   "top10": 875.4,
+   "top100": 797.1,
+   "top50": 823.8
+  },
+  "Shaman-Enhancement": {
+   "count": 100,
+   "median_kill_duration_s": 166.1,
+   "metric": "dps",
+   "top1": 778.0,
+   "top10": 700.4,
+   "top100": 629.2,
+   "top50": 658.9
+  },
+  "Warlock-Affliction": {
+   "count": 100,
+   "median_kill_duration_s": 165.1,
+   "metric": "dps",
+   "top1": 791.5,
+   "top10": 747.2,
+   "top100": 686.5,
+   "top50": 706.7
+  },
+  "Warrior-Fury": {
+   "count": 100,
+   "median_kill_duration_s": 166.1,
+   "metric": "dps",
+   "top1": 896.8,
+   "top10": 713.3,
+   "top100": 604.0,
+   "top50": 636.3
+  }
+ }
+}

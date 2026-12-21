@@ -1,0 +1,99 @@
+{
+ "encounter_id": 3486,
+ "encounter_name": "Elder Tangleclaw",
+ "fetched_at": "2026-12-19T22:03:55+00:00",
+ "median_kill_duration_s": 150.7,
+ "site": "forever",
+ "specs": {
+  "Druid-Guardian": {
+   "count": 100,
+   "median_kill_duration_s": 153.4,
+   "metric": "dps",
+   "top1": 753.1,
+   "top10": 671.5,
+   "top100": 553.8,
+   "top50": 578.4
+  },
+  "Druid-Restoration": {
+   "count": 100,
+   "median_kill_duration_s": 228.4,
+   "metric": "hps",
+   "top1": 1023.3,
+   "top10": 920.9,
+   "top100": 808.7,
+   "top50": 851.6
+  },
+  "Hunter-BeastMastery": {
+   "count": 100,
+   "median_kill_duration_s": 152.6,
+   "metric": "dps",
+   "top1": 977.0,
+   "top10": 828.0,
+   "top100": 715.6,
+   "top50": 753.1
+  },
+  "Mage-Arcane": {
+   "count": 100,
+   "median_kill_duration_s": 153.4,
+   "metric": "dps",
+   "top1": 1152.1,
+   "top10": 1065.1,
+   "top100": 840.7,
+   "top50": 923.7
+  },
+  "Paladin-Protection": {
+   "count": 100,
+   "median_kill_duration_s": 156.3,
+   "metric": "dps",
+   "top1": 1160.2,
+   "top10": 808.3,
+   "top100": 675.4,
+   "top50": 723.5
+  },
+  "Priest-Holy": {
+   "count": 100,
+   "median_kill_duration_s": 196.6,
+   "metric": "hps",
+   "top1": 940.8,
+   "top10": 876.6,
+   "top100": 770.2,
+   "top50": 799.9
+  },
+  "Rogue-Subtlety": {
+   "count": 100,
+   "median_kill_duration_s": 135.6,
+   "metric": "dps",
+   "top1": 1213.2,
+   "top10": 1087.3,
+   "top100": 971.3,
+   "top50": 1019.0
+  },
+  "Shaman-Enhancement": {
+   "count": 100,
+   "median_kill_duration_s": 134.5,
+   "metric": "dps",
+   "top1": 1489.9,
+   "top10": 1162.4,
+   "top100": 1001.4,
+   "top50": 1061.7
+  },
+  "Warlock-Affliction": {
+   "count": 100,
+   "median_kill_duration_s": 142.2,
+   "metric": "dps",
+   "top1": 1001.8,
+   "top10": 940.9,
+   "top100": 874.0,
+   "top50": 899.9
+  },
+  "Warrior-Fury": {
+   "count": 100,
+   "median_kill_duration_s": 134.5,
+   "metric": "dps",
+   "top1": 1301.0,
+   "top10": 1118.3,
+   "top100": 930.8,
+   "top50": 976.0
+  }
+ }
+}

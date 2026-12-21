@@ -1,32 +1,37 @@
 {
  "class": "Druid",
- "median_ilvl": 61,
- "sampled_players": 3,
+ "median_ilvl": 62.0,
+ "sampled_players": 4,
  "slots": {
   "0": {
    "enchants": [
     {
-     "count": 3,
+     "count": 2,
      "name": "Healing and Spell Damage +8",
-     "pct": 100
+     "pct": 50
+    },
+    {
+     "count": 2,
+     "name": "Spirit +8",
+     "pct": 50
     }
    ],
    "items": [
     {
      "count": 2,
-     "id": 252561,
-     "itemLevel": 61,
-     "name": "Living Crown",
-     "pct": 67,
+     "id": 226786,
+     "itemLevel": 60,
+     "name": "Feralheart Headdress",
+     "pct": 50,
      "quality": 4
     },
     {
-     "count": 1,
-     "id": 260212,
-     "itemLevel": 56,
-     "name": "Bad Hat",
-     "pct": 33,
-     "quality": 3
+     "count": 2,
+     "id": 252561,
+     "itemLevel": 61,
+     "name": "Living Crown",
+     "pct": 50,
+     "quality": 4
     }
    ]
   },
@@ -35,16 +40,32 @@
     {
      "count": 3,
      "name": "Healing Spells +11, Damage Spells +4",
-     "pct": 100
+     "pct": 75
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 2,
      "id": 18723,
      "itemLevel": 62,
      "name": "Animated Chain Necklace",
-     "pct": 100,
+     "pct": 50,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 1443,
+     "itemLevel": 60,
+     "name": "Jeweled Amulet of Cainwyn",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 13960,
+     "itemLevel": 61,
+     "name": "Heart of the Fiend",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -54,18 +75,26 @@
    "items": [
     {
      "count": 2,
-     "id": 16058,
-     "itemLevel": 63,
-     "name": "Fordring's Seal",
-     "pct": 67,
+     "id": 22334,
+     "itemLevel": 62,
+     "name": "Band of Mending",
+     "pct": 50,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 22334,
-     "itemLevel": 62,
-     "name": "Band of Mending",
-     "pct": 33,
+     "id": 275970,
+     "itemLevel": 63,
+     "name": "Initiate's Signet of Resolve",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 272407,
+     "itemLevel": 65,
+     "name": "Blessed Band of Light",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -74,19 +103,19 @@
    "enchants": [],
    "items": [
     {
-     "count": 1,
+     "count": 2,
      "id": 272407,
      "itemLevel": 65,
      "name": "Blessed Band of Light",
-     "pct": 33,
+     "pct": 50,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 22334,
-     "itemLevel": 62,
-     "name": "Band of Mending",
-     "pct": 33,
+     "id": 16058,
+     "itemLevel": 63,
+     "name": "Fordring's Seal",
+     "pct": 25,
      "quality": 3
     },
     {
@@ -94,7 +123,7 @@
      "id": 278519,
      "itemLevel": 65,
      "name": "Votive Ring",
-     "pct": 33,
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -103,19 +132,19 @@
    "enchants": [],
    "items": [
     {
-     "count": 2,
-     "id": 19288,
-     "itemLevel": 65,
-     "name": "Darkmoon Card: Blue Dragon",
-     "pct": 67,
-     "quality": 4
-    },
-    {
-     "count": 1,
+     "count": 3,
      "id": 272439,
      "itemLevel": 65,
      "name": "Serenity Field",
-     "pct": 33,
+     "pct": 75,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 18470,
+     "itemLevel": 62,
+     "name": "Royal Seal of Eldre'Thalas",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -124,19 +153,19 @@
    "enchants": [],
    "items": [
     {
-     "count": 2,
-     "id": 18470,
-     "itemLevel": 62,
-     "name": "Royal Seal of Eldre'Thalas",
-     "pct": 67,
-     "quality": 3
+     "count": 3,
+     "id": 19288,
+     "itemLevel": 65,
+     "name": "Darkmoon Card: Blue Dragon",
+     "pct": 75,
+     "quality": 4
     },
     {
      "count": 1,
      "id": 272439,
      "itemLevel": 65,
      "name": "Serenity Field",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -144,14 +173,14 @@
   "14": {
    "enchants": [
     {
-     "count": 2,
+     "count": 3,
      "name": "+5 All Resistances",
-     "pct": 67
+     "pct": 75
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 18510,
      "itemLevel": 62,
      "name": "Hide of the Wild",
@@ -163,67 +192,54 @@
   "15": {
    "enchants": [
     {
-     "count": 2,
+     "count": 4,
      "name": "Insight",
-     "pct": 67
-    },
-    {
-     "count": 1,
-     "name": "Healing Spells +100, Damage Spells +34",
-     "pct": 33
+     "pct": 100
     }
    ],
    "items": [
     {
-     "count": 1,
-     "id": 18491,
-     "itemLevel": 57,
-     "name": "Lorespinner",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 812,
-     "itemLevel": 54,
-     "name": "Glowing Brightwood Staff",
-     "pct": 33,
-     "quality": 4
-    },
-    {
-     "count": 1,
+     "count": 3,
      "id": 13360,
      "itemLevel": 63,
      "name": "Gift of the Elven Magi",
-     "pct": 33,
+     "pct": 75,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 278223,
+     "itemLevel": 70,
+     "name": "Fang of the Forlorn",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
   "16": {
    "enchants": [
     {
-     "count": 2,
+     "count": 3,
      "name": "+6 Intellect and +5 Spirit",
-     "pct": 67
+     "pct": 75
     }
    ],
    "items": [
     {
-     "count": 1,
+     "count": 2,
      "id": 15805,
      "itemLevel": 61,
      "name": "Penelope's Rose",
-     "pct": 33,
+     "pct": 50,
      "quality": 3
     },
     {
-     "count": 1,
-     "id": 11928,
+     "count": 2,
+     "id": 19312,
      "itemLevel": 60,
-     "name": "Thaurissan's Royal Scepter",
-     "pct": 33,
-     "quality": 3
+     "name": "Lei of the Lifegiver",
+     "pct": 50,
+     "quality": 4
     }
    ]
   },
@@ -232,18 +248,26 @@
    "items": [
     {
      "count": 2,
-     "id": 249396,
-     "itemLevel": 25,
-     "name": "Mystic Mushroom",
-     "pct": 67,
+     "id": 279250,
+     "itemLevel": 65,
+     "name": "Idol of Swiftness",
+     "pct": 50,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 272429,
+     "itemLevel": 65,
+     "name": "Idol of Synthesis",
+     "pct": 25,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 22398,
-     "itemLevel": 62,
-     "name": "Idol of Rejuvenation",
-     "pct": 33,
+     "id": 249396,
+     "itemLevel": 25,
+     "name": "Mystic Mushroom",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -253,10 +277,10 @@
    "items": [
     {
      "count": 1,
-     "id": 5976,
-     "itemLevel": 1,
-     "name": "Guild Tabard",
-     "pct": 33,
+     "id": 275042,
+     "itemLevel": 20,
+     "name": "Farholde Keep Tabard",
+     "pct": 25,
      "quality": 1
     }
    ]
@@ -265,13 +289,13 @@
    "enchants": [
     {
      "count": 1,
-     "name": "+5 Nature Resistance",
-     "pct": 33
+     "name": "+5 Shadow Resistance",
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 226785,
      "itemLevel": 65,
      "name": "Feralheart Mantle",
@@ -285,10 +309,10 @@
    "items": [
     {
      "count": 1,
-     "id": 271668,
-     "itemLevel": 1,
-     "name": "Thendal Survivalist's Shirt",
-     "pct": 33,
+     "id": 3342,
+     "itemLevel": 15,
+     "name": "Captain Sander's Shirt",
+     "pct": 25,
      "quality": 1
     },
     {
@@ -296,15 +320,23 @@
      "id": 221316,
      "itemLevel": 55,
      "name": "Premo's Poise-Demanding Uniform",
-     "pct": 33,
+     "pct": 25,
      "quality": 1
     },
     {
      "count": 1,
-     "id": 270334,
-     "itemLevel": 1,
-     "name": "Sweat-Stained Shirt",
-     "pct": 33,
+     "id": 859,
+     "itemLevel": 17,
+     "name": "Fine Cloth Shirt",
+     "pct": 25,
+     "quality": 1
+    },
+    {
+     "count": 1,
+     "id": 5107,
+     "itemLevel": 14,
+     "name": "Deckhand's Shirt",
+     "pct": 25,
      "quality": 1
     }
    ]
@@ -312,36 +344,23 @@
   "4": {
    "enchants": [
     {
+     "count": 3,
+     "name": "All Stats +4",
+     "pct": 75
+    },
+    {
      "count": 1,
      "name": "All Stats +3",
-     "pct": 33
-    },
-    {
-     "count": 1,
-     "name": "Spell Power +6 and Armor +40",
-     "pct": 33
-    },
-    {
-     "count": 1,
-     "name": "Intellect +10",
-     "pct": 33
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 1,
-     "id": 22272,
-     "itemLevel": 52,
-     "name": "Forest's Embrace",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
+     "count": 3,
      "id": 226783,
      "itemLevel": 60,
      "name": "Feralheart Embrace",
-     "pct": 33,
+     "pct": 75,
      "quality": 4
     },
     {
@@ -349,7 +368,7 @@
      "id": 13346,
      "itemLevel": 63,
      "name": "Robes of the Exalted",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -362,7 +381,15 @@
      "id": 226780,
      "itemLevel": 65,
      "name": "Feralheart Cord",
-     "pct": 67,
+     "pct": 50,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 19047,
+     "itemLevel": 58,
+     "name": "Wisdom of the Timbermaw",
+     "pct": 25,
      "quality": 3
     },
     {
@@ -370,7 +397,7 @@
      "id": 14553,
      "itemLevel": 61,
      "name": "Sash of Mercy",
-     "pct": 33,
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -380,17 +407,17 @@
     {
      "count": 2,
      "name": "Healing and Spell Damage +8",
-     "pct": 67
+     "pct": 50
     },
     {
-     "count": 1,
-     "name": "Spell Power +5 and Armor +32",
-     "pct": 33
+     "count": 2,
+     "name": "Spirit +8",
+     "pct": 50
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 4,
      "id": 226787,
      "itemLevel": 66,
      "name": "Feralheart Pants",
@@ -402,26 +429,18 @@
   "7": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Speed Increase",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 2,
+     "count": 4,
      "id": 226781,
      "itemLevel": 60,
      "name": "Feralheart Sandals",
-     "pct": 67,
-     "quality": 4
-    },
-    {
-     "count": 1,
-     "id": 226774,
-     "itemLevel": 60,
-     "name": "Feralheart Galoshes",
-     "pct": 33,
+     "pct": 100,
      "quality": 4
     }
    ]
@@ -429,14 +448,9 @@
   "8": {
    "enchants": [
     {
-     "count": 2,
+     "count": 4,
      "name": "Healing Spells +24",
-     "pct": 67
-    },
-    {
-     "count": 1,
-     "name": "Healing Spells +16, Damage Spells +6",
-     "pct": 33
+     "pct": 100
     }
    ],
    "items": [
@@ -445,7 +459,15 @@
      "id": 226782,
      "itemLevel": 65,
      "name": "Feralheart Bindings",
-     "pct": 100,
+     "pct": 75,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 13208,
+     "itemLevel": 61,
+     "name": "Bleak Howler Armguards",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -454,30 +476,22 @@
    "enchants": [
     {
      "count": 2,
-     "name": "Spell Power +6 and Armor +40",
-     "pct": 67
+     "name": "Haste +1%",
+     "pct": 50
     },
     {
-     "count": 1,
-     "name": "Skinning +10",
-     "pct": 33
+     "count": 2,
+     "name": "Spell Power +6 and Armor +40",
+     "pct": 50
     }
    ],
    "items": [
     {
-     "count": 2,
+     "count": 4,
      "id": 226784,
      "itemLevel": 55,
      "name": "Feralheart Gauntlets",
-     "pct": 67,
-     "quality": 4
-    },
-    {
-     "count": 1,
-     "id": 226777,
-     "itemLevel": 55,
-     "name": "Feralheart Hands",
-     "pct": 33,
+     "pct": 100,
      "quality": 4
     }
    ]
@@ -486,5 +500,5 @@
  "source": "wcl_top_kills_observed",
  "spec": "Druid-Restoration",
  "spec_name": "Restoration",
- "updated_at": "2026-12-15T17:14:09+00:00"
+ "updated_at": "2026-12-19T22:05:38+00:00"
 }

@@ -1,36 +1,31 @@
 {
  "class": "Hunter",
- "median_ilvl": 60,
- "sampled_players": 3,
+ "median_ilvl": 63.0,
+ "sampled_players": 4,
  "slots": {
   "0": {
    "enchants": [
     {
-     "count": 1,
+     "count": 4,
      "name": "Agility +8",
-     "pct": 33
-    },
-    {
-     "count": 1,
-     "name": "Attack Speed +1%",
-     "pct": 33
+     "pct": 100
     }
    ],
    "items": [
     {
      "count": 2,
-     "id": 252605,
-     "itemLevel": 61,
-     "name": "Black Dragonscale Helm",
-     "pct": 67,
+     "id": 280898,
+     "itemLevel": 70,
+     "name": "Wildstalker's Helm",
+     "pct": 50,
      "quality": 4
     },
     {
-     "count": 1,
-     "id": 226887,
-     "itemLevel": 60,
-     "name": "Beastmaster's Cap",
-     "pct": 33,
+     "count": 2,
+     "id": 252605,
+     "itemLevel": 61,
+     "name": "Black Dragonscale Helm",
+     "pct": 50,
      "quality": 4
     }
    ]
@@ -38,26 +33,26 @@
   "1": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Agility +5",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 2,
-     "id": 15411,
-     "itemLevel": 63,
-     "name": "Mark of Fordring",
-     "pct": 67,
-     "quality": 3
+     "count": 3,
+     "id": 18404,
+     "itemLevel": 65,
+     "name": "Onyxia Tooth Pendant",
+     "pct": 75,
+     "quality": 4
     },
     {
      "count": 1,
-     "id": 22150,
+     "id": 15411,
      "itemLevel": 63,
-     "name": "Beads of Ogre Might",
-     "pct": 33,
+     "name": "Mark of Fordring",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -66,19 +61,19 @@
    "enchants": [],
    "items": [
     {
-     "count": 1,
+     "count": 2,
      "id": 19325,
      "itemLevel": 60,
      "name": "Don Julio's Band",
-     "pct": 33,
+     "pct": 50,
      "quality": 4
     },
     {
      "count": 1,
-     "id": 275968,
-     "itemLevel": 63,
-     "name": "Initiate's Signet of Ferocity",
-     "pct": 33,
+     "id": 260217,
+     "itemLevel": 62,
+     "name": "Eagle's Head Signet",
+     "pct": 25,
      "quality": 3
     },
     {
@@ -86,7 +81,7 @@
      "id": 272408,
      "itemLevel": 65,
      "name": "Cutthroat's Signet",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -95,11 +90,11 @@
    "enchants": [],
    "items": [
     {
-     "count": 2,
+     "count": 3,
      "id": 272408,
      "itemLevel": 65,
      "name": "Cutthroat's Signet",
-     "pct": 67,
+     "pct": 75,
      "quality": 3
     },
     {
@@ -107,7 +102,7 @@
      "id": 19325,
      "itemLevel": 60,
      "name": "Don Julio's Band",
-     "pct": 33,
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -116,27 +111,27 @@
    "enchants": [],
    "items": [
     {
+     "count": 2,
+     "id": 13965,
+     "itemLevel": 63,
+     "name": "Blackhand's Breadth",
+     "pct": 50,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 280065,
+     "itemLevel": 61,
+     "name": "Behemoth Bones",
+     "pct": 25,
+     "quality": 3
+    },
+    {
      "count": 1,
      "id": 22321,
      "itemLevel": 61,
      "name": "Heart of Wyrmthalak",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 280071,
-     "itemLevel": 61,
-     "name": "Flamebreak Talisman",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 13965,
-     "itemLevel": 63,
-     "name": "Blackhand's Breadth",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -145,28 +140,20 @@
    "enchants": [],
    "items": [
     {
-     "count": 1,
-     "id": 19120,
-     "itemLevel": 51,
-     "name": "Rune of the Guard Captain",
-     "pct": 33,
-     "quality": 2
-    },
-    {
-     "count": 1,
+     "count": 2,
      "id": 13965,
      "itemLevel": 63,
      "name": "Blackhand's Breadth",
-     "pct": 33,
+     "pct": 50,
      "quality": 3
     },
     {
-     "count": 1,
-     "id": 270275,
-     "itemLevel": 51,
-     "name": "Cleansed Vilebranch Medallion",
-     "pct": 33,
-     "quality": 2
+     "count": 2,
+     "id": 22321,
+     "itemLevel": 61,
+     "name": "Heart of Wyrmthalak",
+     "pct": 50,
+     "quality": 3
     }
    ]
   },
@@ -175,16 +162,32 @@
     {
      "count": 3,
      "name": "+5 Agility",
-     "pct": 100
+     "pct": 75
     }
    ],
    "items": [
     {
-     "count": 2,
+     "count": 1,
+     "id": 13122,
+     "itemLevel": 55,
+     "name": "Dark Phantom Cape",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 11626,
+     "itemLevel": 53,
+     "name": "Blackveil Cape",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
      "id": 13340,
      "itemLevel": 63,
      "name": "Cape of the Black Baron",
-     "pct": 67,
+     "pct": 25,
      "quality": 3
     },
     {
@@ -192,7 +195,7 @@
      "id": 272414,
      "itemLevel": 65,
      "name": "Howler's Furs",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -202,7 +205,12 @@
     {
      "count": 3,
      "name": "Agility +25",
-     "pct": 100
+     "pct": 75
+    },
+    {
+     "count": 1,
+     "name": "Agility +15",
+     "pct": 25
     }
    ],
    "items": [
@@ -211,47 +219,42 @@
      "id": 279910,
      "itemLevel": 62,
      "name": "Beastslayer's Trident",
-     "pct": 100,
+     "pct": 75,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 278669,
+     "itemLevel": 70,
+     "name": "Blackmaw Chopper",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
   "17": {
    "enchants": [
     {
-     "count": 2,
+     "count": 4,
      "name": "+2% Crit",
-     "pct": 67
-    },
-    {
-     "count": 1,
-     "name": "Scope (+7 Damage)",
-     "pct": 33
+     "pct": 100
     }
    ],
    "items": [
     {
-     "count": 1,
-     "id": 13023,
-     "itemLevel": 63,
-     "name": "Eaglehorn Long Bow",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 279273,
-     "itemLevel": 65,
-     "name": "Hyper Deluxe Sniper Rifle Mk XVII",
-     "pct": 33,
+     "count": 2,
+     "id": 278666,
+     "itemLevel": 70,
+     "name": "Crystalstring Hornbow",
+     "pct": 50,
      "quality": 4
     },
     {
-     "count": 1,
+     "count": 2,
      "id": 19107,
      "itemLevel": 63,
      "name": "Bloodseeker",
-     "pct": 33,
+     "pct": 50,
      "quality": 3
     }
    ]
@@ -261,18 +264,10 @@
    "items": [
     {
      "count": 1,
-     "id": 272449,
+     "id": 19031,
      "itemLevel": 20,
-     "name": "Scout's Tabard",
-     "pct": 33,
-     "quality": 1
-    },
-    {
-     "count": 1,
-     "id": 275042,
-     "itemLevel": 20,
-     "name": "Farholde Keep Tabard",
-     "pct": 33,
+     "name": "Frostwolf Battle Tabard",
+     "pct": 25,
      "quality": 1
     }
    ]
@@ -282,10 +277,18 @@
    "items": [
     {
      "count": 1,
+     "id": 278410,
+     "itemLevel": 70,
+     "name": "Spaulders of the King's Hunt",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
      "id": 18686,
      "itemLevel": 62,
      "name": "Bone Golem Shoulders",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
     },
     {
@@ -293,16 +296,16 @@
      "id": 226884,
      "itemLevel": 65,
      "name": "Beastmaster's Mantle",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 272736,
-     "itemLevel": 60,
-     "name": "Premier Chainmail Pauldrons",
-     "pct": 33,
-     "quality": 3
+     "id": 280897,
+     "itemLevel": 70,
+     "name": "Wildstalker's Spaulders",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
@@ -311,18 +314,10 @@
    "items": [
     {
      "count": 1,
-     "id": 127,
+     "id": 270334,
      "itemLevel": 1,
-     "name": "Trapper's Shirt",
-     "pct": 33,
-     "quality": 1
-    },
-    {
-     "count": 1,
-     "id": 271668,
-     "itemLevel": 1,
-     "name": "Thendal Survivalist's Shirt",
-     "pct": 33,
+     "name": "Sweat-Stained Shirt",
+     "pct": 25,
      "quality": 1
     },
     {
@@ -330,7 +325,7 @@
      "id": 148,
      "itemLevel": 1,
      "name": "Rugged Trapper's Shirt",
-     "pct": 33,
+     "pct": 25,
      "quality": 1
     }
    ]
@@ -340,7 +335,12 @@
     {
      "count": 3,
      "name": "All Stats +4",
-     "pct": 100
+     "pct": 75
+    },
+    {
+     "count": 1,
+     "name": "All Stats +3",
+     "pct": 25
     }
    ],
    "items": [
@@ -349,7 +349,15 @@
      "id": 252483,
      "itemLevel": 61,
      "name": "Dawn Armor",
-     "pct": 100,
+     "pct": 75,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 280896,
+     "itemLevel": 72,
+     "name": "Wildstalker's Breastplate",
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -362,103 +370,117 @@
      "id": 272397,
      "itemLevel": 60,
      "name": "Ranger's Belt",
-     "pct": 100,
+     "pct": 75,
      "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 22232,
+     "itemLevel": 61,
+     "name": "Marksman's Girdle",
+     "pct": 25,
+     "quality": 3
     }
    ]
   },
   "6": {
    "enchants": [
     {
-     "count": 1,
+     "count": 4,
      "name": "Agility +8",
-     "pct": 33
-    },
-    {
-     "count": 1,
-     "name": "Attack Speed +1%",
-     "pct": 33
-    },
-    {
-     "count": 1,
-     "name": "Attack Power +8 and Armor +32",
-     "pct": 33
+     "pct": 100
     }
    ],
    "items": [
     {
-     "count": 2,
-     "id": 15062,
-     "itemLevel": 60,
-     "name": "Devilsaur Leggings",
-     "pct": 67,
+     "count": 1,
+     "id": 16678,
+     "itemLevel": 61,
+     "name": "Beaststalker's Pants",
+     "pct": 25,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 226882,
-     "itemLevel": 66,
-     "name": "Beastmaster's Pants",
-     "pct": 33,
+     "id": 15062,
+     "itemLevel": 60,
+     "name": "Devilsaur Leggings",
+     "pct": 25,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 18736,
+     "itemLevel": 62,
+     "name": "Plaguehound Leggings",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 273900,
+     "itemLevel": 60,
+     "name": "Wildstalker's Legguards",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
   "7": {
    "enchants": [
     {
-     "count": 2,
+     "count": 3,
      "name": "Speed Increase",
-     "pct": 67
+     "pct": 75
     },
     {
      "count": 1,
      "name": "Agility +7",
-     "pct": 33
+     "pct": 25
     }
    ],
    "items": [
     {
      "count": 2,
-     "id": 226881,
-     "itemLevel": 60,
-     "name": "Beastmaster's Treads",
-     "pct": 67,
+     "id": 280894,
+     "itemLevel": 70,
+     "name": "Wildstalker's Greaves",
+     "pct": 50,
      "quality": 4
     },
     {
      "count": 1,
-     "id": 272713,
-     "itemLevel": 60,
-     "name": "Premier Chainmail Boots",
-     "pct": 33,
+     "id": 13967,
+     "itemLevel": 61,
+     "name": "Windreaver Greaves",
+     "pct": 25,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 226881,
+     "itemLevel": 60,
+     "name": "Beastmaster's Treads",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
   "8": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "+9 Agility",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 2,
-     "id": 18296,
-     "itemLevel": 56,
-     "name": "Marksman Bands",
-     "pct": 67,
-     "quality": 3
-    },
-    {
-     "count": 1,
+     "count": 4,
      "id": 226885,
      "itemLevel": 65,
      "name": "Beastmaster's Bindings",
-     "pct": 33,
+     "pct": 100,
      "quality": 3
     }
    ]
@@ -466,18 +488,26 @@
   "9": {
    "enchants": [
     {
-     "count": 3,
+     "count": 4,
      "name": "Agility +10",
      "pct": 100
     }
    ],
    "items": [
     {
-     "count": 2,
+     "count": 1,
+     "id": 18368,
+     "itemLevel": 60,
+     "name": "Gordok's Gloves",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
      "id": 15063,
      "itemLevel": 58,
      "name": "Devilsaur Gauntlets",
-     "pct": 67,
+     "pct": 25,
      "quality": 3
     },
     {
@@ -485,7 +515,15 @@
      "id": 226883,
      "itemLevel": 55,
      "name": "Beastmaster's Gauntlets",
-     "pct": 33,
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 279257,
+     "itemLevel": 65,
+     "name": "Mourning Handguards",
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -494,5 +532,5 @@
  "source": "wcl_top_kills_observed",
  "spec": "Hunter-BeastMastery",
  "spec_name": "BeastMastery",
- "updated_at": "2026-12-15T17:14:12+00:00"
+ "updated_at": "2026-12-19T22:05:40+00:00"
 }

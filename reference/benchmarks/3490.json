@@ -1,0 +1,99 @@
+{
+ "encounter_id": 3490,
+ "encounter_name": "Sonya Darkhallow",
+ "fetched_at": "2026-12-19T22:05:10+00:00",
+ "median_kill_duration_s": 287.9,
+ "site": "forever",
+ "specs": {
+  "Druid-Guardian": {
+   "count": 100,
+   "median_kill_duration_s": 280.4,
+   "metric": "dps",
+   "top1": 481.2,
+   "top10": 374.6,
+   "top100": 298.7,
+   "top50": 318.8
+  },
+  "Druid-Restoration": {
+   "count": 100,
+   "median_kill_duration_s": 297.4,
+   "metric": "hps",
+   "top1": 981.6,
+   "top10": 830.9,
+   "top100": 728.6,
+   "top50": 776.7
+  },
+  "Hunter-BeastMastery": {
+   "count": 100,
+   "median_kill_duration_s": 298.5,
+   "metric": "dps",
+   "top1": 637.7,
+   "top10": 585.5,
+   "top100": 488.8,
+   "top50": 531.0
+  },
+  "Mage-Arcane": {
+   "count": 100,
+   "median_kill_duration_s": 291.4,
+   "metric": "dps",
+   "top1": 661.9,
+   "top10": 618.9,
+   "top100": 552.0,
+   "top50": 572.8
+  },
+  "Paladin-Protection": {
+   "count": 100,
+   "median_kill_duration_s": 283.4,
+   "metric": "dps",
+   "top1": 349.2,
+   "top10": 278.0,
+   "top100": 212.3,
+   "top50": 229.5
+  },
+  "Priest-Holy": {
+   "count": 100,
+   "median_kill_duration_s": 291.2,
+   "metric": "hps",
+   "top1": 979.0,
+   "top10": 841.4,
+   "top100": 715.1,
+   "top50": 748.4
+  },
+  "Rogue-Subtlety": {
+   "count": 100,
+   "median_kill_duration_s": 286.2,
+   "metric": "dps",
+   "top1": 862.6,
+   "top10": 803.0,
+   "top100": 721.7,
+   "top50": 753.7
+  },
+  "Shaman-Enhancement": {
+   "count": 100,
+   "median_kill_duration_s": 279.0,
+   "metric": "dps",
+   "top1": 795.2,
+   "top10": 718.0,
+   "top100": 620.3,
+   "top50": 654.7
+  },
+  "Warlock-Affliction": {
+   "count": 100,
+   "median_kill_duration_s": 287.7,
+   "metric": "dps",
+   "top1": 734.4,
+   "top10": 684.0,
+   "top100": 623.1,
+   "top50": 645.1
+  },
+  "Warrior-Fury": {
+   "count": 100,
+   "median_kill_duration_s": 285.3,
+   "metric": "dps",
+   "top1": 768.8,
+   "top10": 665.7,
+   "top100": 580.6,
+   "top50": 607.4
+  }
+ }
+}

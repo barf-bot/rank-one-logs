@@ -1,0 +1,99 @@
+{
+ "encounter_id": 3485,
+ "encounter_name": "Ravus and Darlissa",
+ "fetched_at": "2026-12-19T22:03:32+00:00",
+ "median_kill_duration_s": 151.7,
+ "site": "forever",
+ "specs": {
+  "Druid-Guardian": {
+   "count": 100,
+   "median_kill_duration_s": 156.9,
+   "metric": "dps",
+   "top1": 673.7,
+   "top10": 567.6,
+   "top100": 465.1,
+   "top50": 492.8
+  },
+  "Druid-Restoration": {
+   "count": 100,
+   "median_kill_duration_s": 193.2,
+   "metric": "hps",
+   "top1": 1176.0,
+   "top10": 1038.1,
+   "top100": 917.4,
+   "top50": 955.0
+  },
+  "Hunter-BeastMastery": {
+   "count": 100,
+   "median_kill_duration_s": 157.2,
+   "metric": "dps",
+   "top1": 776.8,
+   "top10": 705.9,
+   "top100": 590.0,
+   "top50": 625.2
+  },
+  "Mage-Arcane": {
+   "count": 100,
+   "median_kill_duration_s": 144.8,
+   "metric": "dps",
+   "top1": 783.7,
+   "top10": 699.7,
+   "top100": 606.3,
+   "top50": 649.2
+  },
+  "Paladin-Protection": {
+   "count": 100,
+   "median_kill_duration_s": 152.5,
+   "metric": "dps",
+   "top1": 628.6,
+   "top10": 513.8,
+   "top100": 417.9,
+   "top50": 446.7
+  },
+  "Priest-Holy": {
+   "count": 100,
+   "median_kill_duration_s": 181.2,
+   "metric": "hps",
+   "top1": 1022.5,
+   "top10": 903.8,
+   "top100": 794.3,
+   "top50": 825.7
+  },
+  "Rogue-Subtlety": {
+   "count": 100,
+   "median_kill_duration_s": 141.2,
+   "metric": "dps",
+   "top1": 1097.4,
+   "top10": 967.6,
+   "top100": 809.0,
+   "top50": 856.0
+  },
+  "Shaman-Enhancement": {
+   "count": 100,
+   "median_kill_duration_s": 142.9,
+   "metric": "dps",
+   "top1": 899.6,
+   "top10": 780.1,
+   "top100": 660.9,
+   "top50": 693.9
+  },
+  "Warlock-Affliction": {
+   "count": 100,
+   "median_kill_duration_s": 144.5,
+   "metric": "dps",
+   "top1": 1041.7,
+   "top10": 916.9,
+   "top100": 808.4,
+   "top50": 851.0
+  },
+  "Warrior-Fury": {
+   "count": 100,
+   "median_kill_duration_s": 142.5,
+   "metric": "dps",
+   "top1": 929.3,
+   "top10": 849.4,
+   "top100": 645.2,
+   "top50": 705.2
+  }
+ }
+}

@@ -1,32 +1,53 @@
 {
  "class": "Druid",
- "median_ilvl": 61,
- "sampled_players": 3,
+ "median_ilvl": 62.5,
+ "sampled_players": 4,
  "slots": {
   "0": {
    "enchants": [
     {
+     "count": 2,
+     "name": "Strength +8",
+     "pct": 50
+    },
+    {
      "count": 1,
      "name": "Agility +8",
-     "pct": 33
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 2,
+     "count": 1,
      "id": 12587,
      "itemLevel": 63,
      "name": "Eye of Rend",
-     "pct": 67,
+     "pct": 25,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 226792,
+     "id": 226801,
      "itemLevel": 60,
-     "name": "Feralheart Cap",
-     "pct": 33,
+     "name": "Feralheart Faceguard",
+     "pct": 25,
      "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 287019,
+     "itemLevel": 53,
+     "name": "Defias Enforcer's Mask",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 10261,
+     "itemLevel": 63,
+     "name": "Adventurer's Bandana",
+     "pct": 25,
+     "quality": 2
     }
    ]
   },
@@ -34,26 +55,23 @@
    "enchants": [
     {
      "count": 2,
+     "name": "Strength +5",
+     "pct": 50
+    },
+    {
+     "count": 2,
      "name": "Agility +5",
-     "pct": 67
+     "pct": 50
     }
    ],
    "items": [
     {
-     "count": 2,
+     "count": 4,
      "id": 19491,
      "itemLevel": 65,
      "name": "Amulet of the Darkmoon",
-     "pct": 67,
+     "pct": 100,
      "quality": 4
-    },
-    {
-     "count": 1,
-     "id": 15411,
-     "itemLevel": 63,
-     "name": "Mark of Fordring",
-     "pct": 33,
-     "quality": 3
     }
    ]
   },
@@ -61,19 +79,35 @@
    "enchants": [],
    "items": [
     {
-     "count": 2,
-     "id": 272408,
-     "itemLevel": 65,
-     "name": "Cutthroat's Signet",
-     "pct": 67,
+     "count": 1,
+     "id": 19325,
+     "itemLevel": 60,
+     "name": "Don Julio's Band",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 13373,
+     "itemLevel": 60,
+     "name": "Band of Flesh",
+     "pct": 25,
      "quality": 3
     },
     {
      "count": 1,
-     "id": 22255,
-     "itemLevel": 57,
-     "name": "Magma Forged Band",
-     "pct": 33,
+     "id": 12544,
+     "itemLevel": 60,
+     "name": "Thrall's Resolve",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 272408,
+     "itemLevel": 65,
+     "name": "Cutthroat's Signet",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -82,11 +116,27 @@
    "enchants": [],
    "items": [
     {
-     "count": 3,
+     "count": 2,
+     "id": 272408,
+     "itemLevel": 65,
+     "name": "Cutthroat's Signet",
+     "pct": 50,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 275971,
+     "itemLevel": 63,
+     "name": "Initiate's Signet of Vigilance",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
      "id": 19325,
      "itemLevel": 60,
      "name": "Don Julio's Band",
-     "pct": 100,
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -96,18 +146,18 @@
    "items": [
     {
      "count": 2,
-     "id": 13965,
-     "itemLevel": 63,
-     "name": "Blackhand's Breadth",
-     "pct": 67,
+     "id": 272437,
+     "itemLevel": 65,
+     "name": "Adaptive Combat Assistant",
+     "pct": 50,
      "quality": 3
     },
     {
-     "count": 1,
+     "count": 2,
      "id": 280065,
      "itemLevel": 61,
      "name": "Behemoth Bones",
-     "pct": 33,
+     "pct": 50,
      "quality": 3
     }
    ]
@@ -117,45 +167,79 @@
    "items": [
     {
      "count": 1,
-     "id": 13965,
-     "itemLevel": 63,
-     "name": "Blackhand's Breadth",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 22321,
-     "itemLevel": 61,
-     "name": "Heart of Wyrmthalak",
-     "pct": 33,
-     "quality": 3
+     "id": 19289,
+     "itemLevel": 65,
+     "name": "Darkmoon Card: Maelstrom",
+     "pct": 25,
+     "quality": 4
     },
     {
      "count": 1,
      "id": 270275,
      "itemLevel": 51,
      "name": "Cleansed Vilebranch Medallion",
-     "pct": 33,
+     "pct": 25,
      "quality": 2
+    },
+    {
+     "count": 1,
+     "id": 22321,
+     "itemLevel": 61,
+     "name": "Heart of Wyrmthalak",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 13965,
+     "itemLevel": 63,
+     "name": "Blackhand's Breadth",
+     "pct": 25,
+     "quality": 3
     }
    ]
   },
   "14": {
    "enchants": [
     {
-     "count": 3,
+     "count": 2,
+     "name": "Armor +70",
+     "pct": 50
+    },
+    {
+     "count": 1,
+     "name": "Armor +60",
+     "pct": 25
+    },
+    {
+     "count": 1,
      "name": "+5 Agility",
-     "pct": 100
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
-     "id": 13340,
-     "itemLevel": 63,
-     "name": "Cape of the Black Baron",
-     "pct": 100,
+     "count": 2,
+     "id": 272415,
+     "itemLevel": 65,
+     "name": "Stalwart Cloak",
+     "pct": 50,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 13397,
+     "itemLevel": 62,
+     "name": "Stoneskin Gargoyle Cape",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 11626,
+     "itemLevel": 53,
+     "name": "Blackveil Cape",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -163,35 +247,40 @@
   "15": {
    "enchants": [
     {
-     "count": 3,
+     "count": 2,
+     "name": "Crusader",
+     "pct": 50
+    },
+    {
+     "count": 2,
      "name": "Weapon Damage +9",
-     "pct": 100
+     "pct": 50
     }
    ],
    "items": [
     {
-     "count": 1,
-     "id": 278614,
-     "itemLevel": 65,
-     "name": "Strataspike",
-     "pct": 33,
-     "quality": 4
+     "count": 2,
+     "id": 9449,
+     "itemLevel": 34,
+     "name": "Manual Crowd Pummeler",
+     "pct": 50,
+     "quality": 3
     },
     {
      "count": 1,
      "id": 19323,
      "itemLevel": 60,
      "name": "The Unstoppable Force",
-     "pct": 33,
+     "pct": 25,
      "quality": 4
     },
     {
      "count": 1,
-     "id": 9449,
-     "itemLevel": 34,
-     "name": "Manual Crowd Pummeler",
-     "pct": 33,
-     "quality": 3
+     "id": 278614,
+     "itemLevel": 70,
+     "name": "Strataspike",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
@@ -199,19 +288,11 @@
    "enchants": [],
    "items": [
     {
-     "count": 1,
-     "id": 272427,
+     "count": 3,
+     "id": 23198,
      "itemLevel": 65,
-     "name": "Howling Idol",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 22397,
-     "itemLevel": 57,
-     "name": "Idol of Ferocity",
-     "pct": 33,
+     "name": "Idol of Brutality",
+     "pct": 75,
      "quality": 3
     },
     {
@@ -219,21 +300,8 @@
      "id": 220606,
      "itemLevel": 60,
      "name": "Idol of the Dream",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
-    }
-   ]
-  },
-  "18": {
-   "enchants": [],
-   "items": [
-    {
-     "count": 1,
-     "id": 275042,
-     "itemLevel": 20,
-     "name": "Farholde Keep Tabard",
-     "pct": 33,
-     "quality": 1
     }
    ]
   },
@@ -242,26 +310,34 @@
    "items": [
     {
      "count": 1,
+     "id": 280987,
+     "itemLevel": 70,
+     "name": "Grovekeeper Spaulders",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 226798,
+     "itemLevel": 65,
+     "name": "Feralheart Pauldrons",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 12927,
+     "itemLevel": 61,
+     "name": "Truestrike Shoulders",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
      "id": 16708,
      "itemLevel": 60,
      "name": "Shadowcraft Spaulders",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 22241,
-     "itemLevel": 57,
-     "name": "Dark Warder's Pauldrons",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 226790,
-     "itemLevel": 65,
-     "name": "Feralheart Epaulets",
-     "pct": 33,
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -270,19 +346,27 @@
    "enchants": [],
    "items": [
     {
-     "count": 1,
-     "id": 4334,
-     "itemLevel": 34,
-     "name": "Formal White Shirt",
-     "pct": 33,
+     "count": 2,
+     "id": 270334,
+     "itemLevel": 1,
+     "name": "Sweat-Stained Shirt",
+     "pct": 50,
      "quality": 1
     },
     {
      "count": 1,
-     "id": 221316,
-     "itemLevel": 55,
-     "name": "Premo's Poise-Demanding Uniform",
-     "pct": 33,
+     "id": 4333,
+     "itemLevel": 31,
+     "name": "Dark Silk Shirt",
+     "pct": 25,
+     "quality": 1
+    },
+    {
+     "count": 1,
+     "id": 271668,
+     "itemLevel": 1,
+     "name": "Thendal Survivalist's Shirt",
+     "pct": 25,
      "quality": 1
     }
    ]
@@ -290,14 +374,14 @@
   "4": {
    "enchants": [
     {
-     "count": 2,
+     "count": 3,
      "name": "All Stats +4",
-     "pct": 67
+     "pct": 75
     },
     {
      "count": 1,
-     "name": "All Stats +3",
-     "pct": 33
+     "name": "Stamina +5 and Armor +40",
+     "pct": 25
     }
    ],
    "items": [
@@ -306,16 +390,24 @@
      "id": 252484,
      "itemLevel": 61,
      "name": "Timbermaw Tunic",
-     "pct": 67,
+     "pct": 50,
      "quality": 4
     },
     {
      "count": 1,
-     "id": 22274,
-     "itemLevel": 52,
-     "name": "Grizzled Pelt",
-     "pct": 33,
-     "quality": 3
+     "id": 278509,
+     "itemLevel": 65,
+     "name": "Vest of the Lightless Sky",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 226804,
+     "itemLevel": 60,
+     "name": "Feralheart Armor",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
@@ -323,11 +415,35 @@
    "enchants": [],
    "items": [
     {
-     "count": 3,
+     "count": 1,
+     "id": 278497,
+     "itemLevel": 75,
+     "name": "Cord of Ancient Burden",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 226797,
+     "itemLevel": 65,
+     "name": "Feralheart Waistguard",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 272521,
+     "itemLevel": 68,
+     "name": "Premier Legionnaire's Dragonhide Belt",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
      "id": 272396,
      "itemLevel": 60,
      "name": "Shifter's Belt",
-     "pct": 100,
+     "pct": 25,
      "quality": 4
     }
    ]
@@ -336,112 +452,128 @@
    "enchants": [
     {
      "count": 1,
-     "name": "Stamina +5 and Armor +40",
-     "pct": 33
-    },
-    {
-     "count": 1,
      "name": "Attack Power +10 and Armor +40",
-     "pct": 33
+     "pct": 25
     },
     {
      "count": 1,
-     "name": "Agility +8",
-     "pct": 33
+     "name": "Stamina +5 and Armor +40",
+     "pct": 25
+    },
+    {
+     "count": 1,
+     "name": "Defense +4 and Stamina +10",
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 2,
      "id": 15065,
      "itemLevel": 57,
      "name": "Warbear Woolies",
-     "pct": 100,
+     "pct": 50,
      "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 226799,
+     "itemLevel": 66,
+     "name": "Feralheart Legguards",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 278319,
+     "itemLevel": 68,
+     "name": "Leggings of the White Summit",
+     "pct": 25,
+     "quality": 4
     }
    ]
   },
   "7": {
    "enchants": [
     {
-     "count": 2,
-     "name": "Agility +5",
-     "pct": 67
+     "count": 3,
+     "name": "Stamina +5 and Armor +40",
+     "pct": 75
     },
     {
      "count": 1,
      "name": "Agility +7",
-     "pct": 33
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 1,
-     "id": 278930,
-     "itemLevel": 65,
-     "name": "Stillwater Striders",
-     "pct": 33,
+     "count": 2,
+     "id": 272519,
+     "itemLevel": 68,
+     "name": "Premier Centurion's Dragonhide Boots",
+     "pct": 50,
      "quality": 4
     },
     {
      "count": 1,
-     "id": 12553,
-     "itemLevel": 59,
-     "name": "Swiftwalker Boots",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 226794,
+     "id": 226803,
      "itemLevel": 60,
-     "name": "Feralheart Walkers",
-     "pct": 33,
+     "name": "Feralheart Treads",
+     "pct": 25,
      "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 16711,
+     "itemLevel": 59,
+     "name": "Shadowcraft Boots",
+     "pct": 25,
+     "quality": 3
     }
    ]
   },
   "8": {
    "enchants": [
     {
-     "count": 1,
-     "name": "Agility +7",
-     "pct": 33
-    },
-    {
-     "count": 1,
-     "name": "Strength +7",
-     "pct": 33
-    },
-    {
-     "count": 1,
+     "count": 2,
      "name": "+9 Agility",
-     "pct": 33
+     "pct": 50
+    },
+    {
+     "count": 1,
+     "name": "Stamina +9",
+     "pct": 25
+    },
+    {
+     "count": 1,
+     "name": "Strength +9",
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 1,
-     "id": 18375,
-     "itemLevel": 62,
-     "name": "Bracers of the Eclipse",
-     "pct": 33,
-     "quality": 3
+     "count": 2,
+     "id": 272518,
+     "itemLevel": 68,
+     "name": "Premier Legionnaire's Dragonhide Bracers",
+     "pct": 50,
+     "quality": 4
     },
     {
      "count": 1,
-     "id": 22204,
-     "itemLevel": 60,
-     "name": "Wristguards of Renown",
-     "pct": 33,
-     "quality": 3
-    },
-    {
-     "count": 1,
-     "id": 226788,
+     "id": 226796,
      "itemLevel": 65,
-     "name": "Feralheart Bands",
-     "pct": 33,
+     "name": "Feralheart Wristguards",
+     "pct": 25,
+     "quality": 3
+    },
+    {
+     "count": 1,
+     "id": 16710,
+     "itemLevel": 57,
+     "name": "Shadowcraft Bracers",
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -449,23 +581,39 @@
   "9": {
    "enchants": [
     {
-     "count": 2,
-     "name": "Agility +10",
-     "pct": 67
+     "count": 3,
+     "name": "Stamina +5 and Armor +40",
+     "pct": 75
     },
     {
      "count": 1,
-     "name": "Strength +10",
-     "pct": 33
+     "name": "Agility +10",
+     "pct": 25
     }
    ],
    "items": [
     {
-     "count": 3,
+     "count": 2,
+     "id": 272520,
+     "itemLevel": 68,
+     "name": "Premier Champion's Dragonhide Gloves",
+     "pct": 50,
+     "quality": 4
+    },
+    {
+     "count": 1,
+     "id": 226802,
+     "itemLevel": 55,
+     "name": "Feralheart Grips",
+     "pct": 25,
+     "quality": 4
+    },
+    {
+     "count": 1,
      "id": 19049,
      "itemLevel": 61,
      "name": "Timbermaw Brawlers",
-     "pct": 100,
+     "pct": 25,
      "quality": 3
     }
    ]
@@ -474,5 +622,5 @@
  "source": "wcl_top_kills_observed",
  "spec": "Druid-Guardian",
  "spec_name": "Guardian",
- "updated_at": "2026-12-15T17:14:07+00:00"
+ "updated_at": "2026-12-19T22:05:35+00:00"
 }
