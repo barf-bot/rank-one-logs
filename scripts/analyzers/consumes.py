@@ -281,7 +281,7 @@ def render_markdown(res: dict[str, Any]) -> str:
             f"| {r['name']} | {r['spec']} | {fe_str} | {r['food_uptime_pct']:.0f}% | {we_str} | {cc_str} | {bp} | {miss} |"
         )
 
-    worst = [r for r in res["players"] if r["score"] < 70]
+    worst = [r for r in res["players"] if r["score"] < 70 or not r["best_has_flask_or_elix"]]
     if worst:
         lines.append("\n**Players missing major consumables:**")
         for r in worst:

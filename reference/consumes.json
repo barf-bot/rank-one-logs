@@ -63,7 +63,7 @@
     },
     "elixir_defensive": {
       "label": "Defensive / Tank Elixir",
-      "ids": [1250920, 11348, 1250931, 1250981, 3223, 24363, 12175, 11371],
+      "ids": [1250920, 11348, 1250931, 1250981, 3223, 24363, 12175, 11371, 27653],
       "name_exact": [
         "Elixir of the Phalanx",
         "Greater Armor",
@@ -72,20 +72,21 @@
         "Troll's Blood Elixir",
         "Mana Regeneration",
         "Armor",
-        "Gift of Arthas"
+        "Gift of Arthas",
+        "Elixir of Dodging"
       ],
       "name_contains": ["Elixir of the Phalanx", "Elixir of Superior Defense", "Elixir of Fortitude", "Elixir of Greater Fortitude", "Elixir of the Whale", "Troll's Blood"]
     },
     "food": {
       "label": "Food (Well Fed)",
-      "ids": [1249520, 1248422, 1248420, 1249927, 1249926, 1248406, 1249519, 19710, 18192, 18194, 24799, 25661, 22730],
-      "name_exact": ["Well Fed", "Increased Stamina", "Increased Intellect", "Increased Agility", "Blessed Sunfruit", "Blessed Sunfruit Juice"],
+      "ids": [1249520, 1248422, 1248420, 1249927, 1249926, 1248406, 1249519, 19710, 18192, 18194, 24799, 25661, 22730, 1252576, 436432, 1302113],
+      "name_exact": ["Well Fed", "Increased Stamina", "Increased Intellect", "Increased Agility", "Blessed Sunfruit", "Blessed Sunfruit Juice", "Savory Whimsyfin Delight", "Trail Snack"],
       "name_contains": ["Well Fed"]
     },
     "stamina_drink": {
       "label": "Stamina Alcohol (Grog/Rum)",
-      "ids": [22789, 25804, 20875, 460332, 25722],
-      "name_exact": ["Gordok Green Grog", "Rumsey Rum Black Label", "Rumsey Rum", "Warmed Rumsey with Cream", "Rumsey Rum Dark"],
+      "ids": [22789, 25804, 20875, 460332, 25722, 22790, 26004],
+      "name_exact": ["Gordok Green Grog", "Rumsey Rum Black Label", "Rumsey Rum", "Warmed Rumsey with Cream", "Rumsey Rum Dark", "Kreeg's Stout Beatdown", "Mistletoe"],
       "name_contains": ["Rumsey Rum", "Gordok Green Grog"]
     },
     "raid_buffs": {
@@ -146,8 +147,8 @@
     {
       "key": "protection_potion",
       "label": "Protection / Utility Potion",
-      "ids": [17546, 17543, 17544, 17548, 17549, 3169, 6615, 24364],
-      "name_contains": ["nature protection", "shadow protection", "fire protection", "frost protection", "arcane protection", "invulnerability", "free action", "living action"]
+      "ids": [17546, 17543, 17544, 17548, 17549, 3169, 6615, 24364, 17540],
+      "name_contains": ["nature protection", "shadow protection", "fire protection", "frost protection", "arcane protection", "invulnerability", "free action", "living action", "stoneshield"]
     },
     {
       "key": "explosive",

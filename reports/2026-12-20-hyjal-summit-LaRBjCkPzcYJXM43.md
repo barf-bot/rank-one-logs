@@ -159,7 +159,7 @@ Standard enchants = Chest, Wrist, Hands, Feet, Back, Main Hand (cheap/mandatory)
 | Erzdruide Ranni | Druid-Feral | Elixir of the Mongoose, Troll's Blood Elixir (91%) | 100% | NONE | healing_potion:1 | OK/food | no weapon oil/stone |
 | Oldy Jr | Warrior-Fury | Flask of Natural Aggression, Elixir of Greater Fortitude, Elixir of the Mongoose +2 (94%) | 82% | Sharpened +8, Weighted +8 (91%) | 0 | OK/food | 0 combat pots/runes/HS |
 | Evo Godslayer | Rogue-Subtlety | Elixir of the Mongoose, Greater Strength, Winterfall Firewater (68%) | 100% | Sharpened +8 (55%) | healing_potion:2 | OK/food | OK |
-| Iron Mîke | Paladin-Protection | Flask of the Titans, Supreme Power, Elixir of the Phalanx +1 (71%) | 54% | Wizard Oil (55%) | mana_potion:2 | OK/food | OK |
+| Iron Mîke | Paladin-Protection | Flask of the Titans, Supreme Power, Elixir of Dodging +2 (71%) | 54% | Wizard Oil (55%) | mana_potion:2 | OK/food | OK |
 | Zazza Jr | Priest-Holy | Distilled Wisdom, Greater Cleric's Elixir (71%) | 35% | Lesser Mana Oil, Lesser Wizard Oil (73%) | mana_potion:17 | OK/food | low food uptime (35%) |
 | Nylaki Moonlight | Druid-Restoration | Distilled Wisdom, Greater Cleric's Elixir, Greater Mageblood Elixir (72%) | 100% | Lesser Mana Oil (100%) | mana_potion:20, rune:2 | OK/food | OK |
 | Barf Yznarf | Druid-Balance | Supreme Power, Arcane Elixir, Lesser Mageblood Elixir (83%) | 83% | Wizard Oil (82%) | healing_potion:4, mana_potion:10 | OK/food | OK |
@@ -174,6 +174,7 @@ Standard enchants = Chest, Wrist, Hands, Feet, Back, Main Hand (cheap/mandatory)
 **Players missing major consumables:**
 - **Shem Pate** (Hunter-Marksmanship): NO flask/elixirs all raid, NO food all raid
 - **Arthas Lichtschwur** (Paladin-Holy): dropped flask/elixirs on best pull, no weapon oil/stone
+- **Arnok Uruk** (Warrior-Protection): dropped flask/elixirs on best pull, no food on best pull
 
 ## 5. Avoidable Damage & Boss Mechanics
 
