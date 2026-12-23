@@ -99,12 +99,18 @@ Scope: WCL's 15 boss pulls (7 kills / 8 wipes); trash pulls are excluded from bo
 - Logged major cooldowns included **29 Innervates, 28 Barkskins, 23 Death Wishes, 15 Vanishes, 15 Bestial Wraths, 12 Shield Walls, 12 Last Stands, 11 Evasions, and 7 Rebirths**.
 - Long pre-pull buffs are frequently under-logged by WCL; do not interpret the archive's 0% Fortitude/Mark of the Wild coverage as proof that nobody brought them.
 
-## Next-raid priorities
+## Player-by-player improvements
 
-1. **Sonya late-phase execution:** prioritize Healthstones/Healing Potions, triage the zero-heal deaths, and review positioning/targeting around Shadow Sphere, Fan of Knives, Mark of the Raven, and Deepening Shadows.
-2. **Maintain the missing raid debuffs:** Judgement of Wisdom first, then Demoralizing Shout and Faerie Fire.
-3. **Fix the cheap gear/enchant gaps** listed above before chasing another rotation problem.
-4. **Keep the consumable checklist on the pull sheet:** flasks/elixirs, food, weapon oils, combat pots/runes, and Healthstones.
+- **Evo Godslayer:** Upgrade Head (Defias Enforcer's Mask 53), Neck (Sentimental Locket 54), Shoulder (Defias Enforcer's Shoulderpads 53), and Wrist (Overgrown Cuffs 43). Keep the consumable routine (24 combat uses); on Sonya #57, the Deepening Shadows death had only 58 overkill, so positioning/defensive timing is the next fix.
+- **Oldy Jr:** Gear is i62 with no weak slots flagged; fix execution, not equipment. #3 was 491 DPS (36% of top-50 Fury) with 83% active / 87% while alive, and Sonya deaths were Fan of Knives twice and Shadow Sphere once. Bring combat pots/runes/Healthstones.
+- **Illinari Moonshadow:** Add Chest/Hands enchants and upgrade Legs (50), Feet (53), and Back (53); bring food. Fan of Knives was 106,510 damage across Sonya pulls and 23,765 of 34,166 damage taken on #60. Keep pets on Avatar of Vengeance and save Bestial Wrath/Rapid Fire for that window.
+- **Nyuki One:** Add Chest/Feet/Back enchants; upgrade Head (42), Legs (44), and Finger 2 (52). Fix uptime first: 68% total / 70% while alive on #3, despite 24 dispels.
+- **Moon Magic:** Gear is not the main problem; fix movement and consumables. Five Sonya early deaths included Shadow Barrage at 0:59 and Mark of the Raven at 3:14 on #58, plus Mark of the Raven at 5:23 on #60; zero logged combat potions/runes/Healthstones.
+- **Mr Loverlover:** Upgrade main hand (54) and address positioning while dispelling. The 32 dispels and 10 triage heals are good, but there were seven Sonya early deaths, including zero-heal deaths on #53, #54, and #56.
+- **Bauern Milch:** Add Shoulder enchant. On Ravus/Darlissa #47, the Wicked Discharge death window had only 13% healing coverage and no Healthstone/Healing Potion; review defensive/consumable usage there.
+- **Green Ka:** Replace the green shoulder item and bring food on pulls. Sonya #56 was a healed-but-overwhelmed death (59,066 damage taken, 46,545 healing); review tank positioning/defensives rather than simply adding more healing.
+- **Firedust Asheborn:** Add Head enchant. Sonya early deaths on #53, #55, and #56 were healed but overwhelmed; review Shield Wall/Last Stand timing and crushing-blow mitigation.
+- **Ziz Questionable:** Gear is i63; the actionable items are Chest/Back enchants and reapplying flask/elixirs before #3. Ziz had zero early deaths, so don't spend the next raid trying to fix a nonexistent survival problem.
 
 ## Method notes
 
