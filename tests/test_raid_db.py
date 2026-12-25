@@ -33,6 +33,7 @@ class TestRaidDb(unittest.TestCase):
             ref_dir=self.ref_dir,
             db_path=self.db_path,
             report_code=report_code,
+            editorial_dir=os.path.join(self.tmpdir, "editorial"),
         )
 
     def test_build_and_incremental_upsert(self) -> None:
@@ -49,6 +50,16 @@ class TestRaidDb(unittest.TestCase):
         conn = sqlite3.connect(self.db_path)
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0], 1)
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM encounters").fetchone()[0], 1)
+        self.assertGreater(conn.execute("SELECT COUNT(*) FROM report_players").fetchone()[0], 0)
+        self.assertGreater(conn.execute("SELECT COUNT(*) FROM report_priorities").fetchone()[0], 0)
+        self.assertGreater(conn.execute("SELECT COUNT(*) FROM player_actions").fetchone()[0], 0)
+        self.assertGreater(conn.execute("SELECT COUNT(*) FROM encounter_rules").fetchone()[0], 0)
+        self.assertGreater(conn.execute("SELECT COUNT(*) FROM mechanic_rules").fetchone()[0], 0)
+        self.assertGreater(conn.execute("SELECT COUNT(*) FROM icons").fetchone()[0], 0)
+        self.assertEqual(
+            conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()[0],
+            raid_db.SCHEMA_VERSION,
+        )
         conn.close()
 
     def test_all_query_actions(self) -> None:
@@ -93,6 +104,24 @@ class TestRaidDb(unittest.TestCase):
             db_path=self.db_path,
         )
         self.assertIn("Pumper", out_sql)
+
+        # Schema v2 new read actions
+        out_prios = raid_db.run_query({"action": "priorities"}, db_path=self.db_path)
+        self.assertIn("Top Priorities", out_prios)
+        self.assertIn("Boss Scorecard", out_prios)
+
+        out_util = raid_db.run_query({"action": "utility", "encounter": "Ancient"}, db_path=self.db_path)
+        self.assertIn("Utility, Survivability & MVPs", out_util)
+
+        out_rules = raid_db.run_query({"action": "rules", "encounter": "Sonya"}, db_path=self.db_path)
+        self.assertIn("Sonya Darkhallow", out_rules)
+        self.assertIn("Shadow Strike", out_rules)
+
+        out_audits = raid_db.run_query({"action": "audits"}, db_path=self.db_path)
+        self.assertIn("Structured Audits", out_audits)
+
+        out_anns = raid_db.run_query({"action": "annotations"}, db_path=self.db_path)
+        self.assertIn("Report Annotations", out_anns)
 
     def test_sql_readonly_enforcement(self) -> None:
         self._build()

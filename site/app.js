@@ -234,6 +234,18 @@
           rows.sort((ra, rb) => {
             const ca = ra.children[colIdx];
             const cb = rb.children[colIdx];
+            const sa = ca && ca.dataset && ca.dataset.sort !== undefined ? ca.dataset.sort : null;
+            const sb = cb && cb.dataset && cb.dataset.sort !== undefined ? cb.dataset.sort : null;
+            if (sa !== null && sb !== null) {
+              const na = Number(sa);
+              const nb = Number(sb);
+              if (!Number.isNaN(na) && !Number.isNaN(nb)) {
+                if (na !== nb) return (na - nb) * dir;
+              } else {
+                const cmp = sa.localeCompare(sb);
+                if (cmp !== 0) return cmp * dir;
+              }
+            }
             const va = parseSortValue(ca ? ca.textContent : "");
             const vb = parseSortValue(cb ? cb.textContent : "");
 

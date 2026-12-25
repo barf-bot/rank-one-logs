@@ -2,8 +2,8 @@
 """Table-first, multi-boss-native Warcraft Logs raid analyzer (offline, zero API calls).
 
 Usage:
-  python3 scripts/analyze.py [code]                                  # full table-first Markdown report
-  python3 scripts/analyze.py [code] --write                          # also save to reports/YYYY-MM-DD-...md
+  python3 scripts/analyze.py [code]                                  # on-demand full table-first Markdown report
+  python3 scripts/analyze.py [code] --out /tmp/report.md             # optional export to an explicit file path
   python3 scripts/analyze.py [code] --discord                        # compact Discord tables
   python3 scripts/analyze.py [code] --list-encounters                # list encounters in report
   python3 scripts/analyze.py [code] --encounter 3490                 # single-boss deep dive
@@ -124,33 +124,36 @@ def _strip_for_json(out: dict[str, Any]) -> dict[str, Any]:
     return payload
 
 
-def _boss_bottleneck(eout: dict[str, Any]) -> str:
-    """One crisp objective bottleneck label for the Raid Boss Scorecard."""
+def boss_bottleneck_detail(eout: dict[str, Any]) -> tuple[str, str]:
+    """Return (bottleneck_label, related_ability_name) for the Raid Boss Scorecard."""
     m = eout["bundle"]["manifest"]
     best = m.get("best_pull") or {}
     if m.get("wipes", 0) == 0 and eout["deaths"]["early_deaths_count"] == 0:
-        return "Clean kill"
+        return "Clean kill", ""
     ts = eout["mechanics"].get("tank_swap") or {}
     if ts.get("armor_shred"):
         tot_sh = sum(t["shredded_hits"] for t in ts["armor_shred"])
-        return f"Tank swap ({tot_sh} shredded hits)"
+        return f"Tank swap ({tot_sh} shredded hits)", ts.get("ability") or ""
     flags = [r for r in eout["mechanics"]["unified"] if r["flagged"]]
     if flags:
         top = flags[0]
         r_s = f"{top['ratio']:.1f}x" if (top["ratio"] is not None and not top["ratio_is_inf"]) else top["label"]
-        return f"{top['ability']} ({r_s})"
+        return f"{top['ability']} ({r_s})", top["ability"]
     st = eout["deaths"]["category_counts"].get("starved", 0)
     if st >= 2:
-        return f"Healing gaps ({st} starved)"
+        return f"Healing gaps ({st} starved)", ""
     if best and not best.get("kill"):
-        return f"Wipe @ {best.get('boss_hp_left_pct')}%"
-    return f"{eout['deaths']['early_deaths_count']} early death(s)"
+        return f"Wipe @ {best.get('boss_hp_left_pct')}%", ""
+    return f"{eout['deaths']['early_deaths_count']} early death(s)", ""
 
 
-def _priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> list[dict[str, str]]:
-    """Synthesize up to 8 objectively verified, highest-impact fixes."""
-    rows: list[dict[str, str]] = []
-    # Sort progression bosses first
+def _boss_bottleneck(eout: dict[str, Any]) -> str:
+    return boss_bottleneck_detail(eout)[0]
+
+
+def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Synthesize up to 8 objectively verified, structured highest-impact fixes."""
+    rows: list[dict[str, Any]] = []
     ordered_encs = sorted(
         enc_outs,
         key=lambda eo: (
@@ -162,105 +165,196 @@ def _priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> 
 
     for eo in ordered_encs:
         is_prog = eo["bundle"]["manifest"].get("wipes", 0) > 0
+        eid = eo["bundle"].get("encounter_id")
         bname = eo["bundle"].get("encounter_name") or eo["bundle"]["manifest"].get("zone") or "Boss"
         # 1. Kill-gap math
         kg = eo["wipes"].get("kill_gap")
         if kg:
+            headline = f"Best #{kg['fight']} left {kg['hp_left_pct']:.2f}%"
+            subdetail = f"~{common.fmt_num(kg['est_remaining_hp'])} HP · {kg['seconds_short']}s"
+            fix_lines = ["Clean up 1-2 early deaths", "Finish execute cleanly"]
             rows.append({
                 "impact": "KILL",
+                "finding_type": "kill_gap",
+                "encounter_id": eid,
                 "boss": bname,
-                "finding": f"Best #{kg['fight']} left {kg['hp_left_pct']:.2f}% (~{common.fmt_num(kg['est_remaining_hp'])} HP, {kg['seconds_short']}s)",
+                "ability_name": "",
+                "headline": headline,
+                "subdetail": subdetail,
+                "finding": f"{headline} (~{common.fmt_num(kg['est_remaining_hp'])} HP, {kg['seconds_short']}s)",
+                "owners_list": [],
                 "owners": "Raid",
+                "fix_lines": fix_lines,
                 "fix": "Clean up 1-2 early deaths & finish execute cleanly",
+                "debuffs_detail": [],
             })
         # 2. Armor-shredded tank swaps (objective proof!)
         ts = eo["mechanics"].get("tank_swap") or {}
+        ts_ability = ts.get("ability") or "shred debuff"
         for t in (ts.get("armor_shred") or [])[:2]:
+            headline = f"{t['shredded_hits']} boss melee hits while armor shredded"
+            subdetail = f"<={common.fmt_num(t['threshold_armor'])} · {common.fmt_num(t['shredded_dmg'])} dmg"
+            fix_txt = f"Taunt-swap immediately on {ts_ability}"
             rows.append({
                 "impact": "HIGH",
+                "finding_type": "armor_shred",
+                "encounter_id": eid,
                 "boss": bname,
-                "finding": f"{t['shredded_hits']} boss melee hits while armor shredded (<={common.fmt_num(t['threshold_armor'])}, {common.fmt_num(t['shredded_dmg'])} dmg)",
+                "ability_name": ts.get("ability") or "",
+                "headline": headline,
+                "subdetail": subdetail,
+                "finding": f"{headline} (<={common.fmt_num(t['threshold_armor'])}, {common.fmt_num(t['shredded_dmg'])} dmg)",
+                "owners_list": [t["name"]],
                 "owners": t["name"],
-                "fix": f"Taunt-swap immediately on {ts.get('ability', 'shred debuff')}",
+                "fix_lines": [fix_txt],
+                "fix": fix_txt,
+                "debuffs_detail": [],
             })
         # 3. Empirical elevated / avoidable mechanics + positioning clumps
         enc_mech_added = 0
         for u in eo["mechanics"]["unified"]:
             if not u["flagged"] or len(rows) >= 14:
                 continue
-            # Skip trivial avoidable ticks well below clean-kill baseline
             if (u["ratio"] is not None and not u["ratio_is_inf"] and u["ratio"] < 0.6 and u["nt_dmg"] < 15_000):
                 continue
-            # Cap non-progression farm kills to 1 row so they never crowd out wipe bosses
             if not is_prog and enc_mech_added >= 1:
                 continue
             ratio_s = "NEW!" if u["ratio_is_inf"] else (f"{u['ratio']:.1f}x" if u["ratio"] is not None else u["label"])
-            owners = ", ".join(o["name"] for o in u["offenders"][:3]) or "Raid"
+            owners_list = [o["name"] for o in u["offenders"][:3]]
+            owners = ", ".join(owners_list) or "Raid"
             detail = u["pos_note"] or f"{common.fmt_num(u['total_raid_dmg'])} dmg ({ratio_s} vs clean)"
             fix = u["how_to_fix"] or f"Bring {u['ability']} down toward {common.fmt_num(u['base_nt_dpm'])}/min"
             high_cond = is_prog and (u["ratio_is_inf"] or (u["ratio"] or 0) >= 2.0 or ("AVOIDABLE" in u["label"] and u["nt_dmg"] >= 15_000))
+            headline = f"{u['ability']} {ratio_s}"
             rows.append({
                 "impact": "HIGH" if high_cond else "MED",
+                "finding_type": "mechanic",
+                "encounter_id": eid,
                 "boss": bname,
-                "finding": f"{u['ability']} {ratio_s}: {detail}",
+                "ability_name": u["ability"],
+                "headline": headline,
+                "subdetail": detail,
+                "finding": f"{headline}: {detail}",
+                "owners_list": owners_list,
                 "owners": owners,
+                "fix_lines": [fix],
                 "fix": fix,
+                "debuffs_detail": [],
             })
             enc_mech_added += 1
         # 4. Tank crits
         for t in eo["healing"]["tank_coverage"]:
             if t.get("melee_crits", 0) > 0:
+                headline = f"{t['melee_crits']} melee crits in death windows"
+                fix_txt = "Check defense/crit cap & crushing mitigation"
                 rows.append({
                     "impact": "HIGH",
+                    "finding_type": "tank_crit",
+                    "encounter_id": eid,
                     "boss": bname,
-                    "finding": f"{t['melee_crits']} melee crits in death windows",
+                    "ability_name": "Melee",
+                    "headline": headline,
+                    "subdetail": "",
+                    "finding": headline,
+                    "owners_list": [t["name"]],
                     "owners": t["name"],
-                    "fix": "Check defense/crit cap & crushing mitigation",
+                    "fix_lines": [fix_txt],
+                    "fix": fix_txt,
+                    "debuffs_detail": [],
                 })
         # 5. Starved / healing-gap deaths
         d_res = eo["deaths"]
         starved = d_res["category_counts"].get("starved", 0)
         if starved >= 3:
+            headline = f"{starved}/{d_res['early_deaths_count']} early deaths starved >=3s"
+            subdetail = f"{d_res['zero_heal_slow_count']} @0 heal · {d_res['no_consume_slow_count']} no HS/pot"
+            fix_txt = "Assign triage/Healthstone usage inside dangerous windows"
             rows.append({
                 "impact": "HIGH",
+                "finding_type": "starved_deaths",
+                "encounter_id": eid,
                 "boss": bname,
-                "finding": f"{starved}/{d_res['early_deaths_count']} early deaths starved >=3s ({d_res['zero_heal_slow_count']} @0 heal, {d_res['no_consume_slow_count']} no HS/pot)",
+                "ability_name": "",
+                "headline": headline,
+                "subdetail": subdetail,
+                "finding": f"{headline} ({d_res['zero_heal_slow_count']} @0 heal, {d_res['no_consume_slow_count']} no HS/pot)",
+                "owners_list": [],
                 "owners": "Healers / All",
-                "fix": "Assign triage/Healthstone usage inside dangerous windows",
+                "fix_lines": [fix_txt],
+                "fix": fix_txt,
+                "debuffs_detail": [],
             })
 
     # Raid-wide prep items (consumes, enchants, debuffs)
     bad_cons = [r for r in root_out["consumes"]["players"] if not r["best_has_flask_or_elix"]]
     if bad_cons:
+        headline = f"{len(bad_cons)} player(s) missing flask/elixirs on best pull"
+        owners_list = [r["name"] for r in bad_cons[:4]]
+        fix_txt = "Reapply flask/elixirs before pull timer"
         rows.append({
             "impact": "PREP",
+            "finding_type": "missing_consumes",
+            "encounter_id": None,
             "boss": "All",
-            "finding": f"{len(bad_cons)} player(s) missing flask/elixirs on best pull",
-            "owners": ", ".join(r["name"] for r in bad_cons[:4]),
-            "fix": "Reapply flask/elixirs before pull timer",
+            "ability_name": "",
+            "headline": headline,
+            "subdetail": "",
+            "finding": headline,
+            "owners_list": owners_list,
+            "owners": ", ".join(owners_list),
+            "fix_lines": [fix_txt],
+            "fix": fix_txt,
+            "debuffs_detail": [],
         })
     no_ench = [r for r in root_out["gear"]["players"] if len(r["missing_standard"]) >= 3]
     if no_ench:
+        headline = "Missing >=3/6 standard enchants"
+        owners_list = [r["name"] for r in no_ench[:4]]
+        owners_txt = ", ".join(f"{r['name']} ({6-len(r['missing_standard'])}/6)" for r in no_ench[:4])
+        fix_txt = "Apply cheap standard enchants (Chest/Wrist/Hands/Feet/Back/MH)"
         rows.append({
             "impact": "PREP",
+            "finding_type": "missing_enchants",
+            "encounter_id": None,
             "boss": "All",
-            "finding": "Missing >=3/6 standard enchants",
-            "owners": ", ".join(f"{r['name']} ({6-len(r['missing_standard'])}/6)" for r in no_ench[:4]),
-            "fix": "Apply cheap standard enchants (Chest/Wrist/Hands/Feet/Back/MH)",
+            "ability_name": "",
+            "headline": headline,
+            "subdetail": "",
+            "finding": headline,
+            "owners_list": owners_list,
+            "owners": owners_txt,
+            "fix_lines": [fix_txt],
+            "fix": fix_txt,
+            "debuffs_detail": [],
         })
     low_rd = [rd for rd in root_out["performance"]["raid_debuffs"] if rd["low"]]
     if low_rd:
+        deb_detail = [{"name": rd["name"], "uptime_pct": round(rd["uptime_pct"])} for rd in low_rd[:3]]
+        deb_str = ", ".join(f"{d['name']} {d['uptime_pct']}%" for d in deb_detail)
+        fix_txt = "Assign reliable applicator per boss"
         rows.append({
             "impact": "MED",
+            "finding_type": "low_debuffs",
+            "encounter_id": None,
             "boss": "All",
-            "finding": "Low debuffs: " + ", ".join(f"{rd['name']} {rd['uptime_pct']:.0f}%" for rd in low_rd[:3]),
+            "ability_name": "",
+            "headline": "Low debuffs",
+            "subdetail": deb_str,
+            "finding": f"Low debuffs: {deb_str}",
+            "owners_list": [],
             "owners": "Raid",
-            "fix": "Assign reliable applicator per boss",
+            "fix_lines": [fix_txt],
+            "fix": fix_txt,
+            "debuffs_detail": deb_detail,
         })
 
     order = {"KILL": 0, "HIGH": 1, "MED": 2, "PREP": 3}
     rows.sort(key=lambda r: order.get(r["impact"], 9))
     return rows[:8]
+
+
+def _priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return build_priority_rows(root_out, enc_outs)
 
 
 def _render_encounter_deep_dive(eout: dict[str, Any]) -> str:
@@ -336,12 +430,12 @@ def _render_encounter_deep_dive(eout: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _render_player_action_table(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> str:
+def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Build structured per-player verified gaps & #1 fixes for the Player Action Table."""
     cons_map = {r["name"]: r for r in root_out["consumes"]["players"]}
     gear_map = {r["name"]: r for r in root_out["gear"]["players"]}
     perf_map = {r["name"]: r for grp in ("dps", "tanks", "healers") for r in root_out["performance"][grp]}
 
-    # Aggregate verified encounter-level issues per player
     prog_outs = [eo for eo in enc_outs if eo["bundle"]["manifest"].get("wipes", 0) > 0] or enc_outs[:1]
     prog_deaths: dict[str, int] = {}
     prog_shred: dict[str, int] = {}
@@ -360,43 +454,58 @@ def _render_player_action_table(root_out: dict[str, Any], enc_outs: list[dict[st
                     if prev is None or o["total"] > prev[1]:
                         prog_avoid[o["name"]] = (u["ability"], o["total"])
 
-    lines = ["## Player Action Table\n"]
-    lines.append("| Player | Role | Verified Gap | #1 Fix Next Raid |")
-    lines.append("|---|---|---|---|")
+    out: list[dict[str, Any]] = []
     for p in root_out["bundle"]["players"]:
         nm = p["name"]
-        gaps = []
-        fixes = []
+        gaps: list[dict[str, Any]] = []
+        fixes: list[str] = []
         if prog_shred.get(nm):
-            gaps.append(f"{prog_shred[nm]} shredded tank melee hits")
+            gaps.append({"kind": "shred", "text": f"{prog_shred[nm]} shredded tank melee hits", "ability_name": ""})
             fixes.append("Taunt-swap immediately on shred")
         if prog_avoid.get(nm):
             ab, amt = prog_avoid[nm]
-            gaps.append(f"{ab} ({common.fmt_num(amt)} dmg)")
+            gaps.append({"kind": "mechanic", "text": f"{ab} ({common.fmt_num(amt)} dmg)", "ability_name": ab})
             fixes.append(f"Avoid/spread for {ab}")
         if prog_deaths.get(nm, 0) >= 2:
-            gaps.append(f"{prog_deaths[nm]} early deaths")
+            gaps.append({"kind": "deaths", "text": f"{prog_deaths[nm]} early deaths", "ability_name": ""})
             if not fixes:
                 fixes.append("Use defensive/Healthstone earlier")
         gr = gear_map.get(nm) or {}
         if len(gr.get("missing_standard") or []) >= 2:
-            gaps.append(f"{6-len(gr['missing_standard'])}/6 std enchants")
+            gaps.append({"kind": "enchants", "text": f"{6-len(gr['missing_standard'])}/6 std enchants", "ability_name": ""})
             if not fixes:
                 fixes.append("Enchant " + ", ".join(gr["missing_standard"][:3]))
         cr = cons_map.get(nm) or {}
         if cr.get("missing"):
             miss_s = cr["missing"][0]
-            gaps.append(miss_s)
+            gaps.append({"kind": "consumes", "text": miss_s, "ability_name": ""})
             if not fixes:
                 fixes.append(f"Fix consumes ({miss_s})")
         pr = perf_map.get(nm) or {}
         if not gaps and pr.get("flags"):
-            gaps.append(pr["flags"][0])
+            gaps.append({"kind": "perf", "text": pr["flags"][0], "ability_name": ""})
             fixes.append("Review active uptime & rotation")
         if not gaps:
-            gaps.append("Clean / consistent")
+            gaps.append({"kind": "clean", "text": "Clean / consistent", "ability_name": ""})
             fixes.append("Keep current routine")
-        lines.append(f"| {nm} | {p['spec']} | {'; '.join(gaps[:2])} | {fixes[0]} |")
+        out.append({
+            "player_name": nm,
+            "class": p.get("class") or "",
+            "spec": p.get("spec") or "",
+            "role": p.get("role") or "",
+            "gaps": gaps[:2],
+            "fix": fixes[0],
+        })
+    return out
+
+
+def _render_player_action_table(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> str:
+    lines = ["## Player Action Table\n"]
+    lines.append("| Player | Role | Verified Gap | #1 Fix Next Raid |")
+    lines.append("|---|---|---|---|")
+    for row in build_player_action_rows(root_out, enc_outs):
+        gap_txt = "; ".join(g["text"] for g in row["gaps"])
+        lines.append(f"| {row['player_name']} | {row['spec']} | {gap_txt} | {row['fix']} |")
     return "\n".join(lines)
 
 
@@ -649,7 +758,7 @@ def main() -> None:
     ap.add_argument("--player", help="Deep single-player report card (substring match)")
     ap.add_argument("--discord", action="store_true", help="Compact Discord-ready output")
     ap.add_argument("--json", action="store_true", help="Dump structured analysis JSON")
-    ap.add_argument("--write", action="store_true", help="Save full Markdown report to reports/")
+    ap.add_argument("--out", help="Optional path to export on-demand Markdown (do not commit reports/*.md)")
     args = ap.parse_args()
 
     resolved = common.pick_report_code(args.code)
@@ -691,15 +800,11 @@ def main() -> None:
         return
 
     full_md = render_full_markdown(root_out, enc_outs, all_bosses=args.all_bosses)
-    if args.write:
-        m = root_out["bundle"]["manifest"]
-        date_s = (m.get("start") or "undated")[:10]
-        zone_s = _slug(m.get("zone") or m.get("title") or "raid")
-        rpath = os.path.join(ROOT, "reports", f"{date_s}-{zone_s}-{root_out['bundle']['code']}.md")
-        os.makedirs(os.path.dirname(rpath), exist_ok=True)
-        with open(rpath, "w", encoding="utf-8") as fh:
+    if args.out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(full_md)
-        print(f"Wrote {rpath}", file=sys.stderr)
+        print(f"Wrote {args.out}", file=sys.stderr)
 
     if args.discord:
         print(render_discord_summary(root_out, enc_outs))

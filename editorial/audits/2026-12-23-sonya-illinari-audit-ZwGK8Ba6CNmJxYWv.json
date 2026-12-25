@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "slug": "2026-12-23-sonya-illinari-audit-ZwGK8Ba6CNmJxYWv",
+  "kind": "player_audit",
+  "title": "Sonya Darkhallow / Illinari Moonshadow audit — 2026-12-23",
+  "audit_date": "2026-12-23",
+  "report_code": "ZwGK8Ba6CNmJxYWv",
+  "encounter_id": 3490,
+  "boss_name": "Sonya Darkhallow",
+  "player_name": "Illinari Moonshadow",
+  "player_class": "Hunter",
+  "player_role": "dps",
+  "author": "barf-bot",
+  "source_url": "https://forever.warcraftlogs.com/reports/ZwGK8Ba6CNmJxYWv",
+  "scope_summary": "Sonya Darkhallow fights #53–#60 in the archived Barrow Deeps report; best pull #60 (392.4s, 2.66% left).",
+  "summary": "Survival and Fan of Knives positioning are the clearer gains rather than a rotation overhaul: Illinari's eight-pull active-DPS average of 510.8 already sits between the WoW: Forever BM benchmark top-100 (488.8 DPS) and top-50 (531.0 DPS), while Fan of Knives caused 69.6% of best-pull damage taken and killed him in both #59 and #60.",
+  "metrics": [
+    {
+      "group": "Performance",
+      "label": "Best Pull Active DPS (#60)",
+      "value": "468.3",
+      "detail": "135,789 dmg over 289.9s active (346.0 fight DPS)",
+      "benchmark": "Forever BM T100: 488.8 · T50: 531.0",
+      "tone": "neutral"
+    },
+    {
+      "group": "Performance",
+      "label": "8-Pull Active DPS Avg",
+      "value": "510.8",
+      "detail": "972,443 total dmg over 1,903.9s active across #53–#60",
+      "benchmark": "Between T100 (488.8) and T50 (531.0)",
+      "tone": "good"
+    },
+    {
+      "group": "Performance",
+      "label": "Best-Pull Target Split",
+      "value": "104.7k / 31.1k",
+      "detail": "104,665 to Sonya Darkhallow · 31,124 to Avatar of Vengeance",
+      "benchmark": "Avatar share ~22.9%",
+      "tone": "good"
+    },
+    {
+      "group": "Performance",
+      "label": "Pet Damage Share (Cat + Hawk)",
+      "value": "46.4%",
+      "detail": "63,066 of 135,789 best-pull damage from pets",
+      "benchmark": "Keep both pets swapped onto Avatar",
+      "tone": "neutral"
+    },
+    {
+      "group": "Survivability",
+      "label": "Fan of Knives Taken (#60)",
+      "value": "23,765 (69.6%)",
+      "detail": "3 direct hits (~7.7k per hit+bleed); fatal at 5:23.7 (68.7s left)",
+      "benchmark": "Primary death cause in #59 & #60",
+      "tone": "bad"
+    },
+    {
+      "group": "Cooldowns",
+      "label": "Avatar Window Timing (#60)",
+      "value": "233.6s – 292.9s",
+      "detail": "Bestial Wrath @ 9.8s & 239.7s (hit Avatar) · Rapid Fire @ 11.0s",
+      "benchmark": "Hold Rapid Fire if using Avatar burst strat",
+      "tone": "warn"
+    }
+  ],
+  "findings": [
+    {
+      "impact": "HIGH",
+      "category": "positioning",
+      "title": "Fan of Knives caused 69.6% of damage taken in #60 and killed Illinari in #59 & #60",
+      "boss_name": "Sonya Darkhallow",
+      "ability_name": "Fan of Knives",
+      "fight_id": 60,
+      "timestamp_s": 323.7,
+      "evidence": [
+        "Best pull #60 damage taken (34,166 total): Fan of Knives 23,765 (69.6%), Deepening Shadows 9,371 (27.4% unavoidable), Shadow Pool 1,030 (3.0% avoidable).",
+        "Directly hit by Fan of Knives 3 times in #60 (~7.7k dmg per hit-and-bleed window); final bleed killed Illinari at 5:23.7 with 68.7s left in the pull.",
+        "In #59, Fan of Knives accounted for 28,980 of 38,874 total damage taken and caused the 2nd (wipe-trigger) death.",
+        "In #60, the first three deaths were Shadow Sphere, Shadow Sphere, and Mark of the Raven; Illinari died later."
+      ],
+      "recommendation": "Keep the ranged group spread >=13 yd apart while staying close enough to boss/tank that Sonya does not Blink directly onto Illinari; save a defensive for late Fan of Knives."
+    },
+    {
+      "impact": "MED",
+      "category": "cooldowns",
+      "title": "Rapid Fire spent at opener instead of Avatar of Vengeance window",
+      "boss_name": "Sonya Darkhallow",
+      "ability_name": "Rapid Fire",
+      "fight_id": 60,
+      "timestamp_s": 11.0,
+      "evidence": [
+        "Avatar of Vengeance was active from 233.634s to 292.902s in #60.",
+        "Bestial Wrath was cast at 9.813s and 239.667s — the second cast landed cleanly inside the Avatar window.",
+        "Rapid Fire was cast at 10.971s and not available for the 20% Avatar burst."
+      ],
+      "recommendation": "If the raid is running the save-cooldowns-for-Avatar strategy, hold Rapid Fire for the Avatar spawn at ~20% instead of spending it on pull."
+    },
+    {
+      "impact": "LOW",
+      "category": "mechanics",
+      "title": "Avoidable Shadow Pool ticks in best pull",
+      "boss_name": "Sonya Darkhallow",
+      "ability_name": "Shadow Pool",
+      "fight_id": 60,
+      "timestamp_s": null,
+      "evidence": [
+        "Took 1,030 damage (3.0% of best-pull total) from Shadow Pool in #60."
+      ],
+      "recommendation": "Start each intermission on clean floor and drop/kite puddles toward the outer edge of the room."
+    },
+    {
+      "impact": "INFO",
+      "category": "performance",
+      "title": "Baseline DPS output is solid — pets account for nearly half of total damage",
+      "boss_name": "Sonya Darkhallow",
+      "ability_name": "Bestial Wrath",
+      "fight_id": 60,
+      "timestamp_s": null,
+      "evidence": [
+        "8-pull active DPS average (510.8) sits between Forever BM Top-100 (488.8) and Top-50 (531.0).",
+        "Cat + Hawk contributed 63,066 damage (46.4% of Illinari's #60 total), making pet target-switching critical."
+      ],
+      "recommendation": "Keep both pets actively swapped onto Avatar of Vengeance immediately on spawn; focus practice on positioning/survival over rotation changes."
+    }
+  ],
+  "priorities": [
+    {
+      "title": "Fix Fan of Knives positioning",
+      "detail": "Keep the ranged group spread, stay close enough to the boss/tank that Sonya does not Blink directly onto Illinari, and save a defensive for the late Fan of Knives."
+    },
+    {
+      "title": "Keep both pets attacking Avatar of Vengeance",
+      "detail": "Cat + Hawk delivered 46.4% of best-pull damage — immediate pet swap maximizes Avatar burn."
+    },
+    {
+      "title": "Clean up Shadow Pools",
+      "detail": "Start each intermission on clean floor and use the outer edge of the room."
+    },
+    {
+      "title": "Hold Rapid Fire for Avatar of Vengeance",
+      "detail": "If following the save-cooldowns-for-Avatar strat, hold Rapid Fire for the 20% Avatar window alongside the 2nd Bestial Wrath."
+    }
+  ],
+  "created_at": "2026-12-23T23:00:00+00:00",
+  "updated_at": "2026-12-23T23:00:00+00:00"
+}

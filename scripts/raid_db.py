@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
-"""SQLite query index builder and read-only CLI for archived Rank One raid logs.
+"""SQLite canonical database builder, editorial writer, and read-only CLI for Rank One raid logs.
 
-Pure Python 3.10+ stdlib. Reuses analyze.run_multi() so every row in data/raids.sqlite
-matches the canonical Markdown reports with zero duplicate calculation logic.
+Pure Python 3.10+ stdlib. Compiles archived WCL v4 reports (`data/`), curated boss rules
+& Top-Clean baselines (`reference/`), and schema-validated editorial JSON (`editorial/`)
+into `data/raids.sqlite` (Schema v2) — the single source of truth for the static website,
+on-demand exports, and the `raid_logs` Hermes plugin.
 
 Usage:
-  python3 scripts/raid_db.py build [--report CODE] [--db PATH]
-  python3 scripts/raid_db.py raids
-  python3 scripts/raid_db.py boss --encounter X [--report CODE]
-  python3 scripts/raid_db.py player --name X [--report CODE] [--encounter X]
-  python3 scripts/raid_db.py deaths [--report CODE] [--encounter X] [--player X] [--fight N] [--all] [--category X] [--limit N]
-  python3 scripts/raid_db.py mechanics [--report CODE] [--encounter X] [--player X] [--classification X] [--all]
-  python3 scripts/raid_db.py gear [--report CODE] [--encounter X] [--player X]
-  python3 scripts/raid_db.py casts [--report CODE] [--encounter X] [--player X] [--ability X] [--limit N]
-  python3 scripts/raid_db.py compare [--encounter X] [--player X]
-  python3 scripts/raid_db.py schema
-  python3 scripts/raid_db.py sql "SELECT ..." [--limit N]
+  python3 scripts/raid_db.py build [--report CODE] [--editorial-only] [--db PATH]
+  python3 scripts/raid_db.py validate-editorial [--db PATH]
+  python3 scripts/raid_db.py write-audit --file PATH|'-' [--db PATH]
+  python3 scripts/raid_db.py delete-audit SLUG [--db PATH]
+  python3 scripts/raid_db.py add-annotation --report CODE --tag TAG --title T --body B [...]
+  python3 scripts/raid_db.py delete-annotation --report CODE --id ID [--db PATH]
+  python3 scripts/raid_db.py raids|priorities|boss|player|deaths|mechanics|gear|casts|utility|rules|audits|annotations|compare|schema|sql ...
 """
 from __future__ import annotations
 
 import argparse
 import collections
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -36,17 +35,29 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 import analyze  # noqa: E402
-from analyzers import common  # noqa: E402
+import editorial  # noqa: E402
+from analyzers import common, mechanics as mech_mod  # noqa: E402
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 DEFAULT_DB_PATH = os.path.join(common.DATA_DIR, "raids.sqlite")
 MAX_RESULT_CHARS = 8000
 MAX_SQL_LIMIT = 100
 DEFAULT_SQL_LIMIT = 50
 QUERY_TIMEOUT_S = 2.0
 
-TABLES = (
-    "reports",
+RANK_SUFFIX_RE = re.compile(r"\s*\(rank\s+\d+\)\s*$", re.IGNORECASE)
+
+FALLBACK_ABILITY_ICONS: dict[str, str] = {
+    "sunder / expose armor": "ability_warrior_sunder.jpg",
+    "expose armor": "ability_warrior_riposte.jpg",
+    "demo shout / roar": "ability_warrior_warcry.jpg",
+    "rebirth": "spell_nature_reincarnation.jpg",
+    "vanish": "ability_vanish.jpg",
+    "melee": "ability_meleedamage.jpg",
+}
+
+REPORT_SCOPED_TABLES = (
+    "report_players",
     "encounters",
     "fights",
     "player_performance",
@@ -60,7 +71,14 @@ TABLES = (
     "add_switches",
     "raid_debuffs",
     "ability_casts",
+    "tank_survivability",
     "healer_details",
+    "raid_buffs",
+    "cooldown_usage",
+    "mvp_awards",
+    "mvp_rankings",
+    "report_priorities",
+    "player_actions",
 )
 
 SCHEMA_SQL = """
@@ -69,13 +87,58 @@ CREATE TABLE meta (
     value TEXT
 );
 
+CREATE TABLE icons (
+    kind TEXT NOT NULL,
+    key_lower TEXT NOT NULL,
+    display_name TEXT,
+    icon_value TEXT NOT NULL,
+    PRIMARY KEY (kind, key_lower)
+);
+
+CREATE TABLE encounter_rules (
+    encounter_id INTEGER PRIMARY KEY,
+    name TEXT,
+    zone TEXT,
+    raid_size INTEGER,
+    target_kill_duration_s INTEGER,
+    summary TEXT,
+    tank_swap_ability TEXT,
+    tank_swap_max_stacks INTEGER,
+    tank_swap_explanation TEXT,
+    analysis_notes_json TEXT,
+    has_curated INTEGER,
+    has_baseline INTEGER
+);
+
+CREATE TABLE mechanic_rules (
+    encounter_id INTEGER NOT NULL,
+    ability_name TEXT NOT NULL,
+    classification TEXT,
+    applies_to TEXT,
+    spread_yards REAL,
+    school TEXT,
+    armor_shred_check INTEGER,
+    boss_distance_check INTEGER,
+    base_nt_dpm REAL,
+    base_nt_pull REAL,
+    base_tank_dpm REAL,
+    base_hit_pct REAL,
+    how_to_fix TEXT,
+    source TEXT,
+    PRIMARY KEY (encounter_id, ability_name)
+);
+
 CREATE TABLE reports (
     code TEXT PRIMARY KEY,
+    slug TEXT,
+    title TEXT,
     label TEXT,
     zone TEXT,
     zone_id INTEGER,
     raid_date TEXT,
     start_iso TEXT,
+    start_ms INTEGER,
+    end_ms INTEGER,
     owner TEXT,
     guild TEXT,
     source_url TEXT,
@@ -86,16 +149,33 @@ CREATE TABLE reports (
     fetched_at TEXT
 );
 
+CREATE TABLE report_players (
+    report_code TEXT NOT NULL,
+    player_id INTEGER,
+    player_name TEXT NOT NULL,
+    class TEXT,
+    spec TEXT,
+    role TEXT,
+    subrole TEXT,
+    item_level INTEGER,
+    min_ilvl INTEGER,
+    max_ilvl INTEGER,
+    PRIMARY KEY (report_code, player_name)
+);
+
 CREATE TABLE encounters (
     report_code TEXT,
     raid_date TEXT,
     encounter_id INTEGER,
     encounter_name TEXT,
+    sort_order INTEGER,
     pulls INTEGER,
     kills INTEGER,
     wipes INTEGER,
     deaths INTEGER,
+    early_deaths INTEGER,
     is_progression INTEGER,
+    is_deep_dive INTEGER,
     best_fight_id INTEGER,
     best_kill INTEGER,
     best_hp_left_pct REAL,
@@ -104,6 +184,20 @@ CREATE TABLE encounters (
     boss_max_hp INTEGER,
     kill_gap_hp INTEGER,
     kill_gap_s REAL,
+    kill_gap_exact_hp INTEGER,
+    kill_gap_raid_boss_dps INTEGER,
+    raid_dps INTEGER,
+    raid_hps INTEGER,
+    primary_bottleneck TEXT,
+    primary_bottleneck_ability TEXT,
+    avoidable_deaths INTEGER,
+    starved_deaths INTEGER,
+    aggro_deaths INTEGER,
+    burst_deaths INTEGER,
+    overwhelmed_deaths INTEGER,
+    close_call_count INTEGER,
+    zero_heal_slow_count INTEGER,
+    no_consume_slow_count INTEGER,
     has_positioning INTEGER,
     has_rankings INTEGER,
     PRIMARY KEY (report_code, encounter_id)
@@ -117,12 +211,16 @@ CREATE TABLE fights (
     fight_id INTEGER,
     pull_num INTEGER,
     kill INTEGER,
+    start_ms INTEGER,
+    end_ms INTEGER,
+    duration_ms INTEGER,
     duration_s INTEGER,
     hp_left_pct REAL,
     total_deaths INTEGER,
     first_death_s REAL,
     first_death_player TEXT,
     first_death_role TEXT,
+    first_deaths_json TEXT,
     PRIMARY KEY (report_code, fight_id)
 );
 
@@ -168,24 +266,33 @@ CREATE TABLE player_readiness (
     role TEXT,
     subrole TEXT,
     ilvl INTEGER,
+    ref_median_ilvl REAL,
     missing_std_enchants_count INTEGER,
     missing_std_enchants TEXT,
     missing_rep_enchants TEXT,
     weak_items_count INTEGER,
     weak_items TEXT,
+    weak_items_json TEXT,
     prebis_matches INTEGER,
     prebis_checked INTEGER,
     prebis_pct REAL,
+    prebis_source TEXT,
     consume_score INTEGER,
     flasks TEXT,
     elixirs TEXT,
     elixir_uptime_pct REAL,
     food_uptime_pct REAL,
+    best_has_flask_or_elix INTEGER,
+    best_has_food INTEGER,
     weapon_enchants TEXT,
     weapon_enchant_pct REAL,
     combat_consumes_total INTEGER,
     combat_consumes TEXT,
     missing_consumes TEXT,
+    active_pct REAL,
+    alive_pct REAL,
+    early_deaths INTEGER,
+    avoidable_per_pull REAL,
     PRIMARY KEY (report_code, player_name)
 );
 
@@ -222,23 +329,29 @@ CREATE TABLE deaths (
     is_early INTEGER,
     offset_s REAL,
     danger_s REAL,
+    win_s REAL,
     player_name TEXT,
+    player_class TEXT,
     role TEXT,
     spec TEXT,
     killing_blow TEXT,
     fatal_chain TEXT,
+    damage_abilities_json TEXT,
     damage_total INTEGER,
     healing_total INTEGER,
+    heal_sources_json TEXT,
     heal_ratio_pct REAL,
     max_hp INTEGER,
     overkill INTEGER,
     is_close_call INTEGER,
     armor_shred_hit INTEGER,
     healer_mana_summary TEXT,
+    healer_mana_json TEXT,
     survival_consume TEXT,
     avoidable_dmg INTEGER,
     category TEXT,
-    tags TEXT
+    tags TEXT,
+    tags_json TEXT
 );
 
 CREATE TABLE mechanics (
@@ -251,9 +364,12 @@ CREATE TABLE mechanics (
     label TEXT,
     applies_to TEXT,
     flagged INTEGER,
+    is_unavoidable_normal INTEGER,
+    sort_order INTEGER,
     our_nt_dpm INTEGER,
     base_nt_dpm INTEGER,
     baseline_ratio REAL,
+    ratio_is_inf INTEGER,
     total_raid_dmg INTEGER,
     nt_dmg INTEGER,
     tank_dmg INTEGER,
@@ -261,6 +377,7 @@ CREATE TABLE mechanics (
     closest_yd REAL,
     pos_note TEXT,
     how_to_fix TEXT,
+    top_offenders_json TEXT,
     PRIMARY KEY (report_code, encounter_id, ability_name)
 );
 
@@ -273,6 +390,7 @@ CREATE TABLE mechanic_offenders (
     classification TEXT,
     flagged INTEGER,
     player_name TEXT,
+    player_class TEXT,
     role TEXT,
     spec TEXT,
     total_dmg INTEGER,
@@ -306,12 +424,15 @@ CREATE TABLE tank_armor_shred (
     encounter_name TEXT,
     fight_id INTEGER,
     tank_name TEXT,
+    tank_class TEXT,
+    tank_spec TEXT,
     baseline_armor INTEGER,
     threshold_armor INTEGER,
     shredded_hits INTEGER,
     shredded_dmg INTEGER,
     min_armor INTEGER,
     total_melee_hits INTEGER,
+    non_tank_hits_json TEXT,
     PRIMARY KEY (report_code, encounter_id, fight_id, tank_name)
 );
 
@@ -323,7 +444,9 @@ CREATE TABLE add_switches (
     fight_id INTEGER,
     add_name TEXT,
     add_share_pct REAL,
+    add_active_s REAL,
     player_name TEXT,
+    player_class TEXT,
     role TEXT,
     spec TEXT,
     delay_s REAL,
@@ -360,12 +483,34 @@ CREATE TABLE ability_casts (
     PRIMARY KEY (report_code, encounter_id, player_name, ability_name)
 );
 
+CREATE TABLE tank_survivability (
+    report_code TEXT,
+    raid_date TEXT,
+    encounter_id INTEGER,
+    encounter_name TEXT,
+    tank_name TEXT,
+    class TEXT,
+    spec TEXT,
+    dmg_taken INTEGER,
+    heal_received INTEGER,
+    coverage_pct REAL,
+    melee_mit_pct REAL,
+    melee_crits INTEGER,
+    melee_crushes INTEGER,
+    early_deaths INTEGER,
+    shredded_hits INTEGER,
+    top_healers_json TEXT,
+    flags_json TEXT,
+    PRIMARY KEY (report_code, encounter_id, tank_name)
+);
+
 CREATE TABLE healer_details (
     report_code TEXT,
     raid_date TEXT,
     encounter_id INTEGER,
     encounter_name TEXT,
     player_name TEXT,
+    class TEXT,
     spec TEXT,
     overall_hps REAL,
     raw_hps REAL,
@@ -374,6 +519,7 @@ CREATE TABLE healer_details (
     active_pct REAL,
     cpm REAL,
     dispels INTEGER,
+    dispel_schools TEXT,
     mana_min_pct REAL,
     mana_med_pct REAL,
     tank_share_pct REAL,
@@ -381,7 +527,164 @@ CREATE TABLE healer_details (
     triage_healing INTEGER,
     mana_recovery TEXT,
     top_spells TEXT,
+    top_spells_json TEXT,
     PRIMARY KEY (report_code, encounter_id, player_name)
+);
+
+CREATE TABLE raid_buffs (
+    report_code TEXT,
+    raid_date TEXT,
+    buff_name TEXT,
+    kind TEXT,
+    covered INTEGER,
+    eligible INTEGER,
+    coverage_pct REAL,
+    avg_uptime_pct REAL,
+    missing_json TEXT,
+    low_json TEXT,
+    PRIMARY KEY (report_code, buff_name)
+);
+
+CREATE TABLE cooldown_usage (
+    report_code TEXT,
+    raid_date TEXT,
+    cooldown_name TEXT,
+    category TEXT,
+    total_casts INTEGER,
+    eligible_count INTEGER,
+    high_impact INTEGER,
+    buff_note TEXT,
+    used_by_json TEXT,
+    unused_by_json TEXT,
+    PRIMARY KEY (report_code, cooldown_name)
+);
+
+CREATE TABLE mvp_awards (
+    report_code TEXT,
+    raid_date TEXT,
+    sort_order INTEGER,
+    award TEXT,
+    player_name TEXT,
+    player_class TEXT,
+    player_role TEXT,
+    detail TEXT,
+    PRIMARY KEY (report_code, sort_order)
+);
+
+CREATE TABLE mvp_rankings (
+    report_code TEXT,
+    raid_date TEXT,
+    rank_order INTEGER,
+    player_name TEXT,
+    class TEXT,
+    spec TEXT,
+    role TEXT,
+    score REAL,
+    early_deaths INTEGER,
+    total_deaths INTEGER,
+    avoidable_dmg INTEGER,
+    consume_score INTEGER,
+    PRIMARY KEY (report_code, player_name)
+);
+
+CREATE TABLE report_priorities (
+    report_code TEXT,
+    raid_date TEXT,
+    priority_rank INTEGER,
+    impact TEXT,
+    finding_type TEXT,
+    encounter_id INTEGER,
+    boss_name TEXT,
+    ability_name TEXT,
+    headline TEXT,
+    subdetail TEXT,
+    owners_json TEXT,
+    owner_text TEXT,
+    fix_lines_json TEXT,
+    fix_text TEXT,
+    debuffs_json TEXT,
+    source TEXT,
+    PRIMARY KEY (report_code, priority_rank)
+);
+
+CREATE TABLE player_actions (
+    report_code TEXT,
+    raid_date TEXT,
+    player_name TEXT,
+    class TEXT,
+    spec TEXT,
+    role TEXT,
+    gaps_json TEXT,
+    fix_text TEXT,
+    PRIMARY KEY (report_code, player_name)
+);
+
+CREATE TABLE audits (
+    slug TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    audit_date TEXT,
+    report_code TEXT,
+    encounter_id INTEGER,
+    boss_name TEXT,
+    player_name TEXT,
+    player_class TEXT,
+    player_role TEXT,
+    author TEXT,
+    source_url TEXT,
+    scope_summary TEXT,
+    summary TEXT,
+    created_at TEXT,
+    updated_at TEXT
+);
+
+CREATE TABLE audit_metrics (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    audit_slug TEXT NOT NULL,
+    sort_order INTEGER,
+    group_name TEXT,
+    label TEXT,
+    value TEXT,
+    detail TEXT,
+    benchmark TEXT,
+    tone TEXT
+);
+
+CREATE TABLE audit_findings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    audit_slug TEXT NOT NULL,
+    sort_order INTEGER,
+    impact TEXT,
+    category TEXT,
+    title TEXT,
+    boss_name TEXT,
+    ability_name TEXT,
+    fight_id INTEGER,
+    timestamp_s REAL,
+    evidence_json TEXT,
+    recommendation TEXT
+);
+
+CREATE TABLE audit_priorities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    audit_slug TEXT NOT NULL,
+    sort_order INTEGER,
+    title TEXT,
+    detail TEXT
+);
+
+CREATE TABLE report_annotations (
+    id TEXT NOT NULL,
+    report_code TEXT NOT NULL,
+    encounter_id INTEGER,
+    boss_name TEXT,
+    player_name TEXT,
+    author TEXT,
+    tag TEXT,
+    title TEXT,
+    body TEXT,
+    created_at TEXT,
+    PRIMARY KEY (report_code, id)
 );
 
 CREATE INDEX idx_perf_player_date ON player_performance(player_name, raid_date);
@@ -391,6 +694,9 @@ CREATE INDEX idx_offenders_player_flag ON mechanic_offenders(player_name, flagge
 CREATE INDEX idx_casts_player_ability ON ability_casts(player_name, ability_name);
 CREATE INDEX idx_gear_player_report ON player_gear(player_name, report_code);
 CREATE INDEX idx_clumps_enc ON clump_events(report_code, encounter_id);
+CREATE INDEX idx_audits_report ON audits(report_code);
+CREATE INDEX idx_audits_player ON audits(player_name);
+CREATE INDEX idx_annotations_report_enc ON report_annotations(report_code, encounter_id);
 """
 
 
@@ -419,6 +725,16 @@ def _raid_date(manifest: dict[str, Any]) -> str:
     return fetched[:10] if len(fetched) >= 10 else ""
 
 
+def _slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", (s or "raid").lower()).strip("-") or "raid"
+
+
+def _report_slug(manifest: dict[str, Any], code: str) -> str:
+    date_s = _raid_date(manifest) or "undated"
+    zone_s = _slug(manifest.get("zone") or manifest.get("title") or "raid")
+    return f"{date_s}-{zone_s}-{code}"
+
+
 def _fmt_fatal_chain(dmg_abs: list[dict[str, Any]]) -> str:
     return " + ".join(
         f"{a.get('name', '?')} {int(a.get('total') or 0):,}"
@@ -433,6 +749,175 @@ def _fmt_healer_mana(hm: list[dict[str, Any]]) -> str:
     return " / ".join(
         f"{str(h.get('name', '?')).split()[0]} {float(h.get('mana_pct') or 0):.0f}%"
         for h in hm[:4]
+    )
+
+
+def _walk_collect_ability_icons(obj: Any, out: dict[str, tuple[str, str]]) -> None:
+    if isinstance(obj, dict):
+        name = obj.get("name")
+        ic = obj.get("abilityIcon") or obj.get("icon")
+        if (
+            isinstance(name, str)
+            and isinstance(ic, str)
+            and name
+            and ic
+            and ".jpg" in ic
+            and not ic.startswith("custom-icon-")
+        ):
+            clean_name = name.strip()
+            low = clean_name.lower()
+            out.setdefault(low, (clean_name, ic))
+            base = RANK_SUFFIX_RE.sub("", low).strip()
+            if base:
+                out.setdefault(base, (RANK_SUFFIX_RE.sub("", clean_name).strip(), ic))
+        for v in obj.values():
+            _walk_collect_ability_icons(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _walk_collect_ability_icons(v, out)
+
+
+def _ingest_icons_for_report(cur: sqlite3.Cursor, report_dir: str) -> None:
+    rows: list[tuple[str, str, str, str]] = []
+    rep_path = os.path.join(report_dir, "report.json")
+    if os.path.isfile(rep_path):
+        try:
+            with open(rep_path, encoding="utf-8") as fh:
+                rep = json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            rep = None
+        if isinstance(rep, dict):
+            z = rep.get("zone") or {}
+            if isinstance(z, dict) and z.get("id") and z.get("name"):
+                zname = str(z["name"]).strip()
+                rows.append(("zone", zname.lower(), zname, str(int(z["id"]))))
+            for f in rep.get("fights") or []:
+                if isinstance(f, dict) and (f.get("encounterID") or 0) > 0 and f.get("name"):
+                    bname = str(f["name"]).strip()
+                    rows.append(("boss", bname.lower(), bname, str(int(f["encounterID"]))))
+
+    ability_map: dict[str, tuple[str, str]] = {}
+    for root_dir, dirnames, filenames in os.walk(report_dir):
+        if "events" in dirnames:
+            dirnames.remove("events")
+        for fn in sorted(filenames):
+            if not fn.endswith(".json"):
+                continue
+            fpath = os.path.join(root_dir, fn)
+            try:
+                with open(fpath, encoding="utf-8") as fh:
+                    payload = json.load(fh)
+            except (OSError, json.JSONDecodeError):
+                continue
+            _walk_collect_ability_icons(payload, ability_map)
+
+    for low, (disp, ic) in ability_map.items():
+        rows.append(("ability", low, disp, ic))
+
+    if rows:
+        cur.executemany(
+            "INSERT OR IGNORE INTO icons (kind, key_lower, display_name, icon_value) VALUES (?, ?, ?, ?)",
+            rows,
+        )
+
+
+def _ingest_fallback_icons(cur: sqlite3.Cursor) -> None:
+    cur.executemany(
+        "INSERT OR IGNORE INTO icons (kind, key_lower, display_name, icon_value) VALUES (?, ?, ?, ?)",
+        [("ability", k, k, v) for k, v in FALLBACK_ABILITY_ICONS.items()],
+    )
+
+
+def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
+    """Populate encounter_rules and mechanic_rules from reference/encounters/."""
+    cur.execute("DELETE FROM mechanic_rules")
+    cur.execute("DELETE FROM encounter_rules")
+    enc_dir = os.path.join(ref_dir, "encounters")
+    if not os.path.isdir(enc_dir):
+        return
+
+    curated_by_eid: dict[int, dict[str, Any]] = {}
+    for path in sorted(glob.glob(os.path.join(enc_dir, "*.json"))):
+        cfg = common.load_json(path)
+        if isinstance(cfg, dict) and cfg.get("encounter_id"):
+            curated_by_eid[int(cfg["encounter_id"])] = cfg
+
+    baseline_by_eid: dict[int, dict[str, Any]] = {}
+    bl_dir = os.path.join(enc_dir, "baselines")
+    if os.path.isdir(bl_dir):
+        for path in sorted(glob.glob(os.path.join(bl_dir, "*.json"))):
+            bl = common.load_json(path)
+            if isinstance(bl, dict):
+                eid = bl.get("encounter_id")
+                if not eid:
+                    stem = os.path.splitext(os.path.basename(path))[0]
+                    eid = int(stem) if stem.isdigit() else None
+                if eid:
+                    baseline_by_eid[int(eid)] = bl
+
+    all_eids = sorted(set(curated_by_eid.keys()) | set(baseline_by_eid.keys()))
+    enc_rows = []
+    mech_rows = []
+    for eid in all_eids:
+        cfg = curated_by_eid.get(eid)
+        bl = baseline_by_eid.get(eid)
+        ts = (cfg or {}).get("tank_swap_debuff") or {}
+        name = (cfg or {}).get("name") or (bl or {}).get("encounter_name") or (bl or {}).get("name") or f"Encounter {eid}"
+        zone = (cfg or {}).get("zone") or (bl or {}).get("zone") or ""
+        notes = (cfg or {}).get("analysis_notes") or []
+        enc_rows.append((
+            eid,
+            name,
+            zone,
+            (cfg or {}).get("raid_size"),
+            (cfg or {}).get("target_kill_duration_s"),
+            (cfg or {}).get("summary") or "",
+            ts.get("name") or "",
+            ts.get("max_safe_stacks"),
+            ts.get("explanation") or "",
+            json.dumps(notes, ensure_ascii=False),
+            1 if cfg else 0,
+            1 if bl else 0,
+        ))
+        curated_meta = {
+            (m.get("name") or "").lower(): m
+            for m in ((cfg or {}).get("mechanics") or [])
+            if m.get("name")
+        }
+        merged = mech_mod._merged_rules(cfg, bl)
+        for r in merged:
+            cm = curated_meta.get(r["name"].lower()) or {}
+            mech_rows.append((
+                eid,
+                r["name"],
+                r.get("classification") or "",
+                r.get("applies_to") or "",
+                r.get("spread_yards"),
+                cm.get("school") or "",
+                1 if cm.get("armor_shred_check") else 0,
+                1 if cm.get("boss_distance_check") else 0,
+                round(float(r.get("base_nt_dpm") or 0.0), 1),
+                round(float(r.get("base_nt_pull") or 0.0), 1),
+                round(float(r.get("base_tank_dpm") or 0.0), 1),
+                round(float(r.get("base_hit_pct") or 0.0), 1),
+                r.get("how_to_fix") or "",
+                r.get("source") or "",
+            ))
+    cur.executemany(
+        """INSERT OR REPLACE INTO encounter_rules (
+            encounter_id, name, zone, raid_size, target_kill_duration_s, summary,
+            tank_swap_ability, tank_swap_max_stacks, tank_swap_explanation,
+            analysis_notes_json, has_curated, has_baseline
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        enc_rows,
+    )
+    cur.executemany(
+        """INSERT OR REPLACE INTO mechanic_rules (
+            encounter_id, ability_name, classification, applies_to, spread_yards,
+            school, armor_shred_check, boss_distance_check, base_nt_dpm,
+            base_nt_pull, base_tank_dpm, base_hit_pct, how_to_fix, source
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        mech_rows,
     )
 
 
@@ -532,26 +1017,38 @@ def _ingest_report_conn(
     root_out, enc_outs = analyze.run_multi(code, data_dir=data_dir, ref_dir=ref_dir)
     root_bundle = root_out["bundle"]
     manifest = root_bundle["manifest"]
+    raw_report = root_bundle.get("report") or {}
     rdate = _raid_date(manifest)
+    rslug = _report_slug(manifest, code)
+
+    # Collect icons from this report archive
+    _ingest_icons_for_report(cur, os.path.join(data_dir, code))
 
     # Delete existing rows for this report (idempotent upsert)
     cur.execute("DELETE FROM reports WHERE code = ?", (code,))
-    for tbl in TABLES:
-        if tbl != "reports":
-            cur.execute(f"DELETE FROM {tbl} WHERE report_code = ?", (code,))
+    for tbl in REPORT_SCOPED_TABLES:
+        cur.execute(f"DELETE FROM {tbl} WHERE report_code = ?", (code,))
+
+    start_ms = int(raw_report.get("startTime") or 0) or None
+    end_ms = int(raw_report.get("endTime") or 0) or None
 
     cur.execute(
         """INSERT INTO reports (
-            code, label, zone, zone_id, raid_date, start_iso, owner, guild,
-            source_url, pulls, kills, wipes, schema_version, fetched_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            code, slug, title, label, zone, zone_id, raid_date, start_iso,
+            start_ms, end_ms, owner, guild, source_url, pulls, kills, wipes,
+            schema_version, fetched_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (
             code,
+            rslug,
+            manifest.get("title") or manifest.get("label") or code,
             manifest.get("label") or code,
             manifest.get("zone") or "",
             manifest.get("zone_id"),
             rdate,
             manifest.get("start") or "",
+            start_ms,
+            end_ms,
             manifest.get("owner") or "",
             manifest.get("guild") or "",
             manifest.get("source_url") or "",
@@ -563,20 +1060,60 @@ def _ingest_report_conn(
         ),
     )
 
-    # Player readiness (raid-wide merge of gear + consumes)
+    # Canonical report roster (report_players)
+    roster_map = {p["name"]: p for p in root_bundle["players"]}
+    cur.executemany(
+        """INSERT OR REPLACE INTO report_players (
+            report_code, player_id, player_name, class, spec, role, subrole,
+            item_level, min_ilvl, max_ilvl
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                code,
+                p.get("id"),
+                p["name"],
+                p.get("class") or "",
+                p.get("spec") or "",
+                p.get("role") or "",
+                p.get("subrole") or "",
+                p.get("item_level"),
+                p.get("min_item_level"),
+                p.get("max_item_level"),
+            )
+            for p in root_bundle["players"]
+        ],
+    )
+
+    # Player readiness (raid-wide merge of gear + consumes + active/early deaths/avoidable)
     gear_by_player = {p["name"]: p for p in (root_out["gear"].get("players") or [])}
     cons_by_player = {p["name"]: p for p in (root_out["consumes"].get("players") or [])}
+    root_perf_map = {
+        r["name"]: r
+        for grp in ("dps", "tanks", "healers")
+        for r in (root_out["performance"].get(grp) or [])
+    }
+    root_early_map = dict(root_out["wipes"].get("early_by_player") or [])
+    root_pulls = max(1, int(manifest.get("boss_pulls") or 1))
+    root_avoid_map: dict[str, int] = {}
+    for u in root_out["mechanics"].get("unified") or []:
+        if u.get("flagged"):
+            for o in u.get("offenders") or []:
+                root_avoid_map[o["name"]] = root_avoid_map.get(o["name"], 0) + int(o.get("total") or 0)
+
     readiness_rows = []
     for p in root_bundle["players"]:
         pname = p["name"]
         gp = gear_by_player.get(pname) or {}
         cp = cons_by_player.get(pname) or {}
+        pr = root_perf_map.get(pname) or {}
+        weak_list = gp.get("weak_items") or []
         weak_str = ", ".join(
             f"{w.get('slot')}: {w.get('name')} ({w.get('reason')})"
-            for w in (gp.get("weak_items") or [])
+            for w in weak_list
         )
         cc_dict = cp.get("combat_consumables") or {}
         cc_str = ", ".join(f"{k} x{v}" for k, v in sorted(cc_dict.items()))
+        avoid_pp = round(root_avoid_map[pname] / root_pulls, 1) if root_avoid_map.get(pname) else None
         readiness_rows.append((
             code,
             rdate,
@@ -586,34 +1123,45 @@ def _ingest_report_conn(
             p.get("role") or "",
             p.get("subrole") or "",
             gp.get("ilvl") or p.get("item_level") or 0,
+            gp.get("ref_median_ilvl"),
             len(gp.get("missing_standard") or []),
             ", ".join(gp.get("missing_standard") or []),
             ", ".join(gp.get("missing_rep") or []),
-            len(gp.get("weak_items") or []),
+            len(weak_list),
             weak_str,
+            json.dumps(weak_list, ensure_ascii=False),
             gp.get("prebis_matches") or 0,
             gp.get("prebis_checked") or 0,
             gp.get("prebis_pct"),
+            gp.get("prebis_source") or "",
             cp.get("score"),
             ", ".join(cp.get("flasks") or []),
             ", ".join(cp.get("elixirs") or []),
             cp.get("elixir_uptime_pct"),
             cp.get("food_uptime_pct"),
+            1 if cp.get("best_has_flask_or_elix", True) else 0,
+            1 if cp.get("best_has_food", True) else 0,
             ", ".join(cp.get("weapon_enchants") or []),
             cp.get("weapon_enchant_pct"),
             int(cp.get("total_combat_uses") or 0),
             cc_str,
             "; ".join(cp.get("missing") or []),
+            pr.get("active_pct"),
+            pr.get("alive_pct"),
+            int(root_early_map.get(pname, 0)),
+            avoid_pp,
         ))
     cur.executemany(
         """INSERT INTO player_readiness (
             report_code, raid_date, player_name, class, spec, role, subrole, ilvl,
-            missing_std_enchants_count, missing_std_enchants, missing_rep_enchants,
-            weak_items_count, weak_items, prebis_matches, prebis_checked, prebis_pct,
+            ref_median_ilvl, missing_std_enchants_count, missing_std_enchants,
+            missing_rep_enchants, weak_items_count, weak_items, weak_items_json,
+            prebis_matches, prebis_checked, prebis_pct, prebis_source,
             consume_score, flasks, elixirs, elixir_uptime_pct, food_uptime_pct,
-            weapon_enchants, weapon_enchant_pct, combat_consumes_total,
-            combat_consumes, missing_consumes
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            best_has_flask_or_elix, best_has_food, weapon_enchants, weapon_enchant_pct,
+            combat_consumes_total, combat_consumes, missing_consumes,
+            active_pct, alive_pct, early_deaths, avoidable_per_pull
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         readiness_rows,
     )
 
@@ -651,11 +1199,158 @@ def _ingest_report_conn(
         raid_cast_rows,
     )
 
+    # Raid-wide utility: buffs, cooldowns, MVP awards & rankings
+    util_res = root_out["utility"]
+    cur.executemany(
+        """INSERT OR REPLACE INTO raid_buffs (
+            report_code, raid_date, buff_name, kind, covered, eligible,
+            coverage_pct, avg_uptime_pct, missing_json, low_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                code,
+                rdate,
+                rb["name"],
+                rb.get("kind") or "long_buff",
+                int(rb.get("covered") or 0),
+                int(rb.get("eligible") or 0),
+                rb.get("coverage_pct"),
+                rb.get("avg_uptime_pct"),
+                json.dumps(rb.get("missing") or [], ensure_ascii=False),
+                json.dumps(rb.get("low") or [], ensure_ascii=False),
+            )
+            for rb in (util_res.get("raid_buffs") or [])
+        ],
+    )
+    cur.executemany(
+        """INSERT OR REPLACE INTO cooldown_usage (
+            report_code, raid_date, cooldown_name, category, total_casts,
+            eligible_count, high_impact, buff_note, used_by_json, unused_by_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                code,
+                rdate,
+                cd["name"],
+                cd.get("category") or "utility",
+                int(cd.get("total_casts") or 0),
+                int(cd.get("eligible_count") or 0),
+                1 if cd.get("high_impact") else 0,
+                cd.get("buff_note") or "",
+                json.dumps(cd.get("used_by") or [], ensure_ascii=False),
+                json.dumps(cd.get("unused_by") or [], ensure_ascii=False),
+            )
+            for cd in (util_res.get("cooldowns") or [])
+        ],
+    )
+    cur.executemany(
+        """INSERT OR REPLACE INTO mvp_awards (
+            report_code, raid_date, sort_order, award, player_name,
+            player_class, player_role, detail
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                code,
+                rdate,
+                idx,
+                aw["award"],
+                aw["player"],
+                (roster_map.get(aw["player"]) or {}).get("class") or "",
+                (roster_map.get(aw["player"]) or {}).get("role") or "",
+                aw.get("detail") or "",
+            )
+            for idx, aw in enumerate(util_res.get("awards") or [], start=1)
+        ],
+    )
+    cur.executemany(
+        """INSERT OR REPLACE INTO mvp_rankings (
+            report_code, raid_date, rank_order, player_name, class, spec, role,
+            score, early_deaths, total_deaths, avoidable_dmg, consume_score
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                code,
+                rdate,
+                idx,
+                mr["name"],
+                (roster_map.get(mr["name"]) or {}).get("class") or "",
+                mr.get("spec") or "",
+                mr.get("role") or "",
+                mr.get("score"),
+                int(mr.get("early_deaths") or 0),
+                int(mr.get("total_deaths") or 0),
+                int(mr.get("avoidable_dmg") or 0),
+                int(mr.get("consume_score") or 0),
+            )
+            for idx, mr in enumerate(util_res.get("mvp_rankings") or [], start=1)
+        ],
+    )
+
+    # Top Priorities & Player Action Table (shared deterministic builders from analyze.py!)
+    prios = analyze.build_priority_rows(root_out, enc_outs)
+    cur.executemany(
+        """INSERT OR REPLACE INTO report_priorities (
+            report_code, raid_date, priority_rank, impact, finding_type,
+            encounter_id, boss_name, ability_name, headline, subdetail,
+            owners_json, owner_text, fix_lines_json, fix_text, debuffs_json, source
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                code,
+                rdate,
+                idx,
+                pr["impact"],
+                pr.get("finding_type") or "",
+                pr.get("encounter_id"),
+                pr["boss"],
+                pr.get("ability_name") or "",
+                pr.get("headline") or pr["finding"],
+                pr.get("subdetail") or "",
+                json.dumps(pr.get("owners_list") or [], ensure_ascii=False),
+                pr["owners"],
+                json.dumps(pr.get("fix_lines") or [], ensure_ascii=False),
+                pr["fix"],
+                json.dumps(pr.get("debuffs_detail") or [], ensure_ascii=False),
+                "deterministic",
+            )
+            for idx, pr in enumerate(prios, start=1)
+        ],
+    )
+
+    actions = analyze.build_player_action_rows(root_out, enc_outs)
+    cur.executemany(
+        """INSERT OR REPLACE INTO player_actions (
+            report_code, raid_date, player_name, class, spec, role, gaps_json, fix_text
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                code,
+                rdate,
+                a["player_name"],
+                a["class"],
+                a["spec"],
+                a["role"],
+                json.dumps(a["gaps"], ensure_ascii=False),
+                a["fix"],
+            )
+            for a in actions
+        ],
+    )
+
+    # Determine which encounters get a Deep Dive section (matching analyze.py exact rule)
+    deep_dive_indices = {
+        idx
+        for idx, eo in enumerate(enc_outs)
+        if eo["bundle"]["manifest"].get("wipes", 0) > 0 or eo["deaths"]["early_deaths_count"] >= 2
+    }
+    if not deep_dive_indices and enc_outs:
+        deep_dive_indices = {0}
+
     # Per-encounter tables
     enc_meta_map = {
         int(e.get("id") or 0): e for e in (manifest.get("encounters") or [])
     }
-    for enc_out in enc_outs:
+    for sort_idx, enc_out in enumerate(enc_outs, start=1):
         eb = enc_out["bundle"]
         eid = int(eb.get("encounter_id") or ((eb["manifest"].get("best_pull") or {}).get("encounter_id")) or 0)
         ename = eb.get("encounter_name") or ((eb["manifest"].get("best_pull") or {}).get("encounter_name")) or f"Encounter {eid}"
@@ -673,24 +1368,37 @@ def _ingest_report_conn(
         wipes_cnt = int(em.get("wipes") if em.get("wipes") is not None else eb["manifest"].get("wipes") or 0)
         pulls_cnt = int(em.get("pulls") if em.get("pulls") is not None else len(eb.get("boss_fights") or []))
         total_deaths = int(death_res.get("total_deaths") or 0)
+        early_deaths_cnt = int(death_res.get("early_deaths_count") or 0)
+        cat_counts = death_res.get("category_counts") or {}
+        rdps = round(sum(r["best_dps"] for r in (perf_res.get("dps") or []) + (perf_res.get("tanks") or [])))
+        rhps = round(sum(r["best_hps"] for r in (perf_res.get("healers") or [])))
+        bn_label, bn_ability = analyze.boss_bottleneck_detail(enc_out)
 
         cur.execute(
             """INSERT OR REPLACE INTO encounters (
-                report_code, raid_date, encounter_id, encounter_name, pulls, kills, wipes,
-                deaths, is_progression, best_fight_id, best_kill, best_hp_left_pct,
-                best_duration_s, median_kill_duration_s, boss_max_hp, kill_gap_hp,
-                kill_gap_s, has_positioning, has_rankings
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                report_code, raid_date, encounter_id, encounter_name, sort_order,
+                pulls, kills, wipes, deaths, early_deaths, is_progression, is_deep_dive,
+                best_fight_id, best_kill, best_hp_left_pct, best_duration_s,
+                median_kill_duration_s, boss_max_hp, kill_gap_hp, kill_gap_s,
+                kill_gap_exact_hp, kill_gap_raid_boss_dps, raid_dps, raid_hps,
+                primary_bottleneck, primary_bottleneck_ability,
+                avoidable_deaths, starved_deaths, aggro_deaths, burst_deaths,
+                overwhelmed_deaths, close_call_count, zero_heal_slow_count,
+                no_consume_slow_count, has_positioning, has_rankings
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 code,
                 rdate,
                 eid,
                 ename,
+                sort_idx,
                 pulls_cnt,
                 kills,
                 wipes_cnt,
                 total_deaths,
+                early_deaths_cnt,
                 1 if wipes_cnt > 0 else 0,
+                1 if (sort_idx - 1) in deep_dive_indices else 0,
                 best_meta.get("fight"),
                 1 if best_meta.get("kill") else 0,
                 best_meta.get("boss_hp_left_pct"),
@@ -699,56 +1407,110 @@ def _ingest_report_conn(
                 pos_res.get("boss_max_hp") or kg.get("est_boss_max_hp"),
                 kg.get("est_remaining_hp"),
                 kg.get("seconds_short"),
+                1 if kg.get("exact_hp") else 0,
+                kg.get("raid_boss_dps"),
+                rdps,
+                rhps,
+                bn_label,
+                bn_ability,
+                int(cat_counts.get("avoidable", 0)),
+                int(cat_counts.get("starved", 0)),
+                int(cat_counts.get("aggro_pull", 0)),
+                int(cat_counts.get("burst", 0)),
+                int(cat_counts.get("overwhelmed", 0)),
+                int(death_res.get("close_call_count") or 0),
+                int(death_res.get("zero_heal_slow_count") or 0),
+                int(death_res.get("no_consume_slow_count") or 0),
                 1 if pos_res.get("available") else 0,
                 1 if perf_res.get("has_rankings") else 0,
             ),
         )
 
-        # Fights
+        # Fights (with exact start_ms / end_ms / duration_ms and top-2 early deaths JSON)
+        p_by_name = eb["players_by_name"]
+        bf_by_id = eb.get("boss_fights_by_id") or {}
         fight_rows = []
         for idx, fl in enumerate(wipes_res.get("pulls") or [], start=1):
+            fid = fl.get("fight")
+            raw_f = bf_by_id.get(fid) or {}
+            f_start = int(raw_f.get("startTime") or 0)
+            f_end = int(raw_f.get("endTime") or 0)
+            f_dur_ms = max(1000, f_end - f_start) if (f_end > f_start) else max(1000, int((fl.get("duration_s") or 1) * 1000))
             early = fl.get("early_deaths") or []
             d0 = early[0] if early else None
+            first_deaths_clean = [
+                {
+                    "player": d.get("player") or "",
+                    "class": (p_by_name.get(d.get("player") or "") or roster_map.get(d.get("player") or "") or {}).get("class") or "",
+                    "role": d.get("role") or (p_by_name.get(d.get("player") or "") or {}).get("role") or "",
+                    "ability": d.get("ability") or "Unknown",
+                    "offset_s": d.get("offset_s"),
+                }
+                for d in early[:2]
+            ]
             fight_rows.append((
                 code,
                 rdate,
                 eid,
                 ename,
-                fl.get("fight"),
+                fid,
                 idx,
                 1 if fl.get("kill") else 0,
+                f_start or None,
+                f_end or None,
+                f_dur_ms,
                 fl.get("duration_s"),
                 fl.get("hp_left_pct"),
                 int(fl.get("total_deaths") or 0),
                 d0.get("offset_s") if d0 else None,
                 d0.get("player") if d0 else "",
                 d0.get("role") if d0 else "",
+                json.dumps(first_deaths_clean, ensure_ascii=False),
             ))
         cur.executemany(
             """INSERT OR REPLACE INTO fights (
                 report_code, raid_date, encounter_id, encounter_name, fight_id,
-                pull_num, kill, duration_s, hp_left_pct, total_deaths,
-                first_death_s, first_death_player, first_death_role
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                pull_num, kill, start_ms, end_ms, duration_ms, duration_s,
+                hp_left_pct, total_deaths, first_death_s, first_death_player,
+                first_death_role, first_deaths_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             fight_rows,
         )
 
-        # Deaths (use all_records exposed by deaths.py)
+        # Deaths (full structured damage abilities, heal sources, healer mana, tags)
         all_death_recs = death_res.get("all_records") or []
         deaths_by_player: collections.Counter = collections.Counter()
         early_by_player: collections.Counter = collections.Counter()
         death_rows = []
         for d in all_death_recs:
             pname = d.get("player") or ""
+            pmeta = p_by_name.get(pname) or roster_map.get(pname) or {}
             deaths_by_player[pname] += 1
             if d.get("is_early"):
                 early_by_player[pname] += 1
             kb = d.get("killing_blow")
-            if isinstance(kb, dict):
-                kb_str = kb.get("name") or ""
-            else:
-                kb_str = str(kb or "")
+            kb_str = (kb.get("name") or "") if isinstance(kb, dict) else str(kb or "")
             surv = ", ".join(d.get("used_survival_consume") or [])
+            dmg_abs_clean = [
+                {"name": a.get("name") or "?", "total": int(a.get("total") or 0)}
+                for a in (d.get("damage_abilities") or [])[:4]
+                if int(a.get("total") or 0) > 0
+            ]
+            heal_srcs_clean = [
+                {
+                    "name": s.get("name") or "?",
+                    "total": int(s.get("total") or 0),
+                    "class": (p_by_name.get(s.get("name") or "") or roster_map.get(s.get("name") or "") or {}).get("class") or "",
+                    "role": (p_by_name.get(s.get("name") or "") or roster_map.get(s.get("name") or "") or {}).get("role") or "",
+                }
+                for s in (d.get("heal_sources") or [])[:4]
+                if int(s.get("total") or 0) > 0
+            ]
+            hm_clean = [
+                {"name": h.get("name") or "?", "mana_pct": round(float(h.get("mana_pct") or 0), 1)}
+                for h in (d.get("healer_mana") or [])[:4]
+            ]
+            tags_list = list(d.get("tags") or [])
             death_rows.append((
                 code,
                 rdate,
@@ -759,43 +1521,52 @@ def _ingest_report_conn(
                 1 if d.get("is_early") else 0,
                 d.get("offset_s"),
                 d.get("danger_s"),
+                d.get("win_s"),
                 pname,
+                pmeta.get("class") or "",
                 d.get("role") or "",
                 d.get("spec") or "",
                 kb_str,
                 _fmt_fatal_chain(d.get("damage_abilities") or []),
+                json.dumps(dmg_abs_clean, ensure_ascii=False),
                 int(d.get("damage_total") or 0),
                 int(d.get("healing_total") or 0),
+                json.dumps(heal_srcs_clean, ensure_ascii=False),
                 d.get("heal_ratio_pct"),
                 d.get("max_hp"),
                 int(d.get("overkill") or 0),
                 1 if d.get("is_close_call") else 0,
                 1 if d.get("armor_shred_hit") else 0,
                 _fmt_healer_mana(d.get("healer_mana") or []),
+                json.dumps(hm_clean, ensure_ascii=False),
                 surv,
                 int(d.get("avoidable_dmg") or 0),
                 d.get("category") or "",
-                ", ".join(d.get("tags") or []),
+                ", ".join(tags_list),
+                json.dumps(tags_list, ensure_ascii=False),
             ))
         cur.executemany(
             """INSERT INTO deaths (
                 report_code, raid_date, encounter_id, encounter_name, fight_id,
-                death_order, is_early, offset_s, danger_s, player_name, role, spec,
-                killing_blow, fatal_chain, damage_total, healing_total, heal_ratio_pct,
-                max_hp, overkill, is_close_call, armor_shred_hit, healer_mana_summary,
-                survival_consume, avoidable_dmg, category, tags
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                death_order, is_early, offset_s, danger_s, win_s, player_name,
+                player_class, role, spec, killing_blow, fatal_chain,
+                damage_abilities_json, damage_total, healing_total, heal_sources_json,
+                heal_ratio_pct, max_hp, overkill, is_close_call, armor_shred_hit,
+                healer_mana_summary, healer_mana_json, survival_consume, avoidable_dmg,
+                category, tags, tags_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             death_rows,
         )
 
-        # Mechanics + mechanic offenders + avoidable_dmg accumulation per player
+        # Mechanics + mechanic offenders + unavoidable normal flag
+        unav_names = {u.get("ability") for u in (mech_res.get("unavoidable_summary") or [])}
         full_clumps_count: collections.Counter = collections.Counter()
         for ab_nm, cl_list in (pos_res.get("clumps_by_ability") or {}).items():
             full_clumps_count[ab_nm] = len(cl_list or [])
         avoidable_by_player: collections.Counter = collections.Counter()
         mech_rows = []
         off_rows = []
-        for u in mech_res.get("unified") or []:
+        for m_idx, u in enumerate(mech_res.get("unified") or [], start=1):
             aname = u.get("ability") or ""
             cls = u.get("classification") or ""
             flagged = 1 if u.get("flagged") else 0
@@ -803,6 +1574,15 @@ def _ingest_report_conn(
             closest_yd = min((c.get("min_dist_yd") for c in clumps if c.get("min_dist_yd") is not None), default=None)
             clumps_cnt = max(len(clumps), full_clumps_count.get(aname, 0))
             ratio = u.get("ratio")
+            top_offs = [
+                {
+                    "name": o.get("name") or "",
+                    "class": (p_by_name.get(o.get("name") or "") or roster_map.get(o.get("name") or "") or {}).get("class") or "",
+                    "role": o.get("role") or "",
+                    "total": int(o.get("total") or 0),
+                }
+                for o in (u.get("offenders") or [])[:3]
+            ]
             mech_rows.append((
                 code,
                 rdate,
@@ -813,9 +1593,12 @@ def _ingest_report_conn(
                 u.get("label") or "",
                 u.get("applies_to") or "",
                 flagged,
+                1 if (aname in unav_names and not flagged) else 0,
+                m_idx,
                 int(u.get("our_nt_dpm") or 0),
                 int(u.get("base_nt_dpm") or 0),
                 float(ratio) if ratio is not None else None,
+                1 if u.get("ratio_is_inf") else 0,
                 int(u.get("total_raid_dmg") or 0),
                 int(u.get("nt_dmg") or 0),
                 int(u.get("tank_dmg") or 0),
@@ -823,10 +1606,12 @@ def _ingest_report_conn(
                 closest_yd,
                 u.get("pos_note") or "",
                 u.get("how_to_fix") or "",
+                json.dumps(top_offs, ensure_ascii=False),
             ))
             for off in u.get("offenders") or []:
                 oname = off.get("name") or ""
                 orole = off.get("role") or ""
+                ocls = (p_by_name.get(oname) or roster_map.get(oname) or {}).get("class") or ""
                 otot = int(off.get("total") or 0)
                 if flagged and cls in ("strictly_avoidable", "spread_positioning", "tank_only"):
                     if not (cls == "tank_only" and orole == "tank"):
@@ -840,6 +1625,7 @@ def _ingest_report_conn(
                     cls,
                     flagged,
                     oname,
+                    ocls,
                     orole,
                     off.get("spec") or "",
                     otot,
@@ -849,22 +1635,23 @@ def _ingest_report_conn(
         cur.executemany(
             """INSERT OR REPLACE INTO mechanics (
                 report_code, raid_date, encounter_id, encounter_name, ability_name,
-                classification, label, applies_to, flagged, our_nt_dpm, base_nt_dpm,
-                baseline_ratio, total_raid_dmg, nt_dmg, tank_dmg, clumps_count,
-                closest_yd, pos_note, how_to_fix
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                classification, label, applies_to, flagged, is_unavoidable_normal,
+                sort_order, our_nt_dpm, base_nt_dpm, baseline_ratio, ratio_is_inf,
+                total_raid_dmg, nt_dmg, tank_dmg, clumps_count, closest_yd,
+                pos_note, how_to_fix, top_offenders_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             mech_rows,
         )
         cur.executemany(
             """INSERT OR REPLACE INTO mechanic_offenders (
                 report_code, raid_date, encounter_id, encounter_name, ability_name,
-                classification, flagged, player_name, role, spec, total_dmg,
-                per_pull_dmg, best_pull_dmg
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                classification, flagged, player_name, player_class, role, spec,
+                total_dmg, per_pull_dmg, best_pull_dmg
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             off_rows,
         )
 
-        # Clump events (deduplicated from clump_violations + clumps_by_ability)
+        # Clump events (deduplicated)
         seen_clumps: set[tuple[Any, Any, Any]] = set()
         clump_rows = []
         raw_clumps = list(pos_res.get("clump_violations") or [])
@@ -903,9 +1690,13 @@ def _ingest_report_conn(
             clump_rows,
         )
 
-        # Tank armor shred (per fight)
+        # Tank armor shred (per fight + non-tank swap hits)
+        ts_obj = mech_res.get("tank_swap") or {}
+        nt_hits_json = json.dumps(ts_obj.get("non_tank_hits") or [], ensure_ascii=False)
         shred_rows = []
         for t in pos_res.get("tank_armor_shred") or []:
+            tname = t.get("name") or ""
+            tmeta = p_by_name.get(tname) or roster_map.get(tname) or {}
             by_fight = t.get("by_fight") or {}
             if by_fight:
                 for fid_k, fd in by_fight.items():
@@ -915,13 +1706,16 @@ def _ingest_report_conn(
                         eid,
                         ename,
                         int(fid_k),
-                        t.get("name") or "",
+                        tname,
+                        tmeta.get("class") or "",
+                        tmeta.get("spec") or "",
                         int(t.get("baseline_armor") or 0),
                         int(t.get("threshold_armor") or 0),
                         int(fd.get("hits") or 0),
                         int(fd.get("dmg") or 0),
                         int(fd.get("min_armor") or 0),
                         int(t.get("total_melee_hits") or 0),
+                        nt_hits_json,
                     ))
             elif int(t.get("total_melee_hits") or 0) > 0:
                 shred_rows.append((
@@ -930,20 +1724,24 @@ def _ingest_report_conn(
                     eid,
                     ename,
                     0,
-                    t.get("name") or "",
+                    tname,
+                    tmeta.get("class") or "",
+                    tmeta.get("spec") or "",
                     int(t.get("baseline_armor") or 0),
                     int(t.get("threshold_armor") or 0),
                     0,
                     0,
                     t.get("worst_armor"),
                     int(t.get("total_melee_hits") or 0),
+                    nt_hits_json,
                 ))
         cur.executemany(
             """INSERT OR REPLACE INTO tank_armor_shred (
                 report_code, raid_date, encounter_id, encounter_name, fight_id,
-                tank_name, baseline_armor, threshold_armor, shredded_hits,
-                shredded_dmg, min_armor, total_melee_hits
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                tank_name, tank_class, tank_spec, baseline_armor, threshold_armor,
+                shredded_hits, shredded_dmg, min_armor, total_melee_hits,
+                non_tank_hits_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             shred_rows,
         )
 
@@ -952,8 +1750,11 @@ def _ingest_report_conn(
         for add in mech_res.get("priority_adds") or []:
             aname = add.get("add_name") or ""
             share = add.get("share_pct")
+            active_s = add.get("active_s")
             fid = add.get("fight") or best_meta.get("fight") or 0
             for pl in add.get("players") or []:
+                pl_name = pl.get("name") or ""
+                pmeta = p_by_name.get(pl_name) or roster_map.get(pl_name) or {}
                 add_rows.append((
                     code,
                     rdate,
@@ -962,7 +1763,9 @@ def _ingest_report_conn(
                     int(fid),
                     aname,
                     share,
-                    pl.get("name") or "",
+                    active_s,
+                    pl_name,
+                    pmeta.get("class") or "",
                     pl.get("role") or "",
                     pl.get("spec") or "",
                     pl.get("delay_s"),
@@ -972,9 +1775,9 @@ def _ingest_report_conn(
         cur.executemany(
             """INSERT OR REPLACE INTO add_switches (
                 report_code, raid_date, encounter_id, encounter_name, fight_id,
-                add_name, add_share_pct, player_name, role, spec, delay_s,
-                total_dmg, hits
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                add_name, add_share_pct, add_active_s, player_name, player_class,
+                role, spec, delay_s, total_dmg, hits
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             add_rows,
         )
 
@@ -1009,9 +1812,8 @@ def _ingest_report_conn(
             if isinstance(pid, int):
                 int_by_pid[pid] += int(entry.get("total") or 0)
 
-        # Player performance (exact role deduplication across dps/tanks/healers)
+        # Player performance
         healer_detail_map = {h["name"]: h for h in (heal_res.get("healers") or [])}
-        p_by_name = eb["players_by_name"]
         perf_rows = []
         for group_role, rows_list in (
             ("dps", perf_res.get("dps") or []),
@@ -1020,7 +1822,7 @@ def _ingest_report_conn(
         ):
             for r in rows_list:
                 pname = r.get("name") or ""
-                pmeta = p_by_name.get(pname) or {}
+                pmeta = p_by_name.get(pname) or roster_map.get(pname) or {}
                 pid = r.get("id") or pmeta.get("id")
                 hdet = healer_detail_map.get(pname) or {}
                 cpm_val = r.get("cpm") if r.get("cpm") is not None else hdet.get("cpm")
@@ -1066,9 +1868,45 @@ def _ingest_report_conn(
             perf_rows,
         )
 
+        # Tank survivability
+        ts_rows = []
+        for t in heal_res.get("tank_coverage") or []:
+            tname = t.get("name") or ""
+            tmeta = p_by_name.get(tname) or roster_map.get(tname) or {}
+            ts_rows.append((
+                code,
+                rdate,
+                eid,
+                ename,
+                tname,
+                tmeta.get("class") or "",
+                t.get("spec") or "",
+                int(t.get("dmg_taken") or 0),
+                t.get("heal_received"),
+                t.get("coverage_pct"),
+                t.get("melee_mit_pct"),
+                int(t.get("melee_crits") or 0),
+                int(t.get("melee_crushes") or 0),
+                int(t.get("early_deaths") or 0),
+                int(t.get("shredded_hits") or 0),
+                json.dumps(t.get("top_healers") or [], ensure_ascii=False),
+                json.dumps(t.get("flags") or [], ensure_ascii=False),
+            ))
+        cur.executemany(
+            """INSERT OR REPLACE INTO tank_survivability (
+                report_code, raid_date, encounter_id, encounter_name, tank_name,
+                class, spec, dmg_taken, heal_received, coverage_pct, melee_mit_pct,
+                melee_crits, melee_crushes, early_deaths, shredded_hits,
+                top_healers_json, flags_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            ts_rows,
+        )
+
         # Healer details
         hd_rows = []
         for h in heal_res.get("healers") or []:
+            hname = h.get("name") or ""
+            hmeta = p_by_name.get(hname) or roster_map.get(hname) or {}
             top_sp = ", ".join(
                 f"{sp.get('name', '?')} {sp.get('share_pct', 0):.0f}%"
                 for sp in (h.get("top_spells") or [])[:4]
@@ -1078,7 +1916,8 @@ def _ingest_report_conn(
                 rdate,
                 eid,
                 ename,
-                h.get("name") or "",
+                hname,
+                hmeta.get("class") or "",
                 h.get("spec") or "",
                 h.get("overall_hps"),
                 h.get("raw_hps"),
@@ -1087,6 +1926,7 @@ def _ingest_report_conn(
                 h.get("active_pct"),
                 h.get("cpm"),
                 int(h.get("dispels") or 0),
+                h.get("dispel_schools") or "-",
                 h.get("mana_min_pct"),
                 h.get("mana_med_pct"),
                 h.get("tank_share_pct"),
@@ -1094,14 +1934,16 @@ def _ingest_report_conn(
                 int(h.get("triage_healing") or 0),
                 ", ".join(h.get("mana_recovery") or []),
                 top_sp,
+                json.dumps(h.get("top_spells") or [], ensure_ascii=False),
             ))
         cur.executemany(
             """INSERT OR REPLACE INTO healer_details (
                 report_code, raid_date, encounter_id, encounter_name, player_name,
-                spec, overall_hps, raw_hps, best_hps, overheal_pct, active_pct, cpm,
-                dispels, mana_min_pct, mana_med_pct, tank_share_pct, triage_attempts,
-                triage_healing, mana_recovery, top_spells
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                class, spec, overall_hps, raw_hps, best_hps, overheal_pct, active_pct,
+                cpm, dispels, dispel_schools, mana_min_pct, mana_med_pct,
+                tank_share_pct, triage_attempts, triage_healing, mana_recovery,
+                top_spells, top_spells_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             hd_rows,
         )
 
@@ -1139,6 +1981,8 @@ def _ingest_report_conn(
 
 def _update_meta(conn: sqlite3.Connection) -> None:
     cnt = conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0]
+    acnt = conn.execute("SELECT COUNT(*) FROM audits").fetchone()[0]
+    ncnt = conn.execute("SELECT COUNT(*) FROM report_annotations").fetchone()[0]
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     conn.executemany(
         "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
@@ -1146,6 +1990,8 @@ def _update_meta(conn: sqlite3.Connection) -> None:
             ("schema_version", SCHEMA_VERSION),
             ("built_at", now),
             ("report_count", str(cnt)),
+            ("audit_count", str(acnt)),
+            ("annotation_count", str(ncnt)),
         ],
     )
 
@@ -1155,28 +2001,38 @@ def build_db(
     ref_dir: str = common.REF_DIR,
     db_path: str | None = None,
     report_code: str | None = None,
+    editorial_dir: str | None = None,
+    editorial_only: bool = False,
 ) -> dict[str, Any]:
-    """Build or incrementally update data/raids.sqlite from archived reports."""
+    """Build or incrementally update data/raids.sqlite from data/ + reference/ + editorial/."""
     target = db_path or os.path.join(data_dir, "raids.sqlite")
+    ed_dir = editorial_dir if editorial_dir is not None else editorial.DEFAULT_EDITORIAL_DIR
     os.makedirs(os.path.dirname(os.path.abspath(target)), exist_ok=True)
     t0 = time.monotonic()
 
-    # Incremental upsert only if DB exists with matching schema version
-    if report_code and os.path.isfile(target):
+    # Incremental upsert or editorial-only sync if DB exists with matching schema version
+    if (report_code or editorial_only) and os.path.isfile(target):
         try:
             conn = sqlite3.connect(target, timeout=5.0)
             row = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
             if row and row[0] == SCHEMA_VERSION:
                 conn.execute("PRAGMA journal_mode = DELETE")
                 with conn:
-                    _ingest_report_conn(conn, report_code, data_dir, ref_dir)
+                    if not editorial_only and report_code:
+                        _ingest_reference_rules(conn.cursor(), ref_dir)
+                        _ingest_fallback_icons(conn.cursor())
+                        _ingest_report_conn(conn, report_code, data_dir, ref_dir)
+                    acnt, ncnt = editorial.ingest_all_editorial_conn(conn, editorial_dir=ed_dir)
                     _update_meta(conn)
                 cnt = conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0]
                 conn.close()
                 return {
                     "db_path": target,
-                    "mode": "upsert",
+                    "mode": "editorial_sync" if editorial_only else "upsert",
+                    "schema_version": SCHEMA_VERSION,
                     "reports_indexed": cnt,
+                    "audits_indexed": acnt,
+                    "annotations_indexed": ncnt,
                     "upserted": report_code,
                     "size_bytes": os.path.getsize(target),
                     "elapsed_s": round(time.monotonic() - t0, 2),
@@ -1197,8 +2053,11 @@ def build_db(
         conn.execute("PRAGMA journal_mode = DELETE")
         conn.executescript(SCHEMA_SQL)
         with conn:
+            _ingest_reference_rules(conn.cursor(), ref_dir)
+            _ingest_fallback_icons(conn.cursor())
             for c in codes:
                 _ingest_report_conn(conn, c, data_dir, ref_dir)
+            acnt, ncnt = editorial.ingest_all_editorial_conn(conn, editorial_dir=ed_dir)
             _update_meta(conn)
         conn.close()
         os.replace(tmp_path, target)
@@ -1211,7 +2070,10 @@ def build_db(
     return {
         "db_path": target,
         "mode": "rebuild",
+        "schema_version": SCHEMA_VERSION,
         "reports_indexed": len(codes),
+        "audits_indexed": acnt,
+        "annotations_indexed": ncnt,
         "codes": codes,
         "size_bytes": os.path.getsize(target),
         "elapsed_s": round(time.monotonic() - t0, 2),
@@ -1238,7 +2100,6 @@ def _ro_authorizer(action: int, arg1: Any, arg2: Any, db_name: Any, source: Any)
 
 
 def _strip_sql_literals_and_comments(sql: str) -> str:
-    # Remove -- line comments, /* */ block comments, single-quoted and double-quoted strings
     pattern = re.compile(r"--[^\n]*|/\*[\s\S]*?\*/|'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"")
     return pattern.sub(" ", sql)
 
@@ -1247,7 +2108,6 @@ def _validate_select_sql(sql: str) -> str:
     q = (sql or "").strip()
     if not q:
         raise ValueError("SQL query is empty")
-    # Allow a single trailing semicolon only
     if q.endswith(";"):
         q = q[:-1].strip()
     cleaned = _strip_sql_literals_and_comments(q)
@@ -1330,6 +2190,11 @@ def _resolve_report(conn: sqlite3.Connection, report: str | None) -> str | None:
     return row["code"] if row else r
 
 
+def _latest_report_code(conn: sqlite3.Connection) -> str | None:
+    row = conn.execute("SELECT code FROM reports ORDER BY raid_date DESC, fetched_at DESC LIMIT 1").fetchone()
+    return row["code"] if row else None
+
+
 def _enc_clause(enc: str | int | None, prefix: str = "") -> tuple[str, list[Any]]:
     if enc is None or str(enc).strip() == "":
         return "", []
@@ -1357,6 +2222,65 @@ def query_raids(conn: sqlite3.Connection) -> str:
     ))
 
 
+def query_priorities(conn: sqlite3.Connection, report: str | None = None) -> str:
+    ecode = _resolve_report(conn, report) or _latest_report_code(conn)
+    if not ecode:
+        return "No archived raids found."
+    rep = conn.execute("SELECT * FROM reports WHERE code = ?", (ecode,)).fetchone()
+    if not rep:
+        return f"No report matching `{report}`."
+    lines = [f"### Top Priorities & Scorecard — {rep['label']} (`{ecode}`)\n"]
+
+    prios = conn.execute(
+        """SELECT priority_rank, impact, boss_name, headline, subdetail, owner_text, fix_text
+           FROM report_priorities WHERE report_code = ? ORDER BY priority_rank ASC""",
+        (ecode,),
+    ).fetchall()
+    if prios:
+        lines.append("#### Top Priorities")
+        lines.append(_md_table(
+            ["#", "Impact", "Boss", "Finding", "Owners", "Fix"],
+            [
+                [
+                    p["priority_rank"],
+                    p["impact"],
+                    p["boss_name"],
+                    f"{p['headline']}: {p['subdetail']}" if p["subdetail"] else p["headline"],
+                    p["owner_text"],
+                    p["fix_text"],
+                ]
+                for p in prios
+            ],
+        ))
+        lines.append("")
+
+    encs = conn.execute(
+        """SELECT encounter_name, pulls, kills, wipes, best_kill, best_hp_left_pct,
+                  best_duration_s, early_deaths, raid_dps, raid_hps, primary_bottleneck
+           FROM encounters WHERE report_code = ? ORDER BY sort_order ASC""",
+        (ecode,),
+    ).fetchall()
+    if encs:
+        lines.append("#### Boss Scorecard")
+        lines.append(_md_table(
+            ["Boss", "Pulls", "Best", "Dur", "EarlyD", "DPS", "HPS", "Bottleneck"],
+            [
+                [
+                    e["encounter_name"],
+                    f"{e['pulls']} ({e['kills']}K/{e['wipes']}W)",
+                    "KILL" if e["best_kill"] else f"{e['best_hp_left_pct']}%",
+                    f"{e['best_duration_s']}s",
+                    e["early_deaths"],
+                    e["raid_dps"],
+                    e["raid_hps"],
+                    e["primary_bottleneck"],
+                ]
+                for e in encs
+            ],
+        ))
+    return _clamp("\n".join(lines))
+
+
 def query_boss(conn: sqlite3.Connection, encounter: str, report: str | None = None) -> str:
     ecode = _resolve_report(conn, report)
     params: list[Any] = []
@@ -1380,7 +2304,6 @@ def query_boss(conn: sqlite3.Connection, encounter: str, report: str | None = No
     hp_s = f" | Boss HP: {enc['boss_max_hp']:,}" if enc["boss_max_hp"] else ""
     lines.append(f"\n{res_s} · Best: {best_s} · Deaths: {enc['deaths']}{hp_s}{gap_s} · Pos: {'yes' if enc['has_positioning'] else 'no'}\n")
 
-    # Top flagged mechanics
     mechs = conn.execute(
         """SELECT ability_name, label, our_nt_dpm, base_nt_dpm, baseline_ratio, clumps_count, closest_yd, pos_note
            FROM mechanics WHERE report_code = ? AND encounter_id = ? AND flagged = 1
@@ -1397,7 +2320,6 @@ def query_boss(conn: sqlite3.Connection, encounter: str, report: str | None = No
         ))
         lines.append("")
 
-    # Armor shred summary
     shreds = conn.execute(
         """SELECT tank_name, SUM(shredded_hits) AS hits, SUM(shredded_dmg) AS dmg, MIN(min_armor) AS min_ar, MAX(baseline_armor) AS base_ar
            FROM tank_armor_shred WHERE report_code = ? AND encounter_id = ? AND shredded_hits > 0
@@ -1412,7 +2334,6 @@ def query_boss(conn: sqlite3.Connection, encounter: str, report: str | None = No
         ))
         lines.append("")
 
-    # Performance top / bottom summary
     perfs = conn.execute(
         """SELECT player_name, role, spec, rank_pct, bracket_pct, boss_dps, add_dps, best_hps, active_pct, cpm, early_deaths, flags
            FROM player_performance WHERE report_code = ? AND encounter_id = ?
@@ -1447,7 +2368,6 @@ def query_player(conn: sqlite3.Connection, name: str, report: str | None = None,
 
     exact_name = rows[0]["player_name"]
     lines = [f"### Player Profile: {exact_name}\n"]
-    # Readiness across raids
     r_params: list[Any] = [exact_name]
     r_sql = "SELECT raid_date, report_code, spec, ilvl, missing_std_enchants_count, weak_items_count, prebis_pct, consume_score, elixir_uptime_pct, food_uptime_pct, missing_consumes FROM player_readiness WHERE player_name = ?"
     if ecode:
@@ -1588,7 +2508,6 @@ def query_gear(
 ) -> str:
     ecode = _resolve_report(conn, report)
     if not player:
-        # Readiness exceptions summary across roster
         params: list[Any] = []
         sql = "SELECT * FROM player_readiness WHERE 1=1"
         if ecode:
@@ -1670,6 +2589,243 @@ def query_casts(
         ["Date", "Scope", "Player", "Spec", "Ability", "Casts", "CPM"],
         [[r["raid_date"], r["encounter_name"], r["player_name"], r["spec"],
           r["ability_name"], r["casts"], r["cpm"]] for r in rows],
+    ))
+
+
+def query_utility(
+    conn: sqlite3.Connection,
+    report: str | None = None,
+    encounter: str | None = None,
+) -> str:
+    ecode = _resolve_report(conn, report) or _latest_report_code(conn)
+    if not ecode:
+        return "No archived raids found."
+    lines = [f"### Utility, Survivability & MVPs (`{ecode}`)\n"]
+
+    if encounter:
+        ec, ep = _enc_clause(encounter)
+        tanks = conn.execute(
+            f"SELECT * FROM tank_survivability WHERE report_code = ?{ec} ORDER BY dmg_taken DESC",
+            [ecode] + ep,
+        ).fetchall()
+        if tanks:
+            lines.append("#### Tank Survivability")
+            lines.append(_md_table(
+                ["Boss", "Tank", "Spec", "DmgTaken", "HealRecv", "Cov%", "Mit%", "Crit/Crush", "Flags"],
+                [
+                    [
+                        t["encounter_name"], t["tank_name"], t["spec"],
+                        f"{t['dmg_taken']:,}", f"{t['heal_received']:,}" if t["heal_received"] is not None else "-",
+                        f"{t['coverage_pct']:.1f}%" if t["coverage_pct"] is not None else "-",
+                        f"{t['melee_mit_pct']:.1f}%" if t["melee_mit_pct"] is not None else "-",
+                        f"{t['melee_crits']}/{t['melee_crushes']}",
+                        "; ".join(json.loads(t["flags_json"] or "[]")) or "OK",
+                    ]
+                    for t in tanks
+                ],
+            ))
+            lines.append("")
+
+    buffs = conn.execute(
+        "SELECT * FROM raid_buffs WHERE report_code = ? ORDER BY buff_name", (ecode,)
+    ).fetchall()
+    if buffs:
+        lines.append("#### Raid Buff Coverage")
+        lines.append(_md_table(
+            ["Buff", "Coverage", "Missing"],
+            [
+                [
+                    b["buff_name"],
+                    f"{b['covered']}/{b['eligible']} ({b['coverage_pct']:.0f}%)" if b["kind"] == "long_buff" else f"{b['avg_uptime_pct']:.0f}% avg",
+                    ", ".join(json.loads(b["missing_json"] or "[]")[:6]) or "-",
+                ]
+                for b in buffs
+            ],
+        ))
+        lines.append("")
+
+    cds = conn.execute(
+        "SELECT * FROM cooldown_usage WHERE report_code = ? ORDER BY total_casts DESC LIMIT 20",
+        (ecode,),
+    ).fetchall()
+    if cds:
+        lines.append("#### Major Cooldowns")
+        lines.append(_md_table(
+            ["Cooldown", "Category", "Casts", "Used By", "Unused"],
+            [
+                [
+                    c["cooldown_name"], c["category"], c["total_casts"],
+                    c["buff_note"] or ", ".join(f"{u['name']} ({u['count']})" for u in json.loads(c["used_by_json"] or "[]")[:4]) or "NONE",
+                    ", ".join(json.loads(c["unused_by_json"] or "[]")[:4]) or "-",
+                ]
+                for c in cds
+            ],
+        ))
+        lines.append("")
+
+    awards = conn.execute(
+        "SELECT award, player_name, detail FROM mvp_awards WHERE report_code = ? ORDER BY sort_order",
+        (ecode,),
+    ).fetchall()
+    if awards:
+        lines.append("#### Raid MVPs")
+        for a in awards:
+            lines.append(f"- **{a['award']}:** {a['player_name']} — {a['detail']}")
+
+    return _clamp("\n".join(lines))
+
+
+def query_rules(conn: sqlite3.Connection, encounter: str | None = None) -> str:
+    if not encounter:
+        rows = conn.execute(
+            "SELECT encounter_id, name, zone, target_kill_duration_s, tank_swap_ability, has_curated, has_baseline FROM encounter_rules ORDER BY zone, name"
+        ).fetchall()
+        return _clamp("### Encounter Rules & Baselines\n\n" + _md_table(
+            ["ID", "Boss", "Zone", "TargetDur", "TankSwap", "Curated", "Baseline"],
+            [
+                [r["encounter_id"], r["name"], r["zone"], f"{r['target_kill_duration_s']}s" if r["target_kill_duration_s"] else "-",
+                 r["tank_swap_ability"] or "-", "yes" if r["has_curated"] else "no", "yes" if r["has_baseline"] else "no"]
+                for r in rows
+            ],
+        ))
+
+    s = str(encounter).strip()
+    if s.isdigit():
+        enc = conn.execute("SELECT * FROM encounter_rules WHERE encounter_id = ?", (int(s),)).fetchone()
+    else:
+        enc = conn.execute(
+            "SELECT * FROM encounter_rules WHERE LOWER(name) LIKE LOWER(?) LIMIT 1", (f"%{s}%",)
+        ).fetchone()
+    if not enc:
+        return f"No encounter rules matching `{encounter}`."
+
+    eid = enc["encounter_id"]
+    lines = [f"### Boss Rules: {enc['name']} (eid `{eid}`, {enc['zone'] or '-'})\n"]
+    if enc["summary"]:
+        lines.append(enc["summary"] + "\n")
+    if enc["tank_swap_ability"]:
+        lines.append(f"- **Tank Swap:** {enc['tank_swap_ability']} (max stacks: {enc['tank_swap_max_stacks']}) — {enc['tank_swap_explanation']}")
+    for note in json.loads(enc["analysis_notes_json"] or "[]"):
+        lines.append(f"- {note}")
+    lines.append("")
+
+    mechs = conn.execute(
+        "SELECT * FROM mechanic_rules WHERE encounter_id = ? ORDER BY classification, ability_name",
+        (eid,),
+    ).fetchall()
+    if mechs:
+        lines.append(_md_table(
+            ["Ability", "Class", "Applies", "Spread", "Clean NT/m", "How to Fix"],
+            [
+                [m["ability_name"], m["classification"], m["applies_to"],
+                 f"{m['spread_yards']}yd" if m["spread_yards"] else "-",
+                 m["base_nt_dpm"], m["how_to_fix"]]
+                for m in mechs
+            ],
+        ))
+    return _clamp("\n".join(lines))
+
+
+def query_audits(
+    conn: sqlite3.Connection,
+    slug: str | None = None,
+    report: str | None = None,
+    player: str | None = None,
+) -> str:
+    if slug:
+        a = conn.execute(
+            "SELECT * FROM audits WHERE slug = ? OR LOWER(slug) LIKE LOWER(?) LIMIT 1",
+            (slug.strip(), f"%{slug.strip()}%"),
+        ).fetchone()
+        if not a:
+            return f"No audit matching `{slug}`."
+        lines = [f"### Audit: {a['title']} (`{a['slug']}`)\n"]
+        lines.append(f"- Kind: **{a['kind']}** · Date: {a['audit_date']} · Author: {a['author']}")
+        if a["report_code"]:
+            lines.append(f"- Report: `{a['report_code']}` · Boss: {a['boss_name'] or '-'} · Player: {a['player_name'] or '-'}")
+        if a["scope_summary"]:
+            lines.append(f"- Scope: {a['scope_summary']}")
+        lines.append(f"\n{a['summary']}\n")
+
+        metrics = conn.execute(
+            "SELECT group_name, label, value, benchmark, tone FROM audit_metrics WHERE audit_slug = ? ORDER BY sort_order",
+            (a["slug"],),
+        ).fetchall()
+        if metrics:
+            lines.append("#### Metrics")
+            lines.append(_md_table(
+                ["Group", "Metric", "Value", "Benchmark", "Tone"],
+                [[m["group_name"], m["label"], m["value"], m["benchmark"], m["tone"]] for m in metrics],
+            ))
+            lines.append("")
+
+        findings = conn.execute(
+            "SELECT impact, category, title, ability_name, fight_id, recommendation FROM audit_findings WHERE audit_slug = ? ORDER BY sort_order",
+            (a["slug"],),
+        ).fetchall()
+        if findings:
+            lines.append("#### Findings")
+            lines.append(_md_table(
+                ["Impact", "Cat", "Title", "Ability", "Pull", "Recommendation"],
+                [[f["impact"], f["category"], f["title"], f["ability_name"], f"#{f['fight_id']}" if f["fight_id"] else "-", f["recommendation"]] for f in findings],
+            ))
+            lines.append("")
+
+        prios = conn.execute(
+            "SELECT sort_order, title, detail FROM audit_priorities WHERE audit_slug = ? ORDER BY sort_order",
+            (a["slug"],),
+        ).fetchall()
+        if prios:
+            lines.append("#### Priorities")
+            for pr in prios:
+                lines.append(f"{pr['sort_order']}. **{pr['title']}** — {pr['detail']}")
+        return _clamp("\n".join(lines))
+
+    ecode = _resolve_report(conn, report)
+    params: list[Any] = []
+    sql = "SELECT slug, audit_date, kind, boss_name, player_name, title, author FROM audits WHERE 1=1"
+    if ecode:
+        sql += " AND report_code = ?"
+        params.append(ecode)
+    if player:
+        sql += " AND LOWER(player_name) LIKE LOWER(?)"
+        params.append(f"%{player.strip()}%")
+    sql += " ORDER BY audit_date DESC, slug DESC LIMIT 30"
+    rows = conn.execute(sql, params).fetchall()
+    return _clamp(f"### Structured Audits ({len(rows)} row(s))\n\n" + _md_table(
+        ["Date", "Kind", "Boss", "Player", "Title", "Slug"],
+        [[r["audit_date"], r["kind"], r["boss_name"], r["player_name"], r["title"], r["slug"]] for r in rows],
+    ))
+
+
+def query_annotations(
+    conn: sqlite3.Connection,
+    report: str | None = None,
+    encounter: str | None = None,
+    player: str | None = None,
+) -> str:
+    ecode = _resolve_report(conn, report)
+    params: list[Any] = []
+    sql = "SELECT * FROM report_annotations WHERE 1=1"
+    if ecode:
+        sql += " AND report_code = ?"
+        params.append(ecode)
+    if encounter:
+        s = str(encounter).strip()
+        if s.isdigit():
+            sql += " AND encounter_id = ?"
+            params.append(int(s))
+        else:
+            sql += " AND LOWER(boss_name) LIKE LOWER(?)"
+            params.append(f"%{s}%")
+    if player:
+        sql += " AND LOWER(player_name) LIKE LOWER(?)"
+        params.append(f"%{player.strip()}%")
+    sql += " ORDER BY created_at DESC LIMIT 30"
+    rows = conn.execute(sql, params).fetchall()
+    return _clamp(f"### Report Annotations ({len(rows)} row(s))\n\n" + _md_table(
+        ["Report", "ID", "Tag", "Boss", "Player", "Title", "Author"],
+        [[r["report_code"], r["id"], r["tag"], r["boss_name"], r["player_name"], r["title"], r["author"]] for r in rows],
     ))
 
 
@@ -1768,6 +2924,8 @@ def run_query(args: dict[str, Any], db_path: str = DEFAULT_DB_PATH) -> str:
     try:
         if action == "raids":
             return query_raids(conn)
+        if action == "priorities":
+            return query_priorities(conn, args.get("report"))
         if action == "boss":
             if not args.get("encounter"):
                 return "ERROR: action='boss' requires 'encounter'."
@@ -1778,26 +2936,24 @@ def run_query(args: dict[str, Any], db_path: str = DEFAULT_DB_PATH) -> str:
                 return "ERROR: action='player' requires 'player'."
             return query_player(conn, str(pname), args.get("report"), args.get("encounter"))
         if action == "deaths":
-            early_only = bool(args.get("early_only", True))
             return query_deaths(
                 conn,
                 report=args.get("report"),
                 encounter=args.get("encounter"),
                 player=args.get("player"),
                 fight_id=args.get("fight_id"),
-                early_only=early_only,
+                early_only=bool(args.get("early_only", True)),
                 category=args.get("category"),
                 limit=int(args.get("limit") or 20),
             )
         if action == "mechanics":
-            flagged_only = bool(args.get("flagged_only", True))
             return query_mechanics(
                 conn,
                 report=args.get("report"),
                 encounter=args.get("encounter"),
                 player=args.get("player"),
                 classification=args.get("classification"),
-                flagged_only=flagged_only,
+                flagged_only=bool(args.get("flagged_only", True)),
                 limit=int(args.get("limit") or 25),
             )
         if action == "gear":
@@ -1817,6 +2973,14 @@ def run_query(args: dict[str, Any], db_path: str = DEFAULT_DB_PATH) -> str:
                 ability=args.get("ability"),
                 limit=int(args.get("limit") or 25),
             )
+        if action == "utility":
+            return query_utility(conn, args.get("report"), args.get("encounter"))
+        if action == "rules":
+            return query_rules(conn, args.get("encounter"))
+        if action == "audits":
+            return query_audits(conn, args.get("slug"), args.get("report"), args.get("player"))
+        if action == "annotations":
+            return query_annotations(conn, args.get("report"), args.get("encounter"), args.get("player"))
         if action == "compare":
             return query_compare(conn, args.get("encounter"), args.get("player"))
         if action == "schema":
@@ -1830,17 +2994,129 @@ def run_query(args: dict[str, Any], db_path: str = DEFAULT_DB_PATH) -> str:
         conn.close()
 
 
+# --- Validated editorial write wrappers (CLI + programmatic) ---------------------------------
+
+def write_audit(
+    payload: dict[str, Any],
+    db_path: str = DEFAULT_DB_PATH,
+    editorial_dir: str = editorial.DEFAULT_EDITORIAL_DIR,
+) -> dict[str, Any]:
+    conn = sqlite3.connect(db_path, timeout=5.0) if os.path.isfile(db_path) else None
+    try:
+        clean, path = editorial.save_audit(payload, editorial_dir=editorial_dir, conn=conn)
+        if conn is not None:
+            with conn:
+                editorial.upsert_audit_conn(conn, clean)
+                _update_meta(conn)
+    finally:
+        if conn is not None:
+            conn.close()
+    return {
+        "status": "ok",
+        "action": "write_audit",
+        "slug": clean["slug"],
+        "path": path,
+        "page_url": f"https://barf-bot.github.io/rank-one-logs/reports/{clean['slug']}.html",
+    }
+
+
+def remove_audit(
+    slug: str,
+    db_path: str = DEFAULT_DB_PATH,
+    editorial_dir: str = editorial.DEFAULT_EDITORIAL_DIR,
+) -> dict[str, Any]:
+    deleted = editorial.delete_audit_file(slug, editorial_dir=editorial_dir)
+    if os.path.isfile(db_path):
+        conn = sqlite3.connect(db_path, timeout=5.0)
+        try:
+            with conn:
+                editorial.delete_audit_conn(conn, slug)
+                _update_meta(conn)
+        finally:
+            conn.close()
+    return {"status": "ok", "action": "delete_audit", "slug": slug, "deleted_file": deleted}
+
+
+def write_annotation(
+    payload: dict[str, Any],
+    db_path: str = DEFAULT_DB_PATH,
+    editorial_dir: str = editorial.DEFAULT_EDITORIAL_DIR,
+) -> dict[str, Any]:
+    conn = sqlite3.connect(db_path, timeout=5.0) if os.path.isfile(db_path) else None
+    try:
+        clean, all_anns, path = editorial.save_annotation(payload, editorial_dir=editorial_dir, conn=conn)
+        if conn is not None:
+            with conn:
+                editorial.sync_report_annotations_conn(conn, clean["report_code"], all_anns)
+                _update_meta(conn)
+    finally:
+        if conn is not None:
+            conn.close()
+    return {
+        "status": "ok",
+        "action": "add_annotation",
+        "report_code": clean["report_code"],
+        "id": clean["id"],
+        "path": path,
+    }
+
+
+def remove_annotation(
+    report_code: str,
+    ann_id: str,
+    db_path: str = DEFAULT_DB_PATH,
+    editorial_dir: str = editorial.DEFAULT_EDITORIAL_DIR,
+) -> dict[str, Any]:
+    deleted, kept, path = editorial.delete_annotation_entry(report_code, ann_id, editorial_dir=editorial_dir)
+    if os.path.isfile(db_path):
+        conn = sqlite3.connect(db_path, timeout=5.0)
+        try:
+            with conn:
+                editorial.sync_report_annotations_conn(conn, report_code, kept)
+                _update_meta(conn)
+        finally:
+            conn.close()
+    return {"status": "ok", "action": "delete_annotation", "report_code": report_code, "id": ann_id, "deleted": deleted, "path": path}
+
+
 # --- CLI -------------------------------------------------------------------------------------
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Build & query the Rank One raid SQLite index.")
+    p = argparse.ArgumentParser(description="Build, validate, write editorial items, & query the Rank One SQLite DB.")
     p.add_argument("--db", default=DEFAULT_DB_PATH, help="Path to raids.sqlite")
+    p.add_argument("--editorial-dir", default=editorial.DEFAULT_EDITORIAL_DIR, help="Path to editorial/ directory")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    pb = sub.add_parser("build", help="Rebuild or upsert archived reports into SQLite")
+    pb = sub.add_parser("build", help="Rebuild or upsert archived reports + rules + editorial into SQLite")
     pb.add_argument("--report", help="Single report code to upsert")
+    pb.add_argument("--editorial-only", action="store_true", help="Only re-sync editorial/ into an existing DB")
+
+    sub.add_parser("validate-editorial", help="Validate all editorial JSON files against schema and DB FKs")
+
+    pwa = sub.add_parser("write-audit", help="Validate and save a structured audit JSON (file path or '-' for stdin)")
+    pwa.add_argument("--file", required=True, help="JSON file path or '-' for stdin")
+
+    pda = sub.add_parser("delete-audit", help="Delete a structured audit by slug")
+    pda.add_argument("slug")
+
+    pwn = sub.add_parser("add-annotation", help="Validate and upsert a raid/boss/player coaching annotation")
+    pwn.add_argument("--report", required=True)
+    pwn.add_argument("--tag", default="note", choices=list(editorial.ANNOTATION_TAGS))
+    pwn.add_argument("--title", required=True)
+    pwn.add_argument("--body", required=True)
+    pwn.add_argument("--id")
+    pwn.add_argument("--encounter")
+    pwn.add_argument("--player")
+    pwn.add_argument("--author", default="barf-bot")
+
+    pdn = sub.add_parser("delete-annotation", help="Delete an annotation by report code and id")
+    pdn.add_argument("--report", required=True)
+    pdn.add_argument("--id", required=True)
 
     sub.add_parser("raids", help="List archived raids")
+
+    ppr = sub.add_parser("priorities", help="Top priorities and boss scorecard")
+    ppr.add_argument("--report")
 
     pbo = sub.add_parser("boss", help="Single-boss scorecard")
     pbo.add_argument("--encounter", required=True)
@@ -1881,6 +3157,23 @@ def main() -> None:
     pc.add_argument("--ability")
     pc.add_argument("--limit", type=int, default=25)
 
+    put = sub.add_parser("utility", help="Query tank survivability, raid buffs, cooldowns, and MVPs")
+    put.add_argument("--report")
+    put.add_argument("--encounter")
+
+    pru = sub.add_parser("rules", help="Query curated boss rules and clean-kill baselines")
+    pru.add_argument("--encounter")
+
+    pau = sub.add_parser("audits", help="List or display structured audits")
+    pau.add_argument("--slug")
+    pau.add_argument("--report")
+    pau.add_argument("--player")
+
+    pan = sub.add_parser("annotations", help="List report/boss/player annotations")
+    pan.add_argument("--report")
+    pan.add_argument("--encounter")
+    pan.add_argument("--player")
+
     pco = sub.add_parser("compare", help="Multi-raid comparison")
     pco.add_argument("--encounter")
     pco.add_argument("--player")
@@ -1893,12 +3186,68 @@ def main() -> None:
 
     ns = p.parse_args()
     if ns.cmd == "build":
-        info = build_db(db_path=ns.db, report_code=ns.report)
+        info = build_db(
+            db_path=ns.db,
+            report_code=ns.report,
+            editorial_dir=ns.editorial_dir,
+            editorial_only=ns.editorial_only,
+        )
         print(json.dumps(info, indent=2))
         return
 
+    if ns.cmd == "validate-editorial":
+        conn = _open_ro(ns.db) if os.path.isfile(ns.db) else None
+        try:
+            errs = editorial.validate_all_editorial(editorial_dir=ns.editorial_dir, conn=conn)
+        finally:
+            if conn is not None:
+                conn.close()
+        if errs:
+            for e in errs:
+                print(f"ERROR: {e}", file=sys.stderr)
+            raise SystemExit(1)
+        print("Editorial validation passed (0 errors).")
+        return
+
+    if ns.cmd == "write-audit":
+        raw_txt = sys.stdin.read() if ns.file == "-" else open(ns.file, encoding="utf-8").read()
+        payload = json.loads(raw_txt)
+        res = write_audit(payload, db_path=ns.db, editorial_dir=ns.editorial_dir)
+        print(json.dumps(res, indent=2))
+        return
+
+    if ns.cmd == "delete-audit":
+        res = remove_audit(ns.slug, db_path=ns.db, editorial_dir=ns.editorial_dir)
+        print(json.dumps(res, indent=2))
+        return
+
+    if ns.cmd == "add-annotation":
+        enc_id = int(ns.encounter) if (ns.encounter and str(ns.encounter).isdigit()) else None
+        boss_name = "" if enc_id is not None else (ns.encounter or "")
+        payload = {
+            "id": ns.id or "",
+            "report_code": ns.report,
+            "encounter_id": enc_id,
+            "boss_name": boss_name,
+            "player_name": ns.player or "",
+            "author": ns.author,
+            "tag": ns.tag,
+            "title": ns.title,
+            "body": ns.body,
+        }
+        res = write_annotation(payload, db_path=ns.db, editorial_dir=ns.editorial_dir)
+        print(json.dumps(res, indent=2))
+        return
+
+    if ns.cmd == "delete-annotation":
+        res = remove_annotation(ns.report, ns.id, db_path=ns.db, editorial_dir=ns.editorial_dir)
+        print(json.dumps(res, indent=2))
+        return
+
     req: dict[str, Any] = {"action": ns.cmd}
-    if ns.cmd == "boss":
+    if ns.cmd == "priorities":
+        req.update({"report": ns.report})
+    elif ns.cmd == "boss":
         req.update({"encounter": ns.encounter, "report": ns.report})
     elif ns.cmd == "player":
         req.update({"player": ns.name, "report": ns.report, "encounter": ns.encounter})
@@ -1922,6 +3271,14 @@ def main() -> None:
             "report": ns.report, "encounter": ns.encounter, "player": ns.player,
             "ability": ns.ability, "limit": ns.limit,
         })
+    elif ns.cmd == "utility":
+        req.update({"report": ns.report, "encounter": ns.encounter})
+    elif ns.cmd == "rules":
+        req.update({"encounter": ns.encounter})
+    elif ns.cmd == "audits":
+        req.update({"slug": ns.slug, "report": ns.report, "player": ns.player})
+    elif ns.cmd == "annotations":
+        req.update({"report": ns.report, "encounter": ns.encounter, "player": ns.player})
     elif ns.cmd == "compare":
         req.update({"encounter": ns.encounter, "player": ns.player})
     elif ns.cmd == "sql":

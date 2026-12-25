@@ -4,17 +4,22 @@ Instructions for AI agents (`barf-bot`, `barf-coder`, `omp`, Claude Code) workin
 
 ## Purpose
 
-This repo archives **Rank One** guild Warcraft Logs reports (`forever.warcraftlogs.com`) in **schema v4** (multi-boss-native + positioning telemetry + WCL rankings + add-switch timing) and runs deterministic, offline, table-first raid analysis grounded in empirical Top-Clean WCL kill baselines.
+This repo archives **Rank One** guild Warcraft Logs reports (`forever.warcraftlogs.com`) in **schema v4** (multi-boss-native + positioning telemetry + WCL rankings + add-switch timing) and compiles all raid facts, boss/mechanic rules, deterministic report priorities, and schema-validated editorial audits/annotations into **SQLite (`data/raids.sqlite`, Schema v2)** — the single canonical source of truth for the static GitHub Pages website and `barf-bot`'s `raid_logs` plugin.
 
 ## Rules
 
 - **Never commit or print secrets.** `WCL_CLIENT_ID` and `WCL_CLIENT_SECRET` are read at runtime from env vars or `/opt/data/.env` (`RANK_ONE_LOGS_ENV`) and never written to disk.
 - **No third-party Python runtime dependencies.** Everything in `scripts/` must stay pure Python 3.10+ stdlib.
+- **Database-first source of truth:**
+  - `data/raids.sqlite` (Schema v2, gitignored) is rebuilt deterministically in ~1.5s by `python3 scripts/raid_db.py build` from `data/` + `reference/` + `editorial/`.
+  - `scripts/build_site.py` reads **exclusively** from `data/raids.sqlite` (zero Markdown parsing, zero `data/` globbing).
+  - **Do not commit `reports/*.md`.** Use `scripts/analyze.py <code> --discord` for on-demand CLI/Discord output, and use `scripts/editorial.py` / `scripts/raid_db.py write-audit` / `add-annotation` (or `raid_logs_write` in `barf-bot`) for schema-validated audits and coaching annotations under `editorial/`.
 - **Forever uses WCL's `vanilla` host.** `scripts/wcl.py` maps `site="forever"` -> `vanilla.warcraftlogs.com`.
 - **Keep tables uncompacted in `data/<code>/`.** Never run `wcl_tool.compact_table()` before saving.
 - **Two-layer objective boss rules.** Never guess what is "avoidable":
   1. Auto-discovered empirical baselines live in `reference/encounters/baselines/<encounter_id>.json` (`scripts/discover_encounter.py`).
   2. Curated v2 configs live in `reference/encounters/<encounter_id>-<slug>.json` (spread yards, tank-swap armor-shred checks, dispel windows, priority adds, `how_to_fix`).
+  3. Both layers are indexed into `encounter_rules` and `mechanic_rules` in `data/raids.sqlite`.
 - **Positioning honesty:** `scripts/analyzers/positioning.py` uses `100 WCL units = 1.0 yard` and requires fresh same-`mapID` samples within `<=2000 ms`.
 - **WCL quirks to remember:**
   - `tables/deaths.json` `events[]` only holds the last ~3 damage hits (no heals!) — always use `d["healing"]["total"]`.
@@ -22,14 +27,15 @@ This repo archives **Rank One** guild Warcraft Logs reports (`forever.warcraftlo
   - Equivalent raid debuffs (`Sunder`/`Expose Armor`, `Demo Shout`/`Roar`, `Faerie Fire`) merge via overlapping band union (`performance.py`).
   - Always trust WCL's `kill` boolean (not `fightPercentage`, which can be >0% on RP finishes like Del'lynar).
   - Do not judge consumes from `CombatantInfo` alone — merge `player_buffs` + `CombatantInfo` + `consumable_casts`.
-- **SQLite query index (`scripts/raid_db.py`):** Derived index at `data/raids.sqlite` (gitignored, auto-updated by `fetch_report.py`). Prefer `raid_logs` (Hermes plugin) or `scripts/raid_db.py` for ad-hoc lookups instead of parsing raw `data/<code>/*.json` files.
-- **Run tests before committing:**
+- **Run tests & editorial validation before committing:**
   ```bash
   python3 -m unittest discover -s tests -v
+  python3 scripts/raid_db.py build && python3 scripts/raid_db.py validate-editorial
   ```
 
 ## Extending the repo
 
 - **New boss:** `python3 scripts/discover_encounter.py --report <code> --write-stub`, then refine `reference/encounters/<id>-<slug>.json` and run `python3 scripts/fetch_benchmarks.py --report <code> --with-gear`.
+- **New audit / raid coaching note:** Use `raid_logs_write` (in `barf-bot`) or `python3 scripts/raid_db.py write-audit` / `add-annotation` so entries are validated and saved under `editorial/`.
 - **New WoW: Forever consumable:** Add spell ID/name to `reference/consumes.json`.
 - **Low-ilvl BiS item:** Add to `known_strong_low_ilvl_items` in `reference/enchants.json` or add curated `reference/prebis/<Class>-<Spec>.json`.
