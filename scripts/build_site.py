@@ -602,13 +602,13 @@ def _render_priorities_section(
             td(str(r["priority_rank"]), "right", sort_val=r["priority_rank"]),
             td(impact_pill(r["impact"]), "left"),
             td(boss_cell, "left", "cell-boss"),
-            td(finding_html, "left"),
             td(owners_html, "left"),
+            td(finding_html, "left"),
             td(fix_html, "left"),
         ], players=row_p))
 
     tbl = render_data_table(
-        [("#", "right"), ("Impact", "left"), ("Boss", "left"), ("Verified Finding", "left"), ("Owner(s)", "left"), ("Fix", "left")],
+        [("#", "right"), ("Impact", "left"), ("Boss", "left"), ("Owner(s)", "left"), ("Problem", "left"), ("Fix", "left")],
         tr_list,
     )
     badges = render_badge(f"{len(rows)} items", "pill-gold")
@@ -1919,9 +1919,12 @@ def render_raid_report_page(
         else ""
     )
 
+    kills = int(rep["kills"] or 0)
+    wipes = int(rep["wipes"] or 0)
+    k_word = "kill" if kills == 1 else "kills"
+    w_word = "wipe" if wipes == 1 else "wipes"
     stats_pills = [
-        f'<span class="meta-chip zone-chip zone-{esc(zone_slug)}">{icons.zone_icon_html(zone, 15, rep["zone_id"])}{esc(zone)}</span>',
-        f'<span class="meta-chip"><strong class="text-kill">{rep["kills"]}K</strong> / <strong class="text-wipe">{rep["wipes"]}W</strong></span>',
+        f'<span class="meta-chip"><strong class="text-kill">{kills} {k_word}</strong> / <strong class="text-wipe">{wipes} {w_word}</strong></span>',
         f'<span class="meta-chip">{len(encs)} {"boss" if len(encs) == 1 else "bosses"}</span>',
     ]
     if rep["start_ms"] and rep["end_ms"]:
@@ -1933,7 +1936,8 @@ def render_raid_report_page(
         )
     if rep["owner"]:
         stats_pills.append(f'<span class="meta-chip">Uploader: {esc(rep["owner"])}</span>')
-    stats_pills.append(f'<span class="meta-chip muted">WCL: {esc(code)}</span>')
+    if not rep["source_url"]:
+        stats_pills.append(f'<span class="meta-chip muted">WCL: {esc(code)}</span>')
 
     wcl_btn = (
         f'<a class="btn btn-gold" href="{esc(rep["source_url"])}" target="_blank" rel="noopener" '
@@ -2026,14 +2030,15 @@ def render_audit_page(
         meta_pills.append(f'<span class="meta-chip">{p_chip}</span>')
     if audit["author"]:
         meta_pills.append(f'<span class="meta-chip">Author: {esc(audit["author"])}</span>')
-    if rc:
+    if rc and not audit["source_url"]:
         meta_pills.append(f'<span class="meta-chip muted">WCL: {esc(rc)}</span>')
 
     actions_btns: list[str] = []
     if rc and rc in report_slug_map:
         actions_btns.append(f'<a class="btn" href="./{esc(report_slug_map[rc])}.html">Parent Raid Report</a>')
     if audit["source_url"]:
-        actions_btns.append(f'<a class="btn btn-gold" href="{esc(audit["source_url"])}" target="_blank" rel="noopener">View on WCL ↗</a>')
+        wcl_title = f' title="WCL Report {esc(rc)}"' if rc else ""
+        actions_btns.append(f'<a class="btn btn-gold" href="{esc(audit["source_url"])}" target="_blank" rel="noopener"{wcl_title}>View on WCL ↗</a>')
 
     sections: list[str] = []
 

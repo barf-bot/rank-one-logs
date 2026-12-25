@@ -557,10 +557,10 @@ def render_full_markdown(root_out: dict[str, Any], enc_outs: list[dict[str, Any]
     prows = _priority_rows(root_out, enc_outs)
     if prows:
         lines.append("## Top Priorities\n")
-        lines.append("| # | Impact | Boss | Verified Finding | Owner(s) | Fix |")
+        lines.append("| # | Impact | Boss | Owner(s) | Problem | Fix |")
         lines.append("|---:|---|---|---|---|---|")
         for i, pr in enumerate(prows, 1):
-            lines.append(f"| {i} | **{pr['impact']}** | {pr['boss']} | {pr['finding']} | {pr['owners']} | {pr['fix']} |")
+            lines.append(f"| {i} | **{pr['impact']}** | {pr['boss']} | {pr['owners']} | {pr['finding']} | {pr['fix']} |")
         lines.append("")
 
     # 2. Raid Boss Scorecard Table
