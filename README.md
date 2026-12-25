@@ -10,6 +10,7 @@ Multi-boss-native, positioning-aware, empirically benchmarked, table-first Warcr
 4. **Table-First Reports (`scripts/analyze.py`):** Top Priorities table, Raid Boss Scorecard, Progression Boss Deep Dives, Farm Bosses Summary, Master Raid Readiness Matrix, Gear Exceptions (protecting known low-ilvl BiS/Top-Forever items), compact Utility/MVP tables, and a Player Action Table.
 5. **Encounter-Matched Comparison (`scripts/compare.py`):** Compares shared encounters side-by-side (`--encounter <id>` or auto-matched) instead of mixing different bosses.
 6. **SQLite Query Index (`scripts/raid_db.py` -> `data/raids.sqlite`):** Denormalized, derived SQLite database (~2.6 MB vs 52 MB raw JSON, built in ~1.2 s, auto-updated by `fetch_report.py`, gitignored). Powers instant Markdown-table CLI queries and `barf-bot`'s read-only `raid_logs` plugin (no JSON parsing, safe for all Discord users).
+7. **Static GitHub Pages Site (`scripts/build_site.py` + `site/`):** Pure stdlib generator turning `reports/*.md` into a dark WoW-themed static site (`https://barf-bot.github.io/rank-one-logs/`) with collapsible sections (only **Top Priorities** and **Raid Boss Scorecard** open by default; all other sections and nested boss subsections start collapsed), WoW class colors, WCL parse tiers, scorecard jump links, player highlighting, and sortable tables. Deployed automatically via `.github/workflows/pages.yml`.
 
 ## Quickstart
 
@@ -40,7 +41,14 @@ python3 scripts/raid_db.py player --name Nyuki
 python3 scripts/raid_db.py deaths --encounter Sonya --limit 10
 python3 scripts/raid_db.py casts --ability sunder
 python3 scripts/raid_db.py sql "SELECT player_name, COUNT(*) FROM deaths WHERE is_early = 1 GROUP BY player_name ORDER BY 2 DESC LIMIT 10"
+
+# 6. Build & preview the GitHub Pages site locally
+python3 scripts/build_site.py --out _site
+python3 -m http.server --directory _site 8080
 ```
+
+Live site (auto-deployed from `reports/*.md` via `.github/workflows/pages.yml`):
+**https://barf-bot.github.io/rank-one-logs/**
 
 ## Layout
 
@@ -62,7 +70,10 @@ scripts/
   fetch_benchmarks.py         # Spec DPS/HPS & observed top gear harvester
   analyze.py                  # Table-first report generator (--encounter, --discord, --write)
   compare.py                  # Encounter-matched week-over-week delta
+  build_site.py               # Static GitHub Pages generator (reports/*.md -> _site/)
   analyzers/                  # positioning, mechanics, deaths, performance, gear, consumes, healing, wipes, utility, common
+site/                         # Static CSS/JS theme for GitHub Pages (style.css, app.js)
+.github/workflows/pages.yml   # Auto-build & deploy Pages on push to main
 data/<code>/                  # Archived v4 report JSON + encounters/<id>/
 reports/                      # Generated dated Markdown raid reports
 skills/rank-one-raid-analysis/# Hermes Agent skill (with delegate_task orchestration)

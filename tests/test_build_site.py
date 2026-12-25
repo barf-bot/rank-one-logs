@@ -1,0 +1,190 @@
+"""Tests for scripts/build_site.py (pure stdlib unittest)."""
+
+from __future__ import annotations
+
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import build_site  # noqa: E402
+
+
+class DetailsParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.details: list[dict[str, str | bool]] = []
+        self.ids: set[str] = set()
+        self.jump_targets: list[str] = []
+        self.hrefs: list[str] = []
+        self.srcs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = {k: ("" if v is None else v) for k, v in attrs}
+        if "id" in ad and ad["id"]:
+            self.ids.add(ad["id"])
+        if tag == "details":
+            self.details.append(
+                {
+                    "id": ad.get("id", ""),
+                    "class": ad.get("class", ""),
+                    "open": any(k == "open" for k, _v in attrs),
+                    "default_open": ad.get("data-default-open", ""),
+                }
+            )
+        if tag == "a" and ad.get("href"):
+            self.hrefs.append(ad["href"])
+            if "data-jump-target" in ad:
+                self.jump_targets.append(ad["data-jump-target"])
+        if tag == "link" and ad.get("href"):
+            self.hrefs.append(ad["href"])
+        if tag == "script" and ad.get("src"):
+            self.srcs.append(ad["src"])
+
+
+class TestBuildSite(unittest.TestCase):
+    def test_wcl_parse_tiers(self) -> None:
+        self.assertEqual(build_site.wcl_parse_class(100), "wcl-gold")
+        self.assertEqual(build_site.wcl_parse_class(99), "wcl-pink")
+        self.assertEqual(build_site.wcl_parse_class(95), "wcl-orange")
+        self.assertEqual(build_site.wcl_parse_class(81), "wcl-purple")
+        self.assertEqual(build_site.wcl_parse_class(60), "wcl-blue")
+        self.assertEqual(build_site.wcl_parse_class(38), "wcl-green")
+        self.assertEqual(build_site.wcl_parse_class(17), "wcl-gray")
+
+    def test_class_inference_and_inline_coloring(self) -> None:
+        sample = [
+            "| Player | Spec | iLvl |",
+            "|---|---|---:|",
+            "| Iron Mîke | Paladin-Protection | 60 |",
+            "| Bauern Milch | Priest-Holy | 61 |",
+            "| Evo Godslayer | Rogue-Subtlety | 58 |",
+        ]
+        classes = build_site.infer_player_classes(sample)
+        self.assertEqual(classes["Iron Mîke"], "paladin")
+        self.assertEqual(classes["Bauern Milch"], "priest")
+        self.assertEqual(classes["Evo Godslayer"], "rogue")
+
+        matcher = build_site.PlayerMatcher(classes)
+        out = build_site.render_inline("Hit on **Iron Mîke** and Bauern Milch", matcher, highlight_players=True)
+        self.assertIn('class="player-name cls-paladin" data-player="Iron Mîke"', out)
+        self.assertIn('class="player-name cls-priest" data-player="Bauern Milch"', out)
+
+    def test_xss_escaping_and_unsafe_links(self) -> None:
+        out = build_site.render_inline(
+            '<script>alert(1)</script> [click](javascript:alert(2)) [ok](https://example.com) **bold** *it* `code`',
+            None,
+            highlight_players=False,
+        )
+        self.assertNotIn("<script>", out)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", out)
+        self.assertNotIn("javascript:", out)
+        self.assertIn('<a href="https://example.com" target="_blank" rel="noopener">ok</a>', out)
+        self.assertIn("<strong>bold</strong>", out)
+        self.assertIn("<em>it</em>", out)
+        self.assertIn("<code>code</code>", out)
+
+    def test_markdown_blocks_render_tables_lists_and_callouts(self) -> None:
+        lines = [
+            "> **Kill-Gap (#60):** 2.66% left",
+            "",
+            "| Player | Parse | Result |",
+            "|---|---:|---|",
+            "| Oldy Jr | 81 | KILL |",
+            "",
+            "- Item one",
+            "- Item two",
+            "",
+            "1. First",
+            "2. Second",
+        ]
+        matcher = build_site.PlayerMatcher({"Oldy Jr": "warrior"})
+        html_out, players = build_site.render_markdown_blocks(lines, matcher, "scorecard", {}, False)
+        self.assertIn('<blockquote class="callout">', html_out)
+        self.assertIn('<table class="data-table">', html_out)
+        self.assertIn("wcl-purple", html_out)
+        self.assertIn("pill-kill", html_out)
+        self.assertIn('<ul class="md-list">', html_out)
+        self.assertIn('<ol class="md-list md-olist">', html_out)
+        self.assertIn("Oldy Jr", players)
+
+    def test_no_button_inside_summary(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            build_site.build_site(REPO_ROOT / "reports", out_dir, REPO_ROOT / "site")
+            for html_file in (out_dir / "reports").glob("*.html"):
+                content = html_file.read_text(encoding="utf-8")
+                summaries = re.findall(r"<summary\b[^>]*>(.*?)</summary>", content, re.S)
+                for s in summaries:
+                    self.assertNotIn("<button", s, f"Found <button> inside <summary> in {html_file.name}")
+
+    def test_full_build_and_collapsible_defaults(self) -> None:
+        reports_dir = REPO_ROOT / "reports"
+        md_files = sorted(reports_dir.glob("*.md"))
+        self.assertGreaterEqual(len(md_files), 5)
+
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            written = build_site.build_site(reports_dir, out_dir, REPO_ROOT / "site")
+            self.assertEqual(len(written), len(md_files) + 1)
+
+            self.assertTrue((out_dir / ".nojekyll").exists())
+            self.assertTrue((out_dir / "assets" / "style.css").exists())
+            self.assertTrue((out_dir / "assets" / "app.js").exists())
+
+            index_html = (out_dir / "index.html").read_text(encoding="utf-8")
+            idx_parser = DetailsParser()
+            idx_parser.feed(index_html)
+            for md in md_files:
+                self.assertIn(f"./reports/{md.stem}.html", index_html)
+                rfile = out_dir / "reports" / f"{md.stem}.html"
+                self.assertTrue(rfile.exists())
+
+                rhtml = rfile.read_text(encoding="utf-8")
+                p = DetailsParser()
+                p.feed(rhtml)
+
+                doc = build_site.parse_report(md)
+                if doc.is_raid_report:
+                    open_h2 = [
+                        d["id"]
+                        for d in p.details
+                        if "report-section" in str(d["class"]) and d["open"]
+                    ]
+                    self.assertEqual(
+                        set(open_h2),
+                        {"top-priorities", "raid-boss-scorecard"},
+                        f"Unexpected open H2 sections in {md.name}: {open_h2}",
+                    )
+                    open_h3 = [
+                        d["id"]
+                        for d in p.details
+                        if "sub-section" in str(d["class"]) and d["open"]
+                    ]
+                    self.assertEqual(open_h3, [], f"Expected all H3 subsections closed in {md.name}: {open_h3}")
+                else:
+                    # Short custom audit: sections stay collapsible and open by default
+                    h2_all = [d for d in p.details if "report-section" in str(d["class"])]
+                    self.assertTrue(h2_all, f"No sections found in audit {md.name}")
+                    self.assertTrue(all(d["open"] for d in h2_all), f"Audit sections should start open in {md.name}")
+
+                # Verify all scorecard jump targets exist as IDs on the same page
+                for tgt in p.jump_targets:
+                    self.assertIn(tgt, p.ids, f"Broken jump target #{tgt} in {md.name}")
+
+                # Verify local asset links resolve
+                for ref in p.hrefs + p.srcs:
+                    if ref.startswith(("http://", "https://", "#")):
+                        continue
+                    rel = ref.split("?", 1)[0]
+                    resolved = (rfile.parent / rel).resolve()
+                    self.assertTrue(resolved.exists(), f"Missing local ref {ref} in {md.name}")
+
+
+if __name__ == "__main__":
+    unittest.main()

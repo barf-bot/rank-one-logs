@@ -1,7 +1,7 @@
 ---
 name: rank-one-raid-analysis
 description: "Analyze Rank One WoW: Forever Warcraft Logs raids via the read-only raid_logs SQLite plugin (instant tables, zero JSON parsing), v4 multi-boss archiver, positioning telemetry, empirical clean-kill baselines, and sub-agent orchestration."
-version: 2.1.0
+version: 2.2.0
 author: NoTaubsi
 license: MIT
 metadata:
@@ -67,7 +67,7 @@ CLI equivalent (for scripts / sub-agents / exec users): `python3 $REPO/scripts/r
      ```bash
      python3 $REPO/scripts/compare.py <old_code> <new_code> [--encounter <eid>]
      ```
-  5. **Save & deliver to GitHub:** Follow `references/report-archiving.md` (stage only `data/<code>/`, `reference/encounters/`, and `reports/` — `data/raids.sqlite` is gitignored; commit, push, verify remote ref). When committed and pushed, **always post the GitHub link** to the saved Markdown report in chat.
+  5. **Save & deliver to GitHub:** Follow `references/report-archiving.md` (stage only `data/<code>/`, `reference/encounters/`, and `reports/` — `data/raids.sqlite` and `_site/` are gitignored; commit, push, verify remote ref). When committed and pushed, **always post the GitHub Pages link** (`https://barf-bot.github.io/rank-one-logs/reports/<stem>.html`, auto-rebuilt in ~15s via GitHub Actions) alongside the raw Markdown link in chat.
 
 ## Step 3: Sub-Agent Orchestration (`delegate_task`) — Keep Context Lean!
 
