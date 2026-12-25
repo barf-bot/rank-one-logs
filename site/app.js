@@ -49,18 +49,6 @@
       });
     }
 
-    // Per-boss subsection toggles
-    document.querySelectorAll("[data-toggle-subs]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const mode = btn.dataset.toggleSubs;
-        const section = btn.closest("details.report-section");
-        if (!section) return;
-        section.querySelectorAll("details.sub-section").forEach((sub) => {
-          sub.open = mode === "expand";
-        });
-      });
-    });
-
     // Scorecard boss jump links
     document.querySelectorAll("a.boss-jump[data-jump-target]").forEach((link) => {
       link.addEventListener("click", (ev) => {
@@ -78,6 +66,35 @@
         jumpToId(decodeURIComponent(window.location.hash.slice(1)), false);
       }
     });
+  }
+
+  // Local timezone formatting for raid timeline start/end times
+  function initLocalTimes() {
+    document.querySelectorAll("time[data-epoch-ms]").forEach((el) => {
+      const ms = Number(el.dataset.epochMs);
+      if (!Number.isFinite(ms) || ms <= 0) return;
+      const d = new Date(ms);
+      el.textContent = d.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      el.title = d.toLocaleString();
+    });
+  }
+
+  // Hide broken WoW icons cleanly without inline handlers
+  function initIconFallback() {
+    document.addEventListener(
+      "error",
+      (ev) => {
+        const tgt = ev.target;
+        if (tgt && tgt.tagName === "IMG" && tgt.classList && tgt.classList.contains("wow-icon")) {
+          tgt.style.display = "none";
+        }
+      },
+      true
+    );
   }
 
   // Player highlighter (persisted across reports via localStorage)
@@ -138,7 +155,6 @@
     const s = (raw || "").trim();
     if (!s || s === "-") return { empty: true, num: NaN, str: "" };
 
-    // Duration like "@1m41s", "2m43s", "59.3s"
     const durM = s.match(/^@?(?:(\d+)m)?(\d+(?:\.\d+)?)s\b/i);
     if (durM) {
       const mins = durM[1] ? parseFloat(durM[1]) : 0;
@@ -146,20 +162,17 @@
       return { empty: false, num: mins * 60 + secs, str: s };
     }
 
-    // Fraction like "6/6" or "12/16"
     const fracM = s.match(/^(\d+)\s*\/\s*(\d+)\b/);
     if (fracM) {
       const den = parseFloat(fracM[2]);
       return { empty: false, num: den ? parseFloat(fracM[1]) / den : 0, str: s };
     }
 
-    // Multiplier like "15.0x"
     const multM = s.match(/^(\d+(?:\.\d+)?)x\b/i);
     if (multM) {
       return { empty: false, num: parseFloat(multM[1]), str: s };
     }
 
-    // Leading number / comma-number / percentage like "7,075", "89.4%", "63%!", "77% T50"
     const numM = s.match(/^(-?\d[\d,]*(?:\.\d+)?)\s*%?!?/);
     if (numM) {
       return { empty: false, num: parseFloat(numM[1].replace(/,/g, "")), str: s };
@@ -231,7 +244,9 @@
     });
   }
 
+  initIconFallback();
   document.addEventListener("DOMContentLoaded", () => {
+    initLocalTimes();
     initReportControls();
     initPlayerPicker();
     initSortableTables();

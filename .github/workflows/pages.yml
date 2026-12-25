@@ -5,6 +5,8 @@ on:
     branches: ["main"]
     paths:
       - "reports/**"
+      - "data/*/report.json"
+      - "data/*/tables/**"
       - "scripts/build_site.py"
       - "site/**"
       - ".github/workflows/pages.yml"

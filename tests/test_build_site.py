@@ -123,6 +123,49 @@ class TestBuildSite(unittest.TestCase):
                 for s in summaries:
                     self.assertNotIn("<button", s, f"Found <button> inside <summary> in {html_file.name}")
 
+    def test_split_fix_lines(self) -> None:
+        self.assertEqual(
+            build_site.split_fix_lines("Do NOT clump with Mark of the Raven — top clean kills take ~7x less Mark damage."),
+            [
+                ("Do NOT clump with Mark of the Raven", False),
+                ("Top clean kills take ~7x less Mark damage", True),
+            ],
+        )
+        self.assertEqual(
+            build_site.split_fix_lines(
+                "Avoid orb paths / soak cleanly away from low-HP raid members; check Shadow Protection."
+            ),
+            [
+                ("Avoid orb paths / soak cleanly away from low-HP raid members", False),
+                ("Check Shadow Protection", False),
+            ],
+        )
+        self.assertEqual(
+            build_site.split_fix_lines("Move out of Hurricane AoE channel promptly (top clean kills average ~23k total NT dmg)."),
+            [
+                ("Move out of Hurricane AoE channel promptly", False),
+                ("Top clean kills average ~23k total NT dmg", True),
+            ],
+        )
+        self.assertEqual(
+            build_site.split_fix_lines("Clean up 1-2 early deaths & finish execute cleanly"),
+            [
+                ("Clean up 1-2 early deaths", False),
+                ("Finish execute cleanly", False),
+            ],
+        )
+
+    def test_load_icon_catalog(self) -> None:
+        catalog = build_site.load_icon_catalog(REPO_ROOT / "data")
+        self.assertEqual(catalog.zone_ids.get("barrow deeps"), 3003)
+        self.assertEqual(catalog.zone_ids.get("hyjal summit"), 3002)
+        self.assertEqual(catalog.boss_ids.get("sonya darkhallow"), 3490)
+        self.assertIn("bosses/3490-icon.jpg", catalog.boss_icon_html("Sonya Darkhallow"))
+        self.assertIn("icons/Paladin.jpg", catalog.class_icon_html("paladin"))
+        self.assertIn("icons/Druid-Balance.jpg", catalog.spec_icon_html("Druid-Balance"))
+        self.assertIn("abilities/", catalog.ability_icon_html("Mark of the Raven"))
+        self.assertIn("spell_nature_reincarnation.jpg", catalog.ability_icon_html("Rebirth"))
+
     def test_full_build_and_collapsible_defaults(self) -> None:
         reports_dir = REPO_ROOT / "reports"
         md_files = sorted(reports_dir.glob("*.md"))
@@ -138,6 +181,21 @@ class TestBuildSite(unittest.TestCase):
             self.assertTrue((out_dir / "assets" / "app.js").exists())
 
             index_html = (out_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn('class="raid-list"', index_html)
+            self.assertNotIn('class="raid-grid"', index_html)
+            self.assertNotIn('class="card-title"', index_html)
+            self.assertNotIn('class="card-priority"', index_html)
+            self.assertNotIn("Top Focus:", index_html)
+            self.assertNotIn("Table-first raid breakdowns", index_html)
+            self.assertIn('class="timeline-bar"', index_html)
+            self.assertIn("tl-start", index_html)
+            self.assertIn("tl-end", index_html)
+            self.assertIn("data-epoch-ms=", index_html)
+            self.assertIn("assets.rpglogs.com/img/warcraft/zones/", index_html)
+            self.assertIn("assets.rpglogs.com/img/warcraft/bosses/", index_html)
+            for card_chunk in re.findall(r'<a class="raid-card[^>]*>(.*?)</a>', index_html, re.S):
+                self.assertNotIn("pulls", card_chunk.lower())
+
             idx_parser = DetailsParser()
             idx_parser.feed(index_html)
             for md in md_files:
@@ -146,11 +204,21 @@ class TestBuildSite(unittest.TestCase):
                 self.assertTrue(rfile.exists())
 
                 rhtml = rfile.read_text(encoding="utf-8")
+                self.assertNotIn("Expand subsections", rhtml)
+                self.assertNotIn("Collapse subsections", rhtml)
+                self.assertNotIn("sub-controls", rhtml)
+                self.assertNotIn("\x00PH", rhtml)
+                self.assertNotIn("**", rhtml)
+
                 p = DetailsParser()
                 p.feed(rhtml)
 
-                doc = build_site.parse_report(md)
+                doc = build_site.parse_report(md, data_dir=REPO_ROOT / "data")
                 if doc.is_raid_report:
+                    self.assertIn("assets.rpglogs.com/img/warcraft/bosses/", rhtml)
+                    self.assertIn("assets.rpglogs.com/img/warcraft/icons/", rhtml)
+                    self.assertIn("assets.rpglogs.com/img/warcraft/abilities/", rhtml)
+                    self.assertIn('class="cell-stack"', rhtml)
                     open_h2 = [
                         d["id"]
                         for d in p.details
