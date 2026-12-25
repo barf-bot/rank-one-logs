@@ -54,6 +54,38 @@
       "applies_to": "non_tanks",
       "school": "Arcane",
       "how_to_fix": "72% tank share in clean kills — ensure active tank holds aggro / interrupts."
+    },
+    {
+      "name": "Starsurge",
+      "ids": [1280472],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "non_tanks",
+      "school": "Arcane",
+      "how_to_fix": "73% tank share in clean kills — maintain caster tank aggro and interrupt/mitigate cleanly."
+    },
+    {
+      "name": "Sunfire",
+      "ids": [1280669],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Fire",
+      "how_to_fix": "96% tank share in clean kills — keep non-tanks off threat and dispel/heal tanks."
+    },
+    {
+      "name": "Rake",
+      "ids": [1289140],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Cat-form tank bleed (100% tank share); keep non-tanks off threat."
+    },
+    {
+      "name": "Rip",
+      "ids": [1289141],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Cat-form heavy tank bleed (100% tank share); keep non-tanks off threat and heal active cat tank."
     }
   ],
   "analysis_notes": [

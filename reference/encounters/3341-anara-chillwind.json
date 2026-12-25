@@ -28,8 +28,9 @@
       "ids": [1271352],
       "classification": "strictly_avoidable",
       "applies_to": "non_tanks",
+      "spread_yards": 8,
       "school": "Shadow",
-      "how_to_fix": "Avoid triggering/taking Umbral Mark bursts on non-tanks."
+      "how_to_fix": "Run out of the raid group (>=8 yd) before dispelling Umbral Mark."
     },
     {
       "name": "Starfall",
@@ -44,8 +45,33 @@
       "ids": [1271351],
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
+      "spread_yards": 8,
       "school": "Arcane",
-      "how_to_fix": "Coordinate positioning/mitigation for Lunar Mark."
+      "how_to_fix": "Run out of the raid group (>=8 yd) before dispelling Lunar Mark."
+    },
+    {
+      "name": "Collapsing Star",
+      "ids": [1271414],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Move clear of Collapsing Star detonations and use personal defensives."
+    },
+    {
+      "name": "Lunar Venting",
+      "ids": [1271100],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Move away from allies / mitigate Lunar Venting discharge."
+    },
+    {
+      "name": "Umbral Venting",
+      "ids": [1271047],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Move away from allies / mitigate Umbral Venting discharge during Umbral phase."
     },
     {
       "name": "Lunar Expulsion",

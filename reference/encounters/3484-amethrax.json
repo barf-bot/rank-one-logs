@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3484,
+  "name": "Amethrax",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 111,
+  "summary": "10-man Arcane crystal encounter on a ~1-minute cycle: two raid-wide Geode Pulses, three Crystal Breakers on the active tank (applying Jagged Wounds), then crystal discharges leaving Unstable Amethyst hazards. Rotate the boss clockwise along the outer wall to clean floor space.",
+  "mechanics": [
+    {
+      "name": "Crystal Breaker",
+      "ids": [1322304],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Three consecutive heavy tank hits per cycle applying Jagged Wounds; taunt-swap cleanly and use a defensive cooldown on the 3rd hit."
+    },
+    {
+      "name": "Geode Pulse",
+      "ids": [1305867],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Two back-to-back raid-wide Arcane pulses (100% hit rate in clean kills); top the raid between pulses."
+    },
+    {
+      "name": "Unstable Amethyst",
+      "ids": [1306262],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Move promptly out of discharged amethyst crystal zones as the tank rotates Amethrax clockwise to clean ground."
+    }
+  ],
+  "tank_swap_debuff": {
+    "name": "Jagged Wounds",
+    "id": 1303673,
+    "max_safe_stacks": 2,
+    "explanation": "Stacking tank bleed applied during the Crystal Breaker sequence. Swap tanks cleanly and rotate defensives to prevent over-stacking."
+  },
+  "analysis_notes": [
+    "Predictable ~1-minute cycle: two Geode Pulses -> three Crystal Breakers -> crystal discharge leaving Unstable Amethyst pools.",
+    "Tank pulls Amethrax clockwise along the outer wall to clean ground after each crystal cycle."
+  ]
+}

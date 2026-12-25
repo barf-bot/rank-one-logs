@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3483,
+  "name": "Well of Sorrow",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 99,
+  "summary": "10-man Frost DPS-race encounter (~5-minute hard enrage). Keep melee active on the boss, manage Power Overwhelming stacks (haste/free-cast buff vs escalating Frost DoT), and clear high stacks by stepping into fel puddles left by defeated Corrupted Tears.",
+  "mechanics": [
+    {
+      "name": "Hydraulic Press",
+      "ids": [1293599],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Frost",
+      "how_to_fix": "Tank-only heavy strike; keep melee on boss and non-tanks out of frontal/tank cleave."
+    },
+    {
+      "name": "Merciless Flood",
+      "ids": [1293569],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Unavoidable raid-wide Frost pressure (100% hit rate in clean kills); heal through and use Frost Protection if needed."
+    },
+    {
+      "name": "Power Overwhelming",
+      "ids": [1293537],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Stacking haste/damage DoT (91% hit rate in clean kills). Avoid clumping at high stacks and step into Corrupted Tear puddles to reset stacks before lethal tick damage."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Corrupted Tear",
+      "avg_dmg_share_pct": 6.2,
+      "notes": "Kill on designated markers so players can step into the dropped puddles to clear high Power Overwhelming stacks."
+    }
+  ],
+  "analysis_notes": [
+    "Strict ~5-minute hard enrage DPS race; keep a melee player actively hitting the boss.",
+    "Defeated Corrupted Tears drop fel puddles that clear accumulated Power Overwhelming stacks.",
+    "Power Overwhelming is intentionally stacked for DPS; only flag if per-min damage exceeds 1.65x top clean kills or causes avoidable high-stack deaths."
+  ]
+}

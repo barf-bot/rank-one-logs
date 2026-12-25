@@ -303,6 +303,30 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("prog-svg", b_sonya)
             self.assertIn("ratio-bar-track", b_sonya)
 
+            # Verify all 13 archived encounters have curated + baseline rulebooks & clean filtering
+            conn = sqlite3.connect(str(real_db))
+            cur_rows = conn.execute(
+                "SELECT encounter_id, has_curated, has_baseline FROM encounter_rules"
+            ).fetchall()
+            self.assertEqual(len(cur_rows), 13)
+            self.assertTrue(all(r[1] == 1 and r[2] == 1 for r in cur_rows))
+            ravus_mechs = {
+                r[0] for r in conn.execute(
+                    "SELECT ability_name FROM mechanic_rules WHERE encounter_id = 3485"
+                ).fetchall()
+            }
+            self.assertNotIn("Aimed Shot (Rank 6)", ravus_mechs)
+            self.assertNotIn("Auto Shot", ravus_mechs)
+            self.assertIn("Passion Nova", ravus_mechs)
+            tangle_mechs = {
+                r[0] for r in conn.execute(
+                    "SELECT ability_name FROM mechanic_rules WHERE encounter_id = 3486"
+                ).fetchall()
+            }
+            self.assertNotIn("Hellfire (Rank 3)", tangle_mechs)
+            self.assertIn("Chain Lightning", tangle_mechs)
+            conn.close()
+
             # Verify zero broken local links across all 53+ generated pages
             for html_file in written:
                 p = DetailsParser()

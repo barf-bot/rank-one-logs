@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3489,
+  "name": "Khalith the Dreadspinner",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 116,
+  "summary": "10-man dual-target spider encounter (Khalith the Dreadspinner & Broodweaver Arrax). Bring both targets down evenly, rotate tank defensives on Dreadful Pierce, heal/cleanse Ruinous Blight, break Coiled Gallows, and kite Fixate cleanly around the room without clipping the raid.",
+  "mechanics": [
+    {
+      "name": "Dreadful Pierce",
+      "ids": [1292327],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Heavy tank-only piercing strike (100% tank share in clean kills); rotate tank defensives and keep non-tanks off threat."
+    },
+    {
+      "name": "Ruinous Blight",
+      "ids": [1292328],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Heavy raid-wide Nature blight (100% hit rate in clean kills); prioritize cleanses/dispels and steady raid healing."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Broodweaver Arrax",
+      "avg_dmg_share_pct": 59.0,
+      "notes": "Co-boss; bring down evenly alongside Khalith the Dreadspinner."
+    },
+    {
+      "name": "Coiled Gallows",
+      "avg_dmg_share_pct": 1.0,
+      "notes": "Free webbed raiders promptly."
+    }
+  ],
+  "analysis_notes": [
+    "Bring Khalith the Dreadspinner and Broodweaver Arrax down evenly so they die together.",
+    "Fixate (1308207) targets a player; kite cleanly without pulling through the raid."
+  ]
+}

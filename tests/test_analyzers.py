@@ -492,6 +492,28 @@ class TestV4NewFeatures(unittest.TestCase):
         self.assertEqual(res["tank_armor_shred"][0]["shredded_hits"], 1)
         self.assertEqual(res["tank_armor_shred"][0]["shredded_dmg"], 3500)
 
+    def test_merged_rules_filters_self_dmg_and_mc_spells(self):
+        cfg = {
+            "ignore_ranked_player_spells": True,
+            "ignore_abilities": ["Auto Shot", "Seal of Command"],
+            "mechanics": [
+                {"name": "Ravish", "ids": [1292465], "classification": "tank_only", "applies_to": "non_tanks"},
+            ],
+        }
+        baseline = {
+            "abilities": {
+                "Ravish": {"ids": [1292465], "classification": "tank_only", "tank_dmg_per_min": 5000.0},
+                "Wrack": {"ids": [1316697], "classification": "strictly_avoidable", "non_tank_dmg_per_min": 400.0},
+                "Hellfire (Rank 3)": {"ids": [11684], "classification": "strictly_avoidable", "non_tank_dmg_per_min": 200.0},
+                "Aimed Shot (Rank 6)": {"ids": [20904], "classification": "strictly_avoidable", "non_tank_dmg_per_min": 225.0},
+                "Auto Shot": {"ids": [75], "classification": "strictly_avoidable", "non_tank_dmg_per_min": 878.0},
+                "Seal of Command": {"ids": [20424], "classification": "strictly_avoidable", "non_tank_dmg_per_min": 260.0},
+            }
+        }
+        rules = mechanics_mod._merged_rules(cfg, baseline)
+        names = {r["name"] for r in rules}
+        self.assertEqual(names, {"Ravish", "Wrack"})
+
 
 if __name__ == "__main__":
     unittest.main()

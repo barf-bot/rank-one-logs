@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3343,
+  "name": "Tracker Stillwind",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 123,
+  "summary": "20-man Southern Peaks hunter boss cycling between Fiery Armaments (Burning Blade) and Frosted Armaments (Chilling Blade). Swap/use defensives on Pierce Armor, keep ranged/healers loosely spread (>=8 yd) for Multi-Shot, dodge Freezing Arrow impacts, and heal through Serrated Barb bleeds and Freezing Traps.",
+  "mechanics": [
+    {
+      "name": "Chilling Blade",
+      "ids": [1294273],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Frost",
+      "how_to_fix": "Frosted Armaments tank-only strike (100% tank share in clean kills); keep non-tanks out of tank cleave and rotate tank mitigation."
+    },
+    {
+      "name": "Burning Blade",
+      "ids": [1294269],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Fire",
+      "how_to_fix": "Fiery Armaments melee/splash damage; tighten melee positioning and use defensives/Fire mitigation."
+    },
+    {
+      "name": "Multi-Shot",
+      "ids": [1289053],
+      "classification": "spread_positioning",
+      "applies_to": "non_tanks",
+      "spread_yards": 8,
+      "school": "Physical",
+      "how_to_fix": "Ranged and healers maintain >=8 yd spacing to minimize Multi-Shot cleave overlap."
+    },
+    {
+      "name": "Serrated Barb",
+      "ids": [1287976],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Heavy stacking physical bleed; keep affected players topped and use BoP/defensives when targeted."
+    },
+    {
+      "name": "Freezing Arrow",
+      "ids": [1288847],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Move promptly out of targeted Freezing Arrow impact zones."
+    },
+    {
+      "name": "Freezing Trap",
+      "ids": [1294353, 1294444],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Expected Frost trap pressure (83% hit rate in clean kills); watch trap placement and recover cleanly."
+    }
+  ],
+  "tank_swap_debuff": {
+    "name": "Pierce Armor",
+    "id": 1288908,
+    "max_safe_stacks": 1,
+    "armor_shred_check": true,
+    "explanation": "Reduces tank armor; monitor tank swaps and armor-shredded boss melee hits."
+  },
+  "analysis_notes": [
+    "Alternates between Fiery Armaments (Burning Blade) and Frosted Armaments (Chilling Blade).",
+    "Keep ranged and healers >=8 yd apart to limit Multi-Shot cleave overlap.",
+    "Track Pierce Armor tank swaps and armor-shredded boss melee hits."
+  ]
+}

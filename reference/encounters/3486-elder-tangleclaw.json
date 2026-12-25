@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3486,
+  "name": "Elder Tangleclaw",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 93,
+  "summary": "10-man elemental totem boss. Raid stacks generally behind the boss with >=5 yd spacing for Chain Lightning, kills totem pairs in strict priority order (Fire -> Wind -> Water -> Earth) plus Raging Rumblers, and pops major cooldowns around ~30% HP when all four totems reactivate.",
+  "mechanics": [
+    {
+      "name": "Chain Lightning",
+      "ids": [1302131],
+      "classification": "spread_positioning",
+      "applies_to": "non_tanks",
+      "spread_yards": 5,
+      "school": "Nature",
+      "how_to_fix": "Maintain >=5 yd spacing behind the boss so Chain Lightning does not jump across the raid."
+    },
+    {
+      "name": "Crushing Waters",
+      "ids": [1301177],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Move out of Crushing Waters impacts and keep Water Totem controlled."
+    },
+    {
+      "name": "Flame Nova",
+      "ids": [1298920],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Fire",
+      "how_to_fix": "Raid-wide Fire AoE from Fire Totem (100% hit rate in clean kills); burn Fire Totem #1 immediately to limit ticks."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Fire Totem",
+      "avg_dmg_share_pct": 6.5,
+      "notes": "Kill priority #1 — stops Flame Nova raid AoE."
+    },
+    {
+      "name": "Wind Totem",
+      "avg_dmg_share_pct": 6.5,
+      "notes": "Kill priority #2."
+    },
+    {
+      "name": "Water Totem",
+      "avg_dmg_share_pct": 7.5,
+      "notes": "Kill priority #3."
+    },
+    {
+      "name": "Earth Totem",
+      "avg_dmg_share_pct": 6.5,
+      "notes": "Kill priority #4."
+    },
+    {
+      "name": "Raging Rumbler",
+      "avg_dmg_share_pct": 8.6,
+      "notes": "Earth add spawned during fight; cleave/burn cleanly."
+    }
+  ],
+  "analysis_notes": [
+    "Strict totem kill priority order: Fire Totem -> Wind Totem -> Water Totem -> Earth Totem.",
+    "Hold >=5 yd spacing behind the boss to limit Chain Lightning jumps.",
+    "Around ~30% HP all four totems reactivate simultaneously — save Heroism/major DPS cooldowns for the burn."
+  ]
+}

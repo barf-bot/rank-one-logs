@@ -3,10 +3,13 @@ from __future__ import annotations
 
 import bisect
 import collections
+import re
 import statistics
 from typing import Any
 
 from .common import fmt_num
+
+RANK_SUFFIX_RE = re.compile(r"\s*\(rank\s+\d+\)\s*$", re.IGNORECASE)
 
 SELF_DAMAGE_IGNORE = {
     "dark rune",
@@ -71,9 +74,13 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
     """Combine curated v2 mechanics[] (or v1 avoidable_abilities[]) with empirical baseline."""
     by_name: dict[str, dict[str, Any]] = {}
     bl_abs = (baseline or {}).get("abilities") or {}
+    ignore_names = {s.strip().lower() for s in ((cfg or {}).get("ignore_abilities") or []) if s}
+    ignore_ranked = bool((cfg or {}).get("ignore_ranked_player_spells"))
 
     # Seed from empirical baseline first
     for nm, info in bl_abs.items():
+        if _is_self_dmg(nm) or nm.strip().lower() in ignore_names or (ignore_ranked and RANK_SUFFIX_RE.search(nm)):
+            continue
         cls = info.get("classification") or "spread_or_mitigatable"
         by_name[nm.lower()] = {
             "name": nm,
@@ -180,6 +187,9 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
             "best_offenders": {},
         })
 
+    ignore_names = {s.strip().lower() for s in ((cfg or {}).get("ignore_abilities") or []) if s}
+    ignore_ranked = bool((cfg or {}).get("ignore_ranked_player_spells"))
+
     for e in dt_all:
         pid = e.get("id")
         p = players_by_id.get(pid)
@@ -187,7 +197,7 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
             continue
         for a in e.get("abilities") or []:
             nm = a.get("name") or "?"
-            if nm == "Melee" or _is_self_dmg(nm):
+            if nm == "Melee" or _is_self_dmg(nm) or nm.strip().lower() in ignore_names or (ignore_ranked and RANK_SUFFIX_RE.search(nm)):
                 continue
             amt = int(a.get("total") or 0)
             if amt <= 0:

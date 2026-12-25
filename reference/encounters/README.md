@@ -19,6 +19,8 @@
   "zone": "Barrow Deeps",
   "raid_size": 10,
   "target_kill_duration_s": 270,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
   "summary": "...",
   "mechanics": [
     {

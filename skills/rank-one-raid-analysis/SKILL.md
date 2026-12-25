@@ -1,13 +1,13 @@
 ---
 name: rank-one-raid-analysis
 description: "Analyze Rank One WoW: Forever Warcraft Logs raids via the DB-first SQLite architecture: read-only raid_logs tool (15 actions, zero JSON parsing), schema-validated raid_logs_write tool for structured audits & coaching annotations, v4 multi-boss archiver, empirical clean-kill baselines, and sub-agent orchestration."
-version: 3.0.0
+version: 3.1.0
 author: NoTaubsi
 license: MIT
 metadata:
   hermes:
     tags: [warcraftlogs, wow, forever, raid-analysis, rank-one, sqlite, prebis, consumes, positioning]
-    related_skills: [warcraftlogs-api, wowsims-cli]
+    related_skills: [rank-one-encounter-authoring, warcraftlogs-api, wowsims-cli]
 ---
 
 # Rank One Raid Analysis (v4 + SQLite Schema v2 — DB-First)
@@ -69,7 +69,7 @@ When an exec user asks to publish a **deep-dive player/boss/healer/tank audit** 
      python3 $REPO/scripts/fetch_report.py "<WCL_URL_OR_CODE>" --label "<Zone> - <Date>"
      ```
      `fetch_report.py` automatically upserts the new report into `$REPO/data/raids.sqlite`.
-  2. **Discover empirical baselines for any new boss** (if missing in `raid_logs action="rules"`):
+  2. **Discover empirical baselines & author rulebooks for any new boss** (if missing or `has_curated=0` in `raid_logs action="rules"`). For full curated Schema v2 boss rulebooks (new bosses or new raids), load `rank-one-encounter-authoring` (`$REPO/skills/rank-one-encounter-authoring/SKILL.md`):
      ```bash
      python3 $REPO/scripts/discover_encounter.py --report <code> --write-stub
      python3 $REPO/scripts/fetch_benchmarks.py --report <code> --with-gear

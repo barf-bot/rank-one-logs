@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3485,
+  "name": "Ravus and Darlissa",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 99,
+  "ignore_ranked_player_spells": true,
+  "ignore_abilities": [
+    "Auto Shot",
+    "Seal of Command"
+  ],
+  "summary": "10-man dual-boss Shadow encounter inside the Inner Prison. Tank Ravus and Darlissa separated near the back of the room to prevent proximity buffs, bait Primal Attraction mind controls cleanly, CC/burst charmed players to ~50% HP, and manage Out With a Bang / Wicked Discharge.",
+  "mechanics": [
+    {
+      "name": "Ravish",
+      "ids": [1292465],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Tank-only strike (100% tank share in clean kills); keep non-tanks off threat and separated."
+    },
+    {
+      "name": "Passion Nova",
+      "ids": [1293180],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Unavoidable raid-wide Shadow damage (94% hit rate in clean kills); heal through and keep Shadow Protection up."
+    },
+    {
+      "name": "Out With a Bang",
+      "ids": [1292406, 1292407, 1292397],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Move away from allies / mitigate before detonation to minimize raid splash."
+    },
+    {
+      "name": "Wicked Discharge",
+      "ids": [1292412],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Spread/move clear and dispel/heal affected players promptly."
+    },
+    {
+      "name": "Wrack",
+      "ids": [1316697],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Avoid or promptly interrupt/dispel Wrack (near-zero non-tank damage in top clean kills)."
+    }
+  ],
+  "analysis_notes": [
+    "Primal Attraction (1292375/1292376) charms players (often baitable at max range); CC and burst charmed raiders to ~50% HP immediately.",
+    "Charmed players deal friendly-fire damage with player class spells (Auto Shot, Starfire, Fireball, etc.); ignore_ranked_player_spells and ignore_abilities filter those from boss mechanic tables."
+  ]
+}
