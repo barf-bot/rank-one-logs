@@ -277,9 +277,13 @@ td.align-right .cell-line {
   text-decoration: none;
 }
 .brand-crest {
-  color: var(--gold);
-  font-size: 16px;
-  transition: color 120ms ease;
+  display: block;
+  height: 28px;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+  transition: transform 140ms ease, filter 140ms ease;
 }
 .brand-kicker {
   font-size: 12px;
@@ -290,7 +294,8 @@ td.align-right .cell-line {
   transition: color 120ms ease;
 }
 .brand-link:hover .brand-crest {
-  color: var(--gold-bright);
+  transform: scale(1.06);
+  filter: drop-shadow(0 2px 8px rgba(212, 168, 83, 0.45));
 }
 .brand-link:hover .brand-kicker {
   color: #fff6db;
@@ -1734,6 +1739,19 @@ tr.is-hidden,
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.footer-crest {
+  display: block;
+  height: 18px;
+  width: auto;
+  flex-shrink: 0;
+  opacity: 0.88;
+  object-fit: contain;
 }
 .footer-links {
   display: inline-flex;

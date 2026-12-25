@@ -199,10 +199,17 @@ class TestBuildSite(unittest.TestCase):
             self.assertGreaterEqual(len(boss_pages), 1)
             for role in ("tank", "healer", "dps"):
                 self.assertTrue((out_dir / "assets" / f"role-{role}.png").exists())
+            self.assertTrue((out_dir / "favicon.ico").exists())
+            for fname in build_site.BRAND_ASSET_FILES:
+                self.assertTrue((out_dir / "assets" / fname).exists())
 
             # Verify index page
             index_html = (out_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="brand-link" href="./index.html"', index_html)
+            self.assertIn("./assets/rank-one-logo.png", index_html)
+            self.assertIn("./assets/favicon-32.png", index_html)
+            self.assertIn("./favicon.ico", index_html)
+            self.assertNotIn(">⚔<", index_html)
             self.assertIn('href="./players/index.html"', index_html)
             self.assertIn('href="./bosses/index.html"', index_html)
             self.assertIn('class="raid-card ', index_html)
@@ -216,6 +223,8 @@ class TestBuildSite(unittest.TestCase):
             conn.close()
             rep_html = (out_dir / "reports" / f"{rslug}.html").read_text(encoding="utf-8")
             self.assertIn('class="brand-link" href="../index.html"', rep_html)
+            self.assertIn("../assets/rank-one-logo.png", rep_html)
+            self.assertIn("../favicon.ico", rep_html)
             self.assertIn('href="../players/slacker.html"', rep_html)
             self.assertIn("Boss Progression &amp; Rules", rep_html)
             self.assertIn("Outer edge dispels", rep_html)

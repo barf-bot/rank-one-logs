@@ -54,6 +54,14 @@ ROLE_ICON_FILES = {
     "dps": "role-dps.png",
 }
 
+BRAND_LOGO_FILE = "rank-one-logo.png"
+BRAND_ASSET_FILES = (
+    BRAND_LOGO_FILE,
+    "favicon-32.png",
+    "favicon-64.png",
+    "apple-touch-icon.png",
+)
+
 AUDIT_KIND_LABELS = {
     "player_audit": "Player Audit",
     "boss_audit": "Boss Audit",
@@ -183,11 +191,12 @@ def render_site_nav(
         f'<a class="site-nav-link{" is-active" if key == active else ""}" href="{esc(href)}">{esc(lbl)}</a>'
         for key, lbl, href in tabs
     )
+    logo_src = f"{rp}/assets/{BRAND_LOGO_FILE}" if rp else f"./assets/{BRAND_LOGO_FILE}"
     return (
         '<nav class="site-nav" aria-label="Primary navigation">'
         '<div class="breadcrumb-left">'
         f'<a class="brand-link" href="{esc(idx_href)}" aria-label="Rank One — Raid Reports home">'
-        '<span class="brand-crest" aria-hidden="true">⚔</span>'
+        f'<img class="brand-crest" src="{esc(logo_src)}" width="36" height="28" alt="" decoding="async">'
         '<span class="brand-kicker">Rank One</span>'
         "</a>"
         f"{trail_html}"
@@ -1870,6 +1879,10 @@ def render_page_shell(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(page_title)}</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="{rp}/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="{rp}/assets/favicon-64.png">
+  <link rel="icon" href="{rp}/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="{rp}/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600;700&display=swap">
@@ -1879,7 +1892,7 @@ def render_page_shell(
 {body_html}
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>Rank One · WoW: Forever Raid Logs</span>
+    <span class="footer-brand"><img class="footer-crest" src="{rp}/assets/{BRAND_LOGO_FILE}" width="23" height="18" alt="" loading="lazy" decoding="async"><span>Rank One · WoW: Forever Raid Logs</span></span>
     <span class="footer-links">
       <a href="{rp}/index.html">Raids</a>
       <a href="{rp}/players/index.html">Players</a>
@@ -2717,6 +2730,13 @@ def build_site(
             icon_src = assets_dir / fname
             if icon_src.exists():
                 shutil.copy2(icon_src, out_assets / fname)
+        for fname in BRAND_ASSET_FILES:
+            brand_src = assets_dir / fname
+            if brand_src.exists():
+                shutil.copy2(brand_src, out_assets / fname)
+        favicon_ico_src = assets_dir / "favicon.ico"
+        if favicon_ico_src.exists():
+            shutil.copy2(favicon_ico_src, out_dir / "favicon.ico")
         css_ver = file_hash8(css_src)
         js_ver = file_hash8(js_src)
 
