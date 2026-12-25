@@ -24,6 +24,7 @@ import shutil
 import sqlite3
 import sys
 from typing import Any
+import unicodedata
 from zoneinfo import ZoneInfo
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -82,6 +83,118 @@ def slugify(text: str) -> str:
     s = (text or "").strip().lower().replace("'", "").replace("\u2019", "")
     s = re.sub(r"[^a-z0-9]+", "-", s)
     return s.strip("-") or "section"
+
+
+def ascii_slugify(text: str) -> str:
+    norm = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode("ascii")
+    return slugify(norm)
+
+
+def build_player_slugs(conn: sqlite3.Connection) -> dict[str, str]:
+    """Deterministic ASCII slug map for every player in report_players / player_readiness / audits."""
+    rows = conn.execute(
+        """SELECT DISTINCT player_name FROM (
+             SELECT player_name FROM report_players
+             UNION SELECT player_name FROM player_readiness
+             UNION SELECT player_name FROM audits WHERE player_name IS NOT NULL AND player_name != ''
+           ) WHERE player_name IS NOT NULL AND TRIM(player_name) != ''
+           ORDER BY LOWER(player_name), player_name"""
+    ).fetchall()
+    slugs: dict[str, str] = {}
+    used: set[str] = set()
+    for r in rows:
+        name = str(r[0])
+        base = ascii_slugify(name)
+        cand = base
+        n = 2
+        while cand in used:
+            cand = f"{base}-{n}"
+            n += 1
+        used.add(cand)
+        slugs[name] = cand
+    return slugs
+
+
+def build_boss_slugs(conn: sqlite3.Connection) -> dict[int, str]:
+    """Deterministic <encounter_id>-<slug> map for all encounters and encounter_rules."""
+    names: dict[int, str] = {}
+    for r in conn.execute("SELECT encounter_id, name FROM encounter_rules").fetchall():
+        if r["encounter_id"] is not None:
+            names[int(r["encounter_id"])] = r["name"] or f"encounter-{r['encounter_id']}"
+    for r in conn.execute(
+        "SELECT encounter_id, encounter_name FROM encounters ORDER BY raid_date ASC"
+    ).fetchall():
+        if r["encounter_id"] is not None and r["encounter_name"]:
+            names[int(r["encounter_id"])] = r["encounter_name"]
+    return {eid: f"{eid}-{ascii_slugify(nm)}" for eid, nm in sorted(names.items())}
+
+
+def build_global_roster(
+    conn: sqlite3.Connection,
+    player_slugs: dict[str, str],
+    player_href_prefix: str = "../players",
+) -> RosterLookup:
+    """Latest known class/spec/role for every player across all archived raids."""
+    by_name: dict[str, dict[str, str]] = {}
+    for r in conn.execute(
+        """SELECT rp.player_name, rp.class, rp.spec, rp.role
+           FROM report_players rp
+           JOIN reports rep ON rep.code = rp.report_code
+           ORDER BY rep.raid_date DESC, COALESCE(rep.start_ms, 0) DESC"""
+    ).fetchall():
+        pn = r["player_name"]
+        if pn not in by_name:
+            by_name[pn] = {
+                "class": (r["class"] or "").lower(),
+                "spec": r["spec"] or "",
+                "role": (r["role"] or "").lower(),
+            }
+    return RosterLookup(
+        by_name=by_name,
+        player_slugs=player_slugs,
+        player_href_prefix=player_href_prefix,
+    )
+
+
+def render_site_nav(
+    active: str,
+    root_prefix: str,
+    trail: list[tuple[str, str]] | None = None,
+) -> str:
+    """Consistent top navigation bar across Raids, Players, and Bosses pages."""
+    rp = root_prefix.rstrip("/")
+    idx_href = f"{rp}/index.html" if rp else "./index.html"
+    players_href = f"{rp}/players/index.html" if rp else "./players/index.html"
+    bosses_href = f"{rp}/bosses/index.html" if rp else "./bosses/index.html"
+
+    trail_html = ""
+    if trail:
+        bits = []
+        for lbl, href in trail:
+            bits.append(f'<span class="breadcrumb-sep" aria-hidden="true">/</span><a href="{esc(href)}">{esc(lbl)}</a>')
+        trail_html = "".join(bits)
+
+    tabs = [
+        ("raids", "Raids", idx_href),
+        ("players", "Players", players_href),
+        ("bosses", "Bosses", bosses_href),
+    ]
+    links_html = "".join(
+        f'<a class="site-nav-link{" is-active" if key == active else ""}" href="{esc(href)}">{esc(lbl)}</a>'
+        for key, lbl, href in tabs
+    )
+    return (
+        '<nav class="site-nav" aria-label="Primary navigation">'
+        '<div class="breadcrumb-left">'
+        f'<a class="brand-link" href="{esc(idx_href)}" aria-label="Rank One — Raid Reports home">'
+        '<span class="brand-crest" aria-hidden="true">⚔</span>'
+        '<span class="brand-kicker">Rank One</span>'
+        "</a>"
+        f"{trail_html}"
+        "</div>"
+        f'<div class="site-nav-links">{links_html}</div>'
+        "</nav>"
+    )
 
 
 def _loads(raw: str | None, default: Any) -> Any:
@@ -233,6 +346,8 @@ class IconCatalog:
 class RosterLookup:
     """Canonical class/role/spec mapping per report (zero regex inference)."""
     by_name: dict[str, dict[str, str]] = field(default_factory=dict)
+    player_slugs: dict[str, str] = field(default_factory=dict)
+    player_href_prefix: str = "../players"
 
     def cls(self, name: str, fallback: str = "") -> str:
         c = (self.by_name.get(name, {}).get("class") or fallback or "").strip().lower()
@@ -243,6 +358,12 @@ class RosterLookup:
 
     def spec(self, name: str, fallback: str = "") -> str:
         return (self.by_name.get(name, {}).get("spec") or fallback or "").strip()
+
+    def player_href(self, name: str) -> str | None:
+        slug = self.player_slugs.get(name)
+        if not slug:
+            return None
+        return f"{self.player_href_prefix.rstrip('/')}/{slug}.html"
 
 
 def render_player_chip(
@@ -255,8 +376,9 @@ def render_player_chip(
     suffix: str = "",
     asset_prefix: str = "../assets",
     href: str | None = None,
+    link: bool = True,
 ) -> str:
-    """Centralized player renderer (ready for Phase 2 clickable player career hrefs)."""
+    """Centralized player renderer with automatic Player Career page links."""
     clean = (name or "").strip()
     if not clean:
         return '<span class="muted">-</span>'
@@ -264,9 +386,10 @@ def render_player_chip(
     role = (role_override or "").strip().lower() or roster.role(clean)
     icon = role_icon_html(role, size, asset_prefix=asset_prefix) if role else icons.class_icon_html(cls, size)
     cls_attr = f"player-name cls-{cls}" if cls in CLASS_NAMES else "player-name"
+    resolved_href = href if href is not None else (roster.player_href(clean) if link else None)
     inner_name = (
-        f'<a class="{cls_attr}" href="{esc(href)}" data-player="{esc(clean)}">{esc(clean)}</a>'
-        if href
+        f'<a class="{cls_attr}" href="{esc(resolved_href)}" data-player="{esc(clean)}">{esc(clean)}</a>'
+        if resolved_href
         else f'<span class="{cls_attr}" data-player="{esc(clean)}">{esc(clean)}</span>'
     )
     return f'<span class="icon-inline nowrap">{icon}{inner_name}{suffix}</span>'
@@ -694,11 +817,19 @@ def _render_boss_deep_dive_section(
     roster: RosterLookup,
     icons: IconCatalog,
     boss_annotations: list[sqlite3.Row],
+    boss_page_slug: str | None = None,
 ) -> tuple[str, set[str]]:
     eid = enc["encounter_id"]
     bname = enc["encounter_name"] or f"Encounter {eid}"
     sec_players: set[str] = set()
     intro_parts: list[str] = []
+
+    if boss_page_slug:
+        intro_parts.append(
+            f'<div class="boss-page-bar">'
+            f'<a class="btn btn-sm" href="../bosses/{esc(boss_page_slug)}.html">'
+            f'Boss Progression &amp; Rules →</a></div>'
+        )
 
     # Annotations attached to this boss
     if boss_annotations:
@@ -1215,6 +1346,7 @@ def _render_farm_summary_section(
     farm_encs: list[sqlite3.Row],
     roster: RosterLookup,
     icons: IconCatalog,
+    boss_slugs: dict[int, str] | None = None,
 ) -> tuple[str, set[str]]:
     if not farm_encs:
         return "", set()
@@ -1250,8 +1382,14 @@ def _render_farm_summary_section(
 
         sec_players.update(rp)
         b_ic = icons.boss_icon_html(bname, 18, encounter_id=eid)
+        bp_slug = (boss_slugs or {}).get(eid)
+        b_cell = (
+            f'<span class="icon-inline">{b_ic}<a class="boss-jump" href="../bosses/{esc(bp_slug)}.html">{esc(bname)}</a></span>'
+            if bp_slug
+            else f'<span class="icon-inline">{b_ic}<span>{esc(bname)}</span></span>'
+        )
         tr_list.append(tr_row([
-            td(f'<span class="icon-inline">{b_ic}<span>{esc(bname)}</span></span>', "left", "cell-boss"),
+            td(b_cell, "left", "cell-boss", sort_val=bname.lower()),
             td(fmt_dur_s(e["best_duration_s"]), "right", sort_val=e["best_duration_s"] or 0),
             td(stack_html(dps_lines, extra_cls="cell-stack-nowrap") if dps_lines else '<span class="muted">-</span>', "left"),
             td(stack_html(hlr_lines, extra_cls="cell-stack-nowrap") if hlr_lines else '<span class="muted">-</span>', "left"),
@@ -1645,7 +1783,12 @@ def render_page_shell(
 """
 
 
-def _build_roster_lookup(conn: sqlite3.Connection, code: str) -> RosterLookup:
+def _build_roster_lookup(
+    conn: sqlite3.Connection,
+    code: str,
+    player_slugs: dict[str, str] | None = None,
+    player_href_prefix: str = "../players",
+) -> RosterLookup:
     by_name: dict[str, dict[str, str]] = {}
     for r in conn.execute(
         "SELECT player_name, class, spec, role FROM report_players WHERE report_code = ?",
@@ -1656,7 +1799,11 @@ def _build_roster_lookup(conn: sqlite3.Connection, code: str) -> RosterLookup:
             "spec": r["spec"] or "",
             "role": (r["role"] or "").lower(),
         }
-    return RosterLookup(by_name=by_name)
+    return RosterLookup(
+        by_name=by_name,
+        player_slugs=player_slugs or {},
+        player_href_prefix=player_href_prefix,
+    )
 
 
 def _boss_targets_for_report(encs: list[sqlite3.Row]) -> tuple[dict[int, str], dict[int, str]]:
@@ -1687,12 +1834,14 @@ def render_raid_report_page(
     css_ver: str,
     js_ver: str,
     icons: IconCatalog,
+    player_slugs: dict[str, str] | None = None,
+    boss_slugs: dict[int, str] | None = None,
 ) -> str:
     code = rep["code"]
     zone = rep["zone"] or "Raid"
     zone_slug = slugify(zone)
     rdate = rep["raid_date"] or ""
-    roster = _build_roster_lookup(conn, code)
+    roster = _build_roster_lookup(conn, code, player_slugs=player_slugs, player_href_prefix="../players")
 
     encs = conn.execute(
         "SELECT * FROM encounters WHERE report_code = ? ORDER BY sort_order ASC",
@@ -1730,11 +1879,12 @@ def render_raid_report_page(
         b_html, _ = _render_boss_deep_dive_section(
             conn, code, e, deep_slugs[e["encounter_id"]], roster, icons,
             boss_anns_map.get(e["encounter_id"], []),
+            boss_page_slug=(boss_slugs or {}).get(int(e["encounter_id"])),
         )
         sections_html.append(b_html)
 
     if farm_encs:
-        f_html, _ = _render_farm_summary_section(conn, code, farm_encs, roster, icons)
+        f_html, _ = _render_farm_summary_section(conn, code, farm_encs, roster, icons, boss_slugs=boss_slugs)
         if f_html:
             sections_html.append(f_html)
 
@@ -1794,19 +1944,12 @@ def render_raid_report_page(
     hero_title = f"{zone} — {rdate}" if rdate else zone
     hero_icon = icons.zone_icon_html(zone, 28, rep["zone_id"])
 
+    nav_html = render_site_nav("raids", "..", trail=[("All Reports", "../index.html")])
+
     body_html = f"""
 <header class="report-hero zone-{esc(zone_slug)}">
   <div class="container">
-    <nav class="breadcrumb">
-      <div class="breadcrumb-left">
-        <a class="brand-link" href="../index.html" aria-label="Rank One — Raid Reports home">
-          <span class="brand-crest" aria-hidden="true">⚔</span>
-          <span class="brand-kicker">Rank One</span>
-        </a>
-        <span class="breadcrumb-sep" aria-hidden="true">/</span>
-        <a href="../index.html">All Reports</a>
-      </div>
-    </nav>
+    {nav_html}
     <div class="hero-row">
       <div>
         <h1 class="hero-title hero-title-flex">{hero_icon}<span>{esc(hero_title)}</span></h1>
@@ -1850,10 +1993,16 @@ def render_audit_page(
     js_ver: str,
     icons: IconCatalog,
     report_slug_map: dict[str, str],
+    player_slugs: dict[str, str] | None = None,
+    boss_slugs: dict[int, str] | None = None,
 ) -> str:
     slug = audit["slug"]
     rc = audit["report_code"] or ""
-    roster = _build_roster_lookup(conn, rc) if rc else RosterLookup()
+    roster = (
+        _build_roster_lookup(conn, rc, player_slugs=player_slugs, player_href_prefix="../players")
+        if rc
+        else RosterLookup(player_slugs=player_slugs or {}, player_href_prefix="../players")
+    )
     kind_lbl = AUDIT_KIND_LABELS.get(audit["kind"], audit["kind"])
     boss_ic = icons.boss_icon_html(audit["boss_name"] or "", 26, encounter_id=audit["encounter_id"])
 
@@ -1864,7 +2013,11 @@ def render_audit_page(
         meta_pills.append(f'<span class="meta-chip">{esc(audit["audit_date"])}</span>')
     if audit["boss_name"]:
         b_sm = icons.boss_icon_html(audit["boss_name"], 15, encounter_id=audit["encounter_id"])
-        meta_pills.append(f'<span class="meta-chip">{b_sm}{esc(audit["boss_name"])}</span>')
+        bp_slug = (boss_slugs or {}).get(int(audit["encounter_id"])) if audit["encounter_id"] is not None else None
+        if bp_slug:
+            meta_pills.append(f'<a class="meta-chip meta-chip-link" href="../bosses/{esc(bp_slug)}.html">{b_sm}{esc(audit["boss_name"])}</a>')
+        else:
+            meta_pills.append(f'<span class="meta-chip">{b_sm}{esc(audit["boss_name"])}</span>')
     if audit["player_name"]:
         p_chip = render_player_chip(
             audit["player_name"], roster, icons, size=14,
@@ -1993,19 +2146,12 @@ def render_audit_page(
             f"</details>"
         )
 
+    nav_html = render_site_nav("raids", "..", trail=[("All Reports", "../index.html")])
+
     body_html = f"""
 <header class="report-hero zone-audit">
   <div class="container">
-    <nav class="breadcrumb">
-      <div class="breadcrumb-left">
-        <a class="brand-link" href="../index.html" aria-label="Rank One — Raid Reports home">
-          <span class="brand-crest" aria-hidden="true">⚔</span>
-          <span class="brand-kicker">Rank One</span>
-        </a>
-        <span class="breadcrumb-sep" aria-hidden="true">/</span>
-        <a href="../index.html">All Reports</a>
-      </div>
-    </nav>
+    {nav_html}
     <div class="hero-row">
       <div>
         <h1 class="hero-title hero-title-flex">{boss_ic}<span>{esc(audit["title"])}</span></h1>
@@ -2239,15 +2385,12 @@ def render_index_page(
     kill_word = "kill" if total_kills == 1 else "kills"
     audit_word = "audit" if len(audits) == 1 else "audits"
 
+    nav_html = render_site_nav("raids", ".")
+
     body_html = f"""
 <header class="index-hero">
   <div class="container">
-    <div class="brand-line">
-      <a class="brand-link" href="./index.html" aria-label="Rank One — Raid Reports home">
-        <span class="brand-crest" aria-hidden="true">⚔</span>
-        <span class="brand-kicker">Rank One</span>
-      </a>
-    </div>
+    {nav_html}
     <h1 class="index-title">Raid Reports</h1>
     <div class="index-metrics">
       <span class="meta-chip"><strong>{len(raids)}</strong> {raid_word}</span>
@@ -2305,15 +2448,25 @@ def build_site(
             "SELECT * FROM audits ORDER BY audit_date DESC, slug DESC"
         ).fetchall()
         report_slug_map = {r["code"]: r["slug"] for r in raids}
+        player_slugs = build_player_slugs(conn)
+        boss_slugs = build_boss_slugs(conn)
+
+        import site_boss_pages  # noqa: E402
+        import site_player_pages  # noqa: E402
 
         out_reports = out_dir / "reports"
+        out_players = out_dir / "players"
+        out_bosses = out_dir / "bosses"
         out_assets = out_dir / "assets"
         out_dir.mkdir(parents=True, exist_ok=True)
         out_reports.mkdir(parents=True, exist_ok=True)
+        out_players.mkdir(parents=True, exist_ok=True)
+        out_bosses.mkdir(parents=True, exist_ok=True)
         out_assets.mkdir(parents=True, exist_ok=True)
 
-        for old in out_reports.glob("*.html"):
-            old.unlink()
+        for d in (out_reports, out_players, out_bosses):
+            for old in d.glob("*.html"):
+                old.unlink()
 
         css_src = assets_dir / "style.css"
         js_src = assets_dir / "app.js"
@@ -2339,7 +2492,10 @@ def build_site(
         for rep in raids:
             rpath = out_reports / f"{rep['slug']}.html"
             rpath.write_text(
-                render_raid_report_page(conn, rep, css_ver, js_ver, icons),
+                render_raid_report_page(
+                    conn, rep, css_ver, js_ver, icons,
+                    player_slugs=player_slugs, boss_slugs=boss_slugs,
+                ),
                 encoding="utf-8",
             )
             written.append(rpath)
@@ -2347,10 +2503,49 @@ def build_site(
         for audit in audits:
             apath = out_reports / f"{audit['slug']}.html"
             apath.write_text(
-                render_audit_page(conn, audit, css_ver, js_ver, icons, report_slug_map),
+                render_audit_page(
+                    conn, audit, css_ver, js_ver, icons, report_slug_map,
+                    player_slugs=player_slugs, boss_slugs=boss_slugs,
+                ),
                 encoding="utf-8",
             )
             written.append(apath)
+
+        # Phase 2: Guild Roster & Player Career Pages
+        players_idx = out_players / "index.html"
+        players_idx.write_text(
+            site_player_pages.render_players_index_page(conn, player_slugs, css_ver, js_ver, icons),
+            encoding="utf-8",
+        )
+        written.append(players_idx)
+
+        for pname, pslug in player_slugs.items():
+            ppath = out_players / f"{pslug}.html"
+            ppath.write_text(
+                site_player_pages.render_player_career_page(
+                    conn, pname, player_slugs, boss_slugs, report_slug_map, css_ver, js_ver, icons,
+                ),
+                encoding="utf-8",
+            )
+            written.append(ppath)
+
+        # Phase 3: Boss Progression & Reference Pages
+        bosses_idx = out_bosses / "index.html"
+        bosses_idx.write_text(
+            site_boss_pages.render_bosses_index_page(conn, boss_slugs, css_ver, js_ver, icons),
+            encoding="utf-8",
+        )
+        written.append(bosses_idx)
+
+        for eid, bslug in boss_slugs.items():
+            bpath = out_bosses / f"{bslug}.html"
+            bpath.write_text(
+                site_boss_pages.render_boss_progression_page(
+                    conn, eid, player_slugs, css_ver, js_ver, icons,
+                ),
+                encoding="utf-8",
+            )
+            written.append(bpath)
     finally:
         conn.close()
 

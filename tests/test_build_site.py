@@ -103,6 +103,11 @@ class TestBuildSite(unittest.TestCase):
         self.assertEqual(build_site.wcl_parse_class(30), "wcl-green")
         self.assertEqual(build_site.wcl_parse_class(12), "wcl-gray")
 
+    def test_ascii_slugify_diacritics(self) -> None:
+        self.assertEqual(build_site.ascii_slugify("Iron Mîke"), "iron-mike")
+        self.assertEqual(build_site.ascii_slugify("Del'lynar Songwood"), "dellynar-songwood")
+        self.assertEqual(build_site.ascii_slugify("Illinari Moonshadow"), "illinari-moonshadow")
+
     def test_full_build_from_fixture_db_with_audit_and_annotation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -161,25 +166,35 @@ class TestBuildSite(unittest.TestCase):
             )
 
             written = build_site.build_site(db_path, out_dir, REPO_ROOT / "site")
-            self.assertEqual(len(written), 3)  # index + 1 raid + 1 audit
+            # index + 1 raid + 1 audit + players/index + players + bosses/index + bosses
+            self.assertGreaterEqual(len(written), 7)
             self.assertTrue((out_dir / ".nojekyll").exists())
+            self.assertTrue((out_dir / "players" / "index.html").exists())
+            self.assertTrue((out_dir / "players" / "slacker.html").exists())
+            self.assertTrue((out_dir / "bosses" / "index.html").exists())
+            boss_pages = [p for p in (out_dir / "bosses").glob("*.html") if p.name != "index.html"]
+            self.assertGreaterEqual(len(boss_pages), 1)
             for role in ("tank", "healer", "dps"):
                 self.assertTrue((out_dir / "assets" / f"role-{role}.png").exists())
 
             # Verify index page
             index_html = (out_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="brand-link" href="./index.html"', index_html)
+            self.assertIn('href="./players/index.html"', index_html)
+            self.assertIn('href="./bosses/index.html"', index_html)
             self.assertIn('class="raid-card ', index_html)
             self.assertIn('class="timeline-bosses"', index_html)
             self.assertIn(f'./reports/{audit_slug}.html', index_html)
             self.assertNotIn("chip-row", index_html)
 
-            # Verify raid report page
+            # Verify raid report page links to player career & boss progression pages
             conn = sqlite3.connect(str(db_path))
             rslug = conn.execute("SELECT slug FROM reports WHERE code = ?", (code,)).fetchone()[0]
             conn.close()
             rep_html = (out_dir / "reports" / f"{rslug}.html").read_text(encoding="utf-8")
             self.assertIn('class="brand-link" href="../index.html"', rep_html)
+            self.assertIn('href="../players/slacker.html"', rep_html)
+            self.assertIn("Boss Progression &amp; Rules", rep_html)
             self.assertIn("Outer edge dispels", rep_html)
             self.assertIn("data-sort=", rep_html)
             self.assertIn("../assets/role-", rep_html)
@@ -193,15 +208,31 @@ class TestBuildSite(unittest.TestCase):
             for s in parser.summaries:
                 self.assertNotIn("<button", s)
 
-            # Verify structured audit page
+            # Verify structured audit page links to player & boss pages
             aud_html = (out_dir / "reports" / f"{audit_slug}.html").read_text(encoding="utf-8")
             self.assertIn("audit-kpi-card", aud_html)
             self.assertIn("audit-finding-card", aud_html)
             self.assertIn("Repeated Spore Explosion hits", aud_html)
             self.assertIn("Move out of Spores", aud_html)
             self.assertIn(f"./{rslug}.html", aud_html)
+            self.assertIn('href="../players/slacker.html"', aud_html)
+            self.assertIn('href="../bosses/', aud_html)
 
-            # Verify all local asset/link targets resolve cleanly
+            # Verify player career page
+            p_html = (out_dir / "players" / "slacker.html").read_text(encoding="utf-8")
+            self.assertIn("Slacker", p_html)
+            self.assertIn("Boss Performance Progression", p_html)
+            self.assertIn("Readiness, Enchants &amp; Consumables History", p_html)
+            self.assertIn(f"../reports/{audit_slug}.html", p_html)
+
+            # Verify boss progression page
+            b_html = (out_dir / "bosses" / "3344-ancient-of-decay.html").read_text(encoding="utf-8")
+            self.assertIn("Ancient of Decay", b_html)
+            self.assertIn("prog-svg", b_html)
+            self.assertIn("Boss Rules &amp; Mechanic Cheat-Sheet", b_html)
+            self.assertIn("Outer edge dispels", b_html)
+
+            # Verify all local asset/link targets resolve cleanly across every generated page
             for html_file in written:
                 p = DetailsParser()
                 p.feed(html_file.read_text(encoding="utf-8"))
@@ -210,29 +241,33 @@ class TestBuildSite(unittest.TestCase):
                         continue
                     clean = href.split("?", 1)[0].split("#", 1)[0]
                     target = (html_file.parent / clean).resolve()
-                    self.assertTrue(target.exists(), f"{html_file.name} broken local ref: {href}")
+                    self.assertTrue(target.exists(), f"{html_file.relative_to(out_dir)} broken local ref: {href}")
 
     def test_real_repo_db_build_parity(self) -> None:
-        """Build full site from the real archived SQLite DB and verify all 4 raids + 1 audit."""
+        """Build full site from the real archived SQLite DB and verify raids, players, bosses & audits."""
         real_db = REPO_ROOT / "data" / "raids.sqlite"
         if not real_db.is_file():
             self.skipTest("data/raids.sqlite not built locally")
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "_site"
             written = build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
-            # index + 4 raids + 1 migrated Illinari audit = 6 HTML files
-            self.assertEqual(len(written), 6)
+            # index + 4 raids + 1 audit + players/index + 32 players + bosses/index + 13 bosses = 53 HTML files
+            self.assertGreaterEqual(len(written), 53)
 
             idx = (out_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn("Barrow Deeps", idx)
             self.assertIn("Hyjal Summit", idx)
             self.assertIn("2026-12-23-sonya-illinari-audit-ZwGK8Ba6CNmJxYWv.html", idx)
+            self.assertIn("./players/index.html", idx)
+            self.assertIn("./bosses/index.html", idx)
 
             bd = (out_dir / "reports" / "2026-12-23-barrow-deeps-ZwGK8Ba6CNmJxYWv.html").read_text(encoding="utf-8")
             self.assertIn("Sonya Darkhallow", bd)
             self.assertIn("../assets/role-tank.png", bd)
             self.assertIn("../assets/role-healer.png", bd)
             self.assertIn("../assets/role-dps.png", bd)
+            self.assertIn("../players/illinari-moonshadow.html", bd)
+            self.assertIn("../bosses/3490-sonya-darkhallow.html", bd)
             self.assertNotIn("Raw Markdown", bd)
 
             aud = (out_dir / "reports" / "2026-12-23-sonya-illinari-audit-ZwGK8Ba6CNmJxYWv.html").read_text(encoding="utf-8")
@@ -240,6 +275,36 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("510.8", aud)
             self.assertIn("Fan of Knives", aud)
             self.assertIn("Parent Raid Report", aud)
+            self.assertIn("../players/illinari-moonshadow.html", aud)
+            self.assertIn("../bosses/3490-sonya-darkhallow.html", aud)
+
+            # Player career pages (including diacritic normalization for Iron Mîke)
+            self.assertTrue((out_dir / "players" / "iron-mike.html").exists())
+            p_ill = (out_dir / "players" / "illinari-moonshadow.html").read_text(encoding="utf-8")
+            self.assertIn("Illinari Moonshadow", p_ill)
+            self.assertIn("2026-12-23-sonya-illinari-audit-ZwGK8Ba6CNmJxYWv.html", p_ill)
+            self.assertIn("../bosses/3490-sonya-darkhallow.html", p_ill)
+
+            # Boss progression & reference page (Sonya across 2 Barrow Deeps raids)
+            b_sonya = (out_dir / "bosses" / "3490-sonya-darkhallow.html").read_text(encoding="utf-8")
+            self.assertIn("Sonya Darkhallow", b_sonya)
+            self.assertIn("Shadow Strike", b_sonya)
+            self.assertIn("Mark of the Raven", b_sonya)
+            self.assertIn("2026-12-19", b_sonya)
+            self.assertIn("2026-12-23", b_sonya)
+            self.assertIn("prog-svg", b_sonya)
+            self.assertIn("ratio-bar-track", b_sonya)
+
+            # Verify zero broken local links across all 53+ generated pages
+            for html_file in written:
+                p = DetailsParser()
+                p.feed(html_file.read_text(encoding="utf-8"))
+                for href in p.hrefs + p.img_srcs:
+                    if href.startswith(("http://", "https://", "#")):
+                        continue
+                    clean = href.split("?", 1)[0].split("#", 1)[0]
+                    target = (html_file.parent / clean).resolve()
+                    self.assertTrue(target.exists(), f"{html_file.relative_to(out_dir)} broken local ref: {href}")
 
 
 if __name__ == "__main__":

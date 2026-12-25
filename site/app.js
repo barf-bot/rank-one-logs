@@ -264,12 +264,12 @@
     });
   }
 
-  // Index page zone filter pills
+  // Index & Bosses directory zone filter pills
   function initIndexFilters() {
     const pills = Array.from(document.querySelectorAll(".filter-pill[data-zone-filter]"));
     if (!pills.length) return;
 
-    const cards = Array.from(document.querySelectorAll(".raid-card[data-zone]"));
+    const cards = Array.from(document.querySelectorAll(".raid-card[data-zone], .boss-zone-group[data-zone]"));
     const audits = Array.from(document.querySelectorAll(".audit-row[data-zone]"));
     const auditSection = document.querySelector('.index-section[data-zone-group="audit"]');
 
@@ -291,12 +291,44 @@
     });
   }
 
+  // Guild Roster role filter pills + live search
+  function initRosterFilters() {
+    const pills = Array.from(document.querySelectorAll(".filter-pill[data-role-filter]"));
+    const input = document.getElementById("roster-search-input");
+    const rows = Array.from(document.querySelectorAll("tbody tr[data-roles]"));
+    if (!rows.length) return;
+
+    let activeRole = "all";
+    function applyFilters() {
+      const q = (input ? input.value : "").trim().toLowerCase();
+      rows.forEach((tr) => {
+        const roles = tr.dataset.roles || "";
+        const search = tr.dataset.search || "";
+        const roleOk = activeRole === "all" || roles.includes("|" + activeRole + "|");
+        const queryOk = !q || search.includes(q);
+        tr.classList.toggle("is-hidden", !(roleOk && queryOk));
+      });
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeRole = pill.dataset.roleFilter || "all";
+        pills.forEach((p) => p.classList.toggle("is-active", p === pill));
+        applyFilters();
+      });
+    });
+    if (input) {
+      input.addEventListener("input", applyFilters);
+    }
+  }
+
   function init() {
     initLocalTimes();
     initReportControls();
     initPlayerPicker();
     initSortableTables();
     initIndexFilters();
+    initRosterFilters();
   }
 
   initIconFallback();
