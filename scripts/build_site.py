@@ -60,22 +60,10 @@ TANK_SPECS = {"protection", "guardian", "blood"}
 HEALER_SPECS = {"holy", "discipline", "restoration"}
 ROLE_SUFFIX_RE = re.compile(r"\s*\((dps|tank|healer|heal)\)\s*$", re.IGNORECASE)
 ROLE_TITLES = {"tank": "Tank", "healer": "Healer", "dps": "DPS"}
-ROLE_SVG_PATHS = {
-    "tank": (
-        '<path d="M12 2.2 4.5 5.4v5.7c0 4.9 3.2 9.4 7.5 10.7 '
-        '4.3-1.3 7.5-5.8 7.5-10.7V5.4L12 2.2z" '
-        'fill="currentColor" fill-opacity="0.28" stroke="currentColor" '
-        'stroke-width="1.9" stroke-linejoin="round"/>'
-    ),
-    "healer": (
-        '<path d="M9.4 3.5h5.2v5.9h5.9v5.2h-5.9v5.9H9.4v-5.9H3.5V9.4h5.9V3.5z" '
-        'fill="currentColor"/>'
-    ),
-    "dps": (
-        '<path d="M19.8 3.2l-3.1.5-7.4 7.4-2.1-2.1-1.5 1.5 2.4 2.4-4.1 4.1 1.5 1.5 '
-        '4.1-4.1 2.4 2.4 1.5-1.5-2.1-2.1 7.4-7.4.5-3.1-.5-.5z" '
-        'fill="currentColor"/>'
-    ),
+ROLE_ICON_FILES = {
+    "tank": "role-tank.png",
+    "healer": "role-healer.png",
+    "dps": "role-dps.png",
 }
 
 BOSS_H2_RE = re.compile(r"^(.+?)\s+[—–-]\s+(\d+)\s+Pulls?\s*\((.+)\)$")
@@ -417,20 +405,22 @@ def extract_class_from_spec(spec_text: str) -> str | None:
     return None
 
 
-def role_icon_html(role: str | None, size: int = 15) -> str:
-    """Return a crisp inline SVG Tank / Healer / DPS badge (empty textContent)."""
+def role_icon_html(role: str | None, size: int = 15, asset_prefix: str = "../assets") -> str:
+    """Return a round in-game WoW Tank / Healer / DPS role icon (empty textContent)."""
     key = (role or "").strip().lower()
     if key == "heal":
         key = "healer"
-    svg_body = ROLE_SVG_PATHS.get(key)
-    if not svg_body:
+    fname = ROLE_ICON_FILES.get(key)
+    if not fname:
         return ""
     title = ROLE_TITLES[key]
     sm_cls = " role-badge-sm" if size <= 14 else ""
+    px = 16 if size <= 14 else 18
+    src = f"{asset_prefix.rstrip('/')}/{fname}"
     return (
         f'<span class="role-badge role-{key}{sm_cls}" title="{title}" aria-label="{title}">'
-        f'<svg class="role-icon role-{key}" viewBox="0 0 24 24" aria-hidden="true">'
-        f"{svg_body}</svg></span>"
+        f'<img class="role-icon role-{key}" src="{esc(src)}" width="{px}" height="{px}" '
+        f'alt="" loading="lazy" decoding="async"></span>'
     )
 
 
@@ -2207,6 +2197,10 @@ def build_site(
     js_src = assets_dir / "app.js"
     shutil.copy2(css_src, out_assets / "style.css")
     shutil.copy2(js_src, out_assets / "app.js")
+    for fname in ROLE_ICON_FILES.values():
+        icon_src = assets_dir / fname
+        if icon_src.exists():
+            shutil.copy2(icon_src, out_assets / fname)
     css_ver = file_hash8(css_src)
     js_ver = file_hash8(js_src)
 

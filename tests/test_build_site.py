@@ -43,7 +43,7 @@ class DetailsParser(HTMLParser):
                 self.jump_targets.append(ad["data-jump-target"])
         if tag == "link" and ad.get("href"):
             self.hrefs.append(ad["href"])
-        if tag == "script" and ad.get("src"):
+        if tag in ("script", "img") and ad.get("src"):
             self.srcs.append(ad["src"])
 
 
@@ -168,7 +168,7 @@ class TestBuildSite(unittest.TestCase):
             badge = build_site.role_icon_html(role)
             self.assertIn(f'class="role-badge role-{role}"', badge)
             self.assertIn(f'title="{title}"', badge)
-            self.assertIn("<svg ", badge)
+            self.assertIn(f'<img class="role-icon role-{role}" src="../assets/role-{role}.png"', badge)
         self.assertEqual(build_site.role_icon_html("unknown"), "")
 
         matcher = build_site.PlayerMatcher(
@@ -211,6 +211,8 @@ class TestBuildSite(unittest.TestCase):
             self.assertTrue((out_dir / ".nojekyll").exists())
             self.assertTrue((out_dir / "assets" / "style.css").exists())
             self.assertTrue((out_dir / "assets" / "app.js").exists())
+            for role in ("tank", "healer", "dps"):
+                self.assertTrue((out_dir / "assets" / f"role-{role}.png").exists())
 
             index_html = (out_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="raid-list"', index_html)
