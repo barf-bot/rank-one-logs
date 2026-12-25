@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3342,
+  "name": "Elder Minderel",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 151,
+  "summary": "Add-heavy Hyjal encounter featuring Huntress Sylandris (~15%), Huntress Aelandra (~15%), Druid of the Talon (~8%), and Blackthorne Sentinel (~6%). Moonfire is unavoidable raid pressure; Bloom and Thorns Aura are strictly avoidable.",
+  "mechanics": [
+    {
+      "name": "Bloom",
+      "ids": [1288559],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Move out of Bloom ground/burst effects."
+    },
+    {
+      "name": "Thorns Aura",
+      "ids": [1288548],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Stop hitting thorns / respect dispel or target swap."
+    },
+    {
+      "name": "Lunar Rage",
+      "ids": [1306794, 1306811],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Use tank/raid defensives or interrupts during Lunar Rage windows."
+    },
+    {
+      "name": "Lucent Beam",
+      "ids": [1300821],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Step clear of Lucent Beam."
+    },
+    {
+      "name": "Glaive",
+      "ids": [1288471],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Spread/mitigate Glaive bounces."
+    },
+    {
+      "name": "Moonfire",
+      "ids": [1331079],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Unavoidable raid-wide pressure (76% hit rate in clean kills)."
+    }
+  ],
+  "priority_adds": [
+    {"name": "Huntress Sylandris", "avg_dmg_share_pct": 14.7, "notes": "Priority add."},
+    {"name": "Huntress Aelandra", "avg_dmg_share_pct": 14.7, "notes": "Priority add."},
+    {"name": "Druid of the Talon", "avg_dmg_share_pct": 8.2, "notes": "Priority add."},
+    {"name": "Blackthorne Sentinel", "avg_dmg_share_pct": 6.3, "notes": "Priority add."}
+  ],
+  "analysis_notes": [
+    "Add management dominates this fight (~44% of total damage in top clean kills is on the 4 priority adds)."
+  ]
+}

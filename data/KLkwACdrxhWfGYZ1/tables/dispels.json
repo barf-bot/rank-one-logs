@@ -36,14 +36,19 @@
           "type": "Druid"
          },
          {
+          "name": "Mr Loverlover",
+          "total": 7,
+          "type": "Druid"
+         },
+         {
           "name": "Barf Yznarf",
           "total": 7,
           "type": "Druid"
          },
          {
-          "name": "Expansia Forlife",
+          "name": "Evo Godslayer",
           "total": 7,
-          "type": "Mage"
+          "type": "Rogue"
          },
          {
           "name": "Left Boost",
@@ -51,14 +56,9 @@
           "type": "Warrior"
          },
          {
-          "name": "Mr Loverlover",
+          "name": "Expansia Forlife",
           "total": 7,
-          "type": "Druid"
-         },
-         {
-          "name": "Illinari Moonshadow",
-          "total": 7,
-          "type": "Hunter"
+          "type": "Mage"
          }
         ],
         "guid": 4355923,
@@ -67,6 +67,117 @@
         "name": "Zazza Jr",
         "total": 130,
         "type": "Priest"
+       },
+       {
+        "abilities": [
+         {
+          "name": "Cleanse",
+          "total": 16,
+          "type": 2
+         }
+        ],
+        "actors": [
+         {
+          "name": "Iron Mîke",
+          "total": 15,
+          "type": "Paladin"
+         },
+         {
+          "name": "Jahaa Jahaa",
+          "total": 1,
+          "type": "Shaman"
+         }
+        ],
+        "guid": 7355389,
+        "icon": "Paladin",
+        "id": 5,
+        "name": "Iron Mîke",
+        "total": 16,
+        "type": "Paladin"
+       },
+       {
+        "abilities": [
+         {
+          "name": "Cure Disease",
+          "total": 130,
+          "type": 8
+         }
+        ],
+        "actors": [
+         {
+          "name": "Ziz Questionable",
+          "total": 25,
+          "type": "Shaman"
+         },
+         {
+          "name": "Left Boost",
+          "total": 21,
+          "type": "Warrior"
+         },
+         {
+          "name": "Mr Loverlover",
+          "total": 10,
+          "type": "Druid"
+         },
+         {
+          "name": "Kenpachi Zaaraki",
+          "total": 8,
+          "type": "Rogue"
+         },
+         {
+          "name": "Firedust Asheborn",
+          "total": 8,
+          "type": "Warrior"
+         },
+         {
+          "name": "Evo Godslayer",
+          "total": 8,
+          "type": "Rogue"
+         },
+         {
+          "name": "Erzdruide Ranni",
+          "total": 7,
+          "type": "Druid"
+         },
+         {
+          "name": "Barf Yznarf",
+          "total": 7,
+          "type": "Druid"
+         }
+        ],
+        "guid": 2165871,
+        "icon": "Shaman",
+        "id": 7,
+        "name": "Ziz Questionable",
+        "total": 130,
+        "type": "Shaman"
+       },
+       {
+        "abilities": [
+         {
+          "name": "Cure Disease",
+          "total": 23,
+          "type": 8
+         }
+        ],
+        "actors": [
+         {
+          "name": "Jahaa Jahaa",
+          "total": 22,
+          "type": "Shaman"
+         },
+         {
+          "name": "Kenpachi Zaaraki",
+          "total": 1,
+          "type": "Rogue"
+         }
+        ],
+        "guid": 9627018,
+        "icon": "Shaman",
+        "id": 2,
+        "name": "Jahaa Jahaa",
+        "total": 23,
+        "type": "Shaman"
        },
        {
         "abilities": [
@@ -134,90 +245,6 @@
         "abilities": [
          {
           "name": "Cure Disease",
-          "total": 23,
-          "type": 8
-         }
-        ],
-        "actors": [
-         {
-          "name": "Jahaa Jahaa",
-          "total": 22,
-          "type": "Shaman"
-         },
-         {
-          "name": "Kenpachi Zaaraki",
-          "total": 1,
-          "type": "Rogue"
-         }
-        ],
-        "guid": 9627018,
-        "icon": "Shaman",
-        "id": 2,
-        "name": "Jahaa Jahaa",
-        "total": 23,
-        "type": "Shaman"
-       },
-       {
-        "abilities": [
-         {
-          "name": "Cure Disease",
-          "total": 130,
-          "type": 8
-         }
-        ],
-        "actors": [
-         {
-          "name": "Ziz Questionable",
-          "total": 25,
-          "type": "Shaman"
-         },
-         {
-          "name": "Left Boost",
-          "total": 21,
-          "type": "Warrior"
-         },
-         {
-          "name": "Mr Loverlover",
-          "total": 10,
-          "type": "Druid"
-         },
-         {
-          "name": "Kenpachi Zaaraki",
-          "total": 8,
-          "type": "Rogue"
-         },
-         {
-          "name": "Firedust Asheborn",
-          "total": 8,
-          "type": "Warrior"
-         },
-         {
-          "name": "Evo Godslayer",
-          "total": 8,
-          "type": "Rogue"
-         },
-         {
-          "name": "Barf Yznarf",
-          "total": 7,
-          "type": "Druid"
-         },
-         {
-          "name": "Expansia Forlife",
-          "total": 7,
-          "type": "Mage"
-         }
-        ],
-        "guid": 2165871,
-        "icon": "Shaman",
-        "id": 7,
-        "name": "Ziz Questionable",
-        "total": 130,
-        "type": "Shaman"
-       },
-       {
-        "abilities": [
-         {
-          "name": "Cure Disease",
           "total": 101,
           "type": 2
          },
@@ -239,12 +266,12 @@
           "type": "Warlock"
          },
          {
-          "name": "Left Boost",
+          "name": "Oldy Jr",
           "total": 7,
           "type": "Warrior"
          },
          {
-          "name": "Oldy Jr",
+          "name": "Left Boost",
           "total": 7,
           "type": "Warrior"
          },
@@ -254,14 +281,14 @@
           "type": "Druid"
          },
          {
-          "name": "Firedust Asheborn",
-          "total": 6,
-          "type": "Warrior"
-         },
-         {
           "name": "Green Ka",
           "total": 6,
           "type": "Druid"
+         },
+         {
+          "name": "Firedust Asheborn",
+          "total": 6,
+          "type": "Warrior"
          },
          {
           "name": "Illinari Moonshadow",
@@ -275,33 +302,6 @@
         "name": "Bauern Milch",
         "total": 102,
         "type": "Priest"
-       },
-       {
-        "abilities": [
-         {
-          "name": "Cleanse",
-          "total": 16,
-          "type": 2
-         }
-        ],
-        "actors": [
-         {
-          "name": "Iron Mîke",
-          "total": 15,
-          "type": "Paladin"
-         },
-         {
-          "name": "Jahaa Jahaa",
-          "total": 1,
-          "type": "Shaman"
-         }
-        ],
-        "guid": 7355389,
-        "icon": "Paladin",
-        "id": 5,
-        "name": "Iron Mîke",
-        "total": 16,
-        "type": "Paladin"
        },
        {
         "abilities": [
@@ -328,14 +328,14 @@
           "type": "Druid"
          },
          {
-          "name": "Left Boost",
-          "total": 5,
-          "type": "Warrior"
-         },
-         {
           "name": "Evo Godslayer",
           "total": 5,
           "type": "Rogue"
+         },
+         {
+          "name": "Left Boost",
+          "total": 5,
+          "type": "Warrior"
          },
          {
           "name": "Iron Mîke",

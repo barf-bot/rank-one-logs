@@ -96,6 +96,12 @@ def load_encounter_config(encounter_id: int | None, ref_dir: str = REF_DIR) -> d
     return load_json(matches[0])
 
 
+def load_encounter_baseline(encounter_id: int | None, ref_dir: str = REF_DIR) -> dict[str, Any] | None:
+    if not encounter_id:
+        return None
+    return load_json(os.path.join(ref_dir, "encounters", "baselines", f"{encounter_id}.json"))
+
+
 def load_benchmark(encounter_id: int | None, ref_dir: str = REF_DIR) -> dict[str, Any] | None:
     if not encounter_id:
         return None
@@ -134,93 +140,50 @@ def classify_subrole(role: str, spec: str, cls: str) -> str:
     return "caster_dps"
 
 
-def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_DIR) -> dict[str, Any]:
-    """Load all JSON files for an archived report and resolve canonical player roles."""
-    base = os.path.join(data_dir, code)
-    if not os.path.isdir(base):
-        raise SystemExit(f"Report {code!r} not found at {base}. Run scripts/fetch_report.py first.")
+def _resolve_players(
+    players_raw: list[dict[str, Any]],
+    best_pd: dict[str, Any],
+    dd_entries: list[dict[str, Any]],
+    hd_entries: list[dict[str, Any]],
+    dt_entries: list[dict[str, Any]],
+    restrict_ids: set[int] | None = None,
+) -> dict[int, dict[str, Any]]:
+    dd_by_id = {e["id"]: e for e in dd_entries if "id" in e}
+    hd_by_id = {e["id"]: e for e in hd_entries if "id" in e}
+    dt_by_id = {e["id"]: e for e in dt_entries if "id" in e}
 
-    manifest = load_json(os.path.join(base, "manifest.json"), {})
-    report = load_json(os.path.join(base, "report.json"), {})
-    players_raw = load_json(os.path.join(base, "players.json"), [])
-    abilities_raw = load_json(os.path.join(base, "abilities.json"), [])
-    player_details = load_json(os.path.join(base, "player_details.json"), {})
-
-    tables_dir = os.path.join(base, "tables")
-    best_dir = os.path.join(tables_dir, "best_pull")
-    events_dir = os.path.join(base, "events")
-
-    tables = {
-        "damagedone": (load_json(os.path.join(tables_dir, "damagedone.json"), {}).get("data") or {}).get("entries", []),
-        "healing": (load_json(os.path.join(tables_dir, "healing.json"), {}).get("data") or {}).get("entries", []),
-        "damagetaken": (load_json(os.path.join(tables_dir, "damagetaken.json"), {}).get("data") or {}).get("entries", []),
-        "deaths": (load_json(os.path.join(tables_dir, "deaths.json"), {}).get("data") or {}).get("entries", []),
-        "casts": (load_json(os.path.join(tables_dir, "casts.json"), {}).get("data") or {}).get("entries", []),
-        "buffs": (load_json(os.path.join(tables_dir, "buffs.json"), {}).get("data") or {}).get("auras", []),
-        "debuffs": (load_json(os.path.join(tables_dir, "debuffs.json"), {}).get("data") or {}).get("auras", []),
-        "enemy_debuffs": (load_json(os.path.join(tables_dir, "enemy_debuffs.json"), {}).get("data") or {}).get("auras", []),
-        "interrupts": (load_json(os.path.join(tables_dir, "interrupts.json"), {}).get("data") or {}).get("entries", []),
-        "dispels": (load_json(os.path.join(tables_dir, "dispels.json"), {}).get("data") or {}).get("entries", []),
-        "healing_received": (load_json(os.path.join(tables_dir, "healing_received.json"), {}).get("data") or {}).get("entries", []),
-        "player_buffs": load_json(os.path.join(tables_dir, "player_buffs.json"), {}),
-        "player_casts": load_json(os.path.join(tables_dir, "player_casts.json"), {}),
-        "player_healing": load_json(os.path.join(tables_dir, "player_healing.json"), {}),
-    }
-
-    best_pull = {
-        "damagedone": (load_json(os.path.join(best_dir, "damagedone.json"), {}).get("data") or {}).get("entries", []),
-        "healing": (load_json(os.path.join(best_dir, "healing.json"), {}).get("data") or {}).get("entries", []),
-        "healing_received": (load_json(os.path.join(best_dir, "healing_received.json"), {}).get("data") or {}).get("entries", []),
-        "damagetaken": (load_json(os.path.join(best_dir, "damagetaken.json"), {}).get("data") or {}).get("entries", []),
-        "deaths": (load_json(os.path.join(best_dir, "deaths.json"), {}).get("data") or {}).get("entries", []),
-        "player_buffs": load_json(os.path.join(best_dir, "player_buffs.json"), {}),
-        "player_details": load_json(os.path.join(best_dir, "player_details.json"), {}),
-    }
-
-    events = {
-        "combatant_info": load_json(os.path.join(events_dir, "combatant_info.json"), []),
-        "deaths": load_json(os.path.join(events_dir, "deaths.json"), []),
-        "dispels": load_json(os.path.join(events_dir, "dispels.json"), []),
-        "debuffs": load_json(os.path.join(events_dir, "debuffs.json"), []),
-        "consumable_casts": load_json(os.path.join(events_dir, "consumable_casts.json"), []),
-    }
-
-    boss_fights = [f for f in report.get("fights", []) if (f.get("encounterID") or 0) > 0]
-    total_boss_ms = sum(max(0, (f.get("endTime") or 0) - (f.get("startTime") or 0)) for f in boss_fights)
-
-    # Resolve canonical role/spec per player using best_pull player_details first,
-    # then overall healing vs damage vs damage-taken heuristics so hybrid players
-    # (e.g. a Druid who healed 18 pulls and tanked 2 pulls) get their true main role.
-    best_roles: dict[int, tuple[str, str, list[dict[str, Any]]]] = {}
-    bpd = ((best_pull["player_details"].get("data") or {}).get("playerDetails")) or {}
+    best_roles: dict[int, tuple[str, str, list[dict[str, Any]], int | None]] = {}
+    bpd = ((best_pd.get("data") or {}).get("playerDetails")) or {}
     for rkey, rname in (("tanks", "tank"), ("healers", "healer"), ("dps", "dps")):
         for p in bpd.get(rkey) or []:
             ci = p.get("combatantInfo")
             gear = ci.get("gear", []) if isinstance(ci, dict) else []
-            best_roles[p["id"]] = (rname, p.get("icon") or "", gear)
-
-    dd_by_id = {e["id"]: e for e in tables["damagedone"] if "id" in e}
-    hd_by_id = {e["id"]: e for e in tables["healing"] if "id" in e}
-    dt_by_id = {e["id"]: e for e in tables["damagetaken"] if "id" in e}
+            ilvl = p.get("maxItemLevel") or p.get("minItemLevel")
+            best_roles[p["id"]] = (rname, p.get("icon") or "", gear, ilvl)
 
     players_by_id: dict[int, dict[str, Any]] = {}
     for p in players_raw:
         pid = p["id"]
+        if restrict_ids is not None and pid not in restrict_ids and pid not in best_roles:
+            continue
         cls = p.get("class") or ""
         role = p.get("primary_role") or "dps"
         spec = p.get("primary_spec") or cls
         gear = p.get("gear") or []
+        ilvl = p.get("item_level")
 
         if pid in best_roles:
-            b_role, b_spec, b_gear = best_roles[pid]
+            b_role, b_spec, b_gear, b_ilvl = best_roles[pid]
             role = b_role
             if b_spec:
                 spec = b_spec
             if b_gear:
                 gear = b_gear
+            if b_ilvl:
+                ilvl = b_ilvl
 
-        # Cross-check multi-role hybrids against overall contribution
-        if len(p.get("roles") or []) > 1:
+        # Cross-check multi-role hybrids against overall contribution (only when NOT pinned by single-fight best_pd)
+        if not restrict_ids and len(p.get("roles") or []) > 1:
             dmg_tot = (dd_by_id.get(pid) or {}).get("total", 0)
             heal_tot = (hd_by_id.get(pid) or {}).get("total", 0)
             dt_tot = (dt_by_id.get(pid) or {}).get("total", 0)
@@ -240,15 +203,78 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
             "role": role,
             "spec": spec,
             "subrole": subrole,
+            "item_level": ilvl,
             "gear": gear,
             "is_tank": role == "tank",
             "is_healer": role == "healer",
         }
+    return players_by_id
 
-    # Primary encounter config & benchmark
+
+def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_DIR) -> dict[str, Any]:
+    """Load all JSON files for an archived report and resolve canonical player roles."""
+    base = os.path.join(data_dir, code)
+    if not os.path.isdir(base):
+        raise SystemExit(f"Report {code!r} not found at {base}. Run scripts/fetch_report.py first.")
+
+    manifest = load_json(os.path.join(base, "manifest.json"), {})
+    report = load_json(os.path.join(base, "report.json"), {})
+    players_raw = load_json(os.path.join(base, "players.json"), [])
+    abilities_raw = load_json(os.path.join(base, "abilities.json"), [])
+
+    tables_dir = os.path.join(base, "tables")
+    best_dir = os.path.join(tables_dir, "best_pull")
+    events_dir = os.path.join(base, "events")
+
+    tables = {
+        "damagedone": (load_json(os.path.join(tables_dir, "damagedone.json"), {}).get("data") or {}).get("entries", []),
+        "damagedone_targets": (load_json(os.path.join(tables_dir, "damagedone_targets.json"), {}).get("data") or {}).get("entries", []),
+        "healing": (load_json(os.path.join(tables_dir, "healing.json"), {}).get("data") or {}).get("entries", []),
+        "damagetaken": (load_json(os.path.join(tables_dir, "damagetaken.json"), {}).get("data") or {}).get("entries", []),
+        "damagetaken_abilities": (load_json(os.path.join(tables_dir, "damagetaken_abilities.json"), {}).get("data") or {}).get("entries", []),
+        "deaths": (load_json(os.path.join(tables_dir, "deaths.json"), {}).get("data") or {}).get("entries", []),
+        "casts": (load_json(os.path.join(tables_dir, "casts.json"), {}).get("data") or {}).get("entries", []),
+        "buffs": (load_json(os.path.join(tables_dir, "buffs.json"), {}).get("data") or {}).get("auras", []),
+        "debuffs": (load_json(os.path.join(tables_dir, "debuffs.json"), {}).get("data") or {}).get("auras", []),
+        "enemy_debuffs": (load_json(os.path.join(tables_dir, "enemy_debuffs.json"), {}).get("data") or {}).get("auras", []),
+        "interrupts": (load_json(os.path.join(tables_dir, "interrupts.json"), {}).get("data") or {}).get("entries", []),
+        "dispels": (load_json(os.path.join(tables_dir, "dispels.json"), {}).get("data") or {}).get("entries", []),
+        "healing_received": (load_json(os.path.join(tables_dir, "healing_received.json"), {}).get("data") or {}).get("entries", []),
+        "player_buffs": load_json(os.path.join(tables_dir, "player_buffs.json"), {}),
+        "player_casts": load_json(os.path.join(tables_dir, "player_casts.json"), {}),
+        "player_healing": load_json(os.path.join(tables_dir, "player_healing.json"), {}),
+    }
+
+    best_pull = {
+        "damagedone": (load_json(os.path.join(best_dir, "damagedone.json"), {}).get("data") or {}).get("entries", []),
+        "damagedone_targets": (load_json(os.path.join(best_dir, "damagedone_targets.json"), {}).get("data") or {}).get("entries", []),
+        "healing": (load_json(os.path.join(best_dir, "healing.json"), {}).get("data") or {}).get("entries", []),
+        "healing_received": (load_json(os.path.join(best_dir, "healing_received.json"), {}).get("data") or {}).get("entries", []),
+        "damagetaken": (load_json(os.path.join(best_dir, "damagetaken.json"), {}).get("data") or {}).get("entries", []),
+        "deaths": (load_json(os.path.join(best_dir, "deaths.json"), {}).get("data") or {}).get("entries", []),
+        "player_buffs": load_json(os.path.join(best_dir, "player_buffs.json"), {}),
+        "player_details": load_json(os.path.join(best_dir, "player_details.json"), {}),
+    }
+
+    events = {
+        "combatant_info": load_json(os.path.join(events_dir, "combatant_info.json"), []),
+        "deaths": load_json(os.path.join(events_dir, "deaths.json"), []),
+        "dispels": load_json(os.path.join(events_dir, "dispels.json"), []),
+        "debuffs": load_json(os.path.join(events_dir, "debuffs.json"), []),
+        "consumable_casts": load_json(os.path.join(events_dir, "consumable_casts.json"), []),
+    }
+
+    boss_fights = [f for f in report.get("fights", []) if (f.get("encounterID") or 0) > 0]
+    total_boss_ms = sum(max(0, (f.get("endTime") or 0) - (f.get("startTime") or 0)) for f in boss_fights)
+    players_by_id = _resolve_players(
+        players_raw, best_pull["player_details"],
+        tables["damagedone"], tables["healing"], tables["damagetaken"],
+    )
+
     encs = manifest.get("encounters") or []
     primary_eid = encs[0]["id"] if encs else (boss_fights[0].get("encounterID") if boss_fights else None)
     encounter_cfg = load_encounter_config(primary_eid, ref_dir=ref_dir)
+    encounter_baseline = load_encounter_baseline(primary_eid, ref_dir=ref_dir)
     benchmark = load_benchmark(primary_eid, ref_dir=ref_dir)
 
     return {
@@ -268,12 +294,182 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
         "best_pull": best_pull,
         "events": events,
         "encounter_id": primary_eid,
+        "encounter_name": encs[0].get("name") if encs else None,
+        "encounter_meta": None,
         "encounter_cfg": encounter_cfg,
+        "encounter_baseline": encounter_baseline,
         "benchmark": benchmark,
+        "rankings": {},
+        "positioning": {},
+        "add_switches": {},
         "ref_consumes": load_json(os.path.join(ref_dir, "consumes.json"), {}),
         "ref_enchants": load_json(os.path.join(ref_dir, "enchants.json"), {}),
         "ref_raid_debuffs": load_json(os.path.join(ref_dir, "raid_debuffs.json"), {}),
         "ref_cooldowns": load_json(os.path.join(ref_dir, "cooldowns.json"), {}),
+        "is_encounter_scoped": False,
+    }
+
+
+def resolve_encounter_id(bundle_or_manifest: dict[str, Any], query: str | int) -> int:
+    """Resolve an encounter ID or substring name from a report manifest."""
+    manifest = bundle_or_manifest.get("manifest", bundle_or_manifest)
+    encs = manifest.get("encounters") or []
+    q = str(query).strip()
+    if q.isdigit():
+        qid = int(q)
+        for e in encs:
+            if int(e.get("id") or 0) == qid:
+                return qid
+        return qid
+    ql = q.lower()
+    for e in encs:
+        if ql == (e.get("name") or "").lower():
+            return int(e["id"])
+    for e in encs:
+        if ql in (e.get("name") or "").lower():
+            return int(e["id"])
+    names = ", ".join(f"{e['id']}:{e['name']}" for e in encs)
+    raise SystemExit(f"No encounter matching {query!r}. Available: {names}")
+
+
+def load_encounter_bundle(
+    code: str,
+    encounter_id: int | str,
+    data_dir: str = DATA_DIR,
+    ref_dir: str = REF_DIR,
+) -> dict[str, Any]:
+    """Load an isolated per-encounter bundle from data/<code>/encounters/<eid>/ (with v3 slice fallback)."""
+    root_bundle = load_report_bundle(code, data_dir=data_dir, ref_dir=ref_dir)
+    eid = resolve_encounter_id(root_bundle, encounter_id)
+    enc_dir = os.path.join(data_dir, code, "encounters", str(eid))
+
+    enc_fights = [f for f in root_bundle["boss_fights"] if int(f.get("encounterID") or 0) == eid]
+    if not enc_fights:
+        raise SystemExit(f"Report {code} has no boss fights for encounter {eid}.")
+    fids_set = {f["id"] for f in enc_fights}
+    total_ms = sum(max(0, (f.get("endTime") or 0) - (f.get("startTime") or 0)) for f in enc_fights)
+    enc_name = enc_fights[0].get("name") or f"Encounter {eid}"
+
+    kills = [f for f in enc_fights if f.get("kill")]
+    wipes = [f for f in enc_fights if f.get("kill") is False]
+    best = (
+        min(kills, key=lambda f: f.get("duration_s") or 10**9)
+        if kills
+        else min(wipes, key=lambda f: (f.get("fightPercentage") if f.get("fightPercentage") is not None else 100.0))
+    )
+
+    meta = load_json(os.path.join(enc_dir, "meta.json")) or {
+        "encounter_id": eid,
+        "name": enc_name,
+        "fight_ids": [f["id"] for f in enc_fights],
+        "pulls": len(enc_fights),
+        "kills": len(kills),
+        "wipes": len(wipes),
+        "is_progression": len(wipes) > 0,
+        "best_fight_id": best["id"],
+        "best_kill": bool(best.get("kill")),
+        "best_hp_left_pct": best.get("fightPercentage"),
+        "best_duration_s": best.get("duration_s"),
+    }
+
+    # Filter raw events to this encounter's fights
+    events = {
+        k: [e for e in v if e.get("fight") in fids_set]
+        for k, v in root_bundle["events"].items()
+    }
+
+    if os.path.isdir(enc_dir):
+        tdir = os.path.join(enc_dir, "tables")
+        bdir = os.path.join(tdir, "best_pull")
+        tables = {
+            **root_bundle["tables"],
+            "damagedone": (load_json(os.path.join(tdir, "damagedone.json"), {}).get("data") or {}).get("entries", []),
+            "damagedone_targets": (load_json(os.path.join(tdir, "damagedone_targets.json"), {}).get("data") or {}).get("entries", []),
+            "healing": (load_json(os.path.join(tdir, "healing.json"), {}).get("data") or {}).get("entries", []),
+            "healing_received": (load_json(os.path.join(tdir, "healing_received.json"), {}).get("data") or {}).get("entries", []),
+            "damagetaken": (load_json(os.path.join(tdir, "damagetaken.json"), {}).get("data") or {}).get("entries", []),
+            "damagetaken_abilities": (load_json(os.path.join(tdir, "damagetaken_abilities.json"), {}).get("data") or {}).get("entries", []),
+            "deaths": (load_json(os.path.join(tdir, "deaths.json"), {}).get("data") or {}).get("entries", []),
+            "enemy_debuffs": (load_json(os.path.join(tdir, "enemy_debuffs.json"), {}).get("data") or {}).get("auras", []),
+            "dispels": (load_json(os.path.join(tdir, "dispels.json"), {}).get("data") or {}).get("entries", []),
+            "interrupts": (load_json(os.path.join(tdir, "interrupts.json"), {}).get("data") or {}).get("entries", []),
+            "casts": (load_json(os.path.join(tdir, "casts.json"), {}).get("data") or {}).get("entries", []),
+        }
+        bp_buffs = load_json(os.path.join(bdir, "player_buffs.json"))
+        best_pull = {
+            "damagedone": (load_json(os.path.join(bdir, "damagedone.json"), {}).get("data") or {}).get("entries", []),
+            "damagedone_targets": (load_json(os.path.join(bdir, "damagedone_targets.json"), {}).get("data") or {}).get("entries", []),
+            "healing": (load_json(os.path.join(bdir, "healing.json"), {}).get("data") or {}).get("entries", []),
+            "healing_received": (load_json(os.path.join(bdir, "healing_received.json"), {}).get("data") or {}).get("entries", []),
+            "damagetaken": (load_json(os.path.join(bdir, "damagetaken.json"), {}).get("data") or {}).get("entries", []),
+            "deaths": (load_json(os.path.join(bdir, "deaths.json"), {}).get("data") or {}).get("entries", []),
+            "player_buffs": bp_buffs if bp_buffs is not None else root_bundle["best_pull"]["player_buffs"],
+            "player_details": load_json(os.path.join(bdir, "player_details.json"), {}) or load_json(os.path.join(enc_dir, "player_details.json"), {}),
+        }
+        rankings = load_json(os.path.join(enc_dir, "rankings.json"), {})
+        positioning = load_json(os.path.join(enc_dir, "events", "positioning.json"), {})
+        add_switches = load_json(os.path.join(enc_dir, "events", "add_switches.json"), {})
+        # Resolve exact per-encounter roles/specs/gear
+        enc_pids = {e["id"] for e in tables["damagedone"] if isinstance(e.get("id"), int)} | {
+            e["id"] for e in tables["healing"] if isinstance(e.get("id"), int)
+        }
+        players_raw = load_json(os.path.join(data_dir, code, "players.json"), [])
+        players_by_id = _resolve_players(
+            players_raw, best_pull["player_details"],
+            tables["damagedone"], tables["healing"], tables["damagetaken"],
+            restrict_ids=enc_pids or None,
+        )
+    else:
+        # v3 fallback: filter death entries to this encounter's fights
+        tables = {
+            **root_bundle["tables"],
+            "deaths": [d for d in root_bundle["tables"]["deaths"] if d.get("fight") in fids_set],
+        }
+        best_pull = root_bundle["best_pull"]
+        rankings = {}
+        positioning = {}
+        add_switches = {}
+        players_by_id = root_bundle["players_by_id"]
+
+    # Encounter-scoped manifest view
+    enc_manifest = {
+        **root_bundle["manifest"],
+        "boss_fight_ids": [f["id"] for f in enc_fights],
+        "boss_pulls": len(enc_fights),
+        "kills": len(kills),
+        "wipes": len(wipes),
+        "best_pull": {
+            "fight": best["id"],
+            "encounter_id": eid,
+            "encounter_name": enc_name,
+            "kill": bool(best.get("kill")),
+            "boss_hp_left_pct": best.get("fightPercentage"),
+            "duration_s": best.get("duration_s"),
+        },
+    }
+
+    return {
+        **root_bundle,
+        "manifest": enc_manifest,
+        "boss_fights": enc_fights,
+        "boss_fights_by_id": {f["id"]: f for f in enc_fights},
+        "total_boss_ms": total_ms,
+        "players": sorted(players_by_id.values(), key=lambda x: x["name"].lower()),
+        "players_by_id": players_by_id,
+        "players_by_name": {p["name"]: p for p in players_by_id.values()},
+        "tables": tables,
+        "best_pull": best_pull,
+        "events": events,
+        "encounter_id": eid,
+        "encounter_name": enc_name,
+        "encounter_meta": meta,
+        "encounter_cfg": load_encounter_config(eid, ref_dir=ref_dir),
+        "encounter_baseline": load_encounter_baseline(eid, ref_dir=ref_dir),
+        "benchmark": load_benchmark(eid, ref_dir=ref_dir),
+        "rankings": rankings,
+        "positioning": positioning,
+        "add_switches": add_switches,
+        "is_encounter_scoped": True,
     }
 
 

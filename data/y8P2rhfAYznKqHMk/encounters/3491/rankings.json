@@ -1,0 +1,231 @@
+{
+ "data": [
+  {
+   "bracket": 0,
+   "bracketData": 60,
+   "damageTakenExcludingTanks": 164441,
+   "deaths": 0,
+   "difficulty": 3,
+   "duration": 139835,
+   "encounter": {
+    "id": 3491,
+    "name": "Chillhowl"
+   },
+   "execution": {
+    "best": "~6709",
+    "rank": "~5293",
+    "rankPercent": 29,
+    "totalParses": 7455
+   },
+   "fightID": 13,
+   "kill": 1,
+   "partition": 1,
+   "reportsBlacklistForCharacters": [],
+   "roles": {
+    "dps": {
+     "characters": [
+      {
+       "amount": 680.29463296027,
+       "best": "~1415",
+       "bracket": 0,
+       "bracketData": 61,
+       "class": "Hunter",
+       "id": 114628475,
+       "name": "Hailey Lujan",
+       "rank": "~1415",
+       "rankPercent": 88,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "BeastMastery",
+       "totalParses": 11797
+      },
+      {
+       "amount": 339.09250187721,
+       "best": "~16500",
+       "bracket": 0,
+       "bracketData": 57,
+       "class": "Mage",
+       "id": 115008803,
+       "name": "Mugisan Xii",
+       "rank": "~16500",
+       "rankPercent": 14,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Arcane",
+       "totalParses": 19187
+      },
+      {
+       "amount": 840.45482175421,
+       "best": "~3038",
+       "bracket": 0,
+       "bracketData": 60,
+       "class": "Rogue",
+       "id": 115152732,
+       "name": "Kenpachi Zaaraki",
+       "rank": "~3038",
+       "rankPercent": 83,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Subtlety",
+       "totalParses": 17872
+      },
+      {
+       "amount": 763.76443665749,
+       "best": "~1371",
+       "bracket": 0,
+       "bracketData": 62,
+       "class": "Shaman",
+       "id": 115025112,
+       "name": "Snille Blixt",
+       "rank": "~1371",
+       "rankPercent": 94,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Enhancement",
+       "totalParses": 22851
+      },
+      {
+       "amount": 401.64479565202,
+       "best": "~22588",
+       "bracket": 0,
+       "bracketData": 61,
+       "class": "Warlock",
+       "id": 113807358,
+       "name": "Sukuna Sama",
+       "rank": "~22588",
+       "rankPercent": 9,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Affliction",
+       "totalParses": 24823
+      },
+      {
+       "amount": 459.39142560875,
+       "best": "~8945",
+       "bracket": 0,
+       "bracketData": 61,
+       "class": "Warrior",
+       "id": 113578518,
+       "name": "Oldy Jr",
+       "rank": "~10376",
+       "rankPercent": 42,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Fury",
+       "totalParses": 17891
+      }
+     ],
+     "name": "Damage Dealers"
+    },
+    "healers": {
+     "characters": [
+      {
+       "amount": 4.1835019844817,
+       "best": "~8420",
+       "bracket": 0,
+       "bracketData": 61,
+       "class": "Druid",
+       "id": 115152735,
+       "name": "Mr Loverlover",
+       "rank": "~8420",
+       "rankPercent": 60,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Restoration",
+       "totalParses": 21051
+      },
+      {
+       "amount": 9.0106196588837,
+       "best": "~4453",
+       "bracket": 0,
+       "bracketData": 60,
+       "class": "Priest",
+       "id": 115010612,
+       "name": "Bauern Milch",
+       "rank": "~4453",
+       "rankPercent": 82,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Holy",
+       "totalParses": 24741
+      }
+     ],
+     "name": "Healers"
+    },
+    "tanks": {
+     "characters": [
+      {
+       "amount": 206.64354417707,
+       "best": "~9937",
+       "bracket": 0,
+       "bracketData": 58,
+       "class": "Druid",
+       "id": 114018954,
+       "name": "Green Ka",
+       "rank": "~11336",
+       "rankPercent": 19,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Guardian",
+       "totalParses": 13996
+      },
+      {
+       "amount": 107.48382021668,
+       "best": "~19451",
+       "bracket": 0,
+       "bracketData": 59,
+       "class": "Paladin",
+       "id": 115351125,
+       "name": "Arthas Lichtschwur",
+       "rank": "~19451",
+       "rankPercent": 8,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Protection",
+       "totalParses": 21143
+      }
+     ],
+     "name": "Tanks"
+    }
+   },
+   "size": 10,
+   "speed": {
+    "best": "~6709",
+    "rank": "~4994",
+    "rankPercent": 33,
+    "totalParses": 7455
+   },
+   "zone": 3003
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 63,
+    "actorIcon": "custom-icon-inv_ability_poison_orb.jpg",
+    "actorName": "Broodweaver Arrax",
+    "actorType": "Boss",
+    "critHitCount": 3,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 78,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 13,
+      "max": 1142,
+      "min": 898,
+      "total": 13708,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 2277,
+      "min": 912,
+      "total": 5394,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 56,
+      "max": 1048,
+      "min": 322,
+      "total": 48858,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 1715,
+      "min": 1364,
+      "total": 9212,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 34,
+    "missdetails": [
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 14,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 14,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 156699,
+    "sources": [
+     {
+      "name": "Broodweaver Arrax",
+      "total": 77172,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 77172,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 77172,
+    "type": 1,
+    "uses": 112
+   },
+   {
+    "abilityIcon": "inv_minespider2_blood.jpg",
+    "actor": 63,
+    "actorIcon": "custom-icon-inv_ability_poison_orb.jpg",
+    "actorName": "Broodweaver Arrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292327,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 2723,
+      "min": 2723,
+      "total": 2723,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 2616,
+      "min": 2611,
+      "total": 10454,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 9,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dreadful Pierce",
+    "overheal": 25898,
+    "sources": [
+     {
+      "name": "Broodweaver Arrax",
+      "total": 13177,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 13177,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 13177,
+    "type": 1,
+    "uses": 14
+   },
+   {
+    "abilityIcon": "inv_ability_poison_orb.jpg",
+    "actor": 63,
+    "actorIcon": "custom-icon-inv_ability_poison_orb.jpg",
+    "actorName": "Broodweaver Arrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292328,
+    "hitCount": 80,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 59,
+      "max": 1998,
+      "min": 1210,
+      "total": 96133,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 21,
+      "max": 2220,
+      "min": 1730,
+      "total": 41046,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 66,
+      "max": 260,
+      "min": 86,
+      "total": 14293,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 23,
+      "max": 289,
+      "min": 237,
+      "total": 5997,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ruinous Blight",
+    "overheal": 20676,
+    "sources": [
+     {
+      "name": "Broodweaver Arrax",
+      "total": 157469,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 16925,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 16656,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 16651,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 16559,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Feral",
+      "name": "Green Ka",
+      "total": 16220,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 89,
+    "tickMissCount": 0,
+    "total": 157469,
+    "type": 8,
+    "uptime": 85935,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 13,
+    "actorIcon": "Rogue",
+    "actorName": "Evo Godslayer",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 276,
+      "min": 276,
+      "total": 276,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 119,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 276,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 276,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 276,
+    "type": 4,
+    "uses": 1
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 222045
+ }
+}

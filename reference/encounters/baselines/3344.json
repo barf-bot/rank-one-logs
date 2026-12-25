@@ -1,0 +1,108 @@
+{
+ "abilities": {
+  "Mycosis": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 64.17,
+   "ids": [
+    1258971
+   ],
+   "non_tank_dmg_per_min": 10979.2,
+   "non_tank_dmg_per_pull": 13833.3,
+   "non_tank_players_hit_pct": 57.0,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 1094.3,
+   "tank_share_pct": 9.1
+  },
+  "Putrid Strike": {
+   "classification": "tank_only",
+   "hits_per_min": 2.92,
+   "ids": [
+    1258277
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 9378.2,
+   "tank_share_pct": 100.0
+  },
+  "Rotting Breath": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 3.61,
+   "ids": [
+    1258572
+   ],
+   "non_tank_dmg_per_min": 5848.4,
+   "non_tank_dmg_per_pull": 7125.2,
+   "non_tank_players_hit_pct": 11.4,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 5292.5,
+   "tank_share_pct": 48.6
+  },
+  "Spore Explosion": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.04,
+   "ids": [
+    1315458
+   ],
+   "non_tank_dmg_per_min": 1618.8,
+   "non_tank_dmg_per_pull": 2081.0,
+   "non_tank_players_hit_pct": 6.1,
+   "pulls_seen": 5,
+   "school": 8,
+   "tank_dmg_per_min": 139.8,
+   "tank_share_pct": 7.8
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3344,
+ "encounter_name": "Ancient of Decay",
+ "fetched_at": "2026-12-25T14:09:28+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 16101.3,
+ "median_kill_duration_s": 77.0,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "pavdLQN4Rk7zXWc3",
+   "deaths": 0,
+   "duration_s": 68.9,
+   "fight": 59
+  },
+  {
+   "code": "HRF69KTvYchpygfP",
+   "deaths": 0,
+   "duration_s": 75.6,
+   "fight": 6
+  },
+  {
+   "code": "AkTvNn3PcKXHjyhx",
+   "deaths": 0,
+   "duration_s": 77.0,
+   "fight": 13
+  },
+  {
+   "code": "ajFhtCyqBcGV2kmw",
+   "deaths": 0,
+   "duration_s": 77.1,
+   "fight": 4
+  },
+  {
+   "code": "HvycTzBxGWXhYRrV",
+   "deaths": 0,
+   "duration_s": 77.7,
+   "fight": 12
+  },
+  {
+   "code": "MWG8NRrhxTF7zpmt",
+   "deaths": 0,
+   "duration_s": 77.8,
+   "fight": 9
+  }
+ ],
+ "schema_version": 1
+}

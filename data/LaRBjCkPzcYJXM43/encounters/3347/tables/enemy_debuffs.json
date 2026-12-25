@@ -1,0 +1,4242 @@
+{
+ "data": {
+  "auras": [
+   {
+    "abilityIcon": "ability_warrior_sunder.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8039410
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8322236
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8588708
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8813702
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8906851
+     },
+     {
+      "endTime": 9955551,
+      "startTime": 9826205
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10164353
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10428460
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10795907
+     },
+     {
+      "endTime": 11527762,
+      "startTime": 11341647
+     }
+    ],
+    "guid": 11597,
+    "name": "Sunder Armor (Rank 5)",
+    "stackUptime": [
+     42705,
+     24825,
+     101731,
+     73368,
+     82036,
+     730469
+    ],
+    "totalUptime": 1012429,
+    "totalUses": 277,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_golemthunderclap.jpg",
+    "bands": [
+     {
+      "endTime": 11528014,
+      "startTime": 11523672
+     }
+    ],
+    "guid": 5246,
+    "name": "Intimidating Shout",
+    "totalUptime": 4342,
+    "totalUses": 2,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_abominationexplosion.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8038742
+     },
+     {
+      "endTime": 8358687,
+      "startTime": 8322720
+     },
+     {
+      "endTime": 8401256,
+      "startTime": 8360662
+     },
+     {
+      "endTime": 8624795,
+      "startTime": 8588809
+     },
+     {
+      "endTime": 8653568,
+      "startTime": 8635564
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8812686
+     },
+     {
+      "endTime": 8960131,
+      "startTime": 8908631
+     },
+     {
+      "endTime": 8980548,
+      "startTime": 8962547
+     },
+     {
+      "endTime": 9001727,
+      "startTime": 8983722
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 9017048
+     },
+     {
+      "endTime": 9845389,
+      "startTime": 9827380
+     },
+     {
+      "endTime": 9876236,
+      "startTime": 9848615
+     },
+     {
+      "endTime": 9897725,
+      "startTime": 9879717
+     },
+     {
+      "endTime": 9939076,
+      "startTime": 9904782
+     },
+     {
+      "endTime": 10181648,
+      "startTime": 10163655
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10184820
+     },
+     {
+      "endTime": 10467927,
+      "startTime": 10429071
+     },
+     {
+      "endTime": 10535369,
+      "startTime": 10468481
+     },
+     {
+      "endTime": 10817736,
+      "startTime": 10798181
+     },
+     {
+      "endTime": 10837538,
+      "startTime": 10819540
+     },
+     {
+      "endTime": 10883741,
+      "startTime": 10838978
+     },
+     {
+      "endTime": 10918946,
+      "startTime": 10885614
+     },
+     {
+      "endTime": 10973964,
+      "startTime": 10955960
+     },
+     {
+      "endTime": 11509980,
+      "startTime": 11341189
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11511920
+     }
+    ],
+    "guid": 11672,
+    "name": "Corruption (Rank 6)",
+    "totalUptime": 861700,
+    "totalUses": 69,
+    "type": 32
+   },
+   {
+    "abilityIcon": "ability_druid_disembowel.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8050854
+     },
+     {
+      "endTime": 8367478,
+      "startTime": 8358481
+     },
+     {
+      "endTime": 8388167,
+      "startTime": 8379162
+     },
+     {
+      "endTime": 8403977,
+      "startTime": 8394977
+     },
+     {
+      "endTime": 8612713,
+      "startTime": 8603710
+     },
+     {
+      "endTime": 8633823,
+      "startTime": 8624820
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8820494
+     },
+     {
+      "endTime": 8926682,
+      "startTime": 8917681
+     },
+     {
+      "endTime": 8940302,
+      "startTime": 8931296
+     },
+     {
+      "endTime": 8955783,
+      "startTime": 8946776
+     },
+     {
+      "endTime": 8985032,
+      "startTime": 8974355
+     },
+     {
+      "endTime": 9844653,
+      "startTime": 9835655
+     },
+     {
+      "endTime": 9881057,
+      "startTime": 9870074
+     },
+     {
+      "endTime": 9901824,
+      "startTime": 9892817
+     },
+     {
+      "endTime": 9942260,
+      "startTime": 9933249
+     },
+     {
+      "endTime": 9953130,
+      "startTime": 9944127
+     },
+     {
+      "endTime": 10184185,
+      "startTime": 10175169
+     },
+     {
+      "endTime": 10230858,
+      "startTime": 10221850
+     },
+     {
+      "endTime": 10450446,
+      "startTime": 10441444
+     },
+     {
+      "endTime": 10492820,
+      "startTime": 10483806
+     },
+     {
+      "endTime": 10531905,
+      "startTime": 10522903
+     },
+     {
+      "endTime": 10820376,
+      "startTime": 10811377
+     },
+     {
+      "endTime": 10841988,
+      "startTime": 10832978
+     },
+     {
+      "endTime": 10873294,
+      "startTime": 10864290
+     },
+     {
+      "endTime": 10889923,
+      "startTime": 10880918
+     },
+     {
+      "endTime": 10910122,
+      "startTime": 10901124
+     },
+     {
+      "endTime": 11360630,
+      "startTime": 11351652
+     },
+     {
+      "endTime": 11386516,
+      "startTime": 11377510
+     },
+     {
+      "endTime": 11416893,
+      "startTime": 11407894
+     },
+     {
+      "endTime": 11440574,
+      "startTime": 11431575
+     }
+    ],
+    "guid": 9904,
+    "name": "Rake (Rank 4)",
+    "totalUptime": 265215,
+    "totalUses": 33,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_frost_frostnova.jpg",
+    "bands": [
+     {
+      "endTime": 8379195,
+      "startTime": 8373704
+     },
+     {
+      "endTime": 10548919,
+      "startTime": 10540917
+     }
+    ],
+    "guid": 865,
+    "name": "Frost Nova (Rank 2)",
+    "totalUptime": 13493,
+    "totalUses": 2,
+    "type": 16
+   },
+   {
+    "abilityIcon": "spell_nature_insectswarm.jpg",
+    "bands": [
+     {
+      "endTime": 8049990,
+      "startTime": 8036005
+     },
+     {
+      "endTime": 8053773,
+      "startTime": 8050769
+     },
+     {
+      "endTime": 8335924,
+      "startTime": 8321922
+     },
+     {
+      "endTime": 8352235,
+      "startTime": 8338234
+     },
+     {
+      "endTime": 8397693,
+      "startTime": 8383694
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8399900
+     },
+     {
+      "endTime": 8603016,
+      "startTime": 8589012
+     },
+     {
+      "endTime": 8630144,
+      "startTime": 8605196
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8810905
+     },
+     {
+      "endTime": 8920232,
+      "startTime": 8906232
+     },
+     {
+      "endTime": 8935417,
+      "startTime": 8921409
+     },
+     {
+      "endTime": 8959357,
+      "startTime": 8935657
+     },
+     {
+      "endTime": 8986628,
+      "startTime": 8972624
+     },
+     {
+      "endTime": 9004406,
+      "startTime": 8990405
+     },
+     {
+      "endTime": 9840660,
+      "startTime": 9826665
+     },
+     {
+      "endTime": 9855005,
+      "startTime": 9840987
+     },
+     {
+      "endTime": 9878731,
+      "startTime": 9864736
+     },
+     {
+      "endTime": 9902373,
+      "startTime": 9888382
+     },
+     {
+      "endTime": 9918852,
+      "startTime": 9904848
+     },
+     {
+      "endTime": 9933399,
+      "startTime": 9919400
+     },
+     {
+      "endTime": 9947601,
+      "startTime": 9933602
+     },
+     {
+      "endTime": 10176615,
+      "startTime": 10162612
+     },
+     {
+      "endTime": 10193805,
+      "startTime": 10179797
+     },
+     {
+      "endTime": 10209076,
+      "startTime": 10195076
+     },
+     {
+      "endTime": 10225940,
+      "startTime": 10211926
+     },
+     {
+      "endTime": 10241947,
+      "startTime": 10227939
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10246461
+     },
+     {
+      "endTime": 10441894,
+      "startTime": 10427895
+     },
+     {
+      "endTime": 10480090,
+      "startTime": 10444146
+     },
+     {
+      "endTime": 10497836,
+      "startTime": 10483833
+     },
+     {
+      "endTime": 10520481,
+      "startTime": 10501634
+     },
+     {
+      "endTime": 10535451,
+      "startTime": 10521461
+     },
+     {
+      "endTime": 10828834,
+      "startTime": 10794712
+     },
+     {
+      "endTime": 10851815,
+      "startTime": 10830197
+     },
+     {
+      "endTime": 10866156,
+      "startTime": 10852155
+     },
+     {
+      "endTime": 10883389,
+      "startTime": 10869379
+     },
+     {
+      "endTime": 10901360,
+      "startTime": 10887359
+     },
+     {
+      "endTime": 10916050,
+      "startTime": 10902051
+     },
+     {
+      "endTime": 11362693,
+      "startTime": 11348690
+     },
+     {
+      "endTime": 11378303,
+      "startTime": 11364303
+     },
+     {
+      "endTime": 11395378,
+      "startTime": 11381377
+     },
+     {
+      "endTime": 11414244,
+      "startTime": 11400242
+     },
+     {
+      "endTime": 11429533,
+      "startTime": 11415534
+     },
+     {
+      "endTime": 11444003,
+      "startTime": 11430001
+     },
+     {
+      "endTime": 11458566,
+      "startTime": 11444550
+     },
+     {
+      "endTime": 11473157,
+      "startTime": 11459158
+     },
+     {
+      "endTime": 11491194,
+      "startTime": 11475692
+     },
+     {
+      "endTime": 11514934,
+      "startTime": 11500944
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11516165
+     }
+    ],
+    "guid": 24977,
+    "name": "Insect Swarm (Rank 5)",
+    "totalUptime": 739439,
+    "totalUses": 62,
+    "type": 8
+   },
+   {
+    "abilityIcon": "ability_rogue_dualweild.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8049940
+     },
+     {
+      "endTime": 8356648,
+      "startTime": 8322678
+     },
+     {
+      "endTime": 8373504,
+      "startTime": 8360088
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8376590
+     },
+     {
+      "endTime": 8655347,
+      "startTime": 8588400
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8815500
+     },
+     {
+      "endTime": 8966696,
+      "startTime": 8908631
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8969383
+     },
+     {
+      "endTime": 9867116,
+      "startTime": 9828331
+     },
+     {
+      "endTime": 9948957,
+      "startTime": 9871715
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10165656
+     },
+     {
+      "endTime": 10509581,
+      "startTime": 10430017
+     },
+     {
+      "endTime": 10545976,
+      "startTime": 10510114
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10799471
+     },
+     {
+      "endTime": 11365751,
+      "startTime": 11340324
+     },
+     {
+      "endTime": 11518617,
+      "startTime": 11369983
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11521665
+     }
+    ],
+    "guid": 11354,
+    "name": "Deadly Poison IV",
+    "stackUptime": [
+     106640,
+     90318,
+     215240,
+     166497,
+     216959,
+     259480
+    ],
+    "totalUptime": 948494,
+    "totalUses": 277,
+    "type": 8
+   },
+   {
+    "abilityIcon": "ability_backstab.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8039719
+     },
+     {
+      "endTime": 8396154,
+      "startTime": 8322469
+     },
+     {
+      "endTime": 8600968,
+      "startTime": 8588967
+     },
+     {
+      "endTime": 8631757,
+      "startTime": 8602979
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8817094
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8909749
+     },
+     {
+      "endTime": 9953062,
+      "startTime": 9829987
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10166435
+     },
+     {
+      "endTime": 10521846,
+      "startTime": 10428503
+     },
+     {
+      "endTime": 10546976,
+      "startTime": 10523284
+     },
+     {
+      "endTime": 10831959,
+      "startTime": 10795941
+     },
+     {
+      "endTime": 10852947,
+      "startTime": 10837941
+     },
+     {
+      "endTime": 10946167,
+      "startTime": 10855913
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11348420
+     }
+    ],
+    "guid": 412609,
+    "name": "Deep Wound",
+    "totalUptime": 899182,
+    "totalUses": 106,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_physical_taunt.jpg",
+    "bands": [
+     {
+      "endTime": 8044547,
+      "startTime": 8041548
+     },
+     {
+      "endTime": 8362805,
+      "startTime": 8359800
+     },
+     {
+      "endTime": 9946809,
+      "startTime": 9943802
+     },
+     {
+      "endTime": 10199753,
+      "startTime": 10196740
+     },
+     {
+      "endTime": 10230396,
+      "startTime": 10227398
+     },
+     {
+      "endTime": 10478971,
+      "startTime": 10475974
+     },
+     {
+      "endTime": 10491644,
+      "startTime": 10488649
+     },
+     {
+      "endTime": 10847738,
+      "startTime": 10844726
+     },
+     {
+      "endTime": 11455491,
+      "startTime": 11452492
+     },
+     {
+      "endTime": 11505372,
+      "startTime": 11502370
+     }
+    ],
+    "guid": 6795,
+    "name": "Growl",
+    "totalUptime": 30027,
+    "totalUses": 10,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_frost_glacier.jpg",
+    "bands": [
+     {
+      "endTime": 8369465,
+      "startTime": 8360451
+     },
+     {
+      "endTime": 8632601,
+      "startTime": 8623598
+     },
+     {
+      "endTime": 8955159,
+      "startTime": 8946152
+     },
+     {
+      "endTime": 8991233,
+      "startTime": 8982240
+     },
+     {
+      "endTime": 9907127,
+      "startTime": 9898121
+     },
+     {
+      "endTime": 10234718,
+      "startTime": 10225712
+     },
+     {
+      "endTime": 10848915,
+      "startTime": 10839903
+     },
+     {
+      "endTime": 10859622,
+      "startTime": 10850624
+     },
+     {
+      "endTime": 10874989,
+      "startTime": 10865987
+     }
+    ],
+    "guid": 10161,
+    "name": "Cone of Cold (Rank 5)",
+    "totalUptime": 81041,
+    "totalUses": 45,
+    "type": 16
+   },
+   {
+    "abilityIcon": "ability_deathknight_hemorrhagicfever.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8043831
+     },
+     {
+      "endTime": 8330038,
+      "startTime": 8327127
+     },
+     {
+      "endTime": 8339603,
+      "startTime": 8330973
+     },
+     {
+      "endTime": 8376378,
+      "startTime": 8366098
+     },
+     {
+      "endTime": 8380299,
+      "startTime": 8378559
+     },
+     {
+      "endTime": 8605318,
+      "startTime": 8594783
+     },
+     {
+      "endTime": 8617868,
+      "startTime": 8612231
+     },
+     {
+      "endTime": 8645954,
+      "startTime": 8644175
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8821330
+     },
+     {
+      "endTime": 8924676,
+      "startTime": 8913035
+     },
+     {
+      "endTime": 8932817,
+      "startTime": 8926801
+     },
+     {
+      "endTime": 8946873,
+      "startTime": 8946541
+     },
+     {
+      "endTime": 8953985,
+      "startTime": 8948196
+     },
+     {
+      "endTime": 8962547,
+      "startTime": 8956918
+     },
+     {
+      "endTime": 8975074,
+      "startTime": 8969282
+     },
+     {
+      "endTime": 8994170,
+      "startTime": 8988170
+     },
+     {
+      "endTime": 9841608,
+      "startTime": 9835605
+     },
+     {
+      "endTime": 9848586,
+      "startTime": 9842585
+     },
+     {
+      "endTime": 9869988,
+      "startTime": 9862640
+     },
+     {
+      "endTime": 9879541,
+      "startTime": 9877872
+     },
+     {
+      "endTime": 9890187,
+      "startTime": 9885187
+     },
+     {
+      "endTime": 9915847,
+      "startTime": 9909841
+     },
+     {
+      "endTime": 9921003,
+      "startTime": 9916943
+     },
+     {
+      "endTime": 10184819,
+      "startTime": 10168063
+     },
+     {
+      "endTime": 10194713,
+      "startTime": 10188191
+     },
+     {
+      "endTime": 10201180,
+      "startTime": 10198200
+     },
+     {
+      "endTime": 10218383,
+      "startTime": 10212759
+     },
+     {
+      "endTime": 10225263,
+      "startTime": 10219858
+     },
+     {
+      "endTime": 10233059,
+      "startTime": 10227056
+     },
+     {
+      "endTime": 10445595,
+      "startTime": 10434467
+     },
+     {
+      "endTime": 10466996,
+      "startTime": 10461686
+     },
+     {
+      "endTime": 10479347,
+      "startTime": 10469947
+     },
+     {
+      "endTime": 10513180,
+      "startTime": 10507744
+     },
+     {
+      "endTime": 10517368,
+      "startTime": 10515898
+     },
+     {
+      "endTime": 10529892,
+      "startTime": 10523896
+     },
+     {
+      "endTime": 10534523,
+      "startTime": 10530142
+     },
+     {
+      "endTime": 10814329,
+      "startTime": 10808943
+     },
+     {
+      "endTime": 10819540,
+      "startTime": 10815800
+     },
+     {
+      "endTime": 10828743,
+      "startTime": 10823540
+     },
+     {
+      "endTime": 10838978,
+      "startTime": 10833555
+     },
+     {
+      "endTime": 10846887,
+      "startTime": 10843618
+     },
+     {
+      "endTime": 10852394,
+      "startTime": 10850255
+     },
+     {
+      "endTime": 10865737,
+      "startTime": 10862042
+     },
+     {
+      "endTime": 10892933,
+      "startTime": 10887097
+     },
+     {
+      "endTime": 10899465,
+      "startTime": 10894394
+     },
+     {
+      "endTime": 10911360,
+      "startTime": 10906816
+     },
+     {
+      "endTime": 10966133,
+      "startTime": 10963367
+     },
+     {
+      "endTime": 11357286,
+      "startTime": 11352082
+     },
+     {
+      "endTime": 11365668,
+      "startTime": 11360220
+     },
+     {
+      "endTime": 11376344,
+      "startTime": 11372031
+     },
+     {
+      "endTime": 11384928,
+      "startTime": 11379650
+     },
+     {
+      "endTime": 11388548,
+      "startTime": 11386390
+     },
+     {
+      "endTime": 11408624,
+      "startTime": 11397882
+     },
+     {
+      "endTime": 11437698,
+      "startTime": 11426473
+     },
+     {
+      "endTime": 11454798,
+      "startTime": 11449446
+     },
+     {
+      "endTime": 11474340,
+      "startTime": 11469181
+     },
+     {
+      "endTime": 11484614,
+      "startTime": 11480236
+     },
+     {
+      "endTime": 11508989,
+      "startTime": 11497843
+     }
+    ],
+    "guid": 1316697,
+    "name": "Wrack",
+    "totalUptime": 338345,
+    "totalUses": 72,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_fire_flamebolt.jpg",
+    "bands": [
+     {
+      "endTime": 9945113,
+      "startTime": 9941103
+     },
+     {
+      "endTime": 10256570,
+      "startTime": 10252564
+     }
+    ],
+    "guid": 133,
+    "name": "Fireball (Rank 1)",
+    "totalUptime": 8016,
+    "totalUses": 2,
+    "type": 4
+   },
+   {
+    "abilityIcon": "ability_hunter_quickshot.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8038284
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8321116
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8587391
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8811744
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8905817
+     },
+     {
+      "endTime": 9892876,
+      "startTime": 9824892
+     },
+     {
+      "endTime": 9955551,
+      "startTime": 9896081
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10162308
+     },
+     {
+      "endTime": 10543826,
+      "startTime": 10430442
+     },
+     {
+      "endTime": 10925664,
+      "startTime": 10796482
+     },
+     {
+      "endTime": 10971235,
+      "startTime": 10928325
+     },
+     {
+      "endTime": 11511460,
+      "startTime": 11338357
+     }
+    ],
+    "guid": 13555,
+    "name": "Serpent Sting (Rank 8)",
+    "totalUptime": 984611,
+    "totalUses": 204,
+    "type": 8
+   },
+   {
+    "abilityIcon": "spell_holy_retributionaura.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8052629
+     },
+     {
+      "endTime": 8356613,
+      "startTime": 8353612
+     },
+     {
+      "endTime": 8595671,
+      "startTime": 8592675
+     },
+     {
+      "endTime": 8600036,
+      "startTime": 8597028
+     },
+     {
+      "endTime": 8615725,
+      "startTime": 8612713
+     },
+     {
+      "endTime": 8627837,
+      "startTime": 8624837
+     },
+     {
+      "endTime": 8644862,
+      "startTime": 8641858
+     },
+     {
+      "endTime": 8653839,
+      "startTime": 8650822
+     },
+     {
+      "endTime": 8662786,
+      "startTime": 8659781
+     },
+     {
+      "endTime": 8818005,
+      "startTime": 8815009
+     },
+     {
+      "endTime": 8823779,
+      "startTime": 8820777
+     },
+     {
+      "endTime": 8972521,
+      "startTime": 8969518
+     },
+     {
+      "endTime": 8980515,
+      "startTime": 8977508
+     },
+     {
+      "endTime": 8988531,
+      "startTime": 8985509
+     },
+     {
+      "endTime": 9004533,
+      "startTime": 9001523
+     },
+     {
+      "endTime": 9886215,
+      "startTime": 9883219
+     },
+     {
+      "endTime": 9927598,
+      "startTime": 9924591
+     },
+     {
+      "endTime": 10198149,
+      "startTime": 10195132
+     },
+     {
+      "endTime": 10226071,
+      "startTime": 10223052
+     },
+     {
+      "endTime": 10234109,
+      "startTime": 10231100
+     },
+     {
+      "endTime": 10873540,
+      "startTime": 10869231
+     },
+     {
+      "endTime": 10929144,
+      "startTime": 10926139
+     },
+     {
+      "endTime": 10937805,
+      "startTime": 10934793
+     },
+     {
+      "endTime": 10948113,
+      "startTime": 10942789
+     },
+     {
+      "endTime": 10960273,
+      "startTime": 10957269
+     },
+     {
+      "endTime": 11372835,
+      "startTime": 11369831
+     },
+     {
+      "endTime": 11409414,
+      "startTime": 11406407
+     },
+     {
+      "endTime": 11442338,
+      "startTime": 11439333
+     },
+     {
+      "endTime": 11470955,
+      "startTime": 11467949
+     }
+    ],
+    "guid": 20232,
+    "name": "Judgement of Fury",
+    "totalUptime": 88951,
+    "totalUses": 31,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_holy_righteousnessaura.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8035589
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8320622
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8589425
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8811936
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8905634
+     },
+     {
+      "endTime": 9955551,
+      "startTime": 9823406
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10162779
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10427626
+     },
+     {
+      "endTime": 10852905,
+      "startTime": 10796707
+     },
+     {
+      "endTime": 10864776,
+      "startTime": 10852905
+     },
+     {
+      "endTime": 10866939,
+      "startTime": 10864776
+     },
+     {
+      "endTime": 10873192,
+      "startTime": 10866939
+     },
+     {
+      "endTime": 10874928,
+      "startTime": 10873192
+     },
+     {
+      "endTime": 10875543,
+      "startTime": 10874928
+     },
+     {
+      "endTime": 10876752,
+      "startTime": 10875543
+     },
+     {
+      "endTime": 10907717,
+      "startTime": 10876752
+     },
+     {
+      "endTime": 10910982,
+      "startTime": 10907717
+     },
+     {
+      "endTime": 10941214,
+      "startTime": 10910982
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10941214
+     },
+     {
+      "endTime": 11343001,
+      "startTime": 11342261
+     },
+     {
+      "endTime": 11352232,
+      "startTime": 11343001
+     },
+     {
+      "endTime": 11354640,
+      "startTime": 11352232
+     },
+     {
+      "endTime": 11360696,
+      "startTime": 11354640
+     },
+     {
+      "endTime": 11361653,
+      "startTime": 11360696
+     },
+     {
+      "endTime": 11363054,
+      "startTime": 11361653
+     },
+     {
+      "endTime": 11372164,
+      "startTime": 11363054
+     },
+     {
+      "endTime": 11376720,
+      "startTime": 11372164
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11376720
+     }
+    ],
+    "guid": 20355,
+    "name": "Judgement of Wisdom (Rank 3)",
+    "totalUptime": 1024175,
+    "totalUses": 338,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_fire_flameshock.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8035957
+     },
+     {
+      "endTime": 8400907,
+      "startTime": 8320164
+     },
+     {
+      "endTime": 8643198,
+      "startTime": 8587417
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8646565
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8811660
+     },
+     {
+      "endTime": 8935458,
+      "startTime": 8904778
+     },
+     {
+      "endTime": 9011457,
+      "startTime": 8943769
+     },
+     {
+      "endTime": 9950335,
+      "startTime": 9825062
+     },
+     {
+      "endTime": 10197915,
+      "startTime": 10162980
+     },
+     {
+      "endTime": 10226381,
+      "startTime": 10205377
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10252344
+     },
+     {
+      "endTime": 10518480,
+      "startTime": 10426741
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10534551
+     },
+     {
+      "endTime": 10931865,
+      "startTime": 10793562
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10935924
+     },
+     {
+      "endTime": 11363171,
+      "startTime": 11342165
+     },
+     {
+      "endTime": 11472451,
+      "startTime": 11451446
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11506203
+     }
+    ],
+    "guid": 10448,
+    "name": "Flame Shock (Rank 5)",
+    "totalUptime": 827250,
+    "totalUses": 76,
+    "type": 4
+   },
+   {
+    "abilityIcon": "ability_warrior_warcry.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8049632
+     },
+     {
+      "endTime": 8403401,
+      "startTime": 8324826
+     },
+     {
+      "endTime": 8638392,
+      "startTime": 8593377
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8938039
+     },
+     {
+      "endTime": 9955551,
+      "startTime": 9834541
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10169625
+     },
+     {
+      "endTime": 10476872,
+      "startTime": 10431867
+     },
+     {
+      "endTime": 10534242,
+      "startTime": 10486247
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10539909
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10815675
+     },
+     {
+      "endTime": 11513725,
+      "startTime": 11340592
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11514757
+     }
+    ],
+    "guid": 11556,
+    "name": "Demoralizing Shout (Rank 5)",
+    "totalUptime": 872151,
+    "totalUses": 167,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_holy_healingaura.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8049957
+     },
+     {
+      "endTime": 8367943,
+      "startTime": 8327932
+     },
+     {
+      "endTime": 8645568,
+      "startTime": 8593443
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8813410
+     },
+     {
+      "endTime": 8948470,
+      "startTime": 8907376
+     },
+     {
+      "endTime": 9879917,
+      "startTime": 9839923
+     }
+    ],
+    "guid": 20346,
+    "name": "Judgement of Light (Rank 4)",
+    "totalUptime": 190679,
+    "totalUses": 10,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "bands": [
+     {
+      "endTime": 8368194,
+      "startTime": 8348192
+     },
+     {
+      "endTime": 8403644,
+      "startTime": 8387038
+     },
+     {
+      "endTime": 10254515,
+      "startTime": 10234517
+     },
+     {
+      "endTime": 10936879,
+      "startTime": 10924327
+     }
+    ],
+    "guid": 1334709,
+    "name": "Explosive Trap (Rank 3)",
+    "totalUptime": 69158,
+    "totalUses": 55,
+    "type": 4
+   },
+   {
+    "abilityIcon": "spell_nature_reincarnation.jpg",
+    "bands": [
+     {
+      "endTime": 8592082,
+      "startTime": 8589081
+     },
+     {
+      "endTime": 9828916,
+      "startTime": 9825922
+     },
+     {
+      "endTime": 9892099,
+      "startTime": 9889095
+     },
+     {
+      "endTime": 9949631,
+      "startTime": 9946635
+     },
+     {
+      "endTime": 10431157,
+      "startTime": 10427758
+     },
+     {
+      "endTime": 10443565,
+      "startTime": 10440554
+     },
+     {
+      "endTime": 10528107,
+      "startTime": 10525115
+     },
+     {
+      "endTime": 10801414,
+      "startTime": 10795808
+     },
+     {
+      "endTime": 10812119,
+      "startTime": 10809119
+     }
+    ],
+    "guid": 355,
+    "name": "Taunt",
+    "totalUptime": 30003,
+    "totalUses": 11,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_requiem.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8041758
+     },
+     {
+      "endTime": 8355671,
+      "startTime": 8325660
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8363614
+     },
+     {
+      "endTime": 8622384,
+      "startTime": 8592390
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8638584
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8815626
+     },
+     {
+      "endTime": 8941556,
+      "startTime": 8911565
+     },
+     {
+      "endTime": 8975074,
+      "startTime": 8945070
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8985192
+     },
+     {
+      "endTime": 9938370,
+      "startTime": 9832363
+     },
+     {
+      "endTime": 10196590,
+      "startTime": 10166594
+     },
+     {
+      "endTime": 10241302,
+      "startTime": 10211310
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10252299
+     },
+     {
+      "endTime": 10550301,
+      "startTime": 10432017
+     },
+     {
+      "endTime": 10860937,
+      "startTime": 10804126
+     },
+     {
+      "endTime": 10897215,
+      "startTime": 10867206
+     },
+     {
+      "endTime": 10932423,
+      "startTime": 10902404
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10960373
+     },
+     {
+      "endTime": 11407818,
+      "startTime": 11344129
+     },
+     {
+      "endTime": 11477995,
+      "startTime": 11410096
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11478755
+     }
+    ],
+    "guid": 18881,
+    "name": "Siphon Life (Rank 4)",
+    "totalUptime": 849562,
+    "totalUses": 41,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_fire_fireball02.jpg",
+    "bands": [
+     {
+      "endTime": 8335598,
+      "startTime": 8323599
+     },
+     {
+      "endTime": 8365258,
+      "startTime": 8353254
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8395364
+     },
+     {
+      "endTime": 8615061,
+      "startTime": 8603050
+     },
+     {
+      "endTime": 8825400,
+      "startTime": 8813401
+     },
+     {
+      "endTime": 8919507,
+      "startTime": 8907492
+     },
+     {
+      "endTime": 8947146,
+      "startTime": 8935138
+     },
+     {
+      "endTime": 9839956,
+      "startTime": 9827967
+     },
+     {
+      "endTime": 9862442,
+      "startTime": 9850445
+     },
+     {
+      "endTime": 10202468,
+      "startTime": 10190455
+     },
+     {
+      "endTime": 10251686,
+      "startTime": 10239690
+     },
+     {
+      "endTime": 10440855,
+      "startTime": 10428853
+     },
+     {
+      "endTime": 10463237,
+      "startTime": 10451233
+     },
+     {
+      "endTime": 10481002,
+      "startTime": 10469004
+     },
+     {
+      "endTime": 10502410,
+      "startTime": 10490411
+     },
+     {
+      "endTime": 10534343,
+      "startTime": 10522326
+     }
+    ],
+    "guid": 18809,
+    "name": "Pyroblast (Rank 8)",
+    "totalUptime": 188922,
+    "totalUses": 16,
+    "type": 4
+   },
+   {
+    "abilityIcon": "spell_frost_frostarmor02.jpg",
+    "bands": [
+     {
+      "endTime": 9905052,
+      "startTime": 9894595
+     },
+     {
+      "endTime": 9926850,
+      "startTime": 9918785
+     },
+     {
+      "endTime": 9945995,
+      "startTime": 9941002
+     }
+    ],
+    "guid": 7321,
+    "name": "Chilled",
+    "totalUptime": 23515,
+    "totalUses": 10,
+    "type": 16
+   },
+   {
+    "abilityIcon": "spell_nature_cyclone.jpg",
+    "bands": [
+     {
+      "endTime": 8370872,
+      "startTime": 8345463
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8391406
+     },
+     {
+      "endTime": 8623892,
+      "startTime": 8623412
+     },
+     {
+      "endTime": 8637766,
+      "startTime": 8624410
+     },
+     {
+      "endTime": 8645453,
+      "startTime": 8640352
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8651634
+     },
+     {
+      "endTime": 8977742,
+      "startTime": 8953540
+     },
+     {
+      "endTime": 9002090,
+      "startTime": 8998999
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 9006230
+     },
+     {
+      "endTime": 9858277,
+      "startTime": 9853194
+     },
+     {
+      "endTime": 9873411,
+      "startTime": 9869425
+     },
+     {
+      "endTime": 9877683,
+      "startTime": 9874404
+     },
+     {
+      "endTime": 9881109,
+      "startTime": 9880416
+     },
+     {
+      "endTime": 9891413,
+      "startTime": 9881420
+     },
+     {
+      "endTime": 10915017,
+      "startTime": 10912294
+     },
+     {
+      "endTime": 10941448,
+      "startTime": 10916021
+     },
+     {
+      "endTime": 10963514,
+      "startTime": 10951342
+     }
+    ],
+    "guid": 1278759,
+    "name": "Hurricane (Rank 3)",
+    "totalUptime": 172307,
+    "totalUses": 217,
+    "type": 8
+   },
+   {
+    "abilityIcon": "spell_nature_nullifydisease.jpg",
+    "bands": [
+     {
+      "endTime": 8664270,
+      "startTime": 8590854
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8821119
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8916057
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10427308
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10838482
+     }
+    ],
+    "guid": 11374,
+    "name": "Gift of Arthas",
+    "totalUptime": 446933,
+    "totalUses": 212,
+    "type": 8
+   },
+   {
+    "abilityIcon": "ability_shaman_stormstrike.jpg",
+    "bands": [
+     {
+      "endTime": 8042207,
+      "startTime": 8039192
+     },
+     {
+      "endTime": 8053773,
+      "startTime": 8049915
+     },
+     {
+      "endTime": 8335740,
+      "startTime": 8323738
+     },
+     {
+      "endTime": 8341391,
+      "startTime": 8339881
+     },
+     {
+      "endTime": 8353531,
+      "startTime": 8352009
+     },
+     {
+      "endTime": 8367553,
+      "startTime": 8365467
+     },
+     {
+      "endTime": 8376873,
+      "startTime": 8375357
+     },
+     {
+      "endTime": 8386390,
+      "startTime": 8384662
+     },
+     {
+      "endTime": 8398658,
+      "startTime": 8394836
+     },
+     {
+      "endTime": 8596118,
+      "startTime": 8589700
+     },
+     {
+      "endTime": 8607359,
+      "startTime": 8605786
+     },
+     {
+      "endTime": 8619018,
+      "startTime": 8614256
+     },
+     {
+      "endTime": 8624888,
+      "startTime": 8623239
+     },
+     {
+      "endTime": 8632750,
+      "startTime": 8631257
+     },
+     {
+      "endTime": 8645244,
+      "startTime": 8642503
+     },
+     {
+      "endTime": 8655690,
+      "startTime": 8654182
+     },
+     {
+      "endTime": 8817068,
+      "startTime": 8813785
+     },
+     {
+      "endTime": 8824213,
+      "startTime": 8822704
+     },
+     {
+      "endTime": 8913202,
+      "startTime": 8907947
+     },
+     {
+      "endTime": 8919549,
+      "startTime": 8917851
+     },
+     {
+      "endTime": 8927494,
+      "startTime": 8925839
+     },
+     {
+      "endTime": 8951319,
+      "startTime": 8938946
+     },
+     {
+      "endTime": 8961561,
+      "startTime": 8957794
+     },
+     {
+      "endTime": 8977650,
+      "startTime": 8970359
+     },
+     {
+      "endTime": 8983268,
+      "startTime": 8979370
+     },
+     {
+      "endTime": 9009315,
+      "startTime": 9007808
+     },
+     {
+      "endTime": 9854618,
+      "startTime": 9852225
+     },
+     {
+      "endTime": 9872095,
+      "startTime": 9868184
+     },
+     {
+      "endTime": 9879496,
+      "startTime": 9876194
+     },
+     {
+      "endTime": 9888127,
+      "startTime": 9885383
+     },
+     {
+      "endTime": 9898911,
+      "startTime": 9895008
+     },
+     {
+      "endTime": 9912871,
+      "startTime": 9908638
+     },
+     {
+      "endTime": 9923495,
+      "startTime": 9916632
+     },
+     {
+      "endTime": 9926841,
+      "startTime": 9924995
+     },
+     {
+      "endTime": 9939989,
+      "startTime": 9933073
+     },
+     {
+      "endTime": 10174999,
+      "startTime": 10173297
+     },
+     {
+      "endTime": 10183963,
+      "startTime": 10182433
+     },
+     {
+      "endTime": 10195223,
+      "startTime": 10191368
+     },
+     {
+      "endTime": 10203722,
+      "startTime": 10201315
+     },
+     {
+      "endTime": 10212441,
+      "startTime": 10210679
+     },
+     {
+      "endTime": 10225787,
+      "startTime": 10218674
+     },
+     {
+      "endTime": 10237706,
+      "startTime": 10233188
+     },
+     {
+      "endTime": 10252901,
+      "startTime": 10250395
+     },
+     {
+      "endTime": 10432854,
+      "startTime": 10429550
+     },
+     {
+      "endTime": 10439295,
+      "startTime": 10437556
+     },
+     {
+      "endTime": 10447064,
+      "startTime": 10445553
+     },
+     {
+      "endTime": 10456025,
+      "startTime": 10453960
+     },
+     {
+      "endTime": 10464460,
+      "startTime": 10462961
+     },
+     {
+      "endTime": 10483994,
+      "startTime": 10473489
+     },
+     {
+      "endTime": 10502885,
+      "startTime": 10490888
+     },
+     {
+      "endTime": 10508485,
+      "startTime": 10506970
+     },
+     {
+      "endTime": 10516484,
+      "startTime": 10514964
+     },
+     {
+      "endTime": 10527279,
+      "startTime": 10523372
+     },
+     {
+      "endTime": 10534033,
+      "startTime": 10532532
+     },
+     {
+      "endTime": 10801580,
+      "startTime": 10798079
+     },
+     {
+      "endTime": 10812396,
+      "startTime": 10807840
+     },
+     {
+      "endTime": 10817549,
+      "startTime": 10815833
+     },
+     {
+      "endTime": 10825738,
+      "startTime": 10823833
+     },
+     {
+      "endTime": 10837974,
+      "startTime": 10834063
+     },
+     {
+      "endTime": 10844927,
+      "startTime": 10843409
+     },
+     {
+      "endTime": 10856602,
+      "startTime": 10853602
+     },
+     {
+      "endTime": 10869047,
+      "startTime": 10867292
+     },
+     {
+      "endTime": 10881556,
+      "startTime": 10877648
+     },
+     {
+      "endTime": 10887373,
+      "startTime": 10885657
+     },
+     {
+      "endTime": 10895161,
+      "startTime": 10893653
+     },
+     {
+      "endTime": 10905950,
+      "startTime": 10902051
+     },
+     {
+      "endTime": 10911757,
+      "startTime": 10910052
+     },
+     {
+      "endTime": 10934507,
+      "startTime": 10919367
+     },
+     {
+      "endTime": 10941314,
+      "startTime": 10937452
+     },
+     {
+      "endTime": 10947465,
+      "startTime": 10945469
+     },
+     {
+      "endTime": 10955195,
+      "startTime": 10953456
+     },
+     {
+      "endTime": 11352671,
+      "startTime": 11340663
+     },
+     {
+      "endTime": 11362524,
+      "startTime": 11360746
+     },
+     {
+      "endTime": 11375882,
+      "startTime": 11371561
+     },
+     {
+      "endTime": 11381480,
+      "startTime": 11379963
+     },
+     {
+      "endTime": 11393385,
+      "startTime": 11388363
+     },
+     {
+      "endTime": 11399145,
+      "startTime": 11397450
+     },
+     {
+      "endTime": 11406969,
+      "startTime": 11405454
+     },
+     {
+      "endTime": 11417764,
+      "startTime": 11414876
+     },
+     {
+      "endTime": 11424529,
+      "startTime": 11422881
+     },
+     {
+      "endTime": 11432815,
+      "startTime": 11431199
+     },
+     {
+      "endTime": 11456871,
+      "startTime": 11449946
+     },
+     {
+      "endTime": 11464522,
+      "startTime": 11459849
+     },
+     {
+      "endTime": 11474769,
+      "startTime": 11470867
+     },
+     {
+      "endTime": 11491752,
+      "startTime": 11487250
+     },
+     {
+      "endTime": 11499252,
+      "startTime": 11495253
+     },
+     {
+      "endTime": 11511612,
+      "startTime": 11504710
+     },
+     {
+      "endTime": 11525164,
+      "startTime": 11513152
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11525729
+     }
+    ],
+    "guid": 17364,
+    "name": "Stormstrike",
+    "totalUptime": 332549,
+    "totalUses": 95,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_holy_holysmite.jpg",
+    "bands": [
+     {
+      "endTime": 8404235,
+      "startTime": 8374587
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8918924
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10171374
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10443492
+     }
+    ],
+    "guid": 20303,
+    "name": "Judgement of the Crusader (Rank 6)",
+    "totalUptime": 323321,
+    "totalUses": 147,
+    "type": 2
+   },
+   {
+    "abilityIcon": "ability_gouge.jpg",
+    "bands": [
+     {
+      "endTime": 10208809,
+      "startTime": 10190807
+     }
+    ],
+    "guid": 6548,
+    "name": "Rend (Rank 4)",
+    "totalUptime": 18002,
+    "totalUses": 1,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_nature_strengthofearthtotem02.jpg",
+    "bands": [
+     {
+      "endTime": 10548061,
+      "startTime": 10537058
+     },
+     {
+      "endTime": 11405992,
+      "startTime": 11399897
+     },
+     {
+      "endTime": 11514303,
+      "startTime": 11509290
+     }
+    ],
+    "guid": 3600,
+    "name": "Earthbind",
+    "totalUptime": 22111,
+    "totalUses": 41,
+    "type": 8
+   },
+   {
+    "abilityIcon": "spell_shadow_unholystrength.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8037273
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8320965
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8587333
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8811217
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8907159
+     },
+     {
+      "endTime": 9945130,
+      "startTime": 9825130
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10162175
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10427617
+     },
+     {
+      "endTime": 10922666,
+      "startTime": 10802662
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10961844
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11339724
+     }
+    ],
+    "guid": 11717,
+    "name": "Curse of Recklessness (Rank 4)",
+    "totalUptime": 969306,
+    "totalUses": 14,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_frost_stun.jpg",
+    "bands": [
+     {
+      "endTime": 10916885,
+      "startTime": 10913886
+     }
+    ],
+    "guid": 20615,
+    "name": "Intercept Stun",
+    "totalUptime": 2999,
+    "totalUses": 1,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_frost_frostnova.jpg",
+    "bands": [
+     {
+      "endTime": 10551552,
+      "startTime": 10541434
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10959158
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11336376
+     }
+    ],
+    "guid": 13810,
+    "name": "Frost Trap",
+    "totalUptime": 222403,
+    "totalUses": 281,
+    "type": 16
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "bands": [
+     {
+      "endTime": 8621739,
+      "startTime": 8621207
+     },
+     {
+      "endTime": 9003879,
+      "startTime": 9002676
+     },
+     {
+      "endTime": 9895111,
+      "startTime": 9895008
+     }
+    ],
+    "guid": 19784,
+    "name": "Dark Iron Bomb",
+    "totalUptime": 1838,
+    "totalUses": 21,
+    "type": 4
+   },
+   {
+    "abilityIcon": "warlock_curse_shadow.jpg",
+    "bands": [
+     {
+      "endTime": 11528014,
+      "startTime": 11350630
+     }
+    ],
+    "guid": 1311680,
+    "name": "Curse of the Elements (Rank 4)",
+    "totalUptime": 177384,
+    "totalUses": 1,
+    "type": 32
+   },
+   {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8049623
+     },
+     {
+      "endTime": 8346178,
+      "startTime": 8334157
+     },
+     {
+      "endTime": 8363092,
+      "startTime": 8351091
+     },
+     {
+      "endTime": 8392472,
+      "startTime": 8380458
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8397997
+     },
+     {
+      "endTime": 8612068,
+      "startTime": 8600067
+     },
+     {
+      "endTime": 8633606,
+      "startTime": 8621597
+     },
+     {
+      "endTime": 8653901,
+      "startTime": 8641882
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8654840
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8825634
+     },
+     {
+      "endTime": 8932616,
+      "startTime": 8920608
+     },
+     {
+      "endTime": 8955251,
+      "startTime": 8943235
+     },
+     {
+      "endTime": 8968678,
+      "startTime": 8956674
+     },
+     {
+      "endTime": 8983807,
+      "startTime": 8971800
+     },
+     {
+      "endTime": 8995902,
+      "startTime": 8983900
+     },
+     {
+      "endTime": 9010593,
+      "startTime": 8998591
+     },
+     {
+      "endTime": 9849522,
+      "startTime": 9837509
+     },
+     {
+      "endTime": 9868235,
+      "startTime": 9856243
+     },
+     {
+      "endTime": 9886616,
+      "startTime": 9874609
+     },
+     {
+      "endTime": 9907681,
+      "startTime": 9895678
+     },
+     {
+      "endTime": 10188183,
+      "startTime": 10176180
+     },
+     {
+      "endTime": 10215357,
+      "startTime": 10203354
+     },
+     {
+      "endTime": 10235988,
+      "startTime": 10223973
+     },
+     {
+      "endTime": 10253514,
+      "startTime": 10241515
+     },
+     {
+      "endTime": 10456460,
+      "startTime": 10444438
+     },
+     {
+      "endTime": 10472437,
+      "startTime": 10460424
+     },
+     {
+      "endTime": 10486911,
+      "startTime": 10474914
+     },
+     {
+      "endTime": 10499305,
+      "startTime": 10487302
+     },
+     {
+      "endTime": 10513630,
+      "startTime": 10501634
+     },
+     {
+      "endTime": 10532308,
+      "startTime": 10520289
+     },
+     {
+      "endTime": 10544976,
+      "startTime": 10532977
+     },
+     {
+      "endTime": 10847695,
+      "startTime": 10835687
+     },
+     {
+      "endTime": 10899739,
+      "startTime": 10887739
+     },
+     {
+      "endTime": 10916762,
+      "startTime": 10904754
+     },
+     {
+      "endTime": 11361030,
+      "startTime": 11349026
+     },
+     {
+      "endTime": 11374365,
+      "startTime": 11362365
+     },
+     {
+      "endTime": 11393544,
+      "startTime": 11381538
+     },
+     {
+      "endTime": 11409732,
+      "startTime": 11397729
+     },
+     {
+      "endTime": 11446716,
+      "startTime": 11434704
+     },
+     {
+      "endTime": 11511245,
+      "startTime": 11499241
+     }
+    ],
+    "guid": 9896,
+    "name": "Rip (Rank 6)",
+    "totalUptime": 453466,
+    "totalUses": 40,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_rogue_garrote.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8039067
+     },
+     {
+      "endTime": 8353993,
+      "startTime": 8326485
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8366517
+     },
+     {
+      "endTime": 8651210,
+      "startTime": 8592107
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8813310
+     },
+     {
+      "endTime": 8991914,
+      "startTime": 8908138
+     },
+     {
+      "endTime": 9951368,
+      "startTime": 9828296
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10164636
+     },
+     {
+      "endTime": 10459286,
+      "startTime": 10429215
+     },
+     {
+      "endTime": 10550968,
+      "startTime": 10467452
+     },
+     {
+      "endTime": 10932683,
+      "startTime": 10797547
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10937369
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11339557
+     }
+    ],
+    "guid": 11290,
+    "name": "Garrote (Rank 6)",
+    "totalUptime": 932436,
+    "totalUses": 69,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_druid_challangingroar.jpg",
+    "bands": [
+     {
+      "endTime": 8350340,
+      "startTime": 8344345
+     },
+     {
+      "endTime": 10835510,
+      "startTime": 10829511
+     },
+     {
+      "endTime": 11498125,
+      "startTime": 11492117
+     }
+    ],
+    "guid": 5209,
+    "name": "Challenging Roar",
+    "totalUptime": 18002,
+    "totalUses": 39,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_lifedrain.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8040273
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8322311
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8590104
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8814842
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8906476
+     },
+     {
+      "endTime": 9952026,
+      "startTime": 9827924
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10163738
+     },
+     {
+      "endTime": 10548586,
+      "startTime": 10429550
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10797715
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11341530
+     }
+    ],
+    "guid": 16511,
+    "name": "Hemorrhage",
+    "totalUptime": 999206,
+    "totalUses": 474,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_druid_demoralizingroar.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8047567
+     },
+     {
+      "endTime": 8380340,
+      "startTime": 8350331
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8385705
+     },
+     {
+      "endTime": 8631063,
+      "startTime": 8601059
+     },
+     {
+      "endTime": 8954842,
+      "startTime": 8924834
+     },
+     {
+      "endTime": 9004113,
+      "startTime": 8974111
+     },
+     {
+      "endTime": 9850773,
+      "startTime": 9848925
+     },
+     {
+      "endTime": 10478962,
+      "startTime": 10448954
+     },
+     {
+      "endTime": 10862517,
+      "startTime": 10832517
+     },
+     {
+      "endTime": 10896527,
+      "startTime": 10866535
+     },
+     {
+      "endTime": 10927783,
+      "startTime": 10897777
+     },
+     {
+      "endTime": 10959223,
+      "startTime": 10929216
+     },
+     {
+      "endTime": 11405001,
+      "startTime": 11374995
+     },
+     {
+      "endTime": 11440565,
+      "startTime": 11410566
+     }
+    ],
+    "guid": 9898,
+    "name": "Demoralizing Roar (Rank 5)",
+    "totalUptime": 356625,
+    "totalUses": 83,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_creature_cursed_02.jpg",
+    "bands": [
+     {
+      "endTime": 8046066,
+      "startTime": 8040062
+     },
+     {
+      "endTime": 8053773,
+      "startTime": 8051537
+     },
+     {
+      "endTime": 8340484,
+      "startTime": 8324484
+     },
+     {
+      "endTime": 8350497,
+      "startTime": 8344502
+     },
+     {
+      "endTime": 8363622,
+      "startTime": 8357614
+     },
+     {
+      "endTime": 8385401,
+      "startTime": 8379398
+     },
+     {
+      "endTime": 8396592,
+      "startTime": 8389404
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8399421
+     },
+     {
+      "endTime": 8603333,
+      "startTime": 8593548
+     },
+     {
+      "endTime": 8609819,
+      "startTime": 8603820
+     },
+     {
+      "endTime": 8620538,
+      "startTime": 8614532
+     },
+     {
+      "endTime": 8626694,
+      "startTime": 8620693
+     },
+     {
+      "endTime": 8635827,
+      "startTime": 8629828
+     },
+     {
+      "endTime": 8821817,
+      "startTime": 8815818
+     },
+     {
+      "endTime": 8916148,
+      "startTime": 8910143
+     },
+     {
+      "endTime": 8927410,
+      "startTime": 8921400
+     },
+     {
+      "endTime": 8938491,
+      "startTime": 8932483
+     },
+     {
+      "endTime": 8951747,
+      "startTime": 8943578
+     },
+     {
+      "endTime": 8965855,
+      "startTime": 8955740
+     },
+     {
+      "endTime": 8973520,
+      "startTime": 8967504
+     },
+     {
+      "endTime": 8983910,
+      "startTime": 8975134
+     },
+     {
+      "endTime": 8993903,
+      "startTime": 8987901
+     },
+     {
+      "endTime": 9003915,
+      "startTime": 8997915
+     },
+     {
+      "endTime": 9013905,
+      "startTime": 9007907
+     },
+     {
+      "endTime": 9835302,
+      "startTime": 9829304
+     },
+     {
+      "endTime": 9841567,
+      "startTime": 9835564
+     },
+     {
+      "endTime": 9848346,
+      "startTime": 9842346
+     },
+     {
+      "endTime": 9858531,
+      "startTime": 9852530
+     },
+     {
+      "endTime": 9868781,
+      "startTime": 9862785
+     },
+     {
+      "endTime": 9890735,
+      "startTime": 9874736
+     },
+     {
+      "endTime": 9906810,
+      "startTime": 9897203
+     },
+     {
+      "endTime": 9913323,
+      "startTime": 9907319
+     },
+     {
+      "endTime": 9924313,
+      "startTime": 9918301
+     },
+     {
+      "endTime": 9935013,
+      "startTime": 9926328
+     },
+     {
+      "endTime": 9945013,
+      "startTime": 9936336
+     },
+     {
+      "endTime": 10171796,
+      "startTime": 10165793
+     },
+     {
+      "endTime": 10182716,
+      "startTime": 10176724
+     },
+     {
+      "endTime": 10192719,
+      "startTime": 10186722
+     },
+     {
+      "endTime": 10205937,
+      "startTime": 10199929
+     },
+     {
+      "endTime": 10215941,
+      "startTime": 10209926
+     },
+     {
+      "endTime": 10228438,
+      "startTime": 10219389
+     },
+     {
+      "endTime": 10238422,
+      "startTime": 10232432
+     },
+     {
+      "endTime": 10249679,
+      "startTime": 10243476
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10253773
+     },
+     {
+      "endTime": 10439578,
+      "startTime": 10433571
+     },
+     {
+      "endTime": 10450121,
+      "startTime": 10442715
+     },
+     {
+      "endTime": 10463585,
+      "startTime": 10457585
+     },
+     {
+      "endTime": 10475068,
+      "startTime": 10466454
+     },
+     {
+      "endTime": 10485060,
+      "startTime": 10479063
+     },
+     {
+      "endTime": 10495067,
+      "startTime": 10488121
+     },
+     {
+      "endTime": 10510005,
+      "startTime": 10503994
+     },
+     {
+      "endTime": 10523170,
+      "startTime": 10514071
+     },
+     {
+      "endTime": 10533596,
+      "startTime": 10525106
+     },
+     {
+      "endTime": 10805870,
+      "startTime": 10799867
+     },
+     {
+      "endTime": 10828443,
+      "startTime": 10812438
+     },
+     {
+      "endTime": 10838449,
+      "startTime": 10832442
+     },
+     {
+      "endTime": 10852452,
+      "startTime": 10843618
+     },
+     {
+      "endTime": 10862458,
+      "startTime": 10856441
+     },
+     {
+      "endTime": 10874780,
+      "startTime": 10866443
+     },
+     {
+      "endTime": 10882452,
+      "startTime": 10876449
+     },
+     {
+      "endTime": 10904846,
+      "startTime": 10888844
+     },
+     {
+      "endTime": 10914839,
+      "startTime": 10908834
+     },
+     {
+      "endTime": 10925343,
+      "startTime": 10919339
+     },
+     {
+      "endTime": 10940670,
+      "startTime": 10929403
+     },
+     {
+      "endTime": 10946862,
+      "startTime": 10940861
+     },
+     {
+      "endTime": 10956866,
+      "startTime": 10950855
+     },
+     {
+      "endTime": 10966855,
+      "startTime": 10958050
+     },
+     {
+      "endTime": 11347118,
+      "startTime": 11341113
+     },
+     {
+      "endTime": 11362323,
+      "startTime": 11351857
+     },
+     {
+      "endTime": 11368400,
+      "startTime": 11362406
+     },
+     {
+      "endTime": 11379944,
+      "startTime": 11373753
+     },
+     {
+      "endTime": 11389762,
+      "startTime": 11383748
+     },
+     {
+      "endTime": 11411770,
+      "startTime": 11395749
+     },
+     {
+      "endTime": 11421772,
+      "startTime": 11415760
+     },
+     {
+      "endTime": 11431753,
+      "startTime": 11425750
+     },
+     {
+      "endTime": 11443598,
+      "startTime": 11436463
+     },
+     {
+      "endTime": 11455154,
+      "startTime": 11449143
+     },
+     {
+      "endTime": 11466887,
+      "startTime": 11460880
+     },
+     {
+      "endTime": 11477087,
+      "startTime": 11471077
+     },
+     {
+      "endTime": 11491977,
+      "startTime": 11481082
+     },
+     {
+      "endTime": 11499802,
+      "startTime": 11493808
+     },
+     {
+      "endTime": 11514115,
+      "startTime": 11503808
+     }
+    ],
+    "guid": 1325758,
+    "name": "Death Mark (Rank 4)",
+    "totalUptime": 600372,
+    "totalUses": 117,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_hunter_snipershot.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8036256
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8317698
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8590787
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8903858
+     },
+     {
+      "endTime": 9953104,
+      "startTime": 9822025
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10160266
+     },
+     {
+      "endTime": 10433254,
+      "startTime": 10428384
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10433254
+     },
+     {
+      "endTime": 10800453,
+      "startTime": 10791563
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10800453
+     },
+     {
+      "endTime": 11524129,
+      "startTime": 11339858
+     }
+    ],
+    "guid": 14325,
+    "name": "Hunter's Mark (Rank 4)",
+    "totalUptime": 1016084,
+    "totalUses": 36,
+    "type": 64
+   },
+   {
+    "abilityIcon": "spell_shadow_curseofsargeras.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8040213
+     },
+     {
+      "endTime": 8348204,
+      "startTime": 8324198
+     },
+     {
+      "endTime": 8386140,
+      "startTime": 8362136
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8386190
+     },
+     {
+      "endTime": 8632750,
+      "startTime": 8590281
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8640540
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8814152
+     },
+     {
+      "endTime": 8934104,
+      "startTime": 8910101
+     },
+     {
+      "endTime": 8988497,
+      "startTime": 8943602
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8998468
+     },
+     {
+      "endTime": 9906231,
+      "startTime": 9830661
+     },
+     {
+      "endTime": 9946551,
+      "startTime": 9906307
+     },
+     {
+      "endTime": 10233824,
+      "startTime": 10165111
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10250840
+     },
+     {
+      "endTime": 10478347,
+      "startTime": 10430546
+     },
+     {
+      "endTime": 10542835,
+      "startTime": 10479347
+     },
+     {
+      "endTime": 10916937,
+      "startTime": 10801196
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10958903
+     },
+     {
+      "endTime": 11484673,
+      "startTime": 11342657
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11489028
+     }
+    ],
+    "guid": 11713,
+    "name": "Bane of Agony (Rank 6)",
+    "totalUptime": 867673,
+    "totalUses": 55,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "bands": [
+     {
+      "endTime": 8052802,
+      "startTime": 8037802
+     },
+     {
+      "endTime": 8340751,
+      "startTime": 8325748
+     },
+     {
+      "endTime": 8357360,
+      "startTime": 8342359
+     },
+     {
+      "endTime": 8371376,
+      "startTime": 8367648
+     },
+     {
+      "endTime": 8400189,
+      "startTime": 8385200
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8401399
+     },
+     {
+      "endTime": 8605515,
+      "startTime": 8590517
+     },
+     {
+      "endTime": 8632626,
+      "startTime": 8606427
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8813191
+     },
+     {
+      "endTime": 8924236,
+      "startTime": 8909229
+     },
+     {
+      "endTime": 8961870,
+      "startTime": 8946862
+     },
+     {
+      "endTime": 8990631,
+      "startTime": 8975629
+     },
+     {
+      "endTime": 9006904,
+      "startTime": 8991893
+     },
+     {
+      "endTime": 9844661,
+      "startTime": 9829658
+     },
+     {
+      "endTime": 9881237,
+      "startTime": 9866231
+     },
+     {
+      "endTime": 9904696,
+      "startTime": 9889689
+     },
+     {
+      "endTime": 9923453,
+      "startTime": 9908456
+     },
+     {
+      "endTime": 9942395,
+      "startTime": 9927399
+     },
+     {
+      "endTime": 10180805,
+      "startTime": 10165802
+     },
+     {
+      "endTime": 10196024,
+      "startTime": 10181025
+     },
+     {
+      "endTime": 10211335,
+      "startTime": 10196322
+     },
+     {
+      "endTime": 10228420,
+      "startTime": 10213416
+     },
+     {
+      "endTime": 10245928,
+      "startTime": 10230928
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10247965
+     },
+     {
+      "endTime": 10444396,
+      "startTime": 10429385
+     },
+     {
+      "endTime": 10482299,
+      "startTime": 10445638
+     },
+     {
+      "endTime": 10501530,
+      "startTime": 10486532
+     },
+     {
+      "endTime": 10537967,
+      "startTime": 10503101
+     },
+     {
+      "endTime": 10816465,
+      "startTime": 10796215
+     },
+     {
+      "endTime": 10834439,
+      "startTime": 10819448
+     },
+     {
+      "endTime": 10854310,
+      "startTime": 10839310
+     },
+     {
+      "endTime": 10871727,
+      "startTime": 10856728
+     },
+     {
+      "endTime": 10887113,
+      "startTime": 10872103
+     },
+     {
+      "endTime": 10903862,
+      "startTime": 10888853
+     },
+     {
+      "endTime": 11365180,
+      "startTime": 11350184
+     },
+     {
+      "endTime": 11380798,
+      "startTime": 11365789
+     },
+     {
+      "endTime": 11397871,
+      "startTime": 11382862
+     },
+     {
+      "endTime": 11413780,
+      "startTime": 11398769
+     },
+     {
+      "endTime": 11431753,
+      "startTime": 11416750
+     },
+     {
+      "endTime": 11448957,
+      "startTime": 11433949
+     },
+     {
+      "endTime": 11465198,
+      "startTime": 11450187
+     },
+     {
+      "endTime": 11482175,
+      "startTime": 11467176
+     },
+     {
+      "endTime": 11498285,
+      "startTime": 11483281
+     },
+     {
+      "endTime": 11517431,
+      "startTime": 11502422
+     }
+    ],
+    "guid": 9835,
+    "name": "Moonfire (Rank 10)",
+    "totalUptime": 688391,
+    "totalUses": 52,
+    "type": 64
+   },
+   {
+    "abilityIcon": "ability_gouge.jpg",
+    "bands": [
+     {
+      "endTime": 8347945,
+      "startTime": 8321032
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8636275
+     },
+     {
+      "endTime": 8932875,
+      "startTime": 8911874
+     },
+     {
+      "endTime": 10252166,
+      "startTime": 10215215
+     },
+     {
+      "endTime": 10524870,
+      "startTime": 10503867
+     },
+     {
+      "endTime": 10822427,
+      "startTime": 10801423
+     }
+    ],
+    "guid": 11574,
+    "name": "Rend (Rank 7)",
+    "totalUptime": 154867,
+    "totalUses": 9,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_fire_incinerate.jpg",
+    "bands": [
+     {
+      "endTime": 8368857,
+      "startTime": 8364845
+     },
+     {
+      "endTime": 8601736,
+      "startTime": 8597751
+     },
+     {
+      "endTime": 8934165,
+      "startTime": 8930155
+     },
+     {
+      "endTime": 9856979,
+      "startTime": 9852974
+     },
+     {
+      "endTime": 10189609,
+      "startTime": 10185615
+     },
+     {
+      "endTime": 10434762,
+      "startTime": 10430766
+     },
+     {
+      "endTime": 10503900,
+      "startTime": 10499891
+     },
+     {
+      "endTime": 10522434,
+      "startTime": 10518429
+     },
+     {
+      "endTime": 10537474,
+      "startTime": 10533467
+     }
+    ],
+    "guid": 412538,
+    "name": "Ignite",
+    "totalUptime": 36023,
+    "totalUses": 9,
+    "type": 4
+   },
+   {
+    "abilityIcon": "spell_holy_innerfire.jpg",
+    "bands": [
+     {
+      "endTime": 8334546,
+      "startTime": 8325938
+     },
+     {
+      "endTime": 8350101,
+      "startTime": 8341491
+     },
+     {
+      "endTime": 8364736,
+      "startTime": 8353215
+     },
+     {
+      "endTime": 8378875,
+      "startTime": 8370258
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8585140
+     },
+     {
+      "endTime": 8821783,
+      "startTime": 8813173
+     },
+     {
+      "endTime": 8910461,
+      "startTime": 8907350
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8911342
+     },
+     {
+      "endTime": 9836903,
+      "startTime": 9828296
+     },
+     {
+      "endTime": 9870679,
+      "startTime": 9842213
+     },
+     {
+      "endTime": 9904195,
+      "startTime": 9871660
+     },
+     {
+      "endTime": 9921633,
+      "startTime": 9905021
+     },
+     {
+      "endTime": 9931454,
+      "startTime": 9922853
+     },
+     {
+      "endTime": 9938824,
+      "startTime": 9934722
+     },
+     {
+      "endTime": 9949157,
+      "startTime": 9940531
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10160266
+     },
+     {
+      "endTime": 10445474,
+      "startTime": 10434541
+     },
+     {
+      "endTime": 10456025,
+      "startTime": 10447420
+     },
+     {
+      "endTime": 10460725,
+      "startTime": 10457104
+     },
+     {
+      "endTime": 10465719,
+      "startTime": 10463610
+     },
+     {
+      "endTime": 10474641,
+      "startTime": 10466039
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10475888
+     },
+     {
+      "endTime": 10805737,
+      "startTime": 10797133
+     },
+     {
+      "endTime": 10843108,
+      "startTime": 10819417
+     },
+     {
+      "endTime": 10861958,
+      "startTime": 10845235
+     },
+     {
+      "endTime": 10880892,
+      "startTime": 10865645
+     },
+     {
+      "endTime": 10890259,
+      "startTime": 10881656
+     },
+     {
+      "endTime": 10908935,
+      "startTime": 10891718
+     },
+     {
+      "endTime": 10915479,
+      "startTime": 10909360
+     },
+     {
+      "endTime": 10934729,
+      "startTime": 10917374
+     },
+     {
+      "endTime": 10964614,
+      "startTime": 10936477
+     },
+     {
+      "endTime": 11354082,
+      "startTime": 11343812
+     },
+     {
+      "endTime": 11369677,
+      "startTime": 11361071
+     },
+     {
+      "endTime": 11396392,
+      "startTime": 11372708
+     },
+     {
+      "endTime": 11397892,
+      "startTime": 11396786
+     },
+     {
+      "endTime": 11407158,
+      "startTime": 11398548
+     },
+     {
+      "endTime": 11421235,
+      "startTime": 11409648
+     },
+     {
+      "endTime": 11433613,
+      "startTime": 11427007
+     },
+     {
+      "endTime": 11444299,
+      "startTime": 11435681
+     },
+     {
+      "endTime": 11454763,
+      "startTime": 11444650
+     },
+     {
+      "endTime": 11462878,
+      "startTime": 11454772
+     },
+     {
+      "endTime": 11472451,
+      "startTime": 11463848
+     },
+     {
+      "endTime": 11489438,
+      "startTime": 11474839
+     },
+     {
+      "endTime": 11508661,
+      "startTime": 11500071
+     }
+    ],
+    "guid": 1280353,
+    "name": "Consecration",
+    "totalUptime": 820387,
+    "totalUses": 684,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_frost_frostbolt02.jpg",
+    "bands": [
+     {
+      "endTime": 8992126,
+      "startTime": 8987125
+     },
+     {
+      "endTime": 9892993,
+      "startTime": 9887987
+     }
+    ],
+    "guid": 1298416,
+    "name": "Frostbolt",
+    "totalUptime": 10007,
+    "totalUses": 2,
+    "type": 16
+   },
+   {
+    "abilityIcon": "spell_shadow_shadowbolt.jpg",
+    "bands": [
+     {
+      "endTime": 10827510,
+      "startTime": 10815508
+     },
+     {
+      "endTime": 11499576,
+      "startTime": 11487571
+     }
+    ],
+    "guid": 17794,
+    "name": "Shadow Vulnerability",
+    "totalUptime": 24007,
+    "totalUses": 2,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_nature_thunderclap.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8047383
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8346412
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8599006
+     },
+     {
+      "endTime": 8965053,
+      "startTime": 8928407
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8971886
+     },
+     {
+      "endTime": 9955551,
+      "startTime": 9827455
+     },
+     {
+      "endTime": 10238196,
+      "startTime": 10163947
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10239894
+     },
+     {
+      "endTime": 10497887,
+      "startTime": 10447428
+     },
+     {
+      "endTime": 10551552,
+      "startTime": 10500269
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10812202
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11349084
+     }
+    ],
+    "guid": 11581,
+    "name": "Thunder Clap (Rank 6)",
+    "totalUptime": 880874,
+    "totalUses": 223,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_druid_lacerate.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8036948
+     },
+     {
+      "endTime": 8362345,
+      "startTime": 8321273
+     },
+     {
+      "endTime": 8397710,
+      "startTime": 8382702
+     },
+     {
+      "endTime": 8633112,
+      "startTime": 8590350
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8635271
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8817273
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8907426
+     },
+     {
+      "endTime": 9856438,
+      "startTime": 9825897
+     },
+     {
+      "endTime": 9872921,
+      "startTime": 9857918
+     },
+     {
+      "endTime": 10203537,
+      "startTime": 10167721
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10251703
+     },
+     {
+      "endTime": 10474105,
+      "startTime": 10429950
+     },
+     {
+      "endTime": 10540217,
+      "startTime": 10525206
+     },
+     {
+      "endTime": 10834884,
+      "startTime": 10802479
+     },
+     {
+      "endTime": 10934507,
+      "startTime": 10852729
+     },
+     {
+      "endTime": 10964697,
+      "startTime": 10940688
+     },
+     {
+      "endTime": 11515091,
+      "startTime": 11341597
+     }
+    ],
+    "guid": 1235827,
+    "name": "Lacerate (Rank 5)",
+    "stackUptime": [
+     331698,
+     119647,
+     42419,
+     56070,
+     51769,
+     453531
+    ],
+    "totalUptime": 723436,
+    "totalUses": 157,
+    "type": 1
+   },
+   {
+    "abilityIcon": "inv_misc_armorkit_09.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8040898
+     },
+     {
+      "endTime": 8354505,
+      "startTime": 8326163
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8389996
+     },
+     {
+      "endTime": 8631915,
+      "startTime": 8593335
+     },
+     {
+      "endTime": 8945023,
+      "startTime": 8916654
+     },
+     {
+      "endTime": 8975492,
+      "startTime": 8955487
+     },
+     {
+      "endTime": 8997084,
+      "startTime": 8977078
+     },
+     {
+      "endTime": 9873248,
+      "startTime": 9829090
+     },
+     {
+      "endTime": 9911530,
+      "startTime": 9891522
+     },
+     {
+      "endTime": 10191921,
+      "startTime": 10167021
+     },
+     {
+      "endTime": 10239700,
+      "startTime": 10219687
+     },
+     {
+      "endTime": 10485420,
+      "startTime": 10439420
+     },
+     {
+      "endTime": 10836589,
+      "startTime": 10806676
+     },
+     {
+      "endTime": 10880725,
+      "startTime": 10860727
+     },
+     {
+      "endTime": 11398471,
+      "startTime": 11351813
+     }
+    ],
+    "guid": 1318944,
+    "name": "Blackhand's Breadth",
+    "totalUptime": 414064,
+    "totalUses": 37,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_warrior_disarm.jpg",
+    "bands": [
+     {
+      "endTime": 8660367,
+      "startTime": 8650354
+     },
+     {
+      "endTime": 8954052,
+      "startTime": 8944043
+     },
+     {
+      "endTime": 10209810,
+      "startTime": 10199796
+     },
+     {
+      "endTime": 10949876,
+      "startTime": 10939874
+     },
+     {
+      "endTime": 11410384,
+      "startTime": 11400372
+     },
+     {
+      "endTime": 11509258,
+      "startTime": 11499252
+     }
+    ],
+    "guid": 676,
+    "name": "Disarm",
+    "totalUptime": 60056,
+    "totalUses": 6,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_frost_frostnova.jpg",
+    "bands": [
+     {
+      "endTime": 11444549,
+      "startTime": 11436560
+     },
+     {
+      "endTime": 11501296,
+      "startTime": 11493282
+     }
+    ],
+    "guid": 122,
+    "name": "Frost Nova (Rank 1)",
+    "totalUptime": 16003,
+    "totalUses": 35,
+    "type": 16
+   },
+   {
+    "abilityIcon": "spell_shadow_deathcoil.jpg",
+    "bands": [
+     {
+      "endTime": 10948561,
+      "startTime": 10945569
+     }
+    ],
+    "guid": 17926,
+    "name": "Death Coil (Rank 3)",
+    "totalUptime": 2992,
+    "totalUses": 1,
+    "type": 32
+   },
+   {
+    "abilityIcon": "ability_hunter_pet_bear.jpg",
+    "bands": [
+     {
+      "endTime": 10469470,
+      "startTime": 10465461
+     }
+    ],
+    "guid": 19675,
+    "name": "Feral Charge",
+    "totalUptime": 4009,
+    "totalUses": 1,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_rogue_rupture.jpg",
+    "bands": [
+     {
+      "endTime": 8053773,
+      "startTime": 8044064
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8332032
+     },
+     {
+      "endTime": 8664270,
+      "startTime": 8589115
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8817236
+     },
+     {
+      "endTime": 8992919,
+      "startTime": 8911800
+     },
+     {
+      "endTime": 9018077,
+      "startTime": 8995127
+     },
+     {
+      "endTime": 9911670,
+      "startTime": 9832397
+     },
+     {
+      "endTime": 9940340,
+      "startTime": 9918333
+     },
+     {
+      "endTime": 10233585,
+      "startTime": 10168080
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10235275
+     },
+     {
+      "endTime": 10478389,
+      "startTime": 10432220
+     },
+     {
+      "endTime": 10542084,
+      "startTime": 10482695
+     },
+     {
+      "endTime": 10832433,
+      "startTime": 10796724
+     },
+     {
+      "endTime": 10859672,
+      "startTime": 10837164
+     },
+     {
+      "endTime": 10979805,
+      "startTime": 10860250
+     },
+     {
+      "endTime": 11410931,
+      "startTime": 11342537
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11416462
+     }
+    ],
+    "guid": 11275,
+    "name": "Rupture (Rank 6)",
+    "totalUptime": 923569,
+    "totalUses": 85,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_nature_faeriefire.jpg",
+    "bands": [
+     {
+      "endTime": 8332945,
+      "startTime": 8317862
+     },
+     {
+      "endTime": 8372947,
+      "startTime": 8332945
+     },
+     {
+      "endTime": 8404235,
+      "startTime": 8377392
+     },
+     {
+      "endTime": 8661337,
+      "startTime": 8585434
+     },
+     {
+      "endTime": 8827049,
+      "startTime": 8811342
+     },
+     {
+      "endTime": 8990881,
+      "startTime": 8903858
+     },
+     {
+      "endTime": 9862910,
+      "startTime": 9822896
+     },
+     {
+      "endTime": 10257834,
+      "startTime": 10162450
+     },
+     {
+      "endTime": 10504277,
+      "startTime": 10425163
+     },
+     {
+      "endTime": 10544409,
+      "startTime": 10504406
+     },
+     {
+      "endTime": 10849541,
+      "startTime": 10792361
+     },
+     {
+      "endTime": 10943551,
+      "startTime": 10863202
+     },
+     {
+      "endTime": 11453568,
+      "startTime": 11338091
+     },
+     {
+      "endTime": 11499020,
+      "startTime": 11458985
+     },
+     {
+      "endTime": 11528014,
+      "startTime": 11506331
+     }
+    ],
+    "guid": 9907,
+    "name": "Faerie Fire (Rank 4)",
+    "totalUptime": 829800,
+    "totalUses": 36,
+    "type": 8
+   }
+  ],
+  "endTime": 11528054,
+  "gameVersion": 7,
+  "logVersion": 17,
+  "startTime": 0,
+  "totalTime": 1055134,
+  "useTargets": false
+ }
+}

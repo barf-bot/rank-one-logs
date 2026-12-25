@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3490,
+  "name": "Sonya Darkhallow",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 235,
+  "summary": "10-man Shadow rogue boss: strict tank swap on Shadow Strike (95% armor shred), ranged spread 13+ yd for Fan of Knives, raid stack & move together during Deepening Shadows (75/50/25%), and hard DPS swap onto Avatar of Vengeance (~20%, Sonya takes 99% less damage).",
+  "mechanics": [
+    {
+      "name": "Shadow Strike",
+      "ids": [1292387],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "armor_shred_check": true,
+      "school": "Shadow",
+      "how_to_fix": "Immediate taunt-swap on every Shadow Strike; strips ~95% tank armor for 14s."
+    },
+    {
+      "name": "Forceful Kick",
+      "ids": [1292753],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Tanks keep backs to a wall so knockback does not disrupt positioning."
+    },
+    {
+      "name": "Fan of Knives",
+      "ids": [1292396],
+      "classification": "spread_positioning",
+      "applies_to": "non_tanks",
+      "spread_yards": 13,
+      "boss_distance_check": true,
+      "school": "Physical",
+      "how_to_fix": "Ranged and healers spread >=13 yd apart so knife sweeps don't cleave multiple players."
+    },
+    {
+      "name": "Shadow Pool",
+      "ids": [1305343],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Move immediately off shadow puddles and kite hazards to outer edges."
+    },
+    {
+      "name": "Shadow Barrage",
+      "ids": [1305053],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Move out of shadow barrage volley lines and use personal defensives/Healthstones when low."
+    },
+    {
+      "name": "Shadow Sphere",
+      "ids": [1292604],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Avoid orb paths / soak cleanly away from low-HP raid members; check Shadow Protection."
+    },
+    {
+      "name": "Mark of the Raven",
+      "ids": [1310753, 1308915, 1308908],
+      "classification": "spread_positioning",
+      "applies_to": "all",
+      "spread_yards": 8,
+      "school": "Arcane",
+      "how_to_fix": "Do NOT clump with Mark of the Raven — top clean kills take ~7x less Mark damage."
+    },
+    {
+      "name": "Deepening Shadows",
+      "ids": [1293002],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Stack tightly on marker at 75%/50%/25% and move together; raid-wide unavoidable damage."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Avatar of Vengeance",
+      "avg_dmg_share_pct": 22.9,
+      "notes": "Spawns ~20% HP; Sonya takes 99% reduced damage until Avatar dies. Hold DPS cooldowns (Rapid Fire, Death Wish, etc.) and swap immediately."
+    }
+  ],
+  "tank_swap_debuff": {
+    "name": "Shadow Strike",
+    "id": 1292387,
+    "max_safe_stacks": 1,
+    "armor_shred_check": true,
+    "explanation": "Strips ~90-95% of tank armor for 14s. Any boss melee hits while shredded indicate a missed/late tank swap."
+  },
+  "analysis_notes": [
+    "Deepening Shadows is unavoidable raid-wide damage during the 75/50/25% darkness phases — only flag if damage/min exceeds 1.65x top clean kills.",
+    "Shadow Strike must trigger an immediate taunt swap; tanks taking melee hits while armor-shredded is an objective missed swap.",
+    "Avatar of Vengeance takes ~23% of total fight damage in top clean kills; check switch delays and cooldown saving."
+  ]
+}

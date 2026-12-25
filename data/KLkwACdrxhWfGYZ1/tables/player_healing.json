@@ -2,12 +2,30 @@
  "10": [
   {
    "critCount": 0,
+   "guid": 11740,
+   "hitCount": 0,
+   "name": "Shadow Ward (Rank 3)",
+   "overheal": 1350,
+   "total": 0,
+   "uses": 2
+  },
+  {
+   "critCount": 0,
    "guid": 17534,
    "hitCount": 1,
    "name": "Healing Potion",
    "overheal": 0,
    "total": 1717,
    "uses": 1
+  },
+  {
+   "critCount": 0,
+   "guid": 17926,
+   "hitCount": 17,
+   "name": "Death Coil (Rank 3)",
+   "overheal": 3983,
+   "total": 7022,
+   "uses": 0
   },
   {
    "critCount": 0,
@@ -22,31 +40,22 @@
    "critCount": 0,
    "guid": 18881,
    "hitCount": 140,
-   "name": "Siphon Life",
+   "name": "Siphon Life (Rank 4)",
    "overheal": 4197,
    "total": 5253,
-   "uses": 0
-  },
-  {
-   "critCount": 0,
-   "guid": 11740,
-   "hitCount": 0,
-   "name": "Shadow Ward",
-   "overheal": 1350,
-   "total": 0,
-   "uses": 2
-  },
-  {
-   "critCount": 0,
-   "guid": 17926,
-   "hitCount": 17,
-   "name": "Death Coil",
-   "overheal": 3983,
-   "total": 7022,
    "uses": 0
   }
  ],
  "11": [
+  {
+   "critCount": 0,
+   "guid": 13033,
+   "hitCount": 102,
+   "name": "Ice Barrier (Rank 4)",
+   "overheal": 21349,
+   "total": 38789,
+   "uses": 61
+  },
   {
    "critCount": 0,
    "guid": 18610,
@@ -55,27 +64,9 @@
    "overheal": 0,
    "total": 2817,
    "uses": 4
-  },
-  {
-   "critCount": 0,
-   "guid": 13033,
-   "hitCount": 102,
-   "name": "Ice Barrier",
-   "overheal": 21349,
-   "total": 38789,
-   "uses": 61
   }
  ],
  "13": [
-  {
-   "critCount": 0,
-   "guid": 9858,
-   "hitCount": 2,
-   "name": "Regrowth",
-   "overheal": 1349,
-   "total": 3080,
-   "uses": 2
-  },
   {
    "critCount": 0,
    "guid": 17534,
@@ -89,10 +80,19 @@
    "critCount": 0,
    "guid": 9841,
    "hitCount": 0,
-   "name": "Rejuvenation",
+   "name": "Rejuvenation (Rank 10)",
    "overheal": 184,
    "total": 551,
    "uses": 1
+  },
+  {
+   "critCount": 0,
+   "guid": 1248759,
+   "hitCount": 5,
+   "name": "Recovery",
+   "overheal": 1346,
+   "total": 407,
+   "uses": 0
   },
   {
    "critCount": 0,
@@ -105,29 +105,20 @@
   },
   {
    "critCount": 0,
-   "guid": 1248759,
-   "hitCount": 5,
-   "name": "Recovery",
-   "overheal": 1346,
-   "total": 407,
-   "uses": 0
+   "guid": 9858,
+   "hitCount": 2,
+   "name": "Regrowth (Rank 9)",
+   "overheal": 1349,
+   "total": 3080,
+   "uses": 2
   }
  ],
  "14": [
   {
    "critCount": 0,
-   "guid": 9858,
-   "hitCount": 1,
-   "name": "Regrowth",
-   "overheal": 641,
-   "total": 817,
-   "uses": 1
-  },
-  {
-   "critCount": 0,
    "guid": 9841,
    "hitCount": 0,
-   "name": "Rejuvenation",
+   "name": "Rejuvenation (Rank 10)",
    "overheal": 111,
    "total": 502,
    "uses": 1
@@ -143,6 +134,15 @@
   },
   {
    "critCount": 0,
+   "guid": 9858,
+   "hitCount": 1,
+   "name": "Regrowth (Rank 9)",
+   "overheal": 641,
+   "total": 817,
+   "uses": 1
+  },
+  {
+   "critCount": 0,
    "guid": 20007,
    "hitCount": 39,
    "name": "Holy Strength",
@@ -154,39 +154,48 @@
  "17": [
   {
    "critCount": 0,
-   "guid": 10929,
-   "hitCount": 0,
-   "name": "Renew",
-   "overheal": 108586,
-   "total": 119522,
-   "uses": 136
+   "guid": 2060,
+   "hitCount": 95,
+   "name": "Greater Heal (Rank 1)",
+   "overheal": 15538,
+   "total": 111310,
+   "uses": 95
   },
   {
    "critCount": 0,
    "guid": 10961,
    "hitCount": 3,
-   "name": "Prayer of Healing",
+   "name": "Prayer of Healing (Rank 4)",
    "overheal": 826,
    "total": 1680,
    "uses": 1
   },
   {
    "critCount": 0,
-   "guid": 10965,
-   "hitCount": 43,
-   "name": "Greater Heal",
-   "overheal": 28959,
-   "total": 84829,
-   "uses": 43
+   "guid": 10929,
+   "hitCount": 0,
+   "name": "Renew (Rank 9)",
+   "overheal": 108586,
+   "total": 119522,
+   "uses": 136
   },
   {
    "critCount": 0,
-   "guid": 2060,
-   "hitCount": 95,
-   "name": "Greater Heal",
-   "overheal": 15538,
-   "total": 111310,
-   "uses": 95
+   "guid": 6064,
+   "hitCount": 7,
+   "name": "Heal (Rank 4)",
+   "overheal": 0,
+   "total": 7967,
+   "uses": 7
+  },
+  {
+   "critCount": 0,
+   "guid": 9473,
+   "hitCount": 3,
+   "name": "Flash Heal (Rank 3)",
+   "overheal": 0,
+   "total": 1736,
+   "uses": 3
   },
   {
    "critCount": 0,
@@ -199,33 +208,6 @@
   },
   {
    "critCount": 0,
-   "guid": 10901,
-   "hitCount": 198,
-   "name": "Power Word: Shield",
-   "overheal": 29811,
-   "total": 102524,
-   "uses": 115
-  },
-  {
-   "critCount": 0,
-   "guid": 6064,
-   "hitCount": 7,
-   "name": "Heal",
-   "overheal": 0,
-   "total": 7967,
-   "uses": 7
-  },
-  {
-   "critCount": 0,
-   "guid": 2050,
-   "hitCount": 3,
-   "name": "Lesser Heal",
-   "overheal": 0,
-   "total": 289,
-   "uses": 3
-  },
-  {
-   "critCount": 0,
    "guid": 1313381,
    "hitCount": 613,
    "name": "Prayer of Mending",
@@ -235,18 +217,36 @@
   },
   {
    "critCount": 0,
-   "guid": 9473,
+   "guid": 10901,
+   "hitCount": 198,
+   "name": "Power Word: Shield (Rank 10)",
+   "overheal": 29811,
+   "total": 102524,
+   "uses": 115
+  },
+  {
+   "critCount": 0,
+   "guid": 10965,
+   "hitCount": 43,
+   "name": "Greater Heal (Rank 4)",
+   "overheal": 28959,
+   "total": 84829,
+   "uses": 43
+  },
+  {
+   "critCount": 0,
+   "guid": 2050,
    "hitCount": 3,
-   "name": "Flash Heal",
+   "name": "Lesser Heal (Rank 1)",
    "overheal": 0,
-   "total": 1736,
+   "total": 289,
    "uses": 3
   },
   {
    "critCount": 0,
    "guid": 10917,
    "hitCount": 131,
-   "name": "Flash Heal",
+   "name": "Flash Heal (Rank 7)",
    "overheal": 20224,
    "total": 148405,
    "uses": 131
@@ -255,30 +255,66 @@
  "18": [
   {
    "critCount": 0,
-   "guid": 10965,
-   "hitCount": 150,
-   "name": "Greater Heal",
-   "overheal": 22473,
-   "total": 353378,
-   "uses": 150
+   "guid": 24354,
+   "hitCount": 14,
+   "name": "Prayer Beads Blessing",
+   "overheal": 0,
+   "total": 10184,
+   "uses": 14
   },
   {
    "critCount": 0,
-   "guid": 10901,
-   "hitCount": 44,
-   "name": "Power Word: Shield",
-   "overheal": 2602,
-   "total": 21521,
-   "uses": 26
+   "guid": 10929,
+   "hitCount": 0,
+   "name": "Renew (Rank 9)",
+   "overheal": 58819,
+   "total": 76620,
+   "uses": 74
   },
   {
    "critCount": 0,
    "guid": 6064,
    "hitCount": 13,
-   "name": "Heal",
+   "name": "Heal (Rank 4)",
    "overheal": 1955,
    "total": 14942,
    "uses": 13
+  },
+  {
+   "critCount": 0,
+   "guid": 23455,
+   "hitCount": 8,
+   "name": "Holy Nova (Rank 1)",
+   "overheal": 423,
+   "total": 218,
+   "uses": 3
+  },
+  {
+   "critCount": 0,
+   "guid": 9474,
+   "hitCount": 9,
+   "name": "Flash Heal (Rank 4)",
+   "overheal": 2246,
+   "total": 4881,
+   "uses": 9
+  },
+  {
+   "critCount": 0,
+   "guid": 10917,
+   "hitCount": 372,
+   "name": "Flash Heal (Rank 7)",
+   "overheal": 29424,
+   "total": 455522,
+   "uses": 372
+  },
+  {
+   "critCount": 0,
+   "guid": 1277378,
+   "hitCount": 8,
+   "name": "Divine Grace (Rank 7)",
+   "overheal": 0,
+   "total": 14016,
+   "uses": 8
   },
   {
    "critCount": 0,
@@ -291,48 +327,30 @@
   },
   {
    "critCount": 0,
-   "guid": 10917,
-   "hitCount": 372,
-   "name": "Flash Heal",
-   "overheal": 29424,
-   "total": 455522,
-   "uses": 372
+   "guid": 10963,
+   "hitCount": 22,
+   "name": "Greater Heal (Rank 2)",
+   "overheal": 2593,
+   "total": 39138,
+   "uses": 22
   },
   {
    "critCount": 0,
-   "guid": 10929,
-   "hitCount": 0,
-   "name": "Renew",
-   "overheal": 58819,
-   "total": 76620,
-   "uses": 74
+   "guid": 10901,
+   "hitCount": 44,
+   "name": "Power Word: Shield (Rank 10)",
+   "overheal": 2602,
+   "total": 21521,
+   "uses": 26
   },
   {
    "critCount": 0,
-   "guid": 24354,
-   "hitCount": 14,
-   "name": "Prayer Beads Blessing",
-   "overheal": 0,
-   "total": 10184,
-   "uses": 14
-  },
-  {
-   "critCount": 0,
-   "guid": 9474,
-   "hitCount": 9,
-   "name": "Flash Heal",
-   "overheal": 2246,
-   "total": 4881,
-   "uses": 9
-  },
-  {
-   "critCount": 0,
-   "guid": 1277378,
-   "hitCount": 8,
-   "name": "Divine Grace",
-   "overheal": 0,
-   "total": 14016,
-   "uses": 8
+   "guid": 10965,
+   "hitCount": 150,
+   "name": "Greater Heal (Rank 4)",
+   "overheal": 22473,
+   "total": 353378,
+   "uses": 150
   },
   {
    "critCount": 0,
@@ -345,41 +363,41 @@
   },
   {
    "critCount": 0,
-   "guid": 23455,
-   "hitCount": 8,
-   "name": "Holy Nova",
-   "overheal": 423,
-   "total": 218,
-   "uses": 3
-  },
-  {
-   "critCount": 0,
    "guid": 2050,
    "hitCount": 36,
-   "name": "Lesser Heal",
+   "name": "Lesser Heal (Rank 1)",
    "overheal": 896,
    "total": 2500,
    "uses": 36
-  },
-  {
-   "critCount": 0,
-   "guid": 10963,
-   "hitCount": 22,
-   "name": "Greater Heal",
-   "overheal": 2593,
-   "total": 39138,
-   "uses": 22
   }
  ],
  "3": [
   {
    "critCount": 0,
-   "guid": 9889,
-   "hitCount": 20,
-   "name": "Healing Touch",
-   "overheal": 2859,
-   "total": 49046,
-   "uses": 20
+   "guid": 18562,
+   "hitCount": 123,
+   "name": "Swiftmend",
+   "overheal": 4203,
+   "total": 230016,
+   "uses": 123
+  },
+  {
+   "critCount": 0,
+   "guid": 1238214,
+   "hitCount": 0,
+   "name": "Wild Growth (Rank 2)",
+   "overheal": 45568,
+   "total": 16277,
+   "uses": 12
+  },
+  {
+   "critCount": 0,
+   "guid": 9841,
+   "hitCount": 0,
+   "name": "Rejuvenation (Rank 10)",
+   "overheal": 662696,
+   "total": 1089666,
+   "uses": 906
   },
   {
    "critCount": 0,
@@ -392,39 +410,21 @@
   },
   {
    "critCount": 0,
-   "guid": 1238214,
-   "hitCount": 0,
-   "name": "Wild Growth",
-   "overheal": 45568,
-   "total": 16277,
-   "uses": 12
+   "guid": 9889,
+   "hitCount": 20,
+   "name": "Healing Touch (Rank 10)",
+   "overheal": 2859,
+   "total": 49046,
+   "uses": 20
   },
   {
    "critCount": 0,
    "guid": 9858,
    "hitCount": 251,
-   "name": "Regrowth",
+   "name": "Regrowth (Rank 9)",
    "overheal": 261381,
    "total": 661768,
    "uses": 251
-  },
-  {
-   "critCount": 0,
-   "guid": 18562,
-   "hitCount": 123,
-   "name": "Swiftmend",
-   "overheal": 4203,
-   "total": 230016,
-   "uses": 123
-  },
-  {
-   "critCount": 0,
-   "guid": 9841,
-   "hitCount": 0,
-   "name": "Rejuvenation",
-   "overheal": 662696,
-   "total": 1089666,
-   "uses": 906
   }
  ],
  "5": [
@@ -439,41 +439,50 @@
   },
   {
    "critCount": 0,
-   "guid": 1310927,
-   "hitCount": 186,
-   "name": "Light's Fury",
-   "overheal": 1209,
-   "total": 12158,
-   "uses": 0
-  },
-  {
-   "critCount": 0,
-   "guid": 10310,
-   "hitCount": 4,
-   "name": "Lay on Hands",
-   "overheal": 88,
-   "total": 24151,
-   "uses": 4
-  },
-  {
-   "critCount": 0,
    "guid": 1311015,
    "hitCount": 41,
    "name": "Templar's Bulwark",
    "overheal": 57923,
    "total": 54016,
    "uses": 14
+  },
+  {
+   "critCount": 0,
+   "guid": 10310,
+   "hitCount": 4,
+   "name": "Lay on Hands (Rank 3)",
+   "overheal": 88,
+   "total": 24151,
+   "uses": 4
+  },
+  {
+   "critCount": 0,
+   "guid": 1310927,
+   "hitCount": 186,
+   "name": "Light's Fury",
+   "overheal": 1209,
+   "total": 12158,
+   "uses": 0
   }
  ],
  "6": [
   {
    "critCount": 0,
-   "guid": 9889,
-   "hitCount": 23,
-   "name": "Healing Touch",
-   "overheal": 7630,
-   "total": 45315,
-   "uses": 23
+   "guid": 18562,
+   "hitCount": 55,
+   "name": "Swiftmend",
+   "overheal": 4973,
+   "total": 90167,
+   "uses": 55
+  },
+  {
+   "critCount": 0,
+   "guid": 9841,
+   "hitCount": 0,
+   "name": "Rejuvenation (Rank 10)",
+   "overheal": 274620,
+   "total": 212811,
+   "uses": 296
   },
   {
    "critCount": 0,
@@ -486,39 +495,30 @@
   },
   {
    "critCount": 0,
-   "guid": 9858,
-   "hitCount": 190,
-   "name": "Regrowth",
-   "overheal": 298397,
-   "total": 403261,
-   "uses": 190
-  },
-  {
-   "critCount": 0,
-   "guid": 18562,
-   "hitCount": 55,
-   "name": "Swiftmend",
-   "overheal": 4973,
-   "total": 90167,
-   "uses": 55
+   "guid": 9889,
+   "hitCount": 23,
+   "name": "Healing Touch (Rank 10)",
+   "overheal": 7630,
+   "total": 45315,
+   "uses": 23
   },
   {
    "critCount": 0,
    "guid": 1238215,
    "hitCount": 0,
-   "name": "Wild Growth",
+   "name": "Wild Growth (Rank 3)",
    "overheal": 229672,
    "total": 108887,
    "uses": 55
   },
   {
    "critCount": 0,
-   "guid": 9841,
-   "hitCount": 0,
-   "name": "Rejuvenation",
-   "overheal": 274620,
-   "total": 212811,
-   "uses": 296
+   "guid": 9858,
+   "hitCount": 190,
+   "name": "Regrowth (Rank 9)",
+   "overheal": 298397,
+   "total": 403261,
+   "uses": 190
   },
   {
    "critCount": 0,
@@ -533,27 +533,27 @@
  "7": [
   {
    "critCount": 0,
-   "guid": 10467,
-   "hitCount": 8,
-   "name": "Lesser Healing Wave",
-   "overheal": 0,
-   "total": 6279,
-   "uses": 8
-  },
-  {
-   "critCount": 0,
    "guid": 10623,
    "hitCount": 133,
-   "name": "Chain Heal",
+   "name": "Chain Heal (Rank 3)",
    "overheal": 18962,
    "total": 51062,
    "uses": 52
   },
   {
    "critCount": 0,
+   "guid": 10467,
+   "hitCount": 8,
+   "name": "Lesser Healing Wave (Rank 5)",
+   "overheal": 0,
+   "total": 6279,
+   "uses": 8
+  },
+  {
+   "critCount": 0,
    "guid": 10396,
    "hitCount": 4,
-   "name": "Healing Wave",
+   "name": "Healing Wave (Rank 9)",
    "overheal": 3549,
    "total": 4248,
    "uses": 4
@@ -562,21 +562,30 @@
  "9": [
   {
    "critCount": 0,
+   "guid": 17534,
+   "hitCount": 3,
+   "name": "Healing Potion",
+   "overheal": 0,
+   "total": 5509,
+   "uses": 3
+  },
+  {
+   "critCount": 0,
    "guid": 10929,
    "hitCount": 0,
-   "name": "Renew",
+   "name": "Renew (Rank 9)",
    "overheal": 38145,
    "total": 37244,
    "uses": 51
   },
   {
    "critCount": 0,
-   "guid": 10965,
-   "hitCount": 19,
-   "name": "Greater Heal",
-   "overheal": 10551,
-   "total": 28980,
-   "uses": 19
+   "guid": 6064,
+   "hitCount": 6,
+   "name": "Heal (Rank 4)",
+   "overheal": 1042,
+   "total": 4381,
+   "uses": 6
   },
   {
    "critCount": 0,
@@ -589,18 +598,9 @@
   },
   {
    "critCount": 0,
-   "guid": 17534,
-   "hitCount": 3,
-   "name": "Healing Potion",
-   "overheal": 0,
-   "total": 5509,
-   "uses": 3
-  },
-  {
-   "critCount": 0,
    "guid": 10901,
    "hitCount": 50,
-   "name": "Power Word: Shield",
+   "name": "Power Word: Shield (Rank 10)",
    "overheal": 10517,
    "total": 24162,
    "uses": 41
@@ -616,21 +616,12 @@
   },
   {
    "critCount": 0,
-   "guid": 6064,
-   "hitCount": 6,
-   "name": "Heal",
-   "overheal": 1042,
-   "total": 4381,
-   "uses": 6
-  },
-  {
-   "critCount": 0,
-   "guid": 10917,
-   "hitCount": 1,
-   "name": "Flash Heal",
-   "overheal": 0,
-   "total": 1620,
-   "uses": 1
+   "guid": 10965,
+   "hitCount": 19,
+   "name": "Greater Heal (Rank 4)",
+   "overheal": 10551,
+   "total": 28980,
+   "uses": 19
   },
   {
    "critCount": 0,
@@ -643,9 +634,18 @@
   },
   {
    "critCount": 0,
+   "guid": 10917,
+   "hitCount": 1,
+   "name": "Flash Heal (Rank 7)",
+   "overheal": 0,
+   "total": 1620,
+   "uses": 1
+  },
+  {
+   "critCount": 0,
    "guid": 19280,
    "hitCount": 356,
-   "name": "Devouring Plague",
+   "name": "Devouring Plague (Rank 6)",
    "overheal": 56397,
    "total": 12191,
    "uses": 0

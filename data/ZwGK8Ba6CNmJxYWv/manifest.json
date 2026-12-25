@@ -28,49 +28,137 @@
  "code": "ZwGK8Ba6CNmJxYWv",
  "encounters": [
   {
-   "id": 3483,
-   "name": "Well of Sorrow"
-  },
-  {
-   "id": 3484,
-   "name": "Amethrax"
-  },
-  {
-   "id": 3485,
-   "name": "Ravus and Darlissa"
-  },
-  {
-   "id": 3486,
-   "name": "Elder Tangleclaw"
-  },
-  {
-   "id": 3487,
-   "name": "Del'lynar Songwood"
-  },
-  {
-   "id": 3489,
-   "name": "Khalith the Dreadspinner"
-  },
-  {
-   "id": 3490,
-   "name": "Sonya Darkhallow"
-  },
-  {
+   "best_duration_s": 166,
+   "best_fight_id": 3,
+   "best_hp_left_pct": 0.01,
+   "best_kill": true,
+   "deaths": 0,
+   "has_positioning": false,
+   "has_rankings": true,
    "id": 3491,
-   "name": "Chillhowl"
+   "is_progression": false,
+   "kills": 1,
+   "name": "Chillhowl",
+   "pulls": 1,
+   "wipes": 0
+  },
+  {
+   "best_duration_s": 198,
+   "best_fight_id": 13,
+   "best_hp_left_pct": 0.03,
+   "best_kill": true,
+   "deaths": 0,
+   "has_positioning": false,
+   "has_rankings": true,
+   "id": 3486,
+   "is_progression": false,
+   "kills": 1,
+   "name": "Elder Tangleclaw",
+   "pulls": 1,
+   "wipes": 0
+  },
+  {
+   "best_duration_s": 173,
+   "best_fight_id": 19,
+   "best_hp_left_pct": 0.03,
+   "best_kill": true,
+   "deaths": 0,
+   "has_positioning": false,
+   "has_rankings": true,
+   "id": 3484,
+   "is_progression": false,
+   "kills": 1,
+   "name": "Amethrax",
+   "pulls": 1,
+   "wipes": 0
+  },
+  {
+   "best_duration_s": 222,
+   "best_fight_id": 23,
+   "best_hp_left_pct": 0.03,
+   "best_kill": true,
+   "deaths": 0,
+   "has_positioning": false,
+   "has_rankings": true,
+   "id": 3489,
+   "is_progression": false,
+   "kills": 1,
+   "name": "Khalith the Dreadspinner",
+   "pulls": 1,
+   "wipes": 0
+  },
+  {
+   "best_duration_s": 172,
+   "best_fight_id": 30,
+   "best_hp_left_pct": 0.08,
+   "best_kill": true,
+   "deaths": 0,
+   "has_positioning": false,
+   "has_rankings": true,
+   "id": 3483,
+   "is_progression": false,
+   "kills": 1,
+   "name": "Well of Sorrow",
+   "pulls": 1,
+   "wipes": 0
+  },
+  {
+   "best_duration_s": 226,
+   "best_fight_id": 44,
+   "best_hp_left_pct": 6.61,
+   "best_kill": true,
+   "deaths": 1,
+   "has_positioning": true,
+   "has_rankings": true,
+   "id": 3487,
+   "is_progression": false,
+   "kills": 1,
+   "name": "Del'lynar Songwood",
+   "pulls": 1,
+   "wipes": 0
+  },
+  {
+   "best_duration_s": 222,
+   "best_fight_id": 47,
+   "best_hp_left_pct": 0.05,
+   "best_kill": true,
+   "deaths": 1,
+   "has_positioning": true,
+   "has_rankings": true,
+   "id": 3485,
+   "is_progression": false,
+   "kills": 1,
+   "name": "Ravus and Darlissa",
+   "pulls": 1,
+   "wipes": 0
+  },
+  {
+   "best_duration_s": 392,
+   "best_fight_id": 60,
+   "best_hp_left_pct": 2.66,
+   "best_kill": false,
+   "deaths": 78,
+   "has_positioning": true,
+   "has_rankings": false,
+   "id": 3490,
+   "is_progression": true,
+   "kills": 0,
+   "name": "Sonya Darkhallow",
+   "pulls": 8,
+   "wipes": 8
   }
  ],
- "fetched_at": "2026-12-23T21:42:15+00:00",
+ "fetched_at": "2026-12-25T14:11:23+00:00",
  "guild": null,
  "kills": 7,
- "label": "Rank One - 2026-12-23",
+ "label": "Barrow Deeps - 2026-12-23",
  "owner": "nesh17",
  "rate_limit": {
   "limitPerHour": 3600,
-  "pointsResetIn": 3582,
-  "pointsSpentThisHour": 64.02
+  "pointsResetIn": 3006,
+  "pointsSpentThisHour": 720.16
  },
- "schema_version": 3,
+ "schema_version": 4,
  "site": "forever",
  "source_url": "https://forever.warcraftlogs.com/reports/ZwGK8Ba6CNmJxYWv",
  "start": "2026-12-23T17:56:55+00:00",

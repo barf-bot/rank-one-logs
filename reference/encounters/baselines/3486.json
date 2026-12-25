@@ -1,0 +1,114 @@
+{
+ "abilities": {
+  "Chain Lightning": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 5.6,
+   "ids": [
+    1302131
+   ],
+   "non_tank_dmg_per_min": 9357.4,
+   "non_tank_dmg_per_pull": 14749.3,
+   "non_tank_players_hit_pct": 59.3,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 331.6,
+   "tank_share_pct": 3.4
+  },
+  "Crushing Waters": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 6.96,
+   "ids": [
+    1301177
+   ],
+   "non_tank_dmg_per_min": 3595.2,
+   "non_tank_dmg_per_pull": 5596.3,
+   "non_tank_players_hit_pct": 24.1,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Flame Nova": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 16.97,
+   "ids": [
+    1298920
+   ],
+   "non_tank_dmg_per_min": 7788.8,
+   "non_tank_dmg_per_pull": 12003.3,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 737.6,
+   "tank_share_pct": 8.6
+  },
+  "Hellfire (Rank 3)": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.75,
+   "ids": [
+    11684
+   ],
+   "non_tank_dmg_per_min": 192.2,
+   "non_tank_dmg_per_pull": 299.8,
+   "non_tank_players_hit_pct": 1.9,
+   "pulls_seen": 1,
+   "school": 4,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3486,
+ "encounter_name": "Elder Tangleclaw",
+ "fetched_at": "2026-12-25T14:09:48+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 21431.6,
+ "median_kill_duration_s": 92.8,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 8.6,
+   "kills_seen": 6,
+   "name": "Raging Rumbler"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "tyLgWGPHqJVRDT1A",
+   "deaths": 0,
+   "duration_s": 89.5,
+   "fight": 26
+  },
+  {
+   "code": "QDp6rNCbgBMLVnT1",
+   "deaths": 0,
+   "duration_s": 90.1,
+   "fight": 8
+  },
+  {
+   "code": "mYF9kJWAqCLpfaVx",
+   "deaths": 0,
+   "duration_s": 92.1,
+   "fight": 80
+  },
+  {
+   "code": "rXTP8aVjRWxA6hcK",
+   "deaths": 0,
+   "duration_s": 93.6,
+   "fight": 23
+  },
+  {
+   "code": "CW9PDQRTAMGJpdg7",
+   "deaths": 0,
+   "duration_s": 99.6,
+   "fight": 38
+  },
+  {
+   "code": "RcZbdV6PfrqyaXhL",
+   "deaths": 0,
+   "duration_s": 99.9,
+   "fight": 70
+  }
+ ],
+ "schema_version": 1
+}

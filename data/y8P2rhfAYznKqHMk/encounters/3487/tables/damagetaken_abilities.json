@@ -1,0 +1,949 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_shadow_teleport.jpg",
+    "actor": 129,
+    "actorIcon": "custom-icon-ability_mage_massinvisibility.jpg",
+    "actorName": "Arcane Image",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1295641,
+    "hitCount": 54,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 43,
+      "count": 32,
+      "max": 1267,
+      "min": 973,
+      "total": 37683,
+      "totalReduced": 37640,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 22,
+      "max": 1404,
+      "min": 1204,
+      "total": 29846,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Cascade",
+    "overheal": 6710,
+    "sources": [
+     {
+      "name": "Arcane Image",
+      "total": 67529,
+      "totalReduced": 67486,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 14293,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 12374,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 11326,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 10609,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 8828,
+      "totalReduced": 8785,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 67529,
+    "totalReduced": 67486,
+    "type": 64
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 127,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 96,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 266,
+      "count": 69,
+      "max": 1393,
+      "min": 676,
+      "total": 53528,
+      "totalReduced": 53262,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 44,
+      "count": 1,
+      "max": 1451,
+      "min": 1451,
+      "total": 1451,
+      "totalReduced": 1407,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 76,
+      "count": 7,
+      "max": 903,
+      "min": 635,
+      "total": 5291,
+      "totalReduced": 5215,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 125,
+      "count": 19,
+      "max": 1353,
+      "min": 1001,
+      "total": 21125,
+      "totalReduced": 21000,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 56,
+    "missdetails": [
+     {
+      "count": 13,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 36,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 7,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 124859,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 81395,
+      "totalReduced": 80884,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 50402,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 28277,
+      "totalReduced": 27766,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 2716,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 81395,
+    "totalReduced": 80884,
+    "type": 1,
+    "uses": 152
+   },
+   {
+    "abilityIcon": "spell_mage_arcaneorb.jpg",
+    "actor": 127,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1297881,
+    "hitCount": 96,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1087,
+      "count": 59,
+      "max": 4421,
+      "min": 985,
+      "total": 103420,
+      "totalReduced": 102333,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 153,
+      "count": 37,
+      "max": 4913,
+      "min": 1232,
+      "total": 78218,
+      "totalReduced": 78065,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Orb",
+    "overheal": 15786,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 181638,
+      "totalReduced": 180398,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 21454,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 20397,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 20099,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 19503,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 18907,
+      "totalReduced": 17896,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 181638,
+    "totalReduced": 180398,
+    "type": 64,
+    "uses": 10
+   },
+   {
+    "abilityIcon": "ability_mage_massinvisibility.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1297898,
+    "hitCount": 8,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 5492,
+      "count": 8,
+      "max": 3354,
+      "min": 2665,
+      "total": 23713,
+      "totalReduced": 18221,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Inexorable Advance",
+    "overheal": 1484,
+    "sources": [
+     {
+      "name": "Arcane Image",
+      "total": 17086,
+      "totalReduced": 11594,
+      "type": "NPC"
+     },
+     {
+      "name": "Del'lynar Songwood",
+      "total": 6627,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "ability_mage_massinvisibility.jpg",
+      "actor": 129,
+      "actorIcon": "custom-icon-ability_mage_massinvisibility.jpg",
+      "actorName": "Arcane Image",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1297898,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 5492,
+        "count": 6,
+        "max": 3116,
+        "min": 2665,
+        "total": 17086,
+        "totalReduced": 11594,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Inexorable Advance",
+      "overheal": 1484,
+      "sources": [
+       {
+        "name": "Arcane Image",
+        "total": 17086,
+        "totalReduced": 11594,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 10892,
+        "totalReduced": 5400,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 6194,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 17086,
+      "totalReduced": 11594,
+      "type": 64,
+      "uses": 72
+     },
+     {
+      "abilityIcon": "ability_mage_massinvisibility.jpg",
+      "actor": 127,
+      "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+      "actorName": "Del'lynar Songwood",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1297898,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 3354,
+        "min": 3273,
+        "total": 6627,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Inexorable Advance",
+      "sources": [
+       {
+        "name": "Del'lynar Songwood",
+        "total": 6627,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 3354,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 3273,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 6627,
+      "type": 64,
+      "uses": 8
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 10892,
+      "totalReduced": 5400,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 6194,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 3354,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3273,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 23713,
+    "totalReduced": 18221,
+    "type": 64,
+    "uses": 80
+   },
+   {
+    "abilityIcon": "spell_mage_arcaneorb.jpg",
+    "actor": 127,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1295764,
+    "hitCount": 34,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 116,
+      "count": 34,
+      "max": 1035,
+      "min": 827,
+      "total": 31800,
+      "totalReduced": 31684,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 5,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Orb",
+    "overheal": 453,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 31800,
+      "totalReduced": 31684,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 5111,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 4650,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3773,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3739,
+      "type": "Priest"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 3721,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 31800,
+    "totalReduced": 31684,
+    "type": 64,
+    "uses": 10
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 484,
+      "min": 484,
+      "total": 484,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 121,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 484,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 484,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 484,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_mage_nethertempest.jpg",
+    "actor": 127,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1295659,
+    "hitCount": 16,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 11,
+      "max": 412,
+      "min": 290,
+      "total": 4075,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 455,
+      "min": 440,
+      "total": 2248,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Runic Tempest",
+    "overheal": 819,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 6323,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1211,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 1191,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 905,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 811,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 800,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 6323,
+    "type": 64,
+    "uses": 7
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 752,
+      "min": 650,
+      "total": 2138,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1386,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 752,
+      "type": "Druid"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 26,
+      "actorIcon": "Shaman",
+      "actorName": "Snille Blixt",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 736,
+        "min": 650,
+        "total": 1386,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 1386,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 1386,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1386,
+      "type": 32,
+      "uses": 2
+     },
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 16,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 752,
+        "min": 752,
+        "total": 752,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 752,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 752,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 752,
+      "type": 32,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1386,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 752,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2138,
+    "type": 32,
+    "uses": 3
+   },
+   {
+    "abilityIcon": "ability_mage_netherwindpresence.jpg",
+    "actor": 127,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1297905,
+    "hitCount": 15,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 55,
+      "count": 9,
+      "max": 672,
+      "min": 523,
+      "total": 5371,
+      "totalReduced": 5316,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 3033,
+      "count": 6,
+      "max": 749,
+      "min": 585,
+      "total": 3782,
+      "totalReduced": 749,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Overflowing Mana",
+    "overheal": 2100,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 9153,
+      "totalReduced": 6065,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 7129,
+      "totalReduced": 4041,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 1421,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 603,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 9153,
+    "totalReduced": 6065,
+    "type": 64
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 357387
+ }
+}

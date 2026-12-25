@@ -1,0 +1,231 @@
+{
+ "data": [
+  {
+   "bracket": 0,
+   "bracketData": 60.4,
+   "damageTakenExcludingTanks": 218177,
+   "deaths": 0,
+   "difficulty": 3,
+   "duration": 165969,
+   "encounter": {
+    "id": 3491,
+    "name": "Chillhowl"
+   },
+   "execution": {
+    "best": "~6709",
+    "rank": "~6262",
+    "rankPercent": 16,
+    "totalParses": 7455
+   },
+   "fightID": 3,
+   "kill": 1,
+   "partition": 1,
+   "reportsBlacklistForCharacters": [],
+   "roles": {
+    "dps": {
+     "characters": [
+      {
+       "amount": 409.16677210804,
+       "best": "~5570",
+       "bracket": 0,
+       "bracketData": 61,
+       "class": "Druid",
+       "id": 114918211,
+       "name": "Moon Magic",
+       "rank": "~5570",
+       "rankPercent": 26,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Balance",
+       "totalParses": 7528
+      },
+      {
+       "amount": 478.607450789,
+       "best": "~8139",
+       "bracket": 0,
+       "bracketData": 59,
+       "class": "Hunter",
+       "id": 115136328,
+       "name": "Illinari Moonshadow",
+       "rank": "~8139",
+       "rankPercent": 31,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "BeastMastery",
+       "totalParses": 11797
+      },
+      {
+       "amount": 354.15047388368,
+       "best": "~15154",
+       "bracket": 0,
+       "bracketData": 58,
+       "class": "Paladin",
+       "id": 115484399,
+       "name": "Nyuki One",
+       "rank": "~15154",
+       "rankPercent": 17,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Retribution",
+       "totalParses": 18259
+      },
+      {
+       "amount": 598.9431761353,
+       "best": "~13761",
+       "bracket": 0,
+       "bracketData": 57,
+       "class": "Rogue",
+       "id": 115008272,
+       "name": "Evo Godslayer",
+       "rank": "~13761",
+       "rankPercent": 23,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Subtlety",
+       "totalParses": 17872
+      },
+      {
+       "amount": 425.57947568522,
+       "best": "~4461",
+       "bracket": 0,
+       "bracketData": 62,
+       "class": "Shaman",
+       "id": 113790304,
+       "name": "Ziz Questionable",
+       "rank": "~4461",
+       "rankPercent": 33,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Elemental",
+       "totalParses": 6659
+      },
+      {
+       "amount": 490.88082714242,
+       "best": "~8945",
+       "bracket": 0,
+       "bracketData": 62,
+       "class": "Warrior",
+       "id": 113578518,
+       "name": "Oldy Jr",
+       "rank": "~8945",
+       "rankPercent": 50,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Fury",
+       "totalParses": 17891
+      }
+     ],
+     "name": "Damage Dealers"
+    },
+    "healers": {
+     "characters": [
+      {
+       "amount": 0,
+       "best": "~8420",
+       "bracket": 0,
+       "bracketData": 61,
+       "class": "Druid",
+       "id": 115152735,
+       "name": "Mr Loverlover",
+       "rank": "~10525",
+       "rankPercent": 50,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Restoration",
+       "totalParses": 21051
+      },
+      {
+       "amount": 1.7593647006369,
+       "best": "~4453",
+       "bracket": 0,
+       "bracketData": 61,
+       "class": "Priest",
+       "id": 115010612,
+       "name": "Bauern Milch",
+       "rank": "~9896",
+       "rankPercent": 60,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Holy",
+       "totalParses": 24741
+      }
+     ],
+     "name": "Healers"
+    },
+    "tanks": {
+     "characters": [
+      {
+       "amount": 228.03053582295,
+       "best": "~9937",
+       "bracket": 0,
+       "bracketData": 62,
+       "class": "Druid",
+       "id": 114018954,
+       "name": "Green Ka",
+       "rank": "~9937",
+       "rankPercent": 29,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Guardian",
+       "totalParses": 13996
+      },
+      {
+       "amount": 226.48205387753,
+       "best": "~10952",
+       "bracket": 0,
+       "bracketData": 61,
+       "class": "Warrior",
+       "id": 115152722,
+       "name": "Firedust Asheborn",
+       "rank": "~10952",
+       "rankPercent": 57,
+       "server": {
+        "id": 15001,
+        "name": "PvP",
+        "region": "EU"
+       },
+       "spec": "Protection",
+       "totalParses": 25472
+      }
+     ],
+     "name": "Tanks"
+    }
+   },
+   "size": 10,
+   "speed": {
+    "best": "~6709",
+    "rank": "~6336",
+    "rankPercent": 15,
+    "totalParses": 7455
+   },
+   "zone": 3003
+  }
+ ]
+}

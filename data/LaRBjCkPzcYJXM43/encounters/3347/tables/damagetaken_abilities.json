@@ -1,0 +1,2126 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_arcane_arcane03.jpg",
+    "actor": 53,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1280471,
+    "hitCount": 323,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 2105,
+      "count": 128,
+      "max": 1221,
+      "min": 554,
+      "total": 102754,
+      "totalReduced": 100649,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 27630,
+      "count": 190,
+      "max": 1491,
+      "min": 692,
+      "total": 190240,
+      "totalReduced": 162610,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 128,
+      "count": 5,
+      "max": 951,
+      "min": 814,
+      "total": 4450,
+      "totalReduced": 4322,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 7,
+    "missdetails": [
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Wrath",
+    "overheal": 26074,
+    "sources": [
+     {
+      "name": "Lady Starsong",
+      "total": 297444,
+      "totalReduced": 267581,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "name": "Green Ka",
+      "total": 158049,
+      "totalReduced": 145350,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Iron Mîke",
+      "total": 114363,
+      "totalReduced": 97199,
+      "type": "Paladin"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 12874,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3872,
+      "type": "Priest"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Diggo Joysauce",
+      "total": 2751,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 297444,
+    "totalReduced": 267581,
+    "type": 64,
+    "uses": 334
+   },
+   {
+    "abilityIcon": "spell_nature_wispheal.jpg",
+    "actor": 53,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1335345,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 4,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Weakness",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 64,
+    "uptime": 59031,
+    "uses": 37
+   },
+   {
+    "abilityIcon": "ability_druid_disembowel.jpg",
+    "actor": 52,
+    "actorIcon": "custom-icon-ability_druid_maul.jpg",
+    "actorName": "Baelin Ashleaf",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289140,
+    "hitCount": 23,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 222,
+      "count": 12,
+      "max": 514,
+      "min": 222,
+      "total": 4733,
+      "totalReduced": 4511,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 11,
+      "max": 421,
+      "min": 228,
+      "total": 3585,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 46,
+      "max": 364,
+      "min": 231,
+      "total": 13036,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 12,
+    "missdetails": [
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rake",
+    "overheal": 3768,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 21354,
+      "totalReduced": 21132,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 21354,
+      "totalReduced": 21132,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 46,
+    "tickMissCount": 0,
+    "total": 21354,
+    "totalReduced": 21132,
+    "type": 1,
+    "uptime": 138083,
+    "uses": 35
+   },
+   {
+    "abilityIcon": "ability_druid_ferociousbite.jpg",
+    "actor": 52,
+    "actorIcon": "custom-icon-ability_druid_maul.jpg",
+    "actorName": "Baelin Ashleaf",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289142,
+    "hitCount": 38,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 664,
+      "count": 22,
+      "max": 927,
+      "min": 579,
+      "total": 15980,
+      "totalReduced": 15316,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 16,
+      "max": 814,
+      "min": 460,
+      "total": 10575,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 12,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ferocious Bite",
+    "overheal": 4993,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 26555,
+      "totalReduced": 25891,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 26555,
+      "totalReduced": 25891,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 26555,
+    "totalReduced": 25891,
+    "type": 1,
+    "uses": 50
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 77,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 3435,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 48726,
+      "count": 2232,
+      "max": 3843,
+      "min": 82,
+      "total": 873988,
+      "totalReduced": 825262,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 1717,
+      "count": 77,
+      "max": 4902,
+      "min": 244,
+      "total": 72009,
+      "totalReduced": 70292,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 26446,
+      "count": 1000,
+      "max": 2009,
+      "min": 0,
+      "total": 373651,
+      "totalReduced": 347205,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 7528,
+      "count": 126,
+      "max": 5712,
+      "min": 446,
+      "total": 211433,
+      "totalReduced": 203905,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 1428,
+    "missdetails": [
+     {
+      "count": 406,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 617,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 405,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 2678549,
+    "sources": [
+     {
+      "name": "Elder Sendariel",
+      "total": 490060,
+      "totalReduced": 456957,
+      "type": "Boss"
+     },
+     {
+      "name": "Treant",
+      "total": 449063,
+      "totalReduced": 414960,
+      "type": "NPC"
+     },
+     {
+      "name": "Baelin Ashleaf",
+      "total": 415789,
+      "totalReduced": 405793,
+      "type": "Boss"
+     },
+     {
+      "name": "Mave Whisperwind",
+      "total": 164908,
+      "totalReduced": 160605,
+      "type": "Boss"
+     },
+     {
+      "name": "Treant",
+      "total": 5793,
+      "totalReduced": 2881,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 55,
+      "actorIcon": "custom-icon-spell_holy_blessingofagility.jpg",
+      "actorName": "Elder Sendariel",
+      "actorType": "Boss",
+      "critHitCount": 7,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 340,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 13210,
+        "count": 199,
+        "max": 3215,
+        "min": 662,
+        "total": 274892,
+        "totalReduced": 261682,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 53,
+        "count": 7,
+        "max": 4902,
+        "min": 2256,
+        "total": 19768,
+        "totalReduced": 19715,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 13864,
+        "count": 81,
+        "max": 1385,
+        "min": 367,
+        "total": 90953,
+        "totalReduced": 77089,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 5976,
+        "count": 53,
+        "max": 2319,
+        "min": 1539,
+        "total": 104447,
+        "totalReduced": 98471,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 142,
+      "missdetails": [
+       {
+        "count": 40,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 75,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 27,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 800492,
+      "sources": [
+       {
+        "name": "Elder Sendariel",
+        "total": 490060,
+        "totalReduced": 456957,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Iron Mîke",
+        "total": 235389,
+        "totalReduced": 208877,
+        "type": "Paladin"
+       },
+       {
+        "name": "Green Ka",
+        "total": 200446,
+        "totalReduced": 193855,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 10955,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 10830,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Fat Alberto",
+        "total": 9702,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 490060,
+      "totalReduced": 456957,
+      "type": 1,
+      "uses": 482
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 103,
+      "actorIcon": "custom-icon-spell_holy_blessingofagility.jpg",
+      "actorName": "Treant",
+      "actorType": "NPC",
+      "critHitCount": 59,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 2519,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 27047,
+        "count": 1815,
+        "max": 619,
+        "min": 82,
+        "total": 389264,
+        "totalReduced": 362217,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 1664,
+        "count": 59,
+        "max": 1277,
+        "min": 244,
+        "total": 31776,
+        "totalReduced": 30112,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 5392,
+        "count": 645,
+        "max": 320,
+        "min": 0,
+        "total": 28023,
+        "totalReduced": 22631,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 998,
+      "missdetails": [
+       {
+        "count": 297,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 422,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 279,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 867075,
+      "sources": [
+       {
+        "name": "Treant",
+        "total": 449063,
+        "totalReduced": 414960,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Iron Mîke",
+        "total": 152652,
+        "totalReduced": 132873,
+        "type": "Paladin"
+       },
+       {
+        "name": "Green Ka",
+        "total": 95152,
+        "totalReduced": 91119,
+        "type": "Druid"
+       },
+       {
+        "name": "Mugisan Xii",
+        "total": 31746,
+        "totalReduced": 28663,
+        "type": "Mage"
+       },
+       {
+        "icon": "Druid-Balance",
+        "name": "Barf Yznarf",
+        "total": 31199,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 25528,
+        "totalReduced": 23684,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 449063,
+      "totalReduced": 414960,
+      "type": 1,
+      "uses": 3529
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 52,
+      "actorIcon": "custom-icon-ability_druid_maul.jpg",
+      "actorName": "Baelin Ashleaf",
+      "actorType": "Boss",
+      "critHitCount": 5,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 409,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 3347,
+        "count": 148,
+        "max": 3843,
+        "min": 381,
+        "total": 150457,
+        "totalReduced": 147110,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 2611,
+        "min": 1112,
+        "total": 7921,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 5097,
+        "count": 207,
+        "max": 2009,
+        "min": 180,
+        "total": 189985,
+        "totalReduced": 184888,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 1552,
+        "count": 49,
+        "max": 5712,
+        "min": 446,
+        "total": 67426,
+        "totalReduced": 65874,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 172,
+      "missdetails": [
+       {
+        "count": 43,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 70,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 59,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 761831,
+      "sources": [
+       {
+        "name": "Baelin Ashleaf",
+        "total": 415789,
+        "totalReduced": 405793,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 384762,
+        "totalReduced": 374766,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 9555,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Feral",
+        "name": "Erzdruide Ranni",
+        "total": 5890,
+        "type": "Druid"
+       },
+       {
+        "name": "Ziz Questionable",
+        "total": 3139,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 3052,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 415789,
+      "totalReduced": 405793,
+      "type": 1,
+      "uses": 581
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 54,
+      "actorIcon": "custom-icon-inv_ability_holyfire_missile.jpg",
+      "actorName": "Mave Whisperwind",
+      "actorType": "Boss",
+      "critHitCount": 6,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 144,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 2210,
+        "count": 48,
+        "max": 1231,
+        "min": 530,
+        "total": 49336,
+        "totalReduced": 47126,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 2358,
+        "min": 1854,
+        "total": 12544,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 2093,
+        "count": 66,
+        "max": 1124,
+        "min": 343,
+        "total": 63468,
+        "totalReduced": 61375,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 24,
+        "max": 2913,
+        "min": 1261,
+        "total": 39560,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 103,
+      "missdetails": [
+       {
+        "count": 23,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 43,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 37,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 234227,
+      "sources": [
+       {
+        "name": "Mave Whisperwind",
+        "total": 164908,
+        "totalReduced": 160605,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Arnok Uruk",
+        "total": 160999,
+        "totalReduced": 156696,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 2913,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 996,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 164908,
+      "totalReduced": 160605,
+      "type": 1,
+      "uses": 247
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 102,
+      "actorIcon": "NPC",
+      "actorName": "Treant",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 19,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 2912,
+        "count": 19,
+        "max": 397,
+        "min": 151,
+        "total": 5793,
+        "totalReduced": 2881,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 10,
+      "missdetails": [
+       {
+        "count": 3,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 4,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 3,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 4179,
+      "sources": [
+       {
+        "name": "Treant",
+        "total": 5793,
+        "totalReduced": 2881,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Ziz Questionable",
+        "total": 1353,
+        "totalReduced": 305,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 1296,
+        "totalReduced": 693,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Zazza Jr",
+        "total": 1011,
+        "totalReduced": 340,
+        "type": "Priest"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 725,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 397,
+        "totalReduced": 0,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 5793,
+      "totalReduced": 2881,
+      "type": 1,
+      "uses": 20
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 53,
+      "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+      "actorName": "Lady Starsong",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 1600,
+        "min": 1260,
+        "total": 4246,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1222,
+        "min": 1222,
+        "total": 1222,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 3,
+      "missdetails": [
+       {
+        "count": 3,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 10745,
+      "sources": [
+       {
+        "name": "Lady Starsong",
+        "total": 5468,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Green Ka",
+        "total": 4246,
+        "type": "Druid"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Iron Mîke",
+        "total": 1222,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 5468,
+      "type": 1,
+      "uses": 7
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 398402,
+      "totalReduced": 388406,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Iron Mîke",
+      "total": 391296,
+      "totalReduced": 345005,
+      "type": "Paladin"
+     },
+     {
+      "name": "Green Ka",
+      "total": 301996,
+      "totalReduced": 291372,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 168708,
+      "totalReduced": 163910,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 47334,
+      "totalReduced": 44887,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1531081,
+    "totalReduced": 1446664,
+    "type": 1,
+    "uses": 4866
+   },
+   {
+    "abilityIcon": "spell_nature_cyclone.jpg",
+    "actor": 55,
+    "actorIcon": "custom-icon-spell_holy_blessingofagility.jpg",
+    "actorName": "Elder Sendariel",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289130,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 16715,
+      "count": 449,
+      "max": 1606,
+      "min": 361,
+      "total": 451223,
+      "totalReduced": 434508,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 29,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Immune"
+     },
+     {
+      "count": 23,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hurricane",
+    "overheal": 6421,
+    "sources": [
+     {
+      "name": "Elder Sendariel",
+      "total": 451223,
+      "totalReduced": 434508,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Feral",
+      "name": "Erzdruide Ranni",
+      "total": 37457,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 35943,
+      "totalReduced": 34756,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Fat Alberto",
+      "total": 32774,
+      "totalReduced": 31877,
+      "type": "Shaman"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 30614,
+      "totalReduced": 28481,
+      "type": "Mage"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 29280,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 449,
+    "tickMissCount": 0,
+    "total": 451223,
+    "totalReduced": 434508,
+    "type": 8,
+    "uptime": 301505,
+    "uses": 20
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 530,
+      "min": 385,
+      "total": 1349,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 824,
+      "min": 693,
+      "total": 1517,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 150,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 2042,
+      "type": "Rogue"
+     },
+     {
+      "name": "Green Ka",
+      "total": 824,
+      "type": "Druid"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 3,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 530,
+        "min": 385,
+        "total": 1349,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 693,
+        "min": 693,
+        "total": 693,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 150,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 2042,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 2042,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 2042,
+      "type": 4,
+      "uses": 4
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 20,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 824,
+        "min": 824,
+        "total": 824,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "name": "Green Ka",
+        "total": 824,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Green Ka",
+        "total": 824,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 824,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 2042,
+      "type": "Rogue"
+     },
+     {
+      "name": "Green Ka",
+      "total": 824,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2866,
+    "type": 4,
+    "uses": 5
+   },
+   {
+    "abilityIcon": "spell_arcane_invocation.jpg",
+    "actor": 53,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1280472,
+    "hitCount": 39,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 79,
+      "count": 39,
+      "max": 4813,
+      "min": 3059,
+      "total": 139834,
+      "totalReduced": 139755,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Starsurge",
+    "overheal": 4956,
+    "sources": [
+     {
+      "name": "Lady Starsong",
+      "total": 139834,
+      "totalReduced": 139755,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "name": "Green Ka",
+      "total": 72615,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Iron Mîke",
+      "total": 54514,
+      "totalReduced": 54435,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Nylaki Moonlight",
+      "total": 4813,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 4237,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Diggo Joysauce",
+      "total": 3655,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 139834,
+    "totalReduced": 139755,
+    "type": 64,
+    "uses": 39
+   },
+   {
+    "abilityIcon": "spell_nature_insectswarm.jpg",
+    "actor": 53,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289133,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 4897,
+      "count": 128,
+      "max": 1586,
+      "min": 415,
+      "total": 142740,
+      "totalReduced": 137843,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 8,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 7,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mass Insect Swarm",
+    "overheal": 3101,
+    "sources": [
+     {
+      "name": "Lady Starsong",
+      "total": 142740,
+      "totalReduced": 137843,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "name": "Green Ka",
+      "total": 22749,
+      "totalReduced": 22483,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Iron Mîke",
+      "total": 13782,
+      "totalReduced": 11510,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 9642,
+      "type": "Paladin"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 8665,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 8488,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 128,
+    "tickMissCount": 0,
+    "total": 142740,
+    "totalReduced": 137843,
+    "type": 8,
+    "uptime": 101848,
+    "uses": 17
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 9,
+    "actorIcon": "Shaman",
+    "actorName": "Fat Alberto",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 875,
+      "min": 875,
+      "total": 875,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Fat Alberto",
+      "total": 875,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Fat Alberto",
+      "total": 875,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 875,
+    "type": 32,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_ability_holyfire_missile.jpg",
+    "actor": 54,
+    "actorIcon": "custom-icon-inv_ability_holyfire_missile.jpg",
+    "actorName": "Mave Whisperwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1280669,
+    "hitCount": 150,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 646,
+      "count": 96,
+      "max": 1138,
+      "min": 345,
+      "total": 81867,
+      "totalReduced": 81221,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 4445,
+      "count": 54,
+      "max": 1081,
+      "min": 751,
+      "total": 52888,
+      "totalReduced": 48443,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Sunfire",
+    "overheal": 30548,
+    "sources": [
+     {
+      "name": "Mave Whisperwind",
+      "total": 134755,
+      "totalReduced": 129664,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 130776,
+      "totalReduced": 125685,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 1864,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 1138,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 977,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 134755,
+    "totalReduced": 129664,
+    "type": 4,
+    "uses": 151
+   },
+   {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "actor": 52,
+    "actorIcon": "custom-icon-ability_druid_maul.jpg",
+    "actorName": "Baelin Ashleaf",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289141,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1266,
+      "count": 108,
+      "max": 1007,
+      "min": 149,
+      "total": 48545,
+      "totalReduced": 47279,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rip",
+    "overheal": 6628,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 48545,
+      "totalReduced": 47279,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 48545,
+      "totalReduced": 47279,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 108,
+    "tickMissCount": 0,
+    "total": 48545,
+    "totalReduced": 47279,
+    "type": 1,
+    "uptime": 328661,
+    "uses": 17
+   },
+   {
+    "abilityIcon": "ability_druid_maul.jpg",
+    "actor": 52,
+    "actorIcon": "custom-icon-ability_druid_maul.jpg",
+    "actorName": "Baelin Ashleaf",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289144,
+    "hitCount": 46,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 24,
+      "max": 7188,
+      "min": 1255,
+      "total": 91312,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 22,
+      "max": 3813,
+      "min": 1273,
+      "total": 71491,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 15,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Maul",
+    "overheal": 312727,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 162803,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 137687,
+      "type": "Warrior"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 7188,
+      "type": "Mage"
+     },
+     {
+      "icon": "Druid-Feral",
+      "name": "Erzdruide Ranni",
+      "total": 6766,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 6067,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Iron Mîke",
+      "total": 5095,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 162803,
+    "type": 1,
+    "uses": 61
+   },
+   {
+    "abilityIcon": "spell_nature_moonglow.jpg",
+    "actor": 7,
+    "actorIcon": "Paladin",
+    "actorName": "Arthas Lichtschwur",
+    "actorType": "Paladin",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289131,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Astral Weakness",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 72,
+    "uptime": 8415,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_nature_regeneration_02.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289126,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 13,
+    "missdetails": [
+     {
+      "count": 13,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Emerald Weakness",
+    "sources": [],
+    "subentries": [
+     {
+      "abilityIcon": "spell_nature_regeneration_02.jpg",
+      "actor": 2,
+      "actorIcon": "Paladin",
+      "actorName": "Nyuki One",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1289126,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 4,
+      "missdetails": [
+       {
+        "count": 4,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Emerald Weakness",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 8,
+      "uptime": 55563,
+      "uses": 8
+     },
+     {
+      "abilityIcon": "spell_nature_regeneration_02.jpg",
+      "actor": 7,
+      "actorIcon": "Paladin",
+      "actorName": "Arthas Lichtschwur",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1289126,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 9,
+      "missdetails": [
+       {
+        "count": 9,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Emerald Weakness",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 8,
+      "uptime": 14076,
+      "uses": 11
+     }
+    ],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 8,
+    "uptime": 56368,
+    "uses": 19
+   },
+   {
+    "abilityIcon": "spell_fire_incinerate.jpg",
+    "actor": 1,
+    "actorIcon": "Warlock",
+    "actorName": "Diggo Joysauce",
+    "actorType": "Warlock",
+    "critHitCount": 0,
+    "critTickCount": 16,
+    "guid": 11684,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1173,
+      "count": 102,
+      "max": 256,
+      "min": 221,
+      "total": 23260,
+      "totalReduced": 22087,
+      "type": "Tick"
+     },
+     {
+      "absorbOrOverheal": 252,
+      "count": 16,
+      "max": 383,
+      "min": 332,
+      "total": 5474,
+      "totalReduced": 5222,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hellfire (Rank 3)",
+    "sources": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Diggo Joysauce",
+      "total": 28734,
+      "totalReduced": 27309,
+      "type": "Warlock"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Diggo Joysauce",
+      "total": 28734,
+      "totalReduced": 27309,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 118,
+    "tickMissCount": 0,
+    "total": 28734,
+    "totalReduced": 27309,
+    "type": 4,
+    "uptime": 124763,
+    "uses": 15
+   },
+   {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "actor": 53,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1280468,
+    "hitCount": 63,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 3004,
+      "count": 62,
+      "max": 2250,
+      "min": 1443,
+      "total": 108588,
+      "totalReduced": 105584,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 54,
+      "count": 1,
+      "max": 1357,
+      "min": 1357,
+      "total": 1357,
+      "totalReduced": 1303,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 2936,
+      "count": 32,
+      "max": 1867,
+      "min": 1289,
+      "total": 50083,
+      "totalReduced": 47147,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Moonfire",
+    "overheal": 5406,
+    "sources": [
+     {
+      "name": "Lady Starsong",
+      "total": 160028,
+      "totalReduced": 154034,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "name": "Green Ka",
+      "total": 79516,
+      "totalReduced": 77293,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Iron Mîke",
+      "total": 65616,
+      "totalReduced": 61845,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 5352,
+      "type": "Hunter"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 4133,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 3161,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 32,
+    "tickMissCount": 0,
+    "total": 160028,
+    "totalReduced": 154034,
+    "type": 64,
+    "uptime": 176421,
+    "uses": 63
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 1055134
+ }
+}

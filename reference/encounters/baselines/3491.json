@@ -1,0 +1,137 @@
+{
+ "abilities": {
+  "Blizzard": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 31.1,
+   "ids": [
+    1311628
+   ],
+   "non_tank_dmg_per_min": 14321.1,
+   "non_tank_dmg_per_pull": 18771.2,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 1712.5,
+   "tank_share_pct": 10.7
+  },
+  "Furious Smash": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.39,
+   "ids": [
+    1304936
+   ],
+   "non_tank_dmg_per_min": 3171.4,
+   "non_tank_dmg_per_pull": 4181.7,
+   "non_tank_players_hit_pct": 18.5,
+   "pulls_seen": 4,
+   "school": 16,
+   "tank_dmg_per_min": 322.2,
+   "tank_share_pct": 9.2
+  },
+  "Rime Slam": {
+   "classification": "tank_only",
+   "hits_per_min": 5.19,
+   "ids": [
+    1302623
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 11795.2,
+   "tank_share_pct": 100.0
+  },
+  "Snowdrift": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.74,
+   "ids": [
+    1305338
+   ],
+   "non_tank_dmg_per_min": 3620.1,
+   "non_tank_dmg_per_pull": 4620.5,
+   "non_tank_players_hit_pct": 22.2,
+   "pulls_seen": 5,
+   "school": 16,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Snowlder Toss": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.06,
+   "ids": [
+    1302846
+   ],
+   "non_tank_dmg_per_min": 3741.1,
+   "non_tank_dmg_per_pull": 4713.3,
+   "non_tank_players_hit_pct": 13.0,
+   "pulls_seen": 4,
+   "school": 16,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Stalagmite Upheaval": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 7.68,
+   "ids": [
+    1302989,
+    1305105
+   ],
+   "non_tank_dmg_per_min": 17520.8,
+   "non_tank_dmg_per_pull": 23066.5,
+   "non_tank_players_hit_pct": 83.3,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 1667.0,
+   "tank_share_pct": 8.8
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3491,
+ "encounter_name": "Chillhowl",
+ "fetched_at": "2026-12-25T14:10:02+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 44107.8,
+ "median_kill_duration_s": 80.1,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "8BTXzZ9JmyHMLvRW",
+   "deaths": 0,
+   "duration_s": 69.3,
+   "fight": 9
+  },
+  {
+   "code": "dbtWw7gj1Aq4ycBm",
+   "deaths": 0,
+   "duration_s": 78.4,
+   "fight": 6
+  },
+  {
+   "code": "NJMvmfcRKPgDTrjn",
+   "deaths": 0,
+   "duration_s": 78.9,
+   "fight": 3
+  },
+  {
+   "code": "z1kgwfHpFr6c4mqa",
+   "deaths": 0,
+   "duration_s": 81.3,
+   "fight": 10
+  },
+  {
+   "code": "1gAVDxhMmWXYZ2By",
+   "deaths": 0,
+   "duration_s": 83.3,
+   "fight": 5
+  },
+  {
+   "code": "mM46qGBAPZYwRzVd",
+   "deaths": 0,
+   "duration_s": 83.5,
+   "fight": 6
+  }
+ ],
+ "schema_version": 1
+}

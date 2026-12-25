@@ -1,0 +1,573 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_nature_chainlightning.jpg",
+    "actor": 42,
+    "actorIcon": "custom-icon-spell_nature_chainlightning.jpg",
+    "actorName": "Elder Tangleclaw",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1302131,
+    "hitCount": 30,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 2026,
+      "count": 20,
+      "max": 1785,
+      "min": 1320,
+      "total": 32856,
+      "totalReduced": 30830,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 1013,
+      "count": 10,
+      "max": 2176,
+      "min": 1901,
+      "total": 19933,
+      "totalReduced": 18920,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Chain Lightning",
+    "overheal": 5769,
+    "sources": [
+     {
+      "name": "Elder Tangleclaw",
+      "total": 52789,
+      "totalReduced": 49750,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 8386,
+      "totalReduced": 7373,
+      "type": "Priest"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 8109,
+      "totalReduced": 7096,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 6788,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 6470,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 5529,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 52789,
+    "totalReduced": 49750,
+    "type": 8,
+    "uses": 14
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 5,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 224,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 171,
+      "max": 1128,
+      "min": 45,
+      "total": 39548,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 1971,
+      "min": 421,
+      "total": 5389,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 44,
+      "max": 1068,
+      "min": 682,
+      "total": 33389,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 1468,
+      "min": 1199,
+      "total": 5393,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 75,
+    "missdetails": [
+     {
+      "count": 18,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 49,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 146638,
+    "sources": [
+     {
+      "name": "Elder Tangleclaw",
+      "total": 64136,
+      "type": "Boss"
+     },
+     {
+      "name": "Raging Rumbler",
+      "total": 19583,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 42,
+      "actorIcon": "custom-icon-spell_nature_chainlightning.jpg",
+      "actorName": "Elder Tangleclaw",
+      "actorType": "Boss",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 75,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 25,
+        "max": 1128,
+        "min": 366,
+        "total": 21427,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 1971,
+        "min": 1956,
+        "total": 3927,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 44,
+        "max": 1068,
+        "min": 682,
+        "total": 33389,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 1468,
+        "min": 1199,
+        "total": 5393,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 29,
+      "missdetails": [
+       {
+        "count": 6,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 15,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 8,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 117922,
+      "sources": [
+       {
+        "name": "Elder Tangleclaw",
+        "total": 64136,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 60312,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 3824,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 64136,
+      "type": 1,
+      "uses": 104
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 47,
+      "actorIcon": "NPC",
+      "actorName": "Raging Rumbler",
+      "actorType": "NPC",
+      "critHitCount": 3,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 149,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 146,
+        "max": 309,
+        "min": 45,
+        "total": 18121,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 527,
+        "min": 421,
+        "total": 1462,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 46,
+      "missdetails": [
+       {
+        "count": 12,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 34,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 28716,
+      "sources": [
+       {
+        "name": "Raging Rumbler",
+        "total": 19583,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 11073,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 3598,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 2770,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 1041,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 792,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 19583,
+      "type": 1,
+      "uses": 195
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 63082,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 14897,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 3598,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 1041,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 792,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 83719,
+    "type": 1,
+    "uses": 299
+   },
+   {
+    "abilityIcon": "spell_shaman_improvedfirenova.jpg",
+    "actor": 43,
+    "actorIcon": "custom-icon-spell_shaman_improvedfirenova.jpg",
+    "actorName": "Fire Totem",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1298920,
+    "hitCount": 66,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 45,
+      "max": 663,
+      "min": 367,
+      "total": 22813,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 498,
+      "count": 21,
+      "max": 853,
+      "min": 405,
+      "total": 12506,
+      "totalReduced": 12008,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 4,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Flame Nova",
+    "overheal": 3873,
+    "sources": [
+     {
+      "name": "Fire Totem",
+      "total": 35319,
+      "totalReduced": 34821,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 4063,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 3860,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3772,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3702,
+      "totalReduced": 3204,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 3697,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 35319,
+    "totalReduced": 34821,
+    "type": 4
+   },
+   {
+    "abilityIcon": "inv_elemental_primal_water.jpg",
+    "actor": 46,
+    "actorIcon": "NPC",
+    "actorName": "Water Totem",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1301177,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 515,
+      "count": 19,
+      "max": 566,
+      "min": 185,
+      "total": 7580,
+      "totalReduced": 7065,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Crushing Waters",
+    "overheal": 2358,
+    "sources": [
+     {
+      "name": "Water Totem",
+      "total": 7580,
+      "totalReduced": 7065,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 2060,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 2060,
+      "totalReduced": 1545,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 1762,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 1698,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 19,
+    "tickMissCount": 0,
+    "total": 7580,
+    "totalReduced": 7065,
+    "type": 16,
+    "uptime": 32872
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 197942
+ }
+}

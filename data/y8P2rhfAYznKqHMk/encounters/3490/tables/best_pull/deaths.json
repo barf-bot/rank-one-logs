@@ -1,0 +1,1543 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1305053,
+       "icon": "spell_holy_circleofrenewal_shadow.jpg",
+       "name": "Shadow Barrage",
+       "total": 3482,
+       "type": 32
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 2257,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Sonya Darkhallow",
+       "total": 5739,
+       "type": "Boss"
+      }
+     ],
+     "total": 5739
+    },
+    "deathWindow": 14997,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+       "guid": 1293002,
+       "name": "Deepening Shadows",
+       "type": 32
+      },
+      "amount": 74,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 67,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15183795,
+      "type": "damage",
+      "unmitigatedAmount": 141
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+       "guid": 1293002,
+       "name": "Deepening Shadows",
+       "type": 32
+      },
+      "amount": 139,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15182792,
+      "type": "damage",
+      "unmitigatedAmount": 139
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+       "guid": 1293002,
+       "name": "Deepening Shadows",
+       "type": 32
+      },
+      "amount": 139,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15181800,
+      "type": "damage",
+      "unmitigatedAmount": 139
+     }
+    ],
+    "fight": 99,
+    "guid": 713860,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 17,
+    "killingBlow": {
+     "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+     "guid": 1293002,
+     "name": "Deepening Shadows",
+     "type": 32
+    },
+    "name": "Hailey Lujan",
+    "overkill": 67,
+    "timestamp": 15183796,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1305053,
+       "icon": "spell_holy_circleofrenewal_shadow.jpg",
+       "name": "Shadow Barrage",
+       "total": 7045,
+       "type": 32
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 1700,
+       "type": 32
+      },
+      {
+       "guid": 1305343,
+       "icon": "ability_rogue_envelopingshadows.jpg",
+       "name": "Shadow Pool",
+       "total": 1545,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Sonya Darkhallow",
+       "total": 10290,
+       "type": "Boss"
+      }
+     ],
+     "total": 10290
+    },
+    "deathWindow": 11712,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_holy_circleofrenewal_shadow.jpg",
+       "guid": 1305053,
+       "name": "Shadow Barrage",
+       "type": 32
+      },
+      "amount": 1315,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 2240,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 15265540,
+      "type": "damage",
+      "unmitigatedAmount": 3555
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+       "guid": 1293002,
+       "name": "Deepening Shadows",
+       "type": 32
+      },
+      "amount": 143,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15264834,
+      "type": "damage",
+      "unmitigatedAmount": 143
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+       "guid": 1293002,
+       "name": "Deepening Shadows",
+       "type": 32
+      },
+      "amount": 140,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15263819,
+      "type": "damage",
+      "unmitigatedAmount": 140
+     }
+    ],
+    "fight": 99,
+    "guid": 1449916,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1348,
+       "type": 2
+      },
+      {
+       "guid": 4042,
+       "icon": "temp.jpg",
+       "name": "Healing Potion",
+       "total": 977,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1305053,
+       "icon": "spell_holy_circleofrenewal_shadow.jpg",
+       "name": "Shadow Barrage",
+       "total": 1204,
+       "type": 32
+      },
+      {
+       "guid": 1305343,
+       "icon": "ability_rogue_envelopingshadows.jpg",
+       "name": "Shadow Pool",
+       "total": 697,
+       "type": 32
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 424,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1348,
+       "type": "Priest"
+      },
+      {
+       "name": "Snille Blixt",
+       "total": 977,
+       "type": "Shaman"
+      }
+     ],
+     "total": 2325
+    },
+    "icon": "Shaman-Enhancement",
+    "id": 26,
+    "killingBlow": {
+     "abilityIcon": "spell_holy_circleofrenewal_shadow.jpg",
+     "guid": 1305053,
+     "name": "Shadow Barrage",
+     "type": 32
+    },
+    "name": "Snille Blixt",
+    "overkill": 2240,
+    "timestamp": 15265573,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 99,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 15,
+    "name": "Bauern Milch",
+    "overkill": 0,
+    "timestamp": 15282644,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1310753,
+       "icon": "inv_pet_wardenowl.jpg",
+       "name": "Mark of the Raven",
+       "total": 5748,
+       "type": 64
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 3114,
+       "type": 32
+      },
+      {
+       "guid": 1292604,
+       "icon": "inv_nullstone_shadow.jpg",
+       "name": "Shadow Sphere",
+       "total": 596,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 307,
+     "sources": [
+      {
+       "name": "Guardian Effigy",
+       "total": 5748,
+       "type": "NPC"
+      },
+      {
+       "name": "Sonya Darkhallow",
+       "total": 3114,
+       "type": "Boss"
+      },
+      {
+       "name": "Spirit of Vengeance",
+       "total": 596,
+       "type": "NPC"
+      }
+     ],
+     "total": 9458
+    },
+    "deathWindow": 37874,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_pet_wardenowl.jpg",
+       "guid": 1310753,
+       "name": "Mark of the Raven",
+       "type": 64
+      },
+      "amount": 1319,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 540,
+      "sourceID": 136,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15293697,
+      "type": "damage",
+      "unmitigatedAmount": 1690
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 596,
+      "fight": 99,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 307,
+      "resisted": 361,
+      "sourceID": 139,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 15293121,
+      "type": "damage",
+      "unmitigatedAmount": 903
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_pet_wardenowl.jpg",
+       "guid": 1310753,
+       "name": "Mark of the Raven",
+       "type": 64
+      },
+      "amount": 1936,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 136,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15292690,
+      "type": "damage",
+      "unmitigatedAmount": 1760
+     }
+    ],
+    "fight": 99,
+    "guid": 3119133,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 2534,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 2198,
+       "type": 32
+      },
+      {
+       "guid": 1292604,
+       "icon": "inv_nullstone_shadow.jpg",
+       "name": "Shadow Sphere",
+       "total": 336,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2534,
+       "type": "Druid"
+      }
+     ],
+     "total": 2534
+    },
+    "icon": "Warrior-Fury",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "inv_pet_wardenowl.jpg",
+     "guid": 1310753,
+     "name": "Mark of the Raven",
+     "type": 64
+    },
+    "name": "Oldy Jr",
+    "overkill": 540,
+    "timestamp": 15293697,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 8835,
+       "type": 1
+      },
+      {
+       "guid": 1292387,
+       "icon": "ability_rogue_shadowstrike.jpg",
+       "name": "Shadow Strike",
+       "total": 5634,
+       "type": 32
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 3129,
+       "type": 32
+      },
+      {
+       "guid": 1292753,
+       "icon": "ability_monk_roundhousekick.jpg",
+       "name": "Forceful Kick",
+       "total": 482,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 9431,
+     "sources": [
+      {
+       "name": "Sonya Darkhallow",
+       "total": 18080,
+       "type": "Boss"
+      }
+     ],
+     "total": 18080
+    },
+    "deathWindow": 43940,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_rogue_shadowstrike.jpg",
+       "guid": 1292387,
+       "name": "Shadow Strike",
+       "type": 32
+      },
+      "amount": 358,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 829,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "tick": true,
+      "timestamp": 15297768,
+      "type": "damage",
+      "unmitigatedAmount": 1187
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_rogue_shadowstrike.jpg",
+       "guid": 1292387,
+       "name": "Shadow Strike",
+       "type": 32
+      },
+      "amount": 1231,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "tick": true,
+      "timestamp": 15295750,
+      "type": "damage",
+      "unmitigatedAmount": 1231
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_rogue_shadowstrike.jpg",
+       "guid": 1292387,
+       "name": "Shadow Strike",
+       "type": 32
+      },
+      "amount": 1187,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "tick": true,
+      "timestamp": 15293748,
+      "type": "damage",
+      "unmitigatedAmount": 1187
+     }
+    ],
+    "fight": 99,
+    "guid": 1445977,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 3483,
+       "type": 8
+      },
+      {
+       "guid": 18562,
+       "icon": "inv_relics_idolofrejuvenation.jpg",
+       "name": "Swiftmend",
+       "total": 2012,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1176,
+       "type": 8
+      },
+      {
+       "guid": 20007,
+       "icon": "spell_holy_blessingofstrength.jpg",
+       "name": "Holy Strength",
+       "total": 109,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4138,
+       "type": 1
+      },
+      {
+       "guid": 1292387,
+       "icon": "ability_rogue_shadowstrike.jpg",
+       "name": "Shadow Strike",
+       "total": 1451,
+       "type": 32
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 1191,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 6671,
+       "type": "Druid"
+      },
+      {
+       "name": "Green Ka",
+       "total": 109,
+       "type": "Druid"
+      }
+     ],
+     "total": 6780
+    },
+    "icon": "Druid-Guardian",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "ability_rogue_shadowstrike.jpg",
+     "guid": 1292387,
+     "name": "Shadow Strike",
+     "type": 32
+    },
+    "name": "Green Ka",
+    "overkill": 829,
+    "timestamp": 15297769,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": -32,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 11357,
+       "totalReduced": 8200,
+       "type": 32
+      },
+      {
+       "guid": 1292604,
+       "icon": "inv_nullstone_shadow.jpg",
+       "name": "Shadow Sphere",
+       "total": 9799,
+       "totalReduced": 7988,
+       "type": 32
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 8707,
+       "totalReduced": 6186,
+       "type": 1
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 2499,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 729,
+     "damageAbilities": [],
+     "overheal": 30166,
+     "sources": [
+      {
+       "name": "Avatar of Vengeance",
+       "total": 11357,
+       "totalReduced": 8200,
+       "type": "NPC"
+      },
+      {
+       "name": "Sonya Darkhallow",
+       "total": 11206,
+       "totalReduced": 8685,
+       "type": "Boss"
+      },
+      {
+       "name": "Spirit of Vengeance",
+       "total": 7436,
+       "totalReduced": 5697,
+       "type": "NPC"
+      },
+      {
+       "name": "Spirit of Vengeance",
+       "total": 2363,
+       "totalReduced": 2291,
+       "type": "NPC"
+      }
+     ],
+     "total": 32362,
+     "totalReduced": 24873
+    },
+    "deathWindow": 50580,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1271,
+      "fight": 99,
+      "hitType": 15,
+      "isAoE": false,
+      "mitigated": 2174,
+      "overkill": 1127,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "timestamp": 15306403,
+      "type": "damage",
+      "unmitigatedAmount": 4572
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 585,
+      "fight": 99,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 298,
+      "resisted": 177,
+      "sourceID": 139,
+      "sourceInstance": 3,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "timestamp": 15305691,
+      "type": "damage",
+      "unmitigatedAmount": 883
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": -32,
+       "name": "Melee",
+       "type": 32
+      },
+      "amount": 948,
+      "blocked": 69,
+      "fight": 99,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 859,
+      "resisted": 527,
+      "sourceID": 138,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "timestamp": 15305607,
+      "type": "damage",
+      "unmitigatedAmount": 1807
+     }
+    ],
+    "fight": 99,
+    "guid": 2348326,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 7528,
+       "type": 8
+      },
+      {
+       "guid": 1311015,
+       "icon": "ability_paladin_shieldofthetemplar.jpg",
+       "name": "Templar's Bulwark",
+       "total": 7096,
+       "totalReduced": 0,
+       "type": 2
+      },
+      {
+       "guid": 9889,
+       "icon": "spell_nature_healingtouch.jpg",
+       "name": "Healing Touch (Rank 10)",
+       "total": 2937,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2351,
+       "type": 8
+      },
+      {
+       "guid": 18562,
+       "icon": "inv_relics_idolofrejuvenation.jpg",
+       "name": "Swiftmend",
+       "total": 2013,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": -32,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 8201,
+       "totalReduced": 5044,
+       "type": 32
+      },
+      {
+       "guid": 1292604,
+       "icon": "inv_nullstone_shadow.jpg",
+       "name": "Shadow Sphere",
+       "total": 7527,
+       "totalReduced": 5716,
+       "type": 32
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6309,
+       "totalReduced": 3788,
+       "type": 1
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 2075,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 15242,
+       "type": "Druid"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 7595,
+       "totalReduced": 106,
+       "type": "Paladin"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 1275,
+       "type": "Priest"
+      }
+     ],
+     "total": 24112,
+     "totalReduced": 16623
+    },
+    "icon": "Paladin-Protection",
+    "id": 14,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Arthas Lichtschwur",
+    "overkill": 1127,
+    "timestamp": 15306449,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1292396,
+       "icon": "ability_rogue_fanofknives.jpg",
+       "name": "Fan of Knives",
+       "total": 6254,
+       "type": 1
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 3111,
+       "type": 32
+      },
+      {
+       "guid": 1292604,
+       "icon": "inv_nullstone_shadow.jpg",
+       "name": "Shadow Sphere",
+       "total": 785,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 676,
+     "sources": [
+      {
+       "name": "Sonya Darkhallow",
+       "total": 9365,
+       "type": "Boss"
+      },
+      {
+       "name": "Spirit of Vengeance",
+       "total": 785,
+       "type": "NPC"
+      }
+     ],
+     "total": 10150
+    },
+    "deathWindow": 54403,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 781,
+      "fight": 99,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 87,
+      "overkill": 4,
+      "resisted": 87,
+      "sourceID": 139,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 15308231,
+      "type": "damage",
+      "unmitigatedAmount": 872
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_rogue_fanofknives.jpg",
+       "guid": 1292396,
+       "name": "Fan of Knives",
+       "type": 1
+      },
+      "amount": 1394,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15305367,
+      "type": "damage",
+      "unmitigatedAmount": 1394
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_rogue_fanofknives.jpg",
+       "guid": 1292396,
+       "name": "Fan of Knives",
+       "type": 1
+      },
+      "amount": 1398,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 15302366,
+      "type": "damage",
+      "unmitigatedAmount": 1398
+     }
+    ],
+    "fight": 99,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 2682,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1884,
+       "type": 2
+      },
+      {
+       "guid": 1299735,
+       "icon": "spell_shadow_shadowpact.jpg",
+       "name": "Necropile Drain",
+       "total": 88,
+       "type": 32
+      },
+      {
+       "guid": 1302540,
+       "icon": "spell_holy_prayerofhealing02.jpg",
+       "name": "Libram of Divinity",
+       "total": 27,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1292396,
+       "icon": "ability_rogue_fanofknives.jpg",
+       "name": "Fan of Knives",
+       "total": 2707,
+       "type": 1
+      },
+      {
+       "guid": 1293002,
+       "icon": "spell_shadow_auraofdarkness.jpg",
+       "name": "Deepening Shadows",
+       "total": 1974,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2682,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 1884,
+       "type": "Priest"
+      },
+      {
+       "name": "Mugisan Xii",
+       "total": 88,
+       "type": "Mage"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 27,
+       "type": "Paladin"
+      }
+     ],
+     "total": 4681
+    },
+    "icon": "Mage-Arcane",
+    "id": 2,
+    "killingBlow": {
+     "abilityIcon": "inv_nullstone_shadow.jpg",
+     "guid": 1292604,
+     "name": "Shadow Sphere",
+     "type": 32
+    },
+    "name": "Mugisan Xii",
+    "overkill": 4,
+    "timestamp": 15308238,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 3288,
+       "type": 1
+      },
+      {
+       "guid": 1292387,
+       "icon": "ability_rogue_shadowstrike.jpg",
+       "name": "Shadow Strike",
+       "total": 2063,
+       "type": 32
+      },
+      {
+       "guid": 1292753,
+       "icon": "ability_monk_roundhousekick.jpg",
+       "name": "Forceful Kick",
+       "total": 1127,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1463,
+     "sources": [
+      {
+       "name": "Sonya Darkhallow",
+       "total": 6478,
+       "type": "Boss"
+      }
+     ],
+     "total": 6478
+    },
+    "deathWindow": 14094,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_rogue_shadowstrike.jpg",
+       "guid": 1292387,
+       "name": "Shadow Strike",
+       "type": 32
+      },
+      "amount": 1290,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 773,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 4,
+      "targetIsFriendly": true,
+      "timestamp": 15312789,
+      "type": "damage",
+      "unmitigatedAmount": 2063
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_monk_roundhousekick.jpg",
+       "guid": 1292753,
+       "name": "Forceful Kick",
+       "type": 1
+      },
+      "amount": 1127,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 373,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 4,
+      "targetIsFriendly": true,
+      "timestamp": 15310442,
+      "type": "damage",
+      "unmitigatedAmount": 1500
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 3288,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1090,
+      "sourceID": 134,
+      "sourceIsFriendly": false,
+      "targetID": 4,
+      "targetIsFriendly": true,
+      "timestamp": 15309949,
+      "type": "damage",
+      "unmitigatedAmount": 4378
+     }
+    ],
+    "fight": 99,
+    "guid": 6720256,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 18881,
+       "icon": "spell_shadow_requiem.jpg",
+       "name": "Siphon Life (Rank 4)",
+       "total": 571,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1292753,
+       "icon": "ability_monk_roundhousekick.jpg",
+       "name": "Forceful Kick",
+       "total": 71,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Sukuna Sama",
+       "total": 571,
+       "type": "Warlock"
+      }
+     ],
+     "total": 571
+    },
+    "icon": "Warlock-Affliction",
+    "id": 4,
+    "killingBlow": {
+     "abilityIcon": "ability_rogue_shadowstrike.jpg",
+     "guid": 1292387,
+     "name": "Shadow Strike",
+     "type": 32
+    },
+    "name": "Sukuna Sama",
+    "overkill": 773,
+    "timestamp": 15312819,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1292604,
+       "icon": "inv_nullstone_shadow.jpg",
+       "name": "Shadow Sphere",
+       "total": 5818,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1346,
+     "sources": [
+      {
+       "name": "Spirit of Vengeance",
+       "total": 5818,
+       "type": "NPC"
+      }
+     ],
+     "total": 5818
+    },
+    "deathWindow": 2985,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 698,
+      "fight": 99,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 91,
+      "overkill": 120,
+      "resisted": 91,
+      "sourceID": 139,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "timestamp": 15313907,
+      "type": "damage",
+      "unmitigatedAmount": 909
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 794,
+      "fight": 99,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 88,
+      "resisted": 88,
+      "sourceID": 139,
+      "sourceInstance": 3,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "timestamp": 15313646,
+      "type": "damage",
+      "unmitigatedAmount": 882
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 632,
+      "fight": 99,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 272,
+      "resisted": 271,
+      "sourceID": 139,
+      "sourceInstance": 4,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "timestamp": 15312751,
+      "type": "damage",
+      "unmitigatedAmount": 904
+     }
+    ],
+    "fight": 99,
+    "guid": 6870075,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 16,
+    "killingBlow": {
+     "abilityIcon": "inv_nullstone_shadow.jpg",
+     "guid": 1292604,
+     "name": "Shadow Sphere",
+     "type": 32
+    },
+    "name": "Mr Loverlover",
+    "overkill": 120,
+    "timestamp": 15313926,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1292604,
+       "icon": "inv_nullstone_shadow.jpg",
+       "name": "Shadow Sphere",
+       "total": 7135,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Spirit of Vengeance",
+       "total": 6220,
+       "type": "NPC"
+      },
+      {
+       "name": "Spirit of Vengeance",
+       "total": 915,
+       "type": "NPC"
+      }
+     ],
+     "total": 7135
+    },
+    "deathWindow": 8136,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 563,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 316,
+      "sourceID": 139,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "timestamp": 15317842,
+      "type": "damage",
+      "unmitigatedAmount": 879
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 872,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 139,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "timestamp": 15317570,
+      "type": "damage",
+      "unmitigatedAmount": 872
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_nullstone_shadow.jpg",
+       "guid": 1292604,
+       "name": "Shadow Sphere",
+       "type": 32
+      },
+      "amount": 884,
+      "fight": 99,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 139,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "timestamp": 15317481,
+      "type": "damage",
+      "unmitigatedAmount": 884
+     }
+    ],
+    "fight": 99,
+    "guid": 713860,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 963,
+       "type": 8
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 888,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 586,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1292604,
+       "icon": "inv_nullstone_shadow.jpg",
+       "name": "Shadow Sphere",
+       "total": 2437,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2437,
+       "type": "Druid"
+      }
+     ],
+     "total": 2437
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 17,
+    "killingBlow": {
+     "abilityIcon": "inv_nullstone_shadow.jpg",
+     "guid": 1292604,
+     "name": "Shadow Sphere",
+     "type": 32
+    },
+    "name": "Hailey Lujan",
+    "overkill": 316,
+    "timestamp": 15317865,
+    "type": "Hunter"
+   }
+  ]
+ }
+}

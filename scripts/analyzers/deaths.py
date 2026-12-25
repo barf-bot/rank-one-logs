@@ -1,10 +1,11 @@
-"""Forensic death autopsy analyzer: why players died, healing received, burst vs starved."""
+"""Forensic death autopsy analyzer with true danger window, proportional overkill & context."""
 from __future__ import annotations
 
 import collections
 from typing import Any
 
 from .common import fmt_dur, fmt_num
+from . import positioning
 
 SELF_DAMAGE_PATTERNS = (
     "goblin sapper",
@@ -25,15 +26,38 @@ SURVIVAL_CONSUME_KEYWORDS = (
     "bandage",
 )
 
+DANGER_GAP_MS = 6000
 
-def _avoidable_matcher(cfg: dict[str, Any] | None) -> list[tuple[set[int], str, str]]:
-    """Return [(ability_ids, lower_name, applies_to), ...] from encounter config."""
-    out = []
-    if not cfg:
-        return out
-    for ab in cfg.get("avoidable_abilities", []):
-        ids = {int(x) for x in ab.get("ids", [])}
-        out.append((ids, (ab.get("name") or "").lower(), ab.get("applies_to", "all")))
+
+def _avoidable_matcher(
+    cfg: dict[str, Any] | None,
+    baseline: dict[str, Any] | None = None,
+) -> list[tuple[set[int], str, str]]:
+    """Return [(ability_ids, lower_name, applies_to), ...] from curated + empirical rules."""
+    out: list[tuple[set[int], str, str]] = []
+    seen: set[str] = set()
+    for m in (cfg or {}).get("mechanics") or []:
+        cls = m.get("classification") or ""
+        if cls in ("strictly_avoidable", "spread_positioning", "tank_only"):
+            nm = (m.get("name") or "").lower()
+            applies = "non_tanks" if cls == "tank_only" else m.get("applies_to", "all")
+            out.append(({int(x) for x in m.get("ids", [])}, nm, applies))
+            seen.add(nm)
+    for ab in (cfg or {}).get("avoidable_abilities") or []:
+        nm = (ab.get("name") or "").lower()
+        if nm in seen:
+            continue
+        out.append(({int(x) for x in ab.get("ids", [])}, nm, ab.get("applies_to", "all")))
+        seen.add(nm)
+    for nm, info in ((baseline or {}).get("abilities") or {}).items():
+        low = nm.lower()
+        if low in seen:
+            continue
+        cls = info.get("classification") or ""
+        if cls in ("strictly_avoidable", "tank_only"):
+            applies = "non_tanks" if cls == "tank_only" else "all"
+            out.append(({int(x) for x in info.get("ids", [])}, low, applies))
+            seen.add(low)
     return out
 
 
@@ -47,13 +71,70 @@ def _is_avoidable(ab_id: Any, ab_name: str, is_tank: bool, matchers: list[tuple[
     return False
 
 
-def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
+def _compute_danger_window(events: list[dict[str, Any]], death_ts: int, fallback_ms: int) -> tuple[int, int | None]:
+    """Walk backwards from death across WCL's recent event slice for spike timing & max HP.
+
+    Note: WCL tables/deaths.json events[] only holds the last ~3 damage events
+    (no heals), so healing totals MUST always come from d["healing"]["total"].
+    """
+    if not events:
+        return fallback_ms, None
+    ordered = sorted(
+        [e for e in events if isinstance(e, dict) and isinstance(e.get("timestamp"), (int, float))],
+        key=lambda e: int(e["timestamp"]),
+    )
+    if not ordered:
+        return fallback_ms, None
+
+    max_hp = None
+    for e in reversed(ordered):
+        mhp = e.get("maxHitPoints")
+        if isinstance(mhp, (int, float)) and mhp > 0:
+            max_hp = int(mhp)
+            break
+
+    start_ts = death_ts
+    last_dmg_ts = death_ts
+    seen_dmg = False
+    for e in reversed(ordered):
+        ts = int(e["timestamp"])
+        et = e.get("type")
+        if et == "damage" and int(e.get("amount") or 0) > 0:
+            if seen_dmg and (last_dmg_ts - ts) > DANGER_GAP_MS:
+                break
+            seen_dmg = True
+            last_dmg_ts = ts
+            start_ts = ts
+        elif et == "heal" and seen_dmg:
+            hp = e.get("hitPoints")
+            mhp = e.get("maxHitPoints") or max_hp
+            if isinstance(hp, (int, float)) and mhp and hp >= mhp * 0.90:
+                break
+    if not seen_dmg:
+        return fallback_ms, max_hp
+    # If the 3-event slice is tiny (<1.5s) but fallback deathWindow is long (>=3s),
+    # prefer fallback deathWindow ONLY if the first event isn't right at death
+    span = max(0, death_ts - start_ts)
+    if len(ordered) <= 3 and fallback_ms >= 3000 and span >= 2000:
+        return fallback_ms, max_hp
+    return span, max_hp
+
+
+def analyze(
+    bundle: dict[str, Any],
+    early_death_n: int = 3,
+    pos_res: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     players_by_id = bundle["players_by_id"]
     fights_by_id = bundle["boss_fights_by_id"]
     abilities = bundle["abilities_by_id"]
-    matchers = _avoidable_matcher(bundle.get("encounter_cfg"))
+    matchers = _avoidable_matcher(bundle.get("encounter_cfg"), bundle.get("encounter_baseline"))
+    shred_baselines = {
+        t["id"]: float(t["threshold_armor"])
+        for t in ((pos_res or {}).get("tank_armor_shred") or [])
+    }
 
-    # Index survival consumable casts (Healthstone, Healing Pot, Prot Pot) per (fight, sourceID)
+    # Index survival consumable casts
     surv_casts: dict[tuple[int, int], list[tuple[int, str]]] = collections.defaultdict(list)
     for ev in bundle["events"].get("consumable_casts") or []:
         fid = ev.get("fight")
@@ -61,32 +142,25 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
         aid = ev.get("abilityGameID")
         aname = abilities.get(aid, "")
         if fid in fights_by_id and sid in players_by_id:
-            low = aname.lower()
-            if any(k in low for k in SURVIVAL_CONSUME_KEYWORDS):
+            if any(k in aname.lower() for k in SURVIVAL_CONSUME_KEYWORDS):
                 surv_casts[(fid, sid)].append((int(ev.get("timestamp") or 0), aname))
 
-    # Prefer rich tables/deaths.json entries (carry deathWindow, damage, healing, events, overkill)
     raw_entries = bundle["tables"].get("deaths") or []
     by_fight: dict[int, list[dict[str, Any]]] = collections.defaultdict(list)
-
     if raw_entries:
         for d in raw_entries:
             fid = d.get("fight")
             pid = d.get("id")
-            if fid not in fights_by_id or pid not in players_by_id:
-                continue
-            by_fight[fid].append(d)
+            if fid in fights_by_id and pid in players_by_id:
+                by_fight[fid].append(d)
     else:
-        # Fallback for minimal/mocked reports without tables/deaths.json
         for ev in bundle["events"].get("deaths") or []:
             fid = ev.get("fight")
             pid = ev.get("targetID")
-            if fid not in fights_by_id or pid not in players_by_id:
-                continue
-            kaid = ev.get("killingAbilityGameID")
-            kname = abilities.get(kaid, f"Spell #{kaid}") if kaid else "Unknown"
-            by_fight[fid].append(
-                {
+            if fid in fights_by_id and pid in players_by_id:
+                kaid = ev.get("killingAbilityGameID")
+                kname = abilities.get(kaid, f"Spell #{kaid}") if kaid else "Unknown"
+                by_fight[fid].append({
                     "fight": fid,
                     "id": pid,
                     "name": players_by_id[pid]["name"],
@@ -97,8 +171,7 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                     "damage": {"total": 0, "abilities": [{"guid": kaid, "name": kname, "total": 0}]},
                     "healing": {"total": 0, "sources": [], "abilities": []},
                     "events": [],
-                }
-            )
+                })
 
     all_records: list[dict[str, Any]] = []
     early_records: list[dict[str, Any]] = []
@@ -115,6 +188,7 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
     for fid, entries in sorted(by_fight.items()):
         entries.sort(key=lambda x: x.get("timestamp", 0))
         fstart = fights_by_id[fid].get("startTime") or 0
+        tanks_dead_so_far: set[int] = set()
         for idx, d in enumerate(entries):
             pid = d["id"]
             p = players_by_id[pid]
@@ -124,29 +198,45 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
             win_s = round(win_ms / 1000.0, 1)
             overkill = int(d.get("overkill") or 0)
 
+            d_evs = d.get("events") or []
+            danger_ms, max_hp = _compute_danger_window(d_evs, ts, win_ms)
+            danger_s = round(danger_ms / 1000.0, 1)
+
+            # Always trust WCL's full death-window damage & healing totals!
             dmg_block = d.get("damage") or {}
             heal_block = d.get("healing") or {}
             dmg_total = int(dmg_block.get("total") or 0)
             heal_total = int(heal_block.get("total") or 0)
-            heal_ratio = (heal_total / dmg_total) if dmg_total > 0 else 0.0
+            eff_dmg = dmg_total
+            eff_heal = heal_total
+            heal_ratio = (eff_heal / eff_dmg) if eff_dmg > 0 else 0.0
+
+            # Enrich missing max_hp & armor-shred check from positioning telemetry
+            pos_idx = (pos_res or {}).get("index")
+            pos_state = pos_idx.state_at(fid, pid, ts, max_gap_ms=8000) if pos_idx else None
+            if max_hp is None and pos_state and pos_state.get("max_hp"):
+                max_hp = int(pos_state["max_hp"])
 
             kb = (d.get("killingBlow") or {}).get("name") or "Unknown"
-            dmg_abs = [
-                {"id": a.get("guid"), "name": a.get("name") or "?", "total": int(a.get("total") or 0)}
-                for a in (dmg_block.get("abilities") or [])
-            ]
-            dmg_abs.sort(key=lambda x: x["total"], reverse=True)
-            heal_sources = [
-                {"name": s.get("name") or "?", "total": int(s.get("total") or 0)}
-                for s in (heal_block.get("sources") or [])
-            ]
-            heal_sources.sort(key=lambda x: x["total"], reverse=True)
+            dmg_abs = sorted(
+                [{"id": a.get("guid"), "name": a.get("name") or "?", "total": int(a.get("total") or 0)}
+                 for a in (dmg_block.get("abilities") or [])],
+                key=lambda x: x["total"], reverse=True,
+            )
+            heal_sources = sorted(
+                [{"name": s.get("name") or "?", "total": int(s.get("total") or 0)}
+                 for s in (heal_block.get("sources") or [])],
+                key=lambda x: x["total"], reverse=True,
+            )
 
-            # Inspect damage events in the death window for crits, crushing blows, self-damage
             crits = 0
             crushes = 0
+            armor_shred_hit = False
+            if p["is_tank"] and pid in shred_baselines and pos_state and isinstance(pos_state.get("armor"), (int, float)):
+                if pos_state["armor"] <= shred_baselines[pid]:
+                    armor_shred_hit = True
             self_dmg_abs: list[str] = []
-            for ev in d.get("events") or []:
+            for ev in d_evs:
                 if ev.get("type") != "damage":
                     continue
                 ht = ev.get("hitType")
@@ -158,7 +248,6 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                 if any(pat in ab_nm.lower() for pat in SELF_DAMAGE_PATTERNS):
                     self_dmg_abs.append(ab_nm)
 
-            # Avoidable damage present inside the death window
             avoid_dmg = 0
             avoid_names: list[str] = []
             for a in dmg_abs:
@@ -168,19 +257,31 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                 if any(pat in a["name"].lower() for pat in SELF_DAMAGE_PATTERNS) and a["name"] not in self_dmg_abs:
                     self_dmg_abs.append(a["name"])
 
-            # Survival consumable used in the 20s before death?
-            used_surv = [
-                nm for cts, nm in surv_casts.get((fid, pid), []) if ts - 20_000 <= cts <= ts
-            ]
+            used_surv = [nm for cts, nm in surv_casts.get((fid, pid), []) if ts - 20_000 <= cts <= ts]
 
-            # Classify death root cause
+            # Proportional close-call threshold (<=10% of max HP, floor 350; fallback 500)
+            cc_limit = max(350, int(max_hp * 0.10)) if max_hp else 500
+            is_close_call = 0 < overkill <= cc_limit
+
+            # Check aggro pull: non-tank killed by Melee while tanks are still alive
+            tank_count = sum(1 for pl in players_by_id.values() if pl["is_tank"])
+            tanks_alive = len(tanks_dead_so_far) < tank_count
+            is_aggro = (not p["is_tank"]) and kb == "Melee" and tanks_alive and idx < early_death_n
+
+            # Root-cause classification: avoidable only if material share (>=25% or >=3000 & >=15%)
+            is_material_avoid = (
+                (dmg_total > 0 and avoid_dmg / dmg_total >= 0.25)
+                or (avoid_dmg >= 3000 and dmg_total > 0 and avoid_dmg / dmg_total >= 0.15)
+            )
             if self_dmg_abs:
                 category = "self_damage"
-            elif avoid_dmg >= 1500 or (dmg_total > 0 and avoid_dmg / dmg_total >= 0.25):
+            elif is_material_avoid:
                 category = "avoidable"
-            elif win_ms < 1500 and dmg_total >= 2500:
+            elif is_aggro:
+                category = "aggro_pull"
+            elif win_ms < 1500 and eff_dmg >= 2500:
                 category = "burst"
-            elif win_ms >= 3000 and (heal_total == 0 or heal_ratio < 0.25):
+            elif win_ms >= 3000 and (eff_heal == 0 or heal_ratio < 0.25):
                 category = "starved"
             elif win_ms >= 3000:
                 category = "overwhelmed"
@@ -192,25 +293,31 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                 tags.append(f"SELF-DMG ({', '.join(sorted(set(self_dmg_abs)))})")
             elif category == "avoidable":
                 tags.append(f"AVOIDABLE ({', '.join(avoid_names[:2])})")
+            elif category == "aggro_pull":
+                tags.append("AGGRO / THREAT")
             elif category == "burst":
-                tags.append("BURST / ONE-SHOT")
+                tags.append("BURST")
             elif category == "starved":
-                tags.append("ZERO HEALS" if heal_total == 0 else f"LOW HEALS ({heal_ratio*100:.0f}%)")
+                tags.append("ZERO HEALS" if eff_heal == 0 else f"LOW HEALS ({heal_ratio*100:.0f}%)")
             elif category == "overwhelmed":
-                tags.append("HEALED BUT OVERWHELMED")
+                tags.append("OVERWHELMED")
             else:
                 tags.append("FAST SPIKE")
 
-            if 0 < overkill < 1000:
-                tags.append(f"ONE HEAL AWAY ({overkill} OK)")
+            if armor_shred_hit:
+                tags.append("SHREDDED ARMOR")
+            if is_close_call:
+                tags.append(f"CLOSE ({overkill} OK)")
             if crits:
                 tags.append(f"CRIT x{crits}")
             if crushes:
                 tags.append(f"CRUSH x{crushes}")
-            if win_ms >= 3000 and not used_surv:
+            if danger_ms >= 3000 and not used_surv:
                 tags.append("NO HS/POT")
             elif used_surv:
                 tags.append(f"used {used_surv[0]}")
+
+            h_mana = positioning.healer_mana_snapshot(pos_res, players_by_id, fid, ts) if pos_res else []
 
             rec = {
                 "fight": fid,
@@ -223,10 +330,17 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                 "timestamp": ts,
                 "offset_s": offset_s,
                 "window_s": win_s,
+                "danger_s": danger_s,
                 "damage_total": dmg_total,
                 "healing_total": heal_total,
+                "danger_dmg": eff_dmg,
+                "danger_heal": eff_heal,
                 "heal_ratio_pct": round(heal_ratio * 100.0, 1),
+                "max_hp": max_hp,
                 "overkill": overkill,
+                "is_close_call": is_close_call,
+                "armor_shred_hit": armor_shred_hit,
+                "healer_mana": h_mana,
                 "killing_blow": kb,
                 "damage_abilities": dmg_abs[:4],
                 "healing_sources": heal_sources[:4],
@@ -245,40 +359,37 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                 category_counts[category] += 1
                 by_player_early[p["name"]].append(rec)
                 by_player_cats[p["name"]][category] += 1
-                if 0 < overkill < 1000:
+                if is_close_call:
                     close_call_count += 1
-                if win_ms >= 3000 and heal_total == 0:
+                if win_ms >= 3000 and eff_heal == 0:
                     zero_heal_slow_count += 1
                 if win_ms >= 3000 and not used_surv:
                     no_consume_slow_count += 1
                 if category == "starved":
                     starved_deaths.append(rec)
+            if p["is_tank"]:
+                tanks_dead_so_far.add(pid)
 
-    # Best pull autopsy timeline (first 8 deaths of the best pull)
     best_fid = (bundle["manifest"].get("best_pull") or {}).get("fight")
     best_pull_autopsies = [r for r in all_records if r["fight"] == best_fid][:8] if best_fid else []
+    starved_deaths.sort(key=lambda r: (0 if r["role"] == "tank" else (1 if r["role"] == "healer" else 2), r["danger_heal"], -r["danger_s"]))
 
-    # Sort starved deaths: tanks/healers first, then longest window with least healing
-    starved_deaths.sort(key=lambda r: (0 if r["role"] == "tank" else (1 if r["role"] == "healer" else 2), r["healing_total"], -r["window_s"]))
-
-    # Per-player summary of early death causes
     player_profiles = []
     for pname, recs in by_player_early.items():
         cats = by_player_cats[pname]
-        player_profiles.append(
-            {
-                "name": pname,
-                "role": recs[0]["role"],
-                "early_deaths": len(recs),
-                "avoidable": cats["avoidable"],
-                "starved": cats["starved"],
-                "burst": cats["burst"],
-                "overwhelmed": cats["overwhelmed"],
-                "avg_window_s": round(sum(r["window_s"] for r in recs) / len(recs), 1),
-                "avg_heal_received": round(sum(r["healing_total"] for r in recs) / len(recs)),
-                "records": recs,
-            }
-        )
+        player_profiles.append({
+            "name": pname,
+            "role": recs[0]["role"],
+            "early_deaths": len(recs),
+            "avoidable": cats["avoidable"],
+            "starved": cats["starved"],
+            "burst": cats["burst"],
+            "overwhelmed": cats["overwhelmed"],
+            "aggro_pull": cats["aggro_pull"],
+            "avg_window_s": round(sum(r["danger_s"] for r in recs) / len(recs), 1),
+            "avg_heal_received": round(sum(r["danger_heal"] for r in recs) / len(recs)),
+            "records": recs,
+        })
     player_profiles.sort(key=lambda x: (-x["early_deaths"], -x["avoidable"]))
 
     return {
@@ -309,53 +420,60 @@ def _fmt_heal_chain(src_list: list[dict[str, Any]], total: int) -> str:
     return f"{fmt_num(total)} ({top})" if top else fmt_num(total)
 
 
+def _fmt_context(r: dict[str, Any]) -> str:
+    bits = []
+    if r.get("armor_shred_hit"):
+        bits.append("ARMOR SHRED")
+    if r.get("healer_mana"):
+        hm = "/".join(f"{h['name'].split()[0]} {h['mana_pct']:.0f}%" for h in r["healer_mana"][:3])
+        bits.append(f"mana: {hm}")
+    if r["danger_s"] >= 3.0 and not r.get("used_survival_consume"):
+        bits.append("no HS/pot")
+    elif r.get("used_survival_consume"):
+        bits.append(r["used_survival_consume"][0])
+    return " · ".join(bits) or "-"
+
+
 def render_markdown(res: dict[str, Any]) -> str:
     n = res["early_death_n"]
-    tot = max(1, res["early_deaths_count"])
     cc = res["category_counts"]
-    lines = ["## 6. Forensic Death Autopsies (Why Players Died & Healing Received)\n"]
+    lines = ["### Forensic Death Autopsies\n"]
     lines.append(
-        f"Analyzed **{res['early_deaths_count']} wipe-trigger deaths** (first {n}/pull across {res['total_deaths']} total deaths):\n"
-        f"- **Avoidable-triggered:** {cc.get('avoidable', 0)} ({cc.get('avoidable', 0)/tot*100:.0f}%) — took avoidable mechanic damage inside their death window (even if finished by another spell)\n"
-        f"- **Starved / Healing Gap (>=3s, <25% healed):** {cc.get('starved', 0)} ({cc.get('starved', 0)/tot*100:.0f}%) — **{res['zero_heal_slow_count']}** died slowly (>=3s) with **ZERO healing received**\n"
-        f"- **Burst / One-Shot (<1.5s):** {cc.get('burst', 0)} ({cc.get('burst', 0)/tot*100:.0f}%)\n"
-        f"- **Healed but Overwhelmed (>=3s, >=25% healed):** {cc.get('overwhelmed', 0)} ({cc.get('overwhelmed', 0)/tot*100:.0f}%)\n"
-        f"- **Close Calls (\"One Heal Away\", <1,000 overkill):** **{res['close_call_count']}** / {res['early_deaths_count']} early deaths\n"
-        f"- **Slow Deaths (>=3s) Without Healthstone / Healing Pot:** **{res['no_consume_slow_count']}**\n"
+        f"Early wipe-trigger deaths (first {n}/pull): **{res['early_deaths_count']}**/{res['total_deaths']} — "
+        f"Avoidable: **{cc.get('avoidable', 0)}** · Healing gap: **{cc.get('starved', 0)}** "
+        f"({res['zero_heal_slow_count']} @0 heal) · Aggro: **{cc.get('aggro_pull', 0)}** · "
+        f"Burst: **{cc.get('burst', 0)}** · Overwhelmed: **{cc.get('overwhelmed', 0)}** · "
+        f"Close (<=10% HP OK): **{res['close_call_count']}** · Slow w/o HS/pot: **{res['no_consume_slow_count']}**\n"
     )
 
-    if res["best_pull_autopsies"]:
-        bf = res["best_fight_id"]
-        lines.append(f"### Best Pull (Fight #{bf}) Death Play-by-Play\n")
-        lines.append("| # | Time | Player (Role) | Window | Damage Taken | Healing Received | Diagnosis |")
-        lines.append("|---:|---:|---|---:|---|---|---|")
-        for r in res["best_pull_autopsies"]:
-            lines.append(
-                f"| {r['death_order']} | @{fmt_dur(r['offset_s'])} | {r['player']} ({r['role']}) | "
-                f"{r['window_s']:.1f}s | {_fmt_dmg_chain(r['damage_abilities'])} | "
-                f"{_fmt_heal_chain(r['healing_sources'], r['healing_total'])} | {', '.join(r['tags'][:3])} |"
-            )
-        lines.append("")
-
-    if res["starved_deaths"]:
-        lines.append("### Healing-Gap / Starved Early Deaths (Died >=3s With <25% Healed, Non-Avoidable)\n")
-        lines.append("| Pull | Time | Player (Role) | Window | Damage Taken | Healing Received | Overkill | Tags |")
-        lines.append("|---:|---:|---|---:|---|---|---:|---|")
-        for r in res["starved_deaths"][:12]:
+    rows = res["best_pull_autopsies"] or res["starved_deaths"][:10]
+    if rows:
+        title = f"Best Pull (#{res['best_fight_id']})" if res["best_pull_autopsies"] else "Top Healing-Gap Early Deaths"
+        lines.append(f"#### {title}\n")
+        lines.append("| Pull | Time | Player | Danger | Fatal Chain | Healed | Context | Root Cause |")
+        lines.append("|---:|---:|---|---:|---|---|---|---|")
+        for r in rows[:10]:
             lines.append(
                 f"| #{r['fight']} | @{fmt_dur(r['offset_s'])} | {r['player']} ({r['role']}) | "
-                f"{r['window_s']:.1f}s | {_fmt_dmg_chain(r['damage_abilities'])} | "
-                f"{_fmt_heal_chain(r['healing_sources'], r['healing_total'])} | {fmt_num(r['overkill'])} | {', '.join(r['tags'][:2])} |"
+                f"{r['danger_s']:.1f}s | {_fmt_dmg_chain(r['damage_abilities'])} | "
+                f"{_fmt_heal_chain(r['healing_sources'], r['healing_total'])} | {_fmt_context(r)} | "
+                f"{', '.join(r['tags'][:2])} |"
             )
         lines.append("")
 
-    if res["self_kills"]:
-        lines.append("### Notable Self-Damage Deaths\n")
-        for r in res["self_kills"][:5]:
-            lines.append(
-                f"- Pull #{r['fight']} @{fmt_dur(r['offset_s'])}: **{r['player']}** — "
-                f"{_fmt_dmg_chain(r['damage_abilities'])} ({', '.join(r['tags'])})"
-            )
-        lines.append("")
+    if res["best_pull_autopsies"] and res["starved_deaths"]:
+        other_starved = [r for r in res["starved_deaths"] if r["fight"] != res["best_fight_id"]][:6]
+        if other_starved:
+            lines.append("#### Other Pulls — Healing-Gap Early Deaths\n")
+            lines.append("| Pull | Time | Player | Danger | Fatal Chain | Healed | Context | Tags |")
+            lines.append("|---:|---:|---|---:|---|---|---|---|")
+            for r in other_starved:
+                lines.append(
+                    f"| #{r['fight']} | @{fmt_dur(r['offset_s'])} | {r['player']} ({r['role']}) | "
+                    f"{r['danger_s']:.1f}s | {_fmt_dmg_chain(r['damage_abilities'])} | "
+                    f"{_fmt_heal_chain(r['healing_sources'], r['healing_total'])} | {_fmt_context(r)} | "
+                    f"{', '.join(r['tags'][:2])} |"
+                )
+            lines.append("")
 
     return "\n".join(lines)

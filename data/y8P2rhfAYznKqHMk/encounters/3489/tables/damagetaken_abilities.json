@@ -1,0 +1,439 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 93,
+    "actorIcon": "custom-icon-inv_ability_poison_orb.jpg",
+    "actorName": "Broodweaver Arrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 68,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1091,
+      "count": 49,
+      "max": 1214,
+      "min": 696,
+      "total": 45419,
+      "totalReduced": 44328,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 182,
+      "count": 4,
+      "max": 1079,
+      "min": 853,
+      "total": 3676,
+      "totalReduced": 3494,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 84,
+      "count": 15,
+      "max": 1511,
+      "min": 1084,
+      "total": 20398,
+      "totalReduced": 20314,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 38,
+    "missdetails": [
+     {
+      "count": 7,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 31,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 113796,
+    "sources": [
+     {
+      "name": "Broodweaver Arrax",
+      "total": 69493,
+      "totalReduced": 68136,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 60205,
+      "totalReduced": 59194,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 9288,
+      "totalReduced": 8942,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 69493,
+    "totalReduced": 68136,
+    "type": 1,
+    "uses": 106
+   },
+   {
+    "abilityIcon": "inv_minespider2_blood.jpg",
+    "actor": 93,
+    "actorIcon": "custom-icon-inv_ability_poison_orb.jpg",
+    "actorName": "Broodweaver Arrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292327,
+    "hitCount": 8,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 7,
+      "max": 2726,
+      "min": 2181,
+      "total": 18534,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 37,
+      "count": 1,
+      "max": 2675,
+      "min": 2675,
+      "total": 2675,
+      "totalReduced": 2638,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 5,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dreadful Pierce",
+    "overheal": 41311,
+    "sources": [
+     {
+      "name": "Broodweaver Arrax",
+      "total": 21209,
+      "totalReduced": 21172,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 18534,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 2675,
+      "totalReduced": 2638,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 21209,
+    "totalReduced": 21172,
+    "type": 1,
+    "uses": 13
+   },
+   {
+    "abilityIcon": "inv_ability_poison_orb.jpg",
+    "actor": 93,
+    "actorIcon": "custom-icon-inv_ability_poison_orb.jpg",
+    "actorName": "Broodweaver Arrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292328,
+    "hitCount": 70,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 111,
+      "count": 40,
+      "max": 1998,
+      "min": 1271,
+      "total": 64442,
+      "totalReduced": 64331,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 30,
+      "max": 2115,
+      "min": 1590,
+      "total": 57343,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 36,
+      "count": 25,
+      "max": 237,
+      "min": 208,
+      "total": 5650,
+      "totalReduced": 5614,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 37,
+      "count": 21,
+      "max": 290,
+      "min": 218,
+      "total": 5505,
+      "totalReduced": 5468,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ruinous Blight",
+    "overheal": 14378,
+    "sources": [
+     {
+      "name": "Broodweaver Arrax",
+      "total": 132940,
+      "totalReduced": 132756,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 15700,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 15061,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 14351,
+      "type": "Mage"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 13916,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 13158,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 46,
+    "tickMissCount": 0,
+    "total": 132940,
+    "totalReduced": 132756,
+    "type": 8,
+    "uptime": 64168,
+    "uses": 7
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 556,
+      "min": 556,
+      "total": 556,
+      "type": "Resisted Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 556,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 556,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 556,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 612,
+      "min": 612,
+      "total": 612,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 612,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 612,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 612,
+    "type": 32,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 27869,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 947,
+      "min": 947,
+      "total": 947,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dark Rune",
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 947,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 947,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 947,
+    "type": 32,
+    "uses": 1
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 197112
+ }
+}

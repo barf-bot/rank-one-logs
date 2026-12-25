@@ -1,0 +1,215 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7183,
+       "totalReduced": 6009,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 7183,
+       "totalReduced": 6009,
+       "type": "NPC"
+      }
+     ],
+     "total": 7183,
+     "totalReduced": 6009
+    },
+    "deathWindow": 1999,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "absorbed": 1174,
+      "amount": 148,
+      "fight": 23,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1087,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "timestamp": 6018718,
+      "type": "damage",
+      "unmitigatedAmount": 2409
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2368,
+      "fight": 23,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "timestamp": 6017723,
+      "type": "damage",
+      "unmitigatedAmount": 2368
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2406,
+      "fight": 23,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "timestamp": 6016719,
+      "type": "damage",
+      "unmitigatedAmount": 2406
+     }
+    ],
+    "fight": 23,
+    "guid": 16662344,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1174,
+       "totalReduced": 0,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 1174,
+       "totalReduced": 0,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 1174,
+       "totalReduced": 0,
+       "type": "Priest"
+      }
+     ],
+     "total": 1174,
+     "totalReduced": 0
+    },
+    "icon": "Hunter-Marksmanship",
+    "id": 18,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Shem Pate",
+    "overkill": 1087,
+    "timestamp": 6018752,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 16165,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 26923,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 16165,
+       "type": "NPC"
+      }
+     ],
+     "total": 16165
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 8070,
+      "fight": 23,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 26923,
+      "overkill": 8095,
+      "sourceID": 72,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 6087615,
+      "type": "damage",
+      "unmitigatedAmount": 43088
+     }
+    ],
+    "fight": 23,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Warrior-Protection",
+    "id": 15,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Arnok Uruk",
+    "overkill": 8095,
+    "timestamp": 6087640,
+    "type": "Warrior"
+   }
+  ]
+ }
+}

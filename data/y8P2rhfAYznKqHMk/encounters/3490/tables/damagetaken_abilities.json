@@ -1,0 +1,2154 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 8,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 549,
+      "min": 411,
+      "total": 1448,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 500,
+      "min": 500,
+      "total": 500,
+      "type": "Resisted Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 390,
+      "count": 3,
+      "max": 609,
+      "min": 390,
+      "total": 1393,
+      "totalReduced": 1003,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 581,
+      "min": 581,
+      "total": 581,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 316,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3528,
+      "totalReduced": 3138,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 394,
+      "type": "Druid"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 37,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 7,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 549,
+        "min": 411,
+        "total": 1448,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 500,
+        "min": 500,
+        "total": 500,
+        "type": "Resisted Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 390,
+        "count": 2,
+        "max": 609,
+        "min": 390,
+        "total": 999,
+        "totalReduced": 609,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 581,
+        "min": 581,
+        "total": 581,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 316,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 3528,
+        "totalReduced": 3138,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 3528,
+        "totalReduced": 3138,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 3528,
+      "totalReduced": 3138,
+      "type": 4,
+      "uses": 7
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 20,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 394,
+        "min": 394,
+        "total": 394,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 394,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 394,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 394,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3528,
+      "totalReduced": 3138,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 394,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 3922,
+    "totalReduced": 3532,
+    "type": 4,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "inv_pet_wardenowl.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1310753,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1555,
+      "count": 74,
+      "max": 1972,
+      "min": 1360,
+      "total": 123080,
+      "totalReduced": 121525,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mark of the Raven",
+    "overheal": 5717,
+    "sources": [
+     {
+      "name": "Guardian Effigy",
+      "total": 88260,
+      "totalReduced": 88180,
+      "type": "NPC"
+     },
+     {
+      "name": "Guardian Effigy",
+      "total": 34820,
+      "totalReduced": 33345,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_pet_wardenowl.jpg",
+      "actor": 136,
+      "actorIcon": "custom-icon-inv_pet_wardenowl.jpg",
+      "actorName": "Guardian Effigy",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1310753,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 80,
+        "count": 53,
+        "max": 1972,
+        "min": 1390,
+        "total": 88260,
+        "totalReduced": 88180,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mark of the Raven",
+      "overheal": 4398,
+      "sources": [
+       {
+        "name": "Guardian Effigy",
+        "total": 88260,
+        "totalReduced": 88180,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 30011,
+        "totalReduced": 29931,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 17187,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 15383,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 13595,
+        "type": "Druid"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 5120,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 53,
+      "tickMissCount": 0,
+      "total": 88260,
+      "totalReduced": 88180,
+      "type": 64,
+      "uptime": 70478,
+      "uses": 113
+     },
+     {
+      "abilityIcon": "inv_pet_wardenowl.jpg",
+      "actor": 135,
+      "actorIcon": "custom-icon-trade_engineering.jpg",
+      "actorName": "Guardian Effigy",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1310753,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 1475,
+        "count": 21,
+        "max": 1852,
+        "min": 1360,
+        "total": 34820,
+        "totalReduced": 33345,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mark of the Raven",
+      "overheal": 1319,
+      "sources": [
+       {
+        "name": "Guardian Effigy",
+        "total": 34820,
+        "totalReduced": 33345,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 8946,
+        "totalReduced": 7471,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 5189,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 5171,
+        "type": "Mage"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 3445,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 3426,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 21,
+      "tickMissCount": 0,
+      "total": 34820,
+      "totalReduced": 33345,
+      "type": 64,
+      "uptime": 36053,
+      "uses": 54
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 38957,
+      "totalReduced": 37402,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 19039,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 17062,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 17021,
+      "type": "Druid"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 6923,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 74,
+    "tickMissCount": 0,
+    "total": 123080,
+    "totalReduced": 121525,
+    "type": 64,
+    "uptime": 88256,
+    "uses": 167
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 11,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 4553,
+      "count": 11,
+      "max": 996,
+      "min": 613,
+      "total": 9471,
+      "totalReduced": 4918,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 8721,
+      "totalReduced": 4168,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 750,
+      "type": "Priest"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 26,
+      "actorIcon": "Shaman",
+      "actorName": "Snille Blixt",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 10,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 4553,
+        "count": 10,
+        "max": 996,
+        "min": 613,
+        "total": 8721,
+        "totalReduced": 4168,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 8721,
+        "totalReduced": 4168,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 8721,
+        "totalReduced": 4168,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 8721,
+      "totalReduced": 4168,
+      "type": 32,
+      "uses": 10
+     },
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 15,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 750,
+        "min": 750,
+        "total": 750,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 750,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 750,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 750,
+      "type": 32,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 8721,
+      "totalReduced": 4168,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 750,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 9471,
+    "totalReduced": 4918,
+    "type": 32,
+    "uses": 11
+   },
+   {
+    "abilityIcon": "ability_rogue_masterofsubtlety.jpg",
+    "actor": 134,
+    "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293181,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadowstep",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+    "actor": 134,
+    "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293002,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 74037,
+      "count": 4136,
+      "max": 160,
+      "min": 50,
+      "total": 585262,
+      "totalReduced": 511225,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Deepening Shadows",
+    "overheal": 6933,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 585262,
+      "totalReduced": 511225,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 67212,
+      "totalReduced": 54708,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 62439,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 61934,
+      "totalReduced": 61518,
+      "type": "Priest"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 61200,
+      "totalReduced": 50840,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 61024,
+      "totalReduced": 48833,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 4136,
+    "tickMissCount": 0,
+    "total": 585262,
+    "totalReduced": 511225,
+    "type": 32,
+    "uptime": 440096
+   },
+   {
+    "abilityIcon": "ability_rogue_fanofknives.jpg",
+    "actor": 134,
+    "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292396,
+    "hitCount": 47,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 47,
+      "max": 2289,
+      "min": 1603,
+      "total": 89260,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 2018,
+      "count": 201,
+      "max": 1398,
+      "min": 933,
+      "total": 246415,
+      "totalReduced": 244397,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 8,
+    "missdetails": [
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Fan of Knives",
+    "overheal": 33492,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 335675,
+      "totalReduced": 333657,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 90148,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 74574,
+      "type": "Mage"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 62860,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 41798,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 40141,
+      "totalReduced": 38123,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 201,
+    "tickMissCount": 0,
+    "total": 335675,
+    "totalReduced": 333657,
+    "type": 1,
+    "uptime": 512756,
+    "uses": 42
+   },
+   {
+    "abilityIcon": "ability_rogue_envelopingshadows.jpg",
+    "actor": 134,
+    "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305343,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 515,
+      "count": 150,
+      "max": 567,
+      "min": 453,
+      "total": 78802,
+      "totalReduced": 78287,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Pool",
+    "overheal": 248,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 78802,
+      "totalReduced": 78287,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 19825,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 15965,
+      "type": "Priest"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 11845,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 8755,
+      "type": "Mage"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 7725,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 150,
+    "tickMissCount": 0,
+    "total": 78802,
+    "totalReduced": 78287,
+    "type": 32,
+    "uptime": 77352,
+    "uses": 52
+   },
+   {
+    "abilityIcon": "ability_monk_roundhousekick.jpg",
+    "actor": 134,
+    "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292753,
+    "hitCount": 64,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 515,
+      "count": 64,
+      "max": 1127,
+      "min": 255,
+      "total": 32113,
+      "totalReduced": 31598,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Forceful Kick",
+    "overheal": 53348,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 32113,
+      "totalReduced": 31598,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 16560,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 11132,
+      "totalReduced": 10617,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 1127,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 1089,
+      "type": "Mage"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 1052,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 32113,
+    "totalReduced": 31598,
+    "type": 1,
+    "uses": 64
+   },
+   {
+    "abilityIcon": "ability_rogue_shadowstrike.jpg",
+    "actor": 134,
+    "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292387,
+    "hitCount": 51,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 292,
+      "count": 49,
+      "max": 2096,
+      "min": 745,
+      "total": 94807,
+      "totalReduced": 94515,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 1619,
+      "min": 1611,
+      "total": 3230,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 5601,
+      "count": 288,
+      "max": 1242,
+      "min": 429,
+      "total": 330137,
+      "totalReduced": 324536,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 10,
+    "missdetails": [
+     {
+      "count": 10,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Strike",
+    "overheal": 25217,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 428174,
+      "totalReduced": 422281,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 273747,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 140285,
+      "totalReduced": 135611,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 10461,
+      "totalReduced": 9242,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 2063,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 1618,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 288,
+    "tickMissCount": 0,
+    "total": 428174,
+    "totalReduced": 422281,
+    "type": 32,
+    "uptime": 585039,
+    "uses": 62
+   },
+   {
+    "abilityIcon": "spell_arcane_blink.jpg",
+    "actor": 134,
+    "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292467,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 4,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Blink",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 8,
+    "uses": 14
+   },
+   {
+    "abilityIcon": "spell_holy_circleofrenewal_shadow.jpg",
+    "actor": 134,
+    "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305053,
+    "hitCount": 65,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 22447,
+      "count": 65,
+      "max": 3961,
+      "min": 1290,
+      "total": 224453,
+      "totalReduced": 202006,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 9,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Parry"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Barrage",
+    "overheal": 6483,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 224453,
+      "totalReduced": 202006,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 31869,
+      "totalReduced": 27132,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 31743,
+      "totalReduced": 26929,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 28148,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 28080,
+      "totalReduced": 26397,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 21389,
+      "totalReduced": 17854,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 224453,
+    "totalReduced": 202006,
+    "type": 32,
+    "uses": 60
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 373,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 12252,
+      "count": 237,
+      "max": 3554,
+      "min": 1089,
+      "total": 363640,
+      "totalReduced": 351388,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 35,
+      "count": 2,
+      "max": 4472,
+      "min": 2469,
+      "total": 6941,
+      "totalReduced": 6906,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 5457,
+      "count": 55,
+      "max": 2355,
+      "min": 1030,
+      "total": 66176,
+      "totalReduced": 60719,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 3609,
+      "count": 79,
+      "max": 5317,
+      "min": 1633,
+      "total": 176118,
+      "totalReduced": 172509,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 198,
+    "missdetails": [
+     {
+      "count": 54,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 122,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 22,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 744772,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 612875,
+      "totalReduced": 591522,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 134,
+      "actorIcon": "custom-icon-spell_holy_circleofrenewal_shadow.jpg",
+      "actorName": "Sonya Darkhallow",
+      "actorType": "Boss",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 373,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 12252,
+        "count": 237,
+        "max": 3554,
+        "min": 1089,
+        "total": 363640,
+        "totalReduced": 351388,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 35,
+        "count": 2,
+        "max": 4472,
+        "min": 2469,
+        "total": 6941,
+        "totalReduced": 6906,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 5457,
+        "count": 55,
+        "max": 2355,
+        "min": 1030,
+        "total": 66176,
+        "totalReduced": 60719,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 3609,
+        "count": 79,
+        "max": 5317,
+        "min": 1633,
+        "total": 176118,
+        "totalReduced": 172509,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 184,
+      "missdetails": [
+       {
+        "count": 51,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 111,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 22,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 744772,
+      "sources": [
+       {
+        "name": "Sonya Darkhallow",
+        "total": 612875,
+        "totalReduced": 591522,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 351733,
+        "totalReduced": 344664,
+        "type": "Druid"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 190622,
+        "totalReduced": 176338,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 26016,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 18753,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 10198,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 612875,
+      "totalReduced": 591522,
+      "type": 1,
+      "uses": 557
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 139,
+      "actorIcon": "custom-icon-inv_nullstone_shadow.jpg",
+      "actorName": "Spirit of Vengeance",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 5,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 4,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 1,
+      "uses": 5
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 140,
+      "actorIcon": "custom-icon-inv_nullstone_shadow.jpg",
+      "actorName": "Spirit of Vengeance",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 9,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 7,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 1,
+      "uses": 9
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 351733,
+      "totalReduced": 344664,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 190622,
+      "totalReduced": 176338,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 26016,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 18753,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 10198,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 612875,
+    "totalReduced": 591522,
+    "type": 1,
+    "uses": 571
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 138,
+    "actorIcon": "NPC",
+    "actorName": "Avatar of Vengeance",
+    "actorType": "NPC",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": -32,
+    "hitCount": 87,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 3138,
+      "count": 62,
+      "max": 2021,
+      "min": 727,
+      "total": 84567,
+      "totalReduced": 81429,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 2245,
+      "min": 1495,
+      "total": 6730,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2893,
+      "min": 2892,
+      "total": 5785,
+      "type": "Resisted Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 1429,
+      "count": 1,
+      "max": 1429,
+      "min": 1429,
+      "total": 1429,
+      "totalReduced": 0,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 6780,
+      "count": 18,
+      "max": 2631,
+      "min": 1308,
+      "total": 33063,
+      "totalReduced": 26283,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 28,
+    "missdetails": [
+     {
+      "count": 9,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 15,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 42719,
+    "sources": [
+     {
+      "name": "Avatar of Vengeance",
+      "total": 131574,
+      "totalReduced": 120227,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 44902,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 44372,
+      "totalReduced": 33025,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 15816,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 10232,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 8496,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 131574,
+    "totalReduced": 120227,
+    "type": 32,
+    "uses": 115
+   },
+   {
+    "abilityIcon": "inv_nullstone_shadow.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292604,
+    "hitCount": 359,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 2944,
+      "count": 319,
+      "max": 950,
+      "min": 252,
+      "total": 210011,
+      "totalReduced": 207067,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 6961,
+      "count": 40,
+      "max": 975,
+      "min": 435,
+      "total": 32395,
+      "totalReduced": 25434,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Sphere",
+    "overheal": 78111,
+    "sources": [
+     {
+      "name": "Spirit of Vengeance",
+      "total": 204860,
+      "totalReduced": 196366,
+      "type": "NPC"
+     },
+     {
+      "name": "Spirit of Vengeance",
+      "total": 37546,
+      "totalReduced": 36135,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_nullstone_shadow.jpg",
+      "actor": 139,
+      "actorIcon": "custom-icon-inv_nullstone_shadow.jpg",
+      "actorName": "Spirit of Vengeance",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292604,
+      "hitCount": 299,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 2764,
+        "count": 264,
+        "max": 950,
+        "min": 363,
+        "total": 176393,
+        "totalReduced": 173629,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 5730,
+        "count": 35,
+        "max": 975,
+        "min": 472,
+        "total": 28467,
+        "totalReduced": 22737,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 2,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Miss"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Shadow Sphere",
+      "overheal": 62140,
+      "sources": [
+       {
+        "name": "Spirit of Vengeance",
+        "total": 204860,
+        "totalReduced": 196366,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 29413,
+        "totalReduced": 26821,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 27404,
+        "totalReduced": 24892,
+        "type": "Priest"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 24936,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 22416,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 21089,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 204860,
+      "totalReduced": 196366,
+      "type": 32,
+      "uses": 332
+     },
+     {
+      "abilityIcon": "inv_nullstone_shadow.jpg",
+      "actor": 140,
+      "actorIcon": "custom-icon-inv_nullstone_shadow.jpg",
+      "actorName": "Spirit of Vengeance",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292604,
+      "hitCount": 60,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 180,
+        "count": 55,
+        "max": 887,
+        "min": 252,
+        "total": 33618,
+        "totalReduced": 33438,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 1231,
+        "count": 5,
+        "max": 915,
+        "min": 435,
+        "total": 3928,
+        "totalReduced": 2697,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Shadow Sphere",
+      "overheal": 15971,
+      "sources": [
+       {
+        "name": "Spirit of Vengeance",
+        "total": 37546,
+        "totalReduced": 36135,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 11949,
+        "totalReduced": 10538,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 8034,
+        "type": "Druid"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 6729,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 5572,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 2204,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 37546,
+      "totalReduced": 36135,
+      "type": 32
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 36142,
+      "totalReduced": 33550,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 32970,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 32084,
+      "totalReduced": 27958,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 27988,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 27404,
+      "totalReduced": 24892,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 242406,
+    "totalReduced": 232501,
+    "type": 32,
+    "uses": 332
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 27869,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 996,
+      "min": 651,
+      "total": 3413,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dark Rune",
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 3413,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 3413,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 3413,
+    "type": 32,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "ability_ensnare.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305350,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Trap of Night",
+    "sources": [],
+    "subentries": [
+     {
+      "abilityIcon": "ability_ensnare.jpg",
+      "actor": 14,
+      "actorIcon": "Paladin",
+      "actorName": "Arthas Lichtschwur",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1305350,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 2,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Trap of Night",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 1,
+      "uptime": 19271
+     },
+     {
+      "abilityIcon": "ability_ensnare.jpg",
+      "actor": 28,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1305350,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Trap of Night",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 1,
+      "uptime": 12024
+     }
+    ],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 1,
+    "uptime": 31295
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 1870647
+ }
+}

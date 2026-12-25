@@ -81,6 +81,9 @@ def analyze(
         cov_pct = covered_cnt / len(eligible) * 100.0
         if rb.get("optional") and covered_cnt == 0:
             continue
+        # Classic/Forever WCL often omits pre-pull long buffs entirely (0% across the entire raid)
+        if kind == "long_buff" and covered_cnt == 0:
+            continue
         raid_buffs_out.append(
             {
                 "name": rb["name"],

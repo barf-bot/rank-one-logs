@@ -1,0 +1,505 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 90,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 55,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 34,
+      "max": 1283,
+      "min": 705,
+      "total": 31022,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 2030,
+      "min": 2030,
+      "total": 2030,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 10,
+      "max": 938,
+      "min": 708,
+      "total": 8488,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 10,
+      "max": 1511,
+      "min": 1058,
+      "total": 12905,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 32,
+    "missdetails": [
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 19,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 72649,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 54445,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 41261,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 11901,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 1283,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 54445,
+    "type": 1,
+    "uses": 87
+   },
+   {
+    "abilityIcon": "spell_mage_arcaneorb.jpg",
+    "actor": 90,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1297881,
+    "hitCount": 68,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 30,
+      "max": 1548,
+      "min": 1191,
+      "total": 39216,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 38,
+      "max": 1638,
+      "min": 1340,
+      "total": 56731,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Orb",
+    "overheal": 6109,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 95947,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 11048,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 9976,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 9976,
+      "type": "Priest"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 9976,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 9827,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 95947,
+    "type": 64,
+    "uses": 7
+   },
+   {
+    "abilityIcon": "spell_mage_nethertempest.jpg",
+    "actor": 90,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1295659,
+    "hitCount": 12,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 407,
+      "min": 354,
+      "total": 2307,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 457,
+      "min": 440,
+      "total": 2685,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Runic Tempest",
+    "overheal": 356,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 4992,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1246,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 1204,
+      "type": "Druid"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 890,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 802,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 457,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 4992,
+    "type": 64,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_mage_arcaneorb.jpg",
+    "actor": 90,
+    "actorIcon": "custom-icon-spell_mage_arcaneorb.jpg",
+    "actorName": "Del'lynar Songwood",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1295764,
+    "hitCount": 36,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 36,
+      "max": 1964,
+      "min": 828,
+      "total": 34439,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Orb",
+    "overheal": 373,
+    "sources": [
+     {
+      "name": "Del'lynar Songwood",
+      "total": 34439,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 5334,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 3732,
+      "type": "Druid"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 3731,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3700,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3675,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 34439,
+    "type": 64,
+    "uses": 7
+   },
+   {
+    "abilityIcon": "spell_shadow_teleport.jpg",
+    "actor": 92,
+    "actorIcon": "custom-icon-ability_mage_massinvisibility.jpg",
+    "actorName": "Arcane Image",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1295641,
+    "hitCount": 16,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 12,
+      "max": 1268,
+      "min": 1076,
+      "total": 14323,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 1383,
+      "min": 1342,
+      "total": 5448,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Cascade",
+    "overheal": 2199,
+    "sources": [
+     {
+      "name": "Arcane Image",
+      "total": 19771,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 7655,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 4764,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3607,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 2501,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 1244,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 19771,
+    "type": 64
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 2,
+    "actorIcon": "Druid",
+    "actorName": "Mr Loverlover",
+    "actorType": "Druid",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 832,
+      "min": 832,
+      "total": 832,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 832,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 832,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 832,
+    "type": 32,
+    "uses": 1
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 225829
+ }
+}

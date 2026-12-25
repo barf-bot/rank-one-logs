@@ -1,0 +1,156 @@
+{
+ "abilities": {
+  "Deepening Shadows": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 168.17,
+   "ids": [
+    1293002
+   ],
+   "non_tank_dmg_per_min": 20749.4,
+   "non_tank_dmg_per_pull": 81428.7,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 2494.1,
+   "tank_share_pct": 10.7
+  },
+  "Fan of Knives": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 8.79,
+   "ids": [
+    1292396
+   ],
+   "non_tank_dmg_per_min": 10430.3,
+   "non_tank_dmg_per_pull": 40954.3,
+   "non_tank_players_hit_pct": 53.7,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 1047.6,
+   "tank_share_pct": 9.1
+  },
+  "Mark of the Raven": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.12,
+   "ids": [
+    1310753
+   ],
+   "non_tank_dmg_per_min": 2475.3,
+   "non_tank_dmg_per_pull": 9758.3,
+   "non_tank_players_hit_pct": 34.0,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 792.6,
+   "tank_share_pct": 24.0
+  },
+  "Shadow Barrage": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 0.43,
+   "ids": [
+    1305053
+   ],
+   "non_tank_dmg_per_min": 1386.5,
+   "non_tank_dmg_per_pull": 5431.2,
+   "non_tank_players_hit_pct": 16.9,
+   "pulls_seen": 3,
+   "school": 32,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Shadow Pool": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.55,
+   "ids": [
+    1305343
+   ],
+   "non_tank_dmg_per_min": 266.2,
+   "non_tank_dmg_per_pull": 1047.2,
+   "non_tank_players_hit_pct": 11.1,
+   "pulls_seen": 1,
+   "school": 32,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Shadow Sphere": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 15.36,
+   "ids": [
+    1292604
+   ],
+   "non_tank_dmg_per_min": 2760.8,
+   "non_tank_dmg_per_pull": 10795.2,
+   "non_tank_players_hit_pct": 30.6,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 4396.0,
+   "tank_share_pct": 61.6
+  },
+  "Shadow Strike": {
+   "classification": "tank_only",
+   "hits_per_min": 3.74,
+   "ids": [
+    1292387
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 3670.7,
+   "tank_share_pct": 100.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3490,
+ "encounter_name": "Sonya Darkhallow",
+ "fetched_at": "2026-12-25T14:09:59+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 37298.5,
+ "median_kill_duration_s": 234.9,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 22.9,
+   "kills_seen": 6,
+   "name": "Avatar of Vengeance"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "Y2QrzCNnPVx9FLRD",
+   "deaths": 0,
+   "duration_s": 232.8,
+   "fight": 47
+  },
+  {
+   "code": "Rz2kvBK9MZA7XJ8c",
+   "deaths": 0,
+   "duration_s": 233.6,
+   "fight": 60
+  },
+  {
+   "code": "A78axhLKbRCTqv6y",
+   "deaths": 0,
+   "duration_s": 233.9,
+   "fight": 25
+  },
+  {
+   "code": "Bk4htfV7cWw8jbGy",
+   "deaths": 0,
+   "duration_s": 236.0,
+   "fight": 38
+  },
+  {
+   "code": "tQKBmgTNpWydD41J",
+   "deaths": 0,
+   "duration_s": 238.2,
+   "fight": 9
+  },
+  {
+   "code": "dPg7Q3XxJaKDLnfc",
+   "deaths": 0,
+   "duration_s": 238.5,
+   "fight": 39
+  }
+ ],
+ "schema_version": 1
+}

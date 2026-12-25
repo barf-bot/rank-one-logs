@@ -1,0 +1,2592 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_nature_lightning.jpg",
+    "actor": 33,
+    "actorIcon": "custom-icon-spell_nature_lightning.jpg",
+    "actorName": "Rotting Keeper",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289530,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 3606,
+      "min": 3316,
+      "total": 6922,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Wrath",
+    "sources": [
+     {
+      "name": "Rotting Keeper",
+      "total": 6922,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Zazza Jr",
+      "total": 3606,
+      "type": "Priest"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3316,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 6922,
+    "type": 8,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "spell_shadow_demonicfortitude.jpg",
+    "actor": -1,
+    "actorIcon": "NPC",
+    "actorName": "Environment",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1309598,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 952,
+      "count": 4,
+      "max": 1594,
+      "min": 1050,
+      "total": 4907,
+      "totalReduced": 3955,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Word: Death",
+    "overheal": 1633,
+    "sources": [
+     {
+      "name": "Environment",
+      "total": 4907,
+      "totalReduced": 3955,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "name": "Eir Natt",
+      "total": 4907,
+      "totalReduced": 3955,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 4907,
+    "totalReduced": 3955,
+    "type": 32
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 7,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 506,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 18448,
+      "count": 316,
+      "max": 6895,
+      "min": 708,
+      "total": 829575,
+      "totalReduced": 811127,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 62,
+      "count": 7,
+      "max": 10314,
+      "min": 4152,
+      "total": 42618,
+      "totalReduced": 42556,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 25311,
+      "count": 85,
+      "max": 3720,
+      "min": 1087,
+      "total": 201505,
+      "totalReduced": 176194,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 12803,
+      "count": 98,
+      "max": 8320,
+      "min": 2631,
+      "total": 364496,
+      "totalReduced": 351693,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 255,
+    "missdetails": [
+     {
+      "count": 56,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 172,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 26,
+      "total": 0,
+      "type": "Parry"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 2135405,
+    "sources": [
+     {
+      "name": "Ancient of Decay",
+      "total": 1417577,
+      "totalReduced": 1360953,
+      "type": "Boss"
+     },
+     {
+      "name": "Druid of the Claw",
+      "total": 11005,
+      "type": "NPC"
+     },
+     {
+      "name": "Rotting Keeper",
+      "total": 4949,
+      "type": "NPC"
+     },
+     {
+      "name": "Steelbark Ancient",
+      "total": 4663,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 48,
+      "actorIcon": "custom-icon-ability_smash.jpg",
+      "actorName": "Ancient of Decay",
+      "actorType": "Boss",
+      "critHitCount": 7,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 494,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 18448,
+        "count": 304,
+        "max": 6895,
+        "min": 1475,
+        "total": 808958,
+        "totalReduced": 790510,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 62,
+        "count": 7,
+        "max": 10314,
+        "min": 4152,
+        "total": 42618,
+        "totalReduced": 42556,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 25311,
+        "count": 85,
+        "max": 3720,
+        "min": 1087,
+        "total": 201505,
+        "totalReduced": 176194,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 12803,
+        "count": 98,
+        "max": 8320,
+        "min": 2631,
+        "total": 364496,
+        "totalReduced": 351693,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 253,
+      "missdetails": [
+       {
+        "count": 56,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 170,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 26,
+        "total": 0,
+        "type": "Parry"
+       },
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 2126472,
+      "sources": [
+       {
+        "name": "Ancient of Decay",
+        "total": 1417577,
+        "totalReduced": 1360953,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 718767,
+        "totalReduced": 708724,
+        "type": "Druid"
+       },
+       {
+        "name": "Iron Mîke",
+        "total": 304427,
+        "totalReduced": 261298,
+        "type": "Paladin"
+       },
+       {
+        "name": "Barf Yznarf",
+        "total": 226314,
+        "totalReduced": 225127,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Left Boost",
+        "total": 52127,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Jahaa Jahaa",
+        "total": 34150,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1417577,
+      "totalReduced": 1360953,
+      "type": 1,
+      "uses": 747
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 42,
+      "actorIcon": "custom-icon-ability_racial_bearform.jpg",
+      "actorName": "Druid of the Claw",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 2215,
+        "min": 1601,
+        "total": 11005,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 3797,
+      "sources": [
+       {
+        "name": "Druid of the Claw",
+        "total": 11005,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 3505,
+        "type": "Rogue"
+       },
+       {
+        "name": "Eir Natt",
+        "total": 2215,
+        "type": "Priest"
+       },
+       {
+        "icon": "Mage-Frost",
+        "name": "Expansia Forlife",
+        "total": 1932,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Zazza Jr",
+        "total": 1752,
+        "type": "Priest"
+       },
+       {
+        "icon": "Hunter-Marksmanship",
+        "name": "Apollinari Arrowsong",
+        "total": 1601,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 11005,
+      "type": 1,
+      "uses": 7
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 33,
+      "actorIcon": "custom-icon-spell_nature_lightning.jpg",
+      "actorName": "Rotting Keeper",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 3,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 3263,
+        "min": 708,
+        "total": 4949,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 903,
+      "sources": [
+       {
+        "name": "Rotting Keeper",
+        "total": 4949,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Eir Natt",
+        "total": 3263,
+        "type": "Priest"
+       },
+       {
+        "icon": "Mage-Frost",
+        "name": "Expansia Forlife",
+        "total": 978,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Zazza Jr",
+        "total": 708,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 4949,
+      "type": 1,
+      "uses": 4
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 23,
+      "actorIcon": "custom-icon-ability_smash.jpg",
+      "actorName": "Steelbark Ancient",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 3,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 1587,
+        "min": 1530,
+        "total": 4663,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 4233,
+      "sources": [
+       {
+        "name": "Steelbark Ancient",
+        "total": 4663,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Holy Bapa",
+        "total": 4663,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 4663,
+      "type": 1,
+      "uses": 3
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 718767,
+      "totalReduced": 708724,
+      "type": "Druid"
+     },
+     {
+      "name": "Iron Mîke",
+      "total": 304427,
+      "totalReduced": 261298,
+      "type": "Paladin"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 226314,
+      "totalReduced": 225127,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Left Boost",
+      "total": 52127,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Jahaa Jahaa",
+      "total": 34150,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1438194,
+    "totalReduced": 1381570,
+    "type": 1,
+    "uses": 761
+   },
+   {
+    "abilityIcon": "inv_mushroom_09.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1258971,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 216035,
+      "count": 7972,
+      "max": 3263,
+      "min": 160,
+      "total": 4337622,
+      "totalReduced": 4121587,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mycosis",
+    "overheal": 28137,
+    "sources": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 557157,
+      "totalReduced": 544729,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Left Boost",
+      "total": 283129,
+      "totalReduced": 276041,
+      "type": "Warrior"
+     },
+     {
+      "name": "Sukuna Sama",
+      "total": 273447,
+      "totalReduced": 214399,
+      "type": "Warlock"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 258502,
+      "totalReduced": 250233,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 256722,
+      "totalReduced": 254183,
+      "type": "Warrior"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 14,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 12428,
+        "count": 956,
+        "max": 1513,
+        "min": 420,
+        "total": 557157,
+        "totalReduced": 544729,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 557157,
+        "totalReduced": 544729,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 557157,
+        "totalReduced": 544729,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 956,
+      "tickMissCount": 0,
+      "total": 557157,
+      "totalReduced": 544729,
+      "type": 8,
+      "uptime": 970168
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 20,
+      "actorIcon": "Warrior",
+      "actorName": "Left Boost",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 7088,
+        "count": 474,
+        "max": 1088,
+        "min": 213,
+        "total": 283129,
+        "totalReduced": 276041,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "overheal": 781,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Left Boost",
+        "total": 283129,
+        "totalReduced": 276041,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Left Boost",
+        "total": 283129,
+        "totalReduced": 276041,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 474,
+      "tickMissCount": 0,
+      "total": 283129,
+      "totalReduced": 276041,
+      "type": 8,
+      "uptime": 496897
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 10,
+      "actorIcon": "Warlock",
+      "actorName": "Sukuna Sama",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 59048,
+        "count": 461,
+        "max": 1730,
+        "min": 412,
+        "total": 273447,
+        "totalReduced": 214399,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "name": "Sukuna Sama",
+        "total": 273447,
+        "totalReduced": 214399,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Sukuna Sama",
+        "total": 273447,
+        "totalReduced": 214399,
+        "type": "Warlock"
+       }
+      ],
+      "tickCount": 461,
+      "tickMissCount": 0,
+      "total": 273447,
+      "totalReduced": 214399,
+      "type": 8,
+      "uptime": 485929
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 6,
+      "actorIcon": "Druid",
+      "actorName": "Erzdruide Ranni",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 8269,
+        "count": 448,
+        "max": 2175,
+        "min": 453,
+        "total": 258502,
+        "totalReduced": 250233,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "name": "Erzdruide Ranni",
+        "total": 258502,
+        "totalReduced": 250233,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Erzdruide Ranni",
+        "total": 258502,
+        "totalReduced": 250233,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 448,
+      "tickMissCount": 0,
+      "total": 258502,
+      "totalReduced": 250233,
+      "type": 8,
+      "uptime": 472781
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 22,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 2539,
+        "count": 460,
+        "max": 1602,
+        "min": 160,
+        "total": 256722,
+        "totalReduced": 254183,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "overheal": 8149,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 256722,
+        "totalReduced": 254183,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 256722,
+        "totalReduced": 254183,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 460,
+      "tickMissCount": 0,
+      "total": 256722,
+      "totalReduced": 254183,
+      "type": 8,
+      "uptime": 478221
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 4,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 5868,
+        "count": 426,
+        "max": 1319,
+        "min": 412,
+        "total": 221004,
+        "totalReduced": 215136,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 221004,
+        "totalReduced": 215136,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 221004,
+        "totalReduced": 215136,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 426,
+      "tickMissCount": 0,
+      "total": 221004,
+      "totalReduced": 215136,
+      "type": 8,
+      "uptime": 442001
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 16,
+      "actorIcon": "Hunter",
+      "actorName": "Illinari Moonshadow",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 3034,
+        "count": 397,
+        "max": 1812,
+        "min": 412,
+        "total": 217527,
+        "totalReduced": 214493,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 217527,
+        "totalReduced": 214493,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 217527,
+        "totalReduced": 214493,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 397,
+      "tickMissCount": 0,
+      "total": 217527,
+      "totalReduced": 214493,
+      "type": 8,
+      "uptime": 414616
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 15,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 6847,
+        "count": 387,
+        "max": 1632,
+        "min": 213,
+        "total": 212447,
+        "totalReduced": 205600,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "overheal": 1299,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 212447,
+        "totalReduced": 205600,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 212447,
+        "totalReduced": 205600,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 387,
+      "tickMissCount": 0,
+      "total": 212447,
+      "totalReduced": 205600,
+      "type": 8,
+      "uptime": 401676
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 3,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 3125,
+        "count": 354,
+        "max": 1451,
+        "min": 453,
+        "total": 205757,
+        "totalReduced": 202632,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 205757,
+        "totalReduced": 202632,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 205757,
+        "totalReduced": 202632,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 354,
+      "tickMissCount": 0,
+      "total": 205757,
+      "totalReduced": 202632,
+      "type": 8,
+      "uptime": 373004
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 18,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 13371,
+        "count": 383,
+        "max": 2224,
+        "min": 412,
+        "total": 201551,
+        "totalReduced": 188180,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 201551,
+        "totalReduced": 188180,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 201551,
+        "totalReduced": 188180,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 383,
+      "tickMissCount": 0,
+      "total": 201551,
+      "totalReduced": 188180,
+      "type": 8,
+      "uptime": 406336
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 11,
+      "actorIcon": "Mage",
+      "actorName": "Expansia Forlife",
+      "actorType": "Mage",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 37186,
+        "count": 398,
+        "max": 1483,
+        "min": 412,
+        "total": 200712,
+        "totalReduced": 163526,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Mage-Frost",
+        "name": "Expansia Forlife",
+        "total": 200712,
+        "totalReduced": 163526,
+        "type": "Mage"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Frost",
+        "name": "Expansia Forlife",
+        "total": 200712,
+        "totalReduced": 163526,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 398,
+      "tickMissCount": 0,
+      "total": 200712,
+      "totalReduced": 163526,
+      "type": 8,
+      "uptime": 413653
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 21,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 577,
+        "count": 372,
+        "max": 1319,
+        "min": 412,
+        "total": 190672,
+        "totalReduced": 190095,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 190672,
+        "totalReduced": 190095,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 190672,
+        "totalReduced": 190095,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 372,
+      "tickMissCount": 0,
+      "total": 190672,
+      "totalReduced": 190095,
+      "type": 8,
+      "uptime": 388494
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 5,
+      "actorIcon": "Paladin",
+      "actorName": "Iron Mîke",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 18645,
+        "count": 413,
+        "max": 1306,
+        "min": 340,
+        "total": 190178,
+        "totalReduced": 171533,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "overheal": 17908,
+      "sources": [
+       {
+        "name": "Iron Mîke",
+        "total": 190178,
+        "totalReduced": 171533,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Iron Mîke",
+        "total": 190178,
+        "totalReduced": 171533,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 413,
+      "tickMissCount": 0,
+      "total": 190178,
+      "totalReduced": 171533,
+      "type": 8,
+      "uptime": 426966
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 9,
+      "actorIcon": "Priest",
+      "actorName": "Eir Natt",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 8853,
+        "count": 347,
+        "max": 989,
+        "min": 412,
+        "total": 173946,
+        "totalReduced": 165093,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "name": "Eir Natt",
+        "total": 173946,
+        "totalReduced": 165093,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Eir Natt",
+        "total": 173946,
+        "totalReduced": 165093,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 347,
+      "tickMissCount": 0,
+      "total": 173946,
+      "totalReduced": 165093,
+      "type": 8,
+      "uptime": 370540
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 17,
+      "actorIcon": "Priest",
+      "actorName": "Zazza Jr",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 19803,
+        "count": 344,
+        "max": 742,
+        "min": 412,
+        "total": 170310,
+        "totalReduced": 150507,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Zazza Jr",
+        "total": 170310,
+        "totalReduced": 150507,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Zazza Jr",
+        "total": 170310,
+        "totalReduced": 150507,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 344,
+      "tickMissCount": 0,
+      "total": 170310,
+      "totalReduced": 150507,
+      "type": 8,
+      "uptime": 363114
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 13,
+      "actorIcon": "Druid",
+      "actorName": "Barf Yznarf",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 2348,
+        "count": 282,
+        "max": 3263,
+        "min": 453,
+        "total": 170131,
+        "totalReduced": 167783,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "name": "Barf Yznarf",
+        "total": 170131,
+        "totalReduced": 167783,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Barf Yznarf",
+        "total": 170131,
+        "totalReduced": 167783,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 282,
+      "tickMissCount": 0,
+      "total": 170131,
+      "totalReduced": 167783,
+      "type": 8,
+      "uptime": 296304
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 2,
+      "actorIcon": "Shaman",
+      "actorName": "Jahaa Jahaa",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 2012,
+        "count": 305,
+        "max": 1298,
+        "min": 412,
+        "total": 163699,
+        "totalReduced": 161687,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Jahaa Jahaa",
+        "total": 163699,
+        "totalReduced": 161687,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Jahaa Jahaa",
+        "total": 163699,
+        "totalReduced": 161687,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 305,
+      "tickMissCount": 0,
+      "total": 163699,
+      "totalReduced": 161687,
+      "type": 8,
+      "uptime": 323397
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 12,
+      "actorIcon": "Hunter",
+      "actorName": "Apollinari Arrowsong",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 2646,
+        "count": 252,
+        "max": 759,
+        "min": 473,
+        "total": 140552,
+        "totalReduced": 137906,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Hunter-Marksmanship",
+        "name": "Apollinari Arrowsong",
+        "total": 140552,
+        "totalReduced": 137906,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-Marksmanship",
+        "name": "Apollinari Arrowsong",
+        "total": 140552,
+        "totalReduced": 137906,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 252,
+      "tickMissCount": 0,
+      "total": 140552,
+      "totalReduced": 137906,
+      "type": 8,
+      "uptime": 268856
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 1,
+      "actorIcon": "Paladin",
+      "actorName": "Holy Bapa",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 2348,
+        "count": 265,
+        "max": 742,
+        "min": 206,
+        "total": 126414,
+        "totalReduced": 124066,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Holy Bapa",
+        "total": 126414,
+        "totalReduced": 124066,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Holy Bapa",
+        "total": 126414,
+        "totalReduced": 124066,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 265,
+      "tickMissCount": 0,
+      "total": 126414,
+      "totalReduced": 124066,
+      "type": 8,
+      "uptime": 284327
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 7,
+      "actorIcon": "Shaman",
+      "actorName": "Ziz Questionable",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 248,
+        "max": 989,
+        "min": 412,
+        "total": 123765,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 123765,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 123765,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 248,
+      "tickMissCount": 0,
+      "total": 123765,
+      "type": 8,
+      "uptime": 271167
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 557157,
+      "totalReduced": 544729,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Left Boost",
+      "total": 283129,
+      "totalReduced": 276041,
+      "type": "Warrior"
+     },
+     {
+      "name": "Sukuna Sama",
+      "total": 273447,
+      "totalReduced": 214399,
+      "type": "Warlock"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 258502,
+      "totalReduced": 250233,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 256722,
+      "totalReduced": 254183,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 7972,
+    "tickMissCount": 0,
+    "total": 4337622,
+    "totalReduced": 4121587,
+    "type": 8,
+    "uptime": 2946784
+   },
+   {
+    "abilityIcon": "spell_deathknight_necroticplague.jpg",
+    "actor": 48,
+    "actorIcon": "custom-icon-ability_smash.jpg",
+    "actorName": "Ancient of Decay",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1258572,
+    "hitCount": 189,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 17735,
+      "count": 182,
+      "max": 7655,
+      "min": 1366,
+      "total": 651260,
+      "totalReduced": 633525,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 175,
+      "count": 7,
+      "max": 3050,
+      "min": 2503,
+      "total": 18076,
+      "totalReduced": 17901,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 32,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 29,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rotting Breath",
+    "overheal": 13009,
+    "sources": [
+     {
+      "name": "Ancient of Decay",
+      "total": 669336,
+      "totalReduced": 651426,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 248612,
+      "totalReduced": 246520,
+      "type": "Druid"
+     },
+     {
+      "name": "Iron Mîke",
+      "total": 109804,
+      "totalReduced": 100679,
+      "type": "Paladin"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 90463,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 32853,
+      "totalReduced": 31679,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 31630,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 669336,
+    "totalReduced": 651426,
+    "type": 8,
+    "uptime": 2334935,
+    "uses": 185
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 10,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 962,
+      "count": 10,
+      "max": 999,
+      "min": 645,
+      "total": 8375,
+      "totalReduced": 7413,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 5966,
+      "totalReduced": 5004,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-Marksmanship",
+      "name": "Apollinari Arrowsong",
+      "total": 1639,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 770,
+      "type": "Druid"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 18,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 7,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 962,
+        "count": 7,
+        "max": 999,
+        "min": 645,
+        "total": 5966,
+        "totalReduced": 5004,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 5966,
+        "totalReduced": 5004,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 5966,
+        "totalReduced": 5004,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 5966,
+      "totalReduced": 5004,
+      "type": 32,
+      "uses": 7
+     },
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 12,
+      "actorIcon": "Hunter",
+      "actorName": "Apollinari Arrowsong",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 896,
+        "min": 743,
+        "total": 1639,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Hunter-Marksmanship",
+        "name": "Apollinari Arrowsong",
+        "total": 1639,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-Marksmanship",
+        "name": "Apollinari Arrowsong",
+        "total": 1639,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1639,
+      "type": 32,
+      "uses": 2
+     },
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 3,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 770,
+        "min": 770,
+        "total": 770,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 770,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 770,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 770,
+      "type": 32,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 5966,
+      "totalReduced": 5004,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-Marksmanship",
+      "name": "Apollinari Arrowsong",
+      "total": 1639,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 770,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 8375,
+    "totalReduced": 7413,
+    "type": 32,
+    "uses": 10
+   },
+   {
+    "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+    "actor": 49,
+    "actorIcon": "custom-icon-inv_helm_armor_fungarian_d_01_red.jpg",
+    "actorName": "Fungus",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1315458,
+    "hitCount": 205,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 17712,
+      "count": 159,
+      "max": 8220,
+      "min": 2283,
+      "total": 553892,
+      "totalReduced": 536180,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 8482,
+      "count": 46,
+      "max": 7895,
+      "min": 2699,
+      "total": 195234,
+      "totalReduced": 186752,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 6,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Spore Explosion",
+    "overheal": 35231,
+    "sources": [
+     {
+      "name": "Fungus",
+      "total": 749126,
+      "totalReduced": 722932,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Jahaa Jahaa",
+      "total": 127219,
+      "type": "Shaman"
+     },
+     {
+      "name": "Sukuna Sama",
+      "total": 78092,
+      "totalReduced": 59527,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 72870,
+      "type": "Priest"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Zazza Jr",
+      "total": 66872,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 57086,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 749126,
+    "totalReduced": 722932,
+    "type": 8,
+    "uses": 3273
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 27869,
+    "hitCount": 7,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 607,
+      "count": 7,
+      "max": 1086,
+      "min": 607,
+      "total": 6105,
+      "totalReduced": 5498,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dark Rune",
+    "sources": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Zazza Jr",
+      "total": 3147,
+      "totalReduced": 2540,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 2958,
+      "type": "Druid"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 17,
+      "actorIcon": "Priest",
+      "actorName": "Zazza Jr",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 27869,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 607,
+        "count": 4,
+        "max": 991,
+        "min": 607,
+        "total": 3147,
+        "totalReduced": 2540,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Dark Rune",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Zazza Jr",
+        "total": 3147,
+        "totalReduced": 2540,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Zazza Jr",
+        "total": 3147,
+        "totalReduced": 2540,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 3147,
+      "totalReduced": 2540,
+      "type": 32,
+      "uses": 4
+     },
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 3,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 27869,
+      "hitCount": 3,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 1086,
+        "min": 921,
+        "total": 2958,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Dark Rune",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 2958,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 2958,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 2958,
+      "type": 32,
+      "uses": 3
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Zazza Jr",
+      "total": 3147,
+      "totalReduced": 2540,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 2958,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 6105,
+    "totalReduced": 5498,
+    "type": 32,
+    "uses": 7
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 4,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 9,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 7,
+      "max": 529,
+      "min": 364,
+      "total": 3128,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 414,
+      "min": 414,
+      "total": 414,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 620,
+      "min": 620,
+      "total": 620,
+      "type": "Resisted Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 459,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 4162,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 4162,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 4162,
+    "type": 4,
+    "uses": 9
+   },
+   {
+    "abilityIcon": "ability_smash.jpg",
+    "actor": 48,
+    "actorIcon": "custom-icon-ability_smash.jpg",
+    "actorName": "Ancient of Decay",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1258277,
+    "hitCount": 148,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 5513,
+      "count": 135,
+      "max": 9465,
+      "min": 2675,
+      "total": 543738,
+      "totalReduced": 538225,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 1983,
+      "count": 13,
+      "max": 5306,
+      "min": 3546,
+      "total": 51786,
+      "totalReduced": 49803,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 72,
+    "missdetails": [
+     {
+      "count": 18,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 48,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Putrid Strike",
+    "overheal": 1056748,
+    "sources": [
+     {
+      "name": "Ancient of Decay",
+      "total": 595524,
+      "totalReduced": 588028,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 270449,
+      "totalReduced": 269267,
+      "type": "Druid"
+     },
+     {
+      "name": "Iron Mîke",
+      "total": 152214,
+      "totalReduced": 145900,
+      "type": "Paladin"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 103818,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 24700,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 10595,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 595524,
+    "totalReduced": 588028,
+    "type": 1,
+    "uses": 220
+   },
+   {
+    "abilityIcon": "ability_creature_poison_06.jpg",
+    "actor": 48,
+    "actorIcon": "custom-icon-ability_smash.jpg",
+    "actorName": "Ancient of Decay",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1259290,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 109,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 106,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Putrefaction",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 8
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 3660387
+ }
+}

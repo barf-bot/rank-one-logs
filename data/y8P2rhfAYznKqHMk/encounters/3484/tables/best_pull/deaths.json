@@ -1,0 +1,144 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1322304,
+       "icon": "inv_weapon_hand_08.jpg",
+       "name": "Crystal Breaker",
+       "total": 7476,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Amethrax",
+       "total": 7476,
+       "type": "Boss"
+      }
+     ],
+     "total": 7476
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_weapon_hand_08.jpg",
+       "guid": 1322304,
+       "name": "Crystal Breaker",
+       "type": 1
+      },
+      "amount": 5280,
+      "fight": 34,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 2196,
+      "sourceID": 86,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 2722425,
+      "type": "damage",
+      "unmitigatedAmount": 7443
+     }
+    ],
+    "fight": 34,
+    "guid": 1449916,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Shaman-Enhancement",
+    "id": 26,
+    "killingBlow": {
+     "abilityIcon": "inv_weapon_hand_08.jpg",
+     "guid": 1322304,
+     "name": "Crystal Breaker",
+     "type": 1
+    },
+    "name": "Snille Blixt",
+    "overkill": 2196,
+    "timestamp": 2722465,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1322304,
+       "icon": "inv_weapon_hand_08.jpg",
+       "name": "Crystal Breaker",
+       "total": 8157,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Amethrax",
+       "total": 8157,
+       "type": "Boss"
+      }
+     ],
+     "total": 8157
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_weapon_hand_08.jpg",
+       "guid": 1322304,
+       "name": "Crystal Breaker",
+       "type": 1
+      },
+      "amount": 5698,
+      "fight": 34,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 2459,
+      "sourceID": 86,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "timestamp": 2722425,
+      "type": "damage",
+      "unmitigatedAmount": 7443
+     }
+    ],
+    "fight": 34,
+    "guid": 6870075,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 16,
+    "killingBlow": {
+     "abilityIcon": "inv_weapon_hand_08.jpg",
+     "guid": 1322304,
+     "name": "Crystal Breaker",
+     "type": 1
+    },
+    "name": "Mr Loverlover",
+    "overkill": 2459,
+    "timestamp": 2722473,
+    "type": "Druid"
+   }
+  ]
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "abilities": {
+  "Arcane Wrath": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 19.54,
+   "ids": [
+    1280471
+   ],
+   "non_tank_dmg_per_min": 5099.2,
+   "non_tank_dmg_per_pull": 13383.0,
+   "non_tank_players_hit_pct": 2.7,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 14853.4,
+   "tank_share_pct": 71.8
+  },
+  "Ferocious Bite": {
+   "classification": "tank_only",
+   "hits_per_min": 1.53,
+   "ids": [
+    1289142
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 2,
+   "school": 1,
+   "tank_dmg_per_min": 472.9,
+   "tank_share_pct": 100.0
+  },
+  "Hellfire (Rank 3)": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.45,
+   "ids": [
+    11684
+   ],
+   "non_tank_dmg_per_min": 115.0,
+   "non_tank_dmg_per_pull": 299.5,
+   "non_tank_players_hit_pct": 0.9,
+   "pulls_seen": 1,
+   "school": 4,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Hurricane": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 8.8,
+   "ids": [
+    1289130
+   ],
+   "non_tank_dmg_per_min": 8841.3,
+   "non_tank_dmg_per_pull": 23295.5,
+   "non_tank_players_hit_pct": 27.8,
+   "pulls_seen": 2,
+   "school": 8,
+   "tank_dmg_per_min": 395.9,
+   "tank_share_pct": 4.3
+  },
+  "Immolation": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.0,
+   "ids": [
+    20153
+   ],
+   "non_tank_dmg_per_min": 249.8,
+   "non_tank_dmg_per_pull": 650.3,
+   "non_tank_players_hit_pct": 10.2,
+   "pulls_seen": 1,
+   "school": 4,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Mass Insect Swarm": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 8.56,
+   "ids": [
+    1289133
+   ],
+   "non_tank_dmg_per_min": 8462.2,
+   "non_tank_dmg_per_pull": 20448.3,
+   "non_tank_players_hit_pct": 38.6,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 1315.6,
+   "tank_share_pct": 14.2
+  },
+  "Maul": {
+   "classification": "tank_only",
+   "hits_per_min": 2.96,
+   "ids": [
+    1289144
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 9048.3,
+   "tank_share_pct": 100.0
+  },
+  "Moonfire": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 4.88,
+   "ids": [
+    1280468
+   ],
+   "non_tank_dmg_per_min": 1836.8,
+   "non_tank_dmg_per_pull": 4839.2,
+   "non_tank_players_hit_pct": 1.9,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 7361.6,
+   "tank_share_pct": 77.9
+  },
+  "Rake": {
+   "classification": "tank_only",
+   "hits_per_min": 3.64,
+   "ids": [
+    1289140
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 2,
+   "school": 1,
+   "tank_dmg_per_min": 477.0,
+   "tank_share_pct": 100.0
+  },
+  "Rip": {
+   "classification": "tank_only",
+   "hits_per_min": 3.87,
+   "ids": [
+    1289141
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 3,
+   "school": 1,
+   "tank_dmg_per_min": 1177.8,
+   "tank_share_pct": 100.0
+  },
+  "Starsurge": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.29,
+   "ids": [
+    1280472
+   ],
+   "non_tank_dmg_per_min": 2206.1,
+   "non_tank_dmg_per_pull": 5814.8,
+   "non_tank_players_hit_pct": 1.9,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 6993.7,
+   "tank_share_pct": 73.4
+  },
+  "Sunfire": {
+   "classification": "tank_only",
+   "hits_per_min": 8.86,
+   "ids": [
+    1280669
+   ],
+   "non_tank_dmg_per_min": 276.2,
+   "non_tank_dmg_per_pull": 634.3,
+   "non_tank_players_hit_pct": 2.7,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 5550.4,
+   "tank_share_pct": 95.7
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3347,
+ "encounter_name": "Council of Thorns",
+ "fetched_at": "2026-12-25T14:09:32+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 9149.4,
+ "median_kill_duration_s": 143.8,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "jFQ3pgLrxqA91Wdc",
+   "deaths": 0,
+   "duration_s": 127.9,
+   "fight": 50
+  },
+  {
+   "code": "9hj8AFXgaYRv1Tcq",
+   "deaths": 0,
+   "duration_s": 134.6,
+   "fight": 74
+  },
+  {
+   "code": "mQwA6FaykPTfg3Gh",
+   "deaths": 0,
+   "duration_s": 141.2,
+   "fight": 33
+  },
+  {
+   "code": "nj1CTmwqxbJGQ8aF",
+   "deaths": 0,
+   "duration_s": 146.4,
+   "fight": 34
+  },
+  {
+   "code": "gmdJFbj2TZayLKwP",
+   "deaths": 0,
+   "duration_s": 156.2,
+   "fight": 3
+  },
+  {
+   "code": "n6qLymFQx4a8vMC2",
+   "deaths": 0,
+   "duration_s": 159.7,
+   "fight": 39
+  }
+ ],
+ "schema_version": 1
+}

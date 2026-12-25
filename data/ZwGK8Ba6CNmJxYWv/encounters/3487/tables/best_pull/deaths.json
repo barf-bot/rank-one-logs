@@ -1,0 +1,121 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1295641,
+       "icon": "spell_shadow_teleport.jpg",
+       "name": "Arcane Cascade",
+       "total": 5004,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 404,
+     "sources": [
+      {
+       "name": "Arcane Image",
+       "total": 5004,
+       "type": "NPC"
+      }
+     ],
+     "total": 5004
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_teleport.jpg",
+       "guid": 1295641,
+       "name": "Arcane Cascade",
+       "type": 64
+      },
+      "amount": 991,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 134,
+      "overkill": 216,
+      "resisted": 134,
+      "sourceID": 92,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 4155993,
+      "type": "damage",
+      "unmitigatedAmount": 1341
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_teleport.jpg",
+       "guid": 1295641,
+       "name": "Arcane Cascade",
+       "type": 64
+      },
+      "amount": 1342,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 92,
+      "sourceInstance": 4,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 4155993,
+      "type": "damage",
+      "unmitigatedAmount": 1342
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_teleport.jpg",
+       "guid": 1295641,
+       "name": "Arcane Cascade",
+       "type": 64
+      },
+      "amount": 1080,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 270,
+      "resisted": 270,
+      "sourceID": 92,
+      "sourceInstance": 3,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 4155993,
+      "type": "damage",
+      "unmitigatedAmount": 1350
+     }
+    ],
+    "fight": 44,
+    "guid": 7443225,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Balance",
+    "id": 1,
+    "killingBlow": {
+     "abilityIcon": "spell_shadow_teleport.jpg",
+     "guid": 1295641,
+     "name": "Arcane Cascade",
+     "type": 64
+    },
+    "name": "Moon Magic",
+    "overkill": 216,
+    "timestamp": 4156030,
+    "type": "Druid"
+   }
+  ]
+ }
+}

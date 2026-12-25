@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3491,
+  "name": "Chillhowl",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 80,
+  "summary": "10-man Frost beast boss: spread >=5 yd to reduce Snowlder Toss / Stalagmite Upheaval splash, pull boss away from Furious Smash ground puddles.",
+  "mechanics": [
+    {
+      "name": "Rime Slam",
+      "ids": [1302623],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Frost",
+      "how_to_fix": "Tank-only frontal/slam; keep non-tanks behind the boss."
+    },
+    {
+      "name": "Snowlder Toss",
+      "ids": [1302846],
+      "classification": "spread_positioning",
+      "applies_to": "non_tanks",
+      "spread_yards": 5,
+      "school": "Frost",
+      "how_to_fix": "Spread >=5 yd to avoid splash damage."
+    },
+    {
+      "name": "Furious Smash",
+      "ids": [1304936],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Move boss and raid out of ground puddles."
+    },
+    {
+      "name": "Snowdrift",
+      "ids": [1305338],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Avoid standing in snowdrifts."
+    },
+    {
+      "name": "Stalagmite Upheaval",
+      "ids": [1302989, 1305105],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Expected raid damage; stay spread >=5 yd."
+    },
+    {
+      "name": "Blizzard",
+      "ids": [1311628],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Frost",
+      "how_to_fix": "Expected Frost AoE; mitigate/heal through or step out of edges."
+    }
+  ],
+  "analysis_notes": [
+    "Blizzard and Stalagmite Upheaval hit 83-100% of non-tanks even in top 0-death kills."
+  ]
+}

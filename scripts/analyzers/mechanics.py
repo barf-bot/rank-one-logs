@@ -1,4 +1,4 @@
-"""Avoidable damage and encounter-specific mechanics analyzer."""
+"""Empirical + curated mechanics, positioning, priority-add, swap, dispel & interrupt analyzer."""
 from __future__ import annotations
 
 import bisect
@@ -8,137 +8,452 @@ from typing import Any
 
 from .common import fmt_num
 
+SELF_DAMAGE_IGNORE = {
+    "dark rune",
+    "demonic rune",
+    "goblin sapper charge",
+    "super sapper charge",
+    "hellfire",
+    "life tap",
+    "power infusion",
+}
 
-def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
+DISPEL_SCHOOLS = {
+    "Priest": "Magic/Disease",
+    "Paladin": "Magic/Poison/Disease",
+    "Druid": "Curse/Poison",
+    "Shaman": "Poison/Disease",
+    "Mage": "Curse",
+}
+
+ELEVATED_UNAVOIDABLE_RATIO = 1.65
+ELEVATED_SPREAD_RATIO = 1.75
+
+
+def _is_self_dmg(name: str) -> bool:
+    low = (name or "").strip().lower()
+    return low in SELF_DAMAGE_IGNORE or low.startswith("hellfire") or "sapper charge" in low or "dark rune" in low or "demonic rune" in low
+
+
+def _group_aoe_bursts(events: list[dict[str, Any]], burst_ms: int = 100) -> list[dict[str, Any]]:
+    """Group simultaneous applydebuff events by (fight, sourceID) so AoE hits count as 1 trigger."""
+    by_fs: dict[tuple[Any, Any], list[dict[str, Any]]] = collections.defaultdict(list)
+    for ev in events:
+        by_fs[(ev.get("fight"), ev.get("sourceID"))].append(ev)
+    bursts: list[dict[str, Any]] = []
+    for (fid, sid), evs in by_fs.items():
+        evs.sort(key=lambda e: int(e.get("timestamp") or 0))
+        cur: list[dict[str, Any]] = []
+        for ev in evs:
+            ts = int(ev.get("timestamp") or 0)
+            if cur and ts - int(cur[-1].get("timestamp") or 0) <= burst_ms:
+                cur.append(ev)
+            else:
+                if cur:
+                    bursts.append({
+                        "fight": fid,
+                        "source_id": sid,
+                        "timestamp": int(cur[0].get("timestamp") or 0),
+                        "targets_hit": len({e.get("targetID") for e in cur}),
+                    })
+                cur = [ev]
+        if cur:
+            bursts.append({
+                "fight": fid,
+                "source_id": sid,
+                "timestamp": int(cur[0].get("timestamp") or 0),
+                "targets_hit": len({e.get("targetID") for e in cur}),
+            })
+    return bursts
+
+
+def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Combine curated v2 mechanics[] (or v1 avoidable_abilities[]) with empirical baseline."""
+    by_name: dict[str, dict[str, Any]] = {}
+    bl_abs = (baseline or {}).get("abilities") or {}
+
+    # Seed from empirical baseline first
+    for nm, info in bl_abs.items():
+        cls = info.get("classification") or "spread_or_mitigatable"
+        by_name[nm.lower()] = {
+            "name": nm,
+            "ids": set(int(x) for x in (info.get("ids") or [])),
+            "classification": cls,
+            "applies_to": "non_tanks" if cls == "tank_only" else "all",
+            "spread_yards": None,
+            "how_to_fix": "",
+            "source": "baseline",
+            "base_nt_dpm": float(info.get("non_tank_dmg_per_min") or 0.0),
+            "base_nt_pull": float(info.get("non_tank_dmg_per_pull") or 0.0),
+            "base_tank_dpm": float(info.get("tank_dmg_per_min") or 0.0),
+            "base_hit_pct": float(info.get("non_tank_players_hit_pct") or 0.0),
+        }
+
+    # Layer curated v2 mechanics[]
+    for m in (cfg or {}).get("mechanics") or []:
+        nm = m.get("name") or ""
+        if not nm:
+            continue
+        key = nm.lower()
+        existing = by_name.get(key) or {
+            "name": nm,
+            "ids": set(),
+            "classification": m.get("classification", "strictly_avoidable"),
+            "applies_to": m.get("applies_to", "all"),
+            "spread_yards": None,
+            "how_to_fix": "",
+            "source": "curated",
+            "base_nt_dpm": 0.0,
+            "base_nt_pull": 0.0,
+            "base_tank_dpm": 0.0,
+            "base_hit_pct": 0.0,
+        }
+        existing["name"] = nm
+        existing["ids"].update(int(x) for x in (m.get("ids") or []))
+        if m.get("classification"):
+            existing["classification"] = m["classification"]
+        if m.get("applies_to"):
+            existing["applies_to"] = m["applies_to"]
+        if m.get("spread_yards"):
+            existing["spread_yards"] = float(m["spread_yards"])
+        if m.get("how_to_fix"):
+            existing["how_to_fix"] = m["how_to_fix"]
+        existing["source"] = "curated+baseline" if existing["source"] == "baseline" else "curated"
+        by_name[key] = existing
+
+    # Layer legacy v1 avoidable_abilities[]
+    for ab in (cfg or {}).get("avoidable_abilities") or []:
+        nm = ab.get("name") or ""
+        if not nm:
+            continue
+        key = nm.lower()
+        if key in by_name and by_name[key]["source"].startswith("curated"):
+            continue
+        existing = by_name.get(key) or {
+            "name": nm,
+            "ids": set(),
+            "classification": "strictly_avoidable",
+            "applies_to": ab.get("applies_to", "all"),
+            "spread_yards": None,
+            "how_to_fix": ab.get("explanation", ""),
+            "source": "curated",
+            "base_nt_dpm": 0.0,
+            "base_nt_pull": 0.0,
+            "base_tank_dpm": 0.0,
+            "base_hit_pct": 0.0,
+        }
+        existing["ids"].update(int(x) for x in (ab.get("ids") or []))
+        existing["applies_to"] = ab.get("applies_to", existing["applies_to"])
+        if ab.get("explanation"):
+            existing["how_to_fix"] = ab["explanation"]
+        if existing["classification"] not in ("strictly_avoidable", "spread_positioning", "tank_only"):
+            existing["classification"] = "strictly_avoidable"
+        existing["source"] = "curated+baseline" if existing["source"] == "baseline" else "curated"
+        by_name[key] = existing
+
+    return list(by_name.values())
+
+
+def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> dict[str, Any]:
     cfg = bundle.get("encounter_cfg")
+    baseline = bundle.get("encounter_baseline")
     players_by_id = bundle["players_by_id"]
     dt_all = bundle["tables"]["damagetaken"]
     dt_best = {e["id"]: e for e in bundle["best_pull"]["damagetaken"] if "id" in e}
     total_pulls = max(1, len(bundle["boss_fights"]))
+    total_boss_min = max(0.1, bundle["total_boss_ms"] / 60_000.0)
+    clumps_by_ab = (pos_res or {}).get("clumps_by_ability") or {}
+    boss_dist_by_ab = (pos_res or {}).get("boss_distances") or {}
 
-    avoidable_sections = []
+    rules = _merged_rules(cfg, baseline)
+    has_rules = bool(cfg or baseline)
 
-    if cfg:
-        for ab in cfg.get("avoidable_abilities", []):
-            ids = set(ab.get("ids", []))
-            name = ab["name"]
-            applies = ab.get("applies_to", "all")
-            rows = []
-            for e in dt_all:
-                pid = e.get("id")
+    # Index damage taken per ability (split tank vs non-tank)
+    ab_dmg: dict[str, dict[str, Any]] = {}
+    def _ensure(nm: str) -> dict[str, Any]:
+        return ab_dmg.setdefault(nm, {
+            "name": nm,
+            "ids": set(),
+            "tank_dmg": 0,
+            "nt_dmg": 0,
+            "offenders": {},
+            "best_offenders": {},
+        })
+
+    for e in dt_all:
+        pid = e.get("id")
+        p = players_by_id.get(pid)
+        if not p:
+            continue
+        for a in e.get("abilities") or []:
+            nm = a.get("name") or "?"
+            if nm == "Melee" or _is_self_dmg(nm):
+                continue
+            amt = int(a.get("total") or 0)
+            if amt <= 0:
+                continue
+            slot = _ensure(nm)
+            if a.get("guid"):
+                slot["ids"].add(int(a["guid"]))
+            if p["is_tank"]:
+                slot["tank_dmg"] += amt
+            else:
+                slot["nt_dmg"] += amt
+                slot["offenders"][pid] = slot["offenders"].get(pid, 0) + amt
+
+    for e in dt_best.values():
+        pid = e.get("id")
+        p = players_by_id.get(pid)
+        if not p or p["is_tank"]:
+            continue
+        for a in e.get("abilities") or []:
+            nm = a.get("name") or "?"
+            amt = int(a.get("total") or 0)
+            if amt > 0 and nm in ab_dmg:
+                ab_dmg[nm]["best_offenders"][pid] = ab_dmg[nm]["best_offenders"].get(pid, 0) + amt
+
+    avoidable_sections: list[dict[str, Any]] = []
+    unified_rows: list[dict[str, Any]] = []
+    unavoidable_summary: list[dict[str, Any]] = []
+
+    if has_rules:
+        seen_names: set[str] = set()
+        for r in rules:
+            rname = r["name"]
+            rids = r["ids"]
+            matched_data = None
+            for anm, data in ab_dmg.items():
+                if anm.lower() == rname.lower() or (rids & data["ids"]):
+                    matched_data = data
+                    seen_names.add(anm.lower())
+                    break
+            if not matched_data:
+                continue
+
+            nt_dmg = matched_data["nt_dmg"]
+            tank_dmg = matched_data["tank_dmg"]
+            applies = r["applies_to"]
+            cls = r["classification"]
+            relevant_dmg = nt_dmg if applies == "non_tanks" else (nt_dmg + tank_dmg)
+            our_nt_dpm = nt_dmg / total_boss_min
+            base_nt_dpm = r["base_nt_dpm"]
+            ratio = (our_nt_dpm / base_nt_dpm) if base_nt_dpm >= 150.0 else (None if nt_dmg < 1000 else float("inf"))
+
+            # Determine objective label
+            is_flag = False
+            label = "UNAVOIDABLE"
+            if cls == "strictly_avoidable":
+                label = "AVOIDABLE"
+                is_flag = relevant_dmg >= 1000
+            elif cls == "tank_only":
+                label = "TANK ONLY (NT HIT)" if nt_dmg >= 1000 else "TANK ONLY"
+                is_flag = nt_dmg >= 1000
+            elif cls == "spread_positioning":
+                label = "SPREAD / POS"
+                is_flag = nt_dmg >= 2000 or (ratio is not None and ratio >= 1.4)
+            elif cls == "unavoidable_raid":
+                if ratio is not None and ratio != float("inf") and ratio >= ELEVATED_UNAVOIDABLE_RATIO:
+                    label = f"ELEVATED ({ratio:.1f}x)"
+                    is_flag = True
+                else:
+                    label = "UNAVOIDABLE"
+                    is_flag = False
+            else:  # spread_or_mitigatable
+                if ratio is not None and (ratio == float("inf") or ratio >= ELEVATED_SPREAD_RATIO):
+                    label = "ELEVATED (NEW)" if ratio == float("inf") else f"ELEVATED ({ratio:.1f}x)"
+                    is_flag = True
+                elif clumps_by_ab.get(rname):
+                    label = "SPREAD / POS"
+                    is_flag = True
+                else:
+                    label = "MITIGATABLE"
+                    is_flag = False
+
+            # Build offender rows (non-tanks unless applies_to == "all" and strictly_avoidable)
+            off_list = []
+            for pid, amt in sorted(matched_data["offenders"].items(), key=lambda x: -x[1]):
                 p = players_by_id.get(pid)
                 if not p:
                     continue
-                if applies == "non_tanks" and p["is_tank"]:
-                    continue
-                total = 0
-                for a in e.get("abilities") or []:
-                    if a.get("guid") in ids or a.get("name") == name:
-                        total += a.get("total", 0)
-                best_total = 0
-                be = dt_best.get(pid)
-                if be:
-                    for a in be.get("abilities") or []:
-                        if a.get("guid") in ids or a.get("name") == name:
-                            best_total += a.get("total", 0)
-                if total > 0:
-                    rows.append(
-                        {
-                            "id": pid,
-                            "name": p["name"],
-                            "role": p["role"],
-                            "spec": p["spec"],
-                            "total": total,
-                            "per_pull": round(total / total_pulls),
-                            "best_pull": best_total,
-                        }
-                    )
-            rows.sort(key=lambda r: r["total"], reverse=True)
-            avoidable_sections.append(
-                {
-                    "ability": name,
+                off_list.append({
+                    "id": pid,
+                    "name": p["name"],
+                    "role": p["role"],
+                    "spec": p["spec"],
+                    "total": amt,
+                    "per_pull": round(amt / total_pulls),
+                    "best_pull": matched_data["best_offenders"].get(pid, 0),
+                })
+
+            clumps = clumps_by_ab.get(rname) or []
+            pos_note = ""
+            if clumps:
+                worst = clumps[0]
+                pos_note = f"{len(clumps)} clump(s), closest {worst['min_dist_yd']} yd ({worst['player_count']}p @{worst['offset_s']}s)"
+            elif rname in boss_dist_by_ab:
+                bd = boss_dist_by_ab[rname]
+                pos_note = f"boss dist med {bd['median_yd']} yd (min {bd['min_yd']})"
+
+            urow = {
+                "ability": rname,
+                "label": label,
+                "classification": cls,
+                "applies_to": applies,
+                "spread_yards": r["spread_yards"],
+                "base_nt_dpm": round(base_nt_dpm),
+                "our_nt_dpm": round(our_nt_dpm),
+                "ratio": None if ratio is None else (99.0 if ratio == float("inf") else round(ratio, 2)),
+                "ratio_is_inf": ratio == float("inf"),
+                "total_raid_dmg": relevant_dmg,
+                "nt_dmg": nt_dmg,
+                "tank_dmg": tank_dmg,
+                "flagged": is_flag,
+                "pos_note": pos_note,
+                "clumps": clumps[:5],
+                "offenders": off_list,
+                "how_to_fix": r["how_to_fix"],
+                "source": r["source"],
+            }
+            unified_rows.append(urow)
+            if is_flag:
+                avoidable_sections.append({
+                    "ability": rname,
+                    "label": label,
                     "applies_to": applies,
-                    "explanation": ab.get("explanation", ""),
-                    "total_raid_dmg": sum(r["total"] for r in rows),
-                    "offenders": rows,
-                }
-            )
-    else:
-        # Generic fallback for bosses without an encounter config:
-        # surface top non-Melee abilities hitting non-tanks.
-        by_ab: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
-        for e in dt_all:
-            pid = e.get("id")
-            p = players_by_id.get(pid)
-            if not p or p["is_tank"]:
+                    "explanation": r["how_to_fix"] or (
+                        f"Empirical Top-Clean baseline: {fmt_num(base_nt_dpm)}/min vs our {fmt_num(our_nt_dpm)}/min"
+                    ),
+                    "total_raid_dmg": relevant_dmg,
+                    "ratio": urow["ratio"],
+                    "pos_note": pos_note,
+                    "offenders": off_list,
+                })
+            elif cls == "unavoidable_raid":
+                unavoidable_summary.append(urow)
+
+        # Also surface any high-damage non-tank abilities NOT in baseline/curated (e.g. new boss spell)
+        for anm, data in sorted(ab_dmg.items(), key=lambda x: -x[1]["nt_dmg"]):
+            if anm.lower() in seen_names or data["nt_dmg"] < 15_000:
                 continue
-            for a in e.get("abilities") or []:
-                aname = a.get("name") or "?"
-                if aname == "Melee" or (a.get("total") or 0) <= 0:
-                    continue
-                by_ab[aname].append(
-                    {
-                        "id": pid,
-                        "name": p["name"],
-                        "role": p["role"],
-                        "spec": p["spec"],
-                        "total": a["total"],
-                        "per_pull": round(a["total"] / total_pulls),
-                        "best_pull": 0,
-                    }
-                )
-        for aname, rows in sorted(by_ab.items(), key=lambda x: -sum(r["total"] for r in x[1]))[:4]:
-            rows.sort(key=lambda r: r["total"], reverse=True)
-            avoidable_sections.append(
+            off_list = [
                 {
-                    "ability": aname,
-                    "applies_to": "non_tanks (generic)",
-                    "explanation": "No encounter config for this boss yet; showing top non-melee damage taken by non-tanks.",
-                    "total_raid_dmg": sum(r["total"] for r in rows),
-                    "offenders": rows,
+                    "id": pid,
+                    "name": players_by_id[pid]["name"],
+                    "role": players_by_id[pid]["role"],
+                    "spec": players_by_id[pid]["spec"],
+                    "total": amt,
+                    "per_pull": round(amt / total_pulls),
+                    "best_pull": data["best_offenders"].get(pid, 0),
                 }
-            )
+                for pid, amt in sorted(data["offenders"].items(), key=lambda x: -x[1])
+                if pid in players_by_id
+            ]
+            unified_rows.append({
+                "ability": anm,
+                "label": "UNCLASSIFIED",
+                "classification": "unclassified",
+                "applies_to": "non_tanks",
+                "spread_yards": None,
+                "base_nt_dpm": 0,
+                "our_nt_dpm": round(data["nt_dmg"] / total_boss_min),
+                "ratio": None,
+                "ratio_is_inf": False,
+                "total_raid_dmg": data["nt_dmg"],
+                "nt_dmg": data["nt_dmg"],
+                "tank_dmg": data["tank_dmg"],
+                "flagged": False,
+                "pos_note": "",
+                "clumps": [],
+                "offenders": off_list,
+                "how_to_fix": "",
+                "source": "none",
+            })
+
+        avoidable_sections.sort(key=lambda x: (0 if "AVOIDABLE" in x["label"] or "TANK ONLY" in x["label"] else (1 if "SPREAD" in x["label"] else 2), -x["total_raid_dmg"]))
+        unified_rows.sort(key=lambda x: (0 if x["flagged"] else 1, -(x["ratio"] or 0), -x["nt_dmg"]))
+    else:
+        # NO curated config AND NO baseline — NEVER call it avoidable!
+        for anm, data in sorted(ab_dmg.items(), key=lambda x: -x[1]["nt_dmg"])[:6]:
+            if data["nt_dmg"] <= 0:
+                continue
+            off_list = [
+                {
+                    "id": pid,
+                    "name": players_by_id[pid]["name"],
+                    "role": players_by_id[pid]["role"],
+                    "spec": players_by_id[pid]["spec"],
+                    "total": amt,
+                    "per_pull": round(amt / total_pulls),
+                    "best_pull": data["best_offenders"].get(pid, 0),
+                }
+                for pid, amt in sorted(data["offenders"].items(), key=lambda x: -x[1])
+                if pid in players_by_id
+            ]
+            unified_rows.append({
+                "ability": anm,
+                "label": "UNCLASSIFIED",
+                "classification": "unclassified",
+                "applies_to": "non_tanks (unclassified)",
+                "spread_yards": None,
+                "base_nt_dpm": 0,
+                "our_nt_dpm": round(data["nt_dmg"] / total_boss_min),
+                "ratio": None,
+                "ratio_is_inf": False,
+                "total_raid_dmg": data["nt_dmg"],
+                "nt_dmg": data["nt_dmg"],
+                "tank_dmg": data["tank_dmg"],
+                "flagged": False,
+                "pos_note": "",
+                "clumps": [],
+                "offenders": off_list,
+                "how_to_fix": "Run discover_encounter.py to classify against top clean kills.",
+                "source": "none",
+            })
 
     debuffs = bundle["events"]["debuffs"]
     dispels = bundle["events"]["dispels"]
     deaths = bundle["events"]["deaths"]
 
-    # Encounter-specific: Tank swap debuff stack check
+    # Tank swap debuff stack check + armor-shred verification from positioning.py
     tank_swap_out = None
-    if cfg and cfg.get("tank_swap_debuff"):
-        ts = cfg["tank_swap_debuff"]
-        ts_id = ts["id"]
-        max_safe = int(ts.get("max_safe_stacks", 2))
-        max_by_pull_player: dict[tuple[int, int], int] = collections.defaultdict(int)
-        for ev in debuffs:
-            if ev.get("abilityGameID") != ts_id:
-                continue
-            et = ev.get("type")
-            if et == "applydebuff":
-                k = (ev.get("fight"), ev.get("targetID"))
-                max_by_pull_player[k] = max(max_by_pull_player[k], 1)
-            elif et == "applydebuffstack":
-                k = (ev.get("fight"), ev.get("targetID"))
-                max_by_pull_player[k] = max(max_by_pull_player[k], int(ev.get("stack") or 2))
+    shred_data = (pos_res or {}).get("tank_armor_shred") or []
+    shred_flagged = [t for t in shred_data if t.get("shredded_hits", 0) > 0]
+    if (cfg and cfg.get("tank_swap_debuff")) or shred_flagged:
+        ts = (cfg or {}).get("tank_swap_debuff") or {}
+        ts_id = ts.get("id")
+        max_safe = int(ts.get("max_safe_stacks", 1))
         over_stacks = []
         non_tank_hits = collections.Counter()
-        for (fid, tid), stk in sorted(max_by_pull_player.items()):
-            p = players_by_id.get(tid)
-            if not p:
-                continue
-            if p["is_tank"] and stk > max_safe:
-                over_stacks.append({"fight": fid, "player": p["name"], "max_stacks": stk})
-            elif not p["is_tank"]:
-                non_tank_hits[p["name"]] += 1
+        if ts_id:
+            max_by_pull_player: dict[tuple[int, int], int] = collections.defaultdict(int)
+            for ev in debuffs:
+                if ev.get("abilityGameID") != ts_id:
+                    continue
+                et = ev.get("type")
+                if et == "applydebuff":
+                    k = (ev.get("fight"), ev.get("targetID"))
+                    max_by_pull_player[k] = max(max_by_pull_player[k], 1)
+                elif et == "applydebuffstack":
+                    k = (ev.get("fight"), ev.get("targetID"))
+                    max_by_pull_player[k] = max(max_by_pull_player[k], int(ev.get("stack") or 2))
+            for (fid, tid), stk in sorted(max_by_pull_player.items()):
+                p = players_by_id.get(tid)
+                if not p:
+                    continue
+                if p["is_tank"] and stk > max_safe:
+                    over_stacks.append({"fight": fid, "player": p["name"], "max_stacks": stk})
+                elif not p["is_tank"]:
+                    non_tank_hits[p["name"]] += 1
         tank_swap_out = {
-            "ability": ts["name"],
+            "ability": ts.get("name") or "Armor-Shred Swap",
             "max_safe_stacks": max_safe,
-            "explanation": ts.get("explanation", ""),
+            "explanation": ts.get("explanation", "Tanks took boss melee while armor was shredded below 45% of baseline."),
             "over_stack_instances": over_stacks,
             "non_tank_pulls_hit": non_tank_hits.most_common(),
+            "armor_shred": shred_flagged,
         }
 
-    # Encounter-specific: Dispel discipline check (e.g. Mycosis)
+    # Dispel discipline check (curated timing window)
     dispel_out = None
     if cfg and cfg.get("dispel_mechanic"):
         dm = cfg["dispel_mechanic"]
@@ -151,13 +466,11 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         ]
         dis_ev = [ev for ev in dispels if ev.get("extraAbilityGameID") == did]
         deaths_ev = [ev for ev in deaths if ev.get("killingAbilityGameID") == did]
-
         app_times: dict[tuple[Any, Any], list[int]] = collections.defaultdict(list)
         for ev in apps_ev:
             app_times[(ev.get("fight"), ev.get("targetID"))].append(ev["timestamp"])
         for ts_list in app_times.values():
             ts_list.sort()
-
         delays: list[float] = []
         fast_dispellers: collections.Counter = collections.Counter()
         all_dispellers: collections.Counter = collections.Counter()
@@ -176,7 +489,6 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                 delays.append(delay_s)
                 if delay_s < too_fast:
                     fast_dispellers[sname] += 1
-
         dispel_out = {
             "ability": dm["name"],
             "explanation": dm.get("explanation", ""),
@@ -194,13 +506,14 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             "fast_dispellers": fast_dispellers.most_common(),
         }
 
-    # Encounter-specific: Stacking floor-penalty debuff (e.g. Spore-Scarred)
+    # Stacking penalty debuff (with AoE burst grouping)
     penalty_out = None
     if cfg and cfg.get("stacking_penalty_debuff"):
         sp = cfg["stacking_penalty_debuff"]
         sp_id = sp["id"]
         counts = collections.Counter()
         max_stacks = collections.Counter()
+        apply_evs = []
         for ev in debuffs:
             if ev.get("abilityGameID") != sp_id:
                 continue
@@ -210,103 +523,186 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             pname = players_by_id[tid]["name"]
             if ev.get("type") in ("applydebuff", "applydebuffstack"):
                 counts[pname] += 1
+                apply_evs.append(ev)
                 stk = int(ev.get("stack") or 1)
                 if stk > max_stacks[pname]:
                     max_stacks[pname] = stk
+        bursts = _group_aoe_bursts(apply_evs, burst_ms=100)
         penalty_out = {
             "ability": sp["name"],
             "explanation": sp.get("explanation", ""),
             "total_applications": sum(counts.values()),
+            "trigger_bursts": len(bursts),
             "by_player": [
                 {"name": nm, "applications": cnt, "max_stacks": max_stacks[nm]}
                 for nm, cnt in counts.most_common()
             ],
         }
 
+    # Priority-Add Target-Switch summary
+    priority_adds_out: list[dict[str, Any]] = []
+    add_sw = bundle.get("add_switches") or {}
+    for add in add_sw.get("adds") or []:
+        rows_p = []
+        for pid_s, info in (add.get("by_player") or {}).items():
+            pid = int(pid_s)
+            p = players_by_id.get(pid)
+            if not p:
+                continue
+            rows_p.append({
+                "id": pid,
+                "name": p["name"],
+                "role": p["role"],
+                "spec": p["spec"],
+                "delay_s": info.get("delay_s"),
+                "total_dmg": int(info.get("total_dmg") or 0),
+                "hits": int(info.get("hits") or 0),
+            })
+        rows_p.sort(key=lambda x: (-x["total_dmg"], x["delay_s"] or 999))
+        priority_adds_out.append({
+            "add_name": add.get("add_name"),
+            "share_pct": add.get("share_pct"),
+            "active_s": add.get("active_s"),
+            "total_dmg": add.get("total_dmg"),
+            "fight": add_sw.get("fight"),
+            "players": rows_p,
+        })
+
+    # Expected interrupts summary
+    interrupts_out: list[dict[str, Any]] = []
+    exp_int = (cfg or {}).get("expected_interrupts") or (baseline or {}).get("interrupted_abilities") or []
+    int_tbl = bundle["tables"].get("interrupts") or []
+    int_counts: collections.Counter = collections.Counter()
+    for e in int_tbl:
+        for ab in e.get("abilities") or []:
+            int_counts[ab.get("name") or "?"] += int(ab.get("total") or 0)
+    for ei in exp_int:
+        nm = ei.get("name") or ""
+        if not nm:
+            continue
+        base_avg = float(ei.get("avg_per_pull") or 0.0)
+        our_avg = int_counts[nm] / total_pulls
+        interrupts_out.append({
+            "name": nm,
+            "base_per_pull": round(base_avg, 1),
+            "our_per_pull": round(our_avg, 1),
+            "total": int_counts[nm],
+        })
+
     return {
-        "encounter_name": cfg["name"] if cfg else None,
+        "encounter_name": (cfg or baseline or {}).get("name") or (baseline or {}).get("encounter_name"),
         "has_config": bool(cfg),
+        "has_baseline": bool(baseline),
+        "baseline_samples": (baseline or {}).get("sample_count", 0),
         "analysis_notes": (cfg or {}).get("analysis_notes", []),
+        "unified": unified_rows,
         "avoidable": avoidable_sections,
+        "unavoidable_summary": unavoidable_summary,
         "tank_swap": tank_swap_out,
         "dispel": dispel_out,
         "penalty_debuff": penalty_out,
+        "priority_adds": priority_adds_out,
+        "interrupts": interrupts_out,
+        "has_positioning": bool((pos_res or {}).get("available")),
     }
 
 
 def render_markdown(res: dict[str, Any]) -> str:
-    lines = ["## 5. Avoidable Damage & Boss Mechanics\n"]
+    lines = ["### Mechanics & Positioning\n"]
     if res.get("analysis_notes"):
-        lines.append("**Encounter-specific interpretation notes:**")
         for note in res["analysis_notes"]:
             lines.append(f"- {note}")
         lines.append("")
-    for sec in res["avoidable"]:
-        lines.append(
-            f"### {sec['ability']} (applies to: {sec['applies_to']} · raid total: {fmt_num(sec['total_raid_dmg'])})\n"
-        )
-        if sec["explanation"]:
-            lines.append(f"> {sec['explanation']}\n")
-        if not sec["offenders"]:
-            lines.append("No hits recorded.\n")
-            continue
-        lines.append("| Player | Spec | Total Damage | Avg / Pull | Best Pull |")
-        lines.append("|---|---|---:|---:|---:|")
-        for r in sec["offenders"][:12]:
+
+    if not res["has_baseline"] and not res["has_config"]:
+        lines.append("> No curated config or empirical baseline yet — table shows **unclassified** non-melee damage taken (not confirmed avoidable).\n")
+
+    if res["unified"]:
+        lines.append("| Mechanic | Type | Clean NT/m | Our NT/m | Ratio | Total Dmg | Top Non-Tank Offenders / Pos |")
+        lines.append("|---|---|---:|---:|---:|---:|---|")
+        for r in res["unified"]:
+            if not r["flagged"] and r["classification"] == "unavoidable_raid":
+                continue
+            b_s = fmt_num(r["base_nt_dpm"]) if r["base_nt_dpm"] else "-"
+            ratio_s = "NEW!" if r["ratio_is_inf"] else (f"{r['ratio']:.1f}x" if r["ratio"] is not None else "-")
+            top3 = ", ".join(f"{o['name']} ({fmt_num(o['total'])})" for o in r["offenders"][:3])
+            if r["pos_note"]:
+                top3 = f"{r['pos_note']}" + (f" · {top3}" if top3 else "")
             lines.append(
-                f"| {r['name']} | {r['spec']} | {fmt_num(r['total'])} | {fmt_num(r['per_pull'])} | {fmt_num(r['best_pull'])} |"
+                f"| {r['ability']} | {r['label']} | {b_s} | {fmt_num(r['our_nt_dpm'])} | {ratio_s} | {fmt_num(r['total_raid_dmg'])} | {top3 or '-'} |"
             )
+        if res["unavoidable_summary"]:
+            un_bits = ", ".join(
+                f"{u['ability']} ({u['ratio']:.1f}x)" if u["ratio"] is not None else u["ability"]
+                for u in res["unavoidable_summary"]
+            )
+            lines.append(f"\n*Normal raid-wide unavoidable (within Top-Clean baseline):* {un_bits}")
         lines.append("")
 
-    if res["tank_swap"]:
+    # Priority Add target-switch table
+    for add in res.get("priority_adds") or []:
+        lines.append(f"#### Priority Add Switch: {add['add_name']} (Fight #{add['fight']} · {add['share_pct']}% dmg · {add['active_s']}s active)\n")
+        lines.append("| Player | Spec | Switch Delay | Damage | Hits |")
+        lines.append("|---|---|---:|---:|---:|")
+        for p in add["players"][:10]:
+            d_s = f"{p['delay_s']:.1f}s" if p["delay_s"] is not None else "-"
+            lines.append(f"| {p['name']} | {p['spec']} | {d_s} | {fmt_num(p['total_dmg'])} | {p['hits']} |")
+        lines.append("")
+
+    # Tank swap / armor shred verification
+    if res.get("tank_swap"):
         ts = res["tank_swap"]
-        lines.append(f"### Tank Swap Discipline: {ts['ability']} (safe <= {ts['max_safe_stacks']} stacks)\n")
+        lines.append(f"#### Tank Swap & Armor Shred: {ts['ability']}\n")
+        if ts.get("armor_shred"):
+            lines.append("| Tank | Base Armor | Shredded Melee Hits | Shredded Dmg | Min Armor | Fights |")
+            lines.append("|---|---:|---:|---:|---:|---|")
+            for t in ts["armor_shred"]:
+                f_s = ", ".join(f"#{fid}({d['hits']}x)" for fid, d in list(t["by_fight"].items())[:5])
+                lines.append(
+                    f"| {t['name']} | {fmt_num(t['baseline_armor'])} | **{t['shredded_hits']}/{t['total_melee_hits']}** | "
+                    f"{fmt_num(t['shredded_dmg'])} | {fmt_num(t['worst_armor'] or 0)} | {f_s} |"
+                )
+            lines.append("")
         if ts["over_stack_instances"]:
             lines.append(
-                f"- **Tank over-stacks (>{ts['max_safe_stacks']}):** {len(ts['over_stack_instances'])} instances: "
-                + ", ".join(f"Pull #{x['fight']} {x['player']} ({x['max_stacks']} stacks)" for x in ts["over_stack_instances"][:10])
+                f"- **Over-stacks (>{ts['max_safe_stacks']}):** "
+                + ", ".join(f"#{x['fight']} {x['player']} ({x['max_stacks']})" for x in ts["over_stack_instances"][:8])
             )
-        else:
-            lines.append(f"- **Tank over-stacks (>{ts['max_safe_stacks']}):** 0 (clean tank swaps).")
         if ts["non_tank_pulls_hit"]:
             lines.append(
-                "- **Non-tanks hit by frontal (pulls):** "
-                + ", ".join(f"{nm} ({cnt})" for nm, cnt in ts["non_tank_pulls_hit"][:10])
+                "- **Non-tanks hit:** "
+                + ", ".join(f"{nm} ({cnt} pulls)" for nm, cnt in ts["non_tank_pulls_hit"][:8])
             )
+        if not ts.get("armor_shred") and not ts["over_stack_instances"] and not ts["non_tank_pulls_hit"]:
+            lines.append(f"- Clean tank swaps (0 over-stacks >{ts['max_safe_stacks']}).")
         lines.append("")
 
-    if res["dispel"]:
+    if res.get("dispel"):
         dm = res["dispel"]
-        lines.append(f"### Dispel Discipline: {dm['ability']}\n")
-        lines.append(f"> {dm['explanation']}\n")
-        lines.append(
-            f"- Applications: **{dm['applications']}** · Dispels: **{dm['dispels']}** "
-            f"(self-dispels: {dm['self_dispels']}) · Deaths: **{dm['deaths']}**"
-        )
+        lines.append(f"#### Dispel Discipline: {dm['ability']}\n")
+        lines.append(f"- Apps: **{dm['applications']}** · Dispels: **{dm['dispels']}** (self: {dm['self_dispels']}) · Deaths: **{dm['deaths']}**")
         if dm["median_delay_s"] is not None:
             lines.append(
-                f"- Timing: median **{dm['median_delay_s']}s** · "
-                f"too fast (<{dm['too_fast_s']}s, risks raid puddle): **{dm['too_fast_count']}** · "
-                f"ideal ({dm['too_fast_s']}-{dm['too_slow_s']}s): **{dm['good_window_count']}** · "
-                f"slow (>{dm['too_slow_s']}s): **{dm['too_slow_count']}**"
+                f"- Timing: median **{dm['median_delay_s']}s** · too fast (<{dm['too_fast_s']}s): **{dm['too_fast_count']}** · "
+                f"ideal: **{dm['good_window_count']}** · slow (>{dm['too_slow_s']}s): **{dm['too_slow_count']}**"
             )
-        lines.append("- Top dispellers: " + ", ".join(f"{n} ({c})" for n, c in dm["dispellers"][:8]))
         if dm["fast_dispellers"]:
-            lines.append(
-                f"- Instant (<{dm['too_fast_s']}s) dispellers: "
-                + ", ".join(f"{n} ({c})" for n, c in dm["fast_dispellers"][:6])
-            )
+            lines.append("- Instant dispellers: " + ", ".join(f"{n} ({c})" for n, c in dm["fast_dispellers"][:6]))
         lines.append("")
 
-    if res["penalty_debuff"]:
+    if res.get("penalty_debuff"):
         pd = res["penalty_debuff"]
-        lines.append(f"### Floor Awareness: {pd['ability']} ({pd['total_applications']} total applications)\n")
-        lines.append(f"> {pd['explanation']}\n")
+        lines.append(f"#### Floor Penalty: {pd['ability']} ({pd['total_applications']} apps, {pd.get('trigger_bursts', 0)} bursts)\n")
         lines.append(
-            "Top offenders: "
-            + ", ".join(
-                f"{r['name']} ({r['applications']}x, max {r['max_stacks']} stacks)"
-                for r in pd["by_player"][:10]
-            )
+            "- Top: " + ", ".join(f"{r['name']} ({r['applications']}x, max {r['max_stacks']})" for r in pd["by_player"][:8])
         )
+        lines.append("")
+
+    if res.get("interrupts"):
+        lines.append("| Interruptible | Clean Avg/Pull | Our Avg/Pull | Total |")
+        lines.append("|---|---:|---:|---:|")
+        for it in res["interrupts"]:
+            lines.append(f"| {it['name']} | {it['base_per_pull']:.1f} | {it['our_per_pull']:.1f} | {it['total']} |")
+        lines.append("")
+
     return "\n".join(lines)

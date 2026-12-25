@@ -1,0 +1,4317 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "sha_spell_warlock_demonsoul_nightborne.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292406,
+    "hitCount": 13,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 13,
+      "max": 2005,
+      "min": 1823,
+      "total": 23881,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Out With a Bang",
+    "sources": [
+     {
+      "name": "Ravus",
+      "total": 12943,
+      "type": "Boss"
+     },
+     {
+      "name": "Darlissa",
+      "total": 10938,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "sha_spell_warlock_demonsoul_nightborne.jpg",
+      "actor": 131,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292406,
+      "hitCount": 7,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 2005,
+        "min": 1823,
+        "total": 12943,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Resist"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Out With a Bang",
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 12943,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 5469,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 3646,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 2005,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 1823,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 12943,
+      "type": 32,
+      "uses": 6
+     },
+     {
+      "abilityIcon": "sha_spell_warlock_demonsoul_nightborne.jpg",
+      "actor": 132,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292406,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 1823,
+        "min": 1823,
+        "total": 10938,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Miss"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Out With a Bang",
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 10938,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 5469,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 5469,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 10938,
+      "type": 32,
+      "uses": 6
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 5469,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 5469,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 5469,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 3646,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 2005,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 23881,
+    "type": 32,
+    "uses": 12
+   },
+   {
+    "abilityIcon": "ability_shaman_stormstrike.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 17364,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 340,
+      "min": 340,
+      "total": 340,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Stormstrike",
+    "overheal": 98,
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 340,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 340,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 340,
+    "type": 1,
+    "uptime": 24786,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_arcane_blast.jpg",
+    "actor": 2,
+    "actorIcon": "Mage",
+    "actorName": "Mugisan Xii",
+    "actorType": "Mage",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1239700,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 466,
+      "min": 450,
+      "total": 916,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Blast (Rank 5)",
+    "sources": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 916,
+      "type": "Mage"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 916,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 916,
+    "type": 64,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "inv_misc_greateressence.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293180,
+    "hitCount": 79,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 76,
+      "count": 64,
+      "max": 1486,
+      "min": 788,
+      "total": 62325,
+      "totalReduced": 62249,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 14,
+      "max": 1311,
+      "min": 1191,
+      "total": 16794,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 921,
+      "min": 921,
+      "total": 921,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Passion Nova",
+    "overheal": 14464,
+    "sources": [
+     {
+      "name": "Ravus",
+      "total": 49969,
+      "type": "Boss"
+     },
+     {
+      "name": "Darlissa",
+      "total": 30071,
+      "totalReduced": 29995,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_greateressence.jpg",
+      "actor": 131,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293180,
+      "hitCount": 47,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 36,
+        "max": 1486,
+        "min": 833,
+        "total": 36748,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 11,
+        "max": 1311,
+        "min": 1191,
+        "total": 13221,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 2,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Miss"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Passion Nova",
+      "overheal": 6423,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 49969,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 10788,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 9528,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 8457,
+        "type": "Druid"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 6907,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 6787,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 49969,
+      "type": 32,
+      "uses": 9
+     },
+     {
+      "abilityIcon": "inv_misc_greateressence.jpg",
+      "actor": 132,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293180,
+      "hitCount": 32,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 76,
+        "count": 28,
+        "max": 1072,
+        "min": 788,
+        "total": 25577,
+        "totalReduced": 25501,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 1191,
+        "min": 1191,
+        "total": 3573,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 921,
+        "min": 921,
+        "total": 921,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Passion Nova",
+      "overheal": 8041,
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 30071,
+        "totalReduced": 29995,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 8932,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 7682,
+        "totalReduced": 7606,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 6908,
+        "type": "Priest"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 5716,
+        "type": "Mage"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 833,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 30071,
+      "totalReduced": 29995,
+      "type": 32,
+      "uses": 9
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 10788,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 9765,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 9528,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 8457,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 7980,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 80040,
+    "totalReduced": 79964,
+    "type": 32,
+    "uses": 18
+   },
+   {
+    "abilityIcon": "ability_backstab.jpg",
+    "actor": 28,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 412613,
+    "hitCount": 37,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 37,
+      "max": 74,
+      "min": 1,
+      "total": 1142,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Deep Wound",
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 1142,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 647,
+      "type": "Mage"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 288,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 133,
+      "type": "Priest"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 74,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1142,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_lightning_lightningbolt01.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 29639,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 42,
+      "min": 32,
+      "total": 111,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 60,
+      "min": 60,
+      "total": 60,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Flaming Cannonball",
+    "overheal": 22,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 171,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 134,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 37,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 171,
+    "type": 4
+   },
+   {
+    "abilityIcon": "inv_axe_2h_raidhyjalc60_d_01.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1306622,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 118,
+      "min": 118,
+      "total": 118,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rotcleaver",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 118,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 118,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 118,
+    "type": 8
+   },
+   {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "actor": 2,
+    "actorIcon": "Mage",
+    "actorName": "Mugisan Xii",
+    "actorType": "Mage",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 10274,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 322,
+      "min": 322,
+      "total": 644,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Missiles (Rank 7)",
+    "sources": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 644,
+      "type": "Mage"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 644,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 644,
+    "type": 64,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "inv_misc_crop_01.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292465,
+    "hitCount": 17,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 38,
+      "count": 13,
+      "max": 5156,
+      "min": 2485,
+      "total": 36889,
+      "totalReduced": 36851,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 2634,
+      "min": 2551,
+      "total": 10359,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 12,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 7,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ravish",
+    "overheal": 80350,
+    "sources": [
+     {
+      "name": "Darlissa",
+      "total": 26283,
+      "totalReduced": 26245,
+      "type": "Boss"
+     },
+     {
+      "name": "Ravus",
+      "total": 20965,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_crop_01.jpg",
+      "actor": 132,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292465,
+      "hitCount": 10,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 38,
+        "count": 6,
+        "max": 2868,
+        "min": 2549,
+        "total": 15924,
+        "totalReduced": 15886,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 2634,
+        "min": 2551,
+        "total": 10359,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 5,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Ravish",
+      "overheal": 48282,
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 26283,
+        "totalReduced": 26245,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 26283,
+        "totalReduced": 26245,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 26283,
+      "totalReduced": 26245,
+      "type": 1,
+      "uses": 15
+     },
+     {
+      "abilityIcon": "inv_misc_crop_01.jpg",
+      "actor": 131,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292465,
+      "hitCount": 7,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 5156,
+        "min": 2485,
+        "total": 20965,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 7,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Ravish",
+      "overheal": 32068,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 20965,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 15809,
+        "type": "Druid"
+       },
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 5156,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 20965,
+      "type": 1,
+      "uses": 14
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 26283,
+      "totalReduced": 26245,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 15809,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 5156,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 47248,
+    "totalReduced": 47210,
+    "type": 1,
+    "uses": 29
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 13,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 141,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 597,
+      "count": 65,
+      "max": 733,
+      "min": 110,
+      "total": 34238,
+      "totalReduced": 33641,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 13,
+      "max": 734,
+      "min": 208,
+      "total": 6027,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 1316,
+      "count": 39,
+      "max": 669,
+      "min": 463,
+      "total": 21210,
+      "totalReduced": 19894,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 281,
+      "min": 157,
+      "total": 438,
+      "type": "Glancing Blow"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 22,
+      "max": 2007,
+      "min": 765,
+      "total": 21400,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 60,
+    "missdetails": [
+     {
+      "count": 15,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 34,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 11,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 121145,
+    "sources": [
+     {
+      "name": "Ravus",
+      "total": 37068,
+      "type": "Boss"
+     },
+     {
+      "name": "Darlissa",
+      "total": 36263,
+      "totalReduced": 34350,
+      "type": "Boss"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 4985,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1966,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 1775,
+      "type": "Hunter"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 131,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 54,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 39,
+        "max": 682,
+        "min": 510,
+        "total": 22655,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 15,
+        "max": 2007,
+        "min": 765,
+        "total": 14413,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 34,
+      "missdetails": [
+       {
+        "count": 6,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 28,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 54037,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 37068,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 35061,
+        "type": "Druid"
+       },
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 2007,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 37068,
+      "type": 1,
+      "uses": 88
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 132,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 59,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 597,
+        "count": 13,
+        "max": 733,
+        "min": 536,
+        "total": 8066,
+        "totalReduced": 7469,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 1316,
+        "count": 39,
+        "max": 669,
+        "min": 463,
+        "total": 21210,
+        "totalReduced": 19894,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 1100,
+        "min": 800,
+        "total": 6987,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 23,
+      "missdetails": [
+       {
+        "count": 7,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 11,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 65882,
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 36263,
+        "totalReduced": 34350,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 36263,
+        "totalReduced": 34350,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 36263,
+      "totalReduced": 34350,
+      "type": 1,
+      "uses": 82
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 28,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 8,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 16,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 316,
+        "min": 143,
+        "total": 1263,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 8,
+        "max": 628,
+        "min": 274,
+        "total": 3284,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 281,
+        "min": 157,
+        "total": 438,
+        "type": "Glancing Blow"
+       }
+      ],
+      "missCount": 3,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 587,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 4985,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 4263,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 722,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 4985,
+      "type": 1,
+      "uses": 38
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 26,
+      "actorIcon": "Shaman",
+      "actorName": "Snille Blixt",
+      "actorType": "Shaman",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 429,
+        "min": 380,
+        "total": 1232,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 734,
+        "min": 734,
+        "total": 734,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 355,
+      "sources": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 1966,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 1232,
+        "type": "Mage"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 734,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1966,
+      "type": 1,
+      "uses": 12
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 17,
+      "actorIcon": "Hunter",
+      "actorName": "Hailey Lujan",
+      "actorType": "Hunter",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 340,
+        "min": 280,
+        "total": 620,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 627,
+        "min": 528,
+        "total": 1155,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 179,
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 1775,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 1247,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 528,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1775,
+      "type": 1,
+      "uses": 4
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 37,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 292,
+        "min": 110,
+        "total": 402,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 646,
+        "min": 208,
+        "total": 854,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 105,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 1256,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 1256,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1256,
+      "type": 1,
+      "uses": 12
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 36263,
+      "totalReduced": 34350,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 35061,
+      "type": "Druid"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 7998,
+      "type": "Mage"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 2007,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1250,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 83313,
+    "totalReduced": 81400,
+    "type": 1,
+    "uses": 236
+   },
+   {
+    "abilityIcon": "spell_nature_windfury.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 10610,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 384,
+      "min": 326,
+      "total": 1425,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 700,
+      "min": 700,
+      "total": 700,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Windfury Totem (Rank 3)",
+    "overheal": 477,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 1445,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 680,
+      "type": "Hunter"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_nature_windfury.jpg",
+      "actor": 28,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 10610,
+      "hitCount": 3,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 384,
+        "min": 361,
+        "total": 745,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 700,
+        "min": 700,
+        "total": 700,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Windfury Totem (Rank 3)",
+      "overheal": 282,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 1445,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 1084,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 361,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1445,
+      "type": 1
+     },
+     {
+      "abilityIcon": "spell_nature_windfury.jpg",
+      "actor": 17,
+      "actorIcon": "Hunter",
+      "actorName": "Hailey Lujan",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 10610,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 354,
+        "min": 326,
+        "total": 680,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Windfury Totem (Rank 3)",
+      "overheal": 195,
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 680,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 680,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 680,
+      "type": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 1764,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 361,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2125,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_nature_bloodlust.jpg",
+    "actor": 28,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 23894,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 555,
+      "min": 497,
+      "total": 1052,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 1192,
+      "min": 1105,
+      "total": 2297,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Bloodthirst (Rank 4)",
+    "overheal": 408,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 3349,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 1602,
+      "type": "Mage"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1192,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 555,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 3349,
+    "type": 1,
+    "uptime": 140140,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "ability_upgrademoonglaive.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 2643,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 374,
+      "min": 374,
+      "total": 374,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Multi-Shot",
+    "overheal": 107,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 374,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 374,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 374,
+    "type": 1,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "actor": 28,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1680,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 348,
+      "min": 348,
+      "total": 348,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Whirlwind",
+    "overheal": 100,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 348,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 348,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 348,
+    "type": 1,
+    "uses": 12
+   },
+   {
+    "abilityIcon": "spell_shadow_lifedrain.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 16511,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 390,
+      "min": 390,
+      "total": 390,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 761,
+      "min": 761,
+      "total": 761,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hemorrhage",
+    "overheal": 153,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 1151,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 761,
+      "type": "Mage"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 390,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1151,
+    "type": 1,
+    "uptime": 31008,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_fire_soulburn.jpg",
+    "actor": 2,
+    "actorIcon": "Mage",
+    "actorName": "Mugisan Xii",
+    "actorType": "Mage",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 10205,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 237,
+      "min": 237,
+      "total": 237,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Scorch (Rank 5)",
+    "overheal": 59,
+    "sources": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 237,
+      "type": "Mage"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 237,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 237,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_shockwave.jpg",
+    "actor": 28,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 7373,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 37,
+      "min": 30,
+      "total": 137,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hamstring (Rank 3)",
+    "overheal": 46,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 137,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 107,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 30,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 137,
+    "type": 1,
+    "uptime": 30001,
+    "uses": 7
+   },
+   {
+    "abilityIcon": "spell_fire_incinerate.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 15851,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 60,
+      "min": 60,
+      "total": 60,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dragonbreath Chili",
+    "overheal": 15,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 60,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 60,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 60,
+    "type": 4
+   },
+   {
+    "abilityIcon": "ability_rogue_dualweild.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 1,
+    "guid": 11354,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 58,
+      "min": 58,
+      "total": 58,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Deadly Poison IV",
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 58,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 58,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 1,
+    "tickMissCount": 0,
+    "total": 58,
+    "type": 8,
+    "uptime": 4227
+   },
+   {
+    "abilityIcon": "ability_meleedamage.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 14266,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 361,
+      "min": 361,
+      "total": 361,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Raptor Strike (Rank 8)",
+    "overheal": 103,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 361,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 361,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 361,
+    "type": 1,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_shadowpact.jpg",
+    "actor": 2,
+    "actorIcon": "Mage",
+    "actorName": "Mugisan Xii",
+    "actorType": "Mage",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1299735,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 28,
+      "min": 28,
+      "total": 28,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Necropile Drain",
+    "sources": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 28,
+      "type": "Mage"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 28,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 28,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_fire_flameshock.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 27655,
+    "hitCount": 6,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 152,
+      "min": 110,
+      "total": 395,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 162,
+      "min": 162,
+      "total": 162,
+      "type": "Resisted Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 142,
+      "min": 132,
+      "total": 274,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Flame Lash",
+    "overheal": 79,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 404,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 294,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 133,
+      "type": "Shaman"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_flameshock.jpg",
+      "actor": 28,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 27655,
+      "hitCount": 3,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 110,
+        "min": 110,
+        "total": 110,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 162,
+        "min": 162,
+        "total": 162,
+        "type": "Resisted Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 132,
+        "min": 132,
+        "total": 132,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Flame Lash",
+      "overheal": 28,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 404,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 404,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 404,
+      "type": 4
+     },
+     {
+      "abilityIcon": "spell_fire_flameshock.jpg",
+      "actor": 17,
+      "actorIcon": "Hunter",
+      "actorName": "Hailey Lujan",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 27655,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 152,
+        "min": 152,
+        "total": 152,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 142,
+        "min": 142,
+        "total": 142,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Flame Lash",
+      "overheal": 17,
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 294,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 152,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 142,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 294,
+      "type": 4
+     },
+     {
+      "abilityIcon": "spell_fire_flameshock.jpg",
+      "actor": 26,
+      "actorIcon": "Shaman",
+      "actorName": "Snille Blixt",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 27655,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 133,
+        "min": 133,
+        "total": 133,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Flame Lash",
+      "overheal": 34,
+      "sources": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 133,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 133,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 133,
+      "type": 4
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 689,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 142,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 831,
+    "type": 4
+   },
+   {
+    "abilityIcon": "spell_nature_lightning.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 26363,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 297,
+      "min": 297,
+      "total": 297,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lightning Shield (Rank 7)",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 297,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 297,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 297,
+    "type": 8,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 755,
+      "min": 696,
+      "total": 1451,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1451,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1451,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1451,
+    "type": 32,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "actor": 28,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 462891,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 162,
+      "min": 162,
+      "total": 162,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 413,
+      "min": 333,
+      "total": 746,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Whirlwind",
+    "overheal": 47,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 908,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 908,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 908,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_fire_fireball.jpg",
+    "actor": 2,
+    "actorIcon": "Mage",
+    "actorName": "Mugisan Xii",
+    "actorType": "Mage",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 10199,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 669,
+      "min": 669,
+      "total": 669,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Fire Blast (Rank 7)",
+    "sources": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 669,
+      "type": "Mage"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 669,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 669,
+    "type": 4,
+    "uses": 3
+   },
+   {
+    "abilityIcon": "ability_hunter_animalhandler.jpg",
+    "composite": true,
+    "critHitCount": 3,
+    "critTickCount": 0,
+    "guid": 1293248,
+    "hitCount": 6,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 53,
+      "min": 48,
+      "total": 153,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 102,
+      "min": 95,
+      "total": 297,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Summon Hawk",
+    "overheal": 40,
+    "sources": [
+     {
+      "name": "Hawk",
+      "total": 450,
+      "type": "Pet"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 60,
+      "actorIcon": "abilities/ability_hunter_animalhandler.jpg",
+      "actorName": "Hawk",
+      "actorType": "Pet",
+      "critHitCount": 3,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 53,
+        "min": 48,
+        "total": 153,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 102,
+        "min": 95,
+        "total": 297,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 3,
+      "missdetails": [
+       {
+        "count": 3,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 40,
+      "sources": [
+       {
+        "name": "Hawk",
+        "total": 450,
+        "type": "Pet"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 450,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 450,
+      "type": 1,
+      "uses": 9
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 450,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 450,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_nature_cyclone.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 439440,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 497,
+      "min": 490,
+      "total": 987,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Windfury Weapon (Rank 1)",
+    "overheal": 284,
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 987,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 987,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 987,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_nature_lightning.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 15208,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 1303,
+      "min": 1303,
+      "total": 1303,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lightning Bolt (Rank 10)",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1303,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 1303,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1303,
+    "type": 8,
+    "uses": 3
+   },
+   {
+    "abilityIcon": "ability_rogue_garrote.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 5,
+    "guid": 11290,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 182,
+      "min": 177,
+      "total": 540,
+      "type": "Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 363,
+      "min": 354,
+      "total": 1806,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Garrote (Rank 6)",
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 2346,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 2346,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 8,
+    "tickMissCount": 0,
+    "total": 2346,
+    "type": 1,
+    "uptime": 27006,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_hunter_beastcall.jpg",
+    "composite": true,
+    "critHitCount": 8,
+    "critTickCount": 0,
+    "guid": 883,
+    "hitCount": 20,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 12,
+      "max": 135,
+      "min": 48,
+      "total": 1227,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 8,
+      "max": 256,
+      "min": 131,
+      "total": 1638,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Nightclaw",
+    "overheal": 415,
+    "sources": [
+     {
+      "name": "Nightclaw",
+      "total": 2865,
+      "type": "Pet"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 39,
+      "actorIcon": "abilities/ability_hunter_beastsoothe.jpg",
+      "actorName": "Nightclaw",
+      "actorType": "Pet",
+      "critHitCount": 6,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 13,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 135,
+        "min": 93,
+        "total": 829,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 256,
+        "min": 189,
+        "total": 1357,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 274,
+      "sources": [
+       {
+        "name": "Nightclaw",
+        "total": 2186,
+        "type": "Pet"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 1559,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 627,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 2186,
+      "type": 1,
+      "uses": 13
+     },
+     {
+      "abilityIcon": "ability_druid_rake.jpg",
+      "actor": 39,
+      "actorIcon": "abilities/ability_hunter_beastsoothe.jpg",
+      "actorName": "Nightclaw",
+      "actorType": "Pet",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 3009,
+      "hitCount": 5,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 74,
+        "min": 48,
+        "total": 195,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 150,
+        "min": 131,
+        "total": 281,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Claw (Rank 8)",
+      "overheal": 66,
+      "sources": [
+       {
+        "name": "Nightclaw",
+        "total": 476,
+        "type": "Pet"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 297,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 179,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 476,
+      "type": 1,
+      "uses": 6
+     },
+     {
+      "abilityIcon": "ability_racial_cannibalize.jpg",
+      "actor": 39,
+      "actorIcon": "abilities/ability_hunter_beastsoothe.jpg",
+      "actorName": "Nightclaw",
+      "actorType": "Pet",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 17261,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 110,
+        "min": 93,
+        "total": 203,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Bite (Rank 8)",
+      "overheal": 75,
+      "sources": [
+       {
+        "name": "Nightclaw",
+        "total": 203,
+        "type": "Pet"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 110,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 93,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 203,
+      "type": 1,
+      "uses": 2
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 1966,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 899,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2865,
+    "type": 1,
+    "uses": 24
+   },
+   {
+    "abilityIcon": "ability_hunter_harass.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292412,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 16,
+      "max": 732,
+      "min": 569,
+      "total": 10470,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 814,
+      "min": 813,
+      "total": 1627,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Wicked Discharge",
+    "overheal": 2538,
+    "sources": [
+     {
+      "name": "Darlissa",
+      "total": 7235,
+      "type": "Boss"
+     },
+     {
+      "name": "Ravus",
+      "total": 4862,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "ability_hunter_harass.jpg",
+      "actor": 132,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292412,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 11,
+        "max": 732,
+        "min": 569,
+        "total": 7235,
+        "type": "Resisted Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Wicked Discharge",
+      "overheal": 1708,
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 7235,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 3496,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 3089,
+        "type": "Druid"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 650,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 11,
+      "tickMissCount": 0,
+      "total": 7235,
+      "type": 32,
+      "uptime": 12188,
+      "uses": 8
+     },
+     {
+      "abilityIcon": "ability_hunter_harass.jpg",
+      "actor": 131,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292412,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 732,
+        "min": 569,
+        "total": 3235,
+        "type": "Resisted Tick"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 814,
+        "min": 813,
+        "total": 1627,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Wicked Discharge",
+      "overheal": 830,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 4862,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 2033,
+        "type": "Druid"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 1301,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 813,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 715,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 7,
+      "tickMissCount": 0,
+      "total": 4862,
+      "type": 32,
+      "uptime": 8935,
+      "uses": 13
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 3496,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3089,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 2033,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 1301,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 813,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 18,
+    "tickMissCount": 0,
+    "total": 12097,
+    "type": 32,
+    "uptime": 13573,
+    "uses": 21
+   },
+   {
+    "abilityIcon": "ability_hunter_animalhandler.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1293527,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 131,
+      "min": 113,
+      "total": 372,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 232,
+      "min": 232,
+      "total": 232,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Summon Hawk (Rank 4)",
+    "overheal": 129,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 604,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 259,
+      "type": "Mage"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 232,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 113,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 604,
+    "type": 1,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_nature_stranglevines.jpg",
+    "actor": 16,
+    "actorIcon": "Druid",
+    "actorName": "Mr Loverlover",
+    "actorType": "Druid",
+    "critHitCount": 0,
+    "critTickCount": 1,
+    "guid": 5196,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 52,
+      "min": 52,
+      "total": 52,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Entangling Roots (Rank 4)",
+    "sources": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 52,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 52,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 1,
+    "tickMissCount": 0,
+    "total": 52,
+    "type": 8,
+    "uptime": 18065,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 27869,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 701,
+      "min": 701,
+      "total": 701,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dark Rune",
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 701,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 701,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 701,
+    "type": 32,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_rogue_ambush.jpg",
+    "actor": 28,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 11567,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 436,
+      "min": 436,
+      "total": 436,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 791,
+      "min": 791,
+      "total": 791,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Heroic Strike (Rank 8)",
+    "overheal": 126,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 1227,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 791,
+      "type": "Priest"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 436,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1227,
+    "type": 1,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "ability_rogue_trip.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 14268,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 40,
+      "min": 34,
+      "total": 154,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 79,
+      "min": 79,
+      "total": 79,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Wing Clip (Rank 3)",
+    "overheal": 50,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 233,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 199,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 34,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 233,
+    "type": 1,
+    "uptime": 43008,
+    "uses": 5
+   },
+   {
+    "abilityIcon": "spell_fire_fireball02.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 18809,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 747,
+      "min": 747,
+      "total": 747,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 106,
+      "min": 98,
+      "total": 409,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Pyroblast (Rank 8)",
+    "overheal": 147,
+    "sources": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 1050,
+      "type": "Mage"
+     },
+     {
+      "name": "Ravus",
+      "total": 106,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_fireball02.jpg",
+      "actor": 2,
+      "actorIcon": "Mage",
+      "actorName": "Mugisan Xii",
+      "actorType": "Mage",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 18809,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 747,
+        "min": 747,
+        "total": 747,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 106,
+        "min": 98,
+        "total": 303,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Pyroblast (Rank 8)",
+      "overheal": 147,
+      "sources": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 1050,
+        "type": "Mage"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 1050,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 3,
+      "tickMissCount": 0,
+      "total": 1050,
+      "type": 4,
+      "uptime": 38774,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_fireball02.jpg",
+      "actor": 131,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 18809,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 106,
+        "min": 106,
+        "total": 106,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Pyroblast (Rank 8)",
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 106,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 106,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 1,
+      "tickMissCount": 0,
+      "total": 106,
+      "type": 4,
+      "uptime": 162350
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 1156,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 4,
+    "tickMissCount": 0,
+    "total": 1156,
+    "type": 4,
+    "uptime": 189126,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_unholyfrenzy.jpg",
+    "actor": 15,
+    "actorIcon": "Priest",
+    "actorName": "Bauern Milch",
+    "actorType": "Priest",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 10947,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 554,
+      "min": 554,
+      "total": 554,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mind Blast (Rank 9)",
+    "overheal": 60,
+    "sources": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 554,
+      "type": "Priest"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 554,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 554,
+    "type": 32,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 4,
+    "critTickCount": 0,
+    "guid": 75,
+    "hitCount": 8,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 365,
+      "min": 314,
+      "total": 1398,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 488,
+      "count": 4,
+      "max": 863,
+      "min": 688,
+      "total": 3238,
+      "totalReduced": 2750,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Auto Shot",
+    "overheal": 496,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 4636,
+      "totalReduced": 4148,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 3271,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1002,
+      "totalReduced": 514,
+      "type": "Priest"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 363,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 4636,
+    "totalReduced": 4148,
+    "type": 1,
+    "uses": 8
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 189126
+ }
+}

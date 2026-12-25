@@ -7,7 +7,11 @@ from typing import Any
 from .common import fmt_dur, fmt_num
 
 
-def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
+def analyze(
+    bundle: dict[str, Any],
+    early_death_n: int = 3,
+    pos_res: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     boss_fights = bundle["boss_fights"]
     fights_by_id = bundle["boss_fights_by_id"]
     players_by_id = bundle["players_by_id"]
@@ -99,23 +103,26 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
         avg_gap_s = round(sum(x["gap_s"] for x in gaps) / len(gaps)) if gaps else 0
         longest_gaps = sorted(gaps, key=lambda x: -x["gap_s"])[:3]
 
-        # First-half vs second-half trend (improving vs fatiguing?)
-        mid = len(pulls) // 2
-        first_half = [p for p in pulls[:mid] if p["hp_left_pct"] is not None]
-        second_half = [p for p in pulls[mid:] if p["hp_left_pct"] is not None]
+        # First-half vs second-half trend ONLY within a single encounter (>=4 pulls)
+        # Never compute session trend across mixed bosses in a multi-boss raid!
         trend = None
-        if first_half and second_half:
-            fh_hp = sum(p["hp_left_pct"] for p in first_half) / len(first_half)
-            sh_hp = sum(p["hp_left_pct"] for p in second_half) / len(second_half)
-            fh_dur = sum(p["duration_s"] or 0 for p in first_half) / len(first_half)
-            sh_dur = sum(p["duration_s"] or 0 for p in second_half) / len(second_half)
-            trend = {
-                "first_half_avg_hp_pct": round(fh_hp, 1),
-                "second_half_avg_hp_pct": round(sh_hp, 1),
-                "first_half_avg_dur_s": round(fh_dur),
-                "second_half_avg_dur_s": round(sh_dur),
-                "improving": sh_hp < fh_hp - 3.0,
-            }
+        enc_ids = {int(f.get("encounterID") or 0) for f in sorted_boss if f.get("encounterID")}
+        if len(enc_ids) == 1 and len(pulls) >= 4:
+            mid = len(pulls) // 2
+            first_half = [p for p in pulls[:mid] if p["hp_left_pct"] is not None]
+            second_half = [p for p in pulls[mid:] if p["hp_left_pct"] is not None]
+            if first_half and second_half:
+                fh_hp = sum(p["hp_left_pct"] for p in first_half) / len(first_half)
+                sh_hp = sum(p["hp_left_pct"] for p in second_half) / len(second_half)
+                fh_dur = sum(p["duration_s"] or 0 for p in first_half) / len(first_half)
+                sh_dur = sum(p["duration_s"] or 0 for p in second_half) / len(second_half)
+                trend = {
+                    "first_half_avg_hp_pct": round(fh_hp, 1),
+                    "second_half_avg_hp_pct": round(sh_hp, 1),
+                    "first_half_avg_dur_s": round(fh_dur),
+                    "second_half_avg_dur_s": round(sh_dur),
+                    "improving": sh_hp < fh_hp - 3.0,
+                }
 
         pacing = {
             "total_span_s": round(total_span_s),
@@ -135,7 +142,7 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                 "avg_survival_after_s": round(sum(vals) / len(vals)),
             }
 
-    # Close-wipe Kill-Gap Math on best pull (when best pull is a wipe <= 20% left)
+    # Close-wipe Kill-Gap Math on best pull (use exact boss_max_hp when positioning captured it!)
     kill_gap = None
     best_meta = bundle["manifest"].get("best_pull") or {}
     if best_meta and not best_meta.get("kill") and best_meta.get("boss_hp_left_pct") is not None:
@@ -149,10 +156,23 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                         boss_dmg += int(t.get("total") or 0)
             if boss_dmg <= 0:
                 boss_dmg = sum(int(e.get("total") or 0) for e in bundle["best_pull"].get("damagedone") or [])
-            if boss_dmg > 0:
+            exact_max = (pos_res or {}).get("boss_max_hp") or (bundle.get("encounter_meta") or {}).get("boss_max_hp") or (bundle.get("positioning") or {}).get("boss_max_hp")
+            if exact_max and exact_max > 0:
+                est_max_hp = float(exact_max)
+                est_rem_hp = est_max_hp * (hp_left / 100.0)
+                raid_dps = (boss_dmg / dur_s) if boss_dmg > 0 else 0.0
+                exact_flag = True
+            elif boss_dmg > 0:
                 est_max_hp = boss_dmg / (1.0 - hp_left / 100.0)
                 est_rem_hp = est_max_hp * (hp_left / 100.0)
                 raid_dps = boss_dmg / dur_s
+                exact_flag = False
+            else:
+                est_max_hp = 0.0
+                est_rem_hp = 0.0
+                raid_dps = 0.0
+                exact_flag = False
+            if est_max_hp > 0:
                 kill_gap = {
                     "fight": best_meta["fight"],
                     "hp_left_pct": hp_left,
@@ -161,6 +181,7 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                     "est_remaining_hp": round(est_rem_hp),
                     "raid_boss_dps": round(raid_dps),
                     "seconds_short": round(est_rem_hp / raid_dps, 1) if raid_dps > 0 else None,
+                    "exact_hp": exact_flag,
                 }
 
     deep_pulls = [p for p in pulls if not p["kill"] and (p["hp_left_pct"] or 100) <= 25.0]

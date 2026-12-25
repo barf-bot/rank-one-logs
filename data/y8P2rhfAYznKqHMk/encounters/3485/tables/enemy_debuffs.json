@@ -1,0 +1,789 @@
+{
+ "data": {
+  "auras": [
+   {
+    "abilityIcon": "ability_shaman_stormstrike.jpg",
+    "bands": [
+     {
+      "endTime": 8303620,
+      "startTime": 8299799
+     },
+     {
+      "endTime": 8312225,
+      "startTime": 8310650
+     },
+     {
+      "endTime": 8343329,
+      "startTime": 8341669
+     },
+     {
+      "endTime": 8352252,
+      "startTime": 8349663
+     },
+     {
+      "endTime": 8369668,
+      "startTime": 8357669
+     },
+     {
+      "endTime": 8379970,
+      "startTime": 8378275
+     },
+     {
+      "endTime": 8406289,
+      "startTime": 8386286
+     },
+     {
+      "endTime": 8419565,
+      "startTime": 8417841
+     },
+     {
+      "endTime": 8428924,
+      "startTime": 8425838
+     },
+     {
+      "endTime": 8436359,
+      "startTime": 8433834
+     },
+     {
+      "endTime": 8462922,
+      "startTime": 8461265
+     },
+     {
+      "endTime": 8473818,
+      "startTime": 8469272
+     },
+     {
+      "endTime": 8479003,
+      "startTime": 8477268
+     }
+    ],
+    "guid": 17364,
+    "name": "Stormstrike",
+    "totalUptime": 58615,
+    "totalUses": 14,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_rogue_rupture.jpg",
+    "bands": [
+     {
+      "endTime": 8325825,
+      "startTime": 8303819
+     },
+     {
+      "endTime": 8377187,
+      "startTime": 8355180
+     },
+     {
+      "endTime": 8402843,
+      "startTime": 8380846
+     },
+     {
+      "endTime": 8442940,
+      "startTime": 8420922
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8466228
+     }
+    ],
+    "guid": 11275,
+    "name": "Rupture (Rank 6)",
+    "totalUptime": 103201,
+    "totalUses": 5,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_druid_demoralizingroar.jpg",
+    "bands": [
+     {
+      "endTime": 8356822,
+      "startTime": 8337764
+     }
+    ],
+    "guid": 9898,
+    "name": "Demoralizing Roar (Rank 5)",
+    "totalUptime": 19058,
+    "totalUses": 1,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_druid_lacerate.jpg",
+    "bands": [
+     {
+      "endTime": 8481401,
+      "startTime": 8298673
+     }
+    ],
+    "guid": 1235827,
+    "name": "Lacerate (Rank 5)",
+    "stackUptime": [
+     6398,
+     5104,
+     1495,
+     4503,
+     2060,
+     169566
+    ],
+    "totalUptime": 182728,
+    "totalUses": 57,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_warrior_sunder.jpg",
+    "bands": [
+     {
+      "endTime": 8481401,
+      "startTime": 8300074
+     }
+    ],
+    "guid": 11597,
+    "name": "Sunder Armor (Rank 5)",
+    "stackUptime": [
+     7799,
+     1500,
+     1505,
+     1500,
+     1505,
+     175317
+    ],
+    "totalUptime": 181327,
+    "totalUses": 14,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_abominationexplosion.jpg",
+    "bands": [
+     {
+      "endTime": 8367273,
+      "startTime": 8295709
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8368962
+     }
+    ],
+    "guid": 11672,
+    "name": "Corruption (Rank 6)",
+    "totalUptime": 184003,
+    "totalUses": 19,
+    "type": 32
+   },
+   {
+    "abilityIcon": "ability_hunter_quickshot.jpg",
+    "bands": [
+     {
+      "endTime": 8313739,
+      "startTime": 8298735
+     },
+     {
+      "endTime": 8330379,
+      "startTime": 8315374
+     },
+     {
+      "endTime": 8346527,
+      "startTime": 8331515
+     },
+     {
+      "endTime": 8361827,
+      "startTime": 8346827
+     },
+     {
+      "endTime": 8401172,
+      "startTime": 8372349
+     },
+     {
+      "endTime": 8451258,
+      "startTime": 8413276
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8459496
+     }
+    ],
+    "guid": 13555,
+    "name": "Serpent Sting (Rank 8)",
+    "totalUptime": 148731,
+    "totalUses": 11,
+    "type": 8
+   },
+   {
+    "abilityIcon": "ability_backstab.jpg",
+    "bands": [
+     {
+      "endTime": 8330569,
+      "startTime": 8300024
+     },
+     {
+      "endTime": 8369654,
+      "startTime": 8332237
+     },
+     {
+      "endTime": 8412102,
+      "startTime": 8377125
+     },
+     {
+      "endTime": 8443434,
+      "startTime": 8414697
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8466310
+     }
+    ],
+    "guid": 412609,
+    "name": "Deep Wound",
+    "totalUptime": 146767,
+    "totalUses": 5,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_fire_incinerate.jpg",
+    "bands": [
+     {
+      "endTime": 8390248,
+      "startTime": 8386240
+     },
+     {
+      "endTime": 8481391,
+      "startTime": 8478074
+     }
+    ],
+    "guid": 412538,
+    "name": "Ignite",
+    "totalUptime": 7325,
+    "totalUses": 2,
+    "type": 4
+   },
+   {
+    "abilityIcon": "ability_creature_cursed_02.jpg",
+    "bands": [
+     {
+      "endTime": 8305830,
+      "startTime": 8299832
+     },
+     {
+      "endTime": 8316485,
+      "startTime": 8310476
+     },
+     {
+      "endTime": 8345405,
+      "startTime": 8339404
+     },
+     {
+      "endTime": 8357188,
+      "startTime": 8351185
+     },
+     {
+      "endTime": 8381265,
+      "startTime": 8375257
+     },
+     {
+      "endTime": 8394881,
+      "startTime": 8388876
+     },
+     {
+      "endTime": 8404872,
+      "startTime": 8398869
+     },
+     {
+      "endTime": 8422287,
+      "startTime": 8416273
+     },
+     {
+      "endTime": 8432825,
+      "startTime": 8426827
+     },
+     {
+      "endTime": 8469051,
+      "startTime": 8463043
+     },
+     {
+      "endTime": 8479061,
+      "startTime": 8473050
+     }
+    ],
+    "guid": 1325758,
+    "name": "Death Mark (Rank 4)",
+    "totalUptime": 66058,
+    "totalUses": 11,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_holy_innerfire.jpg",
+    "bands": [
+     {
+      "endTime": 8307392,
+      "startTime": 8298786
+     },
+     {
+      "endTime": 8348363,
+      "startTime": 8331410
+     },
+     {
+      "endTime": 8360389,
+      "startTime": 8351777
+     },
+     {
+      "endTime": 8371352,
+      "startTime": 8362746
+     },
+     {
+      "endTime": 8382733,
+      "startTime": 8374120
+     },
+     {
+      "endTime": 8402723,
+      "startTime": 8394115
+     },
+     {
+      "endTime": 8459197,
+      "startTime": 8450582
+     },
+     {
+      "endTime": 8470044,
+      "startTime": 8461431
+     },
+     {
+      "endTime": 8481391,
+      "startTime": 8473150
+     }
+    ],
+    "guid": 1280353,
+    "name": "Consecration",
+    "totalUptime": 85467,
+    "totalUses": 9,
+    "type": 2
+   },
+   {
+    "abilityIcon": "inv_misc_armorkit_09.jpg",
+    "bands": [
+     {
+      "endTime": 8320016,
+      "startTime": 8300012
+     },
+     {
+      "endTime": 8436950,
+      "startTime": 8416943
+     }
+    ],
+    "guid": 1318944,
+    "name": "Blackhand's Breadth",
+    "totalUptime": 40011,
+    "totalUses": 2,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_holy_righteousnessaura.jpg",
+    "bands": [
+     {
+      "endTime": 8481391,
+      "startTime": 8356539
+     }
+    ],
+    "guid": 20355,
+    "name": "Judgement of Wisdom (Rank 3)",
+    "totalUptime": 124852,
+    "totalUses": 54,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_shadow_lifedrain.jpg",
+    "bands": [
+     {
+      "endTime": 8329831,
+      "startTime": 8300827
+     },
+     {
+      "endTime": 8410440,
+      "startTime": 8337401
+     },
+     {
+      "endTime": 8449649,
+      "startTime": 8414271
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8462058
+     }
+    ],
+    "guid": 16511,
+    "name": "Hemorrhage",
+    "totalUptime": 156764,
+    "totalUses": 34,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_deathknight_hemorrhagicfever.jpg",
+    "bands": [
+     {
+      "endTime": 8311671,
+      "startTime": 8307364
+     },
+     {
+      "endTime": 8317696,
+      "startTime": 8314577
+     },
+     {
+      "endTime": 8331367,
+      "startTime": 8327181
+     },
+     {
+      "endTime": 8339274,
+      "startTime": 8334767
+     },
+     {
+      "endTime": 8348626,
+      "startTime": 8346082
+     },
+     {
+      "endTime": 8361095,
+      "startTime": 8355084
+     },
+     {
+      "endTime": 8381887,
+      "startTime": 8378284
+     },
+     {
+      "endTime": 8387859,
+      "startTime": 8383334
+     },
+     {
+      "endTime": 8395484,
+      "startTime": 8390971
+     },
+     {
+      "endTime": 8415674,
+      "startTime": 8411153
+     },
+     {
+      "endTime": 8429635,
+      "startTime": 8424664
+     },
+     {
+      "endTime": 8454531,
+      "startTime": 8448530
+     },
+     {
+      "endTime": 8458702,
+      "startTime": 8454690
+     },
+     {
+      "endTime": 8464518,
+      "startTime": 8460162
+     },
+     {
+      "endTime": 8479479,
+      "startTime": 8475985
+     },
+     {
+      "endTime": 8481391,
+      "startTime": 8480943
+     }
+    ],
+    "guid": 1316697,
+    "name": "Wrack",
+    "totalUptime": 65118,
+    "totalUses": 16,
+    "type": 32
+   },
+   {
+    "abilityIcon": "ability_rogue_dualweild.jpg",
+    "bands": [
+     {
+      "endTime": 8322626,
+      "startTime": 8308820
+     },
+     {
+      "endTime": 8368722,
+      "startTime": 8354912
+     },
+     {
+      "endTime": 8396186,
+      "startTime": 8378847
+     },
+     {
+      "endTime": 8443264,
+      "startTime": 8420450
+     },
+     {
+      "endTime": 8479656,
+      "startTime": 8467652
+     }
+    ],
+    "guid": 11354,
+    "name": "Deadly Poison IV",
+    "stackUptime": [
+     109353,
+     28165,
+     37808,
+     1798,
+     12002
+    ],
+    "totalUptime": 79773,
+    "totalUses": 11,
+    "type": 8
+   },
+   {
+    "abilityIcon": "spell_holy_vindication.jpg",
+    "bands": [
+     {
+      "endTime": 8408925,
+      "startTime": 8330832
+     },
+     {
+      "endTime": 8440226,
+      "startTime": 8410209
+     },
+     {
+      "endTime": 8481391,
+      "startTime": 8469338
+     }
+    ],
+    "guid": 440667,
+    "name": "Vindication",
+    "totalUptime": 120163,
+    "totalUses": 3,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_nature_faeriefire.jpg",
+    "bands": [
+     {
+      "endTime": 8332504,
+      "startTime": 8292495
+     },
+     {
+      "endTime": 8379270,
+      "startTime": 8339266
+     },
+     {
+      "endTime": 8421542,
+      "startTime": 8381550
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8461534
+     }
+    ],
+    "guid": 9907,
+    "name": "Faerie Fire (Rank 4)",
+    "totalUptime": 139872,
+    "totalUses": 4,
+    "type": 8
+   },
+   {
+    "abilityIcon": "spell_fire_flameshock.jpg",
+    "bands": [
+     {
+      "endTime": 8318752,
+      "startTime": 8297758
+     },
+     {
+      "endTime": 8357334,
+      "startTime": 8336327
+     },
+     {
+      "endTime": 8388269,
+      "startTime": 8367273
+     },
+     {
+      "endTime": 8442279,
+      "startTime": 8421274
+     }
+    ],
+    "guid": 10448,
+    "name": "Flame Shock (Rank 5)",
+    "totalUptime": 84002,
+    "totalUses": 4,
+    "type": 4
+   },
+   {
+    "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+    "bands": [
+     {
+      "endTime": 8480618,
+      "startTime": 8420617
+     }
+    ],
+    "guid": 603,
+    "name": "Bane of Doom",
+    "totalUptime": 60001,
+    "totalUses": 1,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_shadow_shadowwordpain.jpg",
+    "bands": [
+     {
+      "endTime": 8320653,
+      "startTime": 8302642
+     }
+    ],
+    "guid": 10894,
+    "name": "Shadow Word: Pain (Rank 8)",
+    "totalUptime": 18011,
+    "totalUses": 1,
+    "type": 32
+   },
+   {
+    "abilityIcon": "ability_hunter_snipershot.jpg",
+    "bands": [
+     {
+      "endTime": 8481401,
+      "startTime": 8292277
+     }
+    ],
+    "guid": 14325,
+    "name": "Hunter's Mark (Rank 4)",
+    "totalUptime": 189124,
+    "totalUses": 2,
+    "type": 64
+   },
+   {
+    "abilityIcon": "spell_shadow_unholystrength.jpg",
+    "bands": [
+     {
+      "endTime": 8425911,
+      "startTime": 8300074
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8429635
+     }
+    ],
+    "guid": 11717,
+    "name": "Curse of Recklessness (Rank 4)",
+    "totalUptime": 177603,
+    "totalUses": 4,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_shadow_shadowbolt.jpg",
+    "bands": [
+     {
+      "endTime": 8376551,
+      "startTime": 8364551
+     }
+    ],
+    "guid": 17794,
+    "name": "Shadow Vulnerability",
+    "totalUptime": 12000,
+    "totalUses": 1,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_shadow_requiem.jpg",
+    "bands": [
+     {
+      "endTime": 8481391,
+      "startTime": 8298620
+     }
+    ],
+    "guid": 18881,
+    "name": "Siphon Life (Rank 4)",
+    "totalUptime": 182771,
+    "totalUses": 12,
+    "type": 32
+   },
+   {
+    "abilityIcon": "ability_rogue_garrote.jpg",
+    "bands": [
+     {
+      "endTime": 8325825,
+      "startTime": 8298826
+     },
+     {
+      "endTime": 8367621,
+      "startTime": 8340627
+     },
+     {
+      "endTime": 8404824,
+      "startTime": 8377814
+     },
+     {
+      "endTime": 8446077,
+      "startTime": 8419071
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8468220
+     }
+    ],
+    "guid": 11290,
+    "name": "Garrote (Rank 6)",
+    "totalUptime": 121190,
+    "totalUses": 5,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_curseofsargeras.jpg",
+    "bands": [
+     {
+      "endTime": 8432054,
+      "startTime": 8297162
+     },
+     {
+      "endTime": 8464395,
+      "startTime": 8440386
+     },
+     {
+      "endTime": 8481391,
+      "startTime": 8471610
+     }
+    ],
+    "guid": 11713,
+    "name": "Bane of Agony (Rank 6)",
+    "totalUptime": 168682,
+    "totalUses": 13,
+    "type": 32
+   },
+   {
+    "abilityIcon": "ability_warrior_warcry.jpg",
+    "bands": [
+     {
+      "endTime": 8418066,
+      "startTime": 8356822
+     },
+     {
+      "endTime": 8481401,
+      "startTime": 8440808
+     }
+    ],
+    "guid": 11556,
+    "name": "Demoralizing Shout (Rank 5)",
+    "totalUptime": 101837,
+    "totalUses": 4,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_fire_fireball02.jpg",
+    "bands": [
+     {
+      "endTime": 8369169,
+      "startTime": 8357160
+     },
+     {
+      "endTime": 8437072,
+      "startTime": 8425065
+     },
+     {
+      "endTime": 8481391,
+      "startTime": 8478062
+     }
+    ],
+    "guid": 18809,
+    "name": "Pyroblast (Rank 8)",
+    "totalUptime": 27345,
+    "totalUses": 3,
+    "type": 4
+   }
+  ],
+  "endTime": 15504979,
+  "gameVersion": 7,
+  "logVersion": 17,
+  "startTime": 0,
+  "totalTime": 189126,
+  "useTargets": false
+ }
+}

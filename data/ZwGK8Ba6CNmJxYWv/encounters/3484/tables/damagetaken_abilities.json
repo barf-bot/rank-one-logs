@@ -1,0 +1,363 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 54,
+    "actorIcon": "custom-icon-inv_datacrystal07.jpg",
+    "actorName": "Amethrax",
+    "actorType": "Boss",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 48,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 31,
+      "max": 1920,
+      "min": 913,
+      "total": 33021,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 3879,
+      "min": 2162,
+      "total": 6041,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 8,
+      "max": 1155,
+      "min": 906,
+      "total": 8012,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 7,
+      "max": 1592,
+      "min": 1324,
+      "total": 10097,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 28,
+    "missdetails": [
+     {
+      "count": 10,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 16,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 77622,
+    "sources": [
+     {
+      "name": "Amethrax",
+      "total": 57171,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 33783,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 17589,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 5799,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 57171,
+    "type": 1,
+    "uses": 76
+   },
+   {
+    "abilityIcon": "inv_weapon_hand_08.jpg",
+    "actor": 54,
+    "actorIcon": "custom-icon-inv_datacrystal07.jpg",
+    "actorName": "Amethrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1322304,
+    "hitCount": 9,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 9,
+      "max": 5993,
+      "min": 3890,
+      "total": 39525,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Crystal Breaker",
+    "overheal": 27462,
+    "sources": [
+     {
+      "name": "Amethrax",
+      "total": 39525,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 23365,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 16160,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 39525,
+    "type": 1,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "inv_ability_spellslingermage_splinterspurple.jpg",
+    "actor": -1,
+    "actorIcon": "NPC",
+    "actorName": "Environment",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1306262,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 21,
+      "max": 483,
+      "min": 351,
+      "total": 9064,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 25,
+      "max": 537,
+      "min": 488,
+      "total": 12735,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Unstable Amethyst",
+    "overheal": 1163,
+    "sources": [
+     {
+      "name": "Environment",
+      "total": 21799,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 10515,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 4390,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 4294,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 1854,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 746,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 46,
+    "tickMissCount": 0,
+    "total": 21799,
+    "type": 64,
+    "uptime": 29080
+   },
+   {
+    "abilityIcon": "inv_datacrystal07.jpg",
+    "actor": 54,
+    "actorIcon": "custom-icon-inv_datacrystal07.jpg",
+    "actorName": "Amethrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305867,
+    "hitCount": 58,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 32,
+      "max": 995,
+      "min": 723,
+      "total": 27948,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 26,
+      "max": 1106,
+      "min": 905,
+      "total": 26033,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 105,
+      "count": 178,
+      "max": 142,
+      "min": 98,
+      "total": 20845,
+      "totalReduced": 20740,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 383,
+      "count": 112,
+      "max": 159,
+      "min": 123,
+      "total": 15393,
+      "totalReduced": 15010,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Geode Pulse",
+    "overheal": 8306,
+    "sources": [
+     {
+      "name": "Amethrax",
+      "total": 90219,
+      "totalReduced": 89731,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 9502,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 9489,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 9374,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 9343,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 9331,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 290,
+    "tickMissCount": 0,
+    "total": 90219,
+    "totalReduced": 89731,
+    "type": 64,
+    "uptime": 30000,
+    "uses": 6
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 173338
+ }
+}

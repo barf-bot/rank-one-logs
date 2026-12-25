@@ -1,0 +1,1282 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 161,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1145,
+      "count": 119,
+      "max": 972,
+      "min": 298,
+      "total": 70944,
+      "totalReduced": 69799,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 1656,
+      "min": 876,
+      "total": 2532,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 253,
+      "count": 24,
+      "max": 678,
+      "min": 244,
+      "total": 8309,
+      "totalReduced": 8056,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 81,
+      "count": 16,
+      "max": 1421,
+      "min": 1087,
+      "total": 18707,
+      "totalReduced": 18626,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 55,
+    "missdetails": [
+     {
+      "count": 19,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 32,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 141681,
+    "sources": [
+     {
+      "name": "Corrupted Tear",
+      "total": 51144,
+      "totalReduced": 50678,
+      "type": "NPC"
+     },
+     {
+      "name": "Well of Sorrow",
+      "total": 49348,
+      "totalReduced": 48335,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 103,
+      "actorIcon": "custom-icon-spell_fel_elementaldevastation.jpg",
+      "actorName": "Corrupted Tear",
+      "actorType": "NPC",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 104,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 213,
+        "count": 79,
+        "max": 928,
+        "min": 298,
+        "total": 40209,
+        "totalReduced": 39996,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 1656,
+        "min": 876,
+        "total": 2532,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 253,
+        "count": 22,
+        "max": 384,
+        "min": 244,
+        "total": 6983,
+        "totalReduced": 6730,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1420,
+        "min": 1420,
+        "total": 1420,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 19,
+      "missdetails": [
+       {
+        "count": 8,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 7,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 4,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 65419,
+      "sources": [
+       {
+        "name": "Corrupted Tear",
+        "total": 51144,
+        "totalReduced": 50678,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 21516,
+        "totalReduced": 21050,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 12889,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 8036,
+        "type": "Druid"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 4727,
+        "type": "Mage"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 3174,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 51144,
+      "totalReduced": 50678,
+      "type": 1,
+      "uses": 123
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 102,
+      "actorIcon": "custom-icon-shaman_pvp_ripplingwaters.jpg",
+      "actorName": "Well of Sorrow",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 57,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 932,
+        "count": 40,
+        "max": 972,
+        "min": 712,
+        "total": 30735,
+        "totalReduced": 29803,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 678,
+        "min": 648,
+        "total": 1326,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 81,
+        "count": 15,
+        "max": 1421,
+        "min": 1087,
+        "total": 17287,
+        "totalReduced": 17206,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 36,
+      "missdetails": [
+       {
+        "count": 11,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 25,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 76262,
+      "sources": [
+       {
+        "name": "Well of Sorrow",
+        "total": 49348,
+        "totalReduced": 48335,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 48022,
+        "totalReduced": 47009,
+        "type": "Druid"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 1326,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 49348,
+      "totalReduced": 48335,
+      "type": 1,
+      "uses": 93
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 56058,
+      "totalReduced": 55045,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 22842,
+      "totalReduced": 22376,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 12889,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 4727,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3174,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 100492,
+    "totalReduced": 99013,
+    "type": 1,
+    "uses": 216
+   },
+   {
+    "abilityIcon": "shaman_pvp_ripplingwaters.jpg",
+    "actor": 102,
+    "actorIcon": "custom-icon-shaman_pvp_ripplingwaters.jpg",
+    "actorName": "Well of Sorrow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293599,
+    "hitCount": 9,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 9,
+      "max": 3015,
+      "min": 2344,
+      "total": 24447,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hydraulic Press",
+    "overheal": 5694,
+    "sources": [
+     {
+      "name": "Well of Sorrow",
+      "total": 24447,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 24447,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 24447,
+    "type": 16,
+    "uses": 9
+   },
+   {
+    "abilityIcon": "shaman_pvp_ripplingwaters.jpg",
+    "actor": 102,
+    "actorIcon": "custom-icon-shaman_pvp_ripplingwaters.jpg",
+    "actorName": "Well of Sorrow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293569,
+    "hitCount": 60,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 71,
+      "count": 55,
+      "max": 1397,
+      "min": 799,
+      "total": 60294,
+      "totalReduced": 60223,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 1421,
+      "min": 1274,
+      "total": 6845,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Merciless Flood",
+    "overheal": 16595,
+    "sources": [
+     {
+      "name": "Well of Sorrow",
+      "total": 67139,
+      "totalReduced": 67068,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 7712,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 7375,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 7078,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 6927,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 6670,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 67139,
+    "totalReduced": 67068,
+    "type": 16,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293537,
+    "hitCount": 366,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 718,
+      "count": 366,
+      "max": 1568,
+      "min": 23,
+      "total": 185469,
+      "totalReduced": 184751,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Power Overwhelming",
+    "overheal": 4271,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 60605,
+      "totalReduced": 60290,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 44688,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 33301,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 17215,
+      "totalReduced": 16847,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 14160,
+      "totalReduced": 14125,
+      "type": "Warlock"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 37,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 73,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 315,
+        "count": 73,
+        "max": 1568,
+        "min": 28,
+        "total": 60605,
+        "totalReduced": 60290,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "overheal": 2494,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 60605,
+        "totalReduced": 60290,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 44688,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 14838,
+        "totalReduced": 14523,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 1079,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 60605,
+      "totalReduced": 60290,
+      "type": 16,
+      "uptime": 167893
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 15,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 56,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 56,
+        "max": 1568,
+        "min": 28,
+        "total": 44688,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 44688,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 44688,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 44688,
+      "type": 16,
+      "uptime": 167893
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 16,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 46,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 46,
+        "max": 1417,
+        "min": 31,
+        "total": 33301,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 33301,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 33301,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 33301,
+      "type": 16,
+      "uptime": 137495
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 14,
+      "actorIcon": "Paladin",
+      "actorName": "Arthas Lichtschwur",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 61,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 368,
+        "count": 61,
+        "max": 728,
+        "min": 23,
+        "total": 17215,
+        "totalReduced": 16847,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "overheal": 1568,
+      "sources": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 17215,
+        "totalReduced": 16847,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 8938,
+        "totalReduced": 8570,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 5740,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 1092,
+        "type": "Mage"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 913,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 532,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 17215,
+      "totalReduced": 16847,
+      "type": 16,
+      "uptime": 98870
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 4,
+      "actorIcon": "Warlock",
+      "actorName": "Sukuna Sama",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 44,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 35,
+        "count": 44,
+        "max": 672,
+        "min": 28,
+        "total": 14160,
+        "totalReduced": 14125,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "overheal": 92,
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 14160,
+        "totalReduced": 14125,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 13720,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 440,
+        "totalReduced": 405,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 14160,
+      "totalReduced": 14125,
+      "type": 16,
+      "uptime": 124806
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 2,
+      "actorIcon": "Mage",
+      "actorName": "Mugisan Xii",
+      "actorType": "Mage",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 33,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 33,
+        "max": 448,
+        "min": 28,
+        "total": 7607,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "overheal": 93,
+      "sources": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 7607,
+        "type": "Mage"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 7168,
+        "type": "Mage"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 439,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 7607,
+      "type": 16,
+      "uptime": 89143
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 17,
+      "actorIcon": "Hunter",
+      "actorName": "Hailey Lujan",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 16,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 16,
+        "max": 457,
+        "min": 28,
+        "total": 3883,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 3883,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 3883,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 3883,
+      "type": 16,
+      "uptime": 46317
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 20,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 23,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 23,
+        "max": 252,
+        "min": 25,
+        "total": 2688,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "overheal": 19,
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 2688,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 1688,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 849,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 151,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 2688,
+      "type": 16,
+      "uptime": 38252
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 28,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 8,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 8,
+        "max": 194,
+        "min": 23,
+        "total": 734,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "overheal": 5,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 734,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 711,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 23,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 734,
+      "type": 16,
+      "uptime": 15954
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 26,
+      "actorIcon": "Shaman",
+      "actorName": "Snille Blixt",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 168,
+        "min": 28,
+        "total": 588,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 588,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 588,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 588,
+      "type": 16,
+      "uptime": 15875
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 50428,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 44688,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 33301,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 24829,
+      "totalReduced": 24111,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 13720,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 185469,
+    "totalReduced": 184751,
+    "type": 16,
+    "uptime": 167893
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 792,
+      "min": 628,
+      "total": 1420,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1420,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1420,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1420,
+    "type": 32,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 27869,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 854,
+      "min": 854,
+      "total": 854,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dark Rune",
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 854,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 854,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 854,
+    "type": 32,
+    "uses": 1
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 181466
+ }
+}

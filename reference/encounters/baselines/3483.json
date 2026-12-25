@@ -1,0 +1,100 @@
+{
+ "abilities": {
+  "Hydraulic Press": {
+   "classification": "tank_only",
+   "hits_per_min": 3.04,
+   "ids": [
+    1293599
+   ],
+   "non_tank_dmg_per_min": 511.0,
+   "non_tank_dmg_per_pull": 837.2,
+   "non_tank_players_hit_pct": 3.7,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 7210.0,
+   "tank_share_pct": 93.4
+  },
+  "Merciless Flood": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 18.22,
+   "ids": [
+    1293569
+   ],
+   "non_tank_dmg_per_min": 20969.4,
+   "non_tank_dmg_per_pull": 34538.8,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 1950.8,
+   "tank_share_pct": 8.5
+  },
+  "Power Overwhelming": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 120.91,
+   "ids": [
+    1293537
+   ],
+   "non_tank_dmg_per_min": 33186.8,
+   "non_tank_dmg_per_pull": 54671.0,
+   "non_tank_players_hit_pct": 90.7,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 2008.4,
+   "tank_share_pct": 5.7
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3483,
+ "encounter_name": "Well of Sorrow",
+ "fetched_at": "2026-12-25T14:09:36+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 54444.9,
+ "median_kill_duration_s": 98.7,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 6.2,
+   "kills_seen": 4,
+   "name": "Corrupted Tear"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "6v2gaCGqAtKBVxMm",
+   "deaths": 0,
+   "duration_s": 97.8,
+   "fight": 34
+  },
+  {
+   "code": "t9KMLa6HjxDrTFbc",
+   "deaths": 0,
+   "duration_s": 98.1,
+   "fight": 25
+  },
+  {
+   "code": "gL41dCjymackzAv8",
+   "deaths": 0,
+   "duration_s": 98.3,
+   "fight": 18
+  },
+  {
+   "code": "kQ36NjVn2FKgxJLv",
+   "deaths": 0,
+   "duration_s": 99.0,
+   "fight": 77
+  },
+  {
+   "code": "rXTP8aVjRWxA6hcK",
+   "deaths": 0,
+   "duration_s": 99.5,
+   "fight": 9
+  },
+  {
+   "code": "Y4Nd7QLVa9pcrvng",
+   "deaths": 0,
+   "duration_s": 100.2,
+   "fight": 2
+  }
+ ],
+ "schema_version": 1
+}

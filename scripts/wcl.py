@@ -181,14 +181,35 @@ REPORT_Q = """query($c: String!) {
       owner { name }
       guild { name server { name } }
       zone { id name }
+      phases { encounterID phases { id name isIntermission } }
       fights {
         id name encounterID kill difficulty size
         fightPercentage bossPercentage startTime endTime
+        boundingBox { minX maxX minY maxY }
       }
       masterData {
         actors(type: "Player") { id name subType server }
         abilities { gameID name type }
       }
+    }
+  }
+  rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
+}"""
+
+RANKINGS_Q = """query($c: String!, $f: [Int]) {
+  reportData {
+    report(code: $c) {
+      rankings(fightIDs: $f)
+    }
+  }
+  rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
+}"""
+
+FIGHT_RANKINGS_Q = """query($eid: Int!, $m: FightRankingMetricType, $p: Int) {
+  worldData {
+    encounter(id: $eid) {
+      id name
+      fightRankings(metric: $m, page: $p)
     }
   }
   rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
@@ -216,6 +237,18 @@ EVENT_Q = """query($c: String!, $f: [Int], $t: EventDataType!, $l: Int, $s: Floa
   reportData {
     report(code: $c) {
       events(fightIDs: $f, dataType: $t, limit: $l, startTime: $s, endTime: $e, abilityID: $a) {
+        data
+        nextPageTimestamp
+      }
+    }
+  }
+  rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
+}"""
+
+EVENT_RES_Q = """query($c: String!, $f: [Int], $t: EventDataType!, $h: HostilityType, $l: Int, $s: Float, $e: Float, $fe: String, $ir: Boolean) {
+  reportData {
+    report(code: $c) {
+      events(fightIDs: $f, dataType: $t, hostilityType: $h, limit: $l, startTime: $s, endTime: $e, filterExpression: $fe, includeResources: $ir) {
         data
         nextPageTimestamp
       }
@@ -465,8 +498,114 @@ def fetch_consumable_casts_batch(
     return out
 
 
-def dump_json(path: str, obj: Any) -> None:
+def fetch_rankings(cli: WclClient, code: str, fights: list[int]) -> dict[str, Any]:
+    if not fights:
+        return {}
+    data = cli.query(RANKINGS_Q, {"c": code, "f": fights})
+    return ((data.get("reportData") or {}).get("report") or {}).get("rankings") or {}
+
+
+def fetch_encounter_fight_rankings(
+    cli: WclClient,
+    encounter_id: int,
+    metric: str = "execution",
+    page: int = 1,
+) -> dict[str, Any]:
+    data = cli.query(FIGHT_RANKINGS_Q, {"eid": int(encounter_id), "m": metric, "p": int(page)})
+    return ((data.get("worldData") or {}).get("encounter")) or {}
+
+
+def fetch_encounter_tables_batch(
+    cli: WclClient,
+    code: str,
+    fights: list[int],
+    include_player_details: bool = True,
+) -> dict[str, Any]:
+    """Fetch all uncompacted encounter tables in 1-2 batched GraphQL calls."""
+    pd_part = "\n      playerDetails: playerDetails(fightIDs: $f, includeCombatantInfo: true)" if include_player_details else ""
+    doc1 = f"""query($c: String!, $f: [Int]) {{
+  reportData {{
+    report(code: $c) {{
+      damagedone: table(dataType: DamageDone, fightIDs: $f, hostilityType: Friendlies)
+      damagedone_targets: table(dataType: DamageDone, fightIDs: $f, hostilityType: Friendlies, viewBy: Target)
+      healing: table(dataType: Healing, fightIDs: $f, hostilityType: Friendlies)
+      healing_received: table(dataType: Healing, fightIDs: $f, hostilityType: Friendlies, viewBy: Target)
+      damagetaken: table(dataType: DamageTaken, fightIDs: $f, hostilityType: Friendlies)
+      damagetaken_abilities: table(dataType: DamageTaken, fightIDs: $f, hostilityType: Friendlies, viewBy: Ability){pd_part}
+    }}
+  }}
+  rateLimitData {{ limitPerHour pointsSpentThisHour pointsResetIn }}
+}}"""
+    doc2 = """query($c: String!, $f: [Int]) {
+  reportData {
+    report(code: $c) {
+      deaths: table(dataType: Deaths, fightIDs: $f, hostilityType: Friendlies)
+      enemy_debuffs: table(dataType: Debuffs, fightIDs: $f, hostilityType: Enemies)
+      dispels: table(dataType: Dispels, fightIDs: $f, hostilityType: Friendlies)
+      interrupts: table(dataType: Interrupts, fightIDs: $f, hostilityType: Friendlies)
+      casts: table(dataType: Casts, fightIDs: $f, hostilityType: Friendlies)
+    }
+  }
+  rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
+}"""
+    r1 = ((cli.query(doc1, {"c": code, "f": fights}).get("reportData") or {}).get("report")) or {}
+    r2 = ((cli.query(doc2, {"c": code, "f": fights}).get("reportData") or {}).get("report")) or {}
+    out: dict[str, Any] = {}
+    for k in (
+        "damagedone", "damagedone_targets", "healing", "healing_received",
+        "damagetaken", "damagetaken_abilities", "playerDetails",
+    ):
+        if k in r1:
+            out[k] = r1[k] or {"data": {}}
+    for k in ("deaths", "enemy_debuffs", "dispels", "interrupts", "casts"):
+        if k in r2:
+            out[k] = r2[k] or {"data": {}}
+    return out
+
+
+def fetch_events_with_resources(
+    cli: WclClient,
+    code: str,
+    dtype: str,
+    fights: list[int],
+    end_ms: float,
+    hostility: str | None = None,
+    filter_expr: str | None = None,
+    limit: int = 1000,
+    max_pages: int = 8,
+    start_ms: float = 0.0,
+) -> list[dict[str, Any]]:
+    """Paginate WCL combat events with includeResources=true (x, y, armor, buffs, mana)."""
+    out: list[dict[str, Any]] = []
+    stamp = float(start_ms)
+    for _ in range(max(1, max_pages)):
+        vars_d: dict[str, Any] = {
+            "c": code,
+            "f": fights,
+            "t": dtype,
+            "h": hostility,
+            "l": limit,
+            "s": stamp,
+            "e": float(end_ms),
+            "fe": filter_expr,
+            "ir": True,
+        }
+        data = cli.query(EVENT_RES_Q, vars_d)
+        block = (((data.get("reportData") or {}).get("report") or {}).get("events")) or {}
+        page = block.get("data") or []
+        out.extend(page)
+        nxt = block.get("nextPageTimestamp")
+        if not nxt or nxt <= stamp or not page:
+            break
+        stamp = float(nxt)
+    return out
+
+
+def dump_json(path: str, obj: Any, compact: bool = False) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump(obj, fh, ensure_ascii=False, indent=1, sort_keys=True)
+        if compact:
+            json.dump(obj, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        else:
+            json.dump(obj, fh, ensure_ascii=False, indent=1, sort_keys=True)
         fh.write("\n")

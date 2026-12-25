@@ -1,0 +1,94 @@
+{
+ "abilities": {
+  "Crystal Breaker": {
+   "classification": "tank_only",
+   "hits_per_min": 2.18,
+   "ids": [
+    1322304
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 9264.5,
+   "tank_share_pct": 100.0
+  },
+  "Geode Pulse": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 129.43,
+   "ids": [
+    1305867
+   ],
+   "non_tank_dmg_per_min": 29516.6,
+   "non_tank_dmg_per_pull": 53766.3,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 3783.0,
+   "tank_share_pct": 11.5
+  },
+  "Unstable Amethyst": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 10.95,
+   "ids": [
+    1306262
+   ],
+   "non_tank_dmg_per_min": 4671.0,
+   "non_tank_dmg_per_pull": 8518.5,
+   "non_tank_players_hit_pct": 40.0,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 378.3,
+   "tank_share_pct": 7.7
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3484,
+ "encounter_name": "Amethrax",
+ "fetched_at": "2026-12-25T14:09:40+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 33852.1,
+ "median_kill_duration_s": 111.0,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "BLPFa93vdHcfJYtM",
+   "deaths": 0,
+   "duration_s": 100.5,
+   "fight": 50
+  },
+  {
+   "code": "LgNdKW2XrDkPa6vn",
+   "deaths": 0,
+   "duration_s": 108.4,
+   "fight": 32
+  },
+  {
+   "code": "PkXyCDT3GVKjawtH",
+   "deaths": 0,
+   "duration_s": 109.2,
+   "fight": 59
+  },
+  {
+   "code": "FnCJDbpWkQacR3fM",
+   "deaths": 0,
+   "duration_s": 112.8,
+   "fight": 20
+  },
+  {
+   "code": "gNPq79jMrVTRBJwd",
+   "deaths": 0,
+   "duration_s": 113.0,
+   "fight": 74
+  },
+  {
+   "code": "yFaMkLqzd4P6TcYH",
+   "deaths": 0,
+   "duration_s": 114.0,
+   "fight": 21
+  }
+ ],
+ "schema_version": 1
+}

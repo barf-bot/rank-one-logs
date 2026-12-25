@@ -1,0 +1,124 @@
+{
+ "abilities": {
+  "Arcane Cascade": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 4.55,
+   "ids": [
+    1295641
+   ],
+   "non_tank_dmg_per_min": 5165.4,
+   "non_tank_dmg_per_pull": 11384.2,
+   "non_tank_players_hit_pct": 47.9,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 497.2,
+   "tank_share_pct": 8.7
+  },
+  "Arcane Orb": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 14.5,
+   "ids": [
+    1295764,
+    1297881
+   ],
+   "non_tank_dmg_per_min": 25240.1,
+   "non_tank_dmg_per_pull": 55392.2,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 5625.8,
+   "tank_share_pct": 18.2
+  },
+  "Inexorable Advance": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.07,
+   "ids": [
+    1297898
+   ],
+   "non_tank_dmg_per_min": 247.5,
+   "non_tank_dmg_per_pull": 560.5,
+   "non_tank_players_hit_pct": 1.9,
+   "pulls_seen": 1,
+   "school": 64,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Overflowing Mana": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.8,
+   "ids": [
+    1297905
+   ],
+   "non_tank_dmg_per_min": 1525.1,
+   "non_tank_dmg_per_pull": 3445.7,
+   "non_tank_players_hit_pct": 19.0,
+   "pulls_seen": 3,
+   "school": 64,
+   "tank_dmg_per_min": 444.8,
+   "tank_share_pct": 22.6
+  },
+  "Runic Tempest": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.3,
+   "ids": [
+    1295651,
+    1295659
+   ],
+   "non_tank_dmg_per_min": 885.4,
+   "non_tank_dmg_per_pull": 1923.0,
+   "non_tank_players_hit_pct": 43.1,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3487,
+ "encounter_name": "Del'lynar Songwood",
+ "fetched_at": "2026-12-25T14:09:51+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 33315.3,
+ "median_kill_duration_s": 134.8,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "8HNTnp3AkdK9GwCL",
+   "deaths": 0,
+   "duration_s": 125.5,
+   "fight": 45
+  },
+  {
+   "code": "Y2QrzCNnPVx9FLRD",
+   "deaths": 0,
+   "duration_s": 126.3,
+   "fight": 39
+  },
+  {
+   "code": "Bk4htfV7cWw8jbGy",
+   "deaths": 0,
+   "duration_s": 134.8,
+   "fight": 33
+  },
+  {
+   "code": "FhBtRJyr3jxGmpfq",
+   "deaths": 0,
+   "duration_s": 134.8,
+   "fight": 38
+  },
+  {
+   "code": "wz47LyMnWxmRJAYk",
+   "deaths": 0,
+   "duration_s": 135.9,
+   "fight": 58
+  },
+  {
+   "code": "yJjApQT4mRdqfGFX",
+   "deaths": 0,
+   "duration_s": 136.2,
+   "fight": 86
+  }
+ ],
+ "schema_version": 1
+}

@@ -1,0 +1,176 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1292412,
+       "icon": "ability_hunter_harass.jpg",
+       "name": "Wicked Discharge",
+       "total": 12603,
+       "type": 32
+      },
+      {
+       "guid": 1292406,
+       "icon": "sha_spell_warlock_demonsoul_nightborne.jpg",
+       "name": "Out With a Bang",
+       "total": 3646,
+       "type": 32
+      },
+      {
+       "guid": 1293180,
+       "icon": "inv_misc_greateressence.jpg",
+       "name": "Passion Nova",
+       "total": 1072,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 527,
+     "sources": [
+      {
+       "name": "Ravus",
+       "total": 14426,
+       "type": "Boss"
+      },
+      {
+       "name": "Darlissa",
+       "total": 2895,
+       "type": "Boss"
+      }
+     ],
+     "total": 17321
+    },
+    "deathWindow": 18216,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_hunter_harass.jpg",
+       "guid": 1292412,
+       "name": "Wicked Discharge",
+       "type": 32
+      },
+      "amount": 1,
+      "fight": 47,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 813,
+      "sourceID": 95,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 4825417,
+      "type": "damage",
+      "unmitigatedAmount": 814
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_hunter_harass.jpg",
+       "guid": 1292412,
+       "name": "Wicked Discharge",
+       "type": 32
+      },
+      "amount": 1,
+      "fight": 47,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 82,
+      "overkill": 730,
+      "resisted": 81,
+      "sourceID": 95,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 4824414,
+      "type": "damage",
+      "unmitigatedAmount": 813
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_hunter_harass.jpg",
+       "guid": 1292412,
+       "name": "Wicked Discharge",
+       "type": 32
+      },
+      "amount": 1,
+      "fight": 47,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 812,
+      "sourceID": 95,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 4823429,
+      "type": "damage",
+      "unmitigatedAmount": 813
+     }
+    ],
+    "fight": 47,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1328570,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Holy Binding",
+       "total": 1929,
+       "type": 2
+      },
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 406,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1292412,
+       "icon": "ability_hunter_harass.jpg",
+       "name": "Wicked Discharge",
+       "total": 1929,
+       "type": 32
+      },
+      {
+       "guid": 1293180,
+       "icon": "inv_misc_greateressence.jpg",
+       "name": "Passion Nova",
+       "total": 406,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 2335,
+       "type": "Priest"
+      }
+     ],
+     "total": 2335
+    },
+    "icon": "Priest-Holy",
+    "id": 5,
+    "killingBlow": {
+     "abilityIcon": "ability_hunter_harass.jpg",
+     "guid": 1292412,
+     "name": "Wicked Discharge",
+     "type": 32
+    },
+    "name": "Bauern Milch",
+    "overkill": 5633,
+    "timestamp": 4826434,
+    "type": "Priest"
+   }
+  ]
+ }
+}

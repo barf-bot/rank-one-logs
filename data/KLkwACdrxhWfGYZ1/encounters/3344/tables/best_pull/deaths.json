@@ -1,0 +1,2838 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 7260,
+       "type": 1
+      },
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 3768,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 15796,
+     "sources": [
+      {
+       "name": "Ancient of Decay",
+       "total": 11028,
+       "type": "Boss"
+      }
+     ],
+     "total": 11028
+    },
+    "deathWindow": 5738,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_smash.jpg",
+       "guid": 1258277,
+       "name": "Putrid Strike",
+       "type": 1
+      },
+      "amount": 2858,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 7396,
+      "overkill": 910,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "timestamp": 7438280,
+      "type": "damage",
+      "unmitigatedAmount": 11164
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 3921,
+      "fight": 25,
+      "hitType": 15,
+      "isAoE": false,
+      "mitigated": 3825,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "timestamp": 7437604,
+      "type": "damage",
+      "unmitigatedAmount": 7746
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 3339,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 4575,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "timestamp": 7432542,
+      "type": "damage",
+      "unmitigatedAmount": 7914
+     }
+    ],
+    "fight": 25,
+    "guid": 12840985,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Feral",
+    "id": 13,
+    "killingBlow": {
+     "abilityIcon": "ability_smash.jpg",
+     "guid": 1258277,
+     "name": "Putrid Strike",
+     "type": 1
+    },
+    "name": "Barf Yznarf",
+    "overkill": 910,
+    "timestamp": 7438336,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 4120,
+       "type": 8
+      },
+      {
+       "guid": 1258572,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Rotting Breath",
+       "total": 3163,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Evo Godslayer",
+       "total": 4120,
+       "type": "Rogue"
+      },
+      {
+       "name": "Ancient of Decay",
+       "total": 3163,
+       "type": "Boss"
+      }
+     ],
+     "total": 7283
+    },
+    "deathWindow": 9006,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 247,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 165,
+      "sourceID": 21,
+      "sourceIsFriendly": true,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7444633,
+      "type": "damage",
+      "unmitigatedAmount": 412
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 412,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 21,
+      "sourceIsFriendly": true,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7443618,
+      "type": "damage",
+      "unmitigatedAmount": 412
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_deathknight_necroticplague.jpg",
+       "guid": 1258572,
+       "name": "Rotting Breath",
+       "type": 8
+      },
+      "amount": 3163,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 7443117,
+      "type": "damage",
+      "unmitigatedAmount": 3163
+     }
+    ],
+    "fight": 25,
+    "guid": 6674972,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1330,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 1330,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1330,
+       "type": "Priest"
+      }
+     ],
+     "total": 1330
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 21,
+    "killingBlow": {
+     "abilityIcon": "inv_mushroom_09.jpg",
+     "guid": 1258971,
+     "name": "Mycosis",
+     "type": 8
+    },
+    "name": "Evo Godslayer",
+    "overkill": 165,
+    "timestamp": 7444634,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 13444,
+       "type": 8
+      },
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 7696,
+       "type": 1
+      },
+      {
+       "guid": 1258572,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Rotting Breath",
+       "total": 5060,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4812,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 23780,
+     "sources": [
+      {
+       "name": "Ancient of Decay",
+       "total": 17568,
+       "type": "Boss"
+      },
+      {
+       "name": "Green Ka",
+       "total": 13444,
+       "type": "Druid"
+      }
+     ],
+     "total": 31012
+    },
+    "deathWindow": 20734,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 142,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 531,
+      "sourceID": 14,
+      "sourceIsFriendly": true,
+      "sourceMarker": 2,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "tick": true,
+      "timestamp": 7534698,
+      "type": "damage",
+      "unmitigatedAmount": 420
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_deathknight_necroticplague.jpg",
+       "guid": 1258572,
+       "name": "Rotting Breath",
+       "type": 8
+      },
+      "amount": 5060,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "timestamp": 7534084,
+      "type": "damage",
+      "unmitigatedAmount": 3163
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 672,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 14,
+      "sourceIsFriendly": true,
+      "sourceMarker": 2,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "tick": true,
+      "timestamp": 7533677,
+      "type": "damage",
+      "unmitigatedAmount": 420
+     }
+    ],
+    "fight": 25,
+    "guid": 1445977,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 6240,
+       "type": 8
+      },
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 4868,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 3179,
+       "type": 8
+      },
+      {
+       "guid": 18562,
+       "icon": "inv_relics_idolofrejuvenation.jpg",
+       "name": "Swiftmend",
+       "total": 1870,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 860,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 10770,
+       "type": 8
+      },
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 5194,
+       "type": 1
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 2607,
+       "type": 1
+      },
+      {
+       "guid": 1258572,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Rotting Breath",
+       "total": 126,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Erzdruide Ranni",
+       "total": 6405,
+       "type": "Druid"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 6347,
+       "type": "Druid"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 3255,
+       "type": "Priest"
+      },
+      {
+       "name": "Eir Natt",
+       "total": 2690,
+       "type": "Priest"
+      }
+     ],
+     "total": 18697
+    },
+    "icon": "Druid-Guardian",
+    "id": 14,
+    "killingBlow": {
+     "abilityIcon": "inv_mushroom_09.jpg",
+     "guid": 1258971,
+     "name": "Mycosis",
+     "type": 8
+    },
+    "name": "Green Ka",
+    "overkill": 531,
+    "timestamp": 7534699,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 5604,
+       "type": 1
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 5291,
+       "type": 1
+      },
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 1632,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 6856,
+     "sources": [
+      {
+       "name": "Ancient of Decay",
+       "total": 10895,
+       "type": "Boss"
+      },
+      {
+       "name": "Barf Yznarf",
+       "total": 1632,
+       "type": "Druid"
+      }
+     ],
+     "total": 12527
+    },
+    "deathWindow": 4676,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 4364,
+      "fight": 25,
+      "hitType": 2,
+      "isAoE": false,
+      "mitigated": 1296,
+      "overkill": 927,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "timestamp": 7569284,
+      "type": "damage",
+      "unmitigatedAmount": 6587
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 544,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 13,
+      "sourceIsFriendly": true,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7568650,
+      "type": "damage",
+      "unmitigatedAmount": 453
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 544,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 13,
+      "sourceIsFriendly": true,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7567641,
+      "type": "damage",
+      "unmitigatedAmount": 453
+     }
+    ],
+    "fight": 25,
+    "guid": 12840985,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 1894,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 994,
+       "type": 8
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 779,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 2579,
+       "type": 1
+      },
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 1088,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2888,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 779,
+       "type": "Priest"
+      }
+     ],
+     "total": 3667
+    },
+    "icon": "Druid-Feral",
+    "id": 13,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Barf Yznarf",
+    "overkill": 927,
+    "timestamp": 7569339,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 7261,
+       "totalReduced": 7201,
+       "type": 1
+      },
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 3938,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 113,
+     "damageAbilities": [],
+     "overheal": 21791,
+     "sources": [
+      {
+       "name": "Ancient of Decay",
+       "total": 11199,
+       "totalReduced": 11139,
+       "type": "Boss"
+      }
+     ],
+     "total": 11199,
+     "totalReduced": 11139
+    },
+    "deathWindow": 19522,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1231,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 5128,
+      "overkill": 1314,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "targetMarker": 3,
+      "timestamp": 7624531,
+      "type": "damage",
+      "unmitigatedAmount": 7673
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 2458,
+      "blocked": 113,
+      "fight": 25,
+      "hitType": 4,
+      "isAoE": false,
+      "mitigated": 5294,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "targetMarker": 3,
+      "timestamp": 7620885,
+      "type": "damage",
+      "unmitigatedAmount": 7752
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_smash.jpg",
+       "guid": 1258277,
+       "name": "Putrid Strike",
+       "type": 1
+      },
+      "amount": 3938,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 7226,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "targetMarker": 3,
+      "timestamp": 7616808,
+      "type": "damage",
+      "unmitigatedAmount": 11164
+     }
+    ],
+    "fight": 25,
+    "guid": 7355389,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 619,
+       "type": 8
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 338,
+       "type": 8
+      },
+      {
+       "guid": 16599,
+       "icon": "spell_holy_layonhands.jpg",
+       "name": "Blessing of Shahram",
+       "petName": "Shahram",
+       "total": 100,
+       "type": 64
+      },
+      {
+       "guid": 1310927,
+       "icon": "inv_shield_05.jpg",
+       "name": "Light's Fury",
+       "total": 60,
+       "totalReduced": 0,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 1067,
+       "totalReduced": 1007,
+       "type": 1
+      },
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 50,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 957,
+       "type": "Druid"
+      },
+      {
+       "name": "Shahram",
+       "total": 100,
+       "type": "Pet"
+      },
+      {
+       "name": "Iron Mîke",
+       "total": 60,
+       "totalReduced": 0,
+       "type": "Paladin"
+      }
+     ],
+     "total": 1117,
+     "totalReduced": 1057
+    },
+    "icon": "Paladin-Protection",
+    "id": 5,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Iron Mîke",
+    "overkill": 1314,
+    "timestamp": 7624548,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 4706,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Illinari Moonshadow",
+       "total": 4706,
+       "type": "Hunter"
+      }
+     ],
+     "total": 4706
+    },
+    "deathWindow": 6004,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 529,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 144,
+      "sourceID": 16,
+      "sourceIsFriendly": true,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7624898,
+      "type": "damage",
+      "unmitigatedAmount": 420
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 673,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 16,
+      "sourceIsFriendly": true,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7623898,
+      "type": "damage",
+      "unmitigatedAmount": 420
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 672,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 16,
+      "sourceIsFriendly": true,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7622906,
+      "type": "damage",
+      "unmitigatedAmount": 420
+     }
+    ],
+    "fight": 25,
+    "guid": 9036279,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 16,
+    "killingBlow": {
+     "abilityIcon": "inv_mushroom_09.jpg",
+     "guid": 1258971,
+     "name": "Mycosis",
+     "type": 8
+    },
+    "name": "Illinari Moonshadow",
+    "overkill": 144,
+    "timestamp": 7624899,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 4622,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4174,
+       "type": 1
+      },
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 4028,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 10673,
+     "sources": [
+      {
+       "name": "Ancient of Decay",
+       "total": 8202,
+       "type": "Boss"
+      },
+      {
+       "name": "Green Ka",
+       "total": 4622,
+       "type": "Druid"
+      }
+     ],
+     "total": 12824
+    },
+    "deathWindow": 10336,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_smash.jpg",
+       "guid": 1258277,
+       "name": "Putrid Strike",
+       "type": 1
+      },
+      "amount": 2431,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 7136,
+      "overkill": 1597,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "timestamp": 7631238,
+      "type": "damage",
+      "unmitigatedAmount": 11164
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 420,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 14,
+      "sourceIsFriendly": true,
+      "sourceMarker": 2,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "tick": true,
+      "timestamp": 7630895,
+      "type": "damage",
+      "unmitigatedAmount": 420
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 420,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 14,
+      "sourceIsFriendly": true,
+      "sourceMarker": 2,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "tick": true,
+      "timestamp": 7629891,
+      "type": "damage",
+      "unmitigatedAmount": 420
+     }
+    ],
+    "fight": 25,
+    "guid": 1445977,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 2036,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 416,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 341,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 2793,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1484,
+       "type": "Druid"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 1309,
+       "type": "Druid"
+      }
+     ],
+     "total": 2793
+    },
+    "icon": "Druid-Guardian",
+    "id": 14,
+    "killingBlow": {
+     "abilityIcon": "ability_smash.jpg",
+     "guid": 1258277,
+     "name": "Putrid Strike",
+     "type": 1
+    },
+    "name": "Green Ka",
+    "overkill": 1597,
+    "timestamp": 7631247,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6810,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1065,
+     "sources": [
+      {
+       "name": "Ancient of Decay",
+       "total": 6810,
+       "type": "Boss"
+      }
+     ],
+     "total": 6810
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 2947,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1065,
+      "overkill": 3863,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 7633163,
+      "type": "damage",
+      "unmitigatedAmount": 7875
+     }
+    ],
+    "fight": 25,
+    "guid": 3119133,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Warrior-Fury",
+    "id": 22,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Oldy Jr",
+    "overkill": 3863,
+    "timestamp": 7633189,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1315458,
+       "icon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "name": "Spore Explosion",
+       "total": 8220,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Fungus",
+       "total": 8220,
+       "type": "NPC"
+      }
+     ],
+     "total": 8220
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "guid": 1315458,
+       "name": "Spore Explosion",
+       "type": 8
+      },
+      "amount": 4624,
+      "fight": 25,
+      "hitType": 16,
+      "isAoE": true,
+      "overkill": 3596,
+      "resisted": 326,
+      "sourceID": 49,
+      "sourceInstance": 241,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "timestamp": 7666937,
+      "type": "damage",
+      "unmitigatedAmount": 3262
+     }
+    ],
+    "fight": 25,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 18,
+    "killingBlow": {
+     "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+     "guid": 1315458,
+     "name": "Spore Explosion",
+     "type": 8
+    },
+    "name": "Bauern Milch",
+    "overkill": 3596,
+    "timestamp": 7666946,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1315458,
+       "icon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "name": "Spore Explosion",
+       "total": 9394,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Fungus",
+       "total": 9394,
+       "type": "NPC"
+      }
+     ],
+     "total": 9394
+    },
+    "deathWindow": 9,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "guid": 1315458,
+       "name": "Spore Explosion",
+       "type": 8
+      },
+      "amount": 1126,
+      "fight": 25,
+      "hitType": 16,
+      "isAoE": true,
+      "overkill": 3571,
+      "resisted": 652,
+      "sourceID": 49,
+      "sourceInstance": 256,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 7668939,
+      "type": "damage",
+      "unmitigatedAmount": 3262
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "guid": 1315458,
+       "name": "Spore Explosion",
+       "type": 8
+      },
+      "amount": 4697,
+      "fight": 25,
+      "hitType": 16,
+      "isAoE": true,
+      "resisted": 652,
+      "sourceID": 49,
+      "sourceInstance": 252,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 7668930,
+      "type": "damage",
+      "unmitigatedAmount": 3262
+     }
+    ],
+    "fight": 25,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+     "guid": 1315458,
+     "name": "Spore Explosion",
+     "type": 8
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 3571,
+    "timestamp": 7668964,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1315458,
+       "icon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "name": "Spore Explosion",
+       "total": 13309,
+       "type": 8
+      },
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 10308,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Fungus",
+       "total": 13309,
+       "type": "NPC"
+      },
+      {
+       "name": "Jahaa Jahaa",
+       "total": 10308,
+       "type": "Shaman"
+      }
+     ],
+     "total": 23617
+    },
+    "deathWindow": 41356,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "guid": 1315458,
+       "name": "Spore Explosion",
+       "type": 8
+      },
+      "amount": 1490,
+      "fight": 25,
+      "hitType": 16,
+      "isAoE": true,
+      "overkill": 4773,
+      "resisted": 652,
+      "sourceID": 49,
+      "sourceInstance": 258,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 7669939,
+      "type": "damage",
+      "unmitigatedAmount": 3262
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "guid": 1315458,
+       "name": "Spore Explosion",
+       "type": 8
+      },
+      "amount": 7046,
+      "fight": 25,
+      "hitType": 16,
+      "isAoE": true,
+      "resisted": 326,
+      "sourceID": 49,
+      "sourceInstance": 257,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 7668939,
+      "type": "damage",
+      "unmitigatedAmount": 3262
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 951,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 2,
+      "sourceIsFriendly": true,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7641519,
+      "type": "damage",
+      "unmitigatedAmount": 432
+     }
+    ],
+    "fight": 25,
+    "guid": 9627018,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 2769,
+       "type": 2
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 2632,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 2498,
+       "type": 2
+      },
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 2448,
+       "type": 2
+      },
+      {
+       "guid": 20007,
+       "icon": "spell_holy_blessingofstrength.jpg",
+       "name": "Holy Strength",
+       "total": 117,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 9091,
+       "type": 8
+      },
+      {
+       "guid": 1315458,
+       "icon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "name": "Spore Explosion",
+       "total": 1373,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 6489,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 2632,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 1226,
+       "type": "Priest"
+      },
+      {
+       "name": "Jahaa Jahaa",
+       "total": 117,
+       "type": "Shaman"
+      }
+     ],
+     "total": 10464
+    },
+    "icon": "Shaman-Enhancement",
+    "id": 2,
+    "killingBlow": {
+     "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+     "guid": 1315458,
+     "name": "Spore Explosion",
+     "type": 8
+    },
+    "name": "Jahaa Jahaa",
+    "overkill": 4773,
+    "timestamp": 7669955,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1315458,
+       "icon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "name": "Spore Explosion",
+       "total": 12917,
+       "totalReduced": 9043,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Fungus",
+       "total": 12917,
+       "totalReduced": 9043,
+       "type": "NPC"
+      }
+     ],
+     "total": 12917,
+     "totalReduced": 9043
+    },
+    "deathWindow": 17,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "guid": 1315458,
+       "name": "Spore Explosion",
+       "type": 8
+      },
+      "absorbed": 2152,
+      "amount": 1454,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 3570,
+      "sourceID": 49,
+      "sourceInstance": 269,
+      "sourceIsFriendly": false,
+      "targetID": 10,
+      "targetIsFriendly": true,
+      "timestamp": 7670955,
+      "type": "damage",
+      "unmitigatedAmount": 3262
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "guid": 1315458,
+       "name": "Spore Explosion",
+       "type": 8
+      },
+      "absorbed": 1722,
+      "amount": 4019,
+      "fight": 25,
+      "hitType": 16,
+      "isAoE": true,
+      "resisted": 652,
+      "sourceID": 49,
+      "sourceInstance": 266,
+      "sourceIsFriendly": false,
+      "targetID": 10,
+      "targetIsFriendly": true,
+      "timestamp": 7670938,
+      "type": "damage",
+      "unmitigatedAmount": 3262
+     }
+    ],
+    "fight": 25,
+    "guid": 6720256,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Warlock-Demonology",
+    "id": 10,
+    "killingBlow": {
+     "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+     "guid": 1315458,
+     "name": "Spore Explosion",
+     "type": 8
+    },
+    "name": "Sukuna Sama",
+    "overkill": 3570,
+    "timestamp": 7670972,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 25,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 18,
+    "name": "Bauern Milch",
+    "overkill": 0,
+    "timestamp": 7681980,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 7252,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 7252,
+       "type": "Druid"
+      }
+     ],
+     "total": 7252
+    },
+    "deathWindow": 5003,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 308,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 1142,
+      "sourceID": 3,
+      "sourceIsFriendly": true,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7682038,
+      "type": "damage",
+      "unmitigatedAmount": 906
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 1450,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 3,
+      "sourceIsFriendly": true,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7681038,
+      "type": "damage",
+      "unmitigatedAmount": 906
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 1450,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 3,
+      "sourceIsFriendly": true,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7680036,
+      "type": "damage",
+      "unmitigatedAmount": 906
+     }
+    ],
+    "fight": 25,
+    "guid": 6870075,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 398,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 398,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 398,
+       "type": "Druid"
+      }
+     ],
+     "total": 398
+    },
+    "icon": "Druid-Restoration",
+    "id": 3,
+    "killingBlow": {
+     "abilityIcon": "inv_mushroom_09.jpg",
+     "guid": 1258971,
+     "name": "Mycosis",
+     "type": 8
+    },
+    "name": "Mr Loverlover",
+    "overkill": 1142,
+    "timestamp": 7682055,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 8966,
+       "type": 1
+      },
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 4804,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 177,
+     "damageAbilities": [],
+     "overheal": 11922,
+     "sources": [
+      {
+       "name": "Ancient of Decay",
+       "total": 8966,
+       "type": "Boss"
+      },
+      {
+       "name": "Left Boost",
+       "total": 4804,
+       "type": "Warrior"
+      }
+     ],
+     "total": 13770
+    },
+    "deathWindow": 7871,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 3239,
+      "blocked": 59,
+      "fight": 25,
+      "hitType": 4,
+      "isAoE": false,
+      "mitigated": 4591,
+      "overkill": 44,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 7689376,
+      "type": "damage",
+      "unmitigatedAmount": 7874
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 600,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 20,
+      "sourceIsFriendly": true,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7688651,
+      "type": "damage",
+      "unmitigatedAmount": 370
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 601,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 20,
+      "sourceIsFriendly": true,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7687655,
+      "type": "damage",
+      "unmitigatedAmount": 370
+     }
+    ],
+    "fight": 25,
+    "guid": 6715854,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 2493,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1948,
+       "type": 2
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 887,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 773,
+       "type": 8
+      },
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 686,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 4426,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 2361,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 4441,
+       "type": "Priest"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 1660,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 686,
+       "type": "Priest"
+      }
+     ],
+     "total": 6787
+    },
+    "icon": "Warrior-Fury",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Left Boost",
+    "overkill": 44,
+    "timestamp": 7689406,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 4404,
+       "type": 8
+      },
+      {
+       "guid": 1258572,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Rotting Breath",
+       "total": 3416,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Firedust Asheborn",
+       "total": 4404,
+       "type": "Warrior"
+      },
+      {
+       "name": "Ancient of Decay",
+       "total": 3416,
+       "type": "Boss"
+      }
+     ],
+     "total": 7820
+    },
+    "deathWindow": 10347,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_deathknight_necroticplague.jpg",
+       "guid": 1258572,
+       "name": "Rotting Breath",
+       "type": 8
+      },
+      "amount": 3408,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 8,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 7689858,
+      "type": "damage",
+      "unmitigatedAmount": 3163
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 401,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 15,
+      "sourceIsFriendly": true,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7689515,
+      "type": "damage",
+      "unmitigatedAmount": 370
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 400,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 15,
+      "sourceIsFriendly": true,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7688517,
+      "type": "damage",
+      "unmitigatedAmount": 370
+     }
+    ],
+    "fight": 25,
+    "guid": 1514170,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1558,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 1558,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 1558,
+       "type": "Priest"
+      }
+     ],
+     "total": 1558
+    },
+    "icon": "Warrior-Fury",
+    "id": 15,
+    "killingBlow": {
+     "abilityIcon": "spell_deathknight_necroticplague.jpg",
+     "guid": 1258572,
+     "name": "Rotting Breath",
+     "type": 8
+    },
+    "name": "Firedust Asheborn",
+    "overkill": 8,
+    "timestamp": 7689893,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 8687,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 8067,
+     "sources": [
+      {
+       "name": "Steelbark Ancient",
+       "total": 4663,
+       "type": "NPC"
+      },
+      {
+       "name": "Ancient of Decay",
+       "total": 4024,
+       "type": "Boss"
+      }
+     ],
+     "total": 8687
+    },
+    "deathWindow": 4013,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 690,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1535,
+      "overkill": 897,
+      "sourceID": 23,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 7693964,
+      "type": "damage",
+      "unmitigatedAmount": 3122
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1546,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1494,
+      "sourceID": 23,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 7691960,
+      "type": "damage",
+      "unmitigatedAmount": 3040
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 4024,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 3834,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 7691635,
+      "type": "damage",
+      "unmitigatedAmount": 7858
+     }
+    ],
+    "fight": 25,
+    "guid": 7799512,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1169,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 1169,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 1169,
+       "type": "Priest"
+      }
+     ],
+     "total": 1169
+    },
+    "icon": "Paladin-Retribution",
+    "id": 1,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Holy Bapa",
+    "overkill": 897,
+    "timestamp": 7693972,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 3505,
+       "type": 1
+      },
+      {
+       "guid": 1289530,
+       "icon": "spell_nature_lightning.jpg",
+       "name": "Wrath",
+       "total": 3316,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1454,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 3505,
+       "type": "NPC"
+      },
+      {
+       "name": "Rotting Keeper",
+       "total": 3316,
+       "type": "NPC"
+      }
+     ],
+     "total": 6821
+    },
+    "deathWindow": 4006,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 333,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 710,
+      "overkill": 1378,
+      "sourceID": 42,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 4,
+      "targetIsFriendly": true,
+      "timestamp": 7695657,
+      "type": "damage",
+      "unmitigatedAmount": 2421
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_lightning.jpg",
+       "guid": 1289530,
+       "name": "Wrath",
+       "type": 8
+      },
+      "amount": 3316,
+      "fight": 25,
+      "hitType": 16,
+      "isAoE": false,
+      "resisted": 461,
+      "sourceID": 33,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 4,
+      "targetIsFriendly": true,
+      "timestamp": 7694527,
+      "type": "damage",
+      "unmitigatedAmount": 2303
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1794,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 744,
+      "sourceID": 42,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 4,
+      "targetIsFriendly": true,
+      "timestamp": 7691651,
+      "type": "damage",
+      "unmitigatedAmount": 2538
+     }
+    ],
+    "fight": 25,
+    "guid": 731833,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 4,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Kenpachi Zaaraki",
+    "overkill": 1378,
+    "timestamp": 7695682,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 9886,
+       "totalReduced": 9042,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 2910,
+       "type": 1
+      },
+      {
+       "guid": 1315458,
+       "icon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "name": "Spore Explosion",
+       "total": 2609,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1375,
+     "sources": [
+      {
+       "name": "Expansia Forlife",
+       "total": 9886,
+       "totalReduced": 9042,
+       "type": "Mage"
+      },
+      {
+       "name": "Fungus",
+       "total": 2609,
+       "type": "NPC"
+      },
+      {
+       "name": "Druid of the Claw",
+       "total": 1932,
+       "type": "NPC"
+      },
+      {
+       "name": "Rotting Keeper",
+       "total": 978,
+       "type": "NPC"
+      }
+     ],
+     "total": 15405,
+     "totalReduced": 14561
+    },
+    "deathWindow": 26086,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 609,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 482,
+      "overkill": 1323,
+      "sourceID": 42,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 11,
+      "targetIsFriendly": true,
+      "timestamp": 7697124,
+      "type": "damage",
+      "unmitigatedAmount": 2414
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 978,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 240,
+      "sourceID": 33,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 11,
+      "targetIsFriendly": true,
+      "timestamp": 7697107,
+      "type": "damage",
+      "unmitigatedAmount": 1218
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 494,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 11,
+      "sourceIsFriendly": true,
+      "targetID": 11,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7696812,
+      "type": "damage",
+      "unmitigatedAmount": 412
+     }
+    ],
+    "fight": 25,
+    "guid": 8967464,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 3660,
+       "type": 8
+      },
+      {
+       "guid": 1313379,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1664,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1629,
+       "type": 2
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1241,
+       "type": 2
+      },
+      {
+       "guid": 13033,
+       "icon": "spell_ice_lament.jpg",
+       "name": "Ice Barrier (Rank 4)",
+       "total": 844,
+       "totalReduced": 0,
+       "type": 16
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 6429,
+       "totalReduced": 5585,
+       "type": 8
+      },
+      {
+       "guid": 1315458,
+       "icon": "inv_helm_armor_fungarian_d_01_red.jpg",
+       "name": "Spore Explosion",
+       "total": 2609,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 3660,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 2870,
+       "type": "Priest"
+      },
+      {
+       "name": "Eir Natt",
+       "total": 1664,
+       "type": "Priest"
+      },
+      {
+       "name": "Expansia Forlife",
+       "total": 844,
+       "totalReduced": 0,
+       "type": "Mage"
+      }
+     ],
+     "total": 9038,
+     "totalReduced": 8194
+    },
+    "icon": "Mage-Frost",
+    "id": 11,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Expansia Forlife",
+    "overkill": 1323,
+    "timestamp": 7697124,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258277,
+       "icon": "ability_smash.jpg",
+       "name": "Putrid Strike",
+       "total": 6111,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 5053,
+     "sources": [
+      {
+       "name": "Ancient of Decay",
+       "total": 6111,
+       "type": "Boss"
+      }
+     ],
+     "total": 6111
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_smash.jpg",
+       "guid": 1258277,
+       "name": "Putrid Strike",
+       "type": 1
+      },
+      "amount": 2048,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 5053,
+      "overkill": 4063,
+      "sourceID": 48,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 7697950,
+      "type": "damage",
+      "unmitigatedAmount": 11164
+     }
+    ],
+    "fight": 25,
+    "guid": 2165871,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Shaman-Elemental",
+    "id": 7,
+    "killingBlow": {
+     "abilityIcon": "ability_smash.jpg",
+     "guid": 1258277,
+     "name": "Putrid Strike",
+     "type": 1
+    },
+    "name": "Ziz Questionable",
+    "overkill": 4063,
+    "timestamp": 7697975,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1258971,
+       "icon": "inv_mushroom_09.jpg",
+       "name": "Mycosis",
+       "total": 1706,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Apollinari Arrowsong",
+       "total": 1706,
+       "type": "Hunter"
+      }
+     ],
+     "total": 1706
+    },
+    "deathWindow": 2003,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 523,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 45,
+      "sourceID": 12,
+      "sourceIsFriendly": true,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7699301,
+      "type": "damage",
+      "unmitigatedAmount": 473
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 569,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 12,
+      "sourceIsFriendly": true,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7698300,
+      "type": "damage",
+      "unmitigatedAmount": 473
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_mushroom_09.jpg",
+       "guid": 1258971,
+       "name": "Mycosis",
+       "type": 8
+      },
+      "amount": 569,
+      "fight": 25,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 12,
+      "sourceIsFriendly": true,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7697298,
+      "type": "damage",
+      "unmitigatedAmount": 473
+     }
+    ],
+    "fight": 25,
+    "guid": 1448034,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Hunter-Marksmanship",
+    "id": 12,
+    "killingBlow": {
+     "abilityIcon": "inv_mushroom_09.jpg",
+     "guid": 1258971,
+     "name": "Mycosis",
+     "type": 8
+    },
+    "name": "Apollinari Arrowsong",
+    "overkill": 45,
+    "timestamp": 7699310,
+    "type": "Hunter"
+   }
+  ]
+ }
+}

@@ -33,21 +33,32 @@
  "code": "KLkwACdrxhWfGYZ1",
  "encounters": [
   {
+   "best_duration_s": 326,
+   "best_fight_id": 25,
+   "best_hp_left_pct": 4.87,
+   "best_kill": false,
+   "deaths": 196,
+   "has_positioning": true,
+   "has_rankings": false,
    "id": 3344,
-   "name": "Ancient of Decay"
+   "is_progression": true,
+   "kills": 0,
+   "name": "Ancient of Decay",
+   "pulls": 20,
+   "wipes": 20
   }
  ],
- "fetched_at": "2026-12-15T18:35:18+00:00",
+ "fetched_at": "2026-12-25T14:13:23+00:00",
  "guild": null,
  "kills": 0,
  "label": "Hyjal Summit - 2026-12-13",
  "owner": "Døgx",
  "rate_limit": {
   "limitPerHour": 3600,
-  "pointsResetIn": 3247,
-  "pointsSpentThisHour": 107.35
+  "pointsResetIn": 2887,
+  "pointsSpentThisHour": 1446.22
  },
- "schema_version": 3,
+ "schema_version": 4,
  "site": "forever",
  "source_url": "https://forever.warcraftlogs.com/reports/KLkwACdrxhWfGYZ1",
  "start": "2026-12-13T19:31:16+00:00",

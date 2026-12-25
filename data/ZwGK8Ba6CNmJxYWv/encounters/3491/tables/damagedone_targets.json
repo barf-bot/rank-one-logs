@@ -1,0 +1,90 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 102105,
+      "totalReduced": 73947,
+      "type": 1
+     },
+     {
+      "guid": 15208,
+      "icon": "spell_nature_lightning.jpg",
+      "name": "Lightning Bolt (Rank 10)",
+      "total": 48023,
+      "type": 8
+     },
+     {
+      "guid": 9876,
+      "icon": "spell_arcane_starfire.jpg",
+      "name": "Starfire (Rank 6)",
+      "total": 34165,
+      "type": 64
+     },
+     {
+      "guid": 11567,
+      "icon": "ability_rogue_ambush.jpg",
+      "name": "Heroic Strike (Rank 8)",
+      "total": 22912,
+      "type": 1
+     },
+     {
+      "guid": 75,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Auto Shot",
+      "total": 21553,
+      "type": 1
+     }
+    ],
+    "activeTime": 164918,
+    "activeTimeReduced": 164918,
+    "blocked": 9,
+    "damageAbilities": [],
+    "guid": 259867,
+    "icon": "custom-icon-spell_frost_iceshard.jpg",
+    "id": 24,
+    "name": "Chillhowl",
+    "sources": [
+     {
+      "name": "Evo Godslayer",
+      "total": 99406,
+      "type": "Rogue"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 81471,
+      "type": "Warrior"
+     },
+     {
+      "name": "Illinari Moonshadow",
+      "total": 79434,
+      "totalReduced": 43543,
+      "type": "Hunter"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 70633,
+      "totalReduced": 68182,
+      "type": "Shaman"
+     },
+     {
+      "name": "Moon Magic",
+      "total": 67909,
+      "type": "Druid"
+     }
+    ],
+    "total": 533358,
+    "totalReduced": 495016,
+    "type": "Boss"
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 165969
+ }
+}

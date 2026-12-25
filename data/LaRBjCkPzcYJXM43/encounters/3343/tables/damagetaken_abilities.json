@@ -1,0 +1,823 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_frost_glacier.jpg",
+    "actor": 98,
+    "actorIcon": "custom-icon-spell_frost_glacier.jpg",
+    "actorName": "Freezing Trap",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294353,
+    "hitCount": 11,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1181,
+      "count": 11,
+      "max": 2247,
+      "min": 1941,
+      "total": 22558,
+      "totalReduced": 21377,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Freezing Trap",
+    "sources": [
+     {
+      "name": "Freezing Trap",
+      "total": 22558,
+      "totalReduced": 21377,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 4107,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3894,
+      "totalReduced": 2713,
+      "type": "Priest"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 2247,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Iron Mîke",
+      "total": 2083,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Feral",
+      "name": "Erzdruide Ranni",
+      "total": 2078,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 22558,
+    "totalReduced": 21377,
+    "type": 16,
+    "uptime": 174456
+   },
+   {
+    "abilityIcon": "spell_frost_frostnova.jpg",
+    "actor": 99,
+    "actorIcon": "custom-icon-spell_frost_frostnova.jpg",
+    "actorName": "Freezing Trap",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294444,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 2105,
+      "count": 158,
+      "max": 169,
+      "min": 169,
+      "total": 26702,
+      "totalReduced": 24597,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Freezing Trap",
+    "sources": [
+     {
+      "name": "Freezing Trap",
+      "total": 26702,
+      "totalReduced": 24597,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 5746,
+      "totalReduced": 5239,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 2873,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Nylaki Moonlight",
+      "total": 2873,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 2873,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 2028,
+      "totalReduced": 1352,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 158,
+    "tickMissCount": 0,
+    "total": 26702,
+    "totalReduced": 24597,
+    "type": 16,
+    "uptime": 120557,
+    "uses": 177
+   },
+   {
+    "abilityIcon": "ability_warrior_riposte.jpg",
+    "actor": 62,
+    "actorIcon": "custom-icon-spell_fire_flametounge.jpg",
+    "actorName": "Tracker Stillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1288908,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 439,
+      "min": 439,
+      "total": 878,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Pierce Armor",
+    "overheal": 1726,
+    "sources": [
+     {
+      "name": "Tracker Stillwind",
+      "total": 878,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 878,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 878,
+    "type": 1,
+    "uptime": 30030,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "ability_hunter_barbedshot.jpg",
+    "actor": 62,
+    "actorIcon": "custom-icon-spell_fire_flametounge.jpg",
+    "actorName": "Tracker Stillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1287976,
+    "hitCount": 35,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 6849,
+      "count": 34,
+      "max": 2331,
+      "min": 1989,
+      "total": 71519,
+      "totalReduced": 64670,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 1839,
+      "min": 1839,
+      "total": 1839,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 7016,
+      "count": 169,
+      "max": 947,
+      "min": 658,
+      "total": 142651,
+      "totalReduced": 135635,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Serrated Barb",
+    "overheal": 1195,
+    "sources": [
+     {
+      "name": "Tracker Stillwind",
+      "total": 216009,
+      "totalReduced": 202144,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Fat Alberto",
+      "total": 31510,
+      "totalReduced": 29146,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 25010,
+      "totalReduced": 22040,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 18955,
+      "totalReduced": 18125,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-Marksmanship",
+      "name": "Shem Pate",
+      "total": 18847,
+      "totalReduced": 16483,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 14837,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 169,
+    "tickMissCount": 0,
+    "total": 216009,
+    "totalReduced": 202144,
+    "type": 1,
+    "uptime": 110301,
+    "uses": 7
+   },
+   {
+    "abilityIcon": "spell_frost_frostbrand.jpg",
+    "actor": 62,
+    "actorIcon": "custom-icon-spell_fire_flametounge.jpg",
+    "actorName": "Tracker Stillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294273,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 3169,
+      "count": 55,
+      "max": 2947,
+      "min": 378,
+      "total": 67823,
+      "totalReduced": 64654,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 8,
+    "missdetails": [
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Chilling Blade",
+    "overheal": 800,
+    "sources": [
+     {
+      "name": "Tracker Stillwind",
+      "total": 67823,
+      "totalReduced": 64654,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 60624,
+      "totalReduced": 58592,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 7199,
+      "totalReduced": 6062,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 55,
+    "tickMissCount": 0,
+    "total": 67823,
+    "totalReduced": 64654,
+    "type": 16,
+    "uptime": 90459
+   },
+   {
+    "abilityIcon": "spell_frost_frostblast.jpg",
+    "actor": 62,
+    "actorIcon": "custom-icon-spell_fire_flametounge.jpg",
+    "actorName": "Tracker Stillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1288847,
+    "hitCount": 17,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 880,
+      "count": 16,
+      "max": 1172,
+      "min": 703,
+      "total": 15860,
+      "totalReduced": 14980,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 937,
+      "count": 1,
+      "max": 937,
+      "min": 937,
+      "total": 937,
+      "totalReduced": 0,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Freezing Arrow",
+    "overheal": 5337,
+    "sources": [
+     {
+      "name": "Tracker Stillwind",
+      "total": 16797,
+      "totalReduced": 14980,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 4453,
+      "totalReduced": 3107,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 2864,
+      "type": "Mage"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Iron Mîke",
+      "total": 2084,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 1953,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Feral",
+      "name": "Erzdruide Ranni",
+      "total": 1172,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 16797,
+    "totalReduced": 14980,
+    "type": 16,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 62,
+    "actorIcon": "custom-icon-spell_fire_flametounge.jpg",
+    "actorName": "Tracker Stillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 82,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 34,
+      "max": 1645,
+      "min": 549,
+      "total": 37736,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 1234,
+      "count": 20,
+      "max": 1602,
+      "min": 576,
+      "total": 20904,
+      "totalReduced": 19670,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 2714,
+      "count": 28,
+      "max": 2327,
+      "min": 888,
+      "total": 44780,
+      "totalReduced": 42066,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 86,
+    "missdetails": [
+     {
+      "count": 37,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 40,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 9,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 156543,
+    "sources": [
+     {
+      "name": "Tracker Stillwind",
+      "total": 103420,
+      "totalReduced": 99472,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 74718,
+      "totalReduced": 73185,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 28702,
+      "totalReduced": 26287,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 103420,
+    "totalReduced": 99472,
+    "type": 1,
+    "uses": 168
+   },
+   {
+    "abilityIcon": "inv_111_hunter_ability_doubleknock.jpg",
+    "actor": 62,
+    "actorIcon": "custom-icon-spell_fire_flametounge.jpg",
+    "actorName": "Tracker Stillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289053,
+    "hitCount": 47,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 47,
+      "max": 1096,
+      "min": 423,
+      "total": 39762,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Multi-Shot",
+    "overheal": 21818,
+    "sources": [
+     {
+      "name": "Tracker Stillwind",
+      "total": 39762,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 8272,
+      "type": "Mage"
+     },
+     {
+      "icon": "Druid-Feral",
+      "name": "Erzdruide Ranni",
+      "total": 6534,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 5531,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Zazza Jr",
+      "total": 3697,
+      "type": "Priest"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Iron Mîke",
+      "total": 2910,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 39762,
+    "type": 1,
+    "uses": 12
+   },
+   {
+    "abilityIcon": "spell_fire_flametounge.jpg",
+    "actor": 62,
+    "actorIcon": "custom-icon-spell_fire_flametounge.jpg",
+    "actorName": "Tracker Stillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294269,
+    "hitCount": 48,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 3045,
+      "count": 36,
+      "max": 3606,
+      "min": 1899,
+      "total": 104277,
+      "totalReduced": 101232,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 12,
+      "max": 4112,
+      "min": 3117,
+      "total": 43197,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Burning Blade",
+    "overheal": 25912,
+    "sources": [
+     {
+      "name": "Tracker Stillwind",
+      "total": 147474,
+      "totalReduced": 144429,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 37539,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 32017,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 22242,
+      "totalReduced": 21061,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Fat Alberto",
+      "total": 12194,
+      "totalReduced": 11004,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Iron Mîke",
+      "total": 11789,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 147474,
+    "totalReduced": 144429,
+    "type": 4
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 3,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 415,
+      "count": 1,
+      "max": 415,
+      "min": 415,
+      "total": 415,
+      "totalReduced": 0,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 178,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 415,
+      "totalReduced": 0,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 415,
+      "totalReduced": 0,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 415,
+    "totalReduced": 0,
+    "type": 4,
+    "uses": 1
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 235006
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilities": [
+     {
+      "guid": 10202,
+      "icon": "spell_nature_wispsplode.jpg",
+      "name": "Arcane Explosion (Rank 6)",
+      "total": 346206,
+      "type": 64
+     },
+     {
+      "guid": 11682,
+      "icon": "spell_fire_incinerate.jpg",
+      "name": "Hellfire Effect (Rank 3)",
+      "total": 226264,
+      "type": 4
+     },
+     {
+      "guid": 1278759,
+      "icon": "spell_nature_cyclone.jpg",
+      "name": "Hurricane (Rank 3)",
+      "total": 209937,
+      "type": 8
+     },
+     {
+      "guid": 1280349,
+      "icon": "spell_holy_innerfire.jpg",
+      "name": "Consecration (Rank 5)",
+      "total": 189132,
+      "type": 2
+     },
+     {
+      "guid": 408428,
+      "icon": "spell_fire_sealoffire.jpg",
+      "name": "Fire Nova (Rank 5)",
+      "total": 176589,
+      "type": 4
+     }
+    ],
+    "activeTime": 816590,
+    "activeTimeReduced": 814428,
+    "blocked": 50,
+    "damageAbilities": [],
+    "guid": 275929,
+    "icon": "custom-icon-spell_holy_blessingofagility.jpg",
+    "id": 103,
+    "name": "Treant",
+    "sources": [
+     {
+      "name": "Mugisan Xii",
+      "total": 502509,
+      "totalReduced": 490886,
+      "type": "Mage"
+     },
+     {
+      "name": "Iron Mîke",
+      "total": 279402,
+      "type": "Paladin"
+     },
+     {
+      "name": "Diggo Joysauce",
+      "total": 235506,
+      "type": "Warlock"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 215260,
+      "type": "Druid"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 189981,
+      "totalReduced": 118557,
+      "type": "Shaman"
+     }
+    ],
+    "total": 2072526,
+    "totalReduced": 1945323,
+    "type": "NPC"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 368335,
+      "totalReduced": 271092,
+      "type": 1
+     },
+     {
+      "guid": 75,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Auto Shot",
+      "total": 226669,
+      "type": 1
+     },
+     {
+      "guid": 1325758,
+      "icon": "ability_creature_cursed_02.jpg",
+      "name": "Death Mark (Rank 4)",
+      "total": 129069,
+      "type": 1
+     },
+     {
+      "guid": 16511,
+      "icon": "spell_shadow_lifedrain.jpg",
+      "name": "Hemorrhage",
+      "total": 90500,
+      "type": 1
+     },
+     {
+      "guid": 13555,
+      "icon": "ability_hunter_quickshot.jpg",
+      "name": "Serpent Sting (Rank 8)",
+      "total": 85350,
+      "type": 8
+     }
+    ],
+    "activeTime": 1013984,
+    "activeTimeReduced": 1013984,
+    "blocked": 38,
+    "damageAbilities": [],
+    "guid": 250084,
+    "icon": "custom-icon-ability_druid_maul.jpg",
+    "id": 52,
+    "name": "Baelin Ashleaf",
+    "sources": [
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 343408,
+      "type": "Rogue"
+     },
+     {
+      "name": "Shem Pate",
+      "total": 317212,
+      "type": "Hunter"
+     },
+     {
+      "name": "Firedust Asheborn",
+      "total": 274087,
+      "type": "Warrior"
+     },
+     {
+      "name": "Joga Bonito",
+      "total": 265458,
+      "totalReduced": 143097,
+      "type": "Hunter"
+     },
+     {
+      "name": "Evo Godslayer",
+      "total": 218878,
+      "type": "Rogue"
+     }
+    ],
+    "total": 2292586,
+    "totalReduced": 2154885,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 429916,
+      "totalReduced": 330996,
+      "type": 1
+     },
+     {
+      "guid": 1325758,
+      "icon": "ability_creature_cursed_02.jpg",
+      "name": "Death Mark (Rank 4)",
+      "total": 99067,
+      "type": 1
+     },
+     {
+      "guid": 16511,
+      "icon": "spell_shadow_lifedrain.jpg",
+      "name": "Hemorrhage",
+      "total": 77322,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 75726,
+      "type": 1
+     },
+     {
+      "guid": 75,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Auto Shot",
+      "total": 70666,
+      "type": 1
+     }
+    ],
+    "activeTime": 1012794,
+    "activeTimeReduced": 1011312,
+    "blocked": 111,
+    "damageAbilities": [],
+    "guid": 250082,
+    "icon": "custom-icon-spell_holy_blessingofagility.jpg",
+    "id": 55,
+    "name": "Elder Sendariel",
+    "sources": [
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 350266,
+      "type": "Rogue"
+     },
+     {
+      "name": "Joga Bonito",
+      "total": 276283,
+      "totalReduced": 151746,
+      "type": "Hunter"
+     },
+     {
+      "name": "Fat Alberto",
+      "total": 266058,
+      "totalReduced": 254094,
+      "type": "Shaman"
+     },
+     {
+      "name": "Diggo Joysauce",
+      "total": 230755,
+      "type": "Warlock"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 169499,
+      "type": "Warrior"
+     }
+    ],
+    "total": 2157054,
+    "totalReduced": 2007132,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 15208,
+      "icon": "spell_nature_lightning.jpg",
+      "name": "Lightning Bolt (Rank 10)",
+      "total": 75850,
+      "type": 8
+     },
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 25478,
+      "type": 1
+     },
+     {
+      "guid": 10448,
+      "icon": "spell_fire_flameshock.jpg",
+      "name": "Flame Shock (Rank 5)",
+      "total": 19697,
+      "type": 4
+     },
+     {
+      "guid": 10202,
+      "icon": "spell_nature_wispsplode.jpg",
+      "name": "Arcane Explosion (Rank 6)",
+      "total": 11454,
+      "type": 64
+     },
+     {
+      "guid": 408477,
+      "icon": "spell_nature_lightning.jpg",
+      "name": "Lightning Bolt (Rank 10)",
+      "total": 11312,
+      "type": 8
+     }
+    ],
+    "activeTime": 711535,
+    "activeTimeReduced": 682275,
+    "blocked": 6,
+    "damageAbilities": [],
+    "guid": 250083,
+    "icon": "custom-icon-spell_arcane_arcane03.jpg",
+    "id": 53,
+    "name": "Lady Starsong",
+    "sources": [
+     {
+      "name": "Ziz Questionable",
+      "total": 121656,
+      "totalReduced": 116503,
+      "type": "Shaman"
+     },
+     {
+      "name": "Green Ka",
+      "total": 54561,
+      "type": "Druid"
+     },
+     {
+      "name": "Shem Pate",
+      "total": 20673,
+      "type": "Hunter"
+     },
+     {
+      "name": "Evo Godslayer",
+      "total": 18405,
+      "type": "Rogue"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 14626,
+      "totalReduced": 13582,
+      "type": "Mage"
+     }
+    ],
+    "total": 274977,
+    "totalReduced": 268756,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 163482,
+      "totalReduced": 162288,
+      "type": 1
+     },
+     {
+      "guid": 20569,
+      "icon": "ability_warrior_cleave.jpg",
+      "name": "Cleave (Rank 5)",
+      "total": 59951,
+      "type": 1
+     },
+     {
+      "guid": 9876,
+      "icon": "spell_arcane_starfire.jpg",
+      "name": "Starfire (Rank 6)",
+      "total": 59811,
+      "type": 64
+     },
+     {
+      "guid": 11275,
+      "icon": "ability_rogue_rupture.jpg",
+      "name": "Rupture (Rank 6)",
+      "total": 52946,
+      "type": 1
+     },
+     {
+      "guid": 11290,
+      "icon": "ability_rogue_garrote.jpg",
+      "name": "Garrote (Rank 6)",
+      "total": 44426,
+      "type": 1
+     }
+    ],
+    "activeTime": 1023392,
+    "activeTimeReduced": 1019767,
+    "blocked": 40,
+    "damageAbilities": [],
+    "guid": 250085,
+    "icon": "custom-icon-inv_ability_holyfire_missile.jpg",
+    "id": 54,
+    "name": "Mave Whisperwind",
+    "sources": [
+     {
+      "name": "Evo Godslayer",
+      "total": 259860,
+      "type": "Rogue"
+     },
+     {
+      "name": "Fat Alberto",
+      "total": 166007,
+      "totalReduced": 155387,
+      "type": "Shaman"
+     },
+     {
+      "name": "Arnok Uruk",
+      "total": 137194,
+      "type": "Warrior"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 116748,
+      "type": "Druid"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 96007,
+      "type": "Warrior"
+     }
+    ],
+    "total": 1063184,
+    "totalReduced": 1041660,
+    "type": "Boss"
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 1055134
+ }
+}

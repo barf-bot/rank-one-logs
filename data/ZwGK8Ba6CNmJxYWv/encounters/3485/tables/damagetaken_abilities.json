@@ -1,0 +1,3717 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_arcane_starfire.jpg",
+    "actor": 1,
+    "actorIcon": "Druid",
+    "actorName": "Moon Magic",
+    "actorType": "Druid",
+    "critHitCount": 4,
+    "critTickCount": 0,
+    "guid": 9876,
+    "hitCount": 14,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 1172,
+      "min": 1063,
+      "total": 4482,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2517,
+      "min": 2330,
+      "total": 4847,
+      "type": "Resisted Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 1357,
+      "min": 1220,
+      "total": 7642,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 3057,
+      "min": 2542,
+      "total": 5599,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Starfire (Rank 6)",
+    "overheal": 645,
+    "sources": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 22570,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 12279,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 7234,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 3057,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 22570,
+    "type": 64,
+    "uses": 14
+   },
+   {
+    "abilityIcon": "ability_thunderbolt.jpg",
+    "actor": 9,
+    "actorIcon": "Paladin",
+    "actorName": "Nyuki One",
+    "actorType": "Paladin",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 20286,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 358,
+      "min": 324,
+      "total": 682,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Judgement of Righteousness (Rank 8)",
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 682,
+      "type": "Paladin"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 682,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 682,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "actor": 1,
+    "actorIcon": "Druid",
+    "actorName": "Moon Magic",
+    "actorType": "Druid",
+    "critHitCount": 1,
+    "critTickCount": 1,
+    "guid": 9835,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 267,
+      "min": 267,
+      "total": 267,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 474,
+      "min": 474,
+      "total": 474,
+      "type": "Resisted Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 207,
+      "min": 206,
+      "total": 1034,
+      "type": "Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 414,
+      "min": 414,
+      "total": 414,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Moonfire (Rank 10)",
+    "overheal": 30,
+    "sources": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 2189,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 2189,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 6,
+    "tickMissCount": 0,
+    "total": 2189,
+    "type": 64,
+    "uptime": 19118,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "sha_spell_warlock_demonsoul_nightborne.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292406,
+    "hitCount": 16,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1013,
+      "count": 16,
+      "max": 1823,
+      "min": 1823,
+      "total": 29168,
+      "totalReduced": 28155,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Out With a Bang",
+    "sources": [
+     {
+      "name": "Darlissa",
+      "total": 14584,
+      "totalReduced": 13571,
+      "type": "Boss"
+     },
+     {
+      "name": "Ravus",
+      "total": 14584,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "sha_spell_warlock_demonsoul_nightborne.jpg",
+      "actor": 94,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292406,
+      "hitCount": 8,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 1013,
+        "count": 8,
+        "max": 1823,
+        "min": 1823,
+        "total": 14584,
+        "totalReduced": 13571,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Out With a Bang",
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 14584,
+        "totalReduced": 13571,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 7292,
+        "type": "Druid"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 3646,
+        "totalReduced": 2633,
+        "type": "Priest"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 1823,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Balance",
+        "name": "Moon Magic",
+        "total": 1823,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 14584,
+      "totalReduced": 13571,
+      "type": 32,
+      "uses": 7
+     },
+     {
+      "abilityIcon": "sha_spell_warlock_demonsoul_nightborne.jpg",
+      "actor": 95,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292406,
+      "hitCount": 8,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 8,
+        "max": 1823,
+        "min": 1823,
+        "total": 14584,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Out With a Bang",
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 14584,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 3646,
+        "type": "Priest"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 3646,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 3646,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 1823,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 1823,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 14584,
+      "type": 32,
+      "uses": 7
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 7292,
+      "totalReduced": 6279,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 7292,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 5469,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 3646,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 1823,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 29168,
+    "totalReduced": 28155,
+    "type": 32,
+    "uses": 14
+   },
+   {
+    "abilityIcon": "ability_theblackarrow.jpg",
+    "actor": 13,
+    "actorIcon": "Rogue",
+    "actorName": "Evo Godslayer",
+    "actorType": "Rogue",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1329549,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 48,
+      "min": 48,
+      "total": 48,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shank (Rank 2)",
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 48,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 48,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 48,
+    "type": 1,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_frost_frostshock.jpg",
+    "actor": 7,
+    "actorIcon": "Shaman",
+    "actorName": "Ziz Questionable",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 10473,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 724,
+      "min": 724,
+      "total": 724,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Frost Shock (Rank 4)",
+    "sources": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 724,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 724,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 724,
+    "type": 16,
+    "uptime": 8010,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_holy_auraoflight.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 10301,
+    "hitCount": 44,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 44,
+      "max": 38,
+      "min": 27,
+      "total": 1412,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Retribution Aura (Rank 5)",
+    "overheal": 22,
+    "sources": [
+     {
+      "name": "Darlissa",
+      "total": 398,
+      "type": "Boss"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 375,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 235,
+      "type": "Rogue"
+     },
+     {
+      "name": "Ravus",
+      "total": 218,
+      "type": "Boss"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 186,
+      "type": "Warrior"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_holy_auraoflight.jpg",
+      "actor": 94,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 10301,
+      "hitCount": 13,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 13,
+        "max": 31,
+        "min": 30,
+        "total": 398,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Retribution Aura (Rank 5)",
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 398,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 398,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 398,
+      "type": 2
+     },
+     {
+      "abilityIcon": "spell_holy_auraoflight.jpg",
+      "actor": 9,
+      "actorIcon": "Paladin",
+      "actorName": "Nyuki One",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 10301,
+      "hitCount": 10,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 10,
+        "max": 38,
+        "min": 37,
+        "total": 375,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Retribution Aura (Rank 5)",
+      "sources": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 375,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 224,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 151,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 375,
+      "type": 2,
+      "uptime": 188349
+     },
+     {
+      "abilityIcon": "spell_holy_auraoflight.jpg",
+      "actor": 13,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 10301,
+      "hitCount": 7,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 34,
+        "min": 33,
+        "total": 235,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Retribution Aura (Rank 5)",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 235,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 235,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 235,
+      "type": 2
+     },
+     {
+      "abilityIcon": "spell_holy_auraoflight.jpg",
+      "actor": 95,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 10301,
+      "hitCount": 8,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 8,
+        "max": 28,
+        "min": 27,
+        "total": 218,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Retribution Aura (Rank 5)",
+      "overheal": 22,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 218,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 218,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 218,
+      "type": 2
+     },
+     {
+      "abilityIcon": "spell_holy_auraoflight.jpg",
+      "actor": 10,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 10301,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 33,
+        "min": 30,
+        "total": 186,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Retribution Aura (Rank 5)",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 186,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 153,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 33,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 186,
+      "type": 2
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 398,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 386,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 377,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 251,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1412,
+    "type": 2,
+    "uptime": 188349
+   },
+   {
+    "abilityIcon": "ability_backstab.jpg",
+    "actor": 10,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 412613,
+    "hitCount": 22,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 22,
+      "max": 108,
+      "min": 1,
+      "total": 900,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Deep Wound",
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 900,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 705,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 140,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 55,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 900,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_shockwave.jpg",
+    "actor": 10,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 7373,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 27,
+      "min": 27,
+      "total": 27,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 64,
+      "min": 64,
+      "total": 64,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hamstring (Rank 3)",
+    "overheal": 18,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 91,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 64,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 27,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 91,
+    "type": 1,
+    "uptime": 52435,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "ability_warrior_innerrage.jpg",
+    "actor": 9,
+    "actorIcon": "Paladin",
+    "actorName": "Nyuki One",
+    "actorType": "Paladin",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 20966,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 606,
+      "min": 606,
+      "total": 606,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Judgement of Command (Rank 5)",
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 606,
+      "type": "Paladin"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 606,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 606,
+    "type": 2
+   },
+   {
+    "abilityIcon": "spell_nature_stranglevines.jpg",
+    "actor": 1,
+    "actorIcon": "Druid",
+    "actorName": "Moon Magic",
+    "actorType": "Druid",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 9853,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 86,
+      "min": 86,
+      "total": 172,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Entangling Roots (Rank 6)",
+    "sources": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 172,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 172,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 2,
+    "tickMissCount": 0,
+    "total": 172,
+    "type": 8,
+    "uptime": 6890,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_nature_stranglevines.jpg",
+    "actor": 2,
+    "actorIcon": "Druid",
+    "actorName": "Mr Loverlover",
+    "actorType": "Druid",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 5196,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 35,
+      "min": 34,
+      "total": 69,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Entangling Roots (Rank 4)",
+    "sources": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 69,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 69,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 2,
+    "tickMissCount": 0,
+    "total": 69,
+    "type": 8,
+    "uptime": 16685,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "ability_gouge.jpg",
+    "actor": 9,
+    "actorIcon": "Paladin",
+    "actorName": "Nyuki One",
+    "actorType": "Paladin",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16549,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 301,
+      "min": 267,
+      "total": 568,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Fatal Wound",
+    "overheal": 582,
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 568,
+      "type": "Paladin"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 568,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 568,
+    "type": 1
+   },
+   {
+    "abilityIcon": "spell_nature_windfury.jpg",
+    "actor": 9,
+    "actorIcon": "Paladin",
+    "actorName": "Nyuki One",
+    "actorType": "Paladin",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 10610,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 349,
+      "min": 349,
+      "total": 349,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 626,
+      "min": 626,
+      "total": 626,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Windfury Totem (Rank 3)",
+    "overheal": 366,
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 975,
+      "type": "Paladin"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 975,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 975,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_thunderbolt.jpg",
+    "actor": 9,
+    "actorIcon": "Paladin",
+    "actorName": "Nyuki One",
+    "actorType": "Paladin",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 25713,
+    "hitCount": 6,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 140,
+      "min": 125,
+      "total": 803,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Seal of Righteousness (Rank 8)",
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 803,
+      "type": "Paladin"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 803,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 803,
+    "type": 2,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "inv_misc_crop_01.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292465,
+    "hitCount": 24,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 17,
+      "max": 3079,
+      "min": 2498,
+      "total": 46311,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 7,
+      "max": 2993,
+      "min": 898,
+      "total": 16510,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 9,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ravish",
+    "overheal": 117620,
+    "sources": [
+     {
+      "name": "Ravus",
+      "total": 35572,
+      "type": "Boss"
+     },
+     {
+      "name": "Darlissa",
+      "total": 27249,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_crop_01.jpg",
+      "actor": 95,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292465,
+      "hitCount": 14,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 3079,
+        "min": 2498,
+        "total": 19062,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 2993,
+        "min": 898,
+        "total": 16510,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 2,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Ravish",
+      "overheal": 69568,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 35572,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 35572,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 35572,
+      "type": 1,
+      "uses": 16
+     },
+     {
+      "abilityIcon": "inv_misc_crop_01.jpg",
+      "actor": 94,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292465,
+      "hitCount": 10,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 10,
+        "max": 2843,
+        "min": 2589,
+        "total": 27249,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 7,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Ravish",
+      "overheal": 48052,
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 27249,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 27249,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 27249,
+      "type": 1,
+      "uses": 17
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 35572,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 27249,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 62821,
+    "type": 1,
+    "uses": 33
+   },
+   {
+    "abilityIcon": "ability_hunter_harass.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292412,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 9,
+      "max": 732,
+      "min": 650,
+      "total": 6340,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 1013,
+      "count": 20,
+      "max": 814,
+      "min": 650,
+      "total": 16104,
+      "totalReduced": 15091,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Wicked Discharge",
+    "overheal": 1140,
+    "sources": [
+     {
+      "name": "Ravus",
+      "total": 19517,
+      "totalReduced": 18504,
+      "type": "Boss"
+     },
+     {
+      "name": "Darlissa",
+      "total": 2927,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "ability_hunter_harass.jpg",
+      "actor": 95,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292412,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 732,
+        "min": 650,
+        "total": 4226,
+        "type": "Resisted Tick"
+       },
+       {
+        "absorbOrOverheal": 1013,
+        "count": 19,
+        "max": 814,
+        "min": 650,
+        "total": 15291,
+        "totalReduced": 14278,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Wicked Discharge",
+      "overheal": 815,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 19517,
+        "totalReduced": 18504,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 13335,
+        "type": "Priest"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 2278,
+        "totalReduced": 1265,
+        "type": "Druid"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 1628,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 1463,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 813,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 25,
+      "tickMissCount": 0,
+      "total": 19517,
+      "totalReduced": 18504,
+      "type": 32,
+      "uptime": 28822,
+      "uses": 13
+     },
+     {
+      "abilityIcon": "ability_hunter_harass.jpg",
+      "actor": 94,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292412,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 732,
+        "min": 650,
+        "total": 2114,
+        "type": "Resisted Tick"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 813,
+        "min": 813,
+        "total": 813,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Wicked Discharge",
+      "overheal": 325,
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 2927,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 1382,
+        "type": "Druid"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 813,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Balance",
+        "name": "Moon Magic",
+        "total": 732,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 4,
+      "tickMissCount": 0,
+      "total": 2927,
+      "type": 32,
+      "uptime": 6498,
+      "uses": 5
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 13335,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3660,
+      "totalReduced": 2647,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 1628,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 1626,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 1463,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 29,
+    "tickMissCount": 0,
+    "total": 22444,
+    "totalReduced": 21431,
+    "type": 32,
+    "uptime": 29097,
+    "uses": 18
+   },
+   {
+    "abilityIcon": "spell_nature_abolishmagic.jpg",
+    "actor": 1,
+    "actorIcon": "Druid",
+    "actorName": "Moon Magic",
+    "actorType": "Druid",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 9912,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 428,
+      "min": 428,
+      "total": 428,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 993,
+      "min": 961,
+      "total": 1954,
+      "type": "Resisted Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 545,
+      "min": 545,
+      "total": 545,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Wrath (Rank 8)",
+    "overheal": 107,
+    "sources": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 2927,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 993,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 973,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 961,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2927,
+    "type": 8,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_frost_stun.jpg",
+    "actor": 10,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 20615,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 62,
+      "min": 62,
+      "total": 62,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Intercept Stun",
+    "overheal": 22,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 62,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 62,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 62,
+    "type": 1,
+    "uptime": 2995
+   },
+   {
+    "abilityIcon": "ability_impalingbolt.jpg",
+    "actor": 8,
+    "actorIcon": "Hunter",
+    "actorName": "Illinari Moonshadow",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 14287,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 339,
+      "min": 339,
+      "total": 339,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Shot (Rank 8)",
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 339,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 339,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 339,
+    "type": 64,
+    "uses": 5
+   },
+   {
+    "abilityIcon": "inv_misc_greateressence.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293180,
+    "hitCount": 97,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 65,
+      "max": 1320,
+      "min": 833,
+      "total": 65722,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 32,
+      "max": 1310,
+      "min": 1072,
+      "total": 38350,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Passion Nova",
+    "overheal": 12179,
+    "sources": [
+     {
+      "name": "Darlissa",
+      "total": 53221,
+      "type": "Boss"
+     },
+     {
+      "name": "Ravus",
+      "total": 50851,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_greateressence.jpg",
+      "actor": 94,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293180,
+      "hitCount": 50,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 35,
+        "max": 1179,
+        "min": 833,
+        "total": 35356,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 15,
+        "max": 1191,
+        "min": 1191,
+        "total": 17865,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Passion Nova",
+      "overheal": 6329,
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 53221,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 10955,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Druid-Balance",
+        "name": "Moon Magic",
+        "total": 10123,
+        "type": "Druid"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 9528,
+        "type": "Druid"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 8694,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 8455,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 53221,
+      "type": 32,
+      "uses": 10
+     },
+     {
+      "abilityIcon": "inv_misc_greateressence.jpg",
+      "actor": 95,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293180,
+      "hitCount": 47,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 30,
+        "max": 1320,
+        "min": 857,
+        "total": 30366,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 17,
+        "max": 1310,
+        "min": 1072,
+        "total": 20485,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Passion Nova",
+      "overheal": 5850,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 50851,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 11315,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 10612,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 10228,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 9764,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 4168,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 50851,
+      "type": 32,
+      "uses": 11
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 12623,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 12146,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 11407,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 11315,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 10612,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 104072,
+    "type": 32,
+    "uses": 21
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 3,
+    "actorIcon": "Druid",
+    "actorName": "Green Ka",
+    "actorType": "Druid",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 735,
+      "min": 735,
+      "total": 735,
+      "type": "Resisted Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "sources": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 735,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 735,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 735,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_nature_lightning.jpg",
+    "actor": 7,
+    "actorIcon": "Shaman",
+    "actorName": "Ziz Questionable",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 408477,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 335,
+      "min": 335,
+      "total": 335,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lightning Bolt (Rank 10)",
+    "overheal": 84,
+    "sources": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 335,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 335,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 335,
+    "type": 8
+   },
+   {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "actor": 8,
+    "actorIcon": "Hunter",
+    "actorName": "Illinari Moonshadow",
+    "actorType": "Hunter",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 75,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 353,
+      "min": 353,
+      "total": 353,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 757,
+      "min": 757,
+      "total": 757,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Auto Shot",
+    "overheal": 141,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 1110,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 1110,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1110,
+    "type": 1,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "ability_shootwand.jpg",
+    "actor": 5,
+    "actorIcon": "Priest",
+    "actorName": "Bauern Milch",
+    "actorType": "Priest",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 5019,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 100,
+      "min": 100,
+      "total": 100,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shoot",
+    "sources": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 100,
+      "type": "Priest"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 100,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 100,
+    "type": 1,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_nature_insectswarm.jpg",
+    "actor": 1,
+    "actorIcon": "Druid",
+    "actorName": "Moon Magic",
+    "actorType": "Druid",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 24977,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 7,
+      "max": 175,
+      "min": 174,
+      "total": 1220,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Insect Swarm (Rank 5)",
+    "sources": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 1220,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 1220,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 7,
+    "tickMissCount": 0,
+    "total": 1220,
+    "type": 8,
+    "uptime": 14015,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 3,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 139,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 78,
+      "max": 807,
+      "min": 47,
+      "total": 43314,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 1069,
+      "min": 168,
+      "total": 1684,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 33,
+      "max": 686,
+      "min": 114,
+      "total": 15802,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 25,
+      "max": 1173,
+      "min": 821,
+      "total": 24581,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 62,
+    "missdetails": [
+     {
+      "count": 14,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 35,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 13,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 136420,
+    "sources": [
+     {
+      "name": "Darlissa",
+      "total": 50067,
+      "type": "Boss"
+     },
+     {
+      "name": "Ravus",
+      "total": 31911,
+      "type": "Boss"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 1977,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 1045,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 381,
+      "type": "Rogue"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 94,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Darlissa",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 68,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 48,
+        "max": 723,
+        "min": 548,
+        "total": 30302,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 20,
+        "max": 1173,
+        "min": 848,
+        "total": 19765,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 34,
+      "missdetails": [
+       {
+        "count": 13,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 21,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 69859,
+      "sources": [
+       {
+        "name": "Darlissa",
+        "total": 50067,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 50067,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 50067,
+      "type": 1,
+      "uses": 102
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 95,
+      "actorIcon": "custom-icon-inv_misc_greateressence.jpg",
+      "actorName": "Ravus",
+      "actorType": "Boss",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 56,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 17,
+        "max": 807,
+        "min": 229,
+        "total": 10224,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1069,
+        "min": 1069,
+        "total": 1069,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 33,
+        "max": 686,
+        "min": 114,
+        "total": 15802,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 1022,
+        "min": 821,
+        "total": 4816,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 27,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 13,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 13,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 64008,
+      "sources": [
+       {
+        "name": "Ravus",
+        "total": 31911,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 31911,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 31911,
+      "type": 1,
+      "uses": 83
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 9,
+      "actorIcon": "Paladin",
+      "actorName": "Nyuki One",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 7,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 328,
+        "min": 247,
+        "total": 1977,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 2025,
+      "sources": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 1977,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 1977,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1977,
+      "type": 1,
+      "uses": 9
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 10,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 217,
+        "min": 213,
+        "total": 430,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 447,
+        "min": 168,
+        "total": 615,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 294,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 1045,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 598,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 447,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1045,
+      "type": 1,
+      "uses": 38
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 13,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 142,
+        "min": 47,
+        "total": 381,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 234,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 381,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 381,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 381,
+      "type": 1,
+      "uses": 32
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 50067,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 31911,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 2424,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 979,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 85381,
+    "type": 1,
+    "uses": 264
+   },
+   {
+    "abilityIcon": "ability_rogue_eviscerate.jpg",
+    "actor": 13,
+    "actorIcon": "Rogue",
+    "actorName": "Evo Godslayer",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 11300,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 810,
+      "min": 810,
+      "total": 810,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Eviscerate (Rank 8)",
+    "overheal": 506,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 810,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 810,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 810,
+    "type": 1,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "ability_warrior_innerrage.jpg",
+    "actor": 9,
+    "actorIcon": "Paladin",
+    "actorName": "Nyuki One",
+    "actorType": "Paladin",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 20424,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 563,
+      "min": 562,
+      "total": 1125,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 1105,
+      "min": 937,
+      "total": 2042,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Seal of Command",
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 3167,
+      "type": "Paladin"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 3167,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 3167,
+    "type": 2,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "ability_rogue_dualweild.jpg",
+    "actor": 13,
+    "actorIcon": "Rogue",
+    "actorName": "Evo Godslayer",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 1,
+    "guid": 11354,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 38,
+      "min": 38,
+      "total": 38,
+      "type": "Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 62,
+      "min": 62,
+      "total": 62,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Deadly Poison IV",
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 100,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 100,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 2,
+    "tickMissCount": 0,
+    "total": 100,
+    "type": 8,
+    "uptime": 31478
+   },
+   {
+    "abilityIcon": "spell_nature_lightning.jpg",
+    "actor": 7,
+    "actorIcon": "Shaman",
+    "actorName": "Ziz Questionable",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 15208,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 803,
+      "min": 786,
+      "total": 1589,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 966,
+      "min": 843,
+      "total": 2671,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lightning Bolt (Rank 10)",
+    "overheal": 175,
+    "sources": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 4260,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 2491,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 966,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 803,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 4260,
+    "type": 8,
+    "uses": 5
+   },
+   {
+    "abilityIcon": "ability_hunter_beastcall.jpg",
+    "composite": true,
+    "critHitCount": 3,
+    "critTickCount": 0,
+    "guid": 883,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 143,
+      "min": 106,
+      "total": 389,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Cat",
+    "sources": [
+     {
+      "name": "Cat",
+      "total": 389,
+      "type": "Pet"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 11,
+      "actorIcon": "abilities/ability_hunter_beastcall.jpg",
+      "actorName": "Cat",
+      "actorType": "Pet",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 143,
+        "min": 140,
+        "total": 283,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "sources": [
+       {
+        "name": "Cat",
+        "total": 283,
+        "type": "Pet"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 143,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 140,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 283,
+      "type": 1,
+      "uses": 78
+     },
+     {
+      "abilityIcon": "ability_druid_rake.jpg",
+      "actor": 11,
+      "actorIcon": "abilities/ability_hunter_beastcall.jpg",
+      "actorName": "Cat",
+      "actorType": "Pet",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 3009,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 106,
+        "min": 106,
+        "total": 106,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Claw (Rank 8)",
+      "sources": [
+       {
+        "name": "Cat",
+        "total": 106,
+        "type": "Pet"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 106,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 106,
+      "type": 1,
+      "uses": 28
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 246,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 143,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 389,
+    "type": 1,
+    "uses": 108
+   },
+   {
+    "abilityIcon": "spell_fire_flameshock.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 27655,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 128,
+      "min": 112,
+      "total": 240,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 203,
+      "min": 203,
+      "total": 203,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Flame Lash",
+    "overheal": 27,
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 240,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 203,
+      "type": "Warrior"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_flameshock.jpg",
+      "actor": 9,
+      "actorIcon": "Paladin",
+      "actorName": "Nyuki One",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 27655,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 128,
+        "min": 112,
+        "total": 240,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Flame Lash",
+      "overheal": 27,
+      "sources": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 240,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 240,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 240,
+      "type": 4
+     },
+     {
+      "abilityIcon": "spell_fire_flameshock.jpg",
+      "actor": 10,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 27655,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 203,
+        "min": 203,
+        "total": 203,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Flame Lash",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 203,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 203,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 203,
+      "type": 4
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 443,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 443,
+    "type": 4
+   },
+   {
+    "abilityIcon": "inv_axe_1h_raidbarrowc60_d_01.jpg",
+    "actor": 10,
+    "actorIcon": "Warrior",
+    "actorName": "Oldy Jr",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1309191,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 74,
+      "min": 74,
+      "total": 74,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Riftbite",
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 74,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 74,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 74,
+    "type": 64
+   },
+   {
+    "abilityIcon": "spell_nature_chainlightning.jpg",
+    "actor": 7,
+    "actorIcon": "Shaman",
+    "actorName": "Ziz Questionable",
+    "actorType": "Shaman",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 10605,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 1889,
+      "min": 1851,
+      "total": 3740,
+      "type": "Resisted Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Chain Lightning (Rank 4)",
+    "sources": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 3740,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 3740,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 3740,
+    "type": 8,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "classicon_paladin.jpg",
+    "actor": 9,
+    "actorIcon": "Paladin",
+    "actorName": "Nyuki One",
+    "actorType": "Paladin",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 10333,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 867,
+      "min": 867,
+      "total": 867,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Holy Strike (Rank 8)",
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 867,
+      "type": "Paladin"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 867,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 867,
+    "type": 2,
+    "uses": 3
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 221909
+ }
+}

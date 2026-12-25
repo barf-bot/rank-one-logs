@@ -1,0 +1,653 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilities": [
+     {
+      "guid": 11672,
+      "icon": "spell_shadow_abominationexplosion.jpg",
+      "name": "Corruption (Rank 6)",
+      "total": 22046,
+      "type": 32
+     },
+     {
+      "guid": 11713,
+      "icon": "spell_shadow_curseofsargeras.jpg",
+      "name": "Bane of Agony (Rank 6)",
+      "total": 21843,
+      "type": 32
+     },
+     {
+      "guid": 1316697,
+      "icon": "ability_deathknight_hemorrhagicfever.jpg",
+      "name": "Wrack",
+      "total": 18828,
+      "type": 32
+     },
+     {
+      "guid": 10274,
+      "icon": "spell_nature_starfall.jpg",
+      "name": "Arcane Missiles (Rank 7)",
+      "total": 13051,
+      "type": 64
+     },
+     {
+      "guid": 1239700,
+      "icon": "spell_arcane_blast.jpg",
+      "name": "Arcane Blast (Rank 5)",
+      "total": 8387,
+      "type": 64
+     }
+    ],
+    "activeTime": 189113,
+    "activeTimeReduced": 189113,
+    "blocked": 6,
+    "damageAbilities": [],
+    "guid": 259906,
+    "icon": "custom-icon-inv_misc_greateressence.jpg",
+    "id": 132,
+    "name": "Darlissa",
+    "sources": [
+     {
+      "name": "Sukuna Sama",
+      "total": 74992,
+      "type": "Warlock"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 38484,
+      "type": "Paladin"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 36749,
+      "totalReduced": 36085,
+      "type": "Mage"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 1601,
+      "type": "Priest"
+     }
+    ],
+    "total": 151826,
+    "totalReduced": 151162,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 15208,
+      "icon": "spell_nature_lightning.jpg",
+      "name": "Lightning Bolt (Rank 10)",
+      "total": 3505,
+      "type": 8
+     },
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 2928,
+      "type": 1
+     },
+     {
+      "guid": 439440,
+      "icon": "spell_nature_cyclone.jpg",
+      "name": "Windfury Weapon (Rank 1)",
+      "total": 2144,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 1119,
+      "type": 1
+     },
+     {
+      "guid": 23894,
+      "icon": "spell_nature_bloodlust.jpg",
+      "name": "Bloodthirst (Rank 4)",
+      "total": 1096,
+      "type": 1
+     }
+    ],
+    "activeTime": 31008,
+    "activeTimeReduced": 31008,
+    "damageAbilities": [],
+    "gear": [
+     {
+      "icon": "inv_helmet_30.jpg",
+      "id": 19984,
+      "itemLevel": 52,
+      "name": "Ebon Mask",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_talisman_07.jpg",
+      "id": 15411,
+      "itemLevel": 63,
+      "name": "Mark of Fordring",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_07.jpg",
+      "id": 22241,
+      "itemLevel": 57,
+      "name": "Dark Warder's Pauldrons",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_05.jpg",
+      "id": 49,
+      "itemLevel": 1,
+      "name": "Footpad's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_leather_08.jpg",
+      "id": 252483,
+      "itemLevel": 61,
+      "name": "Dawn Armor",
+      "permanentEnchant": 928,
+      "permanentEnchantName": "All Stats +3",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_26.jpg",
+      "id": 272395,
+      "itemLevel": 60,
+      "name": "Assassin's Waistguard",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_wolf.jpg",
+      "id": 15062,
+      "itemLevel": 60,
+      "name": "Devilsaur Leggings",
+      "quality": 3,
+      "setID": 143,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_cloth_12.jpg",
+      "id": 278930,
+      "itemLevel": 68,
+      "name": "Stillwater Striders",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_07.jpg",
+      "id": 226830,
+      "itemLevel": 65,
+      "name": "Darkmantle Bracers",
+      "permanentEnchant": 7656,
+      "permanentEnchantName": "+9 Agility",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_26.jpg",
+      "id": 15063,
+      "itemLevel": 58,
+      "name": "Devilsaur Gauntlets",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "setID": 143,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_17.jpg",
+      "id": 17713,
+      "itemLevel": 54,
+      "name": "Blackstone Ring",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_18.jpg",
+      "id": 13098,
+      "itemLevel": 63,
+      "name": "Painweaver Band",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_bone_01.jpg",
+      "id": 280065,
+      "itemLevel": 61,
+      "name": "Behemoth Bones",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_bloodstone_01.jpg",
+      "id": 22321,
+      "itemLevel": 61,
+      "name": "Heart of Wyrmthalak",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_20.jpg",
+      "id": 22269,
+      "itemLevel": 63,
+      "name": "Shadow Prowler's Cloak",
+      "permanentEnchant": 7667,
+      "permanentEnchantName": "+5 Agility",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_sword_39.jpg",
+      "id": 6622,
+      "itemLevel": 63,
+      "name": "Sword of Zeal",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_sword_35.jpg",
+      "id": 280012,
+      "itemLevel": 63,
+      "name": "Talon of Tor'Rel",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 3,
+      "slot": 16,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_weapon_bow_08.jpg",
+      "id": 12653,
+      "itemLevel": 59,
+      "name": "Riphook",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+      "id": 275042,
+      "itemLevel": 20,
+      "name": "Farholde Keep Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 731833,
+    "icon": "Rogue-Subtlety",
+    "id": 37,
+    "itemLevel": 60,
+    "name": "Kenpachi Zaaraki",
+    "sources": [
+     {
+      "name": "Snille Blixt",
+      "total": 9044,
+      "type": "Shaman"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 4215,
+      "type": "Warrior"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 895,
+      "type": "Mage"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 70,
+      "type": "Druid"
+     }
+    ],
+    "talents": [],
+    "total": 14224,
+    "type": "Rogue"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 3967,
+      "type": 1
+     },
+     {
+      "guid": 23894,
+      "icon": "spell_nature_bloodlust.jpg",
+      "name": "Bloodthirst (Rank 4)",
+      "total": 1261,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 989,
+      "type": 1
+     },
+     {
+      "guid": 1680,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Whirlwind",
+      "total": 919,
+      "type": 1
+     },
+     {
+      "guid": 10199,
+      "icon": "spell_fire_fireball.jpg",
+      "name": "Fire Blast (Rank 7)",
+      "total": 731,
+      "type": 4
+     }
+    ],
+    "activeTime": 16300,
+    "activeTimeReduced": 16300,
+    "damageAbilities": [],
+    "gear": [
+     {
+      "icon": "inv_helmet_04.jpg",
+      "id": 227021,
+      "itemLevel": 60,
+      "name": "Face of The Five Thunders",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_10.jpg",
+      "id": 22403,
+      "itemLevel": 61,
+      "name": "Nacreous Shell Necklace",
+      "permanentEnchant": 856,
+      "permanentEnchantName": "Strength +5",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_29.jpg",
+      "id": 227019,
+      "itemLevel": 65,
+      "name": "Spaulders of The Five Thunders",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_misc_cape_14.jpg",
+      "id": 154,
+      "itemLevel": 1,
+      "name": "Primitive Mantle",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_chain_11.jpg",
+      "id": 227024,
+      "itemLevel": 60,
+      "name": "Chain of The Five Thunders",
+      "permanentEnchant": 1891,
+      "permanentEnchantName": "All Stats +4",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_16.jpg",
+      "id": 227018,
+      "itemLevel": 65,
+      "name": "Girdle of The Five Thunders",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_mail_36.jpg",
+      "id": 252606,
+      "itemLevel": 61,
+      "name": "Pristine Scorpid Leggings",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 4,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_01.jpg",
+      "id": 14616,
+      "itemLevel": 61,
+      "name": "Bloodmail Boots",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "setID": 123,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_02.jpg",
+      "id": 227017,
+      "itemLevel": 65,
+      "name": "Bands of The Five Thunders",
+      "permanentEnchant": 1885,
+      "permanentEnchantName": "Strength +9",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_11.jpg",
+      "id": 227022,
+      "itemLevel": 55,
+      "name": "Fists of The Five Thunders",
+      "permanentEnchant": 931,
+      "permanentEnchantName": "Haste +1%",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_35.jpg",
+      "id": 19325,
+      "itemLevel": 60,
+      "name": "Don Julio's Band",
+      "quality": 4,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_24.jpg",
+      "id": 272406,
+      "itemLevel": 65,
+      "name": "Channeler's Ring",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_stonetablet_10.jpg",
+      "id": 260205,
+      "itemLevel": 55,
+      "name": "Highborne Research Tablet",
+      "quality": 2,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_bloodstone_01.jpg",
+      "id": 22321,
+      "itemLevel": 61,
+      "name": "Heart of Wyrmthalak",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_05.jpg",
+      "id": 272411,
+      "itemLevel": 65,
+      "name": "Arcanoweave Cloak",
+      "permanentEnchant": 7667,
+      "permanentEnchantName": "+5 Agility",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_axe_2h_raidhyjalc60_d_01.jpg",
+      "id": 278217,
+      "itemLevel": 70,
+      "name": "Wyr'raendor, the Rotcleaver",
+      "permanentEnchant": 7662,
+      "permanentEnchantName": "+65 Spell Power",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 25,
+      "temporaryEnchantName": "Shadow Oil"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_relics_totemofrage.jpg",
+      "id": 22395,
+      "itemLevel": 57,
+      "name": "Totem of Rage",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_shirt_guildtabard_01.jpg",
+      "id": 5976,
+      "itemLevel": 1,
+      "name": "Guild Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 1449916,
+    "icon": "Shaman-Enhancement",
+    "id": 26,
+    "itemLevel": 62,
+    "name": "Snille Blixt",
+    "sources": [
+     {
+      "name": "Oldy Jr",
+      "total": 5731,
+      "type": "Warrior"
+     },
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 3260,
+      "type": "Rogue"
+     },
+     {
+      "name": "Hailey Lujan",
+      "total": 1108,
+      "type": "Hunter"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 731,
+      "type": "Mage"
+     }
+    ],
+    "talents": [],
+    "total": 10830,
+    "type": "Shaman"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 94039,
+      "totalReduced": 61478,
+      "type": 1
+     },
+     {
+      "guid": 75,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Auto Shot",
+      "total": 28609,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 23491,
+      "type": 1
+     },
+     {
+      "guid": 1325758,
+      "icon": "ability_creature_cursed_02.jpg",
+      "name": "Death Mark (Rank 4)",
+      "total": 22867,
+      "type": 1
+     },
+     {
+      "guid": 414647,
+      "icon": "ability_druid_lacerate.jpg",
+      "name": "Lacerate",
+      "total": 17295,
+      "type": 1
+     }
+    ],
+    "activeTime": 184331,
+    "activeTimeReduced": 184297,
+    "blocked": 6,
+    "damageAbilities": [],
+    "guid": 259905,
+    "icon": "custom-icon-inv_misc_greateressence.jpg",
+    "id": 131,
+    "name": "Ravus",
+    "sources": [
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 98575,
+      "type": "Rogue"
+     },
+     {
+      "name": "Hailey Lujan",
+      "total": 98100,
+      "totalReduced": 56821,
+      "type": "Hunter"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 83753,
+      "type": "Warrior"
+     },
+     {
+      "name": "Snille Blixt",
+      "total": 63063,
+      "totalReduced": 61571,
+      "type": "Shaman"
+     },
+     {
+      "name": "Green Ka",
+      "total": 55582,
+      "type": "Druid"
+     }
+    ],
+    "total": 432047,
+    "totalReduced": 389276,
+    "type": "Boss"
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 189126
+ }
+}

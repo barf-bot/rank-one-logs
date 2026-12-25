@@ -1,0 +1,1668 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 6,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 412,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 6090,
+      "count": 226,
+      "max": 19254,
+      "min": 554,
+      "total": 349561,
+      "totalReduced": 343471,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 1015,
+      "count": 6,
+      "max": 5228,
+      "min": 2610,
+      "total": 21811,
+      "totalReduced": 20796,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 105,
+      "max": 2558,
+      "min": 584,
+      "total": 138780,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 2030,
+      "count": 75,
+      "max": 4023,
+      "min": 1368,
+      "total": 163837,
+      "totalReduced": 161807,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 311,
+    "missdetails": [
+     {
+      "count": 82,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 185,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 42,
+      "total": 0,
+      "type": "Parry"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 838189,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 673989,
+      "totalReduced": 664854,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 97,
+      "actorIcon": "custom-icon-ability_rogue_shadowstrike.jpg",
+      "actorName": "Sonya Darkhallow",
+      "actorType": "Boss",
+      "critHitCount": 6,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 412,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 6090,
+        "count": 226,
+        "max": 19254,
+        "min": 554,
+        "total": 349561,
+        "totalReduced": 343471,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 1015,
+        "count": 6,
+        "max": 5228,
+        "min": 2610,
+        "total": 21811,
+        "totalReduced": 20796,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 105,
+        "max": 2558,
+        "min": 584,
+        "total": 138780,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 2030,
+        "count": 75,
+        "max": 4023,
+        "min": 1368,
+        "total": 163837,
+        "totalReduced": 161807,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 245,
+      "missdetails": [
+       {
+        "count": 61,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 148,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 36,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 838189,
+      "sources": [
+       {
+        "name": "Sonya Darkhallow",
+        "total": 673989,
+        "totalReduced": 664854,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 304061,
+        "totalReduced": 297971,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 291048,
+        "totalReduced": 290033,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 33849,
+        "totalReduced": 32834,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 12710,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 11574,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 673989,
+      "totalReduced": 664854,
+      "type": 1,
+      "uses": 657
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 101,
+      "actorIcon": "custom-icon-inv_nullstone_shadow.jpg",
+      "actorName": "Spirit of Vengeance",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 40,
+      "missdetails": [
+       {
+        "count": 9,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 24,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Parry"
+       },
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 1,
+      "uses": 40
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 102,
+      "actorIcon": "custom-icon-inv_nullstone_shadow.jpg",
+      "actorName": "Spirit of Vengeance",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 26,
+      "missdetails": [
+       {
+        "count": 12,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 13,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 1,
+      "uses": 26
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 304061,
+      "totalReduced": 297971,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 291048,
+      "totalReduced": 290033,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 33849,
+      "totalReduced": 32834,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 12710,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 11574,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 673989,
+    "totalReduced": 664854,
+    "type": 1,
+    "uses": 723
+   },
+   {
+    "abilityIcon": "spell_holy_circleofrenewal_shadow.jpg",
+    "actor": 97,
+    "actorIcon": "custom-icon-ability_rogue_shadowstrike.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305053,
+    "hitCount": 14,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 14,
+      "max": 3867,
+      "min": 3087,
+      "total": 49055,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Barrage",
+    "overheal": 694,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 49055,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 14131,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 7187,
+      "type": "Priest"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 7085,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 6964,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 6244,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 49055,
+    "type": 32,
+    "uses": 63
+   },
+   {
+    "abilityIcon": "inv_nullstone_shadow.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292604,
+    "hitCount": 1023,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1063,
+      "count": 964,
+      "max": 712,
+      "min": 97,
+      "total": 464916,
+      "totalReduced": 463853,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 1558,
+      "count": 59,
+      "max": 790,
+      "min": 167,
+      "total": 35050,
+      "totalReduced": 33492,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 52,
+    "missdetails": [
+     {
+      "count": 13,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 39,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Sphere",
+    "overheal": 185488,
+    "sources": [
+     {
+      "name": "Spirit of Vengeance",
+      "total": 364072,
+      "totalReduced": 362440,
+      "type": "NPC"
+     },
+     {
+      "name": "Spirit of Vengeance",
+      "total": 135894,
+      "totalReduced": 134905,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_nullstone_shadow.jpg",
+      "actor": 102,
+      "actorIcon": "custom-icon-inv_nullstone_shadow.jpg",
+      "actorName": "Spirit of Vengeance",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292604,
+      "hitCount": 749,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 1063,
+        "count": 702,
+        "max": 712,
+        "min": 97,
+        "total": 336883,
+        "totalReduced": 335820,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 569,
+        "count": 47,
+        "max": 790,
+        "min": 167,
+        "total": 27189,
+        "totalReduced": 26620,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 45,
+      "missdetails": [
+       {
+        "count": 8,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 37,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Shadow Sphere",
+      "overheal": 137737,
+      "sources": [
+       {
+        "name": "Spirit of Vengeance",
+        "total": 364072,
+        "totalReduced": 362440,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 103066,
+        "type": "Druid"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 45564,
+        "type": "Druid"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 45096,
+        "totalReduced": 44055,
+        "type": "Priest"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 38692,
+        "totalReduced": 38101,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 36116,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 364072,
+      "totalReduced": 362440,
+      "type": 32,
+      "uses": 588
+     },
+     {
+      "abilityIcon": "inv_nullstone_shadow.jpg",
+      "actor": 101,
+      "actorIcon": "custom-icon-inv_nullstone_shadow.jpg",
+      "actorName": "Spirit of Vengeance",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1292604,
+      "hitCount": 274,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 262,
+        "max": 679,
+        "min": 192,
+        "total": 128033,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 989,
+        "count": 12,
+        "max": 763,
+        "min": 463,
+        "total": 7861,
+        "totalReduced": 6872,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 7,
+      "missdetails": [
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Shadow Sphere",
+      "overheal": 47751,
+      "sources": [
+       {
+        "name": "Spirit of Vengeance",
+        "total": 135894,
+        "totalReduced": 134905,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 41263,
+        "type": "Druid"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 38791,
+        "type": "Druid"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 33553,
+        "totalReduced": 32564,
+        "type": "Priest"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 8095,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 6761,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 135894,
+      "totalReduced": 134905,
+      "type": 32
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 144329,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 84355,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 78649,
+      "totalReduced": 76619,
+      "type": "Priest"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 46787,
+      "totalReduced": 46196,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 38409,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 499966,
+    "totalReduced": 497345,
+    "type": 32,
+    "uses": 588
+   },
+   {
+    "abilityIcon": "spell_arcane_blink.jpg",
+    "actor": 97,
+    "actorIcon": "custom-icon-ability_rogue_shadowstrike.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292467,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 6,
+    "missdetails": [
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Blink",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 8,
+    "uses": 34
+   },
+   {
+    "abilityIcon": "spell_shadow_auraofdarkness.jpg",
+    "actor": 97,
+    "actorIcon": "custom-icon-ability_rogue_shadowstrike.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293002,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 140,
+      "count": 5238,
+      "max": 160,
+      "min": 124,
+      "total": 742521,
+      "totalReduced": 742381,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Deepening Shadows",
+    "overheal": 7500,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 742521,
+      "totalReduced": 742381,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 82286,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 74898,
+      "totalReduced": 74758,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 74894,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 74835,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 74833,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 5238,
+    "tickMissCount": 0,
+    "total": 742521,
+    "totalReduced": 742381,
+    "type": 32,
+    "uptime": 528103
+   },
+   {
+    "abilityIcon": "ability_rogue_envelopingshadows.jpg",
+    "actor": 97,
+    "actorIcon": "custom-icon-ability_rogue_shadowstrike.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305343,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 31,
+      "max": 567,
+      "min": 515,
+      "total": 16068,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Pool",
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 16068,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 4120,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 2060,
+      "type": "Priest"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 2060,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 2060,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 2060,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 31,
+    "tickMissCount": 0,
+    "total": 16068,
+    "type": 32,
+    "uptime": 20650,
+    "uses": 15
+   },
+   {
+    "abilityIcon": "ability_monk_roundhousekick.jpg",
+    "actor": 97,
+    "actorIcon": "custom-icon-ability_rogue_shadowstrike.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292753,
+    "hitCount": 78,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 78,
+      "max": 1015,
+      "min": 241,
+      "total": 39862,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Forceful Kick",
+    "overheal": 64836,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 39862,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 18623,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 18469,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 2004,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 766,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 39862,
+    "type": 1,
+    "uses": 78
+   },
+   {
+    "abilityIcon": "ability_rogue_shadowstrike.jpg",
+    "actor": 97,
+    "actorIcon": "custom-icon-ability_rogue_shadowstrike.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292387,
+    "hitCount": 61,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 61,
+      "max": 2087,
+      "min": 747,
+      "total": 117419,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 2525,
+      "count": 394,
+      "max": 1310,
+      "min": 426,
+      "total": 449062,
+      "totalReduced": 446537,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 17,
+    "missdetails": [
+     {
+      "count": 17,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Strike",
+    "overheal": 35772,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 566481,
+      "totalReduced": 563956,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 302210,
+      "totalReduced": 301195,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 261056,
+      "totalReduced": 259546,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 3215,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 394,
+    "tickMissCount": 0,
+    "total": 566481,
+    "totalReduced": 563956,
+    "type": 32,
+    "uptime": 792606,
+    "uses": 78
+   },
+   {
+    "abilityIcon": "ability_fixated_state_red.jpg",
+    "actor": -1,
+    "actorIcon": "NPC",
+    "actorName": "Environment",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1308908,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mark of the Raven",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 1,
+    "uses": 10
+   },
+   {
+    "abilityIcon": "inv_pet_wardenowl.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1310753,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1015,
+      "count": 201,
+      "max": 2443,
+      "min": 617,
+      "total": 346427,
+      "totalReduced": 345412,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 12,
+    "missdetails": [
+     {
+      "count": 9,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mark of the Raven",
+    "overheal": 4894,
+    "sources": [
+     {
+      "name": "Guardian Effigy",
+      "total": 202252,
+      "type": "NPC"
+     },
+     {
+      "name": "Guardian Effigy",
+      "total": 144175,
+      "totalReduced": 143160,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_pet_wardenowl.jpg",
+      "actor": 99,
+      "actorIcon": "custom-icon-inv_pet_wardenowl.jpg",
+      "actorName": "Guardian Effigy",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1310753,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 117,
+        "max": 2003,
+        "min": 1490,
+        "total": 202252,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 5,
+      "missdetails": [
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 3,
+        "total": 0,
+        "type": "Immune"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mark of the Raven",
+      "overheal": 1723,
+      "sources": [
+       {
+        "name": "Guardian Effigy",
+        "total": 202252,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 35993,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 31185,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 27554,
+        "type": "Druid"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 27345,
+        "type": "Priest"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 26750,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 117,
+      "tickMissCount": 0,
+      "total": 202252,
+      "type": 64,
+      "uptime": 87394,
+      "uses": 217
+     },
+     {
+      "abilityIcon": "inv_pet_wardenowl.jpg",
+      "actor": 98,
+      "actorIcon": "custom-icon-inv_pet_wardenowl.jpg",
+      "actorName": "Guardian Effigy",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1310753,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 1015,
+        "count": 84,
+        "max": 2443,
+        "min": 617,
+        "total": 144175,
+        "totalReduced": 143160,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 7,
+      "missdetails": [
+       {
+        "count": 7,
+        "total": 0,
+        "type": "Miss"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mark of the Raven",
+      "overheal": 3171,
+      "sources": [
+       {
+        "name": "Guardian Effigy",
+        "total": 144175,
+        "totalReduced": 143160,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 25834,
+        "totalReduced": 24819,
+        "type": "Priest"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 21576,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 19281,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Balance",
+        "name": "Moon Magic",
+        "total": 17268,
+        "type": "Druid"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 15585,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 84,
+      "tickMissCount": 0,
+      "total": 144175,
+      "totalReduced": 143160,
+      "type": 64,
+      "uptime": 76860,
+      "uses": 178
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 53179,
+      "totalReduced": 52164,
+      "type": "Priest"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 48326,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 47926,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 46770,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 43033,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 201,
+    "tickMissCount": 0,
+    "total": 346427,
+    "totalReduced": 345412,
+    "type": 64,
+    "uptime": 130672,
+    "uses": 395
+   },
+   {
+    "abilityIcon": "ability_rogue_fanofknives.jpg",
+    "actor": 97,
+    "actorIcon": "custom-icon-ability_rogue_shadowstrike.jpg",
+    "actorName": "Sonya Darkhallow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1292396,
+    "hitCount": 71,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 71,
+      "max": 2261,
+      "min": 856,
+      "total": 114779,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 1880,
+      "count": 263,
+      "max": 1609,
+      "min": 939,
+      "total": 329755,
+      "totalReduced": 327875,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 8,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Fan of Knives",
+    "overheal": 76595,
+    "sources": [
+     {
+      "name": "Sonya Darkhallow",
+      "total": 444534,
+      "totalReduced": 442654,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 106510,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 78468,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 55702,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 37797,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 36285,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 263,
+    "tickMissCount": 0,
+    "total": 444534,
+    "totalReduced": 442654,
+    "type": 1,
+    "uptime": 538228,
+    "uses": 53
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 100,
+    "actorIcon": "custom-icon-spell_shadow_burningspirit.jpg",
+    "actorName": "Avatar of Vengeance",
+    "actorType": "NPC",
+    "critHitCount": 4,
+    "critTickCount": 0,
+    "guid": -32,
+    "hitCount": 126,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 388,
+      "count": 82,
+      "max": 1991,
+      "min": 312,
+      "total": 95189,
+      "totalReduced": 94801,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 1976,
+      "min": 521,
+      "total": 4114,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 2863,
+      "min": 1034,
+      "total": 5718,
+      "type": "Resisted Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 3233,
+      "min": 3233,
+      "total": 3233,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 37,
+      "max": 2425,
+      "min": 976,
+      "total": 66625,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 73,
+    "missdetails": [
+     {
+      "count": 24,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 41,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 46478,
+    "sources": [
+     {
+      "name": "Avatar of Vengeance",
+      "total": 174879,
+      "totalReduced": 174491,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 71915,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 71112,
+      "totalReduced": 70724,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 21108,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 7826,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 1617,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 174879,
+    "totalReduced": 174491,
+    "type": 32,
+    "uses": 199
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 13,
+    "actorIcon": "Rogue",
+    "actorName": "Evo Godslayer",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 528,
+      "min": 528,
+      "total": 528,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 58,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 528,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 528,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 528,
+    "type": 4,
+    "uses": 1
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 2450877
+ }
+}

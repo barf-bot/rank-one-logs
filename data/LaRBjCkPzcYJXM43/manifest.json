@@ -35,33 +35,77 @@
  "code": "LaRBjCkPzcYJXM43",
  "encounters": [
   {
+   "best_duration_s": 163,
+   "best_fight_id": 12,
+   "best_hp_left_pct": 0.02,
+   "best_kill": true,
+   "deaths": 71,
+   "has_positioning": true,
+   "has_rankings": true,
    "id": 3341,
-   "name": "Anara Chillwind"
+   "is_progression": true,
+   "kills": 1,
+   "name": "Anara Chillwind",
+   "pulls": 6,
+   "wipes": 5
   },
   {
+   "best_duration_s": 364,
+   "best_fight_id": 23,
+   "best_hp_left_pct": 0.05,
+   "best_kill": true,
+   "deaths": 40,
+   "has_positioning": true,
+   "has_rankings": true,
    "id": 3342,
-   "name": "Elder Minderel"
+   "is_progression": true,
+   "kills": 1,
+   "name": "Elder Minderel",
+   "pulls": 5,
+   "wipes": 4
   },
   {
+   "best_duration_s": 235,
+   "best_fight_id": 29,
+   "best_hp_left_pct": 0.06,
+   "best_kill": true,
+   "deaths": 7,
+   "has_positioning": true,
+   "has_rankings": true,
    "id": 3343,
-   "name": "Tracker Stillwind"
+   "is_progression": false,
+   "kills": 1,
+   "name": "Tracker Stillwind",
+   "pulls": 1,
+   "wipes": 0
   },
   {
+   "best_duration_s": 192,
+   "best_fight_id": 42,
+   "best_hp_left_pct": 48.4,
+   "best_kill": false,
+   "deaths": 45,
+   "has_positioning": true,
+   "has_rankings": false,
    "id": 3347,
-   "name": "Council of Thorns"
+   "is_progression": true,
+   "kills": 0,
+   "name": "Council of Thorns",
+   "pulls": 10,
+   "wipes": 10
   }
  ],
- "fetched_at": "2026-12-20T23:06:54+00:00",
+ "fetched_at": "2026-12-25T14:12:55+00:00",
  "guild": null,
  "kills": 3,
  "label": "Hyjal Summit - 2026-12-20",
  "owner": "Døgx",
  "rate_limit": {
   "limitPerHour": 3600,
-  "pointsResetIn": 2678,
-  "pointsSpentThisHour": 127.08
+  "pointsResetIn": 2914,
+  "pointsSpentThisHour": 1286.2
  },
- "schema_version": 3,
+ "schema_version": 4,
  "site": "forever",
  "source_url": "https://forever.warcraftlogs.com/reports/LaRBjCkPzcYJXM43",
  "start": "2026-12-20T18:55:37+00:00",

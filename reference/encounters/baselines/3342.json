@@ -1,0 +1,187 @@
+{
+ "abilities": {
+  "Bloom": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.72,
+   "ids": [
+    1288559
+   ],
+   "non_tank_dmg_per_min": 402.5,
+   "non_tank_dmg_per_pull": 925.7,
+   "non_tank_players_hit_pct": 2.8,
+   "pulls_seen": 1,
+   "school": 8,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Debilitate": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.87,
+   "ids": [
+    1293874,
+    1307882
+   ],
+   "non_tank_dmg_per_min": 3474.2,
+   "non_tank_dmg_per_pull": 8661.5,
+   "non_tank_players_hit_pct": 5.6,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Glaive": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 19.44,
+   "ids": [
+    1288471
+   ],
+   "non_tank_dmg_per_min": 4811.8,
+   "non_tank_dmg_per_pull": 11733.7,
+   "non_tank_players_hit_pct": 40.7,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 5320.7,
+   "tank_share_pct": 52.8
+  },
+  "Hellfire (Rank 3)": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.54,
+   "ids": [
+    11684
+   ],
+   "non_tank_dmg_per_min": 142.9,
+   "non_tank_dmg_per_pull": 355.0,
+   "non_tank_players_hit_pct": 1.9,
+   "pulls_seen": 2,
+   "school": 4,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Lucent Beam": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 6.78,
+   "ids": [
+    1300821
+   ],
+   "non_tank_dmg_per_min": 5924.8,
+   "non_tank_dmg_per_pull": 14693.2,
+   "non_tank_players_hit_pct": 60.2,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 339.6,
+   "tank_share_pct": 5.5
+  },
+  "Lunar Rage": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.35,
+   "ids": [
+    1306794,
+    1306811
+   ],
+   "non_tank_dmg_per_min": 4669.0,
+   "non_tank_dmg_per_pull": 11485.2,
+   "non_tank_players_hit_pct": 17.6,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 2267.4,
+   "tank_share_pct": 33.2
+  },
+  "Moonfire": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 39.17,
+   "ids": [
+    1331079
+   ],
+   "non_tank_dmg_per_min": 30446.7,
+   "non_tank_dmg_per_pull": 75254.2,
+   "non_tank_players_hit_pct": 75.9,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 3926.5,
+   "tank_share_pct": 11.4
+  },
+  "Thorns Aura": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 7.16,
+   "ids": [
+    1288548
+   ],
+   "non_tank_dmg_per_min": 515.2,
+   "non_tank_dmg_per_pull": 1276.0,
+   "non_tank_players_hit_pct": 13.0,
+   "pulls_seen": 5,
+   "school": 8,
+   "tank_dmg_per_min": 80.7,
+   "tank_share_pct": 13.4
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3342,
+ "encounter_name": "Elder Minderel",
+ "fetched_at": "2026-12-25T14:09:18+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 48721.2,
+ "median_kill_duration_s": 150.9,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 14.7,
+   "kills_seen": 6,
+   "name": "Huntress Sylandris"
+  },
+  {
+   "avg_dmg_share_pct": 14.7,
+   "kills_seen": 6,
+   "name": "Huntress Aelandra"
+  },
+  {
+   "avg_dmg_share_pct": 8.2,
+   "kills_seen": 6,
+   "name": "Druid of the Talon"
+  },
+  {
+   "avg_dmg_share_pct": 6.3,
+   "kills_seen": 6,
+   "name": "Blackthorne Sentinel"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "nzKgxPMBvkamh6J3",
+   "deaths": 0,
+   "duration_s": 138.0,
+   "fight": 46
+  },
+  {
+   "code": "mdWkRt12gbVAyZpP",
+   "deaths": 0,
+   "duration_s": 147.8,
+   "fight": 38
+  },
+  {
+   "code": "tA8XWZfkmGVxHKzj",
+   "deaths": 0,
+   "duration_s": 150.7,
+   "fight": 18
+  },
+  {
+   "code": "13yL9vhXBKmTpVHR",
+   "deaths": 0,
+   "duration_s": 151.1,
+   "fight": 26
+  },
+  {
+   "code": "HvycTzBxGWXhYRrV",
+   "deaths": 0,
+   "duration_s": 151.4,
+   "fight": 23
+  },
+  {
+   "code": "A9HrZjq6McwBnQdD",
+   "deaths": 0,
+   "duration_s": 152.2,
+   "fight": 31
+  }
+ ],
+ "schema_version": 1
+}

@@ -1,0 +1,675 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_frost_iceshard.jpg",
+    "actor": 59,
+    "actorIcon": "custom-icon-spell_frost_iceclaw.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1302989,
+    "hitCount": 20,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 15,
+      "max": 1254,
+      "min": 1072,
+      "total": 17200,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 1689,
+      "min": 1340,
+      "total": 7183,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Stalagmite Upheaval",
+    "overheal": 2900,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 24383,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 5896,
+      "type": "Mage"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 4824,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 2546,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 2412,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 2144,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 24383,
+    "type": 16,
+    "uses": 11
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 59,
+    "actorIcon": "custom-icon-spell_frost_iceclaw.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 32,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1785,
+      "count": 20,
+      "max": 1962,
+      "min": 805,
+      "total": 20336,
+      "totalReduced": 18551,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 1658,
+      "min": 1658,
+      "total": 1658,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 806,
+      "min": 766,
+      "total": 4713,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 1009,
+      "count": 5,
+      "max": 1546,
+      "min": 1205,
+      "total": 6757,
+      "totalReduced": 5748,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 16,
+    "missdetails": [
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 46141,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 33464,
+      "totalReduced": 30670,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 18071,
+      "totalReduced": 17062,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 9885,
+      "totalReduced": 8100,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 5508,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 33464,
+    "totalReduced": 30670,
+    "type": 1,
+    "uses": 48
+   },
+   {
+    "abilityIcon": "spell_frost_iceclaw.jpg",
+    "actor": 59,
+    "actorIcon": "custom-icon-spell_frost_iceclaw.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1302623,
+    "hitCount": 11,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 2542,
+      "min": 2034,
+      "total": 11671,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 37,
+      "count": 6,
+      "max": 3335,
+      "min": 2293,
+      "total": 17182,
+      "totalReduced": 17145,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rime Slam",
+    "overheal": 1887,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 28853,
+      "totalReduced": 28816,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 17579,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 8883,
+      "totalReduced": 8846,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 2391,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 28853,
+    "totalReduced": 28816,
+    "type": 16,
+    "uses": 11
+   },
+   {
+    "abilityIcon": "spell_frost_iceshard.jpg",
+    "actor": 59,
+    "actorIcon": "custom-icon-spell_frost_iceclaw.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305105,
+    "hitCount": 11,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 9,
+      "max": 1741,
+      "min": 1391,
+      "total": 13922,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 1935,
+      "min": 1843,
+      "total": 3778,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Stalagmite Upheaval",
+    "overheal": 1219,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 17700,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 5519,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 4704,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3014,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 2956,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1507,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 17700,
+    "type": 16,
+    "uses": 11
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 338,
+      "min": 338,
+      "total": 338,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 38,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 338,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 338,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 338,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_ammo_snowball.jpg",
+    "actor": 59,
+    "actorIcon": "custom-icon-spell_frost_iceclaw.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1302846,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 3535,
+      "min": 3535,
+      "total": 17675,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Snowlder Toss",
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 17675,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 7070,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3535,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 3535,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3535,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 17675,
+    "type": 16,
+    "uses": 12
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 618,
+      "min": 618,
+      "total": 618,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 618,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 618,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 618,
+    "type": 32,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_deathknight_pillaroffrost.jpg",
+    "actor": 59,
+    "actorIcon": "custom-icon-spell_frost_iceclaw.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1304936,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 2358,
+      "min": 2358,
+      "total": 2358,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Furious Smash",
+    "overheal": 619,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 2358,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 2358,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2358,
+    "type": 16,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "spell_frost_icestorm.jpg",
+    "actor": 59,
+    "actorIcon": "custom-icon-spell_frost_iceclaw.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1311628,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 48,
+      "max": 620,
+      "min": 408,
+      "total": 24878,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 43,
+      "count": 28,
+      "max": 689,
+      "min": 483,
+      "total": 17048,
+      "totalReduced": 17005,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Blizzard",
+    "overheal": 3316,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 41926,
+      "totalReduced": 41883,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 5055,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 4883,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 4557,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 4439,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 4205,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 76,
+    "tickMissCount": 0,
+    "total": 41926,
+    "totalReduced": 41883,
+    "type": 16,
+    "uptime": 19950
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 139835
+ }
+}

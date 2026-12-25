@@ -1,0 +1,743 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_elemental_primal_water.jpg",
+    "actor": 77,
+    "actorIcon": "custom-icon-inv_elemental_primal_water.jpg",
+    "actorName": "Water Totem",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1301177,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 10,
+      "max": 566,
+      "min": 426,
+      "total": 5112,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Crushing Waters",
+    "overheal": 89,
+    "sources": [
+     {
+      "name": "Water Totem",
+      "total": 5112,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Combat",
+      "name": "Kenpachi Zaaraki",
+      "total": 1545,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 1545,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 1030,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 566,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 426,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 10,
+    "tickMissCount": 0,
+    "total": 5112,
+    "type": 16,
+    "uptime": 18207
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 8,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 265,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1529,
+      "count": 167,
+      "max": 1128,
+      "min": 69,
+      "total": 55056,
+      "totalReduced": 53527,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 35,
+      "count": 8,
+      "max": 513,
+      "min": 173,
+      "total": 2456,
+      "totalReduced": 2421,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 471,
+      "count": 71,
+      "max": 72,
+      "min": 10,
+      "total": 2407,
+      "totalReduced": 1936,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 19,
+      "max": 1489,
+      "min": 943,
+      "total": 23347,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 137,
+    "missdetails": [
+     {
+      "count": 32,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 66,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 39,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 144910,
+    "sources": [
+     {
+      "name": "Elder Tangleclaw",
+      "total": 63884,
+      "totalReduced": 62873,
+      "type": "Boss"
+     },
+     {
+      "name": "Raging Rumbler",
+      "total": 19382,
+      "totalReduced": 18358,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 75,
+      "actorIcon": "custom-icon-spell_nature_chainlightning.jpg",
+      "actorName": "Elder Tangleclaw",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 68,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 1011,
+        "count": 49,
+        "max": 1128,
+        "min": 632,
+        "total": 40537,
+        "totalReduced": 39526,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 19,
+        "max": 1489,
+        "min": 943,
+        "total": 23347,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 53,
+      "missdetails": [
+       {
+        "count": 14,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 39,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 100839,
+      "sources": [
+       {
+        "name": "Elder Tangleclaw",
+        "total": 63884,
+        "totalReduced": 62873,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 63884,
+        "totalReduced": 62873,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 63884,
+      "totalReduced": 62873,
+      "type": 1,
+      "uses": 121
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 80,
+      "actorIcon": "NPC",
+      "actorName": "Raging Rumbler",
+      "actorType": "NPC",
+      "critHitCount": 8,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 197,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 518,
+        "count": 118,
+        "max": 276,
+        "min": 69,
+        "total": 14519,
+        "totalReduced": 14001,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 35,
+        "count": 8,
+        "max": 513,
+        "min": 173,
+        "total": 2456,
+        "totalReduced": 2421,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 471,
+        "count": 71,
+        "max": 72,
+        "min": 10,
+        "total": 2407,
+        "totalReduced": 1936,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 84,
+      "missdetails": [
+       {
+        "count": 18,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 27,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 39,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 44071,
+      "sources": [
+       {
+        "name": "Raging Rumbler",
+        "total": 19382,
+        "totalReduced": 18358,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Protection",
+        "name": "Arthas Lichtschwur",
+        "total": 12407,
+        "totalReduced": 11383,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 1798,
+        "type": "Druid"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 1682,
+        "type": "Druid"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 1246,
+        "type": "Priest"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Hailey Lujan",
+        "total": 627,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 19382,
+      "totalReduced": 18358,
+      "type": 1,
+      "uses": 281
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 65566,
+      "totalReduced": 64555,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 12407,
+      "totalReduced": 11383,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 1798,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1246,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 627,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 83266,
+    "totalReduced": 81231,
+    "type": 1,
+    "uses": 402
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 425,
+      "min": 425,
+      "total": 425,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 182,
+    "sources": [
+     {
+      "icon": "Rogue-Combat",
+      "name": "Kenpachi Zaaraki",
+      "total": 425,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Combat",
+      "name": "Kenpachi Zaaraki",
+      "total": 425,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 425,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 26,
+    "actorIcon": "Shaman",
+    "actorName": "Snille Blixt",
+    "actorType": "Shaman",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 844,
+      "min": 746,
+      "total": 1590,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1590,
+      "type": "Shaman"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 1590,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1590,
+    "type": 32,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "actor": 17,
+    "actorIcon": "Hunter",
+    "actorName": "Hailey Lujan",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 27869,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 694,
+      "min": 694,
+      "total": 694,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dark Rune",
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 694,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 694,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 694,
+    "type": 32,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_nature_chainlightning.jpg",
+    "actor": 75,
+    "actorIcon": "custom-icon-spell_nature_chainlightning.jpg",
+    "actorName": "Elder Tangleclaw",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1302131,
+    "hitCount": 33,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 2022,
+      "count": 20,
+      "max": 1774,
+      "min": 1275,
+      "total": 32619,
+      "totalReduced": 30597,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 13,
+      "max": 2197,
+      "min": 1888,
+      "total": 25781,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Chain Lightning",
+    "overheal": 5981,
+    "sources": [
+     {
+      "name": "Elder Tangleclaw",
+      "total": 58400,
+      "totalReduced": 56378,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 9527,
+      "totalReduced": 7505,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 9148,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 7108,
+      "type": "Druid"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 6697,
+      "type": "Mage"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 6456,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 58400,
+    "totalReduced": 56378,
+    "type": 8,
+    "uses": 15
+   },
+   {
+    "abilityIcon": "spell_shaman_improvedfirenova.jpg",
+    "actor": 76,
+    "actorIcon": "custom-icon-spell_shaman_improvedfirenova.jpg",
+    "actorName": "Fire Totem",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1298920,
+    "hitCount": 58,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 91,
+      "count": 55,
+      "max": 654,
+      "min": 292,
+      "total": 23937,
+      "totalReduced": 23846,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 363,
+      "count": 3,
+      "max": 626,
+      "min": 363,
+      "total": 1496,
+      "totalReduced": 1133,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Flame Nova",
+    "overheal": 8462,
+    "sources": [
+     {
+      "name": "Fire Totem",
+      "total": 25433,
+      "totalReduced": 24979,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 3106,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 2916,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 2732,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Rogue-Combat",
+      "name": "Kenpachi Zaaraki",
+      "total": 2598,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 2553,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 25433,
+    "totalReduced": 24979,
+    "type": 4
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 203611
+ }
+}

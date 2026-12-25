@@ -1,0 +1,178 @@
+{
+ "abilities": {
+  "Collapsing Star": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 3.91,
+   "ids": [
+    1271414
+   ],
+   "non_tank_dmg_per_min": 2008.6,
+   "non_tank_dmg_per_pull": 2645.2,
+   "non_tank_players_hit_pct": 21.6,
+   "pulls_seen": 5,
+   "school": 64,
+   "tank_dmg_per_min": 57.1,
+   "tank_share_pct": 3.0
+  },
+  "Lunar Cascade": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 23.11,
+   "ids": [
+    1294848
+   ],
+   "non_tank_dmg_per_min": 32842.6,
+   "non_tank_dmg_per_pull": 46331.8,
+   "non_tank_players_hit_pct": 72.3,
+   "pulls_seen": 5,
+   "school": 64,
+   "tank_dmg_per_min": 1648.3,
+   "tank_share_pct": 4.9
+  },
+  "Lunar Expulsion": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 6.05,
+   "ids": [
+    1270830
+   ],
+   "non_tank_dmg_per_min": 13740.2,
+   "non_tank_dmg_per_pull": 16625.7,
+   "non_tank_players_hit_pct": 21.9,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 2938.4,
+   "tank_share_pct": 19.3
+  },
+  "Lunar Fire": {
+   "classification": "tank_only",
+   "hits_per_min": 1.11,
+   "ids": [
+    1270650
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 2397.1,
+   "tank_share_pct": 100.0
+  },
+  "Lunar Mark": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 22.94,
+   "ids": [
+    1271351
+   ],
+   "non_tank_dmg_per_min": 16306.4,
+   "non_tank_dmg_per_pull": 22285.7,
+   "non_tank_players_hit_pct": 40.2,
+   "pulls_seen": 6,
+   "school": 64,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Lunar Venting": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.11,
+   "ids": [
+    1271100
+   ],
+   "non_tank_dmg_per_min": 1238.8,
+   "non_tank_dmg_per_pull": 1866.5,
+   "non_tank_players_hit_pct": 8.3,
+   "pulls_seen": 1,
+   "school": 64,
+   "tank_dmg_per_min": 129.6,
+   "tank_share_pct": 9.5
+  },
+  "Starfall": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.37,
+   "ids": [
+    1294728
+   ],
+   "non_tank_dmg_per_min": 5118.6,
+   "non_tank_dmg_per_pull": 6140.3,
+   "non_tank_players_hit_pct": 12.4,
+   "pulls_seen": 4,
+   "school": 64,
+   "tank_dmg_per_min": 286.1,
+   "tank_share_pct": 5.1
+  },
+  "Umbral Collapse": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.33,
+   "ids": [
+    1294914
+   ],
+   "non_tank_dmg_per_min": 226.2,
+   "non_tank_dmg_per_pull": 340.7,
+   "non_tank_players_hit_pct": 2.7,
+   "pulls_seen": 2,
+   "school": 32,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Umbral Mark": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 1.23,
+   "ids": [
+    1271352
+   ],
+   "non_tank_dmg_per_min": 1085.0,
+   "non_tank_dmg_per_pull": 1615.0,
+   "non_tank_players_hit_pct": 6.3,
+   "pulls_seen": 3,
+   "school": 32,
+   "tank_dmg_per_min": 379.8,
+   "tank_share_pct": 25.9
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3341,
+ "encounter_name": "Anara Chillwind",
+ "fetched_at": "2026-12-25T14:09:14+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 73827.4,
+ "median_kill_duration_s": 85.6,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "VBm3WbKgnDwrjX8C",
+   "deaths": 0,
+   "duration_s": 69.2,
+   "fight": 41
+  },
+  {
+   "code": "ZvBKjpCGPyMdJXAz",
+   "deaths": 0,
+   "duration_s": 74.5,
+   "fight": 29
+  },
+  {
+   "code": "bBkPJ6VYtjNqmxcL",
+   "deaths": 0,
+   "duration_s": 84.9,
+   "fight": 32
+  },
+  {
+   "code": "PHkxXwdfADnYV4J3",
+   "deaths": 0,
+   "duration_s": 86.3,
+   "fight": 25
+  },
+  {
+   "code": "Ax9DcHZCB83KPMFz",
+   "deaths": 0,
+   "duration_s": 90.3,
+   "fight": 17
+  },
+  {
+   "code": "zyt8xZkwhJBHVGfL",
+   "deaths": 0,
+   "duration_s": 90.4,
+   "fight": 2
+  }
+ ],
+ "schema_version": 1
+}

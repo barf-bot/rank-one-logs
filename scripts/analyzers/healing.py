@@ -21,7 +21,20 @@ MANA_RECOVERY_KEYWORDS = (
 SELF_SUSTAIN_EXCLUDE_HEALERS = True
 
 
-def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
+DISPEL_SCHOOLS = {
+    "Priest": "Mag/Dis",
+    "Paladin": "Mag/Poi/Dis",
+    "Druid": "Cur/Poi",
+    "Shaman": "Poi/Dis",
+    "Mage": "Cur",
+}
+
+
+def analyze(
+    bundle: dict[str, Any],
+    early_death_n: int = 3,
+    pos_res: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     players_by_id = bundle["players_by_id"]
     players_by_name = bundle["players_by_name"]
     total_boss_ms = max(1, bundle["total_boss_ms"])
@@ -41,6 +54,8 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
     hr_all = {e["id"]: e for e in bundle["tables"].get("healing_received") or [] if "id" in e}
     hr_best = {e["id"]: e for e in bundle["best_pull"].get("healing_received") or [] if "id" in e}
     pcasts = bundle["tables"].get("player_casts") or {}
+    enc_casts_map = {e["id"]: int(e.get("total") or 0) for e in (bundle["tables"].get("casts") or []) if "id" in e}
+    is_enc_scoped = bool(bundle.get("is_encounter_scoped"))
     pheal = bundle["tables"].get("player_healing") or {}
 
     tank_names = {p["name"] for p in bundle["players"] if p["is_tank"]}
@@ -120,6 +135,9 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                         triage_heals[sname] += amt
                         triage_attempts[sname] += 1
 
+    healer_mana_map = {h["id"]: h for h in ((pos_res or {}).get("healer_mana") or [])}
+    shred_map = {t["id"]: t for t in ((pos_res or {}).get("tank_armor_shred") or [])}
+
     # Build detailed healer rows (true healers + significant hybrid healers >= 150k)
     healer_rows = []
     self_sustain_rows = []
@@ -136,10 +154,14 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
         best_oh = int(hb.get("overheal") or 0)
         best_oh_pct = (best_oh / (best_tot + best_oh) * 100.0) if (best_tot + best_oh) > 0 else 0.0
 
-        # CPM and mana recovery casts from player_casts
+        # CPM and mana recovery casts (use encounter casts.json when encounter-scoped!)
         pc = pcasts.get(str(pid)) or []
-        total_casts = sum(int(x.get("total") or 0) for x in pc)
-        cpm = round(total_casts / total_boss_min, 1) if (pc and total_boss_min > 0) else None
+        if is_enc_scoped:
+            total_casts = enc_casts_map.get(pid, 0)
+            cpm = round(total_casts / total_boss_min, 1) if (total_casts and total_boss_min > 0) else None
+        else:
+            total_casts = sum(int(x.get("total") or 0) for x in pc)
+            cpm = round(total_casts / total_boss_min, 1) if (pc and total_boss_min > 0) else None
         mana_cd_counts: collections.Counter = collections.Counter()
         for x in pc:
             nm = x.get("name") or ""
@@ -187,6 +209,9 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
                     "active_pct": round(min(100.0, (ha.get("activeTime") or 0) / total_boss_ms * 100.0), 1),
                     "cpm": cpm,
                     "dispels": dispels_by_pid[pid],
+                    "dispel_schools": DISPEL_SCHOOLS.get(p.get("class") or "", "-"),
+                    "mana_min_pct": (healer_mana_map.get(pid) or {}).get("min_mana_pct"),
+                    "mana_med_pct": (healer_mana_map.get(pid) or {}).get("median_mana_pct"),
                     "tank_share_pct": round(tank_share, 1),
                     "triage_attempts": triage_attempts[pname],
                     "triage_healing": triage_heals[pname],
@@ -256,9 +281,13 @@ def analyze(bundle: dict[str, Any], early_death_n: int = 3) -> dict[str, Any]:
             row["melee_crushes"] = st["crushes"]
             row["early_deaths"] = st["early_deaths"]
             if cov_pct is not None and cov_pct < 75.0:
-                row["flags"].append(f"UNDER-HEALED ({cov_pct:.1f}% coverage, {fmt_num(deficit or 0)} deficit)")
+                row["flags"].append(f"UNDER-HEALED ({cov_pct:.1f}% cov, {fmt_num(deficit or 0)} deficit)")
             if st["crits"] > 0:
-                row["flags"].append(f"TAKING MELEE CRITS ({st['crits']}x in death windows — check crit cap!)")
+                row["flags"].append(f"MELEE CRITS ({st['crits']}x in deaths — check crit cap)")
+            sh = shred_map.get(pid)
+            if sh and sh.get("shredded_hits", 0) > 0:
+                row["shredded_hits"] = sh["shredded_hits"]
+                row["flags"].append(f"ARMOR SHRED ({sh['shredded_hits']} melee hits <= {fmt_num(sh['threshold_armor'])} armor)")
             tank_coverage.append(row)
         elif cov_pct is not None and dt >= 120_000 and cov_pct < 70.0:
             row["flags"].append(f"low heal coverage ({cov_pct:.1f}%)")

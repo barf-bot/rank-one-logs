@@ -1,0 +1,5377 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1300821,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lucent Beam",
+       "total": 5595,
+       "totalReduced": 4404,
+       "type": 64
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 3163,
+       "type": 64
+      },
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 2369,
+       "type": 64
+      },
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 1293,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 519,
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 6888,
+       "totalReduced": 5697,
+       "type": "NPC"
+      },
+      {
+       "name": "Huntress Sylandris",
+       "total": 5532,
+       "type": "NPC"
+      }
+     ],
+     "total": 12420,
+     "totalReduced": 11229
+    },
+    "deathWindow": 25913,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1300821,
+       "name": "Lucent Beam",
+       "type": 64
+      },
+      "amount": 514,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 416,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 4269312,
+      "type": "damage",
+      "unmitigatedAmount": 930
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2369,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 65,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 4269287,
+      "type": "damage",
+      "unmitigatedAmount": 2369
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "guid": 1306794,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 3163,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 65,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 4268289,
+      "type": "damage",
+      "unmitigatedAmount": 3163
+     }
+    ],
+    "fight": 19,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1788,
+       "type": 2
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1252,
+       "type": 2
+      },
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1191,
+       "totalReduced": 0,
+       "type": 2
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 915,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1300821,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lucent Beam",
+       "total": 3870,
+       "totalReduced": 2679,
+       "type": 64
+      },
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 1276,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 3040,
+       "type": "Priest"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 1191,
+       "totalReduced": 0,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 915,
+       "type": "Druid"
+      }
+     ],
+     "total": 5146,
+     "totalReduced": 3955
+    },
+    "icon": "Druid-Feral",
+    "id": 21,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1300821,
+     "name": "Lucent Beam",
+     "type": 64
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 416,
+    "timestamp": 4269349,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 8808,
+       "totalReduced": 7617,
+       "type": 64
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 2847,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1295,
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 11655,
+       "totalReduced": 10464,
+       "type": "NPC"
+      }
+     ],
+     "total": 11655,
+     "totalReduced": 10464
+    },
+    "deathWindow": 4000,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 1778,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 242,
+      "overkill": 402,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 4297791,
+      "type": "damage",
+      "unmitigatedAmount": 2422
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "absorbed": 1191,
+      "amount": 1038,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 248,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 4296782,
+      "type": "damage",
+      "unmitigatedAmount": 2477
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2192,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 244,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 4295794,
+      "type": "damage",
+      "unmitigatedAmount": 2436
+     }
+    ],
+    "fight": 19,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1191,
+       "totalReduced": 0,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 756,
+       "type": 8
+      },
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 430,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 1999,
+       "totalReduced": 808,
+       "type": 64
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 378,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 1191,
+       "totalReduced": 0,
+       "type": "Priest"
+      },
+      {
+       "name": "Nylaki Moonlight",
+       "total": 756,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 430,
+       "type": "Priest"
+      }
+     ],
+     "total": 2377,
+     "totalReduced": 1186
+    },
+    "icon": "Warrior-Protection",
+    "id": 15,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Arnok Uruk",
+    "overkill": 402,
+    "timestamp": 4297808,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 4902,
+       "type": 64
+      },
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 999,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 824,
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 5901,
+       "type": "NPC"
+      }
+     ],
+     "total": 5901
+    },
+    "deathWindow": 18385,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2288,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 146,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "timestamp": 4303800,
+      "type": "damage",
+      "unmitigatedAmount": 2434
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2468,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "timestamp": 4302789,
+      "type": "damage",
+      "unmitigatedAmount": 2468
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_upgrademoonglaive.jpg",
+       "guid": 1288471,
+       "name": "Glaive",
+       "type": 1
+      },
+      "amount": 490,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 405,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "timestamp": 4286665,
+      "type": "damage",
+      "unmitigatedAmount": 895
+     }
+    ],
+    "fight": 19,
+    "guid": 2165871,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Shaman-Elemental",
+    "id": 8,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Ziz Questionable",
+    "overkill": 146,
+    "timestamp": 4303809,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 35249,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 7758,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 35249,
+       "type": "NPC"
+      }
+     ],
+     "total": 35249
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 3611,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 7758,
+      "overkill": 31638,
+      "sourceID": 72,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "timestamp": 4306265,
+      "type": "damage",
+      "unmitigatedAmount": 43007
+     }
+    ],
+    "fight": 19,
+    "guid": 1569578,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 14,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Nylaki Moonlight",
+    "overkill": 31638,
+    "timestamp": 4306274,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 35403,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 7748,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 35403,
+       "type": "NPC"
+      }
+     ],
+     "total": 35403
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 4466,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 7748,
+      "overkill": 30937,
+      "sourceID": 72,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "timestamp": 4306973,
+      "type": "damage",
+      "unmitigatedAmount": 43151
+     }
+    ],
+    "fight": 19,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 5,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Bauern Milch",
+    "overkill": 30937,
+    "timestamp": 4306974,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 21970,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 44,
+     "damageAbilities": [],
+     "overheal": 19996,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 21970,
+       "type": "NPC"
+      }
+     ],
+     "total": 21970
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 4193,
+      "blocked": 44,
+      "fight": 19,
+      "hitType": 4,
+      "isAoE": false,
+      "mitigated": 19996,
+      "overkill": 17777,
+      "sourceID": 72,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 4308185,
+      "type": "damage",
+      "unmitigatedAmount": 41966
+     }
+    ],
+    "fight": 19,
+    "guid": 2348326,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Paladin-Holy",
+    "id": 7,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Arthas Lichtschwur",
+    "overkill": 17777,
+    "timestamp": 4308194,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 27215,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 15869,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 27215,
+       "type": "NPC"
+      }
+     ],
+     "total": 27215
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 7164,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 15869,
+      "overkill": 20051,
+      "sourceID": 72,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "timestamp": 4310625,
+      "type": "damage",
+      "unmitigatedAmount": 43084
+     }
+    ],
+    "fight": 19,
+    "guid": 3119133,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Warrior-Fury",
+    "id": 16,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Oldy Jr",
+    "overkill": 20051,
+    "timestamp": 4310641,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 19,
+    "guid": 4355923,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 17,
+    "name": "Zazza Jr",
+    "overkill": 0,
+    "timestamp": 4317822,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 19,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 5,
+    "name": "Bauern Milch",
+    "overkill": 0,
+    "timestamp": 4322013,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7831,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 7581,
+       "type": 1
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 3479,
+       "type": 64
+      },
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 1199,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 622,
+     "damageAbilities": [],
+     "overheal": 23692,
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 13745,
+       "type": "NPC"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 6345,
+       "type": "NPC"
+      }
+     ],
+     "total": 20090
+    },
+    "deathWindow": 41629,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 142,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 417,
+      "overkill": 163,
+      "sourceID": 69,
+      "sourceInstance": 6,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 4335420,
+      "type": "damage",
+      "unmitigatedAmount": 722
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 325,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 450,
+      "sourceID": 69,
+      "sourceInstance": 8,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 4334871,
+      "type": "damage",
+      "unmitigatedAmount": 775
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 331,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 459,
+      "sourceID": 69,
+      "sourceInstance": 7,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 4333225,
+      "type": "damage",
+      "unmitigatedAmount": 790
+     }
+    ],
+    "fight": 19,
+    "guid": 1514170,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 6006,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 2109,
+       "type": 2
+      },
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 1672,
+       "type": 2
+      },
+      {
+       "guid": 19943,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash of Light (Rank 6)",
+       "total": 967,
+       "type": 2
+      },
+      {
+       "guid": 408120,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 1)",
+       "total": 824,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7477,
+       "type": 64
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 2314,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 1672,
+       "type": 1
+      },
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 263,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 5657,
+       "type": "Priest"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 4278,
+       "type": "Priest"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 967,
+       "type": "Paladin"
+      },
+      {
+       "name": "Nylaki Moonlight",
+       "total": 824,
+       "type": "Druid"
+      }
+     ],
+     "total": 11726
+    },
+    "icon": "Warrior-Fury",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Firedust Asheborn",
+    "overkill": 163,
+    "timestamp": 4335453,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4734,
+       "type": 1
+      },
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 3282,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 480,
+     "damageAbilities": [],
+     "overheal": 12163,
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 8016,
+       "type": "NPC"
+      }
+     ],
+     "total": 8016
+    },
+    "deathWindow": 15766,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_upgrademoonglaive.jpg",
+       "guid": 1288471,
+       "name": "Glaive",
+       "type": 1
+      },
+      "amount": 476,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 857,
+      "overkill": 115,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 4336187,
+      "type": "damage",
+      "unmitigatedAmount": 1448
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 2377,
+      "fight": 19,
+      "hitType": 2,
+      "isAoE": false,
+      "mitigated": 535,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 4335262,
+      "type": "damage",
+      "unmitigatedAmount": 2912
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_upgrademoonglaive.jpg",
+       "guid": 1288471,
+       "name": "Glaive",
+       "type": 1
+      },
+      "amount": 577,
+      "blocked": 60,
+      "fight": 19,
+      "hitType": 4,
+      "isAoE": false,
+      "mitigated": 983,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 4334830,
+      "type": "damage",
+      "unmitigatedAmount": 1560
+     }
+    ],
+    "fight": 19,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 4042,
+       "icon": "temp.jpg",
+       "name": "Healing Potion",
+       "total": 953,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 953,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Arnok Uruk",
+       "total": 953,
+       "type": "Warrior"
+      }
+     ],
+     "total": 953
+    },
+    "icon": "Warrior-Protection",
+    "id": 15,
+    "killingBlow": {
+     "abilityIcon": "ability_upgrademoonglaive.jpg",
+     "guid": 1288471,
+     "name": "Glaive",
+     "type": 1
+    },
+    "name": "Arnok Uruk",
+    "overkill": 115,
+    "timestamp": 4336187,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 5365,
+       "type": 64
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 3479,
+       "totalReduced": 3347,
+       "type": 64
+      },
+      {
+       "guid": 1300821,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lucent Beam",
+       "total": 1044,
+       "totalReduced": 0,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 8844,
+       "totalReduced": 8712,
+       "type": "NPC"
+      },
+      {
+       "name": "Huntress Sylandris",
+       "total": 1044,
+       "totalReduced": 0,
+       "type": "NPC"
+      }
+     ],
+     "total": 9888,
+     "totalReduced": 8712
+    },
+    "deathWindow": 5591,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2131,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 569,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 4808455,
+      "type": "damage",
+      "unmitigatedAmount": 2454
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2665,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 4807457,
+      "type": "damage",
+      "unmitigatedAmount": 2423
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "guid": 1306794,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "absorbed": 132,
+      "amount": 3347,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 4806447,
+      "type": "damage",
+      "unmitigatedAmount": 3163
+     }
+    ],
+    "fight": 21,
+    "guid": 1514170,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1176,
+       "totalReduced": 0,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 790,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1300821,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lucent Beam",
+       "total": 1044,
+       "totalReduced": 0,
+       "type": 64
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 922,
+       "totalReduced": 790,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 1966,
+       "totalReduced": 790,
+       "type": "Priest"
+      }
+     ],
+     "total": 1966,
+     "totalReduced": 790
+    },
+    "icon": "Warrior-Fury",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Firedust Asheborn",
+    "overkill": 569,
+    "timestamp": 4808480,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7367,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 7367,
+       "type": "NPC"
+      }
+     ],
+     "total": 7367
+    },
+    "deathWindow": 2014,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 953,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1512,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 4812466,
+      "type": "damage",
+      "unmitigatedAmount": 2465
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2457,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 4811460,
+      "type": "damage",
+      "unmitigatedAmount": 2457
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2445,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 4810452,
+      "type": "damage",
+      "unmitigatedAmount": 2445
+     }
+    ],
+    "fight": 21,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Mage-Arcane",
+    "id": 12,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Mugisan Xii",
+    "overkill": 1512,
+    "timestamp": 4812485,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7220,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 7220,
+       "type": "NPC"
+      }
+     ],
+     "total": 7220
+    },
+    "deathWindow": 2001,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 1444,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 925,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "timestamp": 4818457,
+      "type": "damage",
+      "unmitigatedAmount": 2369
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2470,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "timestamp": 4817456,
+      "type": "damage",
+      "unmitigatedAmount": 2470
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2381,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "timestamp": 4816456,
+      "type": "damage",
+      "unmitigatedAmount": 2381
+     }
+    ],
+    "fight": 21,
+    "guid": 9504266,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Shaman-Enhancement",
+    "id": 9,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Fat Alberto",
+    "overkill": 925,
+    "timestamp": 4818465,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 30685,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 12136,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 30685,
+       "type": "NPC"
+      }
+     ],
+     "total": 30685
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 2154,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 12136,
+      "overkill": 28531,
+      "sourceID": 72,
+      "sourceInstance": 5,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "timestamp": 5051462,
+      "type": "damage",
+      "unmitigatedAmount": 42821
+     }
+    ],
+    "fight": 21,
+    "guid": 3119133,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Warrior-Fury",
+    "id": 16,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Oldy Jr",
+    "overkill": 28531,
+    "timestamp": 5051470,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 14936,
+       "totalReduced": 14313,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 27078,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 14936,
+       "totalReduced": 14313,
+       "type": "NPC"
+      }
+     ],
+     "total": 14936,
+     "totalReduced": 14313
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "absorbed": 623,
+      "amount": 7236,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 27078,
+      "overkill": 7077,
+      "sourceID": 72,
+      "sourceInstance": 5,
+      "sourceIsFriendly": false,
+      "targetID": 19,
+      "targetIsFriendly": true,
+      "timestamp": 5051995,
+      "type": "damage",
+      "unmitigatedAmount": 42014
+     }
+    ],
+    "fight": 21,
+    "guid": 7355389,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Paladin-Protection",
+    "id": 19,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Iron Mîke",
+    "overkill": 7077,
+    "timestamp": 5052031,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 30170,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 11935,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 30170,
+       "type": "NPC"
+      }
+     ],
+     "total": 30170
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 4467,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 11935,
+      "overkill": 25703,
+      "sourceID": 72,
+      "sourceInstance": 5,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "timestamp": 5053407,
+      "type": "damage",
+      "unmitigatedAmount": 42105
+     }
+    ],
+    "fight": 21,
+    "guid": 9504266,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Shaman-Enhancement",
+    "id": 9,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Fat Alberto",
+    "overkill": 25703,
+    "timestamp": 5053441,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 8444,
+       "totalReduced": 7261,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 376,
+     "damageAbilities": [],
+     "overheal": 9691,
+     "sources": [
+      {
+       "name": "Druid of the Talon",
+       "total": 6549,
+       "totalReduced": 5930,
+       "type": "NPC"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 1895,
+       "totalReduced": 1331,
+       "type": "NPC"
+      }
+     ],
+     "total": 8444,
+     "totalReduced": 7261
+    },
+    "deathWindow": 11433,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 289,
+      "blocked": 74,
+      "fight": 21,
+      "hitType": 4,
+      "isAoE": false,
+      "mitigated": 516,
+      "sourceID": 67,
+      "sourceInstance": 6,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5176416,
+      "type": "damage",
+      "unmitigatedAmount": 805
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 170,
+      "blocked": 74,
+      "fight": 21,
+      "hitType": 4,
+      "isAoE": false,
+      "mitigated": 375,
+      "sourceID": 69,
+      "sourceInstance": 32,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5175964,
+      "type": "damage",
+      "unmitigatedAmount": 545
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 341,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 415,
+      "sourceID": 67,
+      "sourceInstance": 4,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5175612,
+      "type": "damage",
+      "unmitigatedAmount": 756
+     }
+    ],
+    "fight": 21,
+    "guid": 1514170,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1183,
+       "totalReduced": 0,
+       "type": 2
+      },
+      {
+       "guid": 19943,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash of Light (Rank 6)",
+       "total": 547,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 1730,
+       "totalReduced": 547,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 1183,
+       "totalReduced": 0,
+       "type": "Priest"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 547,
+       "type": "Paladin"
+      }
+     ],
+     "total": 1730,
+     "totalReduced": 547
+    },
+    "icon": "Warrior-Fury",
+    "id": 6,
+    "name": "Firedust Asheborn",
+    "overkill": 0,
+    "timestamp": 5176450,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4881,
+       "totalReduced": 3859,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 531,
+     "sources": [
+      {
+       "name": "Druid of the Talon",
+       "total": 4381,
+       "totalReduced": 3359,
+       "type": "NPC"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 500,
+       "type": "NPC"
+      }
+     ],
+     "total": 4881,
+     "totalReduced": 3859
+    },
+    "deathWindow": 9914,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "absorbed": 382,
+      "amount": 193,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 72,
+      "overkill": 84,
+      "sourceID": 67,
+      "sourceInstance": 7,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 5182842,
+      "type": "damage",
+      "unmitigatedAmount": 731
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "absorbed": 640,
+      "amount": 0,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 70,
+      "sourceID": 67,
+      "sourceInstance": 8,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 5182480,
+      "type": "damage",
+      "unmitigatedAmount": 710
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 500,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 55,
+      "sourceID": 69,
+      "sourceInstance": 32,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 5178449,
+      "type": "damage",
+      "unmitigatedAmount": 555
+     }
+    ],
+    "fight": 21,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1022,
+       "totalReduced": 0,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 1022,
+       "totalReduced": 0,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1022,
+       "totalReduced": 0,
+       "type": "Priest"
+      }
+     ],
+     "total": 1022,
+     "totalReduced": 0
+    },
+    "icon": "Mage-Arcane",
+    "id": 12,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Mugisan Xii",
+    "overkill": 84,
+    "timestamp": 5182852,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 2993,
+       "type": 8
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 2117,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 965,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1416,
+     "sources": [
+      {
+       "name": "Elder Minderel",
+       "total": 5110,
+       "type": "Boss"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 965,
+       "type": "NPC"
+      }
+     ],
+     "total": 6075
+    },
+    "deathWindow": 7279,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 590,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 252,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5196066,
+      "type": "damage",
+      "unmitigatedAmount": 842
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 315,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 328,
+      "sourceID": 69,
+      "sourceInstance": 11,
+      "sourceIsFriendly": false,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "timestamp": 5193579,
+      "type": "damage",
+      "unmitigatedAmount": 643
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 1275,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 13,
+      "targetIsFriendly": true,
+      "timestamp": 5193051,
+      "type": "damage",
+      "unmitigatedAmount": 1275
+     }
+    ],
+    "fight": 21,
+    "guid": 12840985,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Balance",
+    "id": 13,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_starfall.jpg",
+     "guid": 1331079,
+     "name": "Moonfire",
+     "type": 64
+    },
+    "name": "Barf Yznarf",
+    "overkill": 252,
+    "timestamp": 5196080,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 3800,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 1516,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 778,
+     "sources": [
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 2181,
+       "type": "NPC"
+      },
+      {
+       "name": "Druid of the Talon",
+       "total": 1619,
+       "type": "NPC"
+      },
+      {
+       "name": "Elder Minderel",
+       "total": 1516,
+       "type": "Boss"
+      }
+     ],
+     "total": 5316
+    },
+    "deathWindow": 5100,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 904,
+      "fight": 21,
+      "hitType": 2,
+      "isAoE": false,
+      "overkill": 115,
+      "sourceID": 69,
+      "sourceInstance": 35,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "timestamp": 5226632,
+      "type": "damage",
+      "unmitigatedAmount": 621
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 829,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 182,
+      "sourceID": 67,
+      "sourceInstance": 10,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "timestamp": 5226615,
+      "type": "damage",
+      "unmitigatedAmount": 1011
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 580,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 126,
+      "sourceID": 69,
+      "sourceInstance": 35,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "timestamp": 5224627,
+      "type": "damage",
+      "unmitigatedAmount": 706
+     }
+    ],
+    "fight": 21,
+    "guid": 1569578,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 14,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Nylaki Moonlight",
+    "overkill": 115,
+    "timestamp": 5226657,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 3754,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 3548,
+       "type": 1
+      },
+      {
+       "guid": 1289941,
+       "icon": "ability_druid_cyclone.jpg",
+       "name": "Cyclonic Winds",
+       "total": 31,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2250,
+     "sources": [
+      {
+       "name": "Elder Minderel",
+       "total": 3785,
+       "type": "Boss"
+      },
+      {
+       "name": "Druid of the Talon",
+       "total": 3548,
+       "type": "NPC"
+      }
+     ],
+     "total": 7333
+    },
+    "deathWindow": 19103,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 720,
+      "fight": 21,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 84,
+      "overkill": 38,
+      "resisted": 84,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5227550,
+      "type": "damage",
+      "unmitigatedAmount": 842
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 842,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5224535,
+      "type": "damage",
+      "unmitigatedAmount": 842
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 842,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5221532,
+      "type": "damage",
+      "unmitigatedAmount": 842
+     }
+    ],
+    "fight": 21,
+    "guid": 16662344,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1269,
+       "type": 2
+      },
+      {
+       "guid": 6064,
+       "icon": "spell_holy_heal02.jpg",
+       "name": "Heal (Rank 4)",
+       "total": 1104,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 1312,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 1061,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1269,
+       "type": "Priest"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 1104,
+       "type": "Priest"
+      }
+     ],
+     "total": 2373
+    },
+    "icon": "Hunter-Marksmanship",
+    "id": 18,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_starfall.jpg",
+     "guid": 1331079,
+     "name": "Moonfire",
+     "type": 64
+    },
+    "name": "Shem Pate",
+    "overkill": 38,
+    "timestamp": 5227565,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6656,
+       "totalReduced": 5988,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 5652,
+     "sources": [
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 6656,
+       "totalReduced": 5988,
+       "type": "NPC"
+      }
+     ],
+     "total": 6656,
+     "totalReduced": 5988
+    },
+    "deathWindow": 18066,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 130,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 303,
+      "overkill": 233,
+      "sourceID": 69,
+      "sourceInstance": 34,
+      "sourceIsFriendly": false,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "timestamp": 5227632,
+      "type": "damage",
+      "unmitigatedAmount": 666
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 364,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 309,
+      "sourceID": 69,
+      "sourceInstance": 33,
+      "sourceIsFriendly": false,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "timestamp": 5227606,
+      "type": "damage",
+      "unmitigatedAmount": 673
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 279,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 235,
+      "sourceID": 69,
+      "sourceInstance": 12,
+      "sourceIsFriendly": false,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "timestamp": 5225747,
+      "type": "damage",
+      "unmitigatedAmount": 514
+     }
+    ],
+    "fight": 21,
+    "guid": 2165871,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 668,
+       "totalReduced": 0,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 668,
+       "totalReduced": 0,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 668,
+       "totalReduced": 0,
+       "type": "Priest"
+      }
+     ],
+     "total": 668,
+     "totalReduced": 0
+    },
+    "icon": "Shaman-Elemental",
+    "id": 8,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Ziz Questionable",
+    "overkill": 233,
+    "timestamp": 5227657,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 8592,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4710,
+       "type": 1
+      },
+      {
+       "guid": 1289941,
+       "icon": "ability_druid_cyclone.jpg",
+       "name": "Cyclonic Winds",
+       "total": 59,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 3160,
+     "sources": [
+      {
+       "name": "Elder Minderel",
+       "total": 8651,
+       "type": "Boss"
+      },
+      {
+       "name": "Druid of the Claw",
+       "total": 4710,
+       "type": "NPC"
+      }
+     ],
+     "total": 13361
+    },
+    "deathWindow": 69653,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 4681,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 2405,
+      "overkill": 29,
+      "sourceID": 72,
+      "sourceInstance": 8,
+      "sourceIsFriendly": false,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "timestamp": 5233713,
+      "type": "damage",
+      "unmitigatedAmount": 7115
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cyclone.jpg",
+       "guid": 1289941,
+       "name": "Cyclonic Winds",
+       "type": 8
+      },
+      "amount": 30,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "timestamp": 5209089,
+      "type": "damage",
+      "unmitigatedAmount": 30
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 758,
+      "fight": 21,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 84,
+      "resisted": 84,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5205046,
+      "type": "damage",
+      "unmitigatedAmount": 842
+     }
+    ],
+    "fight": 21,
+    "guid": 731833,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 3027,
+       "type": 2
+      },
+      {
+       "guid": 10329,
+       "icon": "spell_holy_holybolt.jpg",
+       "name": "Holy Light (Rank 8)",
+       "total": 1776,
+       "type": 2
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 1403,
+       "type": 2
+      },
+      {
+       "guid": 20007,
+       "icon": "spell_holy_blessingofstrength.jpg",
+       "name": "Holy Strength",
+       "total": 503,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 6679,
+       "type": 64
+      },
+      {
+       "guid": 1289941,
+       "icon": "ability_druid_cyclone.jpg",
+       "name": "Cyclonic Winds",
+       "total": 30,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 2237,
+       "type": "Priest"
+      },
+      {
+       "name": "Kenpachi Zaaraki",
+       "total": 1906,
+       "type": "Rogue"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 1776,
+       "type": "Paladin"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 790,
+       "type": "Priest"
+      }
+     ],
+     "total": 6709
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 3,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Kenpachi Zaaraki",
+    "overkill": 29,
+    "timestamp": 5233730,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6833,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 5531,
+     "sources": [
+      {
+       "name": "Druid of the Talon",
+       "total": 4157,
+       "type": "NPC"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 2676,
+       "type": "NPC"
+      }
+     ],
+     "total": 6833
+    },
+    "deathWindow": 7999,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 507,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 408,
+      "sourceID": 67,
+      "sourceInstance": 11,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 5244362,
+      "type": "damage",
+      "unmitigatedAmount": 915
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 478,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 449,
+      "overkill": 80,
+      "sourceID": 67,
+      "sourceInstance": 12,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 5244362,
+      "type": "damage",
+      "unmitigatedAmount": 1007
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 534,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 431,
+      "sourceID": 67,
+      "sourceInstance": 12,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 5242361,
+      "type": "damage",
+      "unmitigatedAmount": 965
+     }
+    ],
+    "fight": 21,
+    "guid": 11588795,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Paladin-Retribution",
+    "id": 2,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Nyuki One",
+    "overkill": 80,
+    "timestamp": 5244395,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 5355,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 4026,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1769,
+     "sources": [
+      {
+       "name": "Druid of the Talon",
+       "total": 4827,
+       "type": "NPC"
+      },
+      {
+       "name": "Elder Minderel",
+       "total": 4026,
+       "type": "Boss"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 528,
+       "type": "NPC"
+      }
+     ],
+     "total": 9381
+    },
+    "deathWindow": 91805,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 131,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 159,
+      "overkill": 686,
+      "sourceID": 67,
+      "sourceInstance": 11,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "timestamp": 5231086,
+      "type": "damage",
+      "unmitigatedAmount": 976
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 528,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 103,
+      "sourceID": 69,
+      "sourceInstance": 35,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "timestamp": 5230694,
+      "type": "damage",
+      "unmitigatedAmount": 631
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 673,
+      "fight": 21,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 169,
+      "resisted": 168,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 17,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5230536,
+      "type": "damage",
+      "unmitigatedAmount": 842
+     }
+    ],
+    "fight": 21,
+    "guid": 4355923,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2081,
+       "type": 8
+      },
+      {
+       "guid": 1328570,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Holy Binding",
+       "total": 1228,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 564,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 2173,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 1700,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Nylaki Moonlight",
+       "total": 2645,
+       "type": "Druid"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 1228,
+       "type": "Priest"
+      }
+     ],
+     "total": 3873
+    },
+    "icon": "Priest-Holy",
+    "id": 17,
+    "name": "Zazza Jr",
+    "overkill": 686,
+    "timestamp": 5246146,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 29803,
+       "totalReduced": 27316,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 3971,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 7389,
+     "sources": [
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 16195,
+       "totalReduced": 14443,
+       "type": "NPC"
+      },
+      {
+       "name": "Druid of the Talon",
+       "total": 13608,
+       "totalReduced": 12873,
+       "type": "NPC"
+      },
+      {
+       "name": "Elder Minderel",
+       "total": 3971,
+       "type": "Boss"
+      }
+     ],
+     "total": 33774,
+     "totalReduced": 31287
+    },
+    "deathWindow": 44945,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 128,
+      "fight": 21,
+      "hitType": 2,
+      "isAoE": false,
+      "overkill": 958,
+      "sourceID": 69,
+      "sourceInstance": 36,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "timestamp": 5248505,
+      "type": "damage",
+      "unmitigatedAmount": 662
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 795,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 173,
+      "sourceID": 67,
+      "sourceInstance": 10,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "timestamp": 5248471,
+      "type": "damage",
+      "unmitigatedAmount": 968
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 765,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 168,
+      "sourceID": 67,
+      "sourceInstance": 12,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "timestamp": 5248371,
+      "type": "damage",
+      "unmitigatedAmount": 933
+     }
+    ],
+    "fight": 21,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 5994,
+       "type": 2
+      },
+      {
+       "guid": 1328570,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Holy Binding",
+       "total": 4052,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 3336,
+       "type": 2
+      },
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 2808,
+       "type": 2
+      },
+      {
+       "guid": 18562,
+       "icon": "inv_relics_idolofrejuvenation.jpg",
+       "name": "Swiftmend",
+       "total": 1892,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 23951,
+       "totalReduced": 21464,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 3263,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 16142,
+       "totalReduced": 14642,
+       "type": "Priest"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 5441,
+       "totalReduced": 4454,
+       "type": "Priest"
+      },
+      {
+       "name": "Nylaki Moonlight",
+       "total": 4629,
+       "type": "Druid"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 1002,
+       "type": "Paladin"
+      }
+     ],
+     "total": 27214,
+     "totalReduced": 24727
+    },
+    "icon": "Priest-Holy",
+    "id": 5,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Bauern Milch",
+    "overkill": 958,
+    "timestamp": 5248513,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 7447,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 1987,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 7881,
+     "sources": [
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 4477,
+       "type": "NPC"
+      },
+      {
+       "name": "Druid of the Talon",
+       "total": 2970,
+       "type": "NPC"
+      },
+      {
+       "name": "Elder Minderel",
+       "total": 1987,
+       "type": "Boss"
+      }
+     ],
+     "total": 9434
+    },
+    "deathWindow": 11647,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 162,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 368,
+      "overkill": 259,
+      "sourceID": 67,
+      "sourceInstance": 11,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 5260152,
+      "type": "damage",
+      "unmitigatedAmount": 789
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 299,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 266,
+      "sourceID": 69,
+      "sourceInstance": 11,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 5260151,
+      "type": "damage",
+      "unmitigatedAmount": 565
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 502,
+      "fight": 21,
+      "hitType": 2,
+      "isAoE": false,
+      "mitigated": 43,
+      "sourceID": 69,
+      "sourceInstance": 32,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 5259726,
+      "type": "damage",
+      "unmitigatedAmount": 545
+     }
+    ],
+    "fight": 21,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 61,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 61,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Erzdruide Ranni",
+       "total": 61,
+       "type": "Druid"
+      }
+     ],
+     "total": 61
+    },
+    "icon": "Druid-Feral",
+    "id": 21,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 259,
+    "timestamp": 5260162,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 11200,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 7374,
+       "type": 64
+      },
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 4965,
+       "type": 8
+      },
+      {
+       "guid": 11684,
+       "icon": "spell_fire_incinerate.jpg",
+       "name": "Hellfire (Rank 3)",
+       "total": 221,
+       "type": 4
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 4664,
+     "sources": [
+      {
+       "name": "Elder Minderel",
+       "total": 12339,
+       "type": "Boss"
+      },
+      {
+       "name": "Druid of the Talon",
+       "total": 9568,
+       "type": "NPC"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 1632,
+       "type": "NPC"
+      },
+      {
+       "name": "Diggo Joysauce",
+       "total": 221,
+       "type": "Warlock"
+      }
+     ],
+     "total": 23760
+    },
+    "deathWindow": 94553,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_nullifypoison.jpg",
+       "guid": 1288559,
+       "name": "Bloom",
+       "type": 8
+      },
+      "amount": 529,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 169,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5262165,
+      "type": "damage",
+      "unmitigatedAmount": 698
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 419,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 145,
+      "sourceID": 69,
+      "sourceInstance": 38,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 5261974,
+      "type": "damage",
+      "unmitigatedAmount": 564
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 421,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 146,
+      "sourceID": 69,
+      "sourceInstance": 37,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 5261973,
+      "type": "damage",
+      "unmitigatedAmount": 567
+     }
+    ],
+    "fight": 21,
+    "guid": 8998297,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 5275,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 4636,
+       "type": 2
+      },
+      {
+       "guid": 18881,
+       "icon": "spell_shadow_requiem.jpg",
+       "name": "Siphon Life (Rank 4)",
+       "total": 2788,
+       "type": 32
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 2555,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1893,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 8672,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 5339,
+       "type": 64
+      },
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 3104,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 8357,
+       "type": "Priest"
+      },
+      {
+       "name": "Diggo Joysauce",
+       "total": 5387,
+       "type": "Warlock"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 4109,
+       "type": "Priest"
+      },
+      {
+       "name": "Nylaki Moonlight",
+       "total": 2457,
+       "type": "Druid"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 1135,
+       "type": "Paladin"
+      }
+     ],
+     "total": 21445
+    },
+    "icon": "Warlock-Affliction",
+    "id": 1,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_nullifypoison.jpg",
+     "guid": 1288559,
+     "name": "Bloom",
+     "type": 8
+    },
+    "name": "Diggo Joysauce",
+    "overkill": 169,
+    "timestamp": 5262192,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 36079,
+       "type": 1
+      },
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 7943,
+       "type": 8
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 7262,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 70829,
+     "sources": [
+      {
+       "name": "Elder Minderel",
+       "total": 25555,
+       "type": "Boss"
+      },
+      {
+       "name": "Druid of the Talon",
+       "total": 21777,
+       "type": "NPC"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 3952,
+       "type": "NPC"
+      }
+     ],
+     "total": 51284
+    },
+    "deathWindow": 93620,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_nullifypoison.jpg",
+       "guid": 1288559,
+       "name": "Bloom",
+       "type": 8
+      },
+      "amount": 103,
+      "fight": 21,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 137,
+      "overkill": 445,
+      "resisted": 137,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "tick": true,
+      "timestamp": 5263166,
+      "type": "damage",
+      "unmitigatedAmount": 685
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 247,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 493,
+      "sourceID": 67,
+      "sourceInstance": 22,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "timestamp": 5263098,
+      "type": "damage",
+      "unmitigatedAmount": 740
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1256,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 2469,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "timestamp": 5262740,
+      "type": "damage",
+      "unmitigatedAmount": 3725
+     }
+    ],
+    "fight": 21,
+    "guid": 1445977,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 11048,
+       "type": 2
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 5371,
+       "type": 2
+      },
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 4975,
+       "type": 2
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 4522,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 3773,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 30922,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 4640,
+       "type": 64
+      },
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 3359,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 14004,
+       "type": "Priest"
+      },
+      {
+       "name": "Nylaki Moonlight",
+       "total": 11533,
+       "type": "Druid"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 9428,
+       "type": "Priest"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 2887,
+       "type": "Paladin"
+      },
+      {
+       "name": "Green Ka",
+       "total": 1069,
+       "type": "Druid"
+      }
+     ],
+     "total": 38921
+    },
+    "icon": "Druid-Guardian",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_nullifypoison.jpg",
+     "guid": 1288559,
+     "name": "Bloom",
+     "type": 8
+    },
+    "name": "Green Ka",
+    "overkill": 445,
+    "timestamp": 5263166,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 21,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 5,
+    "name": "Bauern Milch",
+    "overkill": 0,
+    "timestamp": 5263557,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 19686,
+       "type": 1
+      },
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 7003,
+       "type": 8
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 3153,
+       "type": 64
+      },
+      {
+       "guid": 1290040,
+       "icon": "spell_shadow_felmending.jpg",
+       "name": "Enfeeble",
+       "total": 2435,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 806,
+     "damageAbilities": [],
+     "overheal": 28229,
+     "sources": [
+      {
+       "name": "Elder Minderel",
+       "total": 30196,
+       "type": "Boss"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 1787,
+       "type": "NPC"
+      },
+      {
+       "name": "Druid of the Talon",
+       "total": 294,
+       "type": "NPC"
+      }
+     ],
+     "total": 32277
+    },
+    "deathWindow": 83775,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_nullifypoison.jpg",
+       "guid": 1288559,
+       "name": "Bloom",
+       "type": 8
+      },
+      "amount": 537,
+      "fight": 21,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 130,
+      "overkill": 19,
+      "resisted": 69,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5264158,
+      "type": "damage",
+      "unmitigatedAmount": 686
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 191,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 318,
+      "sourceID": 69,
+      "sourceInstance": 12,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 5264058,
+      "type": "damage",
+      "unmitigatedAmount": 509
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 606,
+      "fight": 21,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 236,
+      "resisted": 168,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5263985,
+      "type": "damage",
+      "unmitigatedAmount": 842
+     }
+    ],
+    "fight": 21,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 6973,
+       "type": 2
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 4303,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 3773,
+       "type": 8
+      },
+      {
+       "guid": 10329,
+       "icon": "spell_holy_holybolt.jpg",
+       "name": "Holy Light (Rank 8)",
+       "total": 2477,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 1346,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 17365,
+       "type": 1
+      },
+      {
+       "guid": 1290040,
+       "icon": "spell_shadow_felmending.jpg",
+       "name": "Enfeeble",
+       "total": 2435,
+       "type": 32
+      },
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 1169,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Nylaki Moonlight",
+       "total": 9422,
+       "type": "Druid"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 3928,
+       "type": "Priest"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 3415,
+       "type": "Paladin"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 3045,
+       "type": "Priest"
+      },
+      {
+       "name": "Arnok Uruk",
+       "total": 1159,
+       "type": "Warrior"
+      }
+     ],
+     "total": 20969
+    },
+    "icon": "Warrior-Protection",
+    "id": 15,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_nullifypoison.jpg",
+     "guid": 1288559,
+     "name": "Bloom",
+     "type": 8
+    },
+    "name": "Arnok Uruk",
+    "overkill": 19,
+    "timestamp": 5264191,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 7386,
+       "type": 1
+      },
+      {
+       "guid": 1331079,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire",
+       "total": 1268,
+       "type": 64
+      },
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 696,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 6082,
+     "sources": [
+      {
+       "name": "Druid of the Talon",
+       "total": 3878,
+       "type": "NPC"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 3508,
+       "type": "NPC"
+      },
+      {
+       "name": "Elder Minderel",
+       "total": 1964,
+       "type": "Boss"
+      }
+     ],
+     "total": 9350
+    },
+    "deathWindow": 31555,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 337,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 393,
+      "overkill": 96,
+      "sourceID": 67,
+      "sourceInstance": 22,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 5281679,
+      "type": "damage",
+      "unmitigatedAmount": 826
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 288,
+      "fight": 21,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 264,
+      "sourceID": 69,
+      "sourceInstance": 11,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 5281245,
+      "type": "damage",
+      "unmitigatedAmount": 552
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_starfall.jpg",
+       "guid": 1331079,
+       "name": "Moonfire",
+       "type": 64
+      },
+      "amount": 1268,
+      "fight": 21,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 141,
+      "resisted": 141,
+      "sourceID": 56,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 5280512,
+      "type": "damage",
+      "unmitigatedAmount": 1409
+     }
+    ],
+    "fight": 21,
+    "guid": 2348326,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 1856,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 837,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 1997,
+       "type": 1
+      },
+      {
+       "guid": 1288559,
+       "icon": "spell_nature_nullifypoison.jpg",
+       "name": "Bloom",
+       "total": 696,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 2693,
+       "type": "Priest"
+      }
+     ],
+     "total": 2693
+    },
+    "icon": "Paladin-Holy",
+    "id": 7,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Arthas Lichtschwur",
+    "overkill": 96,
+    "timestamp": 5281679,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4754,
+       "type": 1
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 3480,
+       "type": 64
+      },
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 608,
+       "type": 1
+      },
+      {
+       "guid": 1288548,
+       "icon": "spell_nature_thorns.jpg",
+       "name": "Thorns Aura",
+       "total": 107,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2587,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 4754,
+       "type": "NPC"
+      },
+      {
+       "name": "Huntress Aelandra",
+       "total": 4088,
+       "type": "NPC"
+      },
+      {
+       "name": "Elder Minderel",
+       "total": 107,
+       "type": "Boss"
+      }
+     ],
+     "total": 8949
+    },
+    "deathWindow": 38231,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 4028,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 2299,
+      "overkill": 726,
+      "sourceID": 72,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5682178,
+      "type": "damage",
+      "unmitigatedAmount": 7053
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "guid": 1306794,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 3480,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5679033,
+      "type": "damage",
+      "unmitigatedAmount": 3163
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_upgrademoonglaive.jpg",
+       "guid": 1288471,
+       "name": "Glaive",
+       "type": 1
+      },
+      "amount": 608,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 288,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5662215,
+      "type": "damage",
+      "unmitigatedAmount": 896
+     }
+    ],
+    "fight": 22,
+    "guid": 1514170,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 780,
+       "type": 2
+      },
+      {
+       "guid": 20007,
+       "icon": "spell_holy_blessingofstrength.jpg",
+       "name": "Holy Strength",
+       "total": 272,
+       "type": 2
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 183,
+       "type": 2
+      },
+      {
+       "guid": 2050,
+       "icon": "spell_holy_lesserheal.jpg",
+       "name": "Lesser Heal (Rank 1)",
+       "total": 99,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 608,
+       "type": 1
+      },
+      {
+       "guid": 1288548,
+       "icon": "spell_nature_thorns.jpg",
+       "name": "Thorns Aura",
+       "total": 107,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 879,
+       "type": "Priest"
+      },
+      {
+       "name": "Firedust Asheborn",
+       "total": 455,
+       "type": "Warrior"
+      }
+     ],
+     "total": 1334
+    },
+    "icon": "Warrior-Fury",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Firedust Asheborn",
+    "overkill": 726,
+    "timestamp": 5682220,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 6023,
+       "type": 64
+      },
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 2784,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 655,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 134,
+     "damageAbilities": [],
+     "overheal": 3244,
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 8807,
+       "type": "NPC"
+      },
+      {
+       "name": "Blackthorne Sentinel",
+       "total": 655,
+       "type": "NPC"
+      }
+     ],
+     "total": 9462
+    },
+    "deathWindow": 5249,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 1981,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 427,
+      "overkill": 64,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 19,
+      "targetIsFriendly": true,
+      "timestamp": 5683033,
+      "type": "damage",
+      "unmitigatedAmount": 2472
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 250,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 481,
+      "sourceID": 69,
+      "sourceInstance": 4,
+      "sourceIsFriendly": false,
+      "targetID": 19,
+      "targetIsFriendly": true,
+      "timestamp": 5682595,
+      "type": "damage",
+      "unmitigatedAmount": 731
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 1961,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 410,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 19,
+      "targetIsFriendly": true,
+      "timestamp": 5682036,
+      "type": "damage",
+      "unmitigatedAmount": 2371
+     }
+    ],
+    "fight": 22,
+    "guid": 7355389,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 832,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1306794,
+       "icon": "inv_ability_eluneschosendruid_boundlessmoonlight.jpg",
+       "name": "Lunar Rage",
+       "total": 430,
+       "type": 64
+      },
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 402,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 832,
+       "type": "Priest"
+      }
+     ],
+     "total": 832
+    },
+    "icon": "Paladin-Protection",
+    "id": 19,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Iron Mîke",
+    "overkill": 64,
+    "timestamp": 5683050,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7284,
+       "type": 64
+      },
+      {
+       "guid": 1300821,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lucent Beam",
+       "total": 909,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 7284,
+       "type": "NPC"
+      },
+      {
+       "name": "Huntress Sylandris",
+       "total": 909,
+       "type": "NPC"
+      }
+     ],
+     "total": 8193
+    },
+    "deathWindow": 5183,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 803,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1632,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 5683033,
+      "type": "damage",
+      "unmitigatedAmount": 2435
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2416,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 5681040,
+      "type": "damage",
+      "unmitigatedAmount": 2416
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2433,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 5680030,
+      "type": "damage",
+      "unmitigatedAmount": 2433
+     }
+    ],
+    "fight": 22,
+    "guid": 2348326,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Paladin-Holy",
+    "id": 7,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Arthas Lichtschwur",
+    "overkill": 1632,
+    "timestamp": 5683051,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7287,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 7287,
+       "type": "NPC"
+      }
+     ],
+     "total": 7287
+    },
+    "deathWindow": 2004,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 949,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1432,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 5685037,
+      "type": "damage",
+      "unmitigatedAmount": 2381
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2438,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 5684035,
+      "type": "damage",
+      "unmitigatedAmount": 2438
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2468,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 5683033,
+      "type": "damage",
+      "unmitigatedAmount": 2468
+     }
+    ],
+    "fight": 22,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Mage-Arcane",
+    "id": 12,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Mugisan Xii",
+    "overkill": 1432,
+    "timestamp": 5685065,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7325,
+       "type": 64
+      },
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 661,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 267,
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 7986,
+       "type": "NPC"
+      }
+     ],
+     "total": 7986
+    },
+    "deathWindow": 37955,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 1442,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1012,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 5694038,
+      "type": "damage",
+      "unmitigatedAmount": 2454
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2457,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 5693038,
+      "type": "damage",
+      "unmitigatedAmount": 2457
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2414,
+      "fight": 22,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 21,
+      "targetIsFriendly": true,
+      "timestamp": 5692047,
+      "type": "damage",
+      "unmitigatedAmount": 2414
+     }
+    ],
+    "fight": 22,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 20007,
+       "icon": "spell_holy_blessingofstrength.jpg",
+       "name": "Holy Strength",
+       "total": 116,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1288471,
+       "icon": "ability_upgrademoonglaive.jpg",
+       "name": "Glaive",
+       "total": 116,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Erzdruide Ranni",
+       "total": 116,
+       "type": "Druid"
+      }
+     ],
+     "total": 116
+    },
+    "icon": "Druid-Feral",
+    "id": 21,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 1012,
+    "timestamp": 5694065,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 7183,
+       "totalReduced": 6009,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Huntress Aelandra",
+       "total": 7183,
+       "totalReduced": 6009,
+       "type": "NPC"
+      }
+     ],
+     "total": 7183,
+     "totalReduced": 6009
+    },
+    "deathWindow": 1999,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "absorbed": 1174,
+      "amount": 148,
+      "fight": 23,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1087,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "timestamp": 6018718,
+      "type": "damage",
+      "unmitigatedAmount": 2409
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2368,
+      "fight": 23,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "timestamp": 6017723,
+      "type": "damage",
+      "unmitigatedAmount": 2368
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_cresentburn.jpg",
+       "guid": 1306811,
+       "name": "Lunar Rage",
+       "type": 64
+      },
+      "amount": 2406,
+      "fight": 23,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 18,
+      "targetIsFriendly": true,
+      "timestamp": 6016719,
+      "type": "damage",
+      "unmitigatedAmount": 2406
+     }
+    ],
+    "fight": 23,
+    "guid": 16662344,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1174,
+       "totalReduced": 0,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1306811,
+       "icon": "ability_druid_cresentburn.jpg",
+       "name": "Lunar Rage",
+       "total": 1174,
+       "totalReduced": 0,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Zazza Jr",
+       "total": 1174,
+       "totalReduced": 0,
+       "type": "Priest"
+      }
+     ],
+     "total": 1174,
+     "totalReduced": 0
+    },
+    "icon": "Hunter-Marksmanship",
+    "id": 18,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_cresentburn.jpg",
+     "guid": 1306811,
+     "name": "Lunar Rage",
+     "type": 64
+    },
+    "name": "Shem Pate",
+    "overkill": 1087,
+    "timestamp": 6018752,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 16165,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 26923,
+     "sources": [
+      {
+       "name": "Druid of the Claw",
+       "total": 16165,
+       "type": "NPC"
+      }
+     ],
+     "total": 16165
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 8070,
+      "fight": 23,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 26923,
+      "overkill": 8095,
+      "sourceID": 72,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 6087615,
+      "type": "damage",
+      "unmitigatedAmount": 43088
+     }
+    ],
+    "fight": 23,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Warrior-Protection",
+    "id": 15,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Arnok Uruk",
+    "overkill": 8095,
+    "timestamp": 6087640,
+    "type": "Warrior"
+   }
+  ]
+ }
+}

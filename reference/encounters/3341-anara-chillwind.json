@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3341,
+  "name": "Anara Chillwind",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 86,
+  "summary": "Fast Lunar/Umbral encounter. In top 6 clean kills, Lunar Fire is 100% tank-only; Umbral Collapse and Umbral Mark are strictly avoidable for non-tanks; Lunar Cascade is unavoidable raid damage.",
+  "mechanics": [
+    {
+      "name": "Lunar Fire",
+      "ids": [1270650],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Arcane",
+      "how_to_fix": "Tank-only mechanic; keep non-tanks out of tank target/frontal."
+    },
+    {
+      "name": "Umbral Collapse",
+      "ids": [1294914],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Move clear of Umbral Collapse zone (near-zero hits in clean kills)."
+    },
+    {
+      "name": "Umbral Mark",
+      "ids": [1271352],
+      "classification": "strictly_avoidable",
+      "applies_to": "non_tanks",
+      "school": "Shadow",
+      "how_to_fix": "Avoid triggering/taking Umbral Mark bursts on non-tanks."
+    },
+    {
+      "name": "Starfall",
+      "ids": [1294728],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Step out of Starfall and use personal defensives on overlap."
+    },
+    {
+      "name": "Lunar Mark",
+      "ids": [1271351],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Coordinate positioning/mitigation for Lunar Mark."
+    },
+    {
+      "name": "Lunar Expulsion",
+      "ids": [1270830],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Spread/move cleanly during Lunar Expulsion."
+    },
+    {
+      "name": "Lunar Cascade",
+      "ids": [1294848],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Expected raid-wide damage (72% hit rate in clean kills)."
+    }
+  ],
+  "analysis_notes": [
+    "Lunar Cascade hits 72% of non-tanks in top 0-death kills; only flag if >1.65x clean per-min damage."
+  ]
+}

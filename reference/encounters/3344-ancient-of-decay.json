@@ -1,11 +1,48 @@
 {
+  "schema_version": 2,
   "encounter_id": 3344,
   "name": "Ancient of Decay",
   "zone": "Hyjal Summit",
   "wing": "Verdant Labyrinth",
   "raid_size": 20,
   "summary": "Positioning, floor-space, and dispel-discipline fight. Every Mycosis dispel drops a permanent mushroom patch under the player; Putrefaction spawns exploding mushrooms (Spore Explosion). Soft-enrages as the room fills with mushrooms.",
-  "target_kill_duration_s": 210,
+  "target_kill_duration_s": 77,
+  "mechanics": [
+    {
+      "name": "Spore Explosion",
+      "ids": [1315458],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Move out of floor mushrooms during the 5s Putrefaction detonation cast."
+    },
+    {
+      "name": "Rotting Breath",
+      "ids": [1258572],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Nature",
+      "how_to_fix": "Face boss away from raid; tanks swap at 1-2 stacks (-25% healing received per stack)."
+    },
+    {
+      "name": "Putrid Strike",
+      "ids": [1258277],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Nature",
+      "how_to_fix": "Tank-only strike; keep non-tanks off the boss target."
+    },
+    {
+      "name": "Mycosis",
+      "ids": [1258971],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Nature",
+      "dispel_school": "Poison",
+      "dispel_window_s": [2.0, 8.0],
+      "how_to_fix": "Run to outer edge FIRST (wait >=2s before dispelling), dispel before 8s so ticks don't kill."
+    }
+  ],
   "avoidable_abilities": [
     {
       "name": "Spore Explosion",
@@ -45,6 +82,6 @@
   "analysis_notes": [
     "Do NOT treat faster Mycosis dispels as always better: instant dispels (<2s) drop permanent mushroom puddles inside the raid before the player can run out, while slow dispels (>8s) cause lethal ticks.",
     "Tanks (including off-tanks) taking Rotting Breath is expected; only flag tank over-stacks (>2 stacks) or non-tanks getting hit by the frontal cone.",
-    "Floor space is the soft enrage: long pulls (well past the ~3.5 min Forever median kill) fill the room with mushrooms, so DPS uptime, enchants, and consumes directly buy survivability."
+    "Floor space is the soft enrage: shorter kills dramatically reduce mushroom buildup."
   ]
 }

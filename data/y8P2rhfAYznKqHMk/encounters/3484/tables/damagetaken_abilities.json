@@ -1,0 +1,683 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 86,
+    "actorIcon": "custom-icon-inv_datacrystal07.jpg",
+    "actorName": "Amethrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 49,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 36,
+      "count": 32,
+      "max": 2091,
+      "min": 884,
+      "total": 35499,
+      "totalReduced": 35463,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 181,
+      "count": 5,
+      "max": 1090,
+      "min": 847,
+      "total": 4557,
+      "totalReduced": 4376,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 183,
+      "count": 12,
+      "max": 1849,
+      "min": 1319,
+      "total": 19282,
+      "totalReduced": 19099,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 21,
+    "missdetails": [
+     {
+      "count": 11,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 83436,
+    "sources": [
+     {
+      "name": "Amethrax",
+      "total": 59338,
+      "totalReduced": 58938,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 30865,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 22686,
+      "totalReduced": 22286,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 3696,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 2091,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 59338,
+    "totalReduced": 58938,
+    "type": 1,
+    "uses": 70
+   },
+   {
+    "abilityIcon": "inv_weapon_hand_08.jpg",
+    "actor": 86,
+    "actorIcon": "custom-icon-inv_datacrystal07.jpg",
+    "actorName": "Amethrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1322304,
+    "hitCount": 9,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 110,
+      "count": 8,
+      "max": 8157,
+      "min": 3893,
+      "total": 40637,
+      "totalReduced": 40527,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 37,
+      "count": 1,
+      "max": 5166,
+      "min": 5166,
+      "total": 5166,
+      "totalReduced": 5129,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Crystal Breaker",
+    "overheal": 21931,
+    "sources": [
+     {
+      "name": "Amethrax",
+      "total": 45803,
+      "totalReduced": 45656,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 17191,
+      "totalReduced": 17044,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 12979,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 8157,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 7476,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 45803,
+    "totalReduced": 45656,
+    "type": 1,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "inv_ability_spellslingermage_splinterspurple.jpg",
+    "actor": -1,
+    "actorIcon": "NPC",
+    "actorName": "Environment",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1306262,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 115,
+      "count": 32,
+      "max": 507,
+      "min": 322,
+      "total": 13352,
+      "totalReduced": 13237,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 1515,
+      "count": 25,
+      "max": 564,
+      "min": 322,
+      "total": 12017,
+      "totalReduced": 10502,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Unstable Amethyst",
+    "overheal": 2821,
+    "sources": [
+     {
+      "name": "Environment",
+      "total": 25369,
+      "totalReduced": 23739,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 7705,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Paladin-Protection",
+      "name": "Arthas Lichtschwur",
+      "total": 6466,
+      "totalReduced": 4836,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 5248,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 3267,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 2244,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 57,
+    "tickMissCount": 0,
+    "total": 25369,
+    "totalReduced": 23739,
+    "type": 64,
+    "uptime": 30236
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 37,
+    "actorIcon": "Rogue",
+    "actorName": "Kenpachi Zaaraki",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 481,
+      "min": 481,
+      "total": 481,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 53,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 481,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 481,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 481,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_misc_rune_04.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 16666,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 1026,
+      "min": 642,
+      "total": 2359,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Demonic Rune",
+    "sources": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 1026,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 691,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 642,
+      "type": "Priest"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 16,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1026,
+        "min": 1026,
+        "total": 1026,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 1026,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 1026,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1026,
+      "type": 32,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 26,
+      "actorIcon": "Shaman",
+      "actorName": "Snille Blixt",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 691,
+        "min": 691,
+        "total": 691,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 691,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Enhancement",
+        "name": "Snille Blixt",
+        "total": 691,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 691,
+      "type": 32,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "inv_misc_rune_04.jpg",
+      "actor": 15,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 16666,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 642,
+        "min": 642,
+        "total": 642,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Demonic Rune",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 642,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 642,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 642,
+      "type": 32,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 1026,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Enhancement",
+      "name": "Snille Blixt",
+      "total": 691,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 642,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2359,
+    "type": 32,
+    "uses": 3
+   },
+   {
+    "abilityIcon": "inv_datacrystal07.jpg",
+    "actor": 86,
+    "actorIcon": "custom-icon-inv_datacrystal07.jpg",
+    "actorName": "Amethrax",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305867,
+    "hitCount": 58,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 37,
+      "count": 39,
+      "max": 995,
+      "min": 665,
+      "total": 32790,
+      "totalReduced": 32753,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 36,
+      "count": 19,
+      "max": 1106,
+      "min": 885,
+      "total": 19479,
+      "totalReduced": 19443,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 170,
+      "count": 186,
+      "max": 136,
+      "min": 90,
+      "total": 21776,
+      "totalReduced": 21606,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 539,
+      "count": 104,
+      "max": 151,
+      "min": 109,
+      "total": 14082,
+      "totalReduced": 13543,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Geode Pulse",
+    "overheal": 10579,
+    "sources": [
+     {
+      "name": "Amethrax",
+      "total": 88127,
+      "totalReduced": 87345,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 10696,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 9473,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 9270,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 9242,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Hailey Lujan",
+      "total": 8930,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 290,
+    "tickMissCount": 0,
+    "total": 88127,
+    "totalReduced": 87345,
+    "type": 64,
+    "uptime": 30011,
+    "uses": 6
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 178354
+ }
+}

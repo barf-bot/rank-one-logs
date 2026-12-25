@@ -1,0 +1,103 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1292465,
+       "icon": "inv_misc_crop_01.jpg",
+       "name": "Ravish",
+       "total": 5156,
+       "type": 1
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 2007,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2543,
+     "sources": [
+      {
+       "name": "Ravus",
+       "total": 7163,
+       "type": "Boss"
+      }
+     ],
+     "total": 7163
+    },
+    "deathWindow": 20,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 569,
+      "fight": 77,
+      "hitType": 15,
+      "isAoE": false,
+      "overkill": 1438,
+      "sourceID": 131,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 8303785,
+      "type": "damage",
+      "unmitigatedAmount": 1998
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_crop_01.jpg",
+       "guid": 1292465,
+       "name": "Ravish",
+       "type": 1
+      },
+      "amount": 5156,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 2543,
+      "sourceID": 131,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 8303765,
+      "type": "damage",
+      "unmitigatedAmount": 7699
+     }
+    ],
+    "fight": 77,
+    "guid": 1449916,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Shaman-Enhancement",
+    "id": 26,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Snille Blixt",
+    "overkill": 1438,
+    "timestamp": 8303817,
+    "type": "Shaman"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1220 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293537,
+    "hitCount": 504,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 504,
+      "max": 1632,
+      "min": 23,
+      "total": 211301,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Power Overwhelming",
+    "overheal": 2603,
+    "sources": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 44074,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 29137,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 26650,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 25554,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 15708,
+      "type": "Priest"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 1,
+      "actorIcon": "Druid",
+      "actorName": "Moon Magic",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 53,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 53,
+        "max": 1632,
+        "min": 31,
+        "total": 44074,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Druid-Balance",
+        "name": "Moon Magic",
+        "total": 44074,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Balance",
+        "name": "Moon Magic",
+        "total": 44074,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 44074,
+      "type": 16,
+      "uptime": 158455
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 2,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 43,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 43,
+        "max": 1324,
+        "min": 31,
+        "total": 29137,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 29137,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 29137,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 29137,
+      "type": 16,
+      "uptime": 128024
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 7,
+      "actorIcon": "Shaman",
+      "actorName": "Ziz Questionable",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 49,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 49,
+        "max": 924,
+        "min": 28,
+        "total": 26650,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 26650,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 15708,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 9296,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 1646,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 26650,
+      "type": 16,
+      "uptime": 97617
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 10,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 58,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 58,
+        "max": 1016,
+        "min": 28,
+        "total": 25554,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 25554,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 17490,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 5040,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 2772,
+        "type": "Druid"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 224,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 28,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 25554,
+      "type": 16,
+      "uptime": 97617
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 5,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 33,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 33,
+        "max": 924,
+        "min": 28,
+        "total": 15708,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 15708,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 15708,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 15708,
+      "type": 16,
+      "uptime": 97617
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 8,
+      "actorIcon": "Hunter",
+      "actorName": "Illinari Moonshadow",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 42,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 42,
+        "max": 799,
+        "min": 29,
+        "total": 14911,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "overheal": 79,
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 14911,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 14191,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 720,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 14911,
+      "type": 16,
+      "uptime": 118293
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 13,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 40,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 40,
+        "max": 644,
+        "min": 28,
+        "total": 14140,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 14140,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 7728,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 5880,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 532,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 14140,
+      "type": 16,
+      "uptime": 67231
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 3,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 78,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 78,
+        "max": 486,
+        "min": 28,
+        "total": 14119,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 14119,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 6167,
+        "type": "Druid"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 3970,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 1941,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 1698,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 229,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 14119,
+      "type": 16,
+      "uptime": 96634
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 6,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 50,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 50,
+        "max": 612,
+        "min": 23,
+        "total": 13937,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "overheal": 2524,
+      "sources": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 13937,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 13937,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 13937,
+      "type": 16,
+      "uptime": 148195
+     },
+     {
+      "abilityIcon": "inv_artifact_powerofthedarkside.jpg",
+      "actor": 9,
+      "actorIcon": "Paladin",
+      "actorName": "Nyuki One",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1293537,
+      "hitCount": 58,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 58,
+        "max": 504,
+        "min": 28,
+        "total": 13071,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Power Overwhelming",
+      "sources": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 13071,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 7336,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 3724,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 1479,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 532,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 13071,
+      "type": 16,
+      "uptime": 89979
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 44074,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 29366,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 21644,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 20667,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 19721,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 211301,
+    "type": 16,
+    "uptime": 158455
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 3,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 147,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 102,
+      "max": 966,
+      "min": 291,
+      "total": 53868,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 1772,
+      "min": 1534,
+      "total": 4866,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 39,
+      "max": 845,
+      "min": 184,
+      "total": 25342,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 1368,
+      "min": 1157,
+      "total": 3890,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 53,
+    "missdetails": [
+     {
+      "count": 19,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 30,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 146491,
+    "sources": [
+     {
+      "name": "Corrupted Tear",
+      "total": 47920,
+      "type": "NPC"
+     },
+     {
+      "name": "Well of Sorrow",
+      "total": 40046,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 74,
+      "actorIcon": "custom-icon-spell_fel_elementaldevastation.jpg",
+      "actorName": "Corrupted Tear",
+      "actorType": "NPC",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 95,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 92,
+        "max": 885,
+        "min": 313,
+        "total": 45537,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1772,
+        "min": 1772,
+        "total": 1772,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 306,
+        "min": 305,
+        "total": 611,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 31,
+      "missdetails": [
+       {
+        "count": 10,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 21,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 61308,
+      "sources": [
+       {
+        "name": "Corrupted Tear",
+        "total": 47920,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 26984,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 7880,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 5730,
+        "type": "Druid"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 3306,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 2459,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 47920,
+      "type": 1,
+      "uses": 126
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 73,
+      "actorIcon": "custom-icon-shaman_pvp_ripplingwaters.jpg",
+      "actorName": "Well of Sorrow",
+      "actorType": "Boss",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 52,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 10,
+        "max": 966,
+        "min": 291,
+        "total": 8331,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 1560,
+        "min": 1534,
+        "total": 3094,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 37,
+        "max": 845,
+        "min": 184,
+        "total": 24731,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 1368,
+        "min": 1157,
+        "total": 3890,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 22,
+      "missdetails": [
+       {
+        "count": 9,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 9,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 4,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 85183,
+      "sources": [
+       {
+        "name": "Well of Sorrow",
+        "total": 40046,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Firedust Asheborn",
+        "total": 40046,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 40046,
+      "type": 1,
+      "uses": 74
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 42505,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 26984,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 7880,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 5730,
+      "type": "Druid"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 3306,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 87966,
+    "type": 1,
+    "uses": 200
+   },
+   {
+    "abilityIcon": "shaman_pvp_ripplingwaters.jpg",
+    "actor": 73,
+    "actorIcon": "custom-icon-shaman_pvp_ripplingwaters.jpg",
+    "actorName": "Well of Sorrow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293599,
+    "hitCount": 9,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 2713,
+      "min": 2411,
+      "total": 7837,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 3014,
+      "min": 3014,
+      "total": 18084,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hydraulic Press",
+    "overheal": 4220,
+    "sources": [
+     {
+      "name": "Well of Sorrow",
+      "total": 25921,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 25921,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 25921,
+    "type": 16,
+    "uses": 9
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 13,
+    "actorIcon": "Rogue",
+    "actorName": "Evo Godslayer",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 407,
+      "min": 407,
+      "total": 407,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 407,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 407,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 407,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "shaman_pvp_ripplingwaters.jpg",
+    "actor": 73,
+    "actorIcon": "custom-icon-shaman_pvp_ripplingwaters.jpg",
+    "actorName": "Well of Sorrow",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293569,
+    "hitCount": 50,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 36,
+      "max": 1440,
+      "min": 1015,
+      "total": 43774,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 14,
+      "max": 1604,
+      "min": 510,
+      "total": 19237,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Merciless Flood",
+    "overheal": 7414,
+    "sources": [
+     {
+      "name": "Well of Sorrow",
+      "total": 63011,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 7535,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 6699,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 6519,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 6452,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 6429,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 63011,
+    "type": 16,
+    "uses": 5
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 172146
+ }
+}

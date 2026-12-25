@@ -11,6 +11,7 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     slot_meta = ref_ench.get("slots") or {}
     min_ilvl = int(ref_ench.get("min_expected_ilvl") or 55)
     qual_names = ref_ench.get("quality_names") or {}
+    known_strong_low = {n.strip().lower() for n in (ref_ench.get("known_strong_low_ilvl_items") or [])}
     ref_dir = bundle["ref_dir"]
 
     # Track temporary weapon enchants across CombatantInfo pulls too
@@ -74,19 +75,12 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             elif tier == "rep" and not pench:
                 missing_rep.append(sname)
 
-            # Flag low-ilvl or green items (skip trinkets/ranged relics where strong low-ilvl items exist)
-            if snum not in (12, 13, 17):
-                if qual <= 2:
-                    weak_items.append(
-                        {"slot": sname, "name": iname, "ilvl": ilvl, "reason": qual_names.get(str(qual), "green")}
-                    )
-                elif 0 < ilvl < min_ilvl:
-                    weak_items.append({"slot": sname, "name": iname, "ilvl": ilvl, "reason": f"ilvl {ilvl} < {min_ilvl}"})
-
-            # Compare against curated Pre-BiS or observed Forever top-raider gear
+            # Compare against curated Pre-BiS or observed Forever top-raider gear FIRST
+            # so known BiS/Pre-BiS low-ilvl items are never falsely flagged as "weak".
             ref_slot = prebis_slots.get(skey)
             match_status = None
             top_ref_name = None
+            is_known_meta = iname.strip().lower() in known_strong_low
             if ref_slot:
                 prebis_checked += 1
                 if prebis_source == "curated":
@@ -95,9 +89,11 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                     if iid in bis_ids:
                         match_status = "BiS"
                         prebis_matches += 1
+                        is_known_meta = True
                     elif iid in pre_ids:
                         match_status = "Pre-BiS"
                         prebis_matches += 1
+                        is_known_meta = True
                     else:
                         match_status = "upgrade"
                         cands = ref_slot.get("prebis") or ref_slot.get("bis") or []
@@ -109,18 +105,32 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                     if iid in obs_ids:
                         match_status = "Top-Forever"
                         prebis_matches += 1
+                        is_known_meta = True
                     else:
                         match_status = "non-meta"
                         if obs_items:
                             top_ref_name = f"{obs_items[0]['name']} ({obs_items[0]['pct']}%)"
-                if match_status in ("upgrade", "non-meta") and top_ref_name and (ilvl < min_ilvl or qual <= 2 or not pench):
-                    upgrade_suggestions.append(
-                        {
-                            "slot": sname,
-                            "equipped": f"{iname} (i{ilvl})",
-                            "target": top_ref_name,
-                        }
+
+            # Flag low-ilvl or green items (skip trinkets/ranged relics & known BiS/Top-Forever items)
+            is_weak = False
+            if snum not in (12, 13, 17) and not is_known_meta:
+                if qual <= 2:
+                    weak_items.append(
+                        {"slot": sname, "name": iname, "ilvl": ilvl, "reason": qual_names.get(str(qual), "green")}
                     )
+                    is_weak = True
+                elif 0 < ilvl < min_ilvl:
+                    weak_items.append({"slot": sname, "name": iname, "ilvl": ilvl, "reason": f"ilvl {ilvl} < {min_ilvl}"})
+                    is_weak = True
+
+            if ref_slot and match_status in ("upgrade", "non-meta") and top_ref_name and (is_weak or (tier == "standard" and not pench)):
+                upgrade_suggestions.append(
+                    {
+                        "slot": sname,
+                        "equipped": f"{iname} (i{ilvl})",
+                        "target": top_ref_name,
+                    }
+                )
 
             slot_details.append(
                 {
@@ -170,38 +180,30 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
 
 
 def render_markdown(res: dict[str, Any]) -> str:
-    lines = ["## 3. Gear, Enchants & Pre-BiS Audit\n"]
+    exceptions = [r for r in res["players"] if r["missing_standard"] or r["weak_items"]]
+    ok_count = len(res["players"]) - len(exceptions)
+    lines = ["## Gear & Enchant Exceptions\n"]
     lines.append(
-        "Standard enchants = Chest, Wrist, Hands, Feet, Back, Main Hand (cheap/mandatory). "
-        "Rep enchants = Head, Shoulder, Legs.\n"
+        f"Showing **{len(exceptions)}/{len(res['players'])}** players with missing standard enchants (Chest/Wrist/Hands/Feet/Back/MH) "
+        f"or weak/green non-BiS slots (**{ok_count}** clean). Known low-ilvl BiS/Top-Forever items are excluded.\n"
     )
-    lines.append("| Player | Spec | iLvl | Missing Standard Enchants | Missing Rep | Weak/Green Slots | Pre-BiS/Top Match |")
-    lines.append("|---|---|---:|---|---|---|---:|")
-    for r in res["players"]:
-        ms = ", ".join(r["missing_standard"]) if r["missing_standard"] else "OK"
-        mr = ", ".join(r["missing_rep"]) if r["missing_rep"] else "OK"
-        wk = ", ".join(f"{w['slot']}: {w['name']} ({w['reason']})" for w in r["weak_items"][:3]) or "OK"
+    if not exceptions:
+        lines.append("All players have 6/6 standard enchants and no weak slots.")
+        return "\n".join(lines)
+    lines.append("| Player | Spec | iLvl | Std Ench | Rep Missing | Weak/Green Slots | Pre-BiS / Top Match |")
+    lines.append("|---|---|---:|---:|---|---|---:|")
+    for r in exceptions:
+        std_done = max(0, 6 - len(r["missing_standard"]))
+        ench_s = f"{std_done}/6 ({', '.join(r['missing_standard'])})" if r["missing_standard"] else "6/6"
+        mr = ", ".join(r["missing_rep"]) if r["missing_rep"] else "-"
+        wk = ", ".join(f"{w['slot']}: {w['name']} ({w['reason']})" for w in r["weak_items"][:3]) or "-"
         if len(r["weak_items"]) > 3:
             wk += f" +{len(r['weak_items']) - 3}"
         pb = (
-            f"{r['prebis_matches']}/{r['prebis_checked']} ({r['prebis_pct']}% {r['prebis_source'][:3]})"
+            f"{r['prebis_matches']}/{r['prebis_checked']} ({r['prebis_pct']}%)"
             if r["prebis_checked"]
             else "-"
         )
         ilvl_s = f"{r['ilvl']}" + (f"/{r['ref_median_ilvl']:.0f}" if r["ref_median_ilvl"] else "")
-        lines.append(f"| {r['name']} | {r['spec']} | {ilvl_s} | {ms} | {mr} | {wk} | {pb} |")
-
-    priority = [r for r in res["players"] if len(r["missing_standard"]) >= 3 or len(r["weak_items"]) >= 2]
-    if priority:
-        lines.append("\n**Highest-priority gear/enchant fixes:**")
-        for r in priority:
-            bits = []
-            if r["missing_standard"]:
-                bits.append(f"missing {len(r['missing_standard'])}/6 standard enchants ({', '.join(r['missing_standard'])})")
-            if r["weak_items"]:
-                bits.append(
-                    "weak slots: "
-                    + ", ".join(f"{w['slot']}={w['name']} ({w['reason']})" for w in r["weak_items"][:4])
-                )
-            lines.append(f"- **{r['name']}** ({r['spec']}, ilvl {r['ilvl']}): {'; '.join(bits)}")
+        lines.append(f"| {r['name']} | {r['spec']} | {ilvl_s} | {ench_s} | {mr} | {wk} | {pb} |")
     return "\n".join(lines)

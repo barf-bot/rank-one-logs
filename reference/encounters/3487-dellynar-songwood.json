@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3487,
+  "name": "Del'lynar Songwood",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 135,
+  "summary": "Prison wing Arcane boss: Arcane Orb is unavoidable raid-wide damage; avoid Inexorable Advance and watch Arcane Cascade / Overflowing Mana positioning.",
+  "mechanics": [
+    {
+      "name": "Inexorable Advance",
+      "ids": [1297898],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Move clear of the advancing wave (near-zero hits in top 0-death kills)."
+    },
+    {
+      "name": "Arcane Cascade",
+      "ids": [1295641],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Mitigate/avoid cascading strikes and use personal defensives."
+    },
+    {
+      "name": "Overflowing Mana",
+      "ids": [1297905],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Move away from overflowing mana detonations."
+    },
+    {
+      "name": "Runic Tempest",
+      "ids": [1295651, 1295659],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Watch floor runes and keep health topped."
+    },
+    {
+      "name": "Arcane Orb",
+      "ids": [1295764, 1297881],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Unavoidable raid-wide Arcane damage (100% hit rate in top clean kills)."
+    }
+  ],
+  "analysis_notes": [
+    "WCL may report kill=true alongside fightPercentage > 0% on Del'lynar (RP end-of-fight transition). Trust WCL's kill boolean."
+  ]
+}

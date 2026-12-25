@@ -1,0 +1,388 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilities": [
+     {
+      "guid": 1279949,
+      "icon": "spell_frost_icestorm.jpg",
+      "name": "Blizzard (Rank 6)",
+      "total": 86155,
+      "type": 16
+     },
+     {
+      "guid": 1279976,
+      "icon": "spell_frost_icestorm.jpg",
+      "name": "Blizzard (Rank 1)",
+      "total": 26604,
+      "type": 16
+     },
+     {
+      "guid": 1280349,
+      "icon": "spell_holy_innerfire.jpg",
+      "name": "Consecration (Rank 5)",
+      "total": 26531,
+      "type": 2
+     },
+     {
+      "guid": 9910,
+      "icon": "spell_nature_thorns.jpg",
+      "name": "Thorns (Rank 6)",
+      "total": 13710,
+      "type": 8
+     },
+     {
+      "guid": 13241,
+      "icon": "spell_fire_selfdestruct.jpg",
+      "name": "Goblin Sapper Charge",
+      "total": 12784,
+      "type": 4
+     }
+    ],
+    "activeTime": 159237,
+    "activeTimeReduced": 159237,
+    "blocked": 12,
+    "damageAbilities": [],
+    "guid": 275929,
+    "icon": "custom-icon-spell_holy_blessingofagility.jpg",
+    "id": 103,
+    "name": "Treant",
+    "sources": [
+     {
+      "name": "Mugisan Xii",
+      "total": 115105,
+      "type": "Mage"
+     },
+     {
+      "name": "Iron Mîke",
+      "total": 67668,
+      "type": "Paladin"
+     },
+     {
+      "name": "Green Ka",
+      "total": 24929,
+      "type": "Druid"
+     },
+     {
+      "name": "Shem Pate",
+      "total": 6816,
+      "type": "Hunter"
+     },
+     {
+      "name": "Nyuki One",
+      "total": 2570,
+      "type": "Paladin"
+     }
+    ],
+    "total": 218207,
+    "type": "NPC"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 149090,
+      "totalReduced": 103306,
+      "type": 1
+     },
+     {
+      "guid": 75,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Auto Shot",
+      "total": 58709,
+      "type": 1
+     },
+     {
+      "guid": 1325758,
+      "icon": "ability_creature_cursed_02.jpg",
+      "name": "Death Mark (Rank 4)",
+      "total": 55276,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 41582,
+      "type": 1
+     },
+     {
+      "guid": 20569,
+      "icon": "ability_warrior_cleave.jpg",
+      "name": "Cleave (Rank 5)",
+      "total": 37847,
+      "type": 1
+     }
+    ],
+    "activeTime": 190313,
+    "activeTimeReduced": 190313,
+    "blocked": 8,
+    "damageAbilities": [],
+    "guid": 250084,
+    "icon": "custom-icon-ability_druid_maul.jpg",
+    "id": 52,
+    "name": "Baelin Ashleaf",
+    "sources": [
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 167975,
+      "type": "Rogue"
+     },
+     {
+      "name": "Joga Bonito",
+      "total": 105093,
+      "totalReduced": 47259,
+      "type": "Hunter"
+     },
+     {
+      "name": "Diggo Joysauce",
+      "total": 84344,
+      "type": "Warlock"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 77328,
+      "type": "Warrior"
+     },
+     {
+      "name": "Firedust Asheborn",
+      "total": 73382,
+      "type": "Warrior"
+     }
+    ],
+    "total": 774628,
+    "totalReduced": 715759,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 414647,
+      "icon": "ability_druid_lacerate.jpg",
+      "name": "Lacerate",
+      "total": 9212,
+      "type": 1
+     },
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 8388,
+      "type": 1
+     },
+     {
+      "guid": 1235827,
+      "icon": "ability_druid_lacerate.jpg",
+      "name": "Lacerate (Rank 5)",
+      "total": 5820,
+      "type": 1
+     },
+     {
+      "guid": 1238070,
+      "icon": "ability_racial_cannibalize.jpg",
+      "name": "Primal Bite (Rank 3)",
+      "total": 3353,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 2255,
+      "type": 1
+     }
+    ],
+    "activeTime": 187659,
+    "activeTimeReduced": 187659,
+    "blocked": 5,
+    "damageAbilities": [],
+    "guid": 250082,
+    "icon": "custom-icon-spell_holy_blessingofagility.jpg",
+    "id": 55,
+    "name": "Elder Sendariel",
+    "sources": [
+     {
+      "name": "Green Ka",
+      "total": 30474,
+      "type": "Druid"
+     },
+     {
+      "name": "Fat Alberto",
+      "total": 1944,
+      "type": "Shaman"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 1943,
+      "type": "Mage"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 619,
+      "type": "Warrior"
+     },
+     {
+      "name": "Iron Mîke",
+      "total": 462,
+      "type": "Paladin"
+     }
+    ],
+    "total": 35574,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1280349,
+      "icon": "spell_holy_innerfire.jpg",
+      "name": "Consecration (Rank 5)",
+      "total": 850,
+      "type": 2
+     },
+     {
+      "guid": 10436,
+      "icon": "spell_fire_searingtotem.jpg",
+      "name": "Attack (Rank 6)",
+      "petName": "zzOLDSearing Totem VI",
+      "total": 772,
+      "totalReduced": 0,
+      "type": 4
+     },
+     {
+      "guid": 1279949,
+      "icon": "spell_frost_icestorm.jpg",
+      "name": "Blizzard (Rank 6)",
+      "total": 380,
+      "type": 16
+     },
+     {
+      "guid": 20286,
+      "icon": "ability_thunderbolt.jpg",
+      "name": "Judgement of Righteousness (Rank 8)",
+      "total": 317,
+      "type": 2
+     },
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 215,
+      "type": 1
+     }
+    ],
+    "activeTime": 81069,
+    "activeTimeReduced": 51809,
+    "damageAbilities": [],
+    "guid": 250083,
+    "icon": "custom-icon-spell_arcane_arcane03.jpg",
+    "id": 53,
+    "name": "Lady Starsong",
+    "sources": [
+     {
+      "name": "Iron Mîke",
+      "total": 1942,
+      "type": "Paladin"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 772,
+      "totalReduced": 0,
+      "type": "Shaman"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 653,
+      "type": "Mage"
+     }
+    ],
+    "total": 3367,
+    "totalReduced": 2595,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 68643,
+      "type": 1
+     },
+     {
+      "guid": 9876,
+      "icon": "spell_arcane_starfire.jpg",
+      "name": "Starfire (Rank 6)",
+      "total": 41323,
+      "type": 64
+     },
+     {
+      "guid": 20569,
+      "icon": "ability_warrior_cleave.jpg",
+      "name": "Cleave (Rank 5)",
+      "total": 32917,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 22093,
+      "type": 1
+     },
+     {
+      "guid": 439440,
+      "icon": "spell_nature_cyclone.jpg",
+      "name": "Windfury Weapon (Rank 1)",
+      "total": 21848,
+      "type": 1
+     }
+    ],
+    "activeTime": 189249,
+    "activeTimeReduced": 189249,
+    "blocked": 13,
+    "damageAbilities": [],
+    "guid": 250085,
+    "icon": "custom-icon-inv_ability_holyfire_missile.jpg",
+    "id": 54,
+    "name": "Mave Whisperwind",
+    "sources": [
+     {
+      "name": "Fat Alberto",
+      "total": 109748,
+      "totalReduced": 104997,
+      "type": "Shaman"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 74764,
+      "type": "Druid"
+     },
+     {
+      "name": "Evo Godslayer",
+      "total": 67279,
+      "type": "Rogue"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 51296,
+      "type": "Warrior"
+     },
+     {
+      "name": "Nyuki One",
+      "total": 42089,
+      "type": "Paladin"
+     }
+    ],
+    "total": 427925,
+    "totalReduced": 423174,
+    "type": "Boss"
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 191638
+ }
+}

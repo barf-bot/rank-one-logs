@@ -1,0 +1,137 @@
+{
+ "abilities": {
+  "Burning Blade": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 8.12,
+   "ids": [
+    1294269
+   ],
+   "non_tank_dmg_per_min": 12455.1,
+   "non_tank_dmg_per_pull": 25190.2,
+   "non_tank_players_hit_pct": 34.0,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 10687.1,
+   "tank_share_pct": 46.3
+  },
+  "Chilling Blade": {
+   "classification": "tank_only",
+   "hits_per_min": 14.55,
+   "ids": [
+    1294273
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 14674.6,
+   "tank_share_pct": 100.0
+  },
+  "Freezing Arrow": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 4.29,
+   "ids": [
+    1288847
+   ],
+   "non_tank_dmg_per_min": 2748.9,
+   "non_tank_dmg_per_pull": 5531.0,
+   "non_tank_players_hit_pct": 26.7,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 1269.3,
+   "tank_share_pct": 31.8
+  },
+  "Freezing Trap": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 28.6,
+   "ids": [
+    1294353,
+    1294444
+   ],
+   "non_tank_dmg_per_min": 8234.7,
+   "non_tank_dmg_per_pull": 16639.8,
+   "non_tank_players_hit_pct": 82.7,
+   "pulls_seen": 6,
+   "school": 16,
+   "tank_dmg_per_min": 145.9,
+   "tank_share_pct": 1.8
+  },
+  "Multi-Shot": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 15.95,
+   "ids": [
+    1289053
+   ],
+   "non_tank_dmg_per_min": 12108.6,
+   "non_tank_dmg_per_pull": 24428.0,
+   "non_tank_players_hit_pct": 58.9,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 229.3,
+   "tank_share_pct": 1.8
+  },
+  "Serrated Barb": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 50.49,
+   "ids": [
+    1287976
+   ],
+   "non_tank_dmg_per_min": 50892.1,
+   "non_tank_dmg_per_pull": 103246.5,
+   "non_tank_players_hit_pct": 67.7,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 3256.4,
+   "tank_share_pct": 6.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3343,
+ "encounter_name": "Tracker Stillwind",
+ "fetched_at": "2026-12-25T14:09:24+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 87040.0,
+ "median_kill_duration_s": 122.5,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "xFwH9NCAG3B1YQjZ",
+   "deaths": 0,
+   "duration_s": 115.4,
+   "fight": 70
+  },
+  {
+   "code": "nfF4Xkh7LWjRtvbC",
+   "deaths": 0,
+   "duration_s": 119.2,
+   "fight": 35
+  },
+  {
+   "code": "zGP2MDFR9kjbQBYp",
+   "deaths": 0,
+   "duration_s": 120.7,
+   "fight": 22
+  },
+  {
+   "code": "HRF69KTvYchpygfP",
+   "deaths": 0,
+   "duration_s": 124.2,
+   "fight": 28
+  },
+  {
+   "code": "NBmh94ZwFyr2dTg1",
+   "deaths": 0,
+   "duration_s": 124.5,
+   "fight": 26
+  },
+  {
+   "code": "9rvZLDT4zk18bPCN",
+   "deaths": 0,
+   "duration_s": 126.5,
+   "fight": 34
+  }
+ ],
+ "schema_version": 1
+}

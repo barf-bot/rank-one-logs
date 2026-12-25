@@ -1,0 +1,80 @@
+{
+ "abilities": {
+  "Dreadful Pierce": {
+   "classification": "tank_only",
+   "hits_per_min": 2.24,
+   "ids": [
+    1292327
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 5772.5,
+   "tank_share_pct": 100.0
+  },
+  "Ruinous Blight": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 34.35,
+   "ids": [
+    1292328
+   ],
+   "non_tank_dmg_per_min": 34874.3,
+   "non_tank_dmg_per_pull": 65825.3,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 3193.3,
+   "tank_share_pct": 8.4
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3489,
+ "encounter_name": "Khalith the Dreadspinner",
+ "fetched_at": "2026-12-25T14:09:55+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 34491.7,
+ "median_kill_duration_s": 116.3,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "8BTXzZ9JmyHMLvRW",
+   "deaths": 0,
+   "duration_s": 98.4,
+   "fight": 15
+  },
+  {
+   "code": "gL41dCjymackzAv8",
+   "deaths": 0,
+   "duration_s": 107.2,
+   "fight": 13
+  },
+  {
+   "code": "R9cPMzFd7Y12WJCy",
+   "deaths": 0,
+   "duration_s": 113.9,
+   "fight": 8
+  },
+  {
+   "code": "qKY7H4pXQb92rdkM",
+   "deaths": 0,
+   "duration_s": 118.8,
+   "fight": 8
+  },
+  {
+   "code": "7jzwvDxhRTyMB6X3",
+   "deaths": 0,
+   "duration_s": 119.3,
+   "fight": 3
+  },
+  {
+   "code": "wz47LyMnWxmRJAYk",
+   "deaths": 0,
+   "duration_s": 121.1,
+   "fight": 34
+  }
+ ],
+ "schema_version": 1
+}

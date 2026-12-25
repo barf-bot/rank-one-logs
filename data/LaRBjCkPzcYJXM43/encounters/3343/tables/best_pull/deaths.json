@@ -1,0 +1,1041 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 29,
+    "guid": 12840985,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Balance",
+    "id": 13,
+    "name": "Barf Yznarf",
+    "overkill": 0,
+    "timestamp": 7261770,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1287976,
+       "icon": "ability_hunter_barbedshot.jpg",
+       "name": "Serrated Barb",
+       "total": 6185,
+       "type": 1
+      },
+      {
+       "guid": 1294353,
+       "icon": "spell_frost_glacier.jpg",
+       "name": "Freezing Trap",
+       "total": 2010,
+       "type": 16
+      },
+      {
+       "guid": 1294444,
+       "icon": "spell_frost_frostnova.jpg",
+       "name": "Freezing Trap",
+       "total": 1014,
+       "type": 16
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Tracker Stillwind",
+       "total": 6185,
+       "type": "Boss"
+      },
+      {
+       "name": "Freezing Trap",
+       "total": 2010,
+       "type": "NPC"
+      },
+      {
+       "name": "Freezing Trap",
+       "total": 1014,
+       "type": "NPC"
+      }
+     ],
+     "total": 9209
+    },
+    "deathWindow": 24953,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_frost_frostnova.jpg",
+       "guid": 1294444,
+       "name": "Freezing Trap",
+       "type": 16
+      },
+      "amount": 23,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 146,
+      "sourceID": 99,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7291916,
+      "type": "damage",
+      "unmitigatedAmount": 169
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_frost_glacier.jpg",
+       "guid": 1294353,
+       "name": "Freezing Trap",
+       "type": 16
+      },
+      "amount": 2010,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 98,
+      "sourceInstance": 4,
+      "sourceIsFriendly": false,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "timestamp": 7291150,
+      "type": "damage",
+      "unmitigatedAmount": 2010
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_hunter_barbedshot.jpg",
+       "guid": 1287976,
+       "name": "Serrated Barb",
+       "type": 1
+      },
+      "amount": 833,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 8,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7290916,
+      "type": "damage",
+      "unmitigatedAmount": 833
+     }
+    ],
+    "fight": 29,
+    "guid": 2165871,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 18562,
+       "icon": "inv_relics_idolofrejuvenation.jpg",
+       "name": "Swiftmend",
+       "total": 1837,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1471,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1287976,
+       "icon": "ability_hunter_barbedshot.jpg",
+       "name": "Serrated Barb",
+       "total": 2970,
+       "type": 1
+      },
+      {
+       "guid": 1294444,
+       "icon": "spell_frost_frostnova.jpg",
+       "name": "Freezing Trap",
+       "total": 338,
+       "type": 16
+      }
+     ],
+     "sources": [
+      {
+       "name": "Nylaki Moonlight",
+       "total": 3308,
+       "type": "Druid"
+      }
+     ],
+     "total": 3308
+    },
+    "icon": "Shaman-Elemental",
+    "id": 8,
+    "killingBlow": {
+     "abilityIcon": "spell_frost_frostnova.jpg",
+     "guid": 1294444,
+     "name": "Freezing Trap",
+     "type": 16
+    },
+    "name": "Ziz Questionable",
+    "overkill": 146,
+    "timestamp": 7291916,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1294269,
+       "icon": "spell_fire_flametounge.jpg",
+       "name": "Burning Blade",
+       "total": 2784,
+       "type": 4
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 2238,
+       "type": 1
+      },
+      {
+       "guid": 1294273,
+       "icon": "spell_frost_frostbrand.jpg",
+       "name": "Chilling Blade",
+       "total": 1136,
+       "type": 16
+      },
+      {
+       "guid": 1288847,
+       "icon": "spell_frost_frostblast.jpg",
+       "name": "Freezing Arrow",
+       "total": 938,
+       "type": 16
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 128,
+     "damageAbilities": [],
+     "overheal": 5399,
+     "sources": [
+      {
+       "name": "Tracker Stillwind",
+       "total": 7096,
+       "type": "Boss"
+      }
+     ],
+     "total": 7096
+    },
+    "deathWindow": 6419,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_frost_frostbrand.jpg",
+       "guid": 1294273,
+       "name": "Chilling Blade",
+       "type": 16
+      },
+      "amount": 379,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 42,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7382140,
+      "type": "damage",
+      "unmitigatedAmount": 421
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_frost_frostbrand.jpg",
+       "guid": 1294273,
+       "name": "Chilling Blade",
+       "type": 16
+      },
+      "amount": 378,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 43,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7380140,
+      "type": "damage",
+      "unmitigatedAmount": 421
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_flametounge.jpg",
+       "guid": 1294269,
+       "name": "Burning Blade",
+       "type": 4
+      },
+      "amount": 2784,
+      "fight": 29,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 653,
+      "resisted": 344,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 7379139,
+      "type": "damage",
+      "unmitigatedAmount": 3437
+     }
+    ],
+    "fight": 29,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 972,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 736,
+       "type": 8
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 183,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294273,
+       "icon": "spell_frost_frostbrand.jpg",
+       "name": "Chilling Blade",
+       "total": 753,
+       "type": 16
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 648,
+       "type": 1
+      },
+      {
+       "guid": 1294269,
+       "icon": "spell_fire_flametounge.jpg",
+       "name": "Burning Blade",
+       "total": 324,
+       "type": 4
+      },
+      {
+       "guid": 1288847,
+       "icon": "spell_frost_frostblast.jpg",
+       "name": "Freezing Arrow",
+       "total": 166,
+       "type": 16
+      }
+     ],
+     "sources": [
+      {
+       "name": "Nylaki Moonlight",
+       "total": 1708,
+       "type": "Druid"
+      },
+      {
+       "name": "Arnok Uruk",
+       "total": 183,
+       "type": "Warrior"
+      }
+     ],
+     "total": 1891
+    },
+    "icon": "Warrior-Protection",
+    "id": 15,
+    "name": "Arnok Uruk",
+    "overkill": 0,
+    "timestamp": 7382198,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1287976,
+       "icon": "ability_hunter_barbedshot.jpg",
+       "name": "Serrated Barb",
+       "total": 6296,
+       "type": 1
+      },
+      {
+       "guid": 1294353,
+       "icon": "spell_frost_glacier.jpg",
+       "name": "Freezing Trap",
+       "total": 2063,
+       "type": 16
+      },
+      {
+       "guid": 1294444,
+       "icon": "spell_frost_frostnova.jpg",
+       "name": "Freezing Trap",
+       "total": 338,
+       "type": 16
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Tracker Stillwind",
+       "total": 6296,
+       "type": "Boss"
+      },
+      {
+       "name": "Freezing Trap",
+       "total": 2063,
+       "type": "NPC"
+      },
+      {
+       "name": "Freezing Trap",
+       "total": 338,
+       "type": "NPC"
+      }
+     ],
+     "total": 8697
+    },
+    "deathWindow": 15020,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_hunter_barbedshot.jpg",
+       "guid": 1287976,
+       "name": "Serrated Barb",
+       "type": 1
+      },
+      "amount": 38,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 793,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7382841,
+      "type": "damage",
+      "unmitigatedAmount": 831
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_frost_frostnova.jpg",
+       "guid": 1294444,
+       "name": "Freezing Trap",
+       "type": 16
+      },
+      "amount": 169,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 99,
+      "sourceInstance": 10,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 7382456,
+      "type": "damage",
+      "unmitigatedAmount": 169
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_frost_glacier.jpg",
+       "guid": 1294353,
+       "name": "Freezing Trap",
+       "type": 16
+      },
+      "amount": 2063,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 98,
+      "sourceInstance": 10,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 7380415,
+      "type": "damage",
+      "unmitigatedAmount": 2063
+     }
+    ],
+    "fight": 29,
+    "guid": 6674972,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10961,
+       "icon": "spell_holy_prayerofhealing02.jpg",
+       "name": "Prayer of Healing (Rank 4)",
+       "total": 889,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 813,
+       "type": 2
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 549,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1287976,
+       "icon": "ability_hunter_barbedshot.jpg",
+       "name": "Serrated Barb",
+       "total": 2251,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 889,
+       "type": "Priest"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 813,
+       "type": "Priest"
+      },
+      {
+       "name": "Evo Godslayer",
+       "total": 549,
+       "type": "Rogue"
+      }
+     ],
+     "total": 2251
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "ability_hunter_barbedshot.jpg",
+     "guid": 1287976,
+     "name": "Serrated Barb",
+     "type": 1
+    },
+    "name": "Evo Godslayer",
+    "overkill": 793,
+    "timestamp": 7382841,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1294269,
+       "icon": "spell_fire_flametounge.jpg",
+       "name": "Burning Blade",
+       "total": 6747,
+       "type": 4
+      },
+      {
+       "guid": 1289053,
+       "icon": "inv_111_hunter_ability_doubleknock.jpg",
+       "name": "Multi-Shot",
+       "total": 868,
+       "type": 1
+      },
+      {
+       "guid": 1294444,
+       "icon": "spell_frost_frostnova.jpg",
+       "name": "Freezing Trap",
+       "total": 507,
+       "type": 16
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1164,
+     "sources": [
+      {
+       "name": "Tracker Stillwind",
+       "total": 7615,
+       "type": "Boss"
+      },
+      {
+       "name": "Freezing Trap",
+       "total": 507,
+       "type": "NPC"
+      }
+     ],
+     "total": 8122
+    },
+    "deathWindow": 12556,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_flametounge.jpg",
+       "guid": 1294269,
+       "name": "Burning Blade",
+       "type": 4
+      },
+      "amount": 3103,
+      "fight": 29,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 372,
+      "overkill": 239,
+      "resisted": 371,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "timestamp": 7393196,
+      "type": "damage",
+      "unmitigatedAmount": 3714
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_111_hunter_ability_doubleknock.jpg",
+       "guid": 1289053,
+       "name": "Multi-Shot",
+       "type": 1
+      },
+      "amount": 868,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 414,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "timestamp": 7390153,
+      "type": "damage",
+      "unmitigatedAmount": 1282
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_flametounge.jpg",
+       "guid": 1294269,
+       "name": "Burning Blade",
+       "type": 4
+      },
+      "amount": 3405,
+      "fight": 29,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 378,
+      "resisted": 378,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 3,
+      "targetIsFriendly": true,
+      "timestamp": 7385337,
+      "type": "damage",
+      "unmitigatedAmount": 3783
+     }
+    ],
+    "fight": 29,
+    "guid": 731833,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 894,
+       "type": 2
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 366,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1289053,
+       "icon": "inv_111_hunter_ability_doubleknock.jpg",
+       "name": "Multi-Shot",
+       "total": 868,
+       "type": 1
+      },
+      {
+       "guid": 1294269,
+       "icon": "spell_fire_flametounge.jpg",
+       "name": "Burning Blade",
+       "total": 392,
+       "type": 4
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 894,
+       "type": "Priest"
+      },
+      {
+       "name": "Kenpachi Zaaraki",
+       "total": 366,
+       "type": "Rogue"
+      }
+     ],
+     "total": 1260
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 3,
+    "killingBlow": {
+     "abilityIcon": "spell_fire_flametounge.jpg",
+     "guid": 1294269,
+     "name": "Burning Blade",
+     "type": 4
+    },
+    "name": "Kenpachi Zaaraki",
+    "overkill": 239,
+    "timestamp": 7393204,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1289053,
+       "icon": "inv_111_hunter_ability_doubleknock.jpg",
+       "name": "Multi-Shot",
+       "total": 4144,
+       "type": 1
+      },
+      {
+       "guid": 1287976,
+       "icon": "ability_hunter_barbedshot.jpg",
+       "name": "Serrated Barb",
+       "total": 2192,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1112,
+     "sources": [
+      {
+       "name": "Tracker Stillwind",
+       "total": 6336,
+       "type": "Boss"
+      }
+     ],
+     "total": 6336
+    },
+    "deathWindow": 4243,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_hunter_barbedshot.jpg",
+       "guid": 1287976,
+       "name": "Serrated Barb",
+       "type": 1
+      },
+      "amount": 1711,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 481,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 7394396,
+      "type": "damage",
+      "unmitigatedAmount": 2192
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_111_hunter_ability_doubleknock.jpg",
+       "guid": 1289053,
+       "name": "Multi-Shot",
+       "type": 1
+      },
+      "amount": 1035,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 278,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 7393154,
+      "type": "damage",
+      "unmitigatedAmount": 1313
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_111_hunter_ability_doubleknock.jpg",
+       "guid": 1289053,
+       "name": "Multi-Shot",
+       "type": 1
+      },
+      "amount": 978,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 262,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 7392146,
+      "type": "damage",
+      "unmitigatedAmount": 1240
+     }
+    ],
+    "fight": 29,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Mage-Arcane",
+    "id": 12,
+    "killingBlow": {
+     "abilityIcon": "ability_hunter_barbedshot.jpg",
+     "guid": 1287976,
+     "name": "Serrated Barb",
+     "type": 1
+    },
+    "name": "Mugisan Xii",
+    "overkill": 481,
+    "timestamp": 7394405,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1294269,
+       "icon": "spell_fire_flametounge.jpg",
+       "name": "Burning Blade",
+       "total": 12027,
+       "type": 4
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Tracker Stillwind",
+       "total": 12027,
+       "type": "Boss"
+      }
+     ],
+     "total": 12027
+    },
+    "deathWindow": 16336,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_flametounge.jpg",
+       "guid": 1294269,
+       "name": "Burning Blade",
+       "type": 4
+      },
+      "amount": 3644,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 451,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 7401673,
+      "type": "damage",
+      "unmitigatedAmount": 3545
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_flametounge.jpg",
+       "guid": 1294269,
+       "name": "Burning Blade",
+       "type": 4
+      },
+      "amount": 3820,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 7393195,
+      "type": "damage",
+      "unmitigatedAmount": 3473
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_flametounge.jpg",
+       "guid": 1294269,
+       "name": "Burning Blade",
+       "type": 4
+      },
+      "amount": 4112,
+      "fight": 29,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 62,
+      "sourceIsFriendly": false,
+      "sourceMarker": 4,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 7385337,
+      "type": "damage",
+      "unmitigatedAmount": 3738
+     }
+    ],
+    "fight": 29,
+    "guid": 1514170,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 2523,
+       "type": 2
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1306,
+       "type": 2
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 671,
+       "type": 2
+      },
+      {
+       "guid": 20007,
+       "icon": "spell_holy_blessingofstrength.jpg",
+       "name": "Holy Strength",
+       "total": 116,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294269,
+       "icon": "spell_fire_flametounge.jpg",
+       "name": "Burning Blade",
+       "total": 4616,
+       "type": 4
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 2201,
+       "type": "Priest"
+      },
+      {
+       "name": "Zazza Jr",
+       "total": 1628,
+       "type": "Priest"
+      },
+      {
+       "name": "Firedust Asheborn",
+       "total": 787,
+       "type": "Warrior"
+      }
+     ],
+     "total": 4616
+    },
+    "icon": "Warrior-Fury",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "spell_fire_flametounge.jpg",
+     "guid": 1294269,
+     "name": "Burning Blade",
+     "type": 4
+    },
+    "name": "Firedust Asheborn",
+    "overkill": 451,
+    "timestamp": 7401690,
+    "type": "Warrior"
+   }
+  ]
+ }
+}

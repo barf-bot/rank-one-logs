@@ -1,0 +1,546 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_ammo_snowball.jpg",
+    "actor": 24,
+    "actorIcon": "custom-icon-spell_frost_iceshard.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1302846,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 3535,
+      "min": 3535,
+      "total": 10605,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Snowlder Toss",
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 10605,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3535,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 3535,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Moon Magic",
+      "total": 3535,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 10605,
+    "type": 16,
+    "uses": 12
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 24,
+    "actorIcon": "custom-icon-spell_frost_iceshard.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 32,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1013,
+      "count": 15,
+      "max": 1186,
+      "min": 825,
+      "total": 14426,
+      "totalReduced": 13413,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 1863,
+      "min": 1863,
+      "total": 1863,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 10,
+      "max": 1054,
+      "min": 810,
+      "total": 8757,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 1714,
+      "min": 1277,
+      "total": 8810,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 18,
+    "missdetails": [
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 12,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 47516,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 33856,
+      "totalReduced": 32843,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 20821,
+      "totalReduced": 19808,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 13035,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 33856,
+    "totalReduced": 32843,
+    "type": 1,
+    "uses": 50
+   },
+   {
+    "abilityIcon": "spell_frost_icestorm.jpg",
+    "actor": 24,
+    "actorIcon": "custom-icon-spell_frost_iceshard.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1311628,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 80,
+      "max": 683,
+      "min": 367,
+      "total": 41264,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 1013,
+      "count": 50,
+      "max": 759,
+      "min": 526,
+      "total": 30148,
+      "totalReduced": 29135,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Blizzard",
+    "overheal": 5803,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 71412,
+      "totalReduced": 70399,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 8594,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 7709,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 7240,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 7182,
+      "type": "Priest"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 7008,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 130,
+    "tickMissCount": 0,
+    "total": 71412,
+    "totalReduced": 70399,
+    "type": 16,
+    "uptime": 29967
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 13,
+    "actorIcon": "Rogue",
+    "actorName": "Evo Godslayer",
+    "actorType": "Rogue",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 330,
+      "min": 330,
+      "total": 330,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 83,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 330,
+      "type": "Rogue"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 330,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 330,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_frost_iceclaw.jpg",
+    "actor": 24,
+    "actorIcon": "custom-icon-spell_frost_iceshard.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1302623,
+    "hitCount": 13,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 9,
+      "max": 3095,
+      "min": 2063,
+      "total": 21823,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 3387,
+      "min": 2761,
+      "total": 12244,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rime Slam",
+    "overheal": 2247,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 34067,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 23263,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 10804,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 34067,
+    "type": 16,
+    "uses": 13
+   },
+   {
+    "abilityIcon": "spell_frost_iceshard.jpg",
+    "actor": 24,
+    "actorIcon": "custom-icon-spell_frost_iceshard.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1305105,
+    "hitCount": 20,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1013,
+      "count": 7,
+      "max": 1809,
+      "min": 1206,
+      "total": 10750,
+      "totalReduced": 9737,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 13,
+      "max": 2278,
+      "min": 1675,
+      "total": 23309,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Stalagmite Upheaval",
+    "overheal": 1243,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 34059,
+      "totalReduced": 33046,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 9882,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 8753,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 7906,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 5025,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Firedust Asheborn",
+      "total": 2493,
+      "totalReduced": 1480,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 34059,
+    "totalReduced": 33046,
+    "type": 16,
+    "uses": 15
+   },
+   {
+    "abilityIcon": "spell_frost_iceshard.jpg",
+    "actor": 24,
+    "actorIcon": "custom-icon-spell_frost_iceshard.jpg",
+    "actorName": "Chillhowl",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1302989,
+    "hitCount": 29,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 17,
+      "max": 1327,
+      "min": 1072,
+      "total": 19869,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 12,
+      "max": 1769,
+      "min": 1340,
+      "total": 17018,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Stalagmite Upheaval",
+    "overheal": 2911,
+    "sources": [
+     {
+      "name": "Chillhowl",
+      "total": 36887,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 6968,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 6164,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 5601,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3752,
+      "type": "Priest"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 3618,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 36887,
+    "type": 16,
+    "uses": 15
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 165969
+ }
+}
