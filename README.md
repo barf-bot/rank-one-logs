@@ -9,11 +9,12 @@ Multi-boss-native, positioning-aware, empirically benchmarked, table-first Warcr
 3. **Positioning & Telemetry (`scripts/analyzers/positioning.py`):** Uses WCL v2 `includeResources: true` (`x`, `y`, `armor`, `classResources`, `mapID`) with a strict `<=2000 ms` freshness guard to detect spread/clump violations in yards, armor-shredded tank melee hits (objective missed tank swaps), exact `boss_max_hp` for kill-gap math, and healer mana% at early deaths.
 4. **Table-First Reports (`scripts/analyze.py`):** Top Priorities table, Raid Boss Scorecard, Progression Boss Deep Dives, Farm Bosses Summary, Master Raid Readiness Matrix, Gear Exceptions (protecting known low-ilvl BiS/Top-Forever items), compact Utility/MVP tables, and a Player Action Table.
 5. **Encounter-Matched Comparison (`scripts/compare.py`):** Compares shared encounters side-by-side (`--encounter <id>` or auto-matched) instead of mixing different bosses.
+6. **SQLite Query Index (`scripts/raid_db.py` -> `data/raids.sqlite`):** Denormalized, derived SQLite database (~2.6 MB vs 52 MB raw JSON, built in ~1.2 s, auto-updated by `fetch_report.py`, gitignored). Powers instant Markdown-table CLI queries and `barf-bot`'s read-only `raid_logs` plugin (no JSON parsing, safe for all Discord users).
 
 ## Quickstart
 
 ```bash
-# 1. Archive a report (v4 multi-boss + positioning + rankings + add switches)
+# 1. Archive a report (v4 multi-boss + positioning + rankings + add switches + SQLite upsert)
 python3 scripts/fetch_report.py "https://forever.warcraftlogs.com/reports/ZwGK8Ba6CNmJxYWv" \
   --label "Barrow Deeps - 2026-12-23"
 
@@ -30,6 +31,15 @@ python3 scripts/analyze.py ZwGK8Ba6CNmJxYWv --list-encounters    # list bosses i
 python3 scripts/analyze.py ZwGK8Ba6CNmJxYWv --encounter 3490     # single-boss deep dive
 python3 scripts/analyze.py ZwGK8Ba6CNmJxYWv --encounter Sonya --player Illinari
 python3 scripts/compare.py y8P2rhfAYznKqHMk ZwGK8Ba6CNmJxYWv --encounter 3490
+
+# 5. Query the SQLite index (instant Markdown tables, read-only SQL)
+python3 scripts/raid_db.py build                                 # rebuild data/raids.sqlite (~1.2s)
+python3 scripts/raid_db.py raids
+python3 scripts/raid_db.py boss --encounter Sonya
+python3 scripts/raid_db.py player --name Nyuki
+python3 scripts/raid_db.py deaths --encounter Sonya --limit 10
+python3 scripts/raid_db.py casts --ability sunder
+python3 scripts/raid_db.py sql "SELECT player_name, COUNT(*) FROM deaths WHERE is_early = 1 GROUP BY player_name ORDER BY 2 DESC LIMIT 10"
 ```
 
 ## Layout

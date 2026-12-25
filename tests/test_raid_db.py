@@ -1,0 +1,152 @@
+"""Unit tests for scripts/raid_db.py (stdlib only)."""
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+
+import raid_db  # noqa: E402
+import test_analyzers  # noqa: E402
+
+
+class TestRaidDb(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmpdir = self._tmp.name
+        self.code = test_analyzers._build_fixture(self.tmpdir)
+        self.db_path = os.path.join(self.tmpdir, "raids.sqlite")
+        self.ref_dir = os.path.join(ROOT, "reference")
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _build(self, report_code: str | None = None) -> dict:
+        return raid_db.build_db(
+            data_dir=self.tmpdir,
+            ref_dir=self.ref_dir,
+            db_path=self.db_path,
+            report_code=report_code,
+        )
+
+    def test_build_and_incremental_upsert(self) -> None:
+        info = self._build()
+        self.assertEqual(info["mode"], "rebuild")
+        self.assertEqual(info["reports_indexed"], 1)
+        self.assertTrue(os.path.isfile(self.db_path))
+
+        # Incremental upsert stays idempotent
+        up = self._build(report_code=self.code)
+        self.assertEqual(up["mode"], "upsert")
+        self.assertEqual(up["reports_indexed"], 1)
+
+        conn = sqlite3.connect(self.db_path)
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0], 1)
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM encounters").fetchone()[0], 1)
+        conn.close()
+
+    def test_all_query_actions(self) -> None:
+        self._build()
+        out_raids = raid_db.run_query({"action": "raids"}, db_path=self.db_path)
+        self.assertIn(self.code, out_raids)
+
+        out_boss = raid_db.run_query({"action": "boss", "encounter": "Ancient"}, db_path=self.db_path)
+        self.assertIn("Ancient of Decay", out_boss)
+        self.assertIn("Pumper", out_boss)
+
+        out_player = raid_db.run_query({"action": "player", "player": "Slacker"}, db_path=self.db_path)
+        self.assertIn("Slacker", out_player)
+
+        out_deaths = raid_db.run_query({"action": "deaths", "early_only": False}, db_path=self.db_path)
+        self.assertIn("Deaths", out_deaths)
+
+        out_mech = raid_db.run_query({"action": "mechanics", "flagged_only": False}, db_path=self.db_path)
+        self.assertIn("Boss Mechanics", out_mech)
+
+        out_gear = raid_db.run_query({"action": "gear", "player": "Slacker"}, db_path=self.db_path)
+        self.assertIn("Green Robe", out_gear)
+
+        out_gear_roster = raid_db.run_query({"action": "gear", "exceptions_only": True}, db_path=self.db_path)
+        self.assertIn("Slacker", out_gear_roster)
+
+        out_casts = raid_db.run_query({"action": "casts", "limit": 10}, db_path=self.db_path)
+        self.assertIn("Ability Casts", out_casts)
+
+        out_cmp = raid_db.run_query({"action": "compare"}, db_path=self.db_path)
+        self.assertIn(self.code, out_cmp)
+
+        out_cmp_enc = raid_db.run_query({"action": "compare", "encounter": "3344"}, db_path=self.db_path)
+        self.assertIn("Ancient of Decay", out_cmp_enc)
+
+        out_schema = raid_db.run_query({"action": "schema"}, db_path=self.db_path)
+        self.assertIn("player_performance", out_schema)
+        self.assertNotIn("encounter_id)", out_schema)
+
+        out_sql = raid_db.run_query(
+            {"action": "sql", "query": "SELECT player_name, ilvl FROM player_readiness ORDER BY ilvl DESC"},
+            db_path=self.db_path,
+        )
+        self.assertIn("Pumper", out_sql)
+
+    def test_sql_readonly_enforcement(self) -> None:
+        self._build()
+        bad_queries = [
+            "DELETE FROM reports",
+            "UPDATE reports SET zone = 'x'",
+            "INSERT INTO meta VALUES ('a', 'b')",
+            "DROP TABLE reports",
+            "PRAGMA table_info(reports)",
+            "ATTACH DATABASE '/tmp/evil.db' AS evil",
+            "SELECT 1; DROP TABLE reports",
+            "SELECT load_extension('evil')",
+            "WITH x AS (SELECT 1) DELETE FROM reports",
+            "",
+        ]
+        for q in bad_queries:
+            res = raid_db.run_query({"action": "sql", "query": q}, db_path=self.db_path)
+            self.assertTrue(res.startswith("ERROR:"), f"Expected ERROR for {q!r}, got: {res!r}")
+
+        # Verify reports table intact
+        conn = sqlite3.connect(self.db_path)
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0], 1)
+        conn.close()
+
+    def test_sql_row_limit_and_truncation(self) -> None:
+        self._build()
+        # Generate >5 rows via recursive CTE
+        res = raid_db.run_query(
+            {
+                "action": "sql",
+                "query": "WITH RECURSIVE c(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM c WHERE n < 20) SELECT n FROM c",
+                "limit": 5,
+            },
+            db_path=self.db_path,
+        )
+        self.assertIn("showing first 5 rows", res)
+        self.assertLessEqual(len(res), raid_db.MAX_RESULT_CHARS)
+
+        # Very wide result gets clamped
+        wide = raid_db._clamp("x" * 12000)
+        self.assertLessEqual(len(wide), raid_db.MAX_RESULT_CHARS)
+        self.assertIn("truncated", wide)
+
+    def test_missing_db_error(self) -> None:
+        missing = os.path.join(self.tmpdir, "does_not_exist.sqlite")
+        res = raid_db.run_query({"action": "raids"}, db_path=missing)
+        self.assertIn("ERROR:", res)
+        self.assertIn("raid_db.py build", res)
+
+    def test_parse_formatting_without_bracket_pct(self) -> None:
+        self.assertEqual(raid_db._fmt_parse(None, None), "-")
+        self.assertEqual(raid_db._fmt_parse(20, None), "20")
+        self.assertEqual(raid_db._fmt_parse(20, 45), "20(45)")
+
+
+if __name__ == "__main__":
+    unittest.main()

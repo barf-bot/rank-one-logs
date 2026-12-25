@@ -402,6 +402,7 @@ def analyze(
         "no_consume_slow_count": no_consume_slow_count,
         "best_fight_id": best_fid,
         "best_pull_autopsies": best_pull_autopsies,
+        "all_records": all_records,
         "starved_deaths": starved_deaths,
         "self_kills": self_kills,
         "player_profiles": player_profiles,

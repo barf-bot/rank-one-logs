@@ -699,6 +699,12 @@ def main() -> None:
     }
     wcl.dump_json(os.path.join(out, "manifest.json"), manifest)
     print(f"Archived v4 {code} -> {out} ({len(boss_ids)} pulls, {len(kills)} kills, {len(wipes)} wipes, {len(enc_summaries)} encounters)")
+    try:
+        import raid_db  # noqa: E402
+        db_info = raid_db.build_db(data_dir=os.path.join(ROOT, "data"), ref_dir=os.path.join(ROOT, "reference"), report_code=code)
+        print(f"Updated SQLite index -> {db_info['db_path']} ({db_info['mode']}, {db_info['elapsed_s']}s)")
+    except Exception as exc:
+        print(f"WARNING: failed to update SQLite index: {exc}", file=sys.stderr)
     if cli.last_rate_limit:
         rl = cli.last_rate_limit
         print(f"WCL API points spent this hour: {rl.get('pointsSpentThisHour')} / {rl.get('limitPerHour')}")

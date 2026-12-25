@@ -22,6 +22,7 @@ This repo archives **Rank One** guild Warcraft Logs reports (`forever.warcraftlo
   - Equivalent raid debuffs (`Sunder`/`Expose Armor`, `Demo Shout`/`Roar`, `Faerie Fire`) merge via overlapping band union (`performance.py`).
   - Always trust WCL's `kill` boolean (not `fightPercentage`, which can be >0% on RP finishes like Del'lynar).
   - Do not judge consumes from `CombatantInfo` alone — merge `player_buffs` + `CombatantInfo` + `consumable_casts`.
+- **SQLite query index (`scripts/raid_db.py`):** Derived index at `data/raids.sqlite` (gitignored, auto-updated by `fetch_report.py`). Prefer `raid_logs` (Hermes plugin) or `scripts/raid_db.py` for ad-hoc lookups instead of parsing raw `data/<code>/*.json` files.
 - **Run tests before committing:**
   ```bash
   python3 -m unittest discover -s tests -v
