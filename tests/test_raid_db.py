@@ -176,6 +176,25 @@ class TestRaidDb(unittest.TestCase):
         self.assertEqual(raid_db._fmt_parse(20, None), "20")
         self.assertEqual(raid_db._fmt_parse(20, 45), "20(45)")
 
+    def test_sim_query_actions_on_real_ref(self) -> None:
+        ws_dir = os.path.join(ROOT, "reference", "wowsims")
+        if not os.path.isdir(ws_dir):
+            self.skipTest("reference/wowsims not generated")
+        self._build()
+        ov = raid_db.run_query({"action": "sim"}, db_path=self.db_path)
+        self.assertIn("sim_items", ov)
+        self.assertIn("Warrior-Fury", ov)
+        spec_out = raid_db.run_query({"action": "sim", "spec": "Warrior-Fury", "tier": "bis"}, db_path=self.db_path)
+        self.assertIn("Thaloruun", spec_out)
+        item_out = raid_db.run_query({"action": "sim", "item": "Thaloruun"}, db_path=self.db_path)
+        self.assertIn("Valdrus Blackthorne", item_out)
+        self.assertIn("str:28", item_out)
+        self.assertIn("Hunter-BeastMastery(bis)", item_out)
+        ench_out = raid_db.run_query({"action": "sim", "enchant": "Necklace"}, db_path=self.db_path)
+        self.assertIn("Enchant Necklace - Strength", ench_out)
+        cons_out = raid_db.run_query({"action": "sim", "consumable": "flask"}, db_path=self.db_path)
+        self.assertIn("Flask of", cons_out)
+
 
 if __name__ == "__main__":
     unittest.main()

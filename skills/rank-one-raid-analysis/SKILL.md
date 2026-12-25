@@ -1,7 +1,7 @@
 ---
 name: rank-one-raid-analysis
-description: "Analyze Rank One WoW: Forever Warcraft Logs raids via the DB-first SQLite architecture: read-only raid_logs tool (15 actions, zero JSON parsing), schema-validated raid_logs_write tool for structured audits & coaching annotations, v4 multi-boss archiver, empirical clean-kill baselines, and sub-agent orchestration."
-version: 3.1.0
+description: "Analyze Rank One WoW: Forever Warcraft Logs raids via the DB-first SQLite architecture: read-only raid_logs tool (16 actions incl. WoWSims Forever sim reference data, zero JSON parsing), schema-validated raid_logs_write tool for structured audits & coaching annotations, v4 multi-boss archiver, empirical clean-kill baselines, and sub-agent orchestration."
+version: 3.2.0
 author: NoTaubsi
 license: MIT
 metadata:
@@ -41,6 +41,7 @@ Available `raid_logs` actions:
 - `action="casts" [, encounter="...", player="...", ability="sunder"]` — ability cast counts & encounter-scoped CPM
 - `action="utility" [, report="...", encounter="..."]` — tank survivability, raid buff coverage, major cooldown usage, and Raid MVPs
 - `action="rules" [, encounter="..."]` — curated boss rules, spread yards, tank-swap rules, empirical Top-Clean baselines, and analysis notes
+- `action="sim" [, spec="...", item="...", enchant="...", consumable="...", tier="bis|prebis", limit=25]` — WoWSims Forever BiS/Pre-BiS presets, items, enchants, and consumables (open to all Discord users)
 - `action="audits" [, slug="...", report="...", player="..."]` — list structured audits or read one full audit (metrics, findings, priorities)
 - `action="annotations" [, report="...", encounter="...", player="..."]` — list coaching/tactical annotations attached to a raid/boss/player
 - `action="compare" [, encounter="...", player="..."]` — multi-raid progression & delta

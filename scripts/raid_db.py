@@ -128,6 +128,67 @@ CREATE TABLE mechanic_rules (
     PRIMARY KEY (encounter_id, ability_name)
 );
 
+CREATE TABLE sim_items (
+    item_id INTEGER PRIMARY KEY,
+    name TEXT,
+    slot INTEGER,
+    slot_name TEXT,
+    quality INTEGER,
+    ilvl INTEGER,
+    phase INTEGER,
+    set_name TEXT,
+    source TEXT,
+    stats_json TEXT
+);
+
+CREATE TABLE sim_enchants (
+    effect_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    item_id INTEGER,
+    spell_id INTEGER,
+    slot INTEGER,
+    slot_name TEXT,
+    extra_slots_json TEXT,
+    quality INTEGER,
+    phase INTEGER,
+    stats_json TEXT,
+    source TEXT,
+    PRIMARY KEY (effect_id, name)
+);
+
+CREATE TABLE sim_consumables (
+    item_id INTEGER PRIMARY KEY,
+    name TEXT,
+    category TEXT,
+    lvl INTEGER,
+    buff_id INTEGER,
+    temp_enchant_id INTEGER,
+    stats_json TEXT
+);
+
+CREATE TABLE sim_presets (
+    wcl_spec TEXT NOT NULL,
+    preset_name TEXT NOT NULL,
+    tier TEXT,
+    wcl_slot INTEGER NOT NULL,
+    slot_name TEXT,
+    item_id INTEGER,
+    item_name TEXT,
+    ilvl INTEGER,
+    enchant_id INTEGER,
+    enchant_name TEXT,
+    source_file TEXT,
+    PRIMARY KEY (wcl_spec, preset_name, wcl_slot)
+);
+
+CREATE INDEX idx_sim_items_name ON sim_items (name COLLATE NOCASE);
+CREATE INDEX idx_sim_items_slot_ilvl ON sim_items (slot, ilvl);
+CREATE INDEX idx_sim_enchants_slot ON sim_enchants (slot);
+CREATE INDEX idx_sim_consumables_cat ON sim_consumables (category);
+CREATE INDEX idx_sim_consumables_buff ON sim_consumables (buff_id);
+CREATE INDEX idx_sim_presets_spec ON sim_presets (wcl_spec);
+CREATE INDEX idx_sim_presets_item ON sim_presets (item_id);
+
 CREATE TABLE reports (
     code TEXT PRIMARY KEY,
     slug TEXT,
@@ -919,6 +980,147 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         mech_rows,
     )
+
+
+def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
+    """Populate sim_items, sim_enchants, sim_consumables, sim_presets from reference/wowsims/."""
+    cur.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS sim_items (
+            item_id INTEGER PRIMARY KEY, name TEXT, slot INTEGER, slot_name TEXT,
+            quality INTEGER, ilvl INTEGER, phase INTEGER, set_name TEXT, source TEXT, stats_json TEXT
+        );
+        CREATE TABLE IF NOT EXISTS sim_enchants (
+            effect_id INTEGER NOT NULL, name TEXT NOT NULL, item_id INTEGER, spell_id INTEGER,
+            slot INTEGER, slot_name TEXT, extra_slots_json TEXT, quality INTEGER, phase INTEGER,
+            stats_json TEXT, source TEXT, PRIMARY KEY (effect_id, name)
+        );
+        CREATE TABLE IF NOT EXISTS sim_consumables (
+            item_id INTEGER PRIMARY KEY, name TEXT, category TEXT, lvl INTEGER,
+            buff_id INTEGER, temp_enchant_id INTEGER, stats_json TEXT
+        );
+        CREATE TABLE IF NOT EXISTS sim_presets (
+            wcl_spec TEXT NOT NULL, preset_name TEXT NOT NULL, tier TEXT, wcl_slot INTEGER NOT NULL,
+            slot_name TEXT, item_id INTEGER, item_name TEXT, ilvl INTEGER, enchant_id INTEGER,
+            enchant_name TEXT, source_file TEXT, PRIMARY KEY (wcl_spec, preset_name, wcl_slot)
+        );
+        """
+    )
+    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_presets"):
+        cur.execute(f"DELETE FROM {tbl}")
+
+    ws_dir = os.path.join(ref_dir, "wowsims")
+    if not os.path.isdir(ws_dir):
+        return
+
+    items = common.load_json(os.path.join(ws_dir, "items.json"), []) or []
+    cur.executemany(
+        """INSERT OR REPLACE INTO sim_items (
+            item_id, name, slot, slot_name, quality, ilvl, phase, set_name, source, stats_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                int(it["id"]),
+                it.get("name") or "",
+                it.get("slot"),
+                it.get("slot_name") or "",
+                int(it.get("quality") or 0),
+                int(it.get("ilvl") or 0),
+                int(it.get("phase") or 0),
+                it.get("set_name") or "",
+                it.get("source") or "",
+                json.dumps(it.get("stats") or {}, sort_keys=True),
+            )
+            for it in items
+            if it.get("id")
+        ],
+    )
+
+    enchants = common.load_json(os.path.join(ws_dir, "enchants.json"), []) or []
+    cur.executemany(
+        """INSERT OR REPLACE INTO sim_enchants (
+            effect_id, name, item_id, spell_id, slot, slot_name,
+            extra_slots_json, quality, phase, stats_json, source
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                int(e["effect_id"]),
+                e.get("name") or "",
+                e.get("item_id"),
+                e.get("spell_id"),
+                e.get("slot"),
+                e.get("slot_name") or "",
+                json.dumps(e.get("extra_slots") or []),
+                int(e.get("quality") or 0),
+                int(e.get("phase") or 0),
+                json.dumps(e.get("stats") or {}, sort_keys=True),
+                e.get("source") or "",
+            )
+            for e in enchants
+            if e.get("effect_id") and e.get("name")
+        ],
+    )
+
+    consumables = common.load_json(os.path.join(ws_dir, "consumables.json"), []) or []
+    cur.executemany(
+        """INSERT OR REPLACE INTO sim_consumables (
+            item_id, name, category, lvl, buff_id, temp_enchant_id, stats_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                int(c["item_id"]),
+                c.get("name") or "",
+                c.get("category") or "",
+                int(c.get("lvl") or 0),
+                c.get("buff_id"),
+                c.get("temp_enchant_id"),
+                json.dumps(c.get("stats") or {}, sort_keys=True),
+            )
+            for c in consumables
+            if c.get("item_id")
+        ],
+    )
+
+    presets = common.load_json(os.path.join(ws_dir, "presets.json"), []) or []
+    p_rows = []
+    for pr in presets:
+        wspec = pr.get("wcl_spec") or ""
+        pname = pr.get("preset_name") or ""
+        tier = pr.get("tier") or "bis"
+        sfile = pr.get("source_file") or ""
+        for s in pr.get("slots") or []:
+            if s.get("wcl_slot") is None:
+                continue
+            p_rows.append((
+                wspec,
+                pname,
+                tier,
+                int(s["wcl_slot"]),
+                s.get("slot_name") or "",
+                s.get("item_id"),
+                s.get("item_name") or "",
+                int(s.get("ilvl") or 0),
+                s.get("enchant_id"),
+                s.get("enchant_name") or "",
+                sfile,
+            ))
+    cur.executemany(
+        """INSERT OR REPLACE INTO sim_presets (
+            wcl_spec, preset_name, tier, wcl_slot, slot_name,
+            item_id, item_name, ilvl, enchant_id, enchant_name, source_file
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        p_rows,
+    )
+
+    meta = common.load_json(os.path.join(ws_dir, "meta.json"), {}) or {}
+    if meta:
+        cur.executemany(
+            "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+            [
+                ("wowsims_tag", str(meta.get("wowsims_tag") or "")),
+                ("wowsims_commit", str(meta.get("wowsims_commit") or "")),
+            ],
+        )
 
 
 def _insert_gear_rows(
@@ -2020,6 +2222,7 @@ def build_db(
                 with conn:
                     if not editorial_only and report_code:
                         _ingest_reference_rules(conn.cursor(), ref_dir)
+                        _ingest_wowsims_reference(conn.cursor(), ref_dir)
                         _ingest_fallback_icons(conn.cursor())
                         _ingest_report_conn(conn, report_code, data_dir, ref_dir)
                     acnt, ncnt = editorial.ingest_all_editorial_conn(conn, editorial_dir=ed_dir)
@@ -2054,6 +2257,7 @@ def build_db(
         conn.executescript(SCHEMA_SQL)
         with conn:
             _ingest_reference_rules(conn.cursor(), ref_dir)
+            _ingest_wowsims_reference(conn.cursor(), ref_dir)
             _ingest_fallback_icons(conn.cursor())
             for c in codes:
                 _ingest_report_conn(conn, c, data_dir, ref_dir)
@@ -2675,6 +2879,135 @@ def query_utility(
     return _clamp("\n".join(lines))
 
 
+def _fmt_stats(stats_json: str | None) -> str:
+    try:
+        d = json.loads(stats_json or "{}")
+    except (TypeError, ValueError):
+        return "-"
+    if not isinstance(d, dict) or not d:
+        return "-"
+    return ", ".join(f"{k}:{v}" for k, v in sorted(d.items()))
+
+
+def query_sim(
+    conn: sqlite3.Connection,
+    spec: str | None = None,
+    item: str | None = None,
+    enchant: str | None = None,
+    consumable: str | None = None,
+    tier: str | None = None,
+    limit: int = 25,
+) -> str:
+    has_tbl = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='sim_items'"
+    ).fetchone()
+    if not has_tbl:
+        return "No `sim_*` reference tables found in this DB. Run `python3 scripts/import_wowsims.py && python3 scripts/raid_db.py build`."
+    lim = max(1, min(int(limit or 25), MAX_SQL_LIMIT))
+
+    if spec:
+        q = str(spec).strip()
+        row = conn.execute(
+            "SELECT DISTINCT wcl_spec FROM sim_presets WHERE LOWER(wcl_spec) = LOWER(?) LIMIT 1", (q,)
+        ).fetchone()
+        if not row:
+            row = conn.execute(
+                "SELECT DISTINCT wcl_spec FROM sim_presets WHERE LOWER(wcl_spec) LIKE LOWER(?) ORDER BY wcl_spec LIMIT 1",
+                (f"%{q}%",),
+            ).fetchone()
+        if not row:
+            return f"No wowsims preset matching spec `{spec}`."
+        wspec = row[0]
+        params: list[Any] = [wspec]
+        where = "p.wcl_spec = ?"
+        if tier:
+            where += " AND LOWER(p.tier) = LOWER(?)"
+            params.append(tier.strip())
+        rows = conn.execute(
+            f"""SELECT p.tier, p.preset_name, p.slot_name, p.item_name, p.ilvl, p.enchant_name, COALESCE(i.source, '') AS source
+                FROM sim_presets p LEFT JOIN sim_items i ON i.item_id = p.item_id
+                WHERE {where}
+                ORDER BY CASE p.tier WHEN 'bis' THEN 0 ELSE 1 END, p.preset_name, p.wcl_slot""",
+            params,
+        ).fetchall()
+        # Show compact per-slot summary if multiple presets exist
+        out_rows = [[r["tier"], r["preset_name"], r["slot_name"], r["item_name"], r["ilvl"], r["enchant_name"] or "-", r["source"] or "-"] for r in rows[:lim]]
+        note = f"\n\n_(showing {len(out_rows)}/{len(rows)} rows — pass `tier='bis'` or `'prebis'` or higher `limit`)_" if len(rows) > len(out_rows) else ""
+        return _clamp(f"### WoWSims Presets: {wspec}\n\n" + _md_table(["Tier", "Preset", "Slot", "Item", "iLvl", "Enchant", "Source"], out_rows) + note)
+
+    if item:
+        q = str(item).strip()
+        if q.isdigit():
+            rows = conn.execute("SELECT * FROM sim_items WHERE item_id = ?", (int(q),)).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM sim_items WHERE LOWER(name) LIKE LOWER(?) ORDER BY ilvl DESC, quality DESC LIMIT ?",
+                (f"%{q}%", lim),
+            ).fetchall()
+        if not rows:
+            return f"No wowsims item matching `{item}`."
+        table_rows = []
+        for r in rows:
+            specs = [x[0] for x in conn.execute(
+                "SELECT DISTINCT wcl_spec || '(' || tier || ')' FROM sim_presets WHERE item_id = ? ORDER BY 1 LIMIT 4",
+                (r["item_id"],),
+            ).fetchall()]
+            table_rows.append([
+                r["item_id"], r["name"], r["slot_name"] or "-", r["ilvl"],
+                _fmt_stats(r["stats_json"]), r["set_name"] or "-", r["source"] or "-",
+                ", ".join(specs) or "-",
+            ])
+        return _clamp(f"### WoWSims Items: `{item}`\n\n" + _md_table(["ID", "Name", "Slot", "iLvl", "Stats", "Set", "Source", "Presets"], table_rows))
+
+    if enchant:
+        q = str(enchant).strip()
+        rows = conn.execute(
+            """SELECT * FROM sim_enchants
+               WHERE LOWER(name) LIKE LOWER(?) OR LOWER(slot_name) LIKE LOWER(?)
+               ORDER BY phase, slot, name LIMIT ?""",
+            (f"%{q}%", f"%{q}%", lim),
+        ).fetchall()
+        if not rows:
+            return f"No wowsims enchant matching `{enchant}`."
+        return _clamp(f"### WoWSims Enchants: `{enchant}`\n\n" + _md_table(
+            ["EffectID", "Name", "Slot", "Stats", "Source"],
+            [[r["effect_id"], r["name"], r["slot_name"] or "-", _fmt_stats(r["stats_json"]), r["source"] or "-"] for r in rows],
+        ))
+
+    if consumable:
+        q = str(consumable).strip()
+        rows = conn.execute(
+            """SELECT * FROM sim_consumables
+               WHERE LOWER(category) = LOWER(?) OR LOWER(name) LIKE LOWER(?)
+               ORDER BY lvl DESC, name LIMIT ?""",
+            (q, f"%{q}%", lim),
+        ).fetchall()
+        if not rows:
+            return f"No wowsims consumable matching `{consumable}`."
+        return _clamp(f"### WoWSims Consumables: `{consumable}`\n\n" + _md_table(
+            ["ItemID", "Name", "Category", "Lvl", "BuffID", "Stats"],
+            [[r["item_id"], r["name"], r["category"], r["lvl"], r["buff_id"] or "-", _fmt_stats(r["stats_json"])] for r in rows],
+        ))
+
+    # Overview
+    meta_rows = {r[0]: r[1] for r in conn.execute("SELECT key, value FROM meta WHERE key IN ('wowsims_tag', 'wowsims_commit')").fetchall()}
+    n_items = conn.execute("SELECT COUNT(*) FROM sim_items").fetchone()[0]
+    n_ench = conn.execute("SELECT COUNT(*) FROM sim_enchants").fetchone()[0]
+    n_cons = conn.execute("SELECT COUNT(*) FROM sim_consumables").fetchone()[0]
+    n_pres = conn.execute("SELECT COUNT(DISTINCT wcl_spec || ':' || preset_name) FROM sim_presets").fetchone()[0]
+    specs = [r[0] for r in conn.execute("SELECT DISTINCT wcl_spec FROM sim_presets ORDER BY wcl_spec").fetchall()]
+    tag_s = meta_rows.get("wowsims_tag") or "-"
+    sha_s = meta_rows.get("wowsims_commit") or "-"
+    return _clamp(
+        f"### WoWSims Forever Reference (`{tag_s}` / `{sha_s}`)\n\n"
+        + _md_table(
+            ["Table", "Count"],
+            [["sim_items", n_items], ["sim_enchants", n_ench], ["sim_consumables", n_cons], ["sim_presets (sets)", n_pres], ["specs", len(specs)]],
+        )
+        + f"\n\n**Available Specs ({len(specs)}):** " + (", ".join(specs) if specs else "-")
+    )
+
+
 def query_rules(conn: sqlite3.Connection, encounter: str | None = None) -> str:
     if not encounter:
         rows = conn.execute(
@@ -2977,6 +3310,16 @@ def run_query(args: dict[str, Any], db_path: str = DEFAULT_DB_PATH) -> str:
             return query_utility(conn, args.get("report"), args.get("encounter"))
         if action == "rules":
             return query_rules(conn, args.get("encounter"))
+        if action == "sim":
+            return query_sim(
+                conn,
+                spec=args.get("spec"),
+                item=args.get("item"),
+                enchant=args.get("enchant"),
+                consumable=args.get("consumable"),
+                tier=args.get("tier"),
+                limit=int(args.get("limit") or 25),
+            )
         if action == "audits":
             return query_audits(conn, args.get("slug"), args.get("report"), args.get("player"))
         if action == "annotations":
@@ -3164,6 +3507,14 @@ def main() -> None:
     pru = sub.add_parser("rules", help="Query curated boss rules and clean-kill baselines")
     pru.add_argument("--encounter")
 
+    psi = sub.add_parser("sim", help="Query WoWSims Forever reference items, enchants, consumables, and BiS/Pre-BiS presets")
+    psi.add_argument("--spec")
+    psi.add_argument("--item")
+    psi.add_argument("--enchant")
+    psi.add_argument("--consumable")
+    psi.add_argument("--tier")
+    psi.add_argument("--limit", type=int, default=25)
+
     pau = sub.add_parser("audits", help="List or display structured audits")
     pau.add_argument("--slug")
     pau.add_argument("--report")
@@ -3275,6 +3626,11 @@ def main() -> None:
         req.update({"report": ns.report, "encounter": ns.encounter})
     elif ns.cmd == "rules":
         req.update({"encounter": ns.encounter})
+    elif ns.cmd == "sim":
+        req.update({
+            "spec": ns.spec, "item": ns.item, "enchant": ns.enchant,
+            "consumable": ns.consumable, "tier": ns.tier, "limit": ns.limit,
+        })
     elif ns.cmd == "audits":
         req.update({"slug": ns.slug, "report": ns.report, "player": ns.player})
     elif ns.cmd == "annotations":

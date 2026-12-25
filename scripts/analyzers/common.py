@@ -121,6 +121,55 @@ def load_prebis(spec_key: str, ref_dir: str = REF_DIR) -> tuple[dict[str, Any] |
     return None, "none"
 
 
+def load_consumes_reference(ref_dir: str = REF_DIR) -> dict[str, Any]:
+    """Load reference/consumes.json enriched with buff IDs from reference/wowsims/consumables.json."""
+    base = load_json(os.path.join(ref_dir, "consumes.json"), {}) or {}
+    ws_cons = load_json(os.path.join(ref_dir, "wowsims", "consumables.json"))
+    if not isinstance(ws_cons, list) or not ws_cons:
+        return base
+    # Shallow-clone categories so we never mutate cached/shared dicts
+    cats = base.get("categories") or {}
+    excluded_low = {str(n).strip().lower() for n in (base.get("excluded_buff_names") or [])}
+    cloned_cats: dict[str, dict[str, Any]] = {}
+    for k, v in cats.items():
+        cloned_cats[k] = {
+            **v,
+            "ids": list(v.get("ids") or []),
+            "name_exact": list(v.get("name_exact") or []),
+        }
+    cat_id_sets = {k: set(v["ids"]) for k, v in cloned_cats.items()}
+    caster_keys = {"sp", "heal", "int", "mp5", "arc_sp", "fire_sp", "frost_sp", "shad_sp", "nat_sp", "holy_sp"}
+    def_keys = {"armor", "bonus_armor", "armor_no_mods", "sta", "def", "dodge", "parry", "block", "bv", "hp5"}
+    for item in ws_cons:
+        if not isinstance(item, dict):
+            continue
+        nm = str(item.get("name") or "").strip()
+        if not nm or nm.lower() in excluded_low:
+            continue
+        bid = item.get("buff_id")
+        if not isinstance(bid, int) or bid <= 0:
+            continue
+        cat = str(item.get("category") or "")
+        target_key: str | None = None
+        if cat == "flask":
+            target_key = "flask"
+        elif cat == "food":
+            target_key = "food"
+        elif cat == "elixir":
+            stats = item.get("stats") or {}
+            if any(sk in stats for sk in caster_keys):
+                target_key = "elixir_caster"
+            elif any(sk in stats for sk in def_keys):
+                target_key = "elixir_defensive"
+            else:
+                target_key = "elixir_physical"
+        if target_key and target_key in cloned_cats:
+            if bid not in cat_id_sets[target_key]:
+                cloned_cats[target_key]["ids"].append(bid)
+                cat_id_sets[target_key].add(bid)
+    return {**base, "categories": cloned_cats}
+
+
 def classify_subrole(role: str, spec: str, cls: str) -> str:
     """Return one of: tank, healer, melee_dps, ranged_physical, caster_dps."""
     if role == "tank" or spec in TANK_SPECS:
@@ -302,7 +351,7 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
         "rankings": {},
         "positioning": {},
         "add_switches": {},
-        "ref_consumes": load_json(os.path.join(ref_dir, "consumes.json"), {}),
+        "ref_consumes": load_consumes_reference(ref_dir),
         "ref_enchants": load_json(os.path.join(ref_dir, "enchants.json"), {}),
         "ref_raid_debuffs": load_json(os.path.join(ref_dir, "raid_debuffs.json"), {}),
         "ref_cooldowns": load_json(os.path.join(ref_dir, "cooldowns.json"), {}),
