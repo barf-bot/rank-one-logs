@@ -56,6 +56,28 @@ FALLBACK_ABILITY_ICONS: dict[str, str] = {
     "melee": "ability_meleedamage.jpg",
 }
 
+TANK_SPECS = {"protection", "guardian", "blood"}
+HEALER_SPECS = {"holy", "discipline", "restoration"}
+ROLE_SUFFIX_RE = re.compile(r"\s*\((dps|tank|healer|heal)\)\s*$", re.IGNORECASE)
+ROLE_TITLES = {"tank": "Tank", "healer": "Healer", "dps": "DPS"}
+ROLE_SVG_PATHS = {
+    "tank": (
+        '<path d="M12 2.2 4.5 5.4v5.7c0 4.9 3.2 9.4 7.5 10.7 '
+        '4.3-1.3 7.5-5.8 7.5-10.7V5.4L12 2.2z" '
+        'fill="currentColor" fill-opacity="0.28" stroke="currentColor" '
+        'stroke-width="1.9" stroke-linejoin="round"/>'
+    ),
+    "healer": (
+        '<path d="M9.4 3.5h5.2v5.9h5.9v5.2h-5.9v5.9H9.4v-5.9H3.5V9.4h5.9V3.5z" '
+        'fill="currentColor"/>'
+    ),
+    "dps": (
+        '<path d="M19.8 3.2l-3.1.5-7.4 7.4-2.1-2.1-1.5 1.5 2.4 2.4-4.1 4.1 1.5 1.5 '
+        '4.1-4.1 2.4 2.4 1.5-1.5-2.1-2.1 7.4-7.4.5-3.1-.5-.5z" '
+        'fill="currentColor"/>'
+    ),
+}
+
 BOSS_H2_RE = re.compile(r"^(.+?)\s+[—–-]\s+(\d+)\s+Pulls?\s*\((.+)\)$")
 LEADING_NUM_RE = re.compile(r"^\d+\.\s+")
 TABLE_SEP_RE = re.compile(r"^\s*\|?(?:\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?\s*$")
@@ -210,6 +232,7 @@ class ReportDoc:
     player_specs: dict[str, str]
     boss_chips: list[dict[str, str]]
     top_priority_hint: str
+    player_roles: dict[str, str] = field(default_factory=dict)
     timeline: RaidTimeline | None = None
 
 
@@ -394,8 +417,122 @@ def extract_class_from_spec(spec_text: str) -> str | None:
     return None
 
 
+def role_icon_html(role: str | None, size: int = 15) -> str:
+    """Return a crisp inline SVG Tank / Healer / DPS badge (empty textContent)."""
+    key = (role or "").strip().lower()
+    if key == "heal":
+        key = "healer"
+    svg_body = ROLE_SVG_PATHS.get(key)
+    if not svg_body:
+        return ""
+    title = ROLE_TITLES[key]
+    sm_cls = " role-badge-sm" if size <= 14 else ""
+    return (
+        f'<span class="role-badge role-{key}{sm_cls}" title="{title}" aria-label="{title}">'
+        f'<svg class="role-icon role-{key}" viewBox="0 0 24 24" aria-hidden="true">'
+        f"{svg_body}</svg></span>"
+    )
+
+
 def strip_role_suffix(name: str) -> str:
-    return re.sub(r"\s*\((?:dps|tank|healer|heal)\)\s*$", "", name.strip(), flags=re.IGNORECASE)
+    return ROLE_SUFFIX_RE.sub("", name.strip())
+
+
+def extract_role_suffix(name: str) -> str | None:
+    m = ROLE_SUFFIX_RE.search(name.strip())
+    if not m:
+        return None
+    val = m.group(1).lower()
+    return "healer" if val == "heal" else val
+
+
+def spec_to_role(spec_text: str) -> str | None:
+    s = spec_text.strip().lower()
+    if not s:
+        return None
+    if "-" in s:
+        spec_part = s.split("-", 1)[1].strip()
+        if spec_part in TANK_SPECS:
+            return "tank"
+        if spec_part in HEALER_SPECS:
+            return "healer"
+        return "dps"
+    if extract_class_from_spec(s):
+        return "dps"
+    return None
+
+
+def infer_player_roles(lines: list[str]) -> dict[str, str]:
+    roles: dict[str, str] = {}
+    spec_roles: dict[str, str] = {}
+    header_roles: dict[str, str] = {}
+    suffix_roles: dict[str, str] = {}
+
+    for headers, _aligns, rows in iter_tables(lines):
+        h_low = [h.strip().lower() for h in headers]
+        name_idx = None
+        name_hdr = ""
+        for candidate in ("player", "tank", "healer"):
+            if candidate in h_low:
+                name_idx = h_low.index(candidate)
+                name_hdr = candidate
+                break
+        if name_idx is None:
+            continue
+        spec_idx = None
+        for candidate in ("spec", "role"):
+            if candidate in h_low:
+                spec_idx = h_low.index(candidate)
+                break
+        for row in rows:
+            raw_name = row[name_idx].strip()
+            name = strip_role_suffix(raw_name)
+            if not name or name == "-":
+                continue
+            if spec_idx is not None:
+                r = spec_to_role(row[spec_idx])
+                if r and name not in spec_roles:
+                    spec_roles[name] = r
+            if name_hdr in ("tank", "healer") and name not in header_roles:
+                header_roles[name] = name_hdr
+            sr = extract_role_suffix(raw_name)
+            if sr and name not in suffix_roles:
+                suffix_roles[name] = sr
+
+    for src in (spec_roles, header_roles, suffix_roles):
+        for name, role in src.items():
+            roles.setdefault(name, role)
+    return roles
+
+
+def load_player_details_fallback(data_dir: Path | None, wcl_code: str) -> tuple[dict[str, str], dict[str, str]]:
+    """Read class & role fallback mappings from data/<CODE>/player_details.json."""
+    classes: dict[str, str] = {}
+    roles: dict[str, str] = {}
+    if data_dir is None or not wcl_code:
+        return classes, roles
+    pd_path = data_dir / wcl_code / "player_details.json"
+    if not pd_path.exists():
+        return classes, roles
+    try:
+        payload = json.loads(pd_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return classes, roles
+    inner = payload.get("data", {}).get("playerDetails", {}) if isinstance(payload, dict) else {}
+    if not isinstance(inner, dict):
+        return classes, roles
+    for bucket, role in (("tanks", "tank"), ("healers", "healer"), ("dps", "dps")):
+        for entry in inner.get(bucket) or []:
+            if not isinstance(entry, dict):
+                continue
+            name = str(entry.get("name") or "").strip()
+            cls = str(entry.get("type") or "").strip().lower()
+            if not name:
+                continue
+            if cls in CLASS_NAMES:
+                classes.setdefault(name, cls)
+            roles.setdefault(name, role)
+    return classes, roles
 
 
 def infer_player_specs(lines: list[str]) -> dict[str, str]:
@@ -641,6 +778,12 @@ def parse_report(md_path: Path, data_dir: Path | None = None) -> ReportDoc:
 
     player_classes = infer_player_classes(lines)
     player_specs = infer_player_specs(lines)
+    player_roles = infer_player_roles(lines)
+    fb_classes, fb_roles = load_player_details_fallback(data_dir, wcl_code)
+    for name, cls in fb_classes.items():
+        player_classes.setdefault(name, cls)
+    for name, role in fb_roles.items():
+        player_roles.setdefault(name, role)
     timeline = load_raid_timeline(data_dir, wcl_code) if is_raid else None
 
     return ReportDoc(
@@ -664,13 +807,15 @@ def parse_report(md_path: Path, data_dir: Path | None = None) -> ReportDoc:
         player_specs=player_specs,
         boss_chips=boss_chips,
         top_priority_hint=top_priority_hint,
+        player_roles=player_roles,
         timeline=timeline,
     )
 
 
 class PlayerMatcher:
-    def __init__(self, player_classes: dict[str, str]):
+    def __init__(self, player_classes: dict[str, str], player_roles: dict[str, str] | None = None):
         self.player_classes = player_classes
+        self.player_roles = player_roles or {}
         if player_classes:
             names = sorted(player_classes.keys(), key=len, reverse=True)
             pattern = "|".join(re.escape(n) for n in names)
@@ -703,7 +848,11 @@ class PlayerMatcher:
                 def _repl(m: re.Match[str]) -> str:
                     name = m.group(1)
                     cls = self.player_classes[name]
-                    return f'<span class="player-name cls-{cls}" data-player="{esc(name)}">{name}</span>'
+                    role_ic = role_icon_html(self.player_roles.get(name), 14)
+                    return (
+                        f'<span class="player-ref nowrap">{role_ic}'
+                        f'<span class="player-name cls-{cls}" data-player="{esc(name)}">{name}</span></span>'
+                    )
 
                 out.append(self._re.sub(_repl, part))
         return "".join(out)
@@ -768,17 +917,27 @@ def render_player_chip(
     icons: IconCatalog,
     with_icon: bool = True,
     size: int = 14,
+    role_override: str | None = None,
 ) -> str:
-    clean = strip_role_suffix(name.strip())
-    suffix = name.strip()[len(clean) :]
+    raw = name.strip()
+    clean = strip_role_suffix(raw)
+    suffix_role = extract_role_suffix(raw)
+    suffix = "" if suffix_role else raw[len(clean) :]
     cls = matcher.player_classes.get(clean)
     if cls:
-        icon = icons.class_icon_html(cls, size) if with_icon else ""
-        suffix_html = f'<span class="role-tag">{esc(suffix)}</span>' if suffix else ""
+        role = role_override or suffix_role or matcher.player_roles.get(clean)
+        icon = ""
+        if with_icon:
+            icon = role_icon_html(role, size) if role else icons.class_icon_html(cls, size)
+        suffix_html = ""
+        if suffix:
+            suffix_html = f'<span class="role-tag">{esc(suffix)}</span>'
+        elif suffix_role and not (with_icon and role):
+            suffix_html = f'<span class="role-tag">{esc(raw[len(clean):])}</span>'
         return (
             f'{icon}<span class="player-name cls-{cls}" data-player="{esc(clean)}">{esc(clean)}</span>{suffix_html}'
         )
-    return render_inline(name.strip(), matcher, highlight_players=True)
+    return render_inline(raw, matcher, highlight_players=True)
 
 
 def split_top_level(text: str, sep: str) -> list[str]:
@@ -916,6 +1075,7 @@ def _render_player_list_stack(
     icons: IconCatalog,
     size: int = 14,
     color_parse: bool = False,
+    role_override: str | None = None,
 ) -> str:
     trailing_more = ""
     work = raw.strip()
@@ -930,7 +1090,6 @@ def _render_player_list_stack(
         ent_s = ent.strip()
         if not ent_s:
             continue
-        # Match leading known player name for class icon
         matched_player = None
         for pname in sorted(matcher.player_classes.keys(), key=len, reverse=True):
             if ent_s == pname or ent_s.startswith(pname + " ") or ent_s.startswith(pname + " ("):
@@ -938,7 +1097,8 @@ def _render_player_list_stack(
                 break
         if matched_player:
             cls = matcher.player_classes[matched_player]
-            icon = icons.class_icon_html(cls, size)
+            role = role_override or matcher.player_roles.get(matched_player)
+            icon = role_icon_html(role, size) if role else icons.class_icon_html(cls, size)
             rest = ent_s[len(matched_player) :]
             rest_html = esc(rest)
             if color_parse:
@@ -1061,9 +1221,11 @@ def format_cell(
             cls = wcl_parse_class(pct)
             return f'<span class="parse-val {cls}">{esc(plain)}</span>', ""
 
-    # Primary player/tank/healer cell with class icon
+    # Primary player/tank/healer cell with role icon (class icon fallback)
     if header_low in ("player", "tank", "healer"):
-        return f'<span class="icon-inline">{render_player_chip(plain, matcher, icons, with_icon=True, size=15)}</span>', "cell-player"
+        r_ovr = header_low if header_low in ("tank", "healer") else None
+        chip = render_player_chip(plain, matcher, icons, with_icon=True, size=15, role_override=r_ovr)
+        return f'<span class="icon-inline nowrap">{chip}</span>', "cell-player"
 
     # Spec / Role column with spec icon + subtle class tint
     if header_low in ("spec", "role"):
@@ -1171,7 +1333,8 @@ def format_cell(
                     break
             if matched_p:
                 cls = matcher.player_classes[matched_p]
-                ic = icons.class_icon_html(cls, 14)
+                role = matcher.player_roles.get(matched_p)
+                ic = role_icon_html(role, 14) if role else icons.class_icon_html(cls, 14)
                 rest = ent_s[len(matched_p) :]
                 items.append(
                     (
@@ -1215,7 +1378,8 @@ def format_cell(
                         break
                 if matched_p:
                     cls = matcher.player_classes[matched_p]
-                    ic = icons.class_icon_html(cls, 13)
+                    role = matcher.player_roles.get(matched_p)
+                    ic = role_icon_html(role, 13) if role else icons.class_icon_html(cls, 13)
                     rest = ent_s[len(matched_p) :]
                     items.append(
                         (
@@ -1255,9 +1419,9 @@ def format_cell(
 
     # Top 3 DPS (Parse%) and Healers (HPS)
     if header_low == "top 3 dps (parse%)":
-        return _render_player_list_stack(plain, matcher, icons, size=14, color_parse=True), ""
+        return _render_player_list_stack(plain, matcher, icons, size=14, color_parse=True, role_override="dps"), ""
     if header_low == "healers (hps)":
-        return _render_player_list_stack(plain, matcher, icons, size=14, color_parse=False), ""
+        return _render_player_list_stack(plain, matcher, icons, size=14, color_parse=False, role_override="healer"), ""
 
     # Raid buffs / cooldown player lists
     if header_low in ("missing (0 logged)", "low combat uptime (<65%)", "used by", "unused by (eligible)"):
@@ -1595,12 +1759,18 @@ def render_report_page(
 ) -> str:
     if icons is None:
         icons = IconCatalog()
-    matcher = PlayerMatcher(doc.player_classes)
     boss_jump_targets = {sec.slug: sec.slug for sec in doc.sections if sec.kind == "boss"}
     has_farm_summary = any(sec.slug == "farm-bosses-summary" for sec in doc.sections)
 
     section_html_parts: list[str] = []
     for sec in doc.sections:
+        sec_lines = list(sec.intro_lines)
+        for sub in sec.h3_sections:
+            sec_lines.extend(sub.lines)
+        sec_roles = dict(doc.player_roles)
+        sec_roles.update(infer_player_roles(sec_lines))
+        matcher = PlayerMatcher(doc.player_classes, sec_roles)
+
         sec_players: set[str] = set()
         intro_html, intro_players = render_markdown_blocks(
             sec.intro_lines, matcher, sec.kind, boss_jump_targets, has_farm_summary, icons=icons

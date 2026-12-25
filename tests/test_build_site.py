@@ -155,6 +155,38 @@ class TestBuildSite(unittest.TestCase):
             ],
         )
 
+    def test_role_inference_and_badges(self) -> None:
+        self.assertEqual(build_site.spec_to_role("Warrior-Protection"), "tank")
+        self.assertEqual(build_site.spec_to_role("Druid-Guardian"), "tank")
+        self.assertEqual(build_site.spec_to_role("Priest-Holy"), "healer")
+        self.assertEqual(build_site.spec_to_role("Druid-Restoration"), "healer")
+        self.assertEqual(build_site.spec_to_role("Rogue-Subtlety"), "dps")
+        self.assertEqual(build_site.spec_to_role("Druid-Balance"), "dps")
+        self.assertIsNone(build_site.spec_to_role(""))
+
+        for role, title in (("tank", "Tank"), ("healer", "Healer"), ("dps", "DPS")):
+            badge = build_site.role_icon_html(role)
+            self.assertIn(f'class="role-badge role-{role}"', badge)
+            self.assertIn(f'title="{title}"', badge)
+            self.assertIn("<svg ", badge)
+        self.assertEqual(build_site.role_icon_html("unknown"), "")
+
+        matcher = build_site.PlayerMatcher(
+            {"Mr Loverlover": "druid", "Oldy Jr": "warrior", "Green Ka": "druid"},
+            {"Mr Loverlover": "healer", "Oldy Jr": "dps", "Green Ka": "tank"},
+        )
+        # Suffix (healer) stripped when role icon is rendered
+        cell_html, _cls = build_site.format_cell(
+            "Mr Loverlover (healer)", "player", "subsection", matcher, {}, False
+        )
+        self.assertIn("role-badge role-healer", cell_html)
+        self.assertNotIn("(healer)", cell_html)
+
+        # Inline prose highlighting includes role icon before class-colored name
+        inline = build_site.render_inline("MVP: **Oldy Jr**", matcher, highlight_players=True)
+        self.assertIn("role-badge role-dps", inline)
+        self.assertIn('class="player-name cls-warrior" data-player="Oldy Jr"', inline)
+
     def test_load_icon_catalog(self) -> None:
         catalog = build_site.load_icon_catalog(REPO_ROOT / "data")
         self.assertEqual(catalog.zone_ids.get("barrow deeps"), 3003)
@@ -218,6 +250,12 @@ class TestBuildSite(unittest.TestCase):
                     self.assertIn("assets.rpglogs.com/img/warcraft/bosses/", rhtml)
                     self.assertIn("assets.rpglogs.com/img/warcraft/icons/", rhtml)
                     self.assertIn("assets.rpglogs.com/img/warcraft/abilities/", rhtml)
+                    self.assertIn("role-badge role-tank", rhtml)
+                    self.assertIn("role-badge role-healer", rhtml)
+                    self.assertIn("role-badge role-dps", rhtml)
+                    self.assertNotIn("(healer)</span>", rhtml)
+                    self.assertNotIn(" (dps)</span>", rhtml)
+                    self.assertNotIn(" (tank)</span>", rhtml)
                     self.assertIn('class="cell-stack"', rhtml)
                     open_h2 = [
                         d["id"]
