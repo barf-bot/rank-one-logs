@@ -132,17 +132,102 @@
     );
   }
 
-  // Player highlighter (persisted across reports via localStorage)
+  // Player highlighter + optional Filter-Only mode (persisted across reports via localStorage)
+  let currentHighlightPlayer = "";
+  let filterOnlyMode = false;
+  const STORAGE_FILTER_KEY = "rankOneFilterOnly";
+
+  function updatePlayerFocusUI(name) {
+    const select = document.getElementById("player-select");
+    const filterBtn = document.getElementById("btn-filter-player");
+    const focusBar = document.getElementById("player-focus-bar");
+    if (!filterBtn || !focusBar) return;
+
+    if (!name) {
+      filterBtn.hidden = true;
+      filterBtn.setAttribute("aria-pressed", "false");
+      filterBtn.classList.remove("btn-gold");
+      focusBar.hidden = true;
+      focusBar.textContent = "";
+      return;
+    }
+
+    filterBtn.hidden = false;
+    filterBtn.setAttribute("aria-pressed", filterOnlyMode ? "true" : "false");
+    filterBtn.classList.toggle("btn-gold", filterOnlyMode);
+
+    const opt = select ? Array.from(select.options).find((o) => o.value === name) : null;
+    const cls = opt ? opt.dataset.cls || "" : "";
+    const href = opt ? opt.dataset.href || "" : "";
+    const rowMatches = document.querySelectorAll("tr.player-highlight").length;
+    const secMatches = document.querySelectorAll("details.has-player-match").length;
+
+    focusBar.textContent = "";
+    const left = document.createElement("div");
+    left.className = "player-focus-info";
+
+    const lbl = document.createElement("span");
+    lbl.className = "muted";
+    lbl.textContent = filterOnlyMode ? "Filtered to:" : "Highlighting:";
+    left.appendChild(lbl);
+
+    const nm = document.createElement("strong");
+    nm.className = cls ? `player-name cls-${cls}` : "player-name";
+    nm.textContent = name;
+    left.appendChild(nm);
+
+    const stats = document.createElement("span");
+    stats.className = "meta-chip";
+    stats.textContent = `${rowMatches} ${rowMatches === 1 ? "row" : "rows"} · ${secMatches} ${secMatches === 1 ? "section" : "sections"}`;
+    left.appendChild(stats);
+
+    const right = document.createElement("div");
+    right.className = "player-focus-actions";
+    if (href) {
+      const link = document.createElement("a");
+      link.className = "btn btn-sm";
+      link.href = href;
+      link.textContent = "Career Page →";
+      right.appendChild(link);
+    }
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "btn btn-sm";
+    clearBtn.textContent = "Clear";
+    clearBtn.addEventListener("click", () => {
+      if (select) {
+        select.value = "";
+        select.dispatchEvent(new Event("change"));
+      }
+    });
+    right.appendChild(clearBtn);
+
+    focusBar.appendChild(left);
+    focusBar.appendChild(right);
+    focusBar.hidden = false;
+  }
+
   function applyPlayerHighlight(name) {
+    currentHighlightPlayer = name || "";
     document.querySelectorAll("tr.player-highlight").forEach((tr) => tr.classList.remove("player-highlight"));
+    document.querySelectorAll("tr.is-filtered-out").forEach((tr) => tr.classList.remove("is-filtered-out"));
     document.querySelectorAll(".player-name.is-highlighted").forEach((sp) => sp.classList.remove("is-highlighted"));
     document.querySelectorAll("details.has-player-match").forEach((d) => d.classList.remove("has-player-match"));
+    document.querySelectorAll("details.is-filtered-out").forEach((d) => d.classList.remove("is-filtered-out"));
 
-    if (!name) return;
+    if (!name) {
+      filterOnlyMode = false;
+      document.body.classList.remove("is-player-filtered");
+      updatePlayerFocusUI("");
+      return;
+    }
+
     const token = "|" + name + "|";
     document.querySelectorAll("tr[data-players]").forEach((tr) => {
       if (tr.dataset.players.includes(token)) {
         tr.classList.add("player-highlight");
+      } else if (filterOnlyMode) {
+        tr.classList.add("is-filtered-out");
       }
     });
     document.querySelectorAll(".player-name[data-player]").forEach((sp) => {
@@ -153,36 +238,72 @@
     document.querySelectorAll("details[data-players]").forEach((d) => {
       if (d.dataset.players.includes(token)) {
         d.classList.add("has-player-match");
+        if (filterOnlyMode) {
+          d.open = true;
+        }
+      } else if (filterOnlyMode) {
+        d.open = false;
+        d.classList.add("is-filtered-out");
       }
     });
+    document.body.classList.toggle("is-player-filtered", filterOnlyMode);
+    updatePlayerFocusUI(name);
   }
 
   function initPlayerPicker() {
     const select = document.getElementById("player-select");
+    const filterBtn = document.getElementById("btn-filter-player");
     if (!select) return;
 
     let saved = "";
     try {
       saved = window.localStorage.getItem(STORAGE_PLAYER_KEY) || "";
+      filterOnlyMode = window.sessionStorage.getItem(STORAGE_FILTER_KEY) === "1";
     } catch (_err) {
       saved = "";
+      filterOnlyMode = false;
     }
 
     if (saved && Array.from(select.options).some((o) => o.value === saved)) {
       select.value = saved;
       applyPlayerHighlight(saved);
+    } else {
+      filterOnlyMode = false;
+      updatePlayerFocusUI("");
     }
 
     select.addEventListener("change", () => {
       const val = select.value;
       try {
         if (val) window.localStorage.setItem(STORAGE_PLAYER_KEY, val);
-        else window.localStorage.removeItem(STORAGE_PLAYER_KEY);
+        else {
+          window.localStorage.removeItem(STORAGE_PLAYER_KEY);
+          window.sessionStorage.removeItem(STORAGE_FILTER_KEY);
+        }
       } catch (_err) {
         /* ignore storage errors */
       }
       applyPlayerHighlight(val);
     });
+
+    if (filterBtn) {
+      filterBtn.addEventListener("click", () => {
+        if (!currentHighlightPlayer) return;
+        filterOnlyMode = !filterOnlyMode;
+        try {
+          if (filterOnlyMode) window.sessionStorage.setItem(STORAGE_FILTER_KEY, "1");
+          else window.sessionStorage.removeItem(STORAGE_FILTER_KEY);
+        } catch (_err) {
+          /* ignore storage errors */
+        }
+        if (!filterOnlyMode) {
+          document.querySelectorAll("main details").forEach((d) => {
+            d.open = d.dataset.defaultOpen === "true";
+          });
+        }
+        applyPlayerHighlight(currentHighlightPlayer);
+      });
+    }
   }
 
   // Click-to-sort tables (numeric, %, multiplier, duration, ratio, text)
@@ -322,6 +443,52 @@
     }
   }
 
+  // Interactive floating tooltips for inline SVG boss progression charts
+  function initSvgTooltips() {
+    document.querySelectorAll(".prog-chart-card").forEach((card) => {
+      const circles = card.querySelectorAll("circle[data-tip]");
+      if (!circles.length) return;
+
+      const tip = document.createElement("div");
+      tip.className = "svg-tooltip";
+      tip.setAttribute("role", "tooltip");
+      tip.hidden = true;
+      card.appendChild(tip);
+
+      function positionTip(el) {
+        const cardRect = card.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const cx = elRect.left - cardRect.left + elRect.width / 2;
+        const cy = elRect.top - cardRect.top;
+        tip.style.left = `${cx}px`;
+        tip.style.top = `${Math.max(8, cy - 10)}px`;
+        tip.classList.toggle("is-left", cx < 130);
+        tip.classList.toggle("is-right", cx > cardRect.width - 130);
+      }
+
+      function show(ev) {
+        const el = ev.currentTarget;
+        const text = el.getAttribute("data-tip") || "";
+        if (!text) return;
+        tip.textContent = text;
+        tip.hidden = false;
+        positionTip(el);
+      }
+
+      function hide() {
+        tip.hidden = true;
+      }
+
+      circles.forEach((c) => {
+        c.addEventListener("mouseenter", show);
+        c.addEventListener("mousemove", show);
+        c.addEventListener("mouseleave", hide);
+        c.addEventListener("focus", show);
+        c.addEventListener("blur", hide);
+      });
+    });
+  }
+
   function init() {
     initLocalTimes();
     initReportControls();
@@ -329,6 +496,7 @@
     initSortableTables();
     initIndexFilters();
     initRosterFilters();
+    initSvgTooltips();
   }
 
   initIconFallback();

@@ -145,7 +145,8 @@ def render_players_index_page(
         key=lambda x: (-len(x["raids"]), x["name"].lower()),
     )
 
-    for info in sorted_players:
+    for idx, info in enumerate(sorted_players):
+        eager = idx < 15
         pname = info["name"]
         role = info["role"] or "dps"
         if role in role_counts:
@@ -162,9 +163,10 @@ def render_players_index_page(
         # Spec display (primary + alt specs)
         spec_lines: list[tuple[str, str]] = []
         if info["specs"]:
-            spec_lines.append((bs.render_spec_cell(info["specs"][0], info["class"], icons), ""))
+            spec_lines.append((bs.render_spec_cell(info["specs"][0], info["class"], icons, eager=eager), ""))
             if len(info["specs"]) > 1:
-                spec_lines.append((bs.esc("Alt: " + ", ".join(info["specs"][1:])), "cell-sub"))
+                alt_names = ", ".join(bs.format_spec_name(sp) for sp in info["specs"][1:])
+                spec_lines.append((bs.esc("Alt: " + alt_names), "cell-sub"))
         spec_html = bs.stack_html(spec_lines) if spec_lines else '<span class="muted">-</span>'
 
         # Parse average (prefer ranked parses; fallback to avg Top-50%)
@@ -199,8 +201,16 @@ def render_players_index_page(
             elix_avg = _avg([float(r["elixir_uptime_pct"] or 0) for r in r_rows]) or 0.0
             food_avg = _avg([float(r["food_uptime_pct"] or 0) for r in r_rows]) or 0.0
             pots_sum = sum(int(r["combat_consumes_total"] or 0) for r in r_rows)
+            elix_tone = "is-good" if elix_avg >= 85 else ("is-bad" if elix_avg < 50 else "is-warn")
+            food_tone = "is-good" if food_avg >= 85 else ("is-bad" if food_avg < 50 else "is-warn")
             cons_html = bs.stack_html([
-                (f"Elix {elix_avg:.0f}% · Food {food_avg:.0f}%", ""),
+                (
+                    f'<span class="consume-row">'
+                    f'<span class="consume-pill {elix_tone}">Elix {elix_avg:.0f}%</span>'
+                    f'<span class="consume-pill {food_tone}">Food {food_avg:.0f}%</span>'
+                    f"</span>",
+                    "",
+                ),
                 (f"{pots_sum} pots/HS total", "cell-sub"),
             ])
             cons_sort = elix_avg + food_avg
@@ -222,10 +232,12 @@ def render_players_index_page(
             pname, roster, icons, size=15,
             role_override=role, cls_override=info["class"],
             asset_prefix="../assets",
+            eager=eager,
         )
 
         roles_attr = "|".join(sorted(set(info["roles"] or [role])))
-        search_txt = f"{pname} {info['class']} {' '.join(info['specs'])} {roles_attr}".lower()
+        fmt_specs = " ".join(bs.format_spec_name(sp) for sp in info["specs"])
+        search_txt = f"{pname} {info['class']} {' '.join(info['specs'])} {fmt_specs} {roles_attr}".lower()
         row_cells = [
             bs.td(p_chip, "left", "cell-player", sort_val=pname.lower()),
             bs.td(spec_html, "left", sort_val=(info["specs"][0] if info["specs"] else "").lower()),
@@ -261,9 +273,9 @@ def render_players_index_page(
     <h1 class="index-title">Guild Roster</h1>
     <div class="index-metrics">
       <span class="meta-chip"><strong>{len(sorted_players)}</strong> raiders</span>
-      <span class="meta-chip">{bs.role_icon_html("tank", 14, asset_prefix="../assets")} <strong>{role_counts["tank"]}</strong> tanks</span>
-      <span class="meta-chip">{bs.role_icon_html("healer", 14, asset_prefix="../assets")} <strong>{role_counts["healer"]}</strong> healers</span>
-      <span class="meta-chip">{bs.role_icon_html("dps", 14, asset_prefix="../assets")} <strong>{role_counts["dps"]}</strong> DPS</span>
+      <span class="meta-chip">{bs.role_icon_html("tank", 14, asset_prefix="../assets", eager=True)} <strong>{role_counts["tank"]}</strong> tanks</span>
+      <span class="meta-chip">{bs.role_icon_html("healer", 14, asset_prefix="../assets", eager=True)} <strong>{role_counts["healer"]}</strong> healers</span>
+      <span class="meta-chip">{bs.role_icon_html("dps", 14, asset_prefix="../assets", eager=True)} <strong>{role_counts["dps"]}</strong> DPS</span>
       <span class="meta-chip"><strong>{total_raids}</strong> archived raids</span>
     </div>
   </div>
@@ -273,9 +285,9 @@ def render_players_index_page(
   <div class="roster-controls">
     <div class="filter-bar" role="group" aria-label="Filter players by role">
       <button type="button" class="filter-pill is-active" data-role-filter="all">All</button>
-      <button type="button" class="filter-pill" data-role-filter="tank">{bs.role_icon_html("tank", 14, asset_prefix="../assets")}<span>Tanks</span></button>
-      <button type="button" class="filter-pill" data-role-filter="healer">{bs.role_icon_html("healer", 14, asset_prefix="../assets")}<span>Healers</span></button>
-      <button type="button" class="filter-pill" data-role-filter="dps">{bs.role_icon_html("dps", 14, asset_prefix="../assets")}<span>DPS</span></button>
+      <button type="button" class="filter-pill" data-role-filter="tank">{bs.role_icon_html("tank", 14, asset_prefix="../assets", eager=True)}<span>Tanks</span></button>
+      <button type="button" class="filter-pill" data-role-filter="healer">{bs.role_icon_html("healer", 14, asset_prefix="../assets", eager=True)}<span>Healers</span></button>
+      <button type="button" class="filter-pill" data-role-filter="dps">{bs.role_icon_html("dps", 14, asset_prefix="../assets", eager=True)}<span>DPS</span></button>
     </div>
     <label class="roster-search">
       <input type="search" id="roster-search-input" placeholder="Search player, class, or spec…" aria-label="Search roster">
@@ -638,10 +650,10 @@ def render_player_career_page(
             pb["avoid"] += int(p["avoidable_dmg"] or 0)
 
         pb_trs: list[str] = []
-        for pb in sorted(pb_map.values(), key=lambda x: (-x["raids"], x["name"].lower())):
+        for idx, pb in enumerate(sorted(pb_map.values(), key=lambda x: (-x["raids"], x["name"].lower()))):
             eid = pb["eid"]
             bslug = boss_slugs.get(eid)
-            b_ic = icons.boss_icon_html(pb["name"], 18, encounter_id=eid)
+            b_ic = icons.boss_icon_html(pb["name"], 18, encounter_id=eid, eager=(idx < 15))
             b_cell = (
                 f'<span class="icon-inline">{b_ic}<a class="boss-jump" href="../bosses/{bs.esc(bslug)}.html">{bs.esc(pb["name"])}</a></span>'
                 if bslug
@@ -755,6 +767,7 @@ def render_player_career_page(
     # 3. Readiness, Enchants & Consumables History
     if readiness_rows:
         r_trs: list[str] = []
+        has_miss_best = False
         for r in readiness_rows:
             z_ic = icons.zone_icon_html(r["zone"] or "", 15, zone_id=r["zone_id"])
             raid_cell = bs.stack_html([
@@ -770,17 +783,24 @@ def render_player_career_page(
 
             elix = r["elixir_uptime_pct"]
             elix_bad = not bool(r["best_has_flask_or_elix"])
-            elix_s = (f"{elix:.0f}%" if elix is not None else "0%") + ("!" if elix_bad else "")
-            elix_cls = "cell-warn" if (elix_bad or (elix or 0) == 0) else ""
+            if elix_bad:
+                has_miss_best = True
+            elix_html = bs.render_pct_bar(
+                elix, warn_below=80.0, bad_below=50.0, miss_best=elix_bad,
+                title="Missing flask/elixir on best pull" if elix_bad else "",
+            )
 
             food = r["food_uptime_pct"]
             food_bad = not bool(r["best_has_food"])
-            food_s = (f"{food:.0f}%" if food is not None else "0%") + ("!" if food_bad else "")
-            food_cls = "cell-warn" if (food_bad or (food or 0) == 0) else ""
+            if food_bad:
+                has_miss_best = True
+            food_html = bs.render_pct_bar(
+                food, warn_below=75.0, bad_below=50.0, miss_best=food_bad,
+                title="Missing food buff on best pull" if food_bad else "",
+            )
 
             oil = r["weapon_enchant_pct"]
-            oil_s = f"{oil:.0f}%" if oil is not None else "0%"
-            oil_cls = "cell-warn" if (oil or 0) == 0 else ""
+            oil_html = bs.render_pct_bar(oil, warn_below=70.0, bad_below=30.0)
 
             pots = int(r["combat_consumes_total"] or 0)
             pots_cls = "cell-warn" if pots == 0 else ""
@@ -800,9 +820,9 @@ def render_player_career_page(
                 bs.td(bs.render_spec_cell(r["spec"], r["class"], icons), "left"),
                 bs.td(ilvl_s, "right", sort_val=r["ilvl"] or 0),
                 bs.td(ench_html, "right", sort_val=done),
-                bs.td(elix_s, "right", elix_cls, sort_val=elix or 0),
-                bs.td(food_s, "right", food_cls, sort_val=food or 0),
-                bs.td(oil_s, "right", oil_cls, sort_val=oil or 0),
+                bs.td(elix_html, "right", sort_val=elix or 0),
+                bs.td(food_html, "right", sort_val=food or 0),
+                bs.td(oil_html, "right", sort_val=oil or 0),
                 bs.td(str(pots), "right", pots_cls, sort_val=pots),
                 bs.td(f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-", "right", sort_val=r["active_pct"] or 0),
                 bs.td(str(r["early_deaths"] or 0), "right", "cell-warn" if (r["early_deaths"] or 0) > 0 else "", sort_val=r["early_deaths"] or 0),
@@ -817,12 +837,17 @@ def render_player_career_page(
             ],
             r_trs,
         )
+        footnote = (
+            '<p class="table-footnote muted"><span class="miss-flag">!</span> Missing on the best pull.</p>'
+            if has_miss_best
+            else ""
+        )
         sections.append(
             f'<details class="report-section kind-readiness" id="readiness-history" data-default-open="true" open>'
             f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
             f'<span class="section-title-wrap"><span class="section-title">Readiness, Enchants &amp; Consumables History</span></span>'
             f'<span class="badge-group">{bs.render_badge(f"{len(readiness_rows)} raids", "pill-neutral")}</span></summary>'
-            f'<div class="section-body">{r_tbl}</div>'
+            f'<div class="section-body">{r_tbl}{footnote}</div>'
             f"</details>"
         )
 
@@ -1001,16 +1026,16 @@ def render_player_career_page(
         )
 
     # Hero pills & header
-    cls_ic = icons.class_icon_html(primary_cls, 28)
+    cls_ic = icons.class_icon_html(primary_cls, 28, eager=True)
     cls_attr = f"cls-{primary_cls}" if primary_cls in bs.CLASS_NAMES else ""
     meta_pills = []
     if primary_role:
         meta_pills.append(
-            f'<span class="meta-chip">{bs.role_icon_html(primary_role, 15, asset_prefix="../assets")}'
+            f'<span class="meta-chip">{bs.role_icon_html(primary_role, 15, asset_prefix="../assets", eager=True)}'
             f'{bs.esc(bs.ROLE_TITLES.get(primary_role, primary_role.capitalize()))}</span>'
         )
     for sp in specs_seen[:3]:
-        meta_pills.append(f'<span class="meta-chip">{bs.render_spec_cell(sp, primary_cls, icons)}</span>')
+        meta_pills.append(f'<span class="meta-chip">{bs.render_spec_cell(sp, primary_cls, icons, eager=True)}</span>')
     meta_pills.append(f'<span class="meta-chip"><strong>{raids_attended}</strong> {"raid" if raids_attended == 1 else "raids"}</span>')
     if latest_ilvl:
         meta_pills.append(f'<span class="meta-chip">iLvl <strong>{latest_ilvl}</strong>{bs.esc(ilvl_trend)}</span>')

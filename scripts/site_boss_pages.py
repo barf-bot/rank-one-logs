@@ -49,7 +49,7 @@ def _render_progression_svg(
 
     has_wipes = any(not bool(f["kill"]) for f in fights)
     w, h = 860, 220
-    pad_l, pad_r, pad_t, pad_b = 48, 22, 20, 38
+    pad_l, pad_r, pad_t, pad_b = 48, 26, 26, 38
     plot_w = w - pad_l - pad_r
     plot_h = h - pad_t - pad_b
 
@@ -99,12 +99,14 @@ def _render_progression_svg(
 
         pts: list[tuple[float, float, sqlite3.Row, float]] = []
         best_pt: tuple[float, float, sqlite3.Row, float] | None = None
+        best_idx = 0
         for idx, f in enumerate(fights):
             pct = 0.0 if f["kill"] else float(f["hp_left_pct"] if f["hp_left_pct"] is not None else 100.0)
             px, py = x_at(idx), y_pct(pct)
             pts.append((px, py, f, pct))
             if best_pt is None or pct < best_pt[3]:
                 best_pt = (px, py, f, pct)
+                best_idx = idx
 
         if len(pts) >= 2:
             poly = " ".join(f"{px:.1f},{py:.1f}" for px, py, _, _ in pts)
@@ -124,17 +126,30 @@ def _render_progression_svg(
             res_s = "KILL" if is_k else f"{pct:.2f}% left"
             tip = f"{f['raid_date']} · Pull #{f['fight_id']} · {res_s} ({bs.fmt_dur_s(f['duration_s'])})"
             parts.append(
-                f'<circle class="{dot_cls}" cx="{px:.1f}" cy="{py:.1f}" r="{r_px}">'
+                f'<circle class="{dot_cls}" cx="{px:.1f}" cy="{py:.1f}" r="{r_px}" '
+                f'tabindex="0" data-tip="{bs.esc(tip)}">'
                 f"<title>{bs.esc(tip)}</title></circle>"
             )
 
         if best_pt and not best_pt[2]["kill"]:
             bpx, bpy, bf, bpct = best_pt
-            anchor = "end" if bpx > w - 120 else "start"
-            dx = -8 if anchor == "end" else 8
+            anchor = "end" if bpx > w - 160 else "start"
+            dx = -10 if anchor == "end" else 10
+            label_y = max(pad_t + 12, bpy - 12)
+            if best_idx > 0:
+                prev_px, prev_py, _, _ = pts[best_idx - 1]
+                if prev_py < bpy and abs(bpx - prev_px) < 140:
+                    label_y = max(pad_t + 10, min(bpy, prev_py) - 14)
+            label_txt = f'Best #{bf["fight_id"]}: {bpct:.2f}% left'
+            pill_w = len(label_txt) * 6.4 + 14.0
+            pill_h = 18.0
+            tx = bpx + dx
+            rx = tx - pill_w + 5.0 if anchor == "end" else tx - 5.0
+            ry = label_y - 12.5
             parts.append(
-                f'<text class="svg-callout" x="{bpx + dx:.1f}" y="{max(pad_t + 12, bpy - 8):.1f}" text-anchor="{anchor}">'
-                f'Best #{bf["fight_id"]}: {bpct:.2f}% left</text>'
+                f'<rect class="svg-callout-bg" x="{rx:.1f}" y="{ry:.1f}" width="{pill_w:.1f}" height="{pill_h:.1f}" rx="4" />'
+                f'<text class="svg-callout" x="{tx:.1f}" y="{label_y:.1f}" text-anchor="{anchor}">'
+                f"{bs.esc(label_txt)}</text>"
             )
         caption = f"Pull-by-pull boss HP remaining across {len(raid_spans)} raid(s) · {n} pulls (dashed gold = running best)"
     else:
@@ -173,7 +188,8 @@ def _render_progression_svg(
         for px, py, f in pts_d:
             tip = f"{f['raid_date']} · KILL #{f['fight_id']} ({bs.fmt_dur_s(f['duration_s'])})"
             parts.append(
-                f'<circle class="svg-dot-kill" cx="{px:.1f}" cy="{py:.1f}" r="5">'
+                f'<circle class="svg-dot-kill" cx="{px:.1f}" cy="{py:.1f}" r="5" '
+                f'tabindex="0" data-tip="{bs.esc(tip)}">'
                 f"<title>{bs.esc(tip)}</title></circle>"
             )
             parts.append(
@@ -285,8 +301,8 @@ def render_bosses_index_page(
     for zone in sorted(by_zone.keys()):
         zslug = bs.slugify(zone)
         zid = zone_ids.get(zone)
-        z_ic_sm = icons.zone_icon_html(zone, 16, zone_id=zid)
-        z_ic_md = icons.zone_icon_html(zone, 22, zone_id=zid)
+        z_ic_sm = icons.zone_icon_html(zone, 16, zone_id=zid, eager=True)
+        z_ic_md = icons.zone_icon_html(zone, 22, zone_id=zid, eager=True)
         filter_buttons.append(
             f'<button type="button" class="filter-pill zone-{bs.esc(zslug)}" data-zone-filter="{bs.esc(zslug)}">'
             f"{z_ic_sm}<span>{bs.esc(zone)}</span></button>"
@@ -295,8 +311,8 @@ def render_bosses_index_page(
         # Sort progression bosses first, then by encounter_id
         items = sorted(by_zone[zone], key=lambda x: (0 if (x["pulls"] > 0 and x["kills"] == 0) else 1, x["eid"]))
         trs: list[str] = []
-        for b in items:
-            b_ic = icons.boss_icon_html(b["name"], 20, encounter_id=b["eid"])
+        for idx, b in enumerate(items):
+            b_ic = icons.boss_icon_html(b["name"], 20, encounter_id=b["eid"], eager=(idx < 15))
             b_cell = (
                 f'<span class="icon-inline">{b_ic}'
                 f'<a class="boss-jump" href="./{bs.esc(b["slug"])}.html">{bs.esc(b["name"])}</a></span>'
@@ -939,9 +955,9 @@ def render_boss_progression_page(
         )
 
     # Hero assembly
-    boss_ic = icons.boss_icon_html(boss_name, 30, encounter_id=encounter_id)
+    boss_ic = icons.boss_icon_html(boss_name, 30, encounter_id=encounter_id, eager=True)
     meta_pills = [
-        f'<span class="meta-chip zone-chip zone-{bs.esc(zone_slug)}">{icons.zone_icon_html(zone, 15, zone_id)}{bs.esc(zone)}</span>',
+        f'<span class="meta-chip zone-chip zone-{bs.esc(zone_slug)}">{icons.zone_icon_html(zone, 15, zone_id, eager=True)}{bs.esc(zone)}</span>',
     ]
     if rule and rule["raid_size"]:
         meta_pills.append(f'<span class="meta-chip">{rule["raid_size"]}-man</span>')

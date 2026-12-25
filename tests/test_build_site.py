@@ -108,6 +108,29 @@ class TestBuildSite(unittest.TestCase):
         self.assertEqual(build_site.ascii_slugify("Del'lynar Songwood"), "dellynar-songwood")
         self.assertEqual(build_site.ascii_slugify("Illinari Moonshadow"), "illinari-moonshadow")
 
+    def test_format_spec_name(self) -> None:
+        self.assertEqual(build_site.format_spec_name("Hunter-BeastMastery"), "Beast Mastery")
+        self.assertEqual(build_site.format_spec_name("Warrior-Protection"), "Protection")
+        self.assertEqual(build_site.format_spec_name("Paladin-Retribution"), "Retribution")
+        self.assertEqual(build_site.format_spec_name("UnknownSpec"), "UnknownSpec")
+
+    def test_render_pct_bar(self) -> None:
+        good_bar = build_site.render_pct_bar(92.0, warn_below=80.0, bad_below=50.0, target_pct=85.0)
+        self.assertIn("92%", good_bar)
+        self.assertIn("bar-good", good_bar)
+        self.assertIn("pct-bar-ref", good_bar)
+        self.assertIn("left:85%", good_bar)
+        self.assertNotIn("miss-flag", good_bar)
+
+        miss_bar = build_site.render_pct_bar(96.0, warn_below=80.0, bad_below=50.0, miss_best=True)
+        self.assertIn("96%", miss_bar)
+        self.assertIn("bar-warn", miss_bar)
+        self.assertIn("miss-flag", miss_bar)
+        self.assertIn("Missing on best pull", miss_bar)
+
+        bad_bar = build_site.render_pct_bar(12.0, warn_below=80.0, bad_below=50.0)
+        self.assertIn("bar-bad", bad_bar)
+
     def test_full_build_from_fixture_db_with_audit_and_annotation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -198,6 +221,12 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Outer edge dispels", rep_html)
             self.assertIn("data-sort=", rep_html)
             self.assertIn("../assets/role-", rep_html)
+            self.assertIn("raid-kpi-grid", rep_html)
+            self.assertIn("mobile-cards", rep_html)
+            self.assertIn('data-label="Problem"', rep_html)
+            self.assertIn("toolbar-jumps", rep_html)
+            self.assertIn('id="btn-filter-player"', rep_html)
+            self.assertIn('id="player-focus-bar"', rep_html)
 
             parser = DetailsParser()
             parser.feed(rep_html)
@@ -302,6 +331,13 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("2026-12-23", b_sonya)
             self.assertIn("prog-svg", b_sonya)
             self.assertIn("ratio-bar-track", b_sonya)
+            self.assertIn("svg-callout-bg", b_sonya)
+            self.assertIn("data-tip=", b_sonya)
+            self.assertIn("card-prog-line", idx)
+            self.assertIn("raid-kpi-grid", bd)
+            self.assertIn("mobile-cards", bd)
+            self.assertIn("pct-bar-track", bd)
+            self.assertIn("Beast Mastery", p_ill)
 
             # Verify every curated encounter has curated + baseline rulebooks & clean filtering
             conn = sqlite3.connect(str(real_db))
