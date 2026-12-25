@@ -482,9 +482,10 @@ code {
 }
 
 .raid-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   padding: 14px 18px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -495,11 +496,35 @@ code {
   transition: transform 120ms ease, border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
 }
 .raid-card:hover {
-  text-decoration: none;
+  z-index: 5;
   transform: translateY(-1px);
   background: #212b3e;
   border-color: color-mix(in srgb, var(--zone-accent) 70%, var(--border));
   box-shadow: var(--shadow);
+}
+.raid-card:has(.raid-card-link:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.raid-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.raid-card-link:hover {
+  text-decoration: none;
+}
+.raid-card-link:focus-visible {
+  outline: none;
+}
+.raid-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
 }
 .raid-card.is-hidden,
 .audit-row.is-hidden,
@@ -508,6 +533,8 @@ code {
 }
 
 .card-top {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -549,6 +576,7 @@ code {
 }
 .timeline-bar {
   position: relative;
+  z-index: 1;
   height: 24px;
   border-radius: 6px;
   overflow: hidden;
@@ -599,11 +627,14 @@ code {
 .tl-end { right: 6px; }
 
 .timeline-bosses {
+  position: relative;
+  z-index: 2;
   display: flex;
   width: 100%;
   gap: 2px;
   padding: 0 1px;
   align-items: center;
+  pointer-events: none;
 }
 .tl-boss-slot {
   display: flex;
@@ -643,8 +674,12 @@ code {
   border-radius: 6px;
   background: var(--surface-2);
   border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
   transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
-  z-index: 1;
+  z-index: 2;
 }
 .tl-boss-marker .wow-icon-boss {
   display: block;
@@ -662,7 +697,10 @@ code {
   border-color: rgba(248, 113, 113, 0.60);
   box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.16);
 }
-.tl-boss-marker:hover {
+.tl-boss-marker:hover,
+.tl-boss-marker:focus-visible {
+  text-decoration: none;
+  outline: none;
   transform: translateY(-1px);
   z-index: 20;
   border-color: var(--gold-bright);
@@ -696,7 +734,8 @@ code {
 .tl-boss-marker.is-wipe::after {
   border-color: rgba(248, 113, 113, 0.55);
 }
-.tl-boss-marker:hover::after {
+.tl-boss-marker:hover::after,
+.tl-boss-marker:focus-visible::after {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
@@ -705,7 +744,8 @@ code {
   left: 0;
   transform: translateX(0) translateY(3px);
 }
-.tl-boss-marker.tip-left:hover::after {
+.tl-boss-marker.tip-left:hover::after,
+.tl-boss-marker.tip-left:focus-visible::after {
   transform: translateX(0) translateY(0);
 }
 .tl-boss-marker.tip-right::after {
@@ -713,7 +753,8 @@ code {
   right: 0;
   transform: translateX(0) translateY(3px);
 }
-.tl-boss-marker.tip-right:hover::after {
+.tl-boss-marker.tip-right:hover::after,
+.tl-boss-marker.tip-right:focus-visible::after {
   transform: translateX(0) translateY(0);
 }
 .tl-boss-fallback {
@@ -779,6 +820,7 @@ code {
   border-radius: var(--radius);
   overflow: hidden;
   transition: border-color 120ms ease;
+  scroll-margin-top: 56px;
 }
 .report-section:hover { border-color: var(--border-strong); }
 .report-section[open] { border-color: var(--border-strong); }
@@ -859,6 +901,7 @@ details[open] > summary > .chev {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  scroll-margin-top: 56px;
 }
 .sub-section[open] { border-color: var(--border-strong); }
 
@@ -1068,6 +1111,11 @@ details.has-player-match:not([open]) {
 tr.player-highlight {
   background: rgba(212, 168, 83, 0.18) !important;
   box-shadow: inset 3px 0 0 var(--gold-bright);
+}
+tr.boss-focus-row {
+  background: color-mix(in srgb, var(--zone-accent) 18%, var(--table-bg)) !important;
+  box-shadow: inset 3px 0 0 var(--zone-accent);
+  scroll-margin-top: 56px;
 }
 .player-name.is-highlighted {
   text-decoration: underline;

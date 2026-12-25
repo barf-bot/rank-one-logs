@@ -14,15 +14,43 @@
     }
   }
 
-  function jumpToId(id, updateHash) {
+  function collapseAllDetails() {
+    document.querySelectorAll("main details").forEach((d) => {
+      d.open = false;
+    });
+  }
+
+  function clearBossRowFocus() {
+    document.querySelectorAll("tr.boss-focus-row").forEach((tr) => {
+      tr.classList.remove("boss-focus-row");
+    });
+  }
+
+  function jumpToId(id, updateHash, options) {
     if (!id) return;
     const target = document.getElementById(id);
     if (!target) return;
+    const opts = options || {};
+    if (opts.collapseOthers) {
+      collapseAllDetails();
+    }
     openWithAncestors(target);
+    clearBossRowFocus();
+    if (target.tagName === "TR") {
+      target.classList.add("boss-focus-row");
+    }
     if (updateHash && window.history && window.history.replaceState) {
       window.history.replaceState(null, "", "#" + id);
     }
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    const scrollTarget =
+      target.tagName === "TR" ? target.closest("details.report-section") || target : target;
+    const behavior = opts.smooth === false ? "auto" : "smooth";
+    scrollTarget.scrollIntoView({ behavior, block: "start" });
+    if (opts.smooth === false && typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(() => {
+        scrollTarget.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    }
   }
 
   // Expand / Collapse / Reset toolbar controls
@@ -38,11 +66,12 @@
     }
     if (collapseBtn) {
       collapseBtn.addEventListener("click", () => {
-        document.querySelectorAll("main details").forEach((d) => { d.open = false; });
+        collapseAllDetails();
       });
     }
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
+        clearBossRowFocus();
         document.querySelectorAll("main details").forEach((d) => {
           d.open = d.dataset.defaultOpen === "true";
         });
@@ -53,17 +82,23 @@
     document.querySelectorAll("a.boss-jump[data-jump-target]").forEach((link) => {
       link.addEventListener("click", (ev) => {
         ev.preventDefault();
-        jumpToId(link.dataset.jumpTarget, true);
+        jumpToId(link.dataset.jumpTarget, true, { collapseOthers: false, smooth: true });
       });
     });
 
-    // Deep-link hash support on load & hashchange
+    // Deep-link hash support on load & hashchange (focus target exclusively)
     if (window.location.hash && window.location.hash.length > 1) {
-      jumpToId(decodeURIComponent(window.location.hash.slice(1)), false);
+      jumpToId(decodeURIComponent(window.location.hash.slice(1)), false, {
+        collapseOthers: true,
+        smooth: false,
+      });
     }
     window.addEventListener("hashchange", () => {
       if (window.location.hash && window.location.hash.length > 1) {
-        jumpToId(decodeURIComponent(window.location.hash.slice(1)), false);
+        jumpToId(decodeURIComponent(window.location.hash.slice(1)), false, {
+          collapseOthers: true,
+          smooth: true,
+        });
       }
     });
   }
@@ -244,12 +279,18 @@
     });
   }
 
-  initIconFallback();
-  document.addEventListener("DOMContentLoaded", () => {
+  function init() {
     initLocalTimes();
     initReportControls();
     initPlayerPicker();
     initSortableTables();
     initIndexFilters();
-  });
+  }
+
+  initIconFallback();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

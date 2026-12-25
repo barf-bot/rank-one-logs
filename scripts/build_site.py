@@ -1498,6 +1498,7 @@ def render_table(
         )
 
     tr_html: list[str] = []
+    used_row_ids: set[str] = set()
     for row in rows:
         row_players: set[str] = set()
         tds: list[str] = []
@@ -1511,8 +1512,15 @@ def render_table(
             cls_attr = f"align-{al} {extra_cls}".strip()
             tds.append(f'<td class="{cls_attr}">{cell_html}</td>')
         all_players.update(row_players)
+        row_id_attr = ""
+        if table_kind == "farm" and h_low and h_low[0] == "boss" and row:
+            farm_slug = slugify(strip_md_bold(row[0]))
+            row_id = f"farm-boss-{farm_slug}"
+            if farm_slug and row_id not in used_row_ids:
+                used_row_ids.add(row_id)
+                row_id_attr = f' id="{esc(row_id)}"'
         dp_attr = f' data-players="|{"|".join(sorted(row_players))}|"' if row_players else ""
-        tr_html.append(f"<tr{dp_attr}>{''.join(tds)}</tr>")
+        tr_html.append(f"<tr{row_id_attr}{dp_attr}>{''.join(tds)}</tr>")
 
     table_html = (
         '<div class="table-wrap">'
@@ -1741,6 +1749,21 @@ def render_page_shell(
 """
 
 
+def _boss_target_map(doc: ReportDoc) -> dict[str, str]:
+    """Map boss slug -> target element ID within the report page."""
+    targets: dict[str, str] = {sec.slug: sec.slug for sec in doc.sections if sec.kind == "boss"}
+    for sec in doc.sections:
+        if sec.slug == "farm-bosses-summary":
+            for headers, _aligns, rows in iter_tables(sec.intro_lines):
+                if headers and headers[0].strip().lower() == "boss":
+                    for row in rows:
+                        if row:
+                            fslug = slugify(strip_md_bold(row[0]))
+                            if fslug:
+                                targets.setdefault(fslug, f"farm-boss-{fslug}")
+    return targets
+
+
 def render_report_page(
     doc: ReportDoc,
     css_ver: str,
@@ -1749,7 +1772,7 @@ def render_report_page(
 ) -> str:
     if icons is None:
         icons = IconCatalog()
-    boss_jump_targets = {sec.slug: sec.slug for sec in doc.sections if sec.kind == "boss"}
+    boss_jump_targets = _boss_target_map(doc)
     has_farm_summary = any(sec.slug == "farm-bosses-summary" for sec in doc.sections)
 
     section_html_parts: list[str] = []
@@ -1958,8 +1981,39 @@ def _group_timeline_pulls(pulls: list[dict[str, object]]) -> list[dict[str, obje
     return groups
 
 
-def _render_timeline_bar(doc: ReportDoc, icons: IconCatalog) -> str:
+def _render_boss_marker_link(
+    boss_name: str,
+    state_cls: str,
+    tip_cls: str,
+    tooltip: str,
+    report_href: str,
+    boss_targets: dict[str, str],
+    has_farm_summary: bool,
+    icons: IconCatalog,
+) -> str:
+    bslug = slugify(boss_name)
+    target = boss_targets.get(bslug) or ("farm-bosses-summary" if has_farm_summary else None)
+    href = f"{report_href}#{target}" if target else report_href
+    boss_ic = icons.boss_icon_html(boss_name, 24)
+    if not boss_ic:
+        boss_ic = f'<span class="tl-boss-fallback">{esc(boss_name[:1].upper())}</span>'
+    return (
+        f'<a class="tl-boss-marker {state_cls}{tip_cls}" href="{esc(href)}" '
+        f'data-tooltip="{esc(tooltip)}" aria-label="{esc(tooltip)}">'
+        f"{boss_ic}"
+        f"</a>"
+    )
+
+
+def _render_timeline_parts(
+    doc: ReportDoc,
+    icons: IconCatalog,
+    report_href: str,
+) -> tuple[str, str]:
     tl = doc.timeline
+    boss_targets = _boss_target_map(doc)
+    has_farm_summary = any(sec.slug == "farm-bosses-summary" for sec in doc.sections)
+
     if tl and tl.pulls:
         groups = _group_timeline_pulls(tl.pulls)
         total_dur = sum(int(g["dur_ms"]) for g in groups) or 1
@@ -1998,27 +2052,22 @@ def _render_timeline_bar(doc: ReportDoc, icons: IconCatalog) -> str:
             center_pct = (offset_ms + g_dur / 2.0) / total_dur * 100.0
             offset_ms += g_dur
             tip_cls = " tip-left" if center_pct < 10.0 else (" tip-right" if center_pct > 90.0 else "")
-            boss_ic = icons.boss_icon_html(g_name, 24)
-            if not boss_ic:
-                boss_ic = f'<span class="tl-boss-fallback">{esc(g_name[:1].upper())}</span>'
+            marker_html = _render_boss_marker_link(
+                g_name, state_cls, tip_cls, tooltip, report_href, boss_targets, has_farm_summary, icons
+            )
             boss_slots.append(
-                f'<div class="tl-boss-slot {state_cls}" style="flex:{g_dur} 1 0%">'
-                f'<span class="tl-boss-marker {state_cls}{tip_cls}" '
-                f'data-tooltip="{esc(tooltip)}" aria-label="{esc(tooltip)}">'
-                f"{boss_ic}"
-                f"</span></div>"
+                f'<div class="tl-boss-slot {state_cls}" style="flex:{g_dur} 1 0%">{marker_html}</div>'
             )
 
-        return (
-            f'<div class="timeline-wrap">'
+        bar_html = (
             f'<div class="timeline-bar">'
             f'<div class="timeline-segments">{"".join(bar_groups)}</div>'
             f'<time class="tl-time tl-start" data-epoch-ms="{tl.start_ms}">{esc(tl.start_hhmm)}</time>'
             f'<time class="tl-time tl-end" data-epoch-ms="{tl.end_ms}">{esc(tl.end_hhmm)}</time>'
             f"</div>"
-            f'<div class="timeline-bosses">{"".join(boss_slots)}</div>'
-            f"</div>"
         )
+        bosses_html = f'<div class="timeline-bosses">{"".join(boss_slots)}</div>'
+        return bar_html, bosses_html
 
     kill_pct = (doc.kills / doc.pulls * 100.0) if doc.pulls else 0.0
     wipe_pct = 100.0 - kill_pct if doc.pulls else 0.0
@@ -2029,27 +2078,21 @@ def _render_timeline_bar(doc: ReportDoc, icons: IconCatalog) -> str:
         tooltip = f'{c["name"]} · {c["result"]}'
         center_pct = ((idx + 0.5) / n_chips * 100.0) if n_chips else 50.0
         tip_cls = " tip-left" if center_pct < 10.0 else (" tip-right" if center_pct > 90.0 else "")
-        boss_ic = icons.boss_icon_html(c["name"], 24)
-        if not boss_ic:
-            boss_ic = f'<span class="tl-boss-fallback">{esc(c["name"][:1].upper())}</span>'
-        fallback_slots.append(
-            f'<div class="tl-boss-slot {state_cls}" style="flex:1 1 0%">'
-            f'<span class="tl-boss-marker {state_cls}{tip_cls}" '
-            f'data-tooltip="{esc(tooltip)}" aria-label="{esc(tooltip)}">'
-            f"{boss_ic}"
-            f"</span></div>"
+        marker_html = _render_boss_marker_link(
+            c["name"], state_cls, tip_cls, tooltip, report_href, boss_targets, has_farm_summary, icons
         )
-    bosses_html = f'<div class="timeline-bosses">{"".join(fallback_slots)}</div>' if fallback_slots else ""
-    return (
-        f'<div class="timeline-wrap">'
+        fallback_slots.append(
+            f'<div class="tl-boss-slot {state_cls}" style="flex:1 1 0%">{marker_html}</div>'
+        )
+    bar_html = (
         f'<div class="timeline-bar" title="{doc.kills} kills / {doc.wipes} wipes">'
         f'<div class="timeline-segments">'
         f'<span class="tl-seg tl-kill" style="flex:{kill_pct:.1f} 1 0%"></span>'
         f'<span class="tl-seg tl-wipe" style="flex:{wipe_pct:.1f} 1 0%"></span>'
         f"</div></div>"
-        f"{bosses_html}"
-        f"</div>"
     )
+    bosses_html = f'<div class="timeline-bosses">{"".join(fallback_slots)}</div>' if fallback_slots else ""
+    return bar_html, bosses_html
 
 
 def render_index_page(
@@ -2082,8 +2125,11 @@ def render_index_page(
         w_word = "wipe" if d.wipes == 1 else "wipes"
         b_word = "boss" if d.encounters == 1 else "bosses"
         z_ic = icons.zone_icon_html(d.zone, 26)
+        report_href = f"./reports/{d.stem}.html"
+        bar_html, bosses_html = _render_timeline_parts(d, icons, report_href)
         raid_cards.append(
-            f'<a class="raid-card zone-{esc(d.zone_slug)}" href="./reports/{esc(d.stem)}.html" data-zone="{esc(d.zone_slug)}">'
+            f'<article class="raid-card zone-{esc(d.zone_slug)}" data-zone="{esc(d.zone_slug)}">'
+            f'<a class="raid-card-link" href="{esc(report_href)}">'
             f'<div class="card-top">'
             f'<div class="card-identity">'
             f"{z_ic}"
@@ -2096,8 +2142,10 @@ def render_index_page(
             f"<span><strong>{d.encounters}</strong> {b_word}</span>"
             f"</div>"
             f"</div>"
-            f"{_render_timeline_bar(d, icons)}"
+            f"{bar_html}"
             f"</a>"
+            f"{bosses_html}"
+            f"</article>"
         )
 
     audit_items: list[str] = []

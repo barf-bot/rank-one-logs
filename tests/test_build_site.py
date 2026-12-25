@@ -21,8 +21,11 @@ class DetailsParser(HTMLParser):
         self.details: list[dict[str, str | bool]] = []
         self.ids: set[str] = set()
         self.jump_targets: list[str] = []
+        self.boss_marker_hrefs: list[str] = []
         self.hrefs: list[str] = []
         self.srcs: list[str] = []
+        self._a_depth: int = 0
+        self.has_nested_anchor: bool = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = {k: ("" if v is None else v) for k, v in attrs}
@@ -37,14 +40,24 @@ class DetailsParser(HTMLParser):
                     "default_open": ad.get("data-default-open", ""),
                 }
             )
-        if tag == "a" and ad.get("href"):
-            self.hrefs.append(ad["href"])
-            if "data-jump-target" in ad:
-                self.jump_targets.append(ad["data-jump-target"])
+        if tag == "a":
+            if self._a_depth > 0:
+                self.has_nested_anchor = True
+            self._a_depth += 1
+            if ad.get("href"):
+                self.hrefs.append(ad["href"])
+                if "data-jump-target" in ad:
+                    self.jump_targets.append(ad["data-jump-target"])
+                if "tl-boss-marker" in ad.get("class", "").split():
+                    self.boss_marker_hrefs.append(ad["href"])
         if tag == "link" and ad.get("href"):
             self.hrefs.append(ad["href"])
         if tag in ("script", "img") and ad.get("src"):
             self.srcs.append(ad["src"])
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._a_depth > 0:
+            self._a_depth -= 1
 
 
 class TestBuildSite(unittest.TestCase):
@@ -222,9 +235,8 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("Top Focus:", index_html)
             self.assertNotIn("Table-first raid breakdowns", index_html)
             self.assertIn('class="timeline-bar"', index_html)
-            self.assertIn('class="timeline-wrap"', index_html)
             self.assertIn('class="timeline-bosses"', index_html)
-            self.assertIn('class="tl-boss-marker', index_html)
+            self.assertIn('<a class="tl-boss-marker', index_html)
             self.assertIn('data-tooltip="', index_html)
             self.assertNotIn('class="chip-row"', index_html)
             self.assertNotIn('class="boss-chip', index_html)
@@ -234,8 +246,9 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("data-epoch-ms=", index_html)
             self.assertIn("assets.rpglogs.com/img/warcraft/zones/", index_html)
             self.assertIn("assets.rpglogs.com/img/warcraft/bosses/", index_html)
-            for card_chunk in re.findall(r'<a class="raid-card[^>]*>(.*?)</a>', index_html, re.S):
+            for card_chunk in re.findall(r'<article class="raid-card[^>]*>(.*?)</article>', index_html, re.S):
                 self.assertNotIn("pulls", card_chunk.lower())
+                self.assertIn('class="raid-card-link"', card_chunk)
                 group_flexes = re.findall(r'class="tl-group" style="flex:([^"]+)"', card_chunk)
                 slot_flexes = re.findall(r'class="tl-boss-slot [^"]+" style="flex:([^"]+)"', card_chunk)
                 self.assertTrue(group_flexes, "Expected timeline boss groups in raid card")
@@ -243,6 +256,9 @@ class TestBuildSite(unittest.TestCase):
 
             idx_parser = DetailsParser()
             idx_parser.feed(index_html)
+            self.assertFalse(idx_parser.has_nested_anchor, "Landing page must not contain nested <a> elements")
+            self.assertTrue(idx_parser.boss_marker_hrefs, "Expected clickable boss icon links on landing page")
+            report_ids_by_href: dict[str, set[str]] = {}
             for md in md_files:
                 self.assertIn(f"./reports/{md.stem}.html", index_html)
                 rfile = out_dir / "reports" / f"{md.stem}.html"
@@ -258,6 +274,7 @@ class TestBuildSite(unittest.TestCase):
 
                 p = DetailsParser()
                 p.feed(rhtml)
+                report_ids_by_href[f"./reports/{md.stem}.html"] = p.ids
 
                 doc = build_site.parse_report(md, data_dir=REPO_ROOT / "data")
                 if doc.is_raid_report:
@@ -304,6 +321,27 @@ class TestBuildSite(unittest.TestCase):
                     rel = ref.split("?", 1)[0]
                     resolved = (rfile.parent / rel).resolve()
                     self.assertTrue(resolved.exists(), f"Missing local ref {ref} in {md.name}")
+
+            # Verify every landing-page boss icon links to a real target ID in its report
+            for bhref in idx_parser.boss_marker_hrefs:
+                self.assertIn("#", bhref, f"Boss marker href missing anchor fragment: {bhref}")
+                page_href, frag = bhref.split("#", 1)
+                self.assertIn(page_href, report_ids_by_href, f"Unknown report href {page_href}")
+                self.assertIn(frag, report_ids_by_href[page_href], f"Broken boss marker target #{frag} in {page_href}")
+
+            # Dedicated boss vs farm boss targeting check
+            self.assertIn(
+                "./reports/2026-12-23-barrow-deeps-ZwGK8Ba6CNmJxYWv.html#sonya-darkhallow",
+                idx_parser.boss_marker_hrefs,
+            )
+            self.assertIn(
+                "./reports/2026-12-23-barrow-deeps-ZwGK8Ba6CNmJxYWv.html#farm-boss-chillhowl",
+                idx_parser.boss_marker_hrefs,
+            )
+            self.assertIn(
+                "./reports/2026-12-19-barrow-deeps-y8P2rhfAYznKqHMk.html#amethrax",
+                idx_parser.boss_marker_hrefs,
+            )
 
 
     def test_group_timeline_pulls(self) -> None:
