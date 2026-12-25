@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3339,
+  "name": "Time-Lost Battalion",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 140,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "20-player three-commander encounter: tank Vaelorian, Basaltus, and Astraea in sequence, dispel Fel Kindling and Arcane Bloom with 10-yard spacing, remove Curse of the Mountain, break Prismatic Aegis, and taunt Phasic Rend around two stacks.",
+  "mechanics": [
+    {
+      "name": "Arcane Bloom",
+      "ids": [
+        1291143,
+        1291383,
+        1313330
+      ],
+      "classification": "spread_positioning",
+      "applies_to": "all",
+      "spread_yards": 10,
+      "school": "Arcane",
+      "how_to_fix": "Run the marked player at least 10 yards away before dispelling Arcane Bloom; WCL shows dispels and the guide recommends running clear first or letting it explode outside the raid."
+    },
+    {
+      "name": "Avalanche Wave",
+      "ids": [
+        1291107,
+        1291138
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Raid-wide physical stomp; heal before the cast completes and use raid cooldowns for a possible second wave."
+    },
+    {
+      "name": "Boulder Toss",
+      "ids": [
+        1291088
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Step sideways out of Basaltus's boulder line, watch for a double hit, and rebuild spacing after the knockback."
+    },
+    {
+      "name": "Chaos Brand",
+      "ids": [
+        1290793
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Fire",
+      "how_to_fix": "The tank moves backward in one direction for the brand duration, leading Fel Fire away from the raid; non-tanks avoid remaining puddles."
+    },
+    {
+      "name": "Curse of the Mountain",
+      "ids": [
+        1313152,
+        1313153
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Remove the curse within about 5 seconds, including rooted players; otherwise players within 10 yards of Basaltus are rooted and boulder hits become harder to avoid."
+    },
+    {
+      "name": "Falling",
+      "ids": [
+        3
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Low-sample environmental damage; move clear after knockbacks and Arcane Bloom explosions rather than treating Falling as a separate boss cast."
+    },
+    {
+      "name": "Fel Fire",
+      "ids": [
+        1313148
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Fire",
+      "how_to_fix": "Ground fire left by Chaos Brand; move out immediately and keep the tank moving so puddles do not remain under the raid."
+    },
+    {
+      "name": "Fel Kindling",
+      "ids": [
+        1290729,
+        1313151
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "spread_yards": 10,
+      "school": "Fire",
+      "how_to_fix": "Dispel all Fire/Magic debuffs quickly and keep affected players at least 10 yards apart to reduce overlapping burns."
+    },
+    {
+      "name": "Glaive",
+      "ids": [
+        1289449
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Low-sample add melee damage; keep non-tanks out of add melee range and cleave adds once the tank has them."
+    },
+    {
+      "name": "Phasic Rend",
+      "ids": [
+        1291146,
+        1291147,
+        1294938
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "The stacking tank debuff expires into a raid-wide hit; taunt at two stacks and heal before expiration, expecting raid-wide damage even with good swaps."
+    },
+    {
+      "name": "Poison Spear",
+      "ids": [
+        1294189
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "The Dryad spear and poison affect the target and nearby players; dispel Slow Poison and spread the target from allies while killing the Dryad."
+    },
+    {
+      "name": "Prismatic Aegis",
+      "ids": [
+        1291152,
+        1291148
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Arcane",
+      "how_to_fix": "Burn the shield quickly with all DPS, heal through pulses, and move out of arcane missiles and orbs; Shield Slam or Dispel Magic can stop missiles but does not remove all shield damage."
+    },
+    {
+      "name": "Slow Poison",
+      "ids": [
+        1294208
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Dispel poison from Dryad hits; this is a low-sample dispel-discipline mechanic rather than a major damage flag."
+    },
+    {
+      "name": "Time-Lost Arrow",
+      "ids": [
+        1294122
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Archer targeted arrows; keep moving and avoid standing in add fire while switching between commanders."
+    }
+  ],
+  "priority_adds": [],
+  "tank_swap_debuff": {
+    "name": "Phasic Rend",
+    "id": 1291147,
+    "max_safe_stacks": 2,
+    "armor_shred_check": false,
+    "explanation": "Astraea's stacking tank debuff; the guide calls for a taunt at two stacks. WCL shows a stacking aura, but armor shred was not verified."
+  },
+  "dispel_mechanic": {
+    "name": "Arcane Bloom",
+    "id": 1313330,
+    "too_fast_s": 2.0,
+    "too_slow_s": 8.0,
+    "explanation": "Run the marked player at least 10 yards from the raid before dispelling Arcane Bloom; dispelling while stacked can still splash nearby players."
+  },
+  "expected_dispels": [
+    {
+      "name": "Arcane Bloom"
+    },
+    {
+      "name": "Fel Kindling"
+    },
+    {
+      "name": "Curse of the Mountain"
+    },
+    {
+      "name": "Slow Poison"
+    },
+    {
+      "name": "Prismatic Aegis"
+    }
+  ],
+  "expected_interrupts": [],
+  "analysis_notes": [
+    "Baseline: 6 clean kills with a 140.1s median. Several abilities have low pulls_seen (Arcane Bloom 3, Curse of the Mountain 2, Falling 2, Glaive 3, Slow Poison 2); their classifications are empirical but should be revisited as samples grow.",
+    "Live WCL sample reports confirmed Fel Kindling, Arcane Bloom, Curse of the Mountain, Slow Poison, and Prismatic Aegis dispels; no interrupts were observed. Prismatic Aegis dispels include Shield Slam, so it is not listed as an interrupt.",
+    "Phasic Rend uses the baseline DamageTaken school Nature (IDs 1291146/1291147/1294938); WCL cast telemetry also exposes an Arcane-typed cast ID, so the school remains empirical to the baseline rather than inferred from the guide.",
+    "WCL DamageDone targets show Archer, Dryad, Druid of the Claw, Treant Sapling, and other adds, but no add met the baseline priority-add threshold; priority_adds is empty rather than inventing shares.",
+    "Guides describe Metamorphosis/Chaotic Attack and commander handoffs at 50%/40%; these are tactical context, not additional baseline damage rows. No tank armor-shred verification was available, so Phasic Rend armor_shred_check is false.",
+    "Arcane Bloom and Fel Kindling use spread_positioning because the guides verify a 10-yard run-out/spread; baseline damage metrics remain attached to those rows."
+  ]
+}

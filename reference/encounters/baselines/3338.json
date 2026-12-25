@@ -1,0 +1,100 @@
+{
+ "abilities": {
+  "Gruesome Wail": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 47.58,
+   "ids": [
+    1271848
+   ],
+   "non_tank_dmg_per_min": 44679.0,
+   "non_tank_dmg_per_pull": 84251.2,
+   "non_tank_players_hit_pct": 99.1,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 930.1,
+   "tank_share_pct": 2.0
+  },
+  "Mournful Blow": {
+   "classification": "tank_only",
+   "hits_per_min": 0.87,
+   "ids": [
+    1306438
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 1772.3,
+   "tank_share_pct": 100.0
+  },
+  "Writhing Agony": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 131.72,
+   "ids": [
+    1271867
+   ],
+   "non_tank_dmg_per_min": 34811.8,
+   "non_tank_dmg_per_pull": 63282.5,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 1939.3,
+   "tank_share_pct": 5.5
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3338,
+ "encounter_name": "Old Gloomlurker",
+ "fetched_at": "2026-12-25T22:45:58+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 78415.2,
+ "median_kill_duration_s": 117.8,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 6.8,
+   "kills_seen": 4,
+   "name": "Mist-Forgotten Horror"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "nzKgxPMBvkamh6J3",
+   "deaths": 0,
+   "duration_s": 90.0,
+   "fight": 18
+  },
+  {
+   "code": "pHPwdkWy6aJqZ7tv",
+   "deaths": 0,
+   "duration_s": 113.7,
+   "fight": 12
+  },
+  {
+   "code": "b2DLjmgzxrKaJQP6",
+   "deaths": 0,
+   "duration_s": 116.7,
+   "fight": 5
+  },
+  {
+   "code": "v9bxyLzH8daQ3t7m",
+   "deaths": 0,
+   "duration_s": 119.0,
+   "fight": 12
+  },
+  {
+   "code": "Ax9DcHZCB83KPMFz",
+   "deaths": 0,
+   "duration_s": 119.6,
+   "fight": 30
+  },
+  {
+   "code": "wxhTbjyYvc1kZJA9",
+   "deaths": 0,
+   "duration_s": 119.8,
+   "fight": 29
+  }
+ ],
+ "schema_version": 1
+}

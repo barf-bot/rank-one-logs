@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3338,
+  "name": "Old Gloomlurker",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 118,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "20-player mist encounter: tank Old Gloomlurker and the Foglurker, find each Mist-Forgotten Horror when Beseech the Mists casts, keep the boss away from Renewing Fog, and heal through Gruesome Wail and the Horror's Writhing Agony.",
+  "mechanics": [
+    {
+      "name": "Gruesome Wail",
+      "ids": [
+        1271848
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Physical damage to players within 30 yards of the boss; keep the raid topped up and use armor, since the mist makes reliable outranging difficult."
+    },
+    {
+      "name": "Writhing Agony",
+      "ids": [
+        1271867,
+        1271868
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "The Horror channels this raid-wide Nature damage while alive; switch to and kill the Mist-Forgotten Horror quickly, then heal through remaining ticks."
+    },
+    {
+      "name": "Mournful Blow",
+      "ids": [
+        1306438
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Tank-only hit with knockback and threat reset according to the guide; the off-tank stays close and taunts when the boss changes target."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Mist-Forgotten Horror",
+      "avg_dmg_share_pct": 6.8,
+      "notes": "Beseech the Mists summons a stationary Horror; switch immediately and kill it before the next summon, keeping Old Gloomlurker more than 30 yards away because Renewing Fog heals it nearby."
+    }
+  ],
+  "expected_dispels": [],
+  "expected_interrupts": [],
+  "analysis_notes": [
+    "Baseline: 6 top clean kills with a 117.8s median; live WCL sample-report queries found no boss debuffs or dispels, so no tank_swap_debuff or dispel_mechanic is asserted.",
+    "Mournful Blow is empirical tank-only damage, but the sampled debuff tables do not contain a verified tank debuff or armor-shred ID; its knockback/threat-reset response is guide context, not an invented debuff.",
+    "The priority add is based on 4 of 6 kills with a 6.8% average damage share and is therefore a low-sample finding. The Foglurker is guide-supported off-tank context but did not meet the baseline priority-add threshold.",
+    "WCL verified Writhing Agony damage ID 1271867 and cast ID 1271868; the school follows the baseline DamageTaken Nature classification. Beseech the Mists (1315307) and Renewing Fog (1289927) were also verified in live cast telemetry."
+  ]
+}

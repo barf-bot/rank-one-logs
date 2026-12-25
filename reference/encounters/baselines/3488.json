@@ -1,0 +1,149 @@
+{
+ "abilities": {
+  "Fel Blast": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 39.06,
+   "ids": [
+    1296422
+   ],
+   "non_tank_dmg_per_min": 2463.0,
+   "non_tank_dmg_per_pull": 18128.8,
+   "non_tank_players_hit_pct": 46.3,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 4478.3,
+   "tank_share_pct": 64.5
+  },
+  "Infernal Slash": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 21.8,
+   "ids": [
+    1295687
+   ],
+   "non_tank_dmg_per_min": 24825.1,
+   "non_tank_dmg_per_pull": 182907.5,
+   "non_tank_players_hit_pct": 94.4,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 3593.9,
+   "tank_share_pct": 12.6
+  },
+  "Mark of Chaos": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 7.87,
+   "ids": [
+    1295767,
+    1295809
+   ],
+   "non_tank_dmg_per_min": 662.7,
+   "non_tank_dmg_per_pull": 4935.5,
+   "non_tank_players_hit_pct": 29.6,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 1519.9,
+   "tank_share_pct": 69.3
+  },
+  "Mark of Doom": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 0.83,
+   "ids": [
+    1295704,
+    1296053
+   ],
+   "non_tank_dmg_per_min": 954.5,
+   "non_tank_dmg_per_pull": 6894.8,
+   "non_tank_players_hit_pct": 27.8,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 605.9,
+   "tank_share_pct": 39.8
+  },
+  "Phase Explosion": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.07,
+   "ids": [
+    1296425
+   ],
+   "non_tank_dmg_per_min": 1317.0,
+   "non_tank_dmg_per_pull": 9837.7,
+   "non_tank_players_hit_pct": 27.8,
+   "pulls_seen": 5,
+   "school": 4,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Rain of Chaos": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 223.14,
+   "ids": [
+    1295722
+   ],
+   "non_tank_dmg_per_min": 64132.0,
+   "non_tank_dmg_per_pull": 471462.5,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 5750.5,
+   "tank_share_pct": 8.2
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3488,
+ "encounter_name": "Umbrinoth",
+ "fetched_at": "2026-12-25T22:46:19+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 97819.8,
+ "median_kill_duration_s": 448.0,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 11.6,
+   "kills_seen": 6,
+   "name": "Fel Imp"
+  },
+  {
+   "avg_dmg_share_pct": 6.3,
+   "kills_seen": 4,
+   "name": "Felhunter"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "W6ALyvFPqn8MhTmG",
+   "deaths": 0,
+   "duration_s": 416.6,
+   "fight": 95
+  },
+  {
+   "code": "y9FVYqKGLaDvmRtk",
+   "deaths": 0,
+   "duration_s": 431.6,
+   "fight": 18
+  },
+  {
+   "code": "MPYLxdGJ2RTK8B4a",
+   "deaths": 0,
+   "duration_s": 447.9,
+   "fight": 48
+  },
+  {
+   "code": "b96Zmh4fyNF7kWJj",
+   "deaths": 0,
+   "duration_s": 448.2,
+   "fight": 33
+  },
+  {
+   "code": "tD2Qpm1FWVkChcz4",
+   "deaths": 0,
+   "duration_s": 453.2,
+   "fight": 46
+  },
+  {
+   "code": "XLMpJ8aDHArZdzvB",
+   "deaths": 0,
+   "duration_s": 455.5,
+   "fight": 88
+  }
+ ],
+ "schema_version": 1
+}

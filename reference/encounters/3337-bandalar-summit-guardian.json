@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3337,
+  "name": "Bandalar, Summit Guardian",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 111,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "20-player Nature/frontal encounter: keep Bandalar facing away from the raid, gather Treant waves for cleave, dispel Entangling Roots from the Heaven's Wrath target, and spread marked players at least 10 yards before the Wrath explosion.",
+  "mechanics": [
+    {
+      "name": "Thorns Aura",
+      "ids": [
+        1330887
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Melee-only reflected Nature damage on every boss melee swing; use group heals and heals over time, and switch low melee to the gathered Treants."
+    },
+    {
+      "name": "Wild Slash",
+      "ids": [
+        1250494
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Nature",
+      "how_to_fix": "Frontal cone; the main tank turns Bandalar away from the raid and uses defensives, while non-tanks stay behind him."
+    },
+    {
+      "name": "Heaven's Wrath",
+      "ids": [
+        1250396,
+        1250387
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "spread_yards": 10,
+      "school": "Nature",
+      "how_to_fix": "Marked players run at least 10 yards from allies immediately after the mark and wait for the explosion before returning; the mark itself is not dispellable."
+    },
+    {
+      "name": "Entangling Roots",
+      "ids": [
+        1250381
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Dispel the rooted player carrying Heaven's Wrath first, immediately after the mark appears, so that player can run out before the explosion."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Treant",
+      "avg_dmg_share_pct": 17.6,
+      "notes": "Force of Nature waves gather around the boss; the add tank brings each wave next to Bandalar so raid AoE hits boss and adds, and the raid kills the wave before the next summon."
+    }
+  ],
+  "dispel_mechanic": {
+    "name": "Entangling Roots",
+    "id": 1250381,
+    "too_fast_s": 2.0,
+    "too_slow_s": 8.0,
+    "explanation": "Wait for the Heaven's Wrath mark, then dispel Entangling Roots from the marked rooted player first; Heaven's Wrath is not the dispel target."
+  },
+  "expected_dispels": [
+    {
+      "name": "Entangling Roots"
+    }
+  ],
+  "expected_interrupts": [],
+  "analysis_notes": [
+    "Baseline: 6 top 0-death kills with a 111.0s median; live WCL sample-report queries confirmed cast/debuff IDs, DamageDone targets, dispels, and no interrupts.",
+    "WCL report j14tczVyR7LMJPvh shows Entangling Roots (1250381) dispelled and Heaven's Wrath mark (1250387) followed by damage ID 1250396; guides support the 10-yard run-out. The baseline dispelled_abilities aggregate is empty, so expected_dispels uses live telemetry.",
+    "Force of Nature cast IDs 1250316, 1250320, and 1250350 were verified in WCL; Treant is the only baseline priority add, with a 17.6% average damage share across the six kills.",
+    "No empirical tank-swap debuff or armor-shred verification was found; Wild Slash is handled by frontal positioning, so no tank_swap_debuff field is set.",
+    "Guides differ slightly on root-dispel timing; the dispel window is tactical guidance, while IDs and damage classifications come from WCL baseline/telemetry."
+  ]
+}

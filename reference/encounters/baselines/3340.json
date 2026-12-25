@@ -1,0 +1,150 @@
+{
+ "abilities": {
+  "Charged Shot": {
+   "classification": "tank_only",
+   "hits_per_min": 2.11,
+   "ids": [
+    1272771
+   ],
+   "non_tank_dmg_per_min": 353.8,
+   "non_tank_dmg_per_pull": 807.8,
+   "non_tank_players_hit_pct": 0.9,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 6062.4,
+   "tank_share_pct": 94.7
+  },
+  "Lightning Aura": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 110.93,
+   "ids": [
+    1307008
+   ],
+   "non_tank_dmg_per_min": 14561.6,
+   "non_tank_dmg_per_pull": 34480.2,
+   "non_tank_players_hit_pct": 60.2,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 2253.4,
+   "tank_share_pct": 13.4
+  },
+  "Rain of Arrows": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 5.84,
+   "ids": [
+    1272606
+   ],
+   "non_tank_dmg_per_min": 7139.9,
+   "non_tank_dmg_per_pull": 16930.7,
+   "non_tank_players_hit_pct": 32.4,
+   "pulls_seen": 5,
+   "school": 1,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Ricochet": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 22.54,
+   "ids": [
+    1272758
+   ],
+   "non_tank_dmg_per_min": 17181.9,
+   "non_tank_dmg_per_pull": 40644.8,
+   "non_tank_players_hit_pct": 82.4,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 302.6,
+   "tank_share_pct": 1.7
+  },
+  "Rupture": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 34.3,
+   "ids": [
+    1272982
+   ],
+   "non_tank_dmg_per_min": 4160.8,
+   "non_tank_dmg_per_pull": 9883.2,
+   "non_tank_players_hit_pct": 25.9,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 7640.7,
+   "tank_share_pct": 64.6
+  },
+  "Shoot": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 23.89,
+   "ids": [
+    1272941
+   ],
+   "non_tank_dmg_per_min": 4003.7,
+   "non_tank_dmg_per_pull": 9537.3,
+   "non_tank_players_hit_pct": 22.2,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 8531.4,
+   "tank_share_pct": 68.0
+  },
+  "Storm Leap": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 11.82,
+   "ids": [
+    1272962
+   ],
+   "non_tank_dmg_per_min": 21005.9,
+   "non_tank_dmg_per_pull": 49742.3,
+   "non_tank_players_hit_pct": 63.0,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 1850.1,
+   "tank_share_pct": 8.1
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3340,
+ "encounter_name": "Sylvestris Dusksong",
+ "fetched_at": "2026-12-25T22:46:04+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 65436.1,
+ "median_kill_duration_s": 142.3,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "PHkxXwdfADnYV4J3",
+   "deaths": 0,
+   "duration_s": 137.0,
+   "fight": 23
+  },
+  {
+   "code": "RqFGTZvBtzXbcLf9",
+   "deaths": 0,
+   "duration_s": 139.7,
+   "fight": 27
+  },
+  {
+   "code": "cDZWJwb7VY9zQrAh",
+   "deaths": 0,
+   "duration_s": 142.0,
+   "fight": 26
+  },
+  {
+   "code": "zVpBZx3CD6w1Qr8L",
+   "deaths": 0,
+   "duration_s": 142.7,
+   "fight": 20
+  },
+  {
+   "code": "AY6Fpj9LD1ZCktmK",
+   "deaths": 0,
+   "duration_s": 144.2,
+   "fight": 29
+  },
+  {
+   "code": "TFKc2GhLxWHyBQpk",
+   "deaths": 0,
+   "duration_s": 147.6,
+   "fight": 14
+  }
+ ],
+ "schema_version": 1
+}

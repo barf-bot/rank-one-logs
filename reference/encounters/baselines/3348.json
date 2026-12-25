@@ -1,0 +1,129 @@
+{
+ "abilities": {
+  "Breath of Decay": {
+   "classification": "tank_only",
+   "hits_per_min": 2.31,
+   "ids": [
+    1315237
+   ],
+   "non_tank_dmg_per_min": 665.1,
+   "non_tank_dmg_per_pull": 1600.3,
+   "non_tank_players_hit_pct": 1.8,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 9850.6,
+   "tank_share_pct": 93.6
+  },
+  "Crushing Brambles": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 22.9,
+   "ids": [
+    1271000
+   ],
+   "non_tank_dmg_per_min": 25880.9,
+   "non_tank_dmg_per_pull": 61361.2,
+   "non_tank_players_hit_pct": 58.8,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 3356.7,
+   "tank_share_pct": 11.9
+  },
+  "Emerald Lightning": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.78,
+   "ids": [
+    1270262,
+    1296416
+   ],
+   "non_tank_dmg_per_min": 6145.6,
+   "non_tank_dmg_per_pull": 14475.0,
+   "non_tank_players_hit_pct": 9.0,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Falling": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 6.71,
+   "ids": [
+    3
+   ],
+   "non_tank_dmg_per_min": 2062.6,
+   "non_tank_dmg_per_pull": 4847.5,
+   "non_tank_players_hit_pct": 75.7,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 258.5,
+   "tank_share_pct": 11.3
+  },
+  "Rootbound Agony": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 595.91,
+   "ids": [
+    1270260
+   ],
+   "non_tank_dmg_per_min": 88030.8,
+   "non_tank_dmg_per_pull": 206939.3,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 8930.7,
+   "tank_share_pct": 9.3
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3348,
+ "encounter_name": "Nythus the Dreambound",
+ "fetched_at": "2026-12-25T22:46:14+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 122312.7,
+ "median_kill_duration_s": 141.8,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 5.8,
+   "kills_seen": 6,
+   "name": "Crushing Bramble"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "jFQ3pgLrxqA91Wdc",
+   "deaths": 0,
+   "duration_s": 134.5,
+   "fight": 51
+  },
+  {
+   "code": "wxpDvN4XM7tkQWVF",
+   "deaths": 0,
+   "duration_s": 135.7,
+   "fight": 38
+  },
+  {
+   "code": "ZvBKjpCGPyMdJXAz",
+   "deaths": 0,
+   "duration_s": 139.5,
+   "fight": 57
+  },
+  {
+   "code": "yJjApQT4mRdqfGFX",
+   "deaths": 0,
+   "duration_s": 144.0,
+   "fight": 40
+  },
+  {
+   "code": "nzKgxPMBvkamh6J3",
+   "deaths": 0,
+   "duration_s": 145.2,
+   "fight": 58
+  },
+  {
+   "code": "pavdLQN4Rk7zXWc3",
+   "deaths": 0,
+   "duration_s": 150.4,
+   "fight": 75
+  }
+ ],
+ "schema_version": 1
+}

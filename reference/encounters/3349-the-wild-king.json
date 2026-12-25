@@ -1,0 +1,147 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3349,
+  "name": "The Wild King",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 181,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "20-player multi-phase encounter cycling animal forms and then Wild Form. Swap on Dire Laceration, dispel Dreadful Screech and Malignancy, separate players for Chain Lightning, move from Savage Slam, avoid Assimilation, and prioritize fixated Wild Spirits.",
+  "mechanics": [
+    {
+      "name": "Chain Lightning",
+      "ids": [
+        1269904
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Tank-targeted Nature chain that can jump to nearby players; keep ranged and healers away from the active tank and off-tank, and reposition during Savage Slam."
+    },
+    {
+      "name": "Cosmic Wrath",
+      "ids": [
+        1270178
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Nature",
+      "how_to_fix": "Human-form targeted Nature hit; keep non-tanks off the tank target and use tank defensives."
+    },
+    {
+      "name": "Detonate",
+      "ids": [
+        1269508
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Wild Spirit detonation hits the fixated player and nearby players; kite the spirit into open space and kill it before it reaches the raid."
+    },
+    {
+      "name": "Dire Laceration",
+      "ids": [
+        1269603
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Tank bleed and healing reduction; the off-tank taunts after the cast while avoiding a Chain Lightning cast on the incoming tank."
+    },
+    {
+      "name": "Dreamfall",
+      "ids": [
+        1269045,
+        1269185,
+        1327341
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Permanent raid-wide Nature ticks after the 85% HP trigger; maintain group healing and pace mana through Wild Form."
+    },
+    {
+      "name": "Malignancy",
+      "ids": [
+        1269624
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Raid-wide Poison/Nature ticks on multiple targets; cleanse Poison promptly and heal through remaining damage."
+    },
+    {
+      "name": "Savage Slam",
+      "ids": [
+        1269877
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "boss_distance_check": true,
+      "how_to_fix": "Move away from the charge and landing zone before the stun; reposition the boss and avoid standing in the raid stack."
+    },
+    {
+      "name": "Dreadful Screech",
+      "ids": [
+        1269585
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Dispel Magic from feared players and use Tremor Totem; keep the raid loosely stacked so the fear can be cleansed quickly."
+    },
+    {
+      "name": "Assimilation",
+      "ids": [
+        1269048,
+        1269532
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Nature",
+      "boss_distance_check": true,
+      "how_to_fix": "Step out of the green pools; they deal Nature damage to players and heal the Wild King."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Wild Spirit",
+      "avg_dmg_share_pct": 6.4,
+      "notes": "Convoke the Spirits begins at 65% HP and continues afterward. Switch to each spirit, kite its fixated target through the boss for melee cleave, and kill it before Detonate reaches the raid."
+    }
+  ],
+  "tank_swap_debuff": {
+    "name": "Dire Laceration",
+    "id": 1269603,
+    "max_safe_stacks": 1,
+    "armor_shred_check": false,
+    "explanation": "Dire Laceration causes a bleed and healing reduction; the guide requires a taunt swap after each cast. WCL verified the debuff, but no armor-shred drop was verified."
+  },
+  "dispel_mechanic": {
+    "name": "Malignancy",
+    "id": 1269624,
+    "too_fast_s": 0.0,
+    "too_slow_s": 8.0,
+    "explanation": "Cleanse Poison promptly rather than waiting for the final ticks; Dreadful Screech separately requires Dispel Magic."
+  },
+  "expected_dispels": [
+    {
+      "name": "Malignancy",
+      "id": 1269624
+    },
+    {
+      "name": "Dreadful Screech",
+      "id": 1269585
+    }
+  ],
+  "expected_interrupts": [],
+  "analysis_notes": [
+    "Baseline: 6 top 0-death kills with a 181.3s median; target duration is rounded to 181s. Live WCL sample yJjApQT4mRdqfGFX fight 42 confirmed casts, debuffs, Malignancy and Dreadful Screech dispels, and no interrupts in that sample.",
+    "Dreamfall WCL cast ID 1269045 is Physical while the baseline damage IDs 1269185/1327341 are Nature; the school field follows the empirical damage rows. Convoke the Spirits (cast ID 1269047), Wild Form (1269150), and Fixate (1327369) are documented through the priority-add and phase notes rather than invented spell IDs.",
+    "Dreadful Screech is Physical in WCL telemetry even though the guide prescribes a Magic dispel; the guide supplies tactical intent and WCL supplies the ID/school.",
+    "Detonate was seen in only 3 baseline kills and Savage Slam in 2, so their empirical classifications are lower-confidence; no spread_yards is assigned to Chain Lightning because the gathered guide specifies a target count rather than a yardage.",
+    "Dire Laceration is a tactical tank swap, not a verified armor-shred effect; armor_shred_check remains false. Self-damage and player proc rows are filtered by the existing analyzer."
+  ]
+}

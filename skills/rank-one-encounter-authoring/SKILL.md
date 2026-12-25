@@ -256,6 +256,8 @@ Write `$REPO/reference/encounters/<encounter_id>-<slug>.json` (lowercase ASCII h
 
 ### Field Rules & When to Set Special Flags
 - **`spread_yards`**: Set **ONLY** for player-to-player spread, chain, cleave, or run-out-before-dispel mechanics (e.g., Fan of Knives `13`, Mark of the Raven `8`, Multi-Shot `8`, Chain Lightning `5`, Snowlder Toss `5`, Lunar/Umbral Mark `8`). **Do NOT** set `spread_yards` on pure ground-puddle dodges or unavoidable raid-wide pulse AoE.
+- **`spread_positioning` vs `spread_or_mitigatable` + `spread_yards`**: `spread_positioning` flags whenever total non-tank damage is `>= 2,000` regardless of baseline. For splash/chain mechanics that still deal significant normal damage in top clean kills (`nt_dpm >= 2,000`, e.g., *Ricochet*, *Storm Leap*, *Fireball*, *Heaven's Wrath*, *Fel Kindling*), use `"classification": "spread_or_mitigatable"` WITH `"spread_yards": <N>` — `positioning.py` still flags every `<N yd` clump and `mechanics.py` still flags `>= 1.75x` damage without false-alarming clean kills.
+- **`dispel_mechanic.too_fast_s`**: Set `too_fast_s: 2.0` ONLY for run-out-before-dispel mechanics (e.g., *Mycosis*, *Arcane Bloom*, *Mark of Chaos*, *Entangling Roots*). For immediate-dispel mechanics (*Ruination*, *Tortured Mind*, *Malignancy*), explicitly set `"too_fast_s": 0.0` (omitting it defaults to `2.0` in `mechanics.py` and wrongly flags fast healers as instant dispellers).
 - **`boss_distance_check: true`**: Only when positioning relative to the boss itself matters (e.g., Fan of Knives).
 - **`armor_shred_check: true`**: Only on debuffs verified to slash tank armor (verify tank `armor` drop in `positioning.json` before enabling!).
 - **`target_kill_duration_s`**: Round `median_kill_duration_s` from `baselines/<eid>.json` to the nearest integer.
@@ -290,6 +292,10 @@ Confirm:
 4. If the boss is already archived, run `raid_logs action="boss", encounter="<boss>"` (or `python3 $REPO/scripts/analyze.py <code>`) and sanity-check that avoidable flags, tank swaps, and spread clumps make tactical sense with no bogus `UNCLASSIFIED` spam.
 
 ---
+
+## Delegation pitfall
+
+When delegating multi-boss authoring, require each child to finish with actual file writes and a concise summary. A child can return a tool-call-only summary without writing any JSON; verify `git status --short` and baseline coverage before running the verification pipeline, and continue the child with an explicit “stop researching and write the files now” instruction when needed.
 
 ## Step 8 — Commit & Deliver
 

@@ -1,0 +1,157 @@
+{
+ "abilities": {
+  "Chain Lightning": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.15,
+   "ids": [
+    1269904
+   ],
+   "non_tank_dmg_per_min": 796.2,
+   "non_tank_dmg_per_pull": 2282.8,
+   "non_tank_players_hit_pct": 3.7,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 4239.1,
+   "tank_share_pct": 84.9
+  },
+  "Cosmic Wrath": {
+   "classification": "tank_only",
+   "hits_per_min": 6.27,
+   "ids": [
+    1270178
+   ],
+   "non_tank_dmg_per_min": 301.2,
+   "non_tank_dmg_per_pull": 921.2,
+   "non_tank_players_hit_pct": 0.9,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 26143.9,
+   "tank_share_pct": 98.8
+  },
+  "Detonate": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.48,
+   "ids": [
+    1269508
+   ],
+   "non_tank_dmg_per_min": 3586.4,
+   "non_tank_dmg_per_pull": 10937.8,
+   "non_tank_players_hit_pct": 17.6,
+   "pulls_seen": 3,
+   "school": 8,
+   "tank_dmg_per_min": 1198.1,
+   "tank_share_pct": 24.8
+  },
+  "Dire Laceration": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 17.6,
+   "ids": [
+    1269603
+   ],
+   "non_tank_dmg_per_min": 1146.3,
+   "non_tank_dmg_per_pull": 3356.2,
+   "non_tank_players_hit_pct": 1.8,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 6536.9,
+   "tank_share_pct": 85.4
+  },
+  "Dreamfall": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 338.82,
+   "ids": [
+    1269185,
+    1327341
+   ],
+   "non_tank_dmg_per_min": 52847.4,
+   "non_tank_dmg_per_pull": 157778.7,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 3263.1,
+   "tank_share_pct": 5.8
+  },
+  "Malignancy": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 14.05,
+   "ids": [
+    1269624
+   ],
+   "non_tank_dmg_per_min": 12431.1,
+   "non_tank_dmg_per_pull": 37143.7,
+   "non_tank_players_hit_pct": 75.3,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Savage Slam": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 0.32,
+   "ids": [
+    1269877
+   ],
+   "non_tank_dmg_per_min": 645.2,
+   "non_tank_dmg_per_pull": 2010.2,
+   "non_tank_players_hit_pct": 4.6,
+   "pulls_seen": 2,
+   "school": 1,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3349,
+ "encounter_name": "The Wild King",
+ "fetched_at": "2026-12-25T22:46:16+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 71660.8,
+ "median_kill_duration_s": 181.3,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 6.4,
+   "kills_seen": 6,
+   "name": "Wild Spirit"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "yJjApQT4mRdqfGFX",
+   "deaths": 0,
+   "duration_s": 167.9,
+   "fight": 42
+  },
+  {
+   "code": "qfTgw8FC1PBA9Ryk",
+   "deaths": 0,
+   "duration_s": 171.1,
+   "fight": 48
+  },
+  {
+   "code": "BjWrgh49zfkQydRN",
+   "deaths": 0,
+   "duration_s": 180.3,
+   "fight": 35
+  },
+  {
+   "code": "Lt3hc8XA7fHdbqRx",
+   "deaths": 0,
+   "duration_s": 182.3,
+   "fight": 47
+  },
+  {
+   "code": "AX6gH79D2hwLKRvJ",
+   "deaths": 0,
+   "duration_s": 183.5,
+   "fight": 32
+  },
+  {
+   "code": "KYpGgNPXfzWcnhbC",
+   "deaths": 0,
+   "duration_s": 191.4,
+   "fight": 61
+  }
+ ],
+ "schema_version": 1
+}

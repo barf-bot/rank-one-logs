@@ -1,0 +1,255 @@
+{
+ "abilities": {
+  "Arcane Bloom": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 0.52,
+   "ids": [
+    1291143,
+    1291383,
+    1313330
+   ],
+   "non_tank_dmg_per_min": 2057.8,
+   "non_tank_dmg_per_pull": 4610.0,
+   "non_tank_players_hit_pct": 8.3,
+   "pulls_seen": 3,
+   "school": 64,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Avalanche Wave": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 8.66,
+   "ids": [
+    1291107,
+    1291138
+   ],
+   "non_tank_dmg_per_min": 5748.8,
+   "non_tank_dmg_per_pull": 13283.2,
+   "non_tank_players_hit_pct": 90.7,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 38.6,
+   "tank_share_pct": 0.7
+  },
+  "Boulder Toss": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.46,
+   "ids": [
+    1291088
+   ],
+   "non_tank_dmg_per_min": 2839.6,
+   "non_tank_dmg_per_pull": 6497.3,
+   "non_tank_players_hit_pct": 10.2,
+   "pulls_seen": 4,
+   "school": 1,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Chaos Brand": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 5.17,
+   "ids": [
+    1290793
+   ],
+   "non_tank_dmg_per_min": 425.8,
+   "non_tank_dmg_per_pull": 1009.2,
+   "non_tank_players_hit_pct": 0.9,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 2764.6,
+   "tank_share_pct": 86.4
+  },
+  "Curse of the Mountain": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 2.83,
+   "ids": [
+    1313152,
+    1313153
+   ],
+   "non_tank_dmg_per_min": 574.0,
+   "non_tank_dmg_per_pull": 1353.7,
+   "non_tank_players_hit_pct": 7.4,
+   "pulls_seen": 2,
+   "school": 32,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Falling": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.72,
+   "ids": [
+    3
+   ],
+   "non_tank_dmg_per_min": 259.4,
+   "non_tank_dmg_per_pull": 575.5,
+   "non_tank_players_hit_pct": 2.8,
+   "pulls_seen": 2,
+   "school": 1,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Fel Fire": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 9.15,
+   "ids": [
+    1313148
+   ],
+   "non_tank_dmg_per_min": 4920.4,
+   "non_tank_dmg_per_pull": 11381.2,
+   "non_tank_players_hit_pct": 33.3,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 2602.0,
+   "tank_share_pct": 34.7
+  },
+  "Fel Kindling": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 10.76,
+   "ids": [
+    1290729,
+    1313151
+   ],
+   "non_tank_dmg_per_min": 5004.1,
+   "non_tank_dmg_per_pull": 11575.3,
+   "non_tank_players_hit_pct": 47.2,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 254.7,
+   "tank_share_pct": 4.9
+  },
+  "Glaive": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 0.43,
+   "ids": [
+    1289449
+   ],
+   "non_tank_dmg_per_min": 168.6,
+   "non_tank_dmg_per_pull": 399.3,
+   "non_tank_players_hit_pct": 2.8,
+   "pulls_seen": 3,
+   "school": 1,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Phasic Rend": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 11.99,
+   "ids": [
+    1291146,
+    1291147,
+    1294938
+   ],
+   "non_tank_dmg_per_min": 13256.1,
+   "non_tank_dmg_per_pull": 30655.5,
+   "non_tank_players_hit_pct": 95.4,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 3801.1,
+   "tank_share_pct": 22.3
+  },
+  "Poison Spear": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.22,
+   "ids": [
+    1294189
+   ],
+   "non_tank_dmg_per_min": 955.3,
+   "non_tank_dmg_per_pull": 2228.5,
+   "non_tank_players_hit_pct": 11.1,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 283.4,
+   "tank_share_pct": 22.6
+  },
+  "Prismatic Aegis": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.47,
+   "ids": [
+    1291152
+   ],
+   "non_tank_dmg_per_min": 2224.8,
+   "non_tank_dmg_per_pull": 5059.3,
+   "non_tank_players_hit_pct": 12.0,
+   "pulls_seen": 5,
+   "school": 64,
+   "tank_dmg_per_min": 731.4,
+   "tank_share_pct": 24.7
+  },
+  "Slow Poison": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 2.72,
+   "ids": [
+    1294208
+   ],
+   "non_tank_dmg_per_min": 233.5,
+   "non_tank_dmg_per_pull": 544.7,
+   "non_tank_players_hit_pct": 3.7,
+   "pulls_seen": 2,
+   "school": 8,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  },
+  "Time-Lost Arrow": {
+   "classification": "strictly_avoidable",
+   "hits_per_min": 1.69,
+   "ids": [
+    1294122
+   ],
+   "non_tank_dmg_per_min": 341.2,
+   "non_tank_dmg_per_pull": 778.7,
+   "non_tank_players_hit_pct": 9.3,
+   "pulls_seen": 5,
+   "school": 1,
+   "tank_dmg_per_min": 0.0,
+   "tank_share_pct": 0.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3339,
+ "encounter_name": "Time-Lost Battalion",
+ "fetched_at": "2026-12-25T22:46:01+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 40751.2,
+ "median_kill_duration_s": 140.1,
+ "priority_adds": [],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "wYFX74vadQ6mAJzC",
+   "deaths": 0,
+   "duration_s": 133.1,
+   "fight": 45
+  },
+  {
+   "code": "3VFK91gJ4hHBmZPv",
+   "deaths": 0,
+   "duration_s": 134.1,
+   "fight": 14
+  },
+  {
+   "code": "fMF3dYq9LktZ2TxJ",
+   "deaths": 0,
+   "duration_s": 139.2,
+   "fight": 8
+  },
+  {
+   "code": "Cj7XzAR2cw9Tam6V",
+   "deaths": 0,
+   "duration_s": 141.1,
+   "fight": 41
+  },
+  {
+   "code": "8TQRhvVbNfk1zW7q",
+   "deaths": 0,
+   "duration_s": 142.2,
+   "fight": 7
+  },
+  {
+   "code": "YAVBFMXxjyfkC62g",
+   "deaths": 0,
+   "duration_s": 142.6,
+   "fight": 6
+  }
+ ],
+ "schema_version": 1
+}

@@ -303,12 +303,12 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("prog-svg", b_sonya)
             self.assertIn("ratio-bar-track", b_sonya)
 
-            # Verify all 13 archived encounters have curated + baseline rulebooks & clean filtering
+            # Verify every curated encounter has curated + baseline rulebooks & clean filtering
             conn = sqlite3.connect(str(real_db))
             cur_rows = conn.execute(
                 "SELECT encounter_id, has_curated, has_baseline FROM encounter_rules"
             ).fetchall()
-            self.assertEqual(len(cur_rows), 13)
+            self.assertEqual(len(cur_rows), 23)
             self.assertTrue(all(r[1] == 1 and r[2] == 1 for r in cur_rows))
             ravus_mechs = {
                 r[0] for r in conn.execute(

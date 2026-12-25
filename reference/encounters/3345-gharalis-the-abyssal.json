@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3345,
+  "name": "Gharalis the Abyssal",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 83,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "20-player Hyjal Summit encounter alternating Gharalis and the Kathris spirit. Taunt-swap on Vicious Bite, move Reeking Miasma targets into water, dodge Rotting Spit pools, heal through Boiling Scream, and switch DPS to Kathris when it spawns; bring Kathris to 40% HP to finish.",
+  "mechanics": [
+    {
+      "name": "Boiling Scream",
+      "ids": [
+        1263086
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Raid-wide Physical damage followed by a non-dispellable ticking debuff; keep the raid topped up and heal through the ticks."
+    },
+    {
+      "name": "Reeking Miasma",
+      "ids": [
+        1298627,
+        1298630
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Leave the raid group and briefly enter the surrounding water to remove the Nature debuff and its slow, then return to the platform."
+    },
+    {
+      "name": "Rotting Spit",
+      "ids": [
+        1263726,
+        1263733,
+        1263738
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Dodge the targeted Shadow impacts and move out of the acid pools; spread around the platform without treating the ground pools as a player-to-player spread rule."
+    },
+    {
+      "name": "Vicious Bite",
+      "ids": [
+        1263129
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Tank-targeted Physical hit and bleed; the off-tank taunts after every cast and healers cover the outgoing tank."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Kathris",
+      "avg_dmg_share_pct": 39.7,
+      "notes": "Co-boss/spirit phase rather than a routine trash add. Kill Gharalis to spawn Kathris, switch DPS immediately, and take her to 40% HP before her 30-second retreat; if she returns, Gharalis gains Unstable Possession."
+    }
+  ],
+  "tank_swap_debuff": {
+    "name": "Vicious Bite",
+    "id": 1263129,
+    "max_safe_stacks": 1,
+    "armor_shred_check": false,
+    "explanation": "Vicious Bite and its bleed are the guide-mandated tank-swap trigger. WCL verified the ability/cast ID; no armor-shred drop was established, so no armor-shred claim is made."
+  },
+  "expected_dispels": [],
+  "expected_interrupts": [],
+  "analysis_notes": [
+    "Baseline: 6 top 0-death kills with a 83.2s median; target duration is rounded to 83s. Live WCL sample t7JPWLB86HDafMGg fight 4 verified casts/debuffs and found no dispels or interrupts.",
+    "WCL splits Rotting Spit into Physical cast ID 1263726 and Shadow damage IDs 1263733/1263738; Reeking Miasma cast ID 1298627 and damage ID 1298630 are both Nature. The school fields follow the empirical damage rows.",
+    "Reeking Miasma is removed by entering water, not by a magic dispel; Boiling Scream is healed through. Self-damage and player proc rows are filtered by the existing analyzer rather than added as boss mechanics.",
+    "Kathris is the priority target during her spawned phase; the 39.7% add share is empirical across the six baseline kills."
+  ]
+}

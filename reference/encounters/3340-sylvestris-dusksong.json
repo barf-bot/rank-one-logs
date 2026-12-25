@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3340,
+  "name": "Sylvestris Dusksong",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 142,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "20-player shared-health Sylvestris/Stormwraith encounter: follow Elune's Grace switches at 80% and 60%, hold 10-yard spread for Ricochet and Storm Leap, move out of Rain of Arrows, and remove Ruination curses before their 15-second burst.",
+  "mechanics": [
+    {
+      "name": "Storm Leap",
+      "ids": [
+        1272962,
+        1272959
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "spread_yards": 10,
+      "school": "Nature",
+      "how_to_fix": "Keep players at least 10 yards apart; after the leap, tanks and melee follow Stormwraith while ranged move away from the landing."
+    },
+    {
+      "name": "Ricochet",
+      "ids": [
+        1272758
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "spread_yards": 10,
+      "school": "Physical",
+      "how_to_fix": "The arrow chains to nearby players; ranged and healers maintain at least 10 yards of spacing, while melee expects some hits and needs healing."
+    },
+    {
+      "name": "Lightning Aura",
+      "ids": [
+        1307008,
+        1307007
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Nature",
+      "boss_distance_check": true,
+      "how_to_fix": "The phase-3 aura hits players within 10 yards of Stormwraith; melee stay in with heals and ranged keep outside the aura."
+    },
+    {
+      "name": "Shoot",
+      "ids": [
+        1272941
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Normal targeted shots, especially after Storm Leap; keep the tank on target and heal players near the landing."
+    },
+    {
+      "name": "Rupture",
+      "ids": [
+        1272982
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Tank bleed and cleave; heal the tank and nearby players and use the documented optional swap at 2-3 stacks rather than assuming armor shred."
+    },
+    {
+      "name": "Rain of Arrows",
+      "ids": [
+        1272606
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Step out of the ground arrow field on the first impact and avoid re-entering; tanks move Stormwraith out of the puddle."
+    },
+    {
+      "name": "Charged Shot",
+      "ids": [
+        1272771
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "Heavy targeted hit with knockback and threat reset; the other tank taunts as soon as it lands."
+    },
+    {
+      "name": "Ruination",
+      "ids": [
+        1272973
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "The curse hits multiple players and bursts after 15 seconds; mages and druids remove every curse promptly using assigned groups."
+    }
+  ],
+  "priority_adds": [],
+  "tank_swap_debuff": {
+    "name": "Rupture",
+    "id": 1272982,
+    "max_safe_stacks": 3,
+    "armor_shred_check": false,
+    "explanation": "Stacking Stormwraith tank bleed; guides recommend a swap after 2-3 stacks. WCL shows the Rupture aura, but armor shred was not verified; Charged Shot separately clears threat."
+  },
+  "dispel_mechanic": {
+    "name": "Ruination",
+    "id": 1272973,
+    "too_fast_s": 0.0,
+    "too_slow_s": 10.0,
+    "explanation": "Remove Curse or Remove Lesser Curse promptly; an unremoved Ruination curse deals its large Shadow hit after about 15 seconds."
+  },
+  "expected_dispels": [
+    {
+      "name": "Ruination"
+    }
+  ],
+  "expected_interrupts": [],
+  "analysis_notes": [
+    "Baseline: 6 top clean kills with a 142.3s median; live WCL sample-report queries confirmed Ruination debuff/dispels, Rupture and Storm Leap debuffs, casts, DamageDone targets, and no interrupts.",
+    "Ricochet and Storm Leap use spread_positioning with 10-yard guide-supported spacing; baseline damage metrics remain attached. Rain of Arrows and Lightning Aura are ground/boss-distance mechanics and intentionally have no spread_yards.",
+    "Elune's Grace (WCL cast ID 1272794) and the shared health bar drive phase switches at approximately 80% and 60%; these are phase notes, not priority adds. No baseline priority add met the threshold, so priority_adds is empty.",
+    "Rupture stacking was observed in WCL, but guides disagree on whether a swap is mandatory; tank_swap_debuff records a tactical 2-3 stack option with armor_shred_check false rather than claiming verified armor shred.",
+    "Ruination is a curated dispel mechanic because it has empirical debuff/dispel telemetry even though it is absent from the baseline damage-only ability list."
+  ]
+}

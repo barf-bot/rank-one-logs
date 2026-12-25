@@ -1,0 +1,130 @@
+{
+  "schema_version": 2,
+  "encounter_id": 251084,
+  "name": "Onyxia",
+  "zone": "Onyxia's Lair",
+  "raid_size": 40,
+  "target_kill_duration_s": 254,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "40-player three-phase dragon encounter: tank Onyxia sideways on the ground, spread for aerial Fireball and clear whelp/lair-guard adds, then recover positioning through Bellowing Roar and Lava Eruption after landing. Face frontal abilities away from the raid, keep guards away from the group, and use fear wards plus tank defensives to preserve threat and avoid the erupting floor.",
+  "mechanics": [
+    {
+      "name": "Fireball",
+      "ids": [
+        18392
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "spread_yards": 8,
+      "school": "Fire",
+      "how_to_fix": "During the air phase keep players at least 10 yards apart; Fireball splashes within 8 yards of its target and resets threat, so move before the next cast."
+    },
+    {
+      "name": "Flame Breath",
+      "ids": [
+        18435
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Fire",
+      "how_to_fix": "The tank stands with their back to the wall and Onyxia's head toward it; non-tanks stay at the flanks so the frontal cone cannot hit them."
+    },
+    {
+      "name": "Cleave",
+      "ids": [
+        19983
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "This is a frontal boss cleave, not a player-to-player spread; keep non-tanks at the flanks and correct Onyxia's facing if a non-tank is hit."
+    },
+    {
+      "name": "Tail Sweep",
+      "ids": [
+        15847
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Stay out of the 30-yard rear cone and avoid the egg nests, because Tail Sweep knockbacks can hatch Onyxian Whelps."
+    },
+    {
+      "name": "Wing Buffet",
+      "ids": [
+        18500
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Physical",
+      "how_to_fix": "The tank stands with their back to the wall so knockback cannot carry them into the raid; non-tanks stay out of the frontal cone."
+    },
+    {
+      "name": "Lava Eruption",
+      "ids": [
+        1297431
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Fire",
+      "how_to_fix": "Move off glowing floor cracks before Bellowing Roar ends; feared players can be carried back onto them, so heal through the eruption."
+    },
+    {
+      "name": "Blast Nova",
+      "ids": [
+        1298428
+      ],
+      "classification": "spread_positioning",
+      "applies_to": "all",
+      "spread_yards": 12,
+      "school": "Fire",
+      "how_to_fix": "Lair Guards are tanked away from the raid; run at least 12 yards from the guard before its five-second cast ends."
+    },
+    {
+      "name": "Ignite Weapon",
+      "ids": [
+        1298438,
+        1298437
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "non_tanks",
+      "spread_yards": 5,
+      "school": "Fire",
+      "how_to_fix": "Keep non-tanks at least 5 yards from the guard's target; Disarm or kill the guard and do not stand in the weapon splash."
+    },
+    {
+      "name": "Bellowing Roar",
+      "ids": [
+        22686
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Use Fear Ward, Tremor Totem, Berserker Rage, or Will of the Forsaken; keep an off-tank ready to restore Onyxia's facing after the fear and before Lava Eruption."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Onyxian Whelp",
+      "avg_dmg_share_pct": 13.7,
+      "notes": "Air-phase waves and egg nests; tank at the cave mouths, clear packs with AoE before they chase healers, and avoid Tail Sweep knockbacks into the nests."
+    },
+    {
+      "name": "Onyxian Lair Guard",
+      "avg_dmg_share_pct": 12.2,
+      "notes": "Air-phase elite adds; give each guard a separate tank away from the raid, turn it away, move 12+ yards from Blast Nova and 5 yards from Ignite Weapon splash, and kill before Onyxia lands."
+    }
+  ],
+  "expected_dispels": [],
+  "expected_interrupts": [],
+  "analysis_notes": [
+    "Baseline: 6 top 0-death kills with a 254.3s median; target duration is rounded to 254s. Live WCL report YqBwXkNJ1Db6WmLt fight 2 confirmed encounter 251084 in Onyxia's Lair, a 40-player kill, and the current Forever encounter rather than classic 51084/151084.",
+    "Live WCL casts verified Fireball 18392, Cleave 19983, Flame Breath 18435, Tail Sweep 15847, Bellowing Roar 22686, Lair Guard Ignite Weapon cast 1298437 versus damage 1298438, and Blast Nova 1298428. Live DamageTaken events also verified Wing Buffet 18500 and environmental Lava Eruption 1297431.",
+    "The queried YqBwXkNJ1Db6WmLt sample returned no dispels or interrupts, so expected_dispels and expected_interrupts remain empty. Disarm on a Lair Guard is not treated as a WCL interrupt.",
+    "No tank-swap debuff or armor-shred verification was found. Fireball threat reset, Wing Buffet/Cleave knockbacks, and Bellowing Roar fear require tactical tank recovery, but Bellowing Roar is a raid-wide fear rather than a tank armor debuff; no tank_swap_debuff field is set.",
+    "Spread_yards is used only for Fireball (8-yard player splash), Blast Nova (12-yard guard cleave), and Ignite Weapon (5-yard weapon splash). Boss frontal/rear cones and Lava Eruption's ground cracks intentionally have no spread_yards.",
+    "Priority-add shares are the baseline Onyxian Whelp 13.7% and Onyxian Lair Guard 12.2%; guides inform tanking and kill order. Wing Buffet has only 1 baseline pull and Blast Nova 4, so their empirical classifications are low-sample signals rather than settled rankings. Deep Breath and Engulfing Flames remain tactical guide context only, with no unverified spell IDs or additional mechanics rows invented.",
+    "Guides used for tactical intent: ConquestCapped (https://conquestcapped.com/guides/wow-forever/wow-forever-onyxias-lair-guide/) and Wow-Forever.gg (https://wow-forever.gg/raids/onyxia-s-lair/onyxia/). WCL remains authoritative for IDs, schools, and baseline damage metrics; no Mind Control or ranked player-spell rows were added."
+  ]
+}

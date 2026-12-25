@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3346,
+  "name": "Kathris the Haunted",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 108,
+  "ignore_ranked_player_spells": true,
+  "ignore_abilities": [
+    "Auto Shot",
+    "Seal of Command",
+    "Sacrifice",
+    "Bloodrage",
+    "Shadow Word: Death"
+  ],
+  "summary": "20-player Shadow DPS check with tank swaps, an interrupt, decurses, and Soul Rip intermissions. Swap after Shrouding Bolt, interrupt Shriek, decurse Tortured Mind before mind control, and kill Fragmented Souls before they reach Kathris.",
+  "mechanics": [
+    {
+      "name": "Aura of Fear",
+      "ids": [
+        1294620
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Shadow aura pressure; use raid defensives and keep the raid topped up while preparing for the next intermission."
+    },
+    {
+      "name": "Fractured Soul",
+      "ids": [
+        1269557
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Prioritize Fragmented Souls and use raid cooldowns when they are active; baseline damage shows this is mitigatable rather than a pure positioning check."
+    },
+    {
+      "name": "Haunt",
+      "ids": [
+        1269554,
+        1269872
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Raid-wide Shadow pulse/channel; heal through the damage and do not treat the cast as an interrupt check."
+    },
+    {
+      "name": "Shadow Vent",
+      "ids": [
+        1289433
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Spread and mitigate Shadow Vent bursts; use personal and raid defensives when multiple players are hit."
+    },
+    {
+      "name": "Shrouding Bolt",
+      "ids": [
+        1269404
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Tank-targeted hit and next-bolt vulnerability; taunt swap after every cast and heal the outgoing tank."
+    },
+    {
+      "name": "Tortured Mind",
+      "ids": [
+        1289435
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Remove the curse before its 12-second expiration; an unremoved curse can mind-control the player, so ranked charmed-player spells are ignored in analysis."
+    },
+    {
+      "name": "Shriek",
+      "ids": [
+        1269546
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Interrupt every two-second Shriek cast; a completed cast deals raid-wide Shadow damage and silences the raid."
+    },
+    {
+      "name": "Soul Rip",
+      "ids": [
+        1286298,
+        1269555
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "boss_distance_check": true,
+      "how_to_fix": "Run far from Kathris and loosely spread from other Soul Rip targets; when the debuff expires, destroy the spawned ghost before it reaches her."
+    },
+    {
+      "name": "Soul Tether",
+      "ids": [
+        1270498
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "boss_distance_check": true,
+      "how_to_fix": "Do not stand on Kathris during Soul Tether; move away before the fear and gather Soul Rip targets loosely for later cleave."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Fragmented Soul",
+      "avg_dmg_share_pct": 8.1,
+      "notes": "Soul Rip intermissions at 30%, 20%, and 10% HP spawn ghosts; focus them before they reach Kathris and use available stuns while keeping them away from her."
+    }
+  ],
+  "tank_swap_debuff": {
+    "name": "Shrouding Bolt",
+    "id": 1269404,
+    "max_safe_stacks": 1,
+    "armor_shred_check": false,
+    "explanation": "Shrouding Bolt empowers the next bolt; the guide requires a taunt swap after every cast. WCL verified the debuff ID, but armor shred was not verified."
+  },
+  "dispel_mechanic": {
+    "name": "Tortured Mind",
+    "id": 1289435,
+    "too_fast_s": 0.0,
+    "too_slow_s": 10.0,
+    "explanation": "Remove the curse with Remove Curse or Remove Lesser Curse before the 12-second expiration; failure can mind-control the affected player."
+  },
+  "expected_dispels": [
+    {
+      "name": "Tortured Mind",
+      "id": 1289435
+    }
+  ],
+  "expected_interrupts": [
+    {
+      "name": "Shriek",
+      "id": 1269546
+    }
+  ],
+  "analysis_notes": [
+    "Baseline: 6 top 0-death kills with a 107.5s median; target duration is rounded to 108s. Live WCL sample ZV3m82wGgCbQyx9A fight 21 confirmed casts, debuffs, Tortured Mind dispels, a Shriek interrupt, and the Soul Rip IDs.",
+    "Tortured Mind can mind-control players; ignore_ranked_player_spells and the listed self-damage/proc names keep charmed-player class spells out of boss mechanic rows.",
+    "Shrouding Bolt is a tactical tank swap, not a verified armor-shred mechanic; armor_shred_check remains false.",
+    "Soul Tether, Soul Rip, Shriek, and Soul Vigor were verified in live WCL telemetry; Soul Vigor (cast ID 1270187) is phase context rather than an additional damage mechanic."
+  ]
+}

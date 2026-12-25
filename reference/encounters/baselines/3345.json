@@ -1,0 +1,115 @@
+{
+ "abilities": {
+  "Boiling Scream": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 231.0,
+   "ids": [
+    1263086
+   ],
+   "non_tank_dmg_per_min": 28229.5,
+   "non_tank_dmg_per_pull": 39110.2,
+   "non_tank_players_hit_pct": 100.0,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 950.4,
+   "tank_share_pct": 3.3
+  },
+  "Reeking Miasma": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 47.74,
+   "ids": [
+    1298630
+   ],
+   "non_tank_dmg_per_min": 14181.8,
+   "non_tank_dmg_per_pull": 19638.0,
+   "non_tank_players_hit_pct": 79.4,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 276.6,
+   "tank_share_pct": 1.9
+  },
+  "Rotting Spit": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 3.97,
+   "ids": [
+    1263733,
+    1263738
+   ],
+   "non_tank_dmg_per_min": 9765.7,
+   "non_tank_dmg_per_pull": 13416.2,
+   "non_tank_players_hit_pct": 23.0,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 599.5,
+   "tank_share_pct": 5.9
+  },
+  "Vicious Bite": {
+   "classification": "tank_only",
+   "hits_per_min": 17.4,
+   "ids": [
+    1263129
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 6032.6,
+   "tank_share_pct": 100.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3345,
+ "encounter_name": "Gharalis the Abyssal",
+ "fetched_at": "2026-12-25T22:46:07+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 49077.7,
+ "median_kill_duration_s": 83.2,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 39.7,
+   "kills_seen": 6,
+   "name": "Kathris"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "t7JPWLB86HDafMGg",
+   "deaths": 0,
+   "duration_s": 80.1,
+   "fight": 4
+  },
+  {
+   "code": "xtGaXhJ7z1L3yQc9",
+   "deaths": 0,
+   "duration_s": 82.6,
+   "fight": 9
+  },
+  {
+   "code": "Z294KrHm7QR8Gtb6",
+   "deaths": 0,
+   "duration_s": 82.8,
+   "fight": 11
+  },
+  {
+   "code": "TzXJwpZB382aFCWK",
+   "deaths": 0,
+   "duration_s": 83.7,
+   "fight": 16
+  },
+  {
+   "code": "hY3mMzGd2BvKRx6W",
+   "deaths": 0,
+   "duration_s": 84.8,
+   "fight": 49
+  },
+  {
+   "code": "nfF4Xkh7LWjRtvbC",
+   "deaths": 0,
+   "duration_s": 84.9,
+   "fight": 9
+  }
+ ],
+ "schema_version": 1
+}

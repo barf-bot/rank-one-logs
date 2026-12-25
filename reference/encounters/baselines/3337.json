@@ -1,0 +1,100 @@
+{
+ "abilities": {
+  "Heaven's Wrath": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 3.21,
+   "ids": [
+    1250396
+   ],
+   "non_tank_dmg_per_min": 6000.5,
+   "non_tank_dmg_per_pull": 11155.0,
+   "non_tank_players_hit_pct": 28.6,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 257.7,
+   "tank_share_pct": 4.3
+  },
+  "Thorns Aura": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 700.43,
+   "ids": [
+    1330887
+   ],
+   "non_tank_dmg_per_min": 42705.9,
+   "non_tank_dmg_per_pull": 76585.3,
+   "non_tank_players_hit_pct": 63.3,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 4279.8,
+   "tank_share_pct": 9.2
+  },
+  "Wild Slash": {
+   "classification": "tank_only",
+   "hits_per_min": 2.86,
+   "ids": [
+    1250494
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 8,
+   "tank_dmg_per_min": 10477.6,
+   "tank_share_pct": 100.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3337,
+ "encounter_name": "Bandalar, Summit Guardian",
+ "fetched_at": "2026-12-25T22:45:56+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 47810.2,
+ "median_kill_duration_s": 111.0,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 17.6,
+   "kills_seen": 6,
+   "name": "Treant"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "j14tczVyR7LMJPvh",
+   "deaths": 0,
+   "duration_s": 100.1,
+   "fight": 1
+  },
+  {
+   "code": "fQ6TjycpGNrvKR1q",
+   "deaths": 0,
+   "duration_s": 100.2,
+   "fight": 3
+  },
+  {
+   "code": "NCBWH69FqxZm4rJR",
+   "deaths": 0,
+   "duration_s": 110.5,
+   "fight": 2
+  },
+  {
+   "code": "X2aAcgvx4jwyLqNY",
+   "deaths": 0,
+   "duration_s": 111.4,
+   "fight": 2
+  },
+  {
+   "code": "dwHFZAYzMfyqKtmD",
+   "deaths": 0,
+   "duration_s": 112.9,
+   "fight": 1
+  },
+  {
+   "code": "Pw1cT8hMBtFQrZbz",
+   "deaths": 0,
+   "duration_s": 116.2,
+   "fight": 6
+  }
+ ],
+ "schema_version": 1
+}

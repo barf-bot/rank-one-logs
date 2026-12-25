@@ -1,0 +1,142 @@
+{
+ "abilities": {
+  "Aura of Fear": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 5.06,
+   "ids": [
+    1294620
+   ],
+   "non_tank_dmg_per_min": 2464.8,
+   "non_tank_dmg_per_pull": 4326.5,
+   "non_tank_players_hit_pct": 13.3,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 434.7,
+   "tank_share_pct": 14.5
+  },
+  "Fractured Soul": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 11.09,
+   "ids": [
+    1269557
+   ],
+   "non_tank_dmg_per_min": 19515.1,
+   "non_tank_dmg_per_pull": 34584.7,
+   "non_tank_players_hit_pct": 57.4,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 2126.1,
+   "tank_share_pct": 9.8
+  },
+  "Haunt": {
+   "classification": "unavoidable_raid",
+   "hits_per_min": 27.75,
+   "ids": [
+    1269554
+   ],
+   "non_tank_dmg_per_min": 13648.9,
+   "non_tank_dmg_per_pull": 24324.2,
+   "non_tank_players_hit_pct": 95.5,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 888.6,
+   "tank_share_pct": 6.1
+  },
+  "Shadow Vent": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 17.06,
+   "ids": [
+    1289433
+   ],
+   "non_tank_dmg_per_min": 10134.9,
+   "non_tank_dmg_per_pull": 18009.8,
+   "non_tank_players_hit_pct": 48.3,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 290.7,
+   "tank_share_pct": 2.8
+  },
+  "Shrouding Bolt": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 1.78,
+   "ids": [
+    1269404
+   ],
+   "non_tank_dmg_per_min": 2490.6,
+   "non_tank_dmg_per_pull": 4413.3,
+   "non_tank_players_hit_pct": 11.5,
+   "pulls_seen": 5,
+   "school": 32,
+   "tank_dmg_per_min": 2790.2,
+   "tank_share_pct": 53.0
+  },
+  "Tortured Mind": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 4.48,
+   "ids": [
+    1289435
+   ],
+   "non_tank_dmg_per_min": 5496.8,
+   "non_tank_dmg_per_pull": 9820.7,
+   "non_tank_players_hit_pct": 35.8,
+   "pulls_seen": 6,
+   "school": 32,
+   "tank_dmg_per_min": 477.3,
+   "tank_share_pct": 8.1
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 3346,
+ "encounter_name": "Kathris the Haunted",
+ "fetched_at": "2026-12-25T22:46:10+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 52007.9,
+ "median_kill_duration_s": 107.5,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 8.1,
+   "kills_seen": 6,
+   "name": "Fragmented Soul"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "ZV3m82wGgCbQyx9A",
+   "deaths": 0,
+   "duration_s": 100.6,
+   "fight": 21
+  },
+  {
+   "code": "bnfWj4Q9V72FJw3B",
+   "deaths": 0,
+   "duration_s": 105.2,
+   "fight": 36
+  },
+  {
+   "code": "QRm24PAZ6H3b7pj1",
+   "deaths": 0,
+   "duration_s": 106.2,
+   "fight": 29
+  },
+  {
+   "code": "1gk3DJp9WMQ4nAfz",
+   "deaths": 0,
+   "duration_s": 108.8,
+   "fight": 15
+  },
+  {
+   "code": "zVpBZx3CD6w1Qr8L",
+   "deaths": 0,
+   "duration_s": 109.9,
+   "fight": 29
+  },
+  {
+   "code": "wWMQrq1RXL2KgzC3",
+   "deaths": 0,
+   "duration_s": 109.9,
+   "fight": 46
+  }
+ ],
+ "schema_version": 1
+}

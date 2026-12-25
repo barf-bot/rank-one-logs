@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3348,
+  "name": "Nythus the Dreambound",
+  "zone": "Hyjal Summit",
+  "raid_size": 20,
+  "target_kill_duration_s": 142,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "20-player Nature positioning and add-clear fight. Face Nythus away from the raid, swap tanks on Breath of Decay, separate players for the 12-yard Emerald Lightning chain, destroy Crushing Brambles immediately, and heal through Rootbound Agony and Unstable Dream.",
+  "mechanics": [
+    {
+      "name": "Breath of Decay",
+      "ids": [
+        1315237
+      ],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Nature",
+      "boss_distance_check": true,
+      "how_to_fix": "Frontal Nature breath and stacking vulnerability; face Nythus away from the raid and swap tanks every 1-2 stacks."
+    },
+    {
+      "name": "Crushing Brambles",
+      "ids": [
+        1271000
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Immediately damage the bramble add to free rooted players; prioritize a trapped tank and keep raid healing on the victim."
+    },
+    {
+      "name": "Emerald Lightning",
+      "ids": [
+        1270262,
+        1296416
+      ],
+      "classification": "spread_positioning",
+      "applies_to": "all",
+      "spread_yards": 12,
+      "school": "Nature",
+      "how_to_fix": "The lightning chains between players within 12 yards; keep ranged players in a separated half-circle behind Nythus and use two ranged baits while other players stack."
+    },
+    {
+      "name": "Falling",
+      "ids": [
+        3
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Generic WCL fall damage from the Unstable Dream knockback; leave room behind players and heal through the fall. ID 3 is WCL's environmental Falling entry, not an invented boss spell."
+    },
+    {
+      "name": "Rootbound Agony",
+      "ids": [
+        1270260
+      ],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Continuous raid-wide Nature ticks; maintain raid healing and pace mana for the rest of the encounter."
+    },
+    {
+      "name": "Crushing Embrace",
+      "ids": [
+        1334278
+      ],
+      "classification": "strictly_avoidable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "The bramble add's channel kills a still-rooted player if it completes; destroy Crushing Bramble immediately rather than waiting for the cast to finish."
+    },
+    {
+      "name": "Unstable Dream",
+      "ids": [
+        1270643,
+        1270810
+      ],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Leave room behind you for the raid knockback; use the increased mana regeneration and haste, then save cooldowns for Dreamless Waking (WCL cast ID 1270648)."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Crushing Bramble",
+      "avg_dmg_share_pct": 5.8,
+      "notes": "Destroy the bramble as soon as it roots players; the current guide notes that brambles can no longer be stunned, so damage is the reliable answer. Free a trapped tank first when possible."
+    }
+  ],
+  "tank_swap_debuff": {
+    "name": "Breath of Decay",
+    "id": 1315237,
+    "max_safe_stacks": 2,
+    "armor_shred_check": false,
+    "explanation": "Stacking Nature vulnerability; the guide recommends swapping at 1-2 stacks. WCL verified the stacking debuff, but no armor-shred drop was verified."
+  },
+  "expected_dispels": [],
+  "expected_interrupts": [],
+  "analysis_notes": [
+    "Baseline: 6 top 0-death kills with a 141.8s median; target duration is rounded to 142s. Live WCL sample jFQ3pgLrxqA91Wdc fight 51 confirmed casts, debuffs, and the absence of dispels/interrupts in that sample.",
+    "Emerald Lightning is classified as spread_positioning because WCL verifies both Nature damage IDs and the guide verifies its 12-yard player-to-player chain; baseline damage metrics remain attached.",
+    "Falling is retained because it is a non-ignored baseline ability, but its ID 3 and Physical school identify WCL's generic environmental fall damage rather than a fabricated Classic/Retail boss spell.",
+    "Breath of Decay is a stacking tank-swap debuff, not a verified armor-shred effect; armor_shred_check remains false. Self-damage and player proc rows are filtered by the existing analyzer."
+  ]
+}

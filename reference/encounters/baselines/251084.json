@@ -1,0 +1,175 @@
+{
+ "abilities": {
+  "Blast Nova": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 0.53,
+   "ids": [
+    1298428
+   ],
+   "non_tank_dmg_per_min": 968.0,
+   "non_tank_dmg_per_pull": 3977.0,
+   "non_tank_players_hit_pct": 3.6,
+   "pulls_seen": 4,
+   "school": 4,
+   "tank_dmg_per_min": 530.0,
+   "tank_share_pct": 35.5
+  },
+  "Cleave": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.41,
+   "ids": [
+    19983
+   ],
+   "non_tank_dmg_per_min": 2518.5,
+   "non_tank_dmg_per_pull": 10445.5,
+   "non_tank_players_hit_pct": 6.7,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 3686.1,
+   "tank_share_pct": 59.9
+  },
+  "Fireball": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 10.14,
+   "ids": [
+    18392
+   ],
+   "non_tank_dmg_per_min": 30982.4,
+   "non_tank_dmg_per_pull": 131492.8,
+   "non_tank_players_hit_pct": 69.7,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 2928.7,
+   "tank_share_pct": 8.5
+  },
+  "Flame Breath": {
+   "classification": "tank_only",
+   "hits_per_min": 1.07,
+   "ids": [
+    18435
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 6560.9,
+   "tank_share_pct": 100.0
+  },
+  "Ignite Weapon": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 2.01,
+   "ids": [
+    1298438
+   ],
+   "non_tank_dmg_per_min": 939.2,
+   "non_tank_dmg_per_pull": 4063.7,
+   "non_tank_players_hit_pct": 2.9,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 2852.2,
+   "tank_share_pct": 74.7
+  },
+  "Lava Eruption": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 5.46,
+   "ids": [
+    1297431
+   ],
+   "non_tank_dmg_per_min": 14630.8,
+   "non_tank_dmg_per_pull": 62114.5,
+   "non_tank_players_hit_pct": 42.7,
+   "pulls_seen": 6,
+   "school": 4,
+   "tank_dmg_per_min": 967.8,
+   "tank_share_pct": 6.1
+  },
+  "Tail Sweep": {
+   "classification": "spread_or_mitigatable",
+   "hits_per_min": 3.69,
+   "ids": [
+    15847
+   ],
+   "non_tank_dmg_per_min": 2232.2,
+   "non_tank_dmg_per_pull": 9263.7,
+   "non_tank_players_hit_pct": 33.0,
+   "pulls_seen": 6,
+   "school": 1,
+   "tank_dmg_per_min": 66.4,
+   "tank_share_pct": 2.9
+  },
+  "Wing Buffet": {
+   "classification": "tank_only",
+   "hits_per_min": 0.55,
+   "ids": [
+    18500
+   ],
+   "non_tank_dmg_per_min": 0.0,
+   "non_tank_dmg_per_pull": 0.0,
+   "non_tank_players_hit_pct": 0.0,
+   "pulls_seen": 1,
+   "school": 1,
+   "tank_dmg_per_min": 186.5,
+   "tank_share_pct": 100.0
+  }
+ },
+ "dispelled_abilities": [],
+ "encounter_id": 251084,
+ "encounter_name": "Onyxia",
+ "fetched_at": "2026-12-25T22:46:21+00:00",
+ "interrupted_abilities": [],
+ "median_clean_non_tank_dmg_per_min": 50475.3,
+ "median_kill_duration_s": 254.3,
+ "priority_adds": [
+  {
+   "avg_dmg_share_pct": 13.7,
+   "kills_seen": 6,
+   "name": "Onyxian Whelp"
+  },
+  {
+   "avg_dmg_share_pct": 12.2,
+   "kills_seen": 6,
+   "name": "Onyxian Lair Guard"
+  }
+ ],
+ "sample_count": 6,
+ "sample_reports": [
+  {
+   "code": "DLYMHhrAawR9qp84",
+   "deaths": 0,
+   "duration_s": 241.7,
+   "fight": 1
+  },
+  {
+   "code": "YqBwXkNJ1Db6WmLt",
+   "deaths": 0,
+   "duration_s": 244.9,
+   "fight": 2
+  },
+  {
+   "code": "HarXfqgY19dWkwvL",
+   "deaths": 0,
+   "duration_s": 249.5,
+   "fight": 2
+  },
+  {
+   "code": "XwJFnxPvqLdYVtmG",
+   "deaths": 0,
+   "duration_s": 259.1,
+   "fight": 2
+  },
+  {
+   "code": "2dJZ74vYVkHbqKTr",
+   "deaths": 0,
+   "duration_s": 260.8,
+   "fight": 3
+  },
+  {
+   "code": "b3AZwcfFWrDTMadt",
+   "deaths": 0,
+   "duration_s": 265.5,
+   "fight": 3
+  }
+ ],
+ "schema_version": 1
+}

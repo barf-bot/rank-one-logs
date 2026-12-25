@@ -5,11 +5,16 @@
   "zone": "Hyjal Summit",
   "raid_size": 20,
   "target_kill_duration_s": 144,
+  "ignore_abilities": [
+    "Immolation"
+  ],
   "summary": "Multi-boss Druid council. In top clean kills, Maul/Ferocious Bite are 100% tank-only, and Arcane Wrath/Moonfire are mostly tank-absorbed (~72-78% tank share); non-tanks taking heavy Moonfire/Arcane Wrath indicate tanking/positioning/threat issues.",
   "mechanics": [
     {
       "name": "Maul",
-      "ids": [1289144],
+      "ids": [
+        1289144
+      ],
       "classification": "tank_only",
       "applies_to": "non_tanks",
       "school": "Physical",
@@ -17,7 +22,9 @@
     },
     {
       "name": "Ferocious Bite",
-      "ids": [1289142],
+      "ids": [
+        1289142
+      ],
       "classification": "tank_only",
       "applies_to": "non_tanks",
       "school": "Physical",
@@ -25,7 +32,9 @@
     },
     {
       "name": "Hurricane",
-      "ids": [1289130],
+      "ids": [
+        1289130
+      ],
       "classification": "spread_or_mitigatable",
       "applies_to": "non_tanks",
       "school": "Nature",
@@ -33,7 +42,9 @@
     },
     {
       "name": "Mass Insect Swarm",
-      "ids": [1289133],
+      "ids": [
+        1289133
+      ],
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
       "school": "Nature",
@@ -41,7 +52,9 @@
     },
     {
       "name": "Moonfire",
-      "ids": [1280468],
+      "ids": [
+        1280468
+      ],
       "classification": "spread_or_mitigatable",
       "applies_to": "non_tanks",
       "school": "Arcane",
@@ -49,7 +62,9 @@
     },
     {
       "name": "Arcane Wrath",
-      "ids": [1280471],
+      "ids": [
+        1280471
+      ],
       "classification": "spread_or_mitigatable",
       "applies_to": "non_tanks",
       "school": "Arcane",
@@ -57,7 +72,9 @@
     },
     {
       "name": "Starsurge",
-      "ids": [1280472],
+      "ids": [
+        1280472
+      ],
       "classification": "spread_or_mitigatable",
       "applies_to": "non_tanks",
       "school": "Arcane",
@@ -65,7 +82,9 @@
     },
     {
       "name": "Sunfire",
-      "ids": [1280669],
+      "ids": [
+        1280669
+      ],
       "classification": "tank_only",
       "applies_to": "non_tanks",
       "school": "Fire",
@@ -73,7 +92,9 @@
     },
     {
       "name": "Rake",
-      "ids": [1289140],
+      "ids": [
+        1289140
+      ],
       "classification": "tank_only",
       "applies_to": "non_tanks",
       "school": "Physical",
@@ -81,7 +102,9 @@
     },
     {
       "name": "Rip",
-      "ids": [1289141],
+      "ids": [
+        1289141
+      ],
       "classification": "tank_only",
       "applies_to": "non_tanks",
       "school": "Physical",

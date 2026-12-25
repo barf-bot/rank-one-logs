@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "encounter_id": 3488,
+  "name": "Umbrinoth",
+  "zone": "Barrow Deeps",
+  "raid_size": 10,
+  "target_kill_duration_s": 448,
+  "ignore_ranked_player_spells": false,
+  "ignore_abilities": [],
+  "summary": "10-player Fire/Shadow encounter with raid-wide Rain of Chaos, shared frontal Infernal Slash, and dispel/positioning marks; Fel Imp and Felhunter waves arrive at Nether Tear thresholds. Keep the raid in front for Infernal Slash, run Mark of Chaos targets clear before dispelling, remove Mark of Doom away from allies, interrupt Phase Explosion, and burn the boss after the final 20% add wave.",
+  "mechanics": [
+    {
+      "name": "Rain of Chaos",
+      "ids": [1295722, 1295719],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "school": "Fire",
+      "how_to_fix": "Raid-wide Fire ticks for six seconds; there is no positional spread. Top everyone up before each cast and heal through the rain."
+    },
+    {
+      "name": "Infernal Slash",
+      "ids": [1295687, 1295903],
+      "classification": "unavoidable_raid",
+      "applies_to": "all",
+      "boss_distance_check": true,
+      "school": "Fire",
+      "how_to_fix": "Keep all ten players in front of Umbrinoth so the damage is split; heal the increased damage taken by previous targets and do not leave the tank to take repeated solo hits."
+    },
+    {
+      "name": "Mark of Chaos",
+      "ids": [1295767, 1295809],
+      "classification": "spread_positioning",
+      "applies_to": "all",
+      "spread_yards": 10,
+      "school": "Fire",
+      "how_to_fix": "The random target runs at least 10 yards from the raid before the magic dispel; the tank keeps moving so Legion Flame puddles stay away. An Infernal still spawns after the dispel, so leave its 10-yard hazard."
+    },
+    {
+      "name": "Mark of Doom",
+      "ids": [1295704, 1296053],
+      "classification": "spread_positioning",
+      "applies_to": "all",
+      "spread_yards": 5,
+      "school": "Shadow",
+      "how_to_fix": "The marked player stands at least 5 yards from allies before Remove Curse; the dispel burst hits within 3 yards, and an unremoved curse kills after 10 seconds."
+    },
+    {
+      "name": "Fel Blast",
+      "ids": [1296422],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Fire",
+      "how_to_fix": "Kill the 80% Fel Imp wave with raid AoE; during the final 20% leave the imps alive if needed and heal through their targeted Fire bolts."
+    },
+    {
+      "name": "Phase Explosion",
+      "ids": [1296425],
+      "classification": "spread_positioning",
+      "applies_to": "all",
+      "spread_yards": 10,
+      "school": "Fire",
+      "how_to_fix": "Interrupt the imp's 1.5-second cast or move at least 10 yards from the exploding imp; split melee across imps so one blast does not hit the whole group."
+    },
+    {
+      "name": "Cave In",
+      "ids": [1295983],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Keep everyone topped up and use personal defensives before the four-second cast; the two-second stun leaves adds free to hit the raid."
+    }
+  ],
+  "priority_adds": [
+    {
+      "name": "Fel Imp",
+      "avg_dmg_share_pct": 11.6,
+      "notes": "80% and 20% Nether Tear waves; kill the first wave with raid AoE, interrupt Phase Explosion, and at 20% leave the imps alive while burning Umbrinoth."
+    },
+    {
+      "name": "Felhunter",
+      "avg_dmg_share_pct": 6.3,
+      "notes": "40% and 20% waves; stun Fel Infusion channels immediately, then kill the Felhunters before they heal Umbrinoth, leaving the final wave alive per the guide."
+    }
+  ],
+  "dispel_mechanic": {
+    "name": "Mark of Chaos",
+    "id": 1295767,
+    "too_fast_s": 2.0,
+    "too_slow_s": 8.0,
+    "explanation": "After the random target has moved at least 10 yards away, dispel Mark of Chaos; dispelling too early leaves the Infernal near the raid. Remove Mark of Doom separately after its target steps 5 yards away."
+  },
+  "expected_dispels": [
+    {"name": "Mark of Chaos"},
+    {"name": "Mark of Doom"}
+  ],
+  "expected_interrupts": [
+    {"name": "Phase Explosion"}
+  ],
+  "analysis_notes": [
+    "Baseline: 6 top 0-death kills with a 448.0s median; target duration is rounded to 448s. Live WCL report W6ALyvFPqn8MhTmG fight 95 confirmed encounter 3488, a 10-player kill, and cast/debuff/dispel/interrupt telemetry.",
+    "WCL cast telemetry verified Infernal Slash cast 1295903 versus damage/debuff 1295687, Rain of Chaos cast 1295719 versus damage/debuff 1295722, Marks of the Legion 1296016, Fel Imp Fel Blast 1296422 and Phase Explosion 1296425, Felhunter Fel Infusion 1296695, and Infernal Hellfire 1295874.",
+    "Live dispels show Mark of Chaos 1295767 and Mark of Doom 1295704; live interrupts show Phase Explosion 1296425 (4 interrupted and 7 completed in the sampled kill). The baseline dispel/interrupt aggregates are empty, so expected_dispels and expected_interrupts use the live sample.",
+    "No routine tank-swap debuff or armor-shred verification was found. One tank is sufficient; Mark of Doom often lands on the nearest tank or melee and the tank Mark of Chaos variant leaves flames, but neither is an armor-shred swap. No tank_swap_debuff field is set.",
+    "Priority-add shares are the baseline Fel Imp 11.6% and Felhunter 6.3%. Enraged Felguard appears in live WCL casts and DamageDone but is below the baseline priority-add threshold, so no average share was invented for it; guides call for killing it at 60% health.",
+    "Spread_yards is used only for Mark of Doom (5-yard separation before a 3-yard dispel burst), Mark of Chaos (run-out-before-dispel and 10-yard Infernal hazard), and Phase Explosion (10-yard add cleave). Rain of Chaos, Infernal Slash, Fel Blast, and the Infernal Hellfire hazard intentionally have no spread_yards.",
+    "Cave In 1295983 is a live-WCL debuff and is included as a non-damage mitigation row even though it is absent from the damage baseline. Hellfire 1295874 is an Infernal add hazard, not Warlock self-damage; it remains documented here rather than creating a self-damage mechanic row.",
+    "Guides used for tactical intent: Icy Veins (https://www.icy-veins.com/wow-forever/umbrinoth-boss-guide) and Umbral Market (https://umbralmarket.com/forever/guides/barrow-deeps/umbrinoth). WCL remains authoritative for IDs, schools, and baseline damage metrics; no Mind Control or ranked player-spell rows were added."
+  ]
+}
