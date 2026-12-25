@@ -220,6 +220,13 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("Top Focus:", index_html)
             self.assertNotIn("Table-first raid breakdowns", index_html)
             self.assertIn('class="timeline-bar"', index_html)
+            self.assertIn('class="timeline-wrap"', index_html)
+            self.assertIn('class="timeline-bosses"', index_html)
+            self.assertIn('class="tl-boss-marker', index_html)
+            self.assertIn('data-tooltip="', index_html)
+            self.assertNotIn('class="chip-row"', index_html)
+            self.assertNotIn('class="boss-chip', index_html)
+            self.assertIn('<a class="brand-link" href="./index.html"', index_html)
             self.assertIn("tl-start", index_html)
             self.assertIn("tl-end", index_html)
             self.assertIn("data-epoch-ms=", index_html)
@@ -227,6 +234,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("assets.rpglogs.com/img/warcraft/bosses/", index_html)
             for card_chunk in re.findall(r'<a class="raid-card[^>]*>(.*?)</a>', index_html, re.S):
                 self.assertNotIn("pulls", card_chunk.lower())
+                group_flexes = re.findall(r'class="tl-group" style="flex:([^"]+)"', card_chunk)
+                slot_flexes = re.findall(r'class="tl-boss-slot [^"]+" style="flex:([^"]+)"', card_chunk)
+                self.assertTrue(group_flexes, "Expected timeline boss groups in raid card")
+                self.assertEqual(group_flexes, slot_flexes, "Boss icon slots must match timeline group flex widths")
 
             idx_parser = DetailsParser()
             idx_parser.feed(index_html)
@@ -236,6 +247,7 @@ class TestBuildSite(unittest.TestCase):
                 self.assertTrue(rfile.exists())
 
                 rhtml = rfile.read_text(encoding="utf-8")
+                self.assertIn('<a class="brand-link" href="../index.html"', rhtml)
                 self.assertNotIn("Expand subsections", rhtml)
                 self.assertNotIn("Collapse subsections", rhtml)
                 self.assertNotIn("sub-controls", rhtml)
@@ -290,6 +302,32 @@ class TestBuildSite(unittest.TestCase):
                     rel = ref.split("?", 1)[0]
                     resolved = (rfile.parent / rel).resolve()
                     self.assertTrue(resolved.exists(), f"Missing local ref {ref} in {md.name}")
+
+
+    def test_group_timeline_pulls(self) -> None:
+        pulls = [
+            {"id": 1, "name": "Chillhowl", "kill": True, "dur_ms": 100000, "pct": 0.01},
+            {"id": 2, "name": "Anara Chillwind", "kill": False, "dur_ms": 80000, "pct": 42.5},
+            {"id": 3, "name": "Anara Chillwind", "kill": True, "dur_ms": 120000, "pct": 0.02},
+            {"id": 4, "name": "Sonya Darkhallow", "kill": False, "dur_ms": 200000, "pct": 21.1},
+            {"id": 5, "name": "Sonya Darkhallow", "kill": False, "dur_ms": 250000, "pct": 2.66},
+        ]
+        groups = build_site._group_timeline_pulls(pulls)
+        self.assertEqual(len(groups), 3)
+        self.assertEqual(groups[0]["name"], "Chillhowl")
+        self.assertEqual(groups[0]["dur_ms"], 100000)
+        self.assertTrue(groups[0]["is_kill"])
+        self.assertEqual(groups[0]["tooltip"], "Chillhowl · KILL")
+
+        self.assertEqual(groups[1]["name"], "Anara Chillwind")
+        self.assertEqual(groups[1]["dur_ms"], 200000)
+        self.assertTrue(groups[1]["is_kill"])
+        self.assertEqual(groups[1]["tooltip"], "Anara Chillwind · KILL (1K/1W)")
+
+        self.assertEqual(groups[2]["name"], "Sonya Darkhallow")
+        self.assertEqual(groups[2]["dur_ms"], 450000)
+        self.assertFalse(groups[2]["is_kill"])
+        self.assertEqual(groups[2]["tooltip"], "Sonya Darkhallow · 2.66% left (2W)")
 
 
 if __name__ == "__main__":

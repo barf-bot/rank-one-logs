@@ -269,9 +269,22 @@ code {
   gap: 8px;
   margin-bottom: 6px;
 }
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color 120ms ease, opacity 120ms ease;
+}
+.brand-link:hover {
+  text-decoration: none;
+}
 .brand-crest {
   color: var(--gold);
   font-size: 16px;
+  transition: color 120ms ease;
 }
 .brand-kicker {
   font-size: 12px;
@@ -279,6 +292,15 @@ code {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold-bright);
+  transition: color 120ms ease;
+}
+.brand-link:hover .brand-crest {
+  color: var(--gold-bright);
+}
+.brand-link:hover .brand-kicker {
+  color: #fff6db;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .index-title,
@@ -303,8 +325,19 @@ code {
   margin-bottom: 10px;
   font-size: 12.5px;
 }
+.breadcrumb-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.breadcrumb-sep {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
 .breadcrumb a { color: var(--text-dim); }
 .breadcrumb a:hover { color: var(--gold-bright); }
+.breadcrumb a.brand-link:hover { text-decoration: none; }
 
 .hero-row {
   display: flex;
@@ -523,7 +556,12 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-/* Chronological pull timeline bar */
+/* Chronological pull timeline bar + time-aligned boss icon track */
+.timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 .timeline-bar {
   position: relative;
   height: 24px;
@@ -536,12 +574,18 @@ code {
   display: flex;
   width: 100%;
   height: 100%;
+  gap: 2px;
+  background: rgba(10, 14, 22, 0.88);
+}
+.tl-group {
+  display: flex;
+  height: 100%;
+  min-width: 0;
   gap: 1px;
-  background: rgba(15, 20, 30, 0.72);
 }
 .tl-seg {
   height: 100%;
-  min-width: 3px;
+  min-width: 2px;
 }
 .tl-kill {
   background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
@@ -569,29 +613,135 @@ code {
 .tl-start { left: 6px; }
 .tl-end { right: 6px; }
 
-.chip-row {
+.timeline-bosses {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  width: 100%;
+  gap: 2px;
+  padding: 0 1px;
+  align-items: center;
 }
-.boss-chip {
+.tl-boss-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  position: relative;
+}
+.tl-boss-slot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: 1px;
+  background: rgba(148, 163, 184, 0.20);
+  pointer-events: none;
+}
+.tl-boss-slot.is-kill::before {
+  background: rgba(52, 211, 153, 0.34);
+}
+.tl-boss-slot.is-wipe::before {
+  background: rgba(248, 113, 113, 0.38);
+}
+
+.tl-boss-marker {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 4px;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 6px;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  color: var(--text-dim);
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  z-index: 1;
 }
-.boss-chip.kill {
-  border-color: rgba(52, 211, 153, 0.40);
-  color: #b7f7dc;
+.tl-boss-marker .wow-icon-boss {
+  display: block;
+  width: 24px;
+  height: 24px;
+  vertical-align: 0;
+  border: none;
+  border-radius: 4px;
 }
-.boss-chip.wipe {
-  border-color: rgba(248, 113, 113, 0.44);
-  color: #ffd0d0;
+.tl-boss-marker.is-kill {
+  border-color: rgba(52, 211, 153, 0.55);
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.14);
+}
+.tl-boss-marker.is-wipe {
+  border-color: rgba(248, 113, 113, 0.60);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.16);
+}
+.tl-boss-marker:hover {
+  transform: translateY(-1px);
+  z-index: 20;
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 2px rgba(236, 208, 141, 0.22), 0 4px 12px rgba(0, 0, 0, 0.50);
+}
+.tl-boss-marker::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #0f1624;
+  border: 1px solid var(--border-strong);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
+  transition: opacity 110ms ease, transform 110ms ease, visibility 110ms ease;
+  z-index: 30;
+}
+.tl-boss-marker.is-kill::after {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+.tl-boss-marker.is-wipe::after {
+  border-color: rgba(248, 113, 113, 0.55);
+}
+.tl-boss-marker:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.tl-boss-marker.tip-left::after {
+  left: 0;
+  transform: translateX(0) translateY(3px);
+}
+.tl-boss-marker.tip-left:hover::after {
+  transform: translateX(0) translateY(0);
+}
+.tl-boss-marker.tip-right::after {
+  left: auto;
+  right: 0;
+  transform: translateX(0) translateY(3px);
+}
+.tl-boss-marker.tip-right:hover::after {
+  transform: translateX(0) translateY(0);
+}
+.tl-boss-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
 }
 
 .index-section + .index-section { margin-top: 24px; }
@@ -959,4 +1109,14 @@ tr.player-highlight {
   .section-body { padding: 10px 12px 12px; }
   .player-picker select { min-width: 140px; }
   .card-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .tl-boss-marker .wow-icon-boss,
+  .tl-boss-fallback {
+    width: 18px;
+    height: 18px;
+  }
+  .tl-boss-marker {
+    width: 22px;
+    height: 22px;
+    padding: 1px;
+  }
 }

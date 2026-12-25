@@ -1889,7 +1889,14 @@ def render_report_page(
 <header class="report-hero zone-{esc(doc.zone_slug)}">
   <div class="container">
     <nav class="breadcrumb">
-      <a href="../index.html">← All Reports</a>
+      <div class="breadcrumb-left">
+        <a class="brand-link" href="../index.html" aria-label="Rank One — Raid Reports home">
+          <span class="brand-crest" aria-hidden="true">⚔</span>
+          <span class="brand-kicker">Rank One</span>
+        </a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="../index.html">All Reports</a>
+      </div>
       <a class="raw-link" href="{esc(raw_md_url)}" target="_blank" rel="noopener">Raw Markdown ↗</a>
     </nav>
     <div class="hero-row">
@@ -1928,42 +1935,130 @@ def render_report_page(
     )
 
 
-def _render_timeline_bar(doc: ReportDoc) -> str:
+def _group_timeline_pulls(pulls: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Group consecutive pulls of the same boss into contiguous timeline spans."""
+    groups: list[dict[str, object]] = []
+    for p in pulls:
+        name = str(p["name"])
+        if groups and groups[-1]["name"] == name:
+            groups[-1]["pulls"].append(p)
+        else:
+            groups.append({"name": name, "pulls": [p]})
+
+    for g in groups:
+        g_pulls: list[dict[str, object]] = g["pulls"]
+        dur_ms = sum(int(p["dur_ms"]) for p in g_pulls)
+        kills = sum(1 for p in g_pulls if bool(p["kill"]))
+        wipes = len(g_pulls) - kills
+        is_kill = kills > 0
+        pcts = [float(p["pct"]) for p in g_pulls if p.get("pct") is not None and not bool(p["kill"])]
+        best_pct = min(pcts) if pcts else None
+        name = str(g["name"])
+        if is_kill:
+            tooltip = f"{name} · KILL" if wipes == 0 else f"{name} · KILL ({kills}K/{wipes}W)"
+        elif best_pct is not None:
+            pct_str = f"{best_pct:.2f}".rstrip("0").rstrip(".")
+            tooltip = f"{name} · {pct_str}% left ({wipes}W)"
+        else:
+            tooltip = f"{name} · {wipes}W"
+        g["dur_ms"] = max(1, dur_ms)
+        g["is_kill"] = is_kill
+        g["tooltip"] = tooltip
+
+    return groups
+
+
+def _render_timeline_bar(doc: ReportDoc, icons: IconCatalog) -> str:
     tl = doc.timeline
     if tl and tl.pulls:
-        segs: list[str] = []
-        for p in tl.pulls:
-            p_id = int(p["id"])
-            p_name = str(p["name"])
-            is_kill = bool(p["kill"])
-            dur_ms = int(p["dur_ms"])
-            pct = p.get("pct")
-            if is_kill:
-                res_txt = "KILL"
-                seg_cls = "tl-kill"
-            else:
-                res_txt = f"{pct}% left" if pct is not None else "wipe"
-                seg_cls = "tl-wipe"
-            title = f"#{p_id} {p_name} · {res_txt} ({_format_dur_ms(dur_ms)})"
-            segs.append(
-                f'<span class="tl-seg {seg_cls}" style="flex-grow:{dur_ms}" title="{esc(title)}"></span>'
+        groups = _group_timeline_pulls(tl.pulls)
+        total_dur = sum(int(g["dur_ms"]) for g in groups) or 1
+        bar_groups: list[str] = []
+        boss_slots: list[str] = []
+        offset_ms = 0
+
+        for g in groups:
+            g_dur = int(g["dur_ms"])
+            g_name = str(g["name"])
+            is_kill = bool(g["is_kill"])
+            tooltip = str(g["tooltip"])
+            state_cls = "is-kill" if is_kill else "is-wipe"
+
+            segs: list[str] = []
+            for p in g["pulls"]:
+                p_id = int(p["id"])
+                p_name = str(p["name"])
+                p_kill = bool(p["kill"])
+                dur_ms = int(p["dur_ms"])
+                pct = p.get("pct")
+                if p_kill:
+                    res_txt = "KILL"
+                    seg_cls = "tl-kill"
+                else:
+                    res_txt = f"{pct}% left" if pct is not None else "wipe"
+                    seg_cls = "tl-wipe"
+                title = f"#{p_id} {p_name} · {res_txt} ({_format_dur_ms(dur_ms)})"
+                segs.append(
+                    f'<span class="tl-seg {seg_cls}" style="flex:{dur_ms} 1 0%" title="{esc(title)}"></span>'
+                )
+            bar_groups.append(
+                f'<div class="tl-group" style="flex:{g_dur} 1 0%">{"".join(segs)}</div>'
             )
+
+            center_pct = (offset_ms + g_dur / 2.0) / total_dur * 100.0
+            offset_ms += g_dur
+            tip_cls = " tip-left" if center_pct < 10.0 else (" tip-right" if center_pct > 90.0 else "")
+            boss_ic = icons.boss_icon_html(g_name, 24)
+            if not boss_ic:
+                boss_ic = f'<span class="tl-boss-fallback">{esc(g_name[:1].upper())}</span>'
+            boss_slots.append(
+                f'<div class="tl-boss-slot {state_cls}" style="flex:{g_dur} 1 0%">'
+                f'<span class="tl-boss-marker {state_cls}{tip_cls}" '
+                f'data-tooltip="{esc(tooltip)}" aria-label="{esc(tooltip)}">'
+                f"{boss_ic}"
+                f"</span></div>"
+            )
+
         return (
+            f'<div class="timeline-wrap">'
             f'<div class="timeline-bar">'
-            f'<div class="timeline-segments">{"".join(segs)}</div>'
+            f'<div class="timeline-segments">{"".join(bar_groups)}</div>'
             f'<time class="tl-time tl-start" data-epoch-ms="{tl.start_ms}">{esc(tl.start_hhmm)}</time>'
             f'<time class="tl-time tl-end" data-epoch-ms="{tl.end_ms}">{esc(tl.end_hhmm)}</time>'
+            f"</div>"
+            f'<div class="timeline-bosses">{"".join(boss_slots)}</div>'
             f"</div>"
         )
 
     kill_pct = (doc.kills / doc.pulls * 100.0) if doc.pulls else 0.0
     wipe_pct = 100.0 - kill_pct if doc.pulls else 0.0
+    fallback_slots: list[str] = []
+    n_chips = len(doc.boss_chips)
+    for idx, c in enumerate(doc.boss_chips):
+        state_cls = "is-kill" if c["kind"] == "kill" else "is-wipe"
+        tooltip = f'{c["name"]} · {c["result"]}'
+        center_pct = ((idx + 0.5) / n_chips * 100.0) if n_chips else 50.0
+        tip_cls = " tip-left" if center_pct < 10.0 else (" tip-right" if center_pct > 90.0 else "")
+        boss_ic = icons.boss_icon_html(c["name"], 24)
+        if not boss_ic:
+            boss_ic = f'<span class="tl-boss-fallback">{esc(c["name"][:1].upper())}</span>'
+        fallback_slots.append(
+            f'<div class="tl-boss-slot {state_cls}" style="flex:1 1 0%">'
+            f'<span class="tl-boss-marker {state_cls}{tip_cls}" '
+            f'data-tooltip="{esc(tooltip)}" aria-label="{esc(tooltip)}">'
+            f"{boss_ic}"
+            f"</span></div>"
+        )
+    bosses_html = f'<div class="timeline-bosses">{"".join(fallback_slots)}</div>' if fallback_slots else ""
     return (
+        f'<div class="timeline-wrap">'
         f'<div class="timeline-bar" title="{doc.kills} kills / {doc.wipes} wipes">'
         f'<div class="timeline-segments">'
-        f'<span class="tl-seg tl-kill" style="flex-grow:{kill_pct:.1f}"></span>'
-        f'<span class="tl-seg tl-wipe" style="flex-grow:{wipe_pct:.1f}"></span>'
+        f'<span class="tl-seg tl-kill" style="flex:{kill_pct:.1f} 1 0%"></span>'
+        f'<span class="tl-seg tl-wipe" style="flex:{wipe_pct:.1f} 1 0%"></span>'
         f"</div></div>"
+        f"{bosses_html}"
+        f"</div>"
     )
 
 
@@ -1997,12 +2092,6 @@ def render_index_page(
         w_word = "wipe" if d.wipes == 1 else "wipes"
         b_word = "boss" if d.encounters == 1 else "bosses"
         z_ic = icons.zone_icon_html(d.zone, 26)
-        chips_html = "".join(
-            f'<span class="boss-chip {esc(c["kind"])}">'
-            f'{icons.boss_icon_html(c["name"], 15)}'
-            f'<span>{esc(c["name"])} · {esc(c["result"])}</span></span>'
-            for c in d.boss_chips
-        )
         raid_cards.append(
             f'<a class="raid-card zone-{esc(d.zone_slug)}" href="./reports/{esc(d.stem)}.html" data-zone="{esc(d.zone_slug)}">'
             f'<div class="card-top">'
@@ -2017,8 +2106,7 @@ def render_index_page(
             f"<span><strong>{d.encounters}</strong> {b_word}</span>"
             f"</div>"
             f"</div>"
-            f"{_render_timeline_bar(d)}"
-            f'<div class="chip-row">{chips_html}</div>'
+            f"{_render_timeline_bar(d, icons)}"
             f"</a>"
         )
 
@@ -2050,8 +2138,10 @@ def render_index_page(
 <header class="index-hero">
   <div class="container">
     <div class="brand-line">
-      <span class="brand-crest" aria-hidden="true">⚔</span>
-      <span class="brand-kicker">Rank One</span>
+      <a class="brand-link" href="./index.html" aria-label="Rank One — Raid Reports home">
+        <span class="brand-crest" aria-hidden="true">⚔</span>
+        <span class="brand-kicker">Rank One</span>
+      </a>
     </div>
     <h1 class="index-title">Raid Reports</h1>
     <div class="index-metrics">
