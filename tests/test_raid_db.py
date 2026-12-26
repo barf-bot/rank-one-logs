@@ -273,6 +273,40 @@ class TestRaidDb(unittest.TestCase):
         bal_conn.close()
         self.assertEqual(len(f_targets), len(set(f_targets)))
 
+    def test_consume_icons_and_recommendations_in_real_repo_db(self) -> None:
+        real_db = os.path.join(ROOT, "data", "raids.sqlite")
+        if not os.path.isfile(real_db):
+            self.skipTest("data/raids.sqlite not built locally")
+        conn = sqlite3.connect(real_db)
+        temp_cnt = conn.execute("SELECT COUNT(*) FROM icons WHERE icon_value = 'temp.jpg'").fetchone()[0]
+        rec_cnt = conn.execute("SELECT COUNT(*) FROM consume_recommendations").fetchone()[0]
+        wiz_ic = conn.execute(
+            "SELECT icon_value FROM icons WHERE kind='ability' AND key_lower='wizard oil'"
+        ).fetchone()
+        hp_ic = conn.execute(
+            "SELECT icon_value FROM icons WHERE kind='ability' AND key_lower='healing potion'"
+        ).fetchone()
+        conn.close()
+        self.assertEqual(temp_cnt, 0)
+        self.assertGreater(rec_cnt, 35)
+        self.assertEqual(wiz_ic[0] if wiz_ic else None, "inv_potion_104.jpg")
+        self.assertEqual(hp_ic[0] if hp_ic else None, "inv_potion_54.jpg")
+
+        diff_out = raid_db.run_query(
+            {"action": "gear", "player": "Barf Yznarf", "mode": "diff"},
+            db_path=real_db,
+        )
+        self.assertIn("Recommended Consumables (BiS vs. Budget)", diff_out)
+        self.assertIn("Greater Arcane Elixir", diff_out)
+        self.assertIn("Arcane Elixir", diff_out)
+
+        sim_out = raid_db.run_query(
+            {"action": "sim", "spec": "Druid-Balance", "consumable": "budget"},
+            db_path=real_db,
+        )
+        self.assertIn("Elixir of Nature Power", sim_out)
+        self.assertIn("Arcane Elixir", sim_out)
+
 
 if __name__ == "__main__":
     unittest.main()

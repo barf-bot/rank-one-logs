@@ -100,7 +100,7 @@ When `delegate_task` is available, use it to keep the main Discord session compa
 3. **Never blame tanks for tank-only mechanics:** Flag only tank over-stacks, boss melee hits taken while **armor-shredded** (objective missed swap), or non-tanks hit by tank mechanics.
 4. **Trust WCL's `kill` boolean:** RP endings (e.g. Del'lynar Songwood) can report `kill=true` with `fightPercentage > 0%`.
 5. **Deaths & Healing:** Always cite **first-3-deaths** (wipe triggers) with full death-window `healing_total`, danger timing, healer mana%, and survival consumes.
-6. **Consumables:** Always use the 3-source merge (`player_buffs` + `CombatantInfo` + `consumable_casts`). Verify custom Forever items by spell ID.
+6. **Consumables:** Always use the 3-source merge (`player_buffs` + `CombatantInfo` + `consumable_casts`). Verify custom Forever items by spell ID. Whenever recommending consumables to a player, always list both the BiS/progression item AND the cheap/budget alternative from `consume_recommendations` (e.g. *Greater Arcane Elixir (+35 SP) — budget: Arcane Elixir (+20 SP)*).
 7. **Player gear rule:** Pass `encounter="..."` to `raid_logs action="gear"` so it uses the exact fight's `best_pull` snapshot.
 8. **Damage school & debuffs:** Match mitigation advice to the spell's damage school (`references/ability-damage-types.md`). Equivalent raid debuffs are merged via overlapping band union, never summed.
 9. **AoE debuff triggers:** Group raw `applydebuff` events per `(fight, source)` in a 100 ms burst window (`references/aoe-debuff-triggers.md`).

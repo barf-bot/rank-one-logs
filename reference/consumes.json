@@ -185,5 +185,745 @@
       "want_food": true,
       "want_weapon_enchant": true
     }
+  },
+  "temp_enchant_names": {
+    "2627": "Wizard Oil",
+    "2626": "Lesser Wizard Oil",
+    "2623": "Minor Wizard Oil",
+    "2625": "Lesser Mana Oil",
+    "2624": "Minor Mana Oil",
+    "2506": "Elemental Sharpening Stone",
+    "1643": "Dense Sharpening Stone",
+    "1703": "Dense Weightstone",
+    "483": "Solid Sharpening Stone",
+    "484": "Solid Weightstone",
+    "26": "Frost Oil",
+    "25": "Shadow Oil",
+    "8061": "Major Spellstone",
+    "8060": "Greater Spellstone",
+    "1825": "Major Firestone",
+    "1824": "Greater Firestone"
+  },
+  "icons": {
+    "Flask of Supreme Power": "inv_potion_41.jpg",
+    "Supreme Power": "inv_potion_41.jpg",
+    "Flask of Distilled Wisdom": "inv_potion_97.jpg",
+    "Distilled Wisdom": "inv_potion_97.jpg",
+    "Flask of the Titans": "inv_potion_62.jpg",
+    "Flask of Chromatic Resistance": "inv_potion_48.jpg",
+    "Flask of Natural Aggression": "inv_potionc_1.jpg",
+    "Flask of Natural Accuracy": "inv_potionc_5.jpg",
+    "Flask of Natural Precision": "inv_potionc_3.jpg",
+    "Flask of Natural Swiftness": "inv_potionc_2.jpg",
+    "Greater Arcane Elixir": "inv_potion_109.jpg",
+    "Arcane Elixir": "inv_potion_30.jpg",
+    "Lesser Arcane Elixir": "inv_potion_107.jpg",
+    "Elixir of Shadow Power": "inv_potion_46.jpg",
+    "Shadow Power": "inv_potion_48.jpg",
+    "Elixir of Frost Power": "inv_potion_03.jpg",
+    "Frost Power": "inv_potion_03.jpg",
+    "Elixir of Firepower": "inv_potion_33.jpg",
+    "Fire Power": "inv_potion_33.jpg",
+    "Elixir of Greater Firepower": "inv_potion_60.jpg",
+    "Greater Firepower": "inv_potion_60.jpg",
+    "Elixir of Nature Power": "inv_potion_97.jpg",
+    "Elixir of Holy Power": "inv_potion_62.jpg",
+    "Holy Power": "inv_potion_62.jpg",
+    "Greater Cleric's Elixir": "inv_potion_150.jpg",
+    "Cleric's Elixir": "inv_potion_151.jpg",
+    "Lesser Cleric's Elixir": "inv_potion_152.jpg",
+    "Greater Mageblood Elixir": "inv_potion_168.jpg",
+    "Lesser Mageblood Elixir": "inv_potion_126.jpg",
+    "Elixir of the Sages": "inv_potion_29.jpg",
+    "Elixir of Sages": "inv_potion_29.jpg",
+    "Elixir of the Owl": "inv_potion_164.jpg",
+    "Elixir of the Whale": "inv_potion_163.jpg",
+    "Dark Inspiration": "spell_warlock_demonsoul.jpg",
+    "Elixir of the Mongoose": "inv_potion_32.jpg",
+    "Elixir of Greater Agility": "inv_potion_94.jpg",
+    "Greater Agility": "inv_potion_94.jpg",
+    "Elixir of Agility": "inv_potion_93.jpg",
+    "Elixir of the Grizzly": "inv_potion_160.jpg",
+    "Elixir of Greater Strength": "inv_potion_61.jpg",
+    "Greater Strength": "inv_potion_59.jpg",
+    "Elixir of Strength": "inv_potion_61.jpg",
+    "Elixir of Ferocity": "inv_potion_161.jpg",
+    "Elixir of Cunning": "inv_potion_164.jpg",
+    "Elixir of Brute Force": "inv_potion_40.jpg",
+    "Winterfall Firewater": "inv_potion_92.jpg",
+    "Juju Power": "inv_misc_monsterscales_11.jpg",
+    "Juju Might": "inv_misc_monsterscales_07.jpg",
+    "Strike of the Scorpok": "spell_nature_forceofnature.jpg",
+    "Elixir of the Phalanx": "trade_alchemy_dpotion_a25.jpg",
+    "Elixir of Greater Defense": "inv_potion_66.jpg",
+    "Greater Armor": "inv_potion_66.jpg",
+    "Elixir of Defense": "inv_potion_65.jpg",
+    "Elixir of Greater Fortitude": "inv_potion_45.jpg",
+    "Elixir of Fortitude": "inv_potion_43.jpg",
+    "Gift of Arthas": "inv_potion_28.jpg",
+    "Troll's Blood Elixir": "inv_potion_80.jpg",
+    "Elixir of Dodging": "inv_potion_52.jpg",
+    "Well Fed": "inv_misc_food_01.jpg",
+    "Baked Salmon": "inv_misc_fish_20.jpg",
+    "Lobster Stew": "inv_drink_17.jpg",
+    "Nightfin Soup": "inv_drink_17.jpg",
+    "Spotted Yellowtail": "inv_misc_fish_01.jpg",
+    "Sage's Tea": "inv_drink_15.jpg",
+    "Sunny Tea": "inv_drink_18.jpg",
+    "Mightfish Steak": "inv_misc_food_47.jpg",
+    "Cooked Glossy Mightfish": "inv_misc_monsterhead_03.jpg",
+    "Smoked Desert Dumplings": "inv_misc_food_64.jpg",
+    "Savory Stag Sliders": "inv_misc_food_14.jpg",
+    "Swiftstrike Steak": "inv_misc_food_47.jpg",
+    "Tender Wolf Steak": "inv_misc_food_47.jpg",
+    "Dirge's Kickin' Chimaerok Chops": "inv_misc_food_65.jpg",
+    "Clam Linguine": "inv_misc_food_52.jpg",
+    "Monster Omelet": "inv_misc_food_06.jpg",
+    "Spider Sausage": "inv_misc_food_66.jpg",
+    "Undermine Clam Chowder": "inv_drink_17.jpg",
+    "Blessed Sunfruit": "inv_misc_food_15.jpg",
+    "Gordok Green Grog": "inv_drink_03.jpg",
+    "Rumsey Rum Black Label": "inv_drink_04.jpg",
+    "Wizard Oil": "inv_potion_104.jpg",
+    "Lesser Wizard Oil": "inv_potion_103.jpg",
+    "Minor Wizard Oil": "inv_poison_mindnumbing.jpg",
+    "Lesser Mana Oil": "inv_potion_99.jpg",
+    "Minor Mana Oil": "inv_potion_98.jpg",
+    "Frost Oil": "inv_potion_20.jpg",
+    "Shadow Oil": "inv_potion_23.jpg",
+    "Elemental Sharpening Stone": "inv_stone_02.jpg",
+    "Critical +2%": "inv_stone_02.jpg",
+    "Dense Sharpening Stone": "inv_stone_sharpeningstone_05.jpg",
+    "Sharpened +8": "inv_stone_sharpeningstone_05.jpg",
+    "Solid Sharpening Stone": "inv_stone_sharpeningstone_04.jpg",
+    "Dense Weightstone": "inv_stone_weightstone_05.jpg",
+    "Weighted +8": "inv_stone_weightstone_05.jpg",
+    "Solid Weightstone": "inv_stone_weightstone_04.jpg",
+    "Major Spellstone": "inv_misc_gem_sapphire_01.jpg",
+    "Greater Spellstone": "inv_misc_gem_sapphire_01.jpg",
+    "Major Firestone": "inv_misc_gem_bloodstone_02.jpg",
+    "Greater Firestone": "inv_misc_gem_bloodstone_02.jpg",
+    "Major Mana Potion": "inv_potion_76.jpg",
+    "Superior Mana Potion": "inv_potion_74.jpg",
+    "Greater Mana Potion": "inv_potion_73.jpg",
+    "Restore Mana": "inv_potion_76.jpg",
+    "mana_potion": "inv_potion_76.jpg",
+    "Major Healing Potion": "inv_potion_54.jpg",
+    "Superior Healing Potion": "inv_potion_53.jpg",
+    "Healing Potion": "inv_potion_54.jpg",
+    "healing_potion": "inv_potion_54.jpg",
+    "Major Rejuvenation Potion": "inv_potion_47.jpg",
+    "Major Healthstone": "inv_stone_04.jpg",
+    "Healthstone": "inv_stone_04.jpg",
+    "healthstone": "inv_stone_04.jpg",
+    "Dark Rune": "inv_misc_rune_04.jpg",
+    "Demonic Rune": "inv_misc_rune_04.jpg",
+    "rune": "inv_misc_rune_04.jpg",
+    "Major Frenzy Potion": "inv_potione_6.jpg",
+    "Superior Frenzy Potion": "inv_potione_4.jpg",
+    "Greater Frenzy Potion": "inv_potiond_5.jpg",
+    "Frenzy Potion": "inv_potiond_3.jpg",
+    "Mighty Rage Potion": "inv_potion_41.jpg",
+    "Major Spellblasting Potion": "inv_potione_1.jpg",
+    "Superior Spellblasting Potion": "inv_potiond_1.jpg",
+    "Greater Spellblasting Potion": "inv_potiond_2.jpg",
+    "Major Mender's Potion": "inv_potione_2.jpg",
+    "Superior Mender's Potion": "inv_potiond_4.jpg",
+    "dps_potion": "inv_potione_6.jpg",
+    "Greater Stoneshield Potion": "inv_potion_69.jpg",
+    "Lesser Stoneshield Potion": "inv_potion_67.jpg",
+    "Limited Invulnerability Potion": "inv_potion_62.jpg",
+    "Free Action Potion": "inv_potion_04.jpg",
+    "Greater Shadow Protection Potion": "inv_potion_23.jpg",
+    "Greater Nature Protection Potion": "inv_potion_22.jpg",
+    "Greater Fire Protection Potion": "inv_potion_24.jpg",
+    "Greater Frost Protection Potion": "inv_potion_20.jpg",
+    "Greater Arcane Protection Potion": "inv_potion_83.jpg",
+    "protection_potion": "inv_potion_69.jpg",
+    "Goblin Sapper Charge": "spell_fire_selfdestruct.jpg",
+    "Dense Dynamite": "inv_misc_bomb_06.jpg",
+    "Dark Iron Bomb": "inv_misc_bomb_05.jpg",
+    "explosive": "spell_fire_selfdestruct.jpg",
+    "Potion of Demon Slaying": "inv_potion_27.jpg",
+    "slaying_potion": "inv_potion_27.jpg",
+    "Potion of Beast Slaying": "inv_alchemy_80_potion02yellow.jpg",
+    "Potion of Elemental Purging": "inv_alchemy_80_potion02blue.jpg",
+    "Enchanting": "trade_engraving.jpg"
+  },
+  "recommendations": {
+    "subroles": {
+      "caster_dps": [
+        {
+          "slot_key": "flask",
+          "slot_label": "Flask",
+          "sort_order": 1,
+          "bis_name": "Flask of Supreme Power",
+          "bis_detail": "+150 SP",
+          "cheap_name": "Greater Arcane Elixir",
+          "cheap_detail": "+35 SP (skip flask on farm)",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_primary",
+          "slot_label": "Primary Elixir",
+          "sort_order": 2,
+          "bis_name": "Greater Arcane Elixir",
+          "bis_detail": "+35 SP",
+          "cheap_name": "Arcane Elixir",
+          "cheap_detail": "+20 SP",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Greater Mageblood Elixir",
+          "bis_detail": "+20 MP5",
+          "cheap_name": "Lesser Mageblood Elixir",
+          "cheap_detail": "+6 MP5",
+          "notes": ""
+        },
+        {
+          "slot_key": "food",
+          "slot_label": "Food",
+          "sort_order": 4,
+          "bis_name": "Baked Salmon",
+          "bis_detail": "+28 SP",
+          "cheap_name": "Nightfin Soup",
+          "cheap_detail": "+22 SP",
+          "notes": ""
+        },
+        {
+          "slot_key": "weapon_imbue",
+          "slot_label": "Weapon Oil",
+          "sort_order": 5,
+          "bis_name": "Wizard Oil",
+          "bis_detail": "+24 SP",
+          "cheap_name": "Lesser Wizard Oil",
+          "cheap_detail": "+16 SP",
+          "notes": ""
+        },
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Major Mana Potion",
+          "bis_detail": "+ Dark/Demonic Rune, or Major Spellblasting Potion (+47 SP)",
+          "cheap_name": "Superior Mana Potion",
+          "cheap_detail": "or Superior Spellblasting Potion (+33 SP)",
+          "notes": ""
+        },
+        {
+          "slot_key": "survival",
+          "slot_label": "Survival",
+          "sort_order": 7,
+          "bis_name": "Major Healing Potion",
+          "bis_detail": "+ Major Healthstone",
+          "cheap_name": "Superior Healing Potion",
+          "cheap_detail": "+ Healthstone",
+          "notes": ""
+        }
+      ],
+      "healer": [
+        {
+          "slot_key": "flask",
+          "slot_label": "Flask",
+          "sort_order": 1,
+          "bis_name": "Flask of Distilled Wisdom",
+          "bis_detail": "+2000 Mana",
+          "cheap_name": "Greater Cleric's Elixir",
+          "cheap_detail": "+40 Heal (skip flask on farm)",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_primary",
+          "slot_label": "Primary Elixir",
+          "sort_order": 2,
+          "bis_name": "Greater Cleric's Elixir",
+          "bis_detail": "+40 Heal",
+          "cheap_name": "Cleric's Elixir",
+          "cheap_detail": "+30 Heal",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Greater Mageblood Elixir",
+          "bis_detail": "+20 MP5",
+          "cheap_name": "Lesser Mageblood Elixir",
+          "cheap_detail": "+6 MP5",
+          "notes": ""
+        },
+        {
+          "slot_key": "food",
+          "slot_label": "Food",
+          "sort_order": 4,
+          "bis_name": "Sage's Tea",
+          "bis_detail": "+44 Heal",
+          "cheap_name": "Sunny Tea",
+          "cheap_detail": "+33 Heal",
+          "notes": ""
+        },
+        {
+          "slot_key": "weapon_imbue",
+          "slot_label": "Weapon Oil",
+          "sort_order": 5,
+          "bis_name": "Lesser Mana Oil",
+          "bis_detail": "+20 Heal, +10 MP5",
+          "cheap_name": "Minor Mana Oil",
+          "cheap_detail": "+10 Heal, +5 MP5",
+          "notes": ""
+        },
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Major Mana Potion",
+          "bis_detail": "+ Dark/Demonic Rune",
+          "cheap_name": "Superior Mana Potion",
+          "cheap_detail": "Budget mana pot",
+          "notes": ""
+        },
+        {
+          "slot_key": "survival",
+          "slot_label": "Survival",
+          "sort_order": 7,
+          "bis_name": "Major Healing Potion",
+          "bis_detail": "+ Major Healthstone",
+          "cheap_name": "Superior Healing Potion",
+          "cheap_detail": "+ Healthstone",
+          "notes": ""
+        }
+      ],
+      "melee_dps": [
+        {
+          "slot_key": "flask",
+          "slot_label": "Flask",
+          "sort_order": 1,
+          "bis_name": "Flask of the Titans",
+          "bis_detail": "+1200 HP",
+          "cheap_name": "Elixir of the Mongoose",
+          "cheap_detail": "+25 Agi, +2% Crit (skip flask on farm)",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_primary",
+          "slot_label": "Primary Elixir",
+          "sort_order": 2,
+          "bis_name": "Elixir of the Mongoose",
+          "bis_detail": "+25 Agi, +2% Crit",
+          "cheap_name": "Elixir of Greater Agility",
+          "cheap_detail": "+25 Agi",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Juju Power",
+          "bis_detail": "+30 Str",
+          "cheap_name": "Elixir of Greater Strength",
+          "cheap_detail": "+25 Str",
+          "notes": ""
+        },
+        {
+          "slot_key": "food",
+          "slot_label": "Food",
+          "sort_order": 4,
+          "bis_name": "Mightfish Steak",
+          "bis_detail": "+40 AP",
+          "cheap_name": "Cooked Glossy Mightfish",
+          "cheap_detail": "+30 AP",
+          "notes": ""
+        },
+        {
+          "slot_key": "weapon_imbue",
+          "slot_label": "Weapon Stone",
+          "sort_order": 5,
+          "bis_name": "Elemental Sharpening Stone",
+          "bis_detail": "+2% Crit",
+          "cheap_name": "Dense Sharpening Stone",
+          "cheap_detail": "+8 Wep Dmg",
+          "notes": ""
+        },
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Major Frenzy Potion",
+          "bis_detail": "+80 AP",
+          "cheap_name": "Superior Frenzy Potion",
+          "cheap_detail": "+56 AP",
+          "notes": ""
+        },
+        {
+          "slot_key": "survival",
+          "slot_label": "Survival",
+          "sort_order": 7,
+          "bis_name": "Major Healing Potion",
+          "bis_detail": "+ Major Healthstone",
+          "cheap_name": "Superior Healing Potion",
+          "cheap_detail": "+ Healthstone",
+          "notes": ""
+        }
+      ],
+      "ranged_physical": [
+        {
+          "slot_key": "flask",
+          "slot_label": "Flask",
+          "sort_order": 1,
+          "bis_name": "Flask of Natural Aggression",
+          "bis_detail": "+30 Sta, +28 Crit in Forever zones",
+          "cheap_name": "Elixir of the Mongoose",
+          "cheap_detail": "+25 Agi, +2% Crit (skip flask on farm)",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_primary",
+          "slot_label": "Primary Elixir",
+          "sort_order": 2,
+          "bis_name": "Elixir of the Mongoose",
+          "bis_detail": "+25 Agi, +2% Crit",
+          "cheap_name": "Elixir of Greater Agility",
+          "cheap_detail": "+25 Agi",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Greater Mageblood Elixir",
+          "bis_detail": "+20 MP5",
+          "cheap_name": "Lesser Mageblood Elixir",
+          "cheap_detail": "+6 MP5",
+          "notes": ""
+        },
+        {
+          "slot_key": "food",
+          "slot_label": "Food",
+          "sort_order": 4,
+          "bis_name": "Mightfish Steak",
+          "bis_detail": "+40 RAP",
+          "cheap_name": "Cooked Glossy Mightfish",
+          "cheap_detail": "+30 RAP",
+          "notes": ""
+        },
+        {
+          "slot_key": "weapon_imbue",
+          "slot_label": "Weapon Oil",
+          "sort_order": 5,
+          "bis_name": "Lesser Mana Oil",
+          "bis_detail": "+10 MP5 on stat-stick",
+          "cheap_name": "Minor Mana Oil",
+          "cheap_detail": "+5 MP5 (optional)",
+          "notes": ""
+        },
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Major Mana Potion",
+          "bis_detail": "+ Major Frenzy Potion",
+          "cheap_name": "Superior Mana Potion",
+          "cheap_detail": "Budget mana pot",
+          "notes": ""
+        },
+        {
+          "slot_key": "survival",
+          "slot_label": "Survival",
+          "sort_order": 7,
+          "bis_name": "Major Healing Potion",
+          "bis_detail": "+ Major Healthstone",
+          "cheap_name": "Superior Healing Potion",
+          "cheap_detail": "+ Healthstone",
+          "notes": ""
+        }
+      ],
+      "tank": [
+        {
+          "slot_key": "flask",
+          "slot_label": "Flask",
+          "sort_order": 1,
+          "bis_name": "Flask of the Titans",
+          "bis_detail": "+1200 HP",
+          "cheap_name": "Elixir of the Phalanx",
+          "cheap_detail": "+500 Armor, +400 HP (skip flask on farm)",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_primary",
+          "slot_label": "Primary Elixir",
+          "sort_order": 2,
+          "bis_name": "Elixir of the Phalanx",
+          "bis_detail": "+500 Armor, +400 HP",
+          "cheap_name": "Elixir of Greater Defense",
+          "cheap_detail": "+450 Armor",
+          "notes": ""
+        },
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Greater Fortitude",
+          "bis_detail": "+400 HP",
+          "cheap_name": "Elixir of Fortitude",
+          "cheap_detail": "+200 HP",
+          "notes": ""
+        },
+        {
+          "slot_key": "food",
+          "slot_label": "Food",
+          "sort_order": 4,
+          "bis_name": "Dirge's Kickin' Chimaerok Chops",
+          "bis_detail": "+25 Sta",
+          "cheap_name": "Monster Omelet",
+          "cheap_detail": "+15 Sta",
+          "notes": ""
+        },
+        {
+          "slot_key": "weapon_imbue",
+          "slot_label": "Weapon Stone",
+          "sort_order": 5,
+          "bis_name": "Dense Sharpening Stone",
+          "bis_detail": "+8 Wep Dmg",
+          "cheap_name": "Solid Sharpening Stone",
+          "cheap_detail": "+6 Wep Dmg",
+          "notes": ""
+        },
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Greater Stoneshield Potion",
+          "bis_detail": "+2000 Armor",
+          "cheap_name": "Lesser Stoneshield Potion",
+          "cheap_detail": "+1000 Armor",
+          "notes": ""
+        },
+        {
+          "slot_key": "survival",
+          "slot_label": "Survival",
+          "sort_order": 7,
+          "bis_name": "Major Healing Potion",
+          "bis_detail": "+ Major Healthstone",
+          "cheap_name": "Superior Healing Potion",
+          "cheap_detail": "+ Healthstone",
+          "notes": ""
+        }
+      ]
+    },
+    "spec_overrides": {
+      "Druid-Balance": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Nature Power",
+          "bis_detail": "+40 Nature SP",
+          "cheap_name": "Arcane Elixir",
+          "cheap_detail": "+20 SP",
+          "notes": ""
+        }
+      ],
+      "Shaman-Elemental": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Nature Power",
+          "bis_detail": "+40 Nature SP",
+          "cheap_name": "Arcane Elixir",
+          "cheap_detail": "+20 SP",
+          "notes": ""
+        }
+      ],
+      "Priest-Shadow": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Shadow Power",
+          "bis_detail": "+40 Shadow SP",
+          "cheap_name": "Arcane Elixir",
+          "cheap_detail": "+20 SP",
+          "notes": ""
+        }
+      ],
+      "Warlock-Affliction": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Shadow Power",
+          "bis_detail": "+40 Shadow SP",
+          "cheap_name": "Arcane Elixir",
+          "cheap_detail": "+20 SP",
+          "notes": ""
+        }
+      ],
+      "Warlock-Demonology": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Shadow Power",
+          "bis_detail": "+40 Shadow SP",
+          "cheap_name": "Arcane Elixir",
+          "cheap_detail": "+20 SP",
+          "notes": ""
+        }
+      ],
+      "Warlock-Destruction": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Shadow Power",
+          "bis_detail": "+40 Shadow SP",
+          "cheap_name": "Arcane Elixir",
+          "cheap_detail": "+20 SP",
+          "notes": ""
+        }
+      ],
+      "Mage-Frost": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Frost Power",
+          "bis_detail": "+15 Frost SP",
+          "cheap_name": "Lesser Mageblood Elixir",
+          "cheap_detail": "+6 MP5",
+          "notes": ""
+        }
+      ],
+      "Mage-Fire": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Elixir of Greater Firepower",
+          "bis_detail": "+40 Fire SP",
+          "cheap_name": "Elixir of Firepower",
+          "cheap_detail": "+10 Fire SP",
+          "notes": ""
+        }
+      ],
+      "Warrior-Fury": [
+        {
+          "slot_key": "food",
+          "slot_label": "Food",
+          "sort_order": 4,
+          "bis_name": "Smoked Desert Dumplings",
+          "bis_detail": "+20 Str",
+          "cheap_name": "Savory Stag Sliders",
+          "cheap_detail": "+15 Str",
+          "notes": ""
+        },
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Mighty Rage Potion",
+          "bis_detail": "+60 Str & Rage",
+          "cheap_name": "Superior Frenzy Potion",
+          "cheap_detail": "+56 AP",
+          "notes": ""
+        }
+      ],
+      "Warrior-Arms": [
+        {
+          "slot_key": "food",
+          "slot_label": "Food",
+          "sort_order": 4,
+          "bis_name": "Smoked Desert Dumplings",
+          "bis_detail": "+20 Str",
+          "cheap_name": "Savory Stag Sliders",
+          "cheap_detail": "+15 Str",
+          "notes": ""
+        },
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Mighty Rage Potion",
+          "bis_detail": "+60 Str & Rage",
+          "cheap_name": "Superior Frenzy Potion",
+          "cheap_detail": "+56 AP",
+          "notes": ""
+        }
+      ],
+      "Druid-Feral": [
+        {
+          "slot_key": "weapon_imbue",
+          "slot_label": "Weapon Stone",
+          "sort_order": 5,
+          "bis_name": "Dense Weightstone",
+          "bis_detail": "+8 Wep Dmg (optional in form)",
+          "cheap_name": "Solid Weightstone",
+          "cheap_detail": "optional",
+          "notes": ""
+        }
+      ],
+      "Paladin-Retribution": [
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Major Mana Potion",
+          "bis_detail": "+ Major Frenzy Potion",
+          "cheap_name": "Superior Mana Potion",
+          "cheap_detail": "Budget mana pot",
+          "notes": ""
+        }
+      ],
+      "Shaman-Enhancement": [
+        {
+          "slot_key": "combat_potion",
+          "slot_label": "Combat Potion",
+          "sort_order": 6,
+          "bis_name": "Major Mana Potion",
+          "bis_detail": "+ Major Frenzy Potion",
+          "cheap_name": "Superior Mana Potion",
+          "cheap_detail": "Budget mana pot",
+          "notes": ""
+        }
+      ],
+      "Paladin-Protection": [
+        {
+          "slot_key": "elixir_secondary",
+          "slot_label": "Secondary Elixir",
+          "sort_order": 3,
+          "bis_name": "Greater Arcane Elixir",
+          "bis_detail": "+35 SP",
+          "cheap_name": "Arcane Elixir",
+          "cheap_detail": "+20 SP",
+          "notes": ""
+        },
+        {
+          "slot_key": "weapon_imbue",
+          "slot_label": "Weapon Oil",
+          "sort_order": 5,
+          "bis_name": "Wizard Oil",
+          "bis_detail": "+24 SP",
+          "cheap_name": "Lesser Wizard Oil",
+          "cheap_detail": "+16 SP",
+          "notes": ""
+        }
+      ],
+      "Druid-Guardian": [
+        {
+          "slot_key": "weapon_imbue",
+          "slot_label": "Weapon Stone",
+          "sort_order": 5,
+          "bis_name": "Dense Weightstone",
+          "bis_detail": "optional in bear",
+          "cheap_name": "Solid Weightstone",
+          "cheap_detail": "optional in bear",
+          "notes": ""
+        }
+      ]
+    }
   }
 }

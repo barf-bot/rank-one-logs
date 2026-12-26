@@ -434,6 +434,13 @@ class TestBuildSite(unittest.TestCase):
             # Phase 1C: Gear vs WoWSims diff + checklist on player page, Guild Upgrade Drops on boss page
             self.assertIn("Gear vs. WoWSims BiS / Pre-BiS", p_ill)
             self.assertIn("btn-copy-checklist", p_ill)
+            self.assertIn("Recommended Consumables (BiS &amp; Budget)", p_ill)
+            self.assertIn("consume-icons", bd)
+            self.assertIn("combat-consume-chip", bd)
+            self.assertIn("consume-icons", p_ill)
+            self.assertIn("Greater Arcane Elixir", p_barf)
+            self.assertIn("Arcane Elixir", p_barf)
+            self.assertIn("Elixir of Nature Power", p_barf)
             b_anara = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
             self.assertIn("Guild Upgrade Drops", b_anara)
 
@@ -447,10 +454,12 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Haunted", b_sonya)
             self.assertIn("Cavernous", b_sonya)
             self.assertIn("Flask of Natural", b_sonya)
+            self.assertIn("wow-icon-ability", b_sonya)
             b_umb = (out_dir / "bosses" / "3488-umbrinoth.html").read_text(encoding="utf-8")
             self.assertIn("boss-sim-profile", b_umb)
             self.assertIn("Demon · Winged", b_umb)
             self.assertIn("Potion of Demon Slaying", b_umb)
+            self.assertIn("inv_potion_27.jpg", b_umb)
             self.assertIn("Tank Ref:", b_umb)
             b_ony_path = out_dir / "bosses" / "251084-onyxia.html"
             if b_ony_path.exists():
