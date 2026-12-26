@@ -1475,6 +1475,53 @@ tr.boss-focus-row {
   color: var(--text-dim);
 }
 
+/* Inline expandable details inside Readiness Matrix cells & TL;DR prep bar */
+details.cell-detail-pop {
+  display: inline-block;
+  text-align: right;
+}
+details.cell-detail-pop > summary {
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline dotted var(--warn);
+  text-underline-offset: 2px;
+}
+details.cell-detail-pop > summary::-webkit-details-marker {
+  display: none;
+}
+.cell-detail-body {
+  margin-top: 4px;
+  padding: 5px 8px;
+  background: #101520;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.786rem;
+  color: var(--text-dim);
+  text-align: left;
+  max-width: 240px;
+  white-space: normal;
+}
+tr.death-cluster-row > td {
+  background: rgba(248, 113, 113, 0.05);
+}
+.tldr-prep-bar {
+  margin-top: 8px;
+  padding: 7px 12px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: var(--radius-sm);
+  font-size: 0.857rem;
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tldr-prep-bar.tone-ok {
+  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
 .audit-finding-list {
   display: flex;
   flex-direction: column;

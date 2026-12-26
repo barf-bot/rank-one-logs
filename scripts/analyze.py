@@ -151,8 +151,26 @@ def _boss_bottleneck(eout: dict[str, Any]) -> str:
     return boss_bottleneck_detail(eout)[0]
 
 
+def is_deep_dive_encounter(enc_out: dict[str, Any]) -> bool:
+    """True when an encounter warrants a full Deep Dive instead of folding into Farm summary."""
+    m = enc_out["bundle"]["manifest"]
+    if int(m.get("wipes") or 0) > 0 or int(m.get("kills") or 0) == 0:
+        return True
+    if int((enc_out.get("deaths") or {}).get("early_deaths_count") or 0) >= 2:
+        return True
+    for t in (enc_out.get("healing") or {}).get("tank_coverage") or []:
+        if t.get("flags"):
+            return True
+    for mech in (enc_out.get("mechanics") or {}).get("unified") or []:
+        if mech.get("flagged") and (
+            mech.get("ratio_is_inf") or float(mech.get("ratio") or 0.0) >= 4.0
+        ):
+            return True
+    return False
+
+
 def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Synthesize up to 8 objectively verified, structured highest-impact fixes."""
+    """Synthesize up to 5 raid-wide wipe causes and bottlenecks (individual prep belongs in Player Action Table)."""
     rows: list[dict[str, Any]] = []
     ordered_encs = sorted(
         enc_outs,
@@ -285,48 +303,7 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
                 "debuffs_detail": [],
             })
 
-    # Raid-wide prep items (consumes, enchants, debuffs)
-    bad_cons = [r for r in root_out["consumes"]["players"] if not r["best_has_flask_or_elix"]]
-    if bad_cons:
-        headline = f"{len(bad_cons)} player(s) missing flask/elixirs on best pull"
-        owners_list = [r["name"] for r in bad_cons[:4]]
-        fix_txt = "Reapply flask/elixirs before pull timer"
-        rows.append({
-            "impact": "PREP",
-            "finding_type": "missing_consumes",
-            "encounter_id": None,
-            "boss": "All",
-            "ability_name": "",
-            "headline": headline,
-            "subdetail": "",
-            "finding": headline,
-            "owners_list": owners_list,
-            "owners": ", ".join(owners_list),
-            "fix_lines": [fix_txt],
-            "fix": fix_txt,
-            "debuffs_detail": [],
-        })
-    no_ench = [r for r in root_out["gear"]["players"] if len(r["missing_standard"]) >= 3]
-    if no_ench:
-        headline = "Missing >=3/6 standard enchants"
-        owners_list = [r["name"] for r in no_ench[:4]]
-        owners_txt = ", ".join(f"{r['name']} ({6-len(r['missing_standard'])}/6)" for r in no_ench[:4])
-        fix_txt = "Apply cheap standard enchants (Chest/Wrist/Hands/Feet/Back/MH)"
-        rows.append({
-            "impact": "PREP",
-            "finding_type": "missing_enchants",
-            "encounter_id": None,
-            "boss": "All",
-            "ability_name": "",
-            "headline": headline,
-            "subdetail": "",
-            "finding": headline,
-            "owners_list": owners_list,
-            "owners": owners_txt,
-            "fix_lines": [fix_txt],
-            "fix": fix_txt,
-            "debuffs_detail": [],
-        })
+    # Raid-wide debuff coverage (individual consume/enchant gaps live in Readiness Matrix & Player Action Table)
     low_rd = [rd for rd in root_out["performance"]["raid_debuffs"] if rd["low"]]
     if low_rd:
         deb_detail = [{"name": rd["name"], "uptime_pct": round(rd["uptime_pct"])} for rd in low_rd[:3]]
@@ -350,7 +327,7 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
 
     order = {"KILL": 0, "HIGH": 1, "MED": 2, "PREP": 3}
     rows.sort(key=lambda r: order.get(r["impact"], 9))
-    return rows[:8]
+    return rows[:5]
 
 
 def _priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> list[dict[str, Any]]:

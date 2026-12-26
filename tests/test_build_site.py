@@ -244,7 +244,10 @@ class TestBuildSite(unittest.TestCase):
             parser = DetailsParser()
             parser.feed(rep_html)
             open_h2 = [d["id"] for d in parser.details if "report-section" in str(d["class"]) and d["open"]]
-            self.assertEqual(set(open_h2), {"top-priorities", "raid-boss-scorecard"})
+            self.assertEqual(set(open_h2), {"top-priorities", "raid-boss-scorecard", "raid-mvps"})
+            self.assertNotIn('id="gear-enchant-exceptions"', rep_html)
+            self.assertIn('id="master-raid-readiness-matrix"', rep_html)
+            self.assertIn("tldr-prep-bar", rep_html)
             open_h3 = [d for d in parser.details if "sub-section" in str(d["class"]) and d["open"]]
             self.assertEqual(open_h3, [])
             for s in parser.summaries:
@@ -349,7 +352,12 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("card-prog-line", idx)
             self.assertIn("raid-summary-strip", bd)
             self.assertNotIn("kpi-bench", bd)
+            self.assertNotIn('id="gear-enchant-exceptions"', bd)
             self.assertIn("mobile-cards", bd)
+            # Check death clustering on Hyjal (LaRBjCkPzcYJXM43) and condensed cooldowns
+            hy = (out_dir / "reports" / "2026-12-20-hyjal-summit-LaRBjCkPzcYJXM43.html").read_text(encoding="utf-8")
+            self.assertIn("death-cluster-row", hy)
+            self.assertIn("routine cooldown(s) fully used", hy)
 
             # Multi-spec player summary strip: compact 3x2, per-spec parse icons, per-zone avoidable, icon-labeled consumes
             p_barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")

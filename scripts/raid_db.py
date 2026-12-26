@@ -2174,14 +2174,12 @@ def _ingest_report_conn(
         ],
     )
 
-    # Determine which encounters get a Deep Dive section (matching analyze.py exact rule)
+    # Auto-fold clean 1-shot kills (0 wipes, no tank/mechanic alert) into Farm Bosses Summary
     deep_dive_indices = {
         idx
         for idx, eo in enumerate(enc_outs)
-        if eo["bundle"]["manifest"].get("wipes", 0) > 0 or eo["deaths"]["early_deaths_count"] >= 2
+        if analyze.is_deep_dive_encounter(eo)
     }
-    if not deep_dive_indices and enc_outs:
-        deep_dive_indices = {0}
 
     # Per-encounter tables
     enc_meta_map = {
