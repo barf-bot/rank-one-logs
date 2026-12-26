@@ -144,6 +144,57 @@ code {
 .wow-icon-boss {
   border-radius: 4px;
 }
+.wow-icon-flask {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(212, 168, 83, 0.25);
+}
+
+.consume-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.consume-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 112px;
+}
+.consume-icons .wow-icon {
+  vertical-align: 0;
+}
+.combat-consume-list {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 118px;
+}
+.combat-consume-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 4px 1px 2px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 0.786rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.combat-consume-chip .wow-icon {
+  vertical-align: 0;
+}
+.consume-rec-detail {
+  color: var(--text-muted);
+  font-size: 0.857em;
+}
 
 .icon-inline {
   display: inline-flex;

@@ -95,6 +95,20 @@ CREATE TABLE icons (
     PRIMARY KEY (kind, key_lower)
 );
 
+CREATE TABLE consume_recommendations (
+    subrole TEXT NOT NULL,
+    spec TEXT NOT NULL DEFAULT '',
+    slot_key TEXT NOT NULL,
+    slot_label TEXT NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    bis_name TEXT NOT NULL,
+    bis_detail TEXT DEFAULT '',
+    cheap_name TEXT NOT NULL,
+    cheap_detail TEXT DEFAULT '',
+    notes TEXT DEFAULT '',
+    PRIMARY KEY (subrole, spec, slot_key)
+);
+
 CREATE TABLE encounter_rules (
     encounter_id INTEGER PRIMARY KEY,
     name TEXT,
@@ -922,6 +936,7 @@ def _walk_collect_ability_icons(obj: Any, out: dict[str, tuple[str, str]]) -> No
             and name
             and ic
             and ".jpg" in ic
+            and ic.strip().lower() != "temp.jpg"
             and not ic.startswith("custom-icon-")
         ):
             clean_name = name.strip()
@@ -986,6 +1001,113 @@ def _ingest_fallback_icons(cur: sqlite3.Cursor) -> None:
         "INSERT OR IGNORE INTO icons (kind, key_lower, display_name, icon_value) VALUES (?, ?, ?, ?)",
         [("ability", k, k, v) for k, v in FALLBACK_ABILITY_ICONS.items()],
     )
+
+
+def _ingest_consume_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
+    """Ingest verified consumable icons and BiS/budget recommendations from reference/consumes.json."""
+    cur.execute(
+        """CREATE TABLE IF NOT EXISTS consume_recommendations (
+            subrole TEXT NOT NULL,
+            spec TEXT NOT NULL DEFAULT '',
+            slot_key TEXT NOT NULL,
+            slot_label TEXT NOT NULL,
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            bis_name TEXT NOT NULL,
+            bis_detail TEXT DEFAULT '',
+            cheap_name TEXT NOT NULL,
+            cheap_detail TEXT DEFAULT '',
+            notes TEXT DEFAULT '',
+            PRIMARY KEY (subrole, spec, slot_key)
+        )"""
+    )
+    cons_path = os.path.join(ref_dir, "consumes.json")
+    cfg = common.load_json(cons_path, {}) or {}
+    if not isinstance(cfg, dict):
+        return
+
+    icon_map = cfg.get("icons") or {}
+    if isinstance(icon_map, dict) and icon_map:
+        icon_rows = [
+            ("ability", str(name).strip().lower(), str(name).strip(), str(icon).strip())
+            for name, icon in icon_map.items()
+            if name and icon and str(icon).strip().lower() != "temp.jpg"
+        ]
+        if icon_rows:
+            cur.executemany(
+                "INSERT OR IGNORE INTO icons (kind, key_lower, display_name, icon_value) VALUES (?, ?, ?, ?)",
+                icon_rows,
+            )
+
+    recs = cfg.get("recommendations") or {}
+    if not isinstance(recs, dict):
+        return
+    cur.execute("DELETE FROM consume_recommendations")
+    rec_rows: list[tuple[Any, ...]] = []
+    for subrole, entries in (recs.get("subroles") or {}).items():
+        for e in entries or []:
+            if not isinstance(e, dict) or not e.get("slot_key"):
+                continue
+            rec_rows.append((
+                str(subrole).strip(),
+                "",
+                str(e["slot_key"]).strip(),
+                str(e.get("slot_label") or e["slot_key"]).strip(),
+                int(e.get("sort_order") or 0),
+                str(e.get("bis_name") or "").strip(),
+                str(e.get("bis_detail") or "").strip(),
+                str(e.get("cheap_name") or "").strip(),
+                str(e.get("cheap_detail") or "").strip(),
+                str(e.get("notes") or "").strip(),
+            ))
+    for spec_name, entries in (recs.get("spec_overrides") or {}).items():
+        subrole = common.classify_subrole("", str(spec_name), str(spec_name).split("-", 1)[0])
+        for e in entries or []:
+            if not isinstance(e, dict) or not e.get("slot_key"):
+                continue
+            rec_rows.append((
+                subrole,
+                str(spec_name).strip(),
+                str(e["slot_key"]).strip(),
+                str(e.get("slot_label") or e["slot_key"]).strip(),
+                int(e.get("sort_order") or 0),
+                str(e.get("bis_name") or "").strip(),
+                str(e.get("bis_detail") or "").strip(),
+                str(e.get("cheap_name") or "").strip(),
+                str(e.get("cheap_detail") or "").strip(),
+                str(e.get("notes") or "").strip(),
+            ))
+    if rec_rows:
+        cur.executemany(
+            """INSERT OR REPLACE INTO consume_recommendations (
+                subrole, spec, slot_key, slot_label, sort_order,
+                bis_name, bis_detail, cheap_name, cheap_detail, notes
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            rec_rows,
+        )
+
+
+def get_consume_recommendations(
+    conn: sqlite3.Connection,
+    subrole: str,
+    spec: str = "",
+) -> list[dict[str, Any]]:
+    """Return merged BiS + budget consumable recommendations from SQLite."""
+    if not _has_table(conn, "consume_recommendations"):
+        return []
+    merged: dict[str, dict[str, Any]] = {}
+    if subrole:
+        for r in conn.execute(
+            "SELECT * FROM consume_recommendations WHERE subrole = ? AND spec = '' ORDER BY sort_order, slot_key",
+            (subrole,),
+        ).fetchall():
+            merged[r["slot_key"]] = dict(r)
+    if spec:
+        for r in conn.execute(
+            "SELECT * FROM consume_recommendations WHERE spec = ? ORDER BY sort_order, slot_key",
+            (spec,),
+        ).fetchall():
+            merged[r["slot_key"]] = dict(r)
+    return sorted(merged.values(), key=lambda x: (int(x.get("sort_order") or 0), str(x.get("slot_key") or "")))
 
 
 def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
@@ -2871,6 +2993,7 @@ def build_db(
                             _ingest_wowsims_reference(conn.cursor(), ref_dir)
                             _ingest_roster(conn.cursor(), ref_dir)
                             _ingest_fallback_icons(conn.cursor())
+                            _ingest_consume_reference(conn.cursor(), ref_dir)
                             _ingest_report_conn(conn, report_code, data_dir, ref_dir)
                             _build_player_gear_diff(conn, ref_dir)
                         acnt, ncnt = editorial.ingest_all_editorial_conn(conn, editorial_dir=ed_dir)
@@ -2908,6 +3031,7 @@ def build_db(
             _ingest_wowsims_reference(conn.cursor(), ref_dir)
             _ingest_roster(conn.cursor(), ref_dir)
             _ingest_fallback_icons(conn.cursor())
+            _ingest_consume_reference(conn.cursor(), ref_dir)
             for c in codes:
                 _ingest_report_conn(conn, c, data_dir, ref_dir)
             _build_player_gear_diff(conn, ref_dir)
@@ -3566,15 +3690,44 @@ def query_gear(
                 (r["equipped_enchant"] or "MISSING") + (f" [rec: {r['recommended_enchant']}]" if (not r["enchant_ok"] and r["recommended_enchant"]) else ""),
             ] for r in drows],
         )
-        # Missing consumables reminder from latest player_readiness + sim_consumables
+        # Missing consumables reminder from latest player_readiness + consume_recommendations
         notes: list[str] = []
         rrow = conn.execute(
-            "SELECT elixir_uptime_pct, food_uptime_pct, weapon_enchant_pct, missing_consumes FROM player_readiness WHERE player_name = ? ORDER BY raid_date DESC LIMIT 1",
+            "SELECT subrole, spec, elixir_uptime_pct, food_uptime_pct, weapon_enchant_pct, missing_consumes FROM player_readiness WHERE player_name = ? ORDER BY raid_date DESC LIMIT 1",
             (chosen_p,),
         ).fetchone()
-        if rrow and rrow["missing_consumes"]:
-            notes.append(f"**Missing Consumables (latest raid):** {rrow['missing_consumes']}")
-        return _clamp(hdr + body + ("\n\n" + "\n".join(notes) if notes else ""))
+        miss_raw = str(rrow["missing_consumes"] or "") if rrow else ""
+        if miss_raw:
+            notes.append(f"**Missing Consumables (latest raid):** {miss_raw}")
+        p_spec = str((rrow["spec"] if rrow else None) or drows[0]["spec"] or "")
+        p_sub = str((rrow["subrole"] if rrow else None) or "")
+        if not p_sub and p_spec:
+            p_sub = common.classify_subrole("", p_spec, p_spec.split("-", 1)[0])
+        crecs = get_consume_recommendations(conn, p_sub, p_spec)
+        if crecs:
+            miss_low = miss_raw.lower()
+            def _slot_flag(sk: str) -> str:
+                if sk in ("flask", "elixir_primary", "elixir_secondary") and ("flask" in miss_low or "elixir" in miss_low):
+                    return " [MISSING]"
+                if sk == "food" and "food" in miss_low:
+                    return " [MISSING]"
+                if sk == "weapon_imbue" and ("weapon" in miss_low or "oil" in miss_low or "stone" in miss_low):
+                    return " [MISSING]"
+                if sk == "combat_potion" and ("combat" in miss_low or "pot" in miss_low or "rune" in miss_low or "hs" in miss_low):
+                    return " [MISSING]"
+                return ""
+            notes.append(
+                f"### Recommended Consumables (BiS vs. Budget) — {p_spec or p_sub}\n\n"
+                + _md_table(
+                    ["Slot", "BiS / Progression", "Cheap / Budget Version"],
+                    [[
+                        f"{rc['slot_label']}{_slot_flag(rc['slot_key'])}",
+                        f"{rc['bis_name']} ({rc['bis_detail']})" if rc["bis_detail"] else rc["bis_name"],
+                        f"{rc['cheap_name']} ({rc['cheap_detail']})" if rc["cheap_detail"] else rc["cheap_name"],
+                    ] for rc in crecs],
+                )
+            )
+        return _clamp(hdr + body + ("\n\n" + "\n\n".join(notes) if notes else ""))
 
     if target_names:
         ph = ",".join("?" for _ in target_names)
@@ -3756,6 +3909,32 @@ def query_sim(
         return "No `sim_*` reference tables found in this DB. Run `python3 scripts/import_wowsims.py && python3 scripts/raid_db.py build`."
     lim = max(1, min(int(limit or 25), MAX_SQL_LIMIT))
 
+    if spec and consumable:
+        q_spec = str(spec).strip()
+        srow = conn.execute(
+            "SELECT DISTINCT wcl_spec FROM sim_presets WHERE LOWER(wcl_spec) = LOWER(?) LIMIT 1", (q_spec,)
+        ).fetchone()
+        if not srow:
+            srow = conn.execute(
+                "SELECT DISTINCT wcl_spec FROM sim_presets WHERE LOWER(wcl_spec) LIKE LOWER(?) ORDER BY wcl_spec LIMIT 1",
+                (f"%{q_spec}%",),
+            ).fetchone()
+        wspec = srow[0] if srow else q_spec
+        subrole = common.classify_subrole("", wspec, wspec.split("-", 1)[0])
+        crecs = get_consume_recommendations(conn, subrole, wspec)
+        if crecs:
+            return _clamp(
+                f"### Recommended Consumables (BiS vs. Budget): {wspec}\n\n"
+                + _md_table(
+                    ["Slot", "BiS / Progression", "Cheap / Budget Version"],
+                    [[
+                        rc["slot_label"],
+                        f"{rc['bis_name']} ({rc['bis_detail']})" if rc["bis_detail"] else rc["bis_name"],
+                        f"{rc['cheap_name']} ({rc['cheap_detail']})" if rc["cheap_detail"] else rc["cheap_name"],
+                    ] for rc in crecs],
+                )
+            )
+
     if spec:
         q = str(spec).strip()
         row = conn.execute(
@@ -3827,6 +4006,49 @@ def query_sim(
 
     if consumable:
         q = str(consumable).strip()
+        ql = q.lower()
+        subrole_aliases = {"caster_dps", "healer", "melee_dps", "ranged_physical", "tank"}
+        rec_block = ""
+        if _has_table(conn, "consume_recommendations"):
+            if ql in subrole_aliases:
+                crecs = get_consume_recommendations(conn, ql, "")
+                if crecs:
+                    rec_block = f"### Recommended Consumables (BiS vs. Budget): {ql}\n\n" + _md_table(
+                        ["Slot", "BiS / Progression", "Cheap / Budget Version"],
+                        [[
+                            rc["slot_label"],
+                            f"{rc['bis_name']} ({rc['bis_detail']})" if rc["bis_detail"] else rc["bis_name"],
+                            f"{rc['cheap_name']} ({rc['cheap_detail']})" if rc["cheap_detail"] else rc["cheap_name"],
+                        ] for rc in crecs],
+                    )
+            elif "-" in q:
+                subrole = common.classify_subrole("", q, q.split("-", 1)[0])
+                crecs = get_consume_recommendations(conn, subrole, q)
+                if crecs:
+                    rec_block = f"### Recommended Consumables (BiS vs. Budget): {q}\n\n" + _md_table(
+                        ["Slot", "BiS / Progression", "Cheap / Budget Version"],
+                        [[
+                            rc["slot_label"],
+                            f"{rc['bis_name']} ({rc['bis_detail']})" if rc["bis_detail"] else rc["bis_name"],
+                            f"{rc['cheap_name']} ({rc['cheap_detail']})" if rc["cheap_detail"] else rc["cheap_name"],
+                        ] for rc in crecs],
+                    )
+            elif ql in ("budget", "cheap", "recommended"):
+                all_r = conn.execute(
+                    "SELECT subrole, spec, slot_label, bis_name, bis_detail, cheap_name, cheap_detail FROM consume_recommendations WHERE spec = '' ORDER BY subrole, sort_order"
+                ).fetchall()
+                if all_r:
+                    rec_block = "### Recommended Consumables (BiS vs. Budget by Subrole)\n\n" + _md_table(
+                        ["Subrole", "Slot", "BiS / Progression", "Cheap / Budget Version"],
+                        [[
+                            r["subrole"],
+                            r["slot_label"],
+                            f"{r['bis_name']} ({r['bis_detail']})" if r["bis_detail"] else r["bis_name"],
+                            f"{r['cheap_name']} ({r['cheap_detail']})" if r["cheap_detail"] else r["cheap_name"],
+                        ] for r in all_r[:lim]],
+                    )
+        if rec_block:
+            return _clamp(rec_block)
         rows = conn.execute(
             """SELECT * FROM sim_consumables
                WHERE LOWER(category) = LOWER(?) OR LOWER(name) LIKE LOWER(?)

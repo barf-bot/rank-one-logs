@@ -38,7 +38,7 @@ def _classification_pill(classification: str | None) -> str:
     return bs.render_badge(lbl, css)
 
 
-def _render_boss_sim_profile_html(profile: dict[str, Any]) -> str:
+def _render_boss_sim_profile_html(profile: dict[str, Any], icons: bs.IconCatalog | None = None) -> str:
     if not profile:
         return ""
     rows: list[str] = []
@@ -95,12 +95,16 @@ def _render_boss_sim_profile_html(profile: dict[str, Any]) -> str:
     zc = profile.get("zone_consumables") or []
     mc = profile.get("mob_consumables") or []
     if zc or mc:
+        def _con_chip(c: dict[str, Any], tip: str) -> str:
+            nm = c["name"]
+            ic = icons.ability_icon_html(nm, 15, title=nm) if icons else ""
+            if ic:
+                return f'<span class="meta-chip icon-inline" title="{bs.esc(tip)}">{ic}<span>{bs.esc(nm)}</span></span>'
+            return f'<span class="meta-chip" title="{bs.esc(tip)}">{bs.esc(nm)}</span>'
         con_chips = [
-            f'<span class="meta-chip" title="Zone-scoped consumable">{bs.esc(c["name"])}</span>'
-            for c in zc
+            _con_chip(c, "Zone-scoped consumable") for c in zc
         ] + [
-            f'<span class="meta-chip" title="Mob-type slaying consumable">{bs.esc(c["name"])}</span>'
-            for c in mc
+            _con_chip(c, "Mob-type slaying consumable") for c in mc
         ]
         rows.append(
             '<div class="boss-sim-row">'
@@ -589,7 +593,7 @@ def render_boss_progression_page(
     import raid_db as rdb
 
     sim_profile = rdb.get_boss_sim_profile(conn, boss_name, zone)
-    sim_html = _render_boss_sim_profile_html(sim_profile)
+    sim_html = _render_boss_sim_profile_html(sim_profile, icons=icons)
     rule_has_body = bool(rule and (rule["summary"] or rule["tank_swap_ability"] or _loads(rule["analysis_notes_json"], [])))
     if rule_has_body or sim_html:
         card_parts: list[str] = []

@@ -703,6 +703,46 @@ class TestV4NewFeatures(unittest.TestCase):
         self.assertLessEqual(len(prios), 5)
         self.assertFalse(any(p["finding_type"] in ("missing_consumes", "missing_enchants") for p in prios))
 
+    def test_consume_recommendations_and_temp_enchant_names(self):
+        with open(os.path.join(ROOT, "reference", "consumes.json"), encoding="utf-8") as fh:
+            ref_cons = json.load(fh)
+        txt, icon = consumes_mod.format_consume_recommendation(
+            "NO flask/elixirs all raid", "caster_dps", "Mage-Arcane", ref_cons
+        )
+        self.assertIn("Greater Arcane Elixir", txt)
+        self.assertIn("Arcane Elixir", txt)
+        self.assertIn("budget:", txt)
+        self.assertEqual(icon, "Greater Arcane Elixir")
+
+        # Spec override for Balance Druid secondary elixir
+        recs = consumes_mod.resolve_consume_recommendations(ref_cons, "caster_dps", "Druid-Balance")
+        sec = next(r for r in recs if r["slot_key"] == "elixir_secondary")
+        self.assertEqual(sec["bis_name"], "Elixir of Nature Power")
+        self.assertEqual(sec["cheap_name"], "Arcane Elixir")
+
+        # Temp enchant ID 2626 resolves to Lesser Wizard Oil (not Temp#2626)
+        bundle = {
+            "ref_consumes": ref_cons,
+            "total_boss_ms": 60000,
+            "boss_fights": [{"id": 1, "startTime": 0, "endTime": 60000}],
+            "boss_fights_by_id": {1: {"id": 1, "startTime": 0, "endTime": 60000}},
+            "manifest": {"best_pull": {"fight": 1}},
+            "tables": {"player_buffs": {}, "healing": []},
+            "best_pull": {"player_buffs": {}},
+            "events": {
+                "combatant_info": [{
+                    "sourceID": 1, "fight": 1,
+                    "gear": [{"slot": 15, "temporaryEnchant": 2626}],
+                    "auras": [],
+                }],
+                "consumable_casts": [],
+            },
+            "abilities_by_id": {},
+            "players": [{"id": 1, "name": "Caster", "role": "dps", "subrole": "caster_dps", "spec": "Mage-Arcane"}],
+        }
+        res = consumes_mod.analyze(bundle)
+        self.assertEqual(res["players"][0]["weapon_enchants"], ["Lesser Wizard Oil"])
+
 
 if __name__ == "__main__":
     unittest.main()

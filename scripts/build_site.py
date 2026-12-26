@@ -53,6 +53,16 @@ ROLE_ICON_FILES = {
     "healer": "role-healer.png",
     "dps": "role-dps.png",
 }
+COMBAT_CONSUME_LABELS = {
+    "mana_potion": "Mana Potion",
+    "healing_potion": "Healing Potion",
+    "healthstone": "Healthstone",
+    "rune": "Dark / Demonic Rune",
+    "dps_potion": "DPS / Frenzy Potion",
+    "slaying_potion": "Slaying Potion",
+    "protection_potion": "Protection Potion",
+    "explosive": "Sapper / Explosive",
+}
 
 BRAND_LOGO_FILE = "rank-one-logo.png"
 BRAND_ASSET_FILES = (
@@ -468,12 +478,20 @@ class IconCatalog:
                 cat.ability_icons[key] = str(val)
         return cat
 
-    def _img(self, url: str, size: int, extra_cls: str = "", eager: bool = False) -> str:
+    def _img(
+        self,
+        url: str,
+        size: int,
+        extra_cls: str = "",
+        eager: bool = False,
+        title: str | None = None,
+    ) -> str:
         c = f"wow-icon {extra_cls}".strip()
         load = "eager" if eager else "lazy"
+        t_attr = f' title="{esc(title)}"' if title else ""
         return (
             f'<img class="{c}" src="{esc(url)}" width="{size}" height="{size}" '
-            f'alt="" loading="{load}" decoding="async">'
+            f'alt=""{t_attr} loading="{load}" decoding="async">'
         )
 
     def zone_icon_html(self, zone_name: str, size: int = 22, zone_id: int | None = None, eager: bool = False) -> str:
@@ -515,11 +533,84 @@ class IconCatalog:
                 return self.ability_icons[prefix]
         return None
 
-    def ability_icon_html(self, name: str, size: int = 15, eager: bool = False) -> str:
+    def ability_icon_html(
+        self,
+        name: str,
+        size: int = 15,
+        eager: bool = False,
+        title: str | None = None,
+        extra_cls: str = "",
+    ) -> str:
         icon = self.lookup_ability_icon(name)
         if not icon:
             return ""
+        cls = f"wow-icon-ability {extra_cls}".strip()
+        return self._img(f"{WCL_ICON_BASE}/abilities/{icon}", size, cls, eager=eager, title=title)
+
+    def consumable_icon_html(self, kind: str, size: int = 15, eager: bool = False) -> str:
+        fallbacks = {
+            "flask": ("Flask of Supreme Power", "inv_potion_41.jpg"),
+            "food": ("Smoked Desert Dumplings", "inv_misc_food_64.jpg"),
+            "oil": ("Wizard Oil", "inv_potion_104.jpg"),
+        }
+        name, icon_file = fallbacks.get(kind, ("", "inv_potion_41.jpg"))
+        icon = self.lookup_ability_icon(name) or icon_file
         return self._img(f"{WCL_ICON_BASE}/abilities/{icon}", size, "wow-icon-ability", eager=eager)
+
+
+def render_consume_icon_strip(
+    items: list[str],
+    icons: IconCatalog,
+    *,
+    flask_items: set[str] | None = None,
+    size: int = 15,
+) -> str:
+    """Render a compact strip with 1 icon per consume and hover tooltips."""
+    if not items:
+        return ""
+    fl_low = {s.strip().lower() for s in (flask_items or set()) if s}
+    parts: list[str] = []
+    for raw in items:
+        nm = (raw or "").strip()
+        if not nm:
+            continue
+        extra = "wow-icon-flask" if nm.lower() in fl_low else ""
+        ic = icons.ability_icon_html(nm, size, title=nm, extra_cls=extra)
+        if ic:
+            parts.append(ic)
+    if not parts:
+        return ""
+    return f'<div class="consume-icons">{"".join(parts)}</div>'
+
+
+def render_combat_consumes_cell(
+    total: int,
+    combat_str: str,
+    icons: IconCatalog,
+) -> str:
+    """Render compact combat consumable chips ([icon] count) with tooltips."""
+    tot = int(total or 0)
+    if tot <= 0:
+        return '<span class="cell-warn">0</span>'
+    chips: list[str] = []
+    for tok in (combat_str or "").split(","):
+        tok = tok.strip()
+        if not tok:
+            continue
+        m = re.match(r"^([a-z_]+)\s*x\s*(\d+)$", tok, re.IGNORECASE)
+        if not m:
+            continue
+        key, cnt_s = m.group(1).lower(), m.group(2)
+        lbl = COMBAT_CONSUME_LABELS.get(key, key.replace("_", " ").title())
+        ic = icons.ability_icon_html(key, 14, title=f"{lbl} ×{cnt_s}")
+        if ic:
+            chips.append(
+                f'<span class="combat-consume-chip" title="{esc(lbl)} ×{esc(cnt_s)}">'
+                f"{ic}<span>{esc(cnt_s)}</span></span>"
+            )
+    if not chips:
+        return str(tot)
+    return f'<div class="combat-consume-list">{"".join(chips)}</div>'
 
     def consumable_icon_html(self, kind: str, size: int = 15, eager: bool = False) -> str:
         fallbacks = {
@@ -1090,7 +1181,18 @@ def _render_death_table(
             if d["healer_mana_summary"]:
                 ctx_lines.append((esc(f"mana: {d['healer_mana_summary']}"), "cell-sub"))
             if d["survival_consume"]:
-                ctx_lines.append((esc(f"used {d['survival_consume']}"), "cell-sub"))
+                surv_parts = []
+                for raw_sc in str(d["survival_consume"]).split(","):
+                    sc = raw_sc.strip()
+                    if not sc:
+                        continue
+                    sc_ic = icons.ability_icon_html(sc, 14, title=sc)
+                    surv_parts.append(
+                        f'<span class="icon-inline nowrap">{sc_ic}<span>{esc(sc)}</span></span>'
+                        if sc_ic
+                        else esc(sc)
+                    )
+                ctx_lines.append((f"used {', '.join(surv_parts)}" if surv_parts else esc(f"used {d['survival_consume']}"), "cell-sub"))
             elif (d["danger_s"] or 0) >= 3.0:
                 ctx_lines.append(('<span class="flag-warn">no HS/pot</span>', "cell-sub"))
             ctx_html = stack_html(ctx_lines) if ctx_lines else '<span class="muted">-</span>'
@@ -1907,31 +2009,40 @@ def _render_readiness_section(
         elix_bad = not bool(r["best_has_flask_or_elix"])
         if elix_bad:
             has_miss_best = True
-        elix_html = render_pct_bar(
+        elix_bar = render_pct_bar(
             elix,
             warn_below=80.0,
             bad_below=50.0,
             miss_best=elix_bad,
             title="Missing flask/elixir on best pull" if elix_bad else "",
         )
+        fl_list = [x.strip() for x in (r["flasks"] or "").split(",") if x.strip()]
+        ex_list = [x.strip() for x in (r["elixirs"] or "").split(",") if x.strip()]
+        elix_strip = render_consume_icon_strip(fl_list + ex_list, icons, flask_items=set(fl_list), size=15)
+        elix_html = f'<div class="consume-cell">{elix_bar}{elix_strip}</div>' if elix_strip else elix_bar
 
         food = r["food_uptime_pct"]
         food_bad = not bool(r["best_has_food"])
         if food_bad:
             has_miss_best = True
-        food_html = render_pct_bar(
+        food_bar = render_pct_bar(
             food,
             warn_below=75.0,
             bad_below=50.0,
             miss_best=food_bad,
             title="Missing food buff on best pull" if food_bad else "",
         )
+        food_strip = render_consume_icon_strip(["Well Fed"], icons, size=14) if (food or 0) > 0 else ""
+        food_html = f'<div class="consume-cell">{food_bar}{food_strip}</div>' if food_strip else food_bar
 
         oil = r["weapon_enchant_pct"]
-        oil_html = render_pct_bar(oil, warn_below=70.0, bad_below=30.0)
+        oil_bar = render_pct_bar(oil, warn_below=70.0, bad_below=30.0)
+        we_list = [x.strip() for x in (r["weapon_enchants"] or "").split(",") if x.strip()]
+        oil_strip = render_consume_icon_strip(we_list, icons, size=15)
+        oil_html = f'<div class="consume-cell">{oil_bar}{oil_strip}</div>' if oil_strip else oil_bar
 
         pots = int(r["combat_consumes_total"] or 0)
-        pots_cls = "cell-warn" if pots == 0 else ""
+        pots_html = render_combat_consumes_cell(pots, r["combat_consumes"] or "", icons)
 
         act_s = f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-"
         if r["alive_pct"] is not None:
@@ -1945,7 +2056,7 @@ def _render_readiness_section(
             td(elix_html, "right", sort_val=elix or 0),
             td(food_html, "right", sort_val=food or 0),
             td(oil_html, "right", sort_val=oil or 0),
-            td(str(pots), "right", pots_cls, sort_val=pots),
+            td(pots_html, "right", sort_val=pots),
             td(act_s, "right", sort_val=r["active_pct"] or 0),
             td(str(r["early_deaths"] or 0), "right", "cell-warn" if (r["early_deaths"] or 0) >= 3 else "", sort_val=r["early_deaths"] or 0),
         ]

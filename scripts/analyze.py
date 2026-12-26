@@ -449,15 +449,21 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
                 fixes.append("Use defensive/Healthstone earlier")
         gr = gear_map.get(nm) or {}
         if len(gr.get("missing_standard") or []) >= 2:
-            gaps.append({"kind": "enchants", "text": f"{6-len(gr['missing_standard'])}/6 std enchants", "ability_name": ""})
+            gaps.append({"kind": "enchants", "text": f"{6-len(gr['missing_standard'])}/6 std enchants", "ability_name": "Enchanting"})
             if not fixes:
                 fixes.append("Enchant " + ", ".join(gr["missing_standard"][:3]))
         cr = cons_map.get(nm) or {}
         if cr.get("missing"):
             miss_s = cr["missing"][0]
-            gaps.append({"kind": "consumes", "text": miss_s, "ability_name": ""})
+            rec_txt, rec_icon = consumes.format_consume_recommendation(
+                miss_s,
+                cr.get("subrole") or "",
+                p.get("spec") or "",
+                root_out["bundle"].get("ref_consumes") or {},
+            )
+            gaps.append({"kind": "consumes", "text": miss_s, "ability_name": rec_icon})
             if not fixes:
-                fixes.append(f"Fix consumes ({miss_s})")
+                fixes.append(rec_txt)
         pr = perf_map.get(nm) or {}
         if not gaps and pr.get("flags"):
             gaps.append({"kind": "perf", "text": pr["flags"][0], "ability_name": ""})

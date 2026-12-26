@@ -86,6 +86,62 @@ def _lookup_conditional(
     return None
 
 
+def resolve_consume_recommendations(
+    ref_consumes: dict[str, Any] | None,
+    subrole: str,
+    spec: str = "",
+) -> list[dict[str, Any]]:
+    """Merge subrole baseline consumable recommendations with spec overrides."""
+    recs = (ref_consumes or {}).get("recommendations") or {}
+    subroles = recs.get("subroles") or {}
+    overrides = recs.get("spec_overrides") or {}
+    merged: dict[str, dict[str, Any]] = {}
+    for entry in subroles.get(subrole) or []:
+        if isinstance(entry, dict) and entry.get("slot_key"):
+            merged[str(entry["slot_key"])] = dict(entry)
+    for entry in overrides.get(spec) or []:
+        if isinstance(entry, dict) and entry.get("slot_key"):
+            merged[str(entry["slot_key"])] = dict(entry)
+    return sorted(merged.values(), key=lambda x: (int(x.get("sort_order") or 0), str(x.get("slot_key") or "")))
+
+
+def _missing_to_slot_key(missing_str: str) -> tuple[str | None, str]:
+    low = (missing_str or "").lower()
+    if "flask" in low or "elixir" in low:
+        return "elixir_primary", "Bring"
+    if "food" in low:
+        return "food", "Bring"
+    if "weapon" in low or "oil" in low or "stone" in low:
+        return "weapon_imbue", "Apply"
+    if "combat" in low or "pot" in low or "rune" in low or "hs" in low:
+        return "combat_potion", "Use"
+    return None, "Bring"
+
+
+def format_consume_recommendation(
+    missing_str: str,
+    subrole: str,
+    spec: str,
+    ref_consumes: dict[str, Any] | None,
+) -> tuple[str, str]:
+    """Return (fix_text, icon_ability_name) naming both BiS and budget versions."""
+    slot_key, verb = _missing_to_slot_key(missing_str)
+    if slot_key:
+        rows = resolve_consume_recommendations(ref_consumes, subrole, spec)
+        match = next((r for r in rows if r.get("slot_key") == slot_key), None)
+        if match:
+            bis_nm = str(match.get("bis_name") or "").strip()
+            bis_dt = str(match.get("bis_detail") or "").strip()
+            chp_nm = str(match.get("cheap_name") or "").strip()
+            chp_dt = str(match.get("cheap_detail") or "").strip()
+            bis_s = f"{bis_nm} ({bis_dt})" if bis_dt else bis_nm
+            chp_s = f"{chp_nm} ({chp_dt})" if chp_dt else chp_nm
+            if chp_s and chp_nm != bis_nm:
+                return f"{verb} {bis_s} — budget: {chp_s}", bis_nm
+            return f"{verb} {bis_s}", bis_nm
+    return f"Fix consumes ({missing_str})", "Flask of Supreme Power"
+
+
 def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     ref = bundle.get("ref_consumes") or {}
     cats = ref.get("categories") or {}
@@ -113,8 +169,11 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     active_mob_type = sim_enc.get("mob_type") or None
     active_mob_type_name = sim_enc.get("mob_type_name") or ""
 
-    # Build numeric temporaryEnchant ID -> readable name map from players' gear
+    # Build numeric temporaryEnchant ID -> readable name map from reference + players' gear
     temp_id_names: dict[int, str] = {}
+    for k, v in (ref.get("temp_enchant_names") or {}).items():
+        if str(k).isdigit() and v:
+            temp_id_names[int(k)] = str(v)
     for p in bundle["players"]:
         for g in p.get("gear") or []:
             tid = g.get("temporaryEnchant")

@@ -979,6 +979,57 @@ def render_player_career_page(
         )
 
     # 3. Readiness, Enchants & Consumables History
+    consume_recs: list[dict[str, Any]] = []
+    if _has_table(conn, "consume_recommendations"):
+        p_sub = str(readiness_rows[0]["subrole"] or "") if readiness_rows else ""
+        p_spec = str((readiness_rows[0]["spec"] if readiness_rows else None) or (specs_seen[0] if specs_seen else "") or "")
+        if not p_sub and primary_role:
+            if primary_role == "tank":
+                p_sub = "tank"
+            elif primary_role == "healer":
+                p_sub = "healer"
+            elif "Hunter" in p_spec:
+                p_sub = "ranged_physical"
+            elif any(x in p_spec for x in ("Mage-", "Warlock-", "Priest-Shadow", "Druid-Balance", "Shaman-Elemental")):
+                p_sub = "caster_dps"
+            else:
+                p_sub = "melee_dps"
+        merged_recs: dict[str, dict[str, Any]] = {}
+        if p_sub:
+            for cr in conn.execute(
+                "SELECT * FROM consume_recommendations WHERE subrole = ? AND spec = '' ORDER BY sort_order, slot_key",
+                (p_sub,),
+            ).fetchall():
+                merged_recs[cr["slot_key"]] = dict(cr)
+        if p_spec:
+            for cr in conn.execute(
+                "SELECT * FROM consume_recommendations WHERE spec = ? ORDER BY sort_order, slot_key",
+                (p_spec,),
+            ).fetchall():
+                merged_recs[cr["slot_key"]] = dict(cr)
+        consume_recs = sorted(merged_recs.values(), key=lambda x: (int(x.get("sort_order") or 0), str(x.get("slot_key") or "")))
+
+    def _slot_missing_last_raid(slot_key: str, miss_text: str) -> bool:
+        ml = (miss_text or "").lower()
+        if not ml:
+            return False
+        if slot_key in ("flask", "elixir_primary", "elixir_secondary"):
+            return "flask" in ml or "elixir" in ml
+        if slot_key == "food":
+            return "food" in ml
+        if slot_key == "weapon_imbue":
+            return "weapon" in ml or "oil" in ml or "stone" in ml
+        if slot_key == "combat_potion":
+            return "combat" in ml or "pot" in ml or "rune" in ml or "hs" in ml
+        return False
+
+    def _fmt_rec_item(name: str, detail: str) -> str:
+        ic = icons.ability_icon_html(name, 16, title=name)
+        dt = f' <span class="consume-rec-detail">({bs.esc(detail)})</span>' if detail else ""
+        if ic:
+            return f'<span class="icon-inline">{ic}<span><strong>{bs.esc(name)}</strong>{dt}</span></span>'
+        return f'<span><strong>{bs.esc(name)}</strong>{dt}</span>'
+
     if readiness_rows:
         r_trs: list[str] = []
         has_miss_best = False
@@ -999,25 +1050,34 @@ def render_player_career_page(
             elix_bad = not bool(r["best_has_flask_or_elix"])
             if elix_bad:
                 has_miss_best = True
-            elix_html = bs.render_pct_bar(
+            elix_bar = bs.render_pct_bar(
                 elix, warn_below=80.0, bad_below=50.0, miss_best=elix_bad,
                 title="Missing flask/elixir on best pull" if elix_bad else "",
             )
+            fl_list = [x.strip() for x in (r["flasks"] or "").split(",") if x.strip()]
+            ex_list = [x.strip() for x in (r["elixirs"] or "").split(",") if x.strip()]
+            elix_strip = bs.render_consume_icon_strip(fl_list + ex_list, icons, flask_items=set(fl_list), size=15)
+            elix_html = f'<div class="consume-cell">{elix_bar}{elix_strip}</div>' if elix_strip else elix_bar
 
             food = r["food_uptime_pct"]
             food_bad = not bool(r["best_has_food"])
             if food_bad:
                 has_miss_best = True
-            food_html = bs.render_pct_bar(
+            food_bar = bs.render_pct_bar(
                 food, warn_below=75.0, bad_below=50.0, miss_best=food_bad,
                 title="Missing food buff on best pull" if food_bad else "",
             )
+            food_strip = bs.render_consume_icon_strip(["Well Fed"], icons, size=14) if (food or 0) > 0 else ""
+            food_html = f'<div class="consume-cell">{food_bar}{food_strip}</div>' if food_strip else food_bar
 
             oil = r["weapon_enchant_pct"]
-            oil_html = bs.render_pct_bar(oil, warn_below=70.0, bad_below=30.0)
+            oil_bar = bs.render_pct_bar(oil, warn_below=70.0, bad_below=30.0)
+            we_list = [x.strip() for x in (r["weapon_enchants"] or "").split(",") if x.strip()]
+            oil_strip = bs.render_consume_icon_strip(we_list, icons, size=15)
+            oil_html = f'<div class="consume-cell">{oil_bar}{oil_strip}</div>' if oil_strip else oil_bar
 
             pots = int(r["combat_consumes_total"] or 0)
-            pots_cls = "cell-warn" if pots == 0 else ""
+            pots_html = bs.render_combat_consumes_cell(pots, r["combat_consumes"] or "", icons)
 
             weak_list = _loads(r["weak_items_json"], [])
             if weak_list:
@@ -1037,7 +1097,7 @@ def render_player_career_page(
                 bs.td(elix_html, "right", sort_val=elix or 0),
                 bs.td(food_html, "right", sort_val=food or 0),
                 bs.td(oil_html, "right", sort_val=oil or 0),
-                bs.td(str(pots), "right", pots_cls, sort_val=pots),
+                bs.td(pots_html, "right", sort_val=pots),
                 bs.td(f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-", "right", sort_val=r["active_pct"] or 0),
                 bs.td(str(r["early_deaths"] or 0), "right", "cell-warn" if (r["early_deaths"] or 0) > 0 else "", sort_val=r["early_deaths"] or 0),
                 bs.td(weak_html, "left"),
@@ -1056,12 +1116,36 @@ def render_player_career_page(
             if has_miss_best
             else ""
         )
+        rec_html = ""
+        if consume_recs:
+            latest_miss = str(readiness_rows[0]["missing_consumes"] or "")
+            rec_trs = []
+            for cr in consume_recs:
+                is_miss = _slot_missing_last_raid(cr["slot_key"], latest_miss)
+                slot_cell = (
+                    f'<span><strong>{bs.esc(cr["slot_label"])}</strong> '
+                    f'{bs.render_badge("Missing last raid", "pill-med")}</span>'
+                    if is_miss
+                    else f'<strong>{bs.esc(cr["slot_label"])}</strong>'
+                )
+                rec_trs.append(bs.tr_row([
+                    bs.td(slot_cell, "left", sort_val=int(cr.get("sort_order") or 0)),
+                    bs.td(_fmt_rec_item(cr["bis_name"], cr.get("bis_detail") or ""), "left"),
+                    bs.td(_fmt_rec_item(cr["cheap_name"], cr.get("cheap_detail") or ""), "left"),
+                ]))
+            rec_html = (
+                '<h4 class="sub-banner">Recommended Consumables (BiS &amp; Budget)</h4>'
+                + bs.render_data_table(
+                    [("Slot", "left"), ("BiS / Progression", "left"), ("Cheap / Budget Version", "left")],
+                    rec_trs,
+                )
+            )
         sections.append(
             f'<details class="report-section kind-readiness" id="readiness-history" data-default-open="true" open>'
             f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
             f'<span class="section-title-wrap"><span class="section-title">Readiness, Enchants &amp; Consumables History</span></span>'
             f'<span class="badge-group">{bs.render_badge(f"{len(readiness_rows)} raids", "pill-neutral")}</span></summary>'
-            f'<div class="section-body">{r_tbl}{footnote}</div>'
+            f'<div class="section-body">{r_tbl}{footnote}{rec_html}</div>'
             f"</details>"
         )
 
@@ -1134,9 +1218,27 @@ def render_player_career_page(
                 shop_lines.extend(missing_ench_lines)
             if readiness_rows and readiness_rows[0]["missing_consumes"]:
                 shop_lines.append("Consumables (from latest raid):")
+                rec_by_slot = {cr["slot_key"]: cr for cr in consume_recs}
                 for mc in str(readiness_rows[0]["missing_consumes"]).split("; "):
-                    if mc.strip():
-                        shop_lines.append(f"- [ ] {mc.strip()}")
+                    mc_clean = mc.strip()
+                    if not mc_clean:
+                        continue
+                    ml = mc_clean.lower()
+                    slot_match = None
+                    if "flask" in ml or "elixir" in ml:
+                        slot_match = rec_by_slot.get("elixir_primary")
+                    elif "food" in ml:
+                        slot_match = rec_by_slot.get("food")
+                    elif "weapon" in ml or "oil" in ml or "stone" in ml:
+                        slot_match = rec_by_slot.get("weapon_imbue")
+                    elif "combat" in ml or "pot" in ml or "rune" in ml or "hs" in ml:
+                        slot_match = rec_by_slot.get("combat_potion")
+                    if slot_match:
+                        bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                        chp_s = f"{slot_match['cheap_name']} ({slot_match['cheap_detail']})" if slot_match.get("cheap_detail") else slot_match["cheap_name"]
+                        shop_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s} [budget: {chp_s}]")
+                    else:
+                        shop_lines.append(f"- [ ] {mc_clean}")
             checklist_html = ""
             if len(shop_lines) > 1:
                 checklist_txt = "\n".join(shop_lines)
