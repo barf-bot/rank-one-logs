@@ -389,13 +389,12 @@ def render_bosses_index_page(
             f"</section>"
         )
 
-    nav_html = bs.render_site_nav("bosses", "..")
+    nav_html = bs.render_site_nav("bosses", "..", title="Boss Progression & Reference")
 
     body_html = f"""
 <header class="index-hero">
   <div class="container">
     {nav_html}
-    <h1 class="index-title">Boss Progression &amp; Reference</h1>
     <div class="index-metrics">
       <span class="meta-chip"><strong>{len(all_eids)}</strong> bosses</span>
       <span class="meta-chip"><strong class="text-kill">{killed_bosses}</strong> killed</span>

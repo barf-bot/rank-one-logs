@@ -264,13 +264,12 @@ def render_players_index_page(
     )
 
     total_raids = conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0]
-    nav_html = bs.render_site_nav("players", "..")
+    nav_html = bs.render_site_nav("players", "..", title="Guild Roster")
 
     body_html = f"""
 <header class="index-hero">
   <div class="container">
     {nav_html}
-    <h1 class="index-title">Guild Roster</h1>
     <div class="index-metrics">
       <span class="meta-chip"><strong>{len(sorted_players)}</strong> raiders</span>
       <span class="meta-chip">{bs.role_icon_html("tank", 14, asset_prefix="../assets", eager=True)} <strong>{role_counts["tank"]}</strong> tanks</span>

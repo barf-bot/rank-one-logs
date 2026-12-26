@@ -168,6 +168,7 @@ def render_site_nav(
     active: str,
     root_prefix: str,
     trail: list[tuple[str, str]] | None = None,
+    title: str | None = None,
 ) -> str:
     """Consistent top navigation bar across Raids, Players, and Bosses pages."""
     rp = root_prefix.rstrip("/")
@@ -192,12 +193,23 @@ def render_site_nav(
         for key, lbl, href in tabs
     )
     logo_src = f"{rp}/assets/{BRAND_LOGO_FILE}" if rp else f"./assets/{BRAND_LOGO_FILE}"
+    if title is not None:
+        return (
+            '<nav class="site-nav site-nav-hero" aria-label="Primary navigation">'
+            '<div class="hero-brand-title">'
+            f'<a class="brand-link brand-link-hero" href="{esc(idx_href)}" aria-label="Rank One — Raid Reports home">'
+            f'<img class="brand-crest brand-crest-hero" src="{esc(logo_src)}" width="54" height="42" alt="Rank One" decoding="async">'
+            "</a>"
+            f'<h1 class="index-title">{esc(title)}</h1>'
+            "</div>"
+            f'<div class="site-nav-links">{links_html}</div>'
+            "</nav>"
+        )
     return (
         '<nav class="site-nav" aria-label="Primary navigation">'
         '<div class="breadcrumb-left">'
         f'<a class="brand-link" href="{esc(idx_href)}" aria-label="Rank One — Raid Reports home">'
-        f'<img class="brand-crest" src="{esc(logo_src)}" width="36" height="28" alt="" decoding="async">'
-        '<span class="brand-kicker">Rank One</span>'
+        f'<img class="brand-crest" src="{esc(logo_src)}" width="44" height="34" alt="Rank One" decoding="async">'
         "</a>"
         f"{trail_html}"
         "</div>"
@@ -1873,16 +1885,18 @@ def render_page_shell(
 ) -> str:
     cls_attr = f' class="{esc(body_class)}"' if body_class else ""
     rp = ".." if css_href.startswith("../") else "."
+    fav_ver = css_href.split("?v=", 1)[1].split("&", 1)[0] if "?v=" in css_href else ""
+    fqs = f"?v={esc(fav_ver)}" if fav_ver else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(page_title)}</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="{rp}/assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="{rp}/assets/favicon-64.png">
-  <link rel="icon" href="{rp}/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" sizes="180x180" href="{rp}/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{rp}/assets/favicon-32.png{fqs}">
+  <link rel="icon" type="image/png" sizes="64x64" href="{rp}/assets/favicon-64.png{fqs}">
+  <link rel="icon" href="{rp}/favicon.ico{fqs}" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="{rp}/assets/apple-touch-icon.png{fqs}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600;700&display=swap">
@@ -2639,13 +2653,12 @@ def render_index_page(
     kill_word = "kill" if total_kills == 1 else "kills"
     audit_word = "audit" if len(audits) == 1 else "audits"
 
-    nav_html = render_site_nav("raids", ".")
+    nav_html = render_site_nav("raids", ".", title="Raid Reports")
 
     body_html = f"""
 <header class="index-hero">
   <div class="container">
     {nav_html}
-    <h1 class="index-title">Raid Reports</h1>
     <div class="index-metrics">
       <span class="meta-chip"><strong>{len(raids)}</strong> {raid_word}</span>
       <span class="meta-chip"><strong class="text-kill">{total_kills}</strong> {kill_word}</span>

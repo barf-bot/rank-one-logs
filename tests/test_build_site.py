@@ -205,7 +205,9 @@ class TestBuildSite(unittest.TestCase):
 
             # Verify index page
             index_html = (out_dir / "index.html").read_text(encoding="utf-8")
-            self.assertIn('class="brand-link" href="./index.html"', index_html)
+            self.assertIn('class="brand-link brand-link-hero" href="./index.html"', index_html)
+            self.assertIn("hero-brand-title", index_html)
+            self.assertNotIn("brand-kicker", index_html)
             self.assertIn("./assets/rank-one-logo.png", index_html)
             self.assertIn("./assets/favicon-32.png", index_html)
             self.assertIn("./favicon.ico", index_html)
@@ -223,6 +225,7 @@ class TestBuildSite(unittest.TestCase):
             conn.close()
             rep_html = (out_dir / "reports" / f"{rslug}.html").read_text(encoding="utf-8")
             self.assertIn('class="brand-link" href="../index.html"', rep_html)
+            self.assertNotIn("brand-kicker", rep_html)
             self.assertIn("../assets/rank-one-logo.png", rep_html)
             self.assertIn("../favicon.ico", rep_html)
             self.assertIn('href="../players/slacker.html"', rep_html)

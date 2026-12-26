@@ -278,29 +278,29 @@ td.align-right .cell-line {
 }
 .brand-crest {
   display: block;
-  height: 28px;
+  height: 34px;
   width: auto;
   flex-shrink: 0;
   object-fit: contain;
   filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
   transition: transform 140ms ease, filter 140ms ease;
 }
-.brand-kicker {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-  transition: color 120ms ease;
+.hero-brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.site-nav-hero {
+  margin-bottom: 12px;
+}
+.brand-crest-hero {
+  height: 44px;
+  width: auto;
 }
 .brand-link:hover .brand-crest {
   transform: scale(1.06);
   filter: drop-shadow(0 2px 8px rgba(212, 168, 83, 0.45));
-}
-.brand-link:hover .brand-kicker {
-  color: #fff6db;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .index-title,
@@ -1779,6 +1779,8 @@ tr.is-hidden,
 
 @media (max-width: 720px) {
   .container { padding: 0 12px; }
+  .hero-brand-title { gap: 10px; }
+  .brand-crest-hero { height: 36px; }
   .section-summary { padding: 10px 12px; flex-wrap: wrap; }
   .section-body { padding: 10px 12px 12px; }
   .player-picker select { min-width: 140px; }
