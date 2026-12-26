@@ -1,7 +1,7 @@
 ---
 name: rank-one-raid-analysis
-description: "Analyze Rank One WoW: Forever Warcraft Logs raids via the DB-first SQLite architecture: read-only raid_logs tool (16 actions incl. WoWSims Forever sim reference data, zero JSON parsing), schema-validated raid_logs_write tool for structured audits & coaching annotations, v4 multi-boss archiver, empirical clean-kill baselines, and sub-agent orchestration."
-version: 3.2.0
+description: "Analyze Rank One WoW: Forever Warcraft Logs raids via the DB-first SQLite architecture: read-only raid_logs tool (17 actions incl. roster attendance, WoWSims gear diff & ref data, zero JSON parsing), schema-validated raid_logs_write tool for structured audits & coaching annotations, v4 multi-boss archiver, empirical clean-kill baselines, live Wipe Doctor playbook, and sub-agent orchestration."
+version: 3.3.0
 author: NoTaubsi
 license: MIT
 metadata:
@@ -37,7 +37,8 @@ Available `raid_logs` actions:
 - `action="player", player="Nyuki" [, encounter="...", report="..."]` — readiness across raids + encounter-by-encounter DPS/HPS/parse/deaths/avoidable dmg
 - `action="deaths" [, encounter="...", player="...", fight_id=60, early_only=true/false, category="...", limit=20]` — death autopsies with full death-window heals, fatal chain, healer mana%
 - `action="mechanics" [, encounter="...", player="...", classification="...", flagged_only=true/false]` — flagged spells or per-player hit totals
-- `action="gear" [, player="...", encounter="...", exceptions_only=true/false]` — roster enchant/weak-slot exceptions OR exact best-pull gear snapshot per boss
+- `action="gear" [, player="...", encounter="...", exceptions_only=true/false, mode="diff"]` — roster enchant/weak-slot exceptions, exact best-pull gear snapshot per boss, OR `mode="diff"` for automatic WoWSims BiS / Pre-BiS upgrade diff, drop sources & recommended enchants/consumables
+- `action="attendance" [, zone="...", player="..."]` — consolidated raid attendance, current streak & role coverage (resolves Mains ↔ Alts via `reference/roster.json`)
 - `action="casts" [, encounter="...", player="...", ability="sunder"]` — ability cast counts & encounter-scoped CPM
 - `action="utility" [, report="...", encounter="..."]` — tank survivability, raid buff coverage, major cooldown usage, and Raid MVPs
 - `action="rules" [, encounter="..."]` — curated boss rules, spread yards, tank-swap rules, empirical Top-Clean baselines, and analysis notes
@@ -47,6 +48,8 @@ Available `raid_logs` actions:
 - `action="compare" [, encounter="...", player="..."]` — multi-raid progression & delta
 - `action="schema"` — list all SQLite tables & columns (call before writing custom SQL)
 - `action="sql", query="SELECT ..."` — any single read-only `SELECT`/`WITH` query for ad-hoc cross-raid questions
+
+**Discord-ID & Alt auto-resolution:** Passing a player's Discord mention/ID (`<@123...>` or `123...`), `discord_name`, main name, or alt name to `player`, `gear`, or `attendance` automatically resolves linked characters via `reference/roster.json`. For item-compare questions (*"is Item X better than what I wore?"*), use `wowsims_compare` when enabled.
 
 CLI equivalent (for scripts / sub-agents / exec users): `python3 $REPO/scripts/raid_db.py <action> ...`
 
@@ -102,6 +105,22 @@ When `delegate_task` is available, use it to keep the main Discord session compa
 8. **Damage school & debuffs:** Match mitigation advice to the spell's damage school (`references/ability-damage-types.md`). Equivalent raid debuffs are merged via overlapping band union, never summed.
 9. **AoE debuff triggers:** Group raw `applydebuff` events per `(fight, source)` in a 100 ms burst window (`references/aoe-debuff-triggers.md`).
 10. **Positioning honesty:** `positioning.py` only computes actor distances when both have fresh samples on the same `mapID` within `<=2000 ms`.
+
+## Step 5: Live Mid-Raid "Wipe Doctor" (Unarchived Logs — ALL Discord Users!)
+
+When someone asks between pulls *"why did we just wipe on Sonya?"* or *"check last pull"* on a live (unarchived) log — **no `exec-gate` needed**:
+
+1. **Remember the active live log code** from the current channel/session so raiders only paste the WCL link once per raid night.
+2. **3-call live wipe triage:**
+   - **Call 1:** `warcraftlogs(action="report", site="forever", code="<code>")` → identify the latest wipe `fight_id`, boss `name`, `duration_s`, and `fightPercentage`.
+   - **Call 2 (parallel):** `raid_logs(action="rules", encounter="<boss>")` → know which abilities are `strictly_avoidable`, `spread_positioning`, `tank_swap_debuff`, or `unavoidable_raid` (never guess!).
+   - **Call 3 (parallel):** `warcraftlogs(action="table", site="forever", code="<code>", data_type="Deaths", fight_ids=[<last_id>])` AND `warcraftlogs(action="query", site="forever", query=...)` for `DamageTaken` (`viewBy: Ability`) + `Dispels` on `[<last_id>]` (stay under 20k chars).
+3. **Output template (strictly <=10 lines on Discord):**
+   - **Pull:** `<Boss>` Pull `#<id>` — `<HP%>%` left in `<dur>s`
+   - **Wipe Trigger:** 1-sentence root cause
+   - **First 3 Deaths:** `<Player> @<t>s` — fatal ability (`<heal_total>` healed)
+   - **Rulebook Violations:** only verified `strictly_avoidable` / `spread_positioning` / tank-swap hits (say *none* if clean)
+   - **1 Fix for Next Pull:** single concrete adjustment
 
 ## Fallback (unarchived live logs only — `warcraftlogs` tool)
 

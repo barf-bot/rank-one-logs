@@ -336,6 +336,62 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             min_d = min(dists)
             if min_d >= target_yd:
                 continue
+            # Build compact actor snapshot in yards relative to hit-players centroid
+            # (strictly fresh <= MAX_POS_GAP_MS samples on the exact same mapID).
+            hit_samples: dict[int, dict[str, Any]] = {}
+            map_counts: collections.Counter = collections.Counter()
+            for pid in hit_pids:
+                sp = idx.nearest(fid, pid, cts, max_gap_ms=MAX_POS_GAP_MS, require_xy=True)
+                if sp is not None:
+                    hit_samples[pid] = sp
+                    map_counts[sp.get("mapID", 0)] += 1
+            actors_snapshot: list[dict[str, Any]] = []
+            if hit_samples:
+                target_map = map_counts.most_common(1)[0][0]
+                same_map_hits = {
+                    pid: sp for pid, sp in hit_samples.items() if sp.get("mapID", 0) == target_map
+                }
+                if same_map_hits:
+                    cx = sum(float(sp["x"]) for sp in same_map_hits.values()) / len(same_map_hits)
+                    cy = sum(float(sp["y"]) for sp in same_map_hits.values()) / len(same_map_hits)
+                    dmg_by_pid: collections.Counter = collections.Counter()
+                    for ev in cl:
+                        tid = ev.get("targetID")
+                        if isinstance(tid, int):
+                            dmg_by_pid[tid] += int(ev.get("amount") or 0)
+                    hit_set = set(hit_pids)
+                    for pid, pinfo in sorted(players_by_id.items()):
+                        sp = same_map_hits.get(pid) if pid in hit_set else idx.nearest(
+                            fid, pid, cts, max_gap_ms=MAX_POS_GAP_MS, require_xy=True
+                        )
+                        if not sp or sp.get("mapID", 0) != target_map:
+                            continue
+                        rel_x = round((float(sp["x"]) - cx) / UNITS_PER_YARD, 1)
+                        rel_y = round((float(sp["y"]) - cy) / UNITS_PER_YARD, 1)
+                        actors_snapshot.append({
+                            "name": pinfo["name"],
+                            "class": pinfo.get("class") or "",
+                            "role": pinfo.get("role") or "",
+                            "x": rel_x,
+                            "y": rel_y,
+                            "is_hit": pid in hit_set,
+                            "dmg": int(dmg_by_pid.get(pid, 0)),
+                            "is_boss": False,
+                        })
+                    for baid in sorted(boss_actor_ids):
+                        bs = idx.nearest(fid, baid, cts, max_gap_ms=MAX_POS_GAP_MS, require_xy=True)
+                        if not bs or bs.get("mapID", 0) != target_map:
+                            continue
+                        actors_snapshot.append({
+                            "name": bundle.get("encounter_name") or "Boss",
+                            "class": "",
+                            "role": "boss",
+                            "x": round((float(bs["x"]) - cx) / UNITS_PER_YARD, 1),
+                            "y": round((float(bs["y"]) - cy) / UNITS_PER_YARD, 1),
+                            "is_hit": False,
+                            "dmg": 0,
+                            "is_boss": True,
+                        })
             rec = {
                 "fight": fid,
                 "offset_s": round((cts - fstart) / 1000.0, 1),
@@ -348,6 +404,7 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                 "avg_dist_yd": round(sum(dists) / len(dists), 1),
                 "total_dmg": sum(int(e.get("amount") or 0) for e in cl),
                 "close_pairs": sorted(close_pairs, key=lambda x: x[2])[:4],
+                "actors": actors_snapshot,
             }
             clump_violations.append(rec)
             clumps_by_ability[aname].append(rec)

@@ -189,6 +189,58 @@ CREATE INDEX idx_sim_consumables_buff ON sim_consumables (buff_id);
 CREATE INDEX idx_sim_presets_spec ON sim_presets (wcl_spec);
 CREATE INDEX idx_sim_presets_item ON sim_presets (item_id);
 
+CREATE TABLE roster_members (
+    main_name TEXT PRIMARY KEY,
+    discord_id TEXT,
+    discord_name TEXT,
+    primary_role TEXT,
+    active INTEGER DEFAULT 1,
+    notes TEXT
+);
+
+CREATE TABLE roster_aliases (
+    character_name TEXT PRIMARY KEY,
+    main_name TEXT NOT NULL,
+    is_main INTEGER NOT NULL DEFAULT 0,
+    discord_id TEXT,
+    discord_name TEXT
+);
+
+CREATE INDEX idx_roster_aliases_main ON roster_aliases (main_name);
+CREATE INDEX idx_roster_aliases_discord ON roster_aliases (discord_id);
+
+CREATE TABLE player_gear_diff (
+    player_name TEXT NOT NULL,
+    report_code TEXT,
+    raid_date TEXT,
+    spec TEXT,
+    slot TEXT NOT NULL,
+    wcl_slot INTEGER,
+    equipped_item_id INTEGER,
+    equipped_item_name TEXT,
+    equipped_ilvl INTEGER,
+    equipped_enchant TEXT,
+    status TEXT,
+    bis_item_id INTEGER,
+    bis_item_name TEXT,
+    bis_ilvl INTEGER,
+    bis_source TEXT,
+    prebis_item_id INTEGER,
+    prebis_item_name TEXT,
+    prebis_ilvl INTEGER,
+    prebis_source TEXT,
+    target_item_id INTEGER,
+    target_item_name TEXT,
+    target_ilvl INTEGER,
+    target_source TEXT,
+    recommended_enchant TEXT,
+    enchant_ok INTEGER,
+    PRIMARY KEY (player_name, slot)
+);
+
+CREATE INDEX idx_gear_diff_player ON player_gear_diff (player_name);
+CREATE INDEX idx_gear_diff_target ON player_gear_diff (target_item_id);
+
 CREATE TABLE reports (
     code TEXT PRIMARY KEY,
     slug TEXT,
@@ -475,7 +527,8 @@ CREATE TABLE clump_events (
     avg_dist_yd REAL,
     total_dmg INTEGER,
     players_hit TEXT,
-    close_pairs TEXT
+    close_pairs TEXT,
+    actors_json TEXT
 );
 
 CREATE TABLE tank_armor_shred (
@@ -1120,6 +1173,271 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 ("wowsims_tag", str(meta.get("wowsims_tag") or "")),
                 ("wowsims_commit", str(meta.get("wowsims_commit") or "")),
             ],
+        )
+
+
+def _ingest_roster(cur: sqlite3.Cursor, ref_dir: str) -> None:
+    """Populate roster_members and roster_aliases from optional reference/roster.json."""
+    cur.execute("DELETE FROM roster_aliases")
+    cur.execute("DELETE FROM roster_members")
+    rpath = os.path.join(ref_dir, "roster.json")
+    if not os.path.isfile(rpath):
+        return
+    data = common.load_json(rpath, {}) or {}
+    members = data.get("members") or []
+    if not isinstance(members, list):
+        return
+    member_rows = []
+    alias_rows = []
+    for m in members:
+        if not isinstance(m, dict):
+            continue
+        main_name = str(m.get("main") or "").strip()
+        if not main_name:
+            continue
+        did = str(m.get("discord_id") or "").strip()
+        dname = str(m.get("discord_name") or "").strip()
+        prole = str(m.get("role") or "").strip().lower()
+        active = 1 if m.get("active", True) else 0
+        notes = str(m.get("notes") or "").strip()
+        member_rows.append((main_name, did, dname, prole, active, notes))
+        alias_rows.append((main_name, main_name, 1, did, dname))
+        for alt in m.get("alts") or []:
+            alt_name = str(alt or "").strip()
+            if alt_name and alt_name.lower() != main_name.lower():
+                alias_rows.append((alt_name, main_name, 0, did, dname))
+    if member_rows:
+        cur.executemany(
+            """INSERT OR REPLACE INTO roster_members (
+                main_name, discord_id, discord_name, primary_role, active, notes
+            ) VALUES (?, ?, ?, ?, ?, ?)""",
+            member_rows,
+        )
+    if alias_rows:
+        cur.executemany(
+            """INSERT OR REPLACE INTO roster_aliases (
+                character_name, main_name, is_main, discord_id, discord_name
+            ) VALUES (?, ?, ?, ?, ?)""",
+            alias_rows,
+        )
+
+
+_SLOT_NAME_TO_WCL: dict[str, int] = {
+    "Head": 0, "Neck": 1, "Shoulder": 2, "Chest": 4, "Waist": 5, "Legs": 6,
+    "Feet": 7, "Wrist": 8, "Hands": 9, "Finger 1": 10, "Finger 2": 11,
+    "Trinket 1": 12, "Trinket 2": 13, "Back": 14, "Main Hand": 15,
+    "Off Hand": 16, "Ranged": 17,
+}
+_DUAL_SLOT_GROUPS: dict[int, tuple[int, int]] = {
+    10: (10, 11), 11: (10, 11),
+    12: (12, 13), 13: (12, 13),
+}
+_PAIRED_SLOT_NAME: dict[str, str] = {
+    "Finger 1": "Finger 2", "Finger 2": "Finger 1",
+    "Trinket 1": "Trinket 2", "Trinket 2": "Trinket 1",
+}
+_STD_ENCHANT_SLOTS = {"Chest", "Wrist", "Hands", "Feet", "Back", "Main Hand"}
+
+
+def _build_player_gear_diff(cur: sqlite3.Connection, ref_dir: str) -> None:
+    """Populate player_gear_diff by joining each player's latest raid gear with sim_presets/sim_items."""
+    cur.execute("DELETE FROM player_gear_diff")
+    ref_ench = common.load_json(os.path.join(ref_dir, "enchants.json"), {}) or {}
+    rec_std_by_role: dict[str, dict[str, str]] = ref_ench.get("recommended_standard_enchants") or {}
+
+    # Load sim_items lookup
+    items_info: dict[int, tuple[str, int, str]] = {}
+    for r in cur.execute("SELECT item_id, name, ilvl, source FROM sim_items").fetchall():
+        items_info[int(r[0])] = (str(r[1] or ""), int(r[2] or 0), str(r[3] or ""))
+
+    # Load sim_presets grouped by (wcl_spec, tier, wcl_slot)
+    presets_by_spec: dict[str, dict[str, dict[int, list[tuple[int, str, int, str]]]]] = collections.defaultdict(
+        lambda: {"bis": collections.defaultdict(list), "prebis": collections.defaultdict(list)}
+    )
+    ench_counts: dict[tuple[str, int, str], collections.Counter] = collections.defaultdict(collections.Counter)
+    spec_uses_oh: dict[str, bool] = {}
+
+    for row in cur.execute(
+        """SELECT p.wcl_spec, p.tier, p.wcl_slot, p.item_id, p.item_name, p.ilvl, p.enchant_name,
+                  COALESCE(i.source, '') AS source
+           FROM sim_presets p
+           LEFT JOIN sim_items i ON i.item_id = p.item_id"""
+    ).fetchall():
+        wspec, tier, wslot, iid, iname, ilvl, ename, src = row
+        tier_k = "bis" if str(tier).lower() == "bis" else "prebis"
+        if iid:
+            presets_by_spec[wspec][tier_k][int(wslot)].append(
+                (int(iid), str(iname or ""), int(ilvl or 0), str(src or ""))
+            )
+            if int(wslot) == 16:
+                spec_uses_oh[wspec] = True
+        if ename:
+            ench_counts[(wspec, int(wslot), tier_k)][str(ename)] += 1
+
+    # Dedupe & sort each preset candidate list by (-ilvl, item_id)
+    for wspec, tiers in presets_by_spec.items():
+        for tier_k in ("bis", "prebis"):
+            for wslot, cands in list(tiers[tier_k].items()):
+                seen_ids: set[int] = set()
+                uniq = []
+                for c in sorted(cands, key=lambda x: (-x[2], x[0])):
+                    if c[0] not in seen_ids:
+                        seen_ids.add(c[0])
+                        uniq.append(c)
+                tiers[tier_k][wslot] = uniq
+
+    # Pick each player's latest report_code from player_gear (encounter_id = 0) joined with reports
+    latest_by_player: dict[str, tuple[str, str, str]] = {}
+    for r in cur.execute(
+        """SELECT pg.player_name, pg.report_code, pg.raid_date, COALESCE(rp.subrole, rp.role, '') AS subrole
+           FROM (SELECT DISTINCT player_name, report_code, raid_date FROM player_gear WHERE encounter_id = 0) pg
+           JOIN reports rep ON rep.code = pg.report_code
+           LEFT JOIN report_players rp ON rp.report_code = pg.report_code AND rp.player_name = pg.player_name
+           ORDER BY rep.raid_date DESC, COALESCE(rep.start_ms, 0) DESC, rep.code DESC"""
+    ).fetchall():
+        pn = r[0]
+        if pn not in latest_by_player:
+            latest_by_player[pn] = (r[1], r[2], str(r[3] or ""))
+
+    out_rows = []
+    for pname, (rc, rdate, subrole) in sorted(latest_by_player.items()):
+        gear_rows = cur.execute(
+            """SELECT slot, spec, item_id, item_name, ilvl, enchant_name, enchant_missing
+               FROM player_gear
+               WHERE report_code = ? AND encounter_id = 0 AND player_name = ?""",
+            (rc, pname),
+        ).fetchall()
+        if not gear_rows:
+            continue
+        by_slot_name = {r[0]: r for r in gear_rows}
+        has_oh_equipped = "Off Hand" in by_slot_name and int(by_slot_name["Off Hand"][2] or 0) > 0
+        # Determine role fallback key for enchants.json
+        role_key = subrole if subrole in rec_std_by_role else "melee_dps"
+        suggested_by_slot: dict[str, int] = {}
+
+        for gr in sorted(gear_rows, key=lambda r: _SLOT_NAME_TO_WCL.get(r[0], 99)):
+            slot_name, spec, eq_id, eq_name, eq_ilvl, eq_ench, ench_missing = gr
+            eq_id_int = int(eq_id or 0)
+            eq_ilvl_int = int(eq_ilvl or 0)
+            wcl_slot = _SLOT_NAME_TO_WCL.get(slot_name)
+            spec_data = presets_by_spec.get(spec)
+
+            # Determine recommended enchant (sim_presets bis -> prebis -> enchants.json fallback)
+            rec_ench = ""
+            if wcl_slot is not None and spec_data:
+                bis_ec = ench_counts.get((spec, wcl_slot, "bis"))
+                pre_ec = ench_counts.get((spec, wcl_slot, "prebis"))
+                if bis_ec:
+                    rec_ench = bis_ec.most_common(1)[0][0]
+                elif pre_ec:
+                    rec_ench = pre_ec.most_common(1)[0][0]
+            if not rec_ench and slot_name in _STD_ENCHANT_SLOTS:
+                rec_ench = (rec_std_by_role.get(role_key) or {}).get(slot_name, "")
+
+            has_ench = bool(str(eq_ench or "").strip()) and not bool(ench_missing)
+            if slot_name in _STD_ENCHANT_SLOTS:
+                ench_ok = 1 if has_ench else 0
+            elif rec_ench:
+                ench_ok = 1 if has_ench else 0
+            else:
+                ench_ok = 1
+
+            if not spec_data or wcl_slot is None:
+                out_rows.append((
+                    pname, rc, rdate, spec, slot_name, wcl_slot,
+                    eq_id_int, eq_name or "", eq_ilvl_int, eq_ench or "",
+                    "No Preset",
+                    None, "", None, "",
+                    None, "", None, "",
+                    None, "", None, "",
+                    rec_ench, ench_ok,
+                ))
+                continue
+
+            # Build dual-slot pools for Finger 1/2 and Trinket 1/2
+            slot_pool = _DUAL_SLOT_GROUPS.get(wcl_slot, (wcl_slot,))
+            bis_cands: list[tuple[int, str, int, str]] = []
+            pre_cands: list[tuple[int, str, int, str]] = []
+            seen_b: set[int] = set()
+            seen_p: set[int] = set()
+            for sp_slot in slot_pool:
+                for c in spec_data["bis"].get(sp_slot) or []:
+                    if c[0] not in seen_b:
+                        seen_b.add(c[0])
+                        bis_cands.append(c)
+                for c in spec_data["prebis"].get(sp_slot) or []:
+                    if c[0] not in seen_p:
+                        seen_p.add(c[0])
+                        pre_cands.append(c)
+            bis_cands.sort(key=lambda x: (-x[2], x[0]))
+            pre_cands.sort(key=lambda x: (-x[2], x[0]))
+
+            bis_ids = {c[0] for c in bis_cands}
+            pre_ids = {c[0] for c in pre_cands}
+
+            # For paired slot suggestions, avoid recommending an item already worn or suggested in the sibling slot
+            paired_skip: set[int] = set()
+            paired_name = _PAIRED_SLOT_NAME.get(slot_name)
+            if paired_name:
+                if paired_name in by_slot_name and int(by_slot_name[paired_name][2] or 0):
+                    paired_skip.add(int(by_slot_name[paired_name][2]))
+                if paired_name in suggested_by_slot:
+                    paired_skip.add(suggested_by_slot[paired_name])
+
+            def _pick_top(cands: list[tuple[int, str, int, str]]) -> tuple[int | None, str, int | None, str]:
+                if not cands:
+                    return None, "", None, ""
+                filtered = [c for c in cands if c[0] not in paired_skip] if paired_skip else cands
+                chosen = (filtered or cands)[0]
+                return chosen
+
+            bis_t = _pick_top(bis_cands)
+            pre_t = _pick_top(pre_cands)
+
+            # Skip Off Hand suggestion when player runs a 2H weapon (no OH equipped)
+            if slot_name == "Off Hand" and not has_oh_equipped:
+                status = "2H Equipped"
+                tgt = (None, "", None, "")
+            elif eq_id_int and eq_id_int in bis_ids:
+                status = "BiS"
+                tgt = (None, "", None, "")
+            elif eq_id_int and eq_id_int in pre_ids:
+                status = "Pre-BiS"
+                tgt = bis_t if bis_t[0] else (None, "", None, "")
+            elif bis_t[0]:
+                status = "Upgrade Available"
+                tgt = bis_t
+            elif pre_t[0]:
+                status = "Upgrade Available"
+                tgt = pre_t
+            else:
+                status = "2H / Optional" if slot_name == "Off Hand" else "No Preset"
+                tgt = (None, "", None, "")
+            if tgt[0]:
+                suggested_by_slot[slot_name] = int(tgt[0])
+
+            out_rows.append((
+                pname, rc, rdate, spec, slot_name, wcl_slot,
+                eq_id_int, eq_name or "", eq_ilvl_int, eq_ench or "",
+                status,
+                bis_t[0], bis_t[1], bis_t[2], bis_t[3],
+                pre_t[0], pre_t[1], pre_t[2], pre_t[3],
+                tgt[0], tgt[1], tgt[2], tgt[3],
+                rec_ench, ench_ok,
+            ))
+
+    if out_rows:
+        cur.executemany(
+            """INSERT OR REPLACE INTO player_gear_diff (
+                player_name, report_code, raid_date, spec, slot, wcl_slot,
+                equipped_item_id, equipped_item_name, equipped_ilvl, equipped_enchant,
+                status,
+                bis_item_id, bis_item_name, bis_ilvl, bis_source,
+                prebis_item_id, prebis_item_name, prebis_ilvl, prebis_source,
+                target_item_id, target_item_name, target_ilvl, target_source,
+                recommended_enchant, enchant_ok
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            out_rows,
         )
 
 
@@ -1882,13 +2200,15 @@ def _ingest_report_conn(
                 int(cl.get("total_dmg") or 0),
                 ", ".join(cl.get("players_hit") or []),
                 pairs_str,
+                json.dumps(cl.get("actors") or [], ensure_ascii=False),
             ))
         cur.executemany(
             """INSERT INTO clump_events (
                 report_code, raid_date, encounter_id, encounter_name, fight_id,
                 offset_s, ability_name, target_spread_yd, player_count,
-                min_dist_yd, avg_dist_yd, total_dmg, players_hit, close_pairs
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                min_dist_yd, avg_dist_yd, total_dmg, players_hit, close_pairs,
+                actors_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             clump_rows,
         )
 
@@ -2218,28 +2538,41 @@ def build_db(
             conn = sqlite3.connect(target, timeout=5.0)
             row = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
             if row and row[0] == SCHEMA_VERSION:
-                conn.execute("PRAGMA journal_mode = DELETE")
-                with conn:
-                    if not editorial_only and report_code:
-                        _ingest_reference_rules(conn.cursor(), ref_dir)
-                        _ingest_wowsims_reference(conn.cursor(), ref_dir)
-                        _ingest_fallback_icons(conn.cursor())
-                        _ingest_report_conn(conn, report_code, data_dir, ref_dir)
-                    acnt, ncnt = editorial.ingest_all_editorial_conn(conn, editorial_dir=ed_dir)
-                    _update_meta(conn)
-                cnt = conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0]
-                conn.close()
-                return {
-                    "db_path": target,
-                    "mode": "editorial_sync" if editorial_only else "upsert",
-                    "schema_version": SCHEMA_VERSION,
-                    "reports_indexed": cnt,
-                    "audits_indexed": acnt,
-                    "annotations_indexed": ncnt,
-                    "upserted": report_code,
-                    "size_bytes": os.path.getsize(target),
-                    "elapsed_s": round(time.monotonic() - t0, 2),
+                tables_present = {
+                    r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
                 }
+                clump_cols = {
+                    r[1] for r in conn.execute("PRAGMA table_info(clump_events)").fetchall()
+                } if "clump_events" in tables_present else set()
+                has_new_schema = (
+                    {"roster_members", "roster_aliases", "player_gear_diff"}.issubset(tables_present)
+                    and "actors_json" in clump_cols
+                )
+                if has_new_schema:
+                    conn.execute("PRAGMA journal_mode = DELETE")
+                    with conn:
+                        if not editorial_only and report_code:
+                            _ingest_reference_rules(conn.cursor(), ref_dir)
+                            _ingest_wowsims_reference(conn.cursor(), ref_dir)
+                            _ingest_roster(conn.cursor(), ref_dir)
+                            _ingest_fallback_icons(conn.cursor())
+                            _ingest_report_conn(conn, report_code, data_dir, ref_dir)
+                            _build_player_gear_diff(conn, ref_dir)
+                        acnt, ncnt = editorial.ingest_all_editorial_conn(conn, editorial_dir=ed_dir)
+                        _update_meta(conn)
+                    cnt = conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0]
+                    conn.close()
+                    return {
+                        "db_path": target,
+                        "mode": "editorial_sync" if editorial_only else "upsert",
+                        "schema_version": SCHEMA_VERSION,
+                        "reports_indexed": cnt,
+                        "audits_indexed": acnt,
+                        "annotations_indexed": ncnt,
+                        "upserted": report_code,
+                        "size_bytes": os.path.getsize(target),
+                        "elapsed_s": round(time.monotonic() - t0, 2),
+                    }
             conn.close()
         except sqlite3.Error:
             pass  # Fall through to clean atomic rebuild
@@ -2258,9 +2591,11 @@ def build_db(
         with conn:
             _ingest_reference_rules(conn.cursor(), ref_dir)
             _ingest_wowsims_reference(conn.cursor(), ref_dir)
+            _ingest_roster(conn.cursor(), ref_dir)
             _ingest_fallback_icons(conn.cursor())
             for c in codes:
                 _ingest_report_conn(conn, c, data_dir, ref_dir)
+            _build_player_gear_diff(conn, ref_dir)
             acnt, ncnt = editorial.ingest_all_editorial_conn(conn, editorial_dir=ed_dir)
             _update_meta(conn)
         conn.close()
@@ -2556,10 +2891,150 @@ def query_boss(conn: sqlite3.Connection, encounter: str, report: str | None = No
     return _clamp("\n".join(lines))
 
 
+def _resolve_player_query(conn: sqlite3.Connection, identifier: str) -> tuple[str | None, list[str]]:
+    """Resolve a Discord ID (<@123> / 123), discord_name, main, or alt into (main_name, [chars])."""
+    raw = str(identifier or "").strip()
+    if not raw:
+        return None, []
+    # Check Discord mention or numeric ID
+    m = re.match(r"^<@!?(\d+)>$", raw)
+    discord_id = m.group(1) if m else (raw if raw.isdigit() and len(raw) >= 15 else "")
+    has_roster = bool(
+        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='roster_aliases'").fetchone()
+    )
+    if has_roster:
+        hit = None
+        if discord_id:
+            hit = conn.execute(
+                "SELECT main_name FROM roster_aliases WHERE discord_id = ? ORDER BY is_main DESC LIMIT 1",
+                (discord_id,),
+            ).fetchone()
+        if not hit:
+            hit = conn.execute(
+                """SELECT main_name FROM roster_aliases
+                   WHERE LOWER(character_name) = LOWER(?) OR LOWER(main_name) = LOWER(?)
+                      OR (discord_name != '' AND LOWER(discord_name) = LOWER(?))
+                   ORDER BY is_main DESC LIMIT 1""",
+                (raw, raw, raw),
+            ).fetchone()
+        if hit:
+            main_name = str(hit[0])
+            chars = [
+                str(r[0])
+                for r in conn.execute(
+                    "SELECT character_name FROM roster_aliases WHERE main_name = ? ORDER BY is_main DESC, character_name ASC",
+                    (main_name,),
+                ).fetchall()
+            ]
+            return main_name, chars
+    return None, []
+
+
+def query_attendance(
+    conn: sqlite3.Connection,
+    zone: str | None = None,
+    player: str | None = None,
+) -> str:
+    has_roster = bool(
+        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='roster_aliases'").fetchone()
+    )
+    rep_ddl = (conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='reports'").fetchone() or [""])[0] or ""
+    order_start = "COALESCE(start_ms, 0)" if "start_ms" in rep_ddl.lower() else "0"
+    rep_params: list[Any] = []
+    rep_sql = f"SELECT code, raid_date, zone, {order_start} AS start_ms FROM reports WHERE 1=1"
+    if zone:
+        rep_sql += " AND LOWER(zone) LIKE LOWER(?)"
+        rep_params.append(f"%{zone.strip()}%")
+    rep_sql += " ORDER BY raid_date DESC, start_ms DESC, code DESC"
+    reports = conn.execute(rep_sql, rep_params).fetchall()
+    if not reports:
+        return "No archived raids match that filter."
+    total_raids = len(reports)
+    rep_codes_chrono = [r["code"] for r in reports]  # newest first
+    zone_by_code = {r["code"]: (r["zone"] or "Raid") for r in reports}
+    date_by_code = {r["code"]: (r["raid_date"] or "") for r in reports}
+
+    alias_to_main: dict[str, str] = {}
+    if has_roster:
+        for r in conn.execute("SELECT character_name, main_name FROM roster_aliases").fetchall():
+            alias_to_main[str(r[0])] = str(r[1])
+
+    q_codes = ",".join("?" for _ in rep_codes_chrono)
+    rp_rows = conn.execute(
+        f"""SELECT report_code, player_name, role
+            FROM report_players WHERE report_code IN ({q_codes})""",
+        rep_codes_chrono,
+    ).fetchall()
+
+    members: dict[str, dict[str, Any]] = {}
+    for r in rp_rows:
+        rc = r["report_code"]
+        pname = str(r["player_name"])
+        main = alias_to_main.get(pname, pname)
+        ent = members.setdefault(main, {
+            "main": main,
+            "role": str(r["role"] or ""),
+            "codes": set(),
+            "zones": collections.Counter(),
+            "chars": set(),
+            "last_date": "",
+        })
+        if rc not in ent["codes"]:
+            ent["codes"].add(rc)
+            ent["zones"][zone_by_code[rc]] += 1
+        ent["chars"].add(pname)
+        d = date_by_code[rc]
+        if d > ent["last_date"]:
+            ent["last_date"] = d
+            ent["role"] = str(r["role"] or ent["role"])
+
+    filter_main, filter_chars = _resolve_player_query(conn, player) if player else (None, [])
+    if player:
+        needle = player.strip().lower()
+        target_set = {c.lower() for c in filter_chars} | ({filter_main.lower()} if filter_main else set())
+        members = {
+            k: v for k, v in members.items()
+            if (target_set and (k.lower() in target_set or any(c.lower() in target_set for c in v["chars"])))
+            or needle in k.lower()
+            or any(needle in c.lower() for c in v["chars"])
+        }
+
+    out_rows = []
+    for main, ent in sorted(members.items(), key=lambda kv: (-len(kv[1]["codes"]), kv[0].lower())):
+        attended = len(ent["codes"])
+        pct = round(attended / total_raids * 100.0) if total_raids else 0
+        # Current consecutive streak from newest raid backwards
+        streak = 0
+        for rc in rep_codes_chrono:
+            if rc in ent["codes"]:
+                streak += 1
+            else:
+                break
+        zones_s = ", ".join(f"{z}:{cnt}" for z, cnt in sorted(ent["zones"].items()))
+        alts = sorted(c for c in ent["chars"] if c.lower() != main.lower())
+        disp_name = f"{main} (+{','.join(alts)})" if alts else main
+        out_rows.append([
+            disp_name, ent["role"] or "-", f"{attended}/{total_raids}", f"{pct}%",
+            zones_s, streak, ent["last_date"],
+        ])
+
+    scope = f" (zone: `{zone}`)" if zone else ""
+    return _clamp(
+        f"### Raid Attendance{scope} — {total_raids} raid(s)\n\n"
+        + _md_table(["Member", "Role", "Attended", "%", "By Zone", "Streak", "Last Seen"], out_rows)
+    )
+
+
 def query_player(conn: sqlite3.Connection, name: str, report: str | None = None, encounter: str | None = None) -> str:
     ecode = _resolve_report(conn, report)
-    params: list[Any] = [f"%{name.strip()}%"]
-    sql = "SELECT * FROM player_performance WHERE LOWER(player_name) LIKE LOWER(?)"
+    resolved_main, linked_chars = _resolve_player_query(conn, name)
+    if linked_chars:
+        ph = ",".join("?" for _ in linked_chars)
+        params: list[Any] = list(linked_chars)
+        sql = f"SELECT * FROM player_performance WHERE player_name IN ({ph})"
+    else:
+        params = [f"%{name.strip()}%"]
+        sql = "SELECT * FROM player_performance WHERE LOWER(player_name) LIKE LOWER(?)"
     if ecode:
         sql += " AND report_code = ?"
         params.append(ecode)
@@ -2570,10 +3045,14 @@ def query_player(conn: sqlite3.Connection, name: str, report: str | None = None,
     if not rows:
         return f"No player records matching `{name}`."
 
-    exact_name = rows[0]["player_name"]
-    lines = [f"### Player Profile: {exact_name}\n"]
-    r_params: list[Any] = [exact_name]
-    r_sql = "SELECT raid_date, report_code, spec, ilvl, missing_std_enchants_count, weak_items_count, prebis_pct, consume_score, elixir_uptime_pct, food_uptime_pct, missing_consumes FROM player_readiness WHERE player_name = ?"
+    exact_name = resolved_main or rows[0]["player_name"]
+    alts = [c for c in linked_chars if c.lower() != exact_name.lower()]
+    alt_note = f" (alts: {', '.join(alts)})" if alts else ""
+    lines = [f"### Player Profile: {exact_name}{alt_note}\n"]
+    match_names = linked_chars or [rows[0]["player_name"]]
+    r_ph = ",".join("?" for _ in match_names)
+    r_params: list[Any] = list(match_names)
+    r_sql = f"SELECT raid_date, report_code, player_name, spec, ilvl, missing_std_enchants_count, weak_items_count, prebis_pct, consume_score, elixir_uptime_pct, food_uptime_pct, missing_consumes FROM player_readiness WHERE player_name IN ({r_ph})"
     if ecode:
         r_sql += " AND report_code = ?"
         r_params.append(ecode)
@@ -2709,6 +3188,7 @@ def query_gear(
     encounter: str | None = None,
     player: str | None = None,
     exceptions_only: bool = False,
+    mode: str | None = None,
 ) -> str:
     ecode = _resolve_report(conn, report)
     if not player:
@@ -2730,8 +3210,64 @@ def query_gear(
               r["prebis_pct"], r["consume_score"]] for r in rows],
         ))
 
-    params = [f"%{player.strip()}%"]
-    sql = "SELECT * FROM player_gear WHERE LOWER(player_name) LIKE LOWER(?)"
+    resolved_main, linked_chars = _resolve_player_query(conn, player)
+    target_names = linked_chars or []
+
+    # WoWSims BiS / Pre-BiS diff mode
+    if str(mode or "").strip().lower() == "diff":
+        has_diff = bool(
+            conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='player_gear_diff'").fetchone()
+        )
+        if not has_diff:
+            return "No `player_gear_diff` table found in this DB. Run `python3 scripts/raid_db.py build`."
+        if target_names:
+            ph = ",".join("?" for _ in target_names)
+            drows = conn.execute(
+                f"SELECT * FROM player_gear_diff WHERE player_name IN ({ph}) ORDER BY player_name, COALESCE(wcl_slot, 99), slot",
+                target_names,
+            ).fetchall()
+        else:
+            drows = conn.execute(
+                "SELECT * FROM player_gear_diff WHERE LOWER(player_name) LIKE LOWER(?) ORDER BY player_name, COALESCE(wcl_slot, 99), slot",
+                (f"%{player.strip()}%",),
+            ).fetchall()
+        if not drows:
+            return f"No WoWSims gear diff matching player `{player}`."
+        chosen_p = resolved_main if (resolved_main and any(r["player_name"] == resolved_main for r in drows)) else drows[0]["player_name"]
+        drows = [r for r in drows if r["player_name"] == chosen_p]
+        if exceptions_only:
+            drows = [r for r in drows if r["status"] == "Upgrade Available" or not r["enchant_ok"]]
+        if not drows:
+            return f"### Gear vs. WoWSims Diff: {chosen_p}\n\nAll slots match BiS and recommended enchants!"
+        hdr = f"### Gear vs. WoWSims BiS / Pre-BiS: {chosen_p} ({drows[0]['spec']}) — {drows[0]['raid_date']}\n\n"
+        body = _md_table(
+            ["Slot", "Equipped (iLvl)", "Status", "Target Upgrade", "Drop Source", "Enchant (Rec)"],
+            [[
+                r["slot"],
+                f"{r['equipped_item_name']} ({r['equipped_ilvl']})" if r["equipped_item_name"] else "-",
+                r["status"],
+                f"{r['target_item_name']} ({r['target_ilvl']})" if r["target_item_name"] else "-",
+                r["target_source"] or "-",
+                (r["equipped_enchant"] or "MISSING") + (f" [rec: {r['recommended_enchant']}]" if (not r["enchant_ok"] and r["recommended_enchant"]) else ""),
+            ] for r in drows],
+        )
+        # Missing consumables reminder from latest player_readiness + sim_consumables
+        notes: list[str] = []
+        rrow = conn.execute(
+            "SELECT elixir_uptime_pct, food_uptime_pct, weapon_enchant_pct, missing_consumes FROM player_readiness WHERE player_name = ? ORDER BY raid_date DESC LIMIT 1",
+            (chosen_p,),
+        ).fetchone()
+        if rrow and rrow["missing_consumes"]:
+            notes.append(f"**Missing Consumables (latest raid):** {rrow['missing_consumes']}")
+        return _clamp(hdr + body + ("\n\n" + "\n".join(notes) if notes else ""))
+
+    if target_names:
+        ph = ",".join("?" for _ in target_names)
+        params = list(target_names)
+        sql = f"SELECT * FROM player_gear WHERE player_name IN ({ph})"
+    else:
+        params = [f"%{player.strip()}%"]
+        sql = "SELECT * FROM player_gear WHERE LOWER(player_name) LIKE LOWER(?)"
     if ecode:
         sql += " AND report_code = ?"
         params.append(ecode)
@@ -3289,6 +3825,8 @@ def run_query(args: dict[str, Any], db_path: str = DEFAULT_DB_PATH) -> str:
                 flagged_only=bool(args.get("flagged_only", True)),
                 limit=int(args.get("limit") or 25),
             )
+        if action == "attendance":
+            return query_attendance(conn, zone=args.get("zone"), player=args.get("player"))
         if action == "gear":
             return query_gear(
                 conn,
@@ -3296,6 +3834,7 @@ def run_query(args: dict[str, Any], db_path: str = DEFAULT_DB_PATH) -> str:
                 encounter=args.get("encounter"),
                 player=args.get("player"),
                 exceptions_only=bool(args.get("exceptions_only", False)),
+                mode=args.get("mode"),
             )
         if action == "casts":
             return query_casts(
@@ -3487,11 +4026,16 @@ def main() -> None:
     pm.add_argument("--all", action="store_true", help="Include unflagged abilities")
     pm.add_argument("--limit", type=int, default=25)
 
-    pg = sub.add_parser("gear", help="Query roster exceptions or player gear snapshot")
+    pg = sub.add_parser("gear", help="Query roster exceptions, player gear snapshot, or WoWSims diff")
     pg.add_argument("--report")
     pg.add_argument("--encounter")
     pg.add_argument("--player")
     pg.add_argument("--exceptions-only", action="store_true")
+    pg.add_argument("--mode", choices=["snapshot", "diff"], help="Use 'diff' for WoWSims BiS/Pre-BiS upgrade diff")
+
+    pat = sub.add_parser("attendance", help="Consolidated raid attendance, streak & linked alts")
+    pat.add_argument("--zone")
+    pat.add_argument("--player")
 
     pc = sub.add_parser("casts", help="Query ability cast counts and CPM")
     pc.add_argument("--report")
@@ -3615,8 +4159,10 @@ def main() -> None:
     elif ns.cmd == "gear":
         req.update({
             "report": ns.report, "encounter": ns.encounter, "player": ns.player,
-            "exceptions_only": ns.exceptions_only,
+            "exceptions_only": ns.exceptions_only, "mode": ns.mode,
         })
+    elif ns.cmd == "attendance":
+        req.update({"zone": ns.zone, "player": ns.player})
     elif ns.cmd == "casts":
         req.update({
             "report": ns.report, "encounter": ns.encounter, "player": ns.player,

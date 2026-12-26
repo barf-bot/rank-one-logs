@@ -195,6 +195,67 @@ class TestRaidDb(unittest.TestCase):
         cons_out = raid_db.run_query({"action": "sim", "consumable": "flask"}, db_path=self.db_path)
         self.assertIn("Flask of", cons_out)
 
+    def test_roster_alt_linking_discord_resolution_and_attendance(self) -> None:
+        # Build a temp ref_dir with a roster.json mapping Slacker + alt + Discord ID
+        ref_tmp = os.path.join(self.tmpdir, "ref")
+        os.makedirs(ref_tmp, exist_ok=True)
+        with open(os.path.join(ref_tmp, "roster.json"), "w", encoding="utf-8") as fh:
+            json.dump({
+                "members": [{
+                    "main": "Slacker",
+                    "alts": ["SlackerAlt"],
+                    "discord_id": "998877665544332211",
+                    "discord_name": "slacker_dc",
+                    "role": "dps",
+                    "active": True,
+                }]
+            }, fh)
+        raid_db.build_db(
+            data_dir=self.tmpdir,
+            ref_dir=ref_tmp,
+            db_path=self.db_path,
+            editorial_dir=os.path.join(self.tmpdir, "editorial"),
+        )
+        p_out = raid_db.run_query({"action": "player", "player": "<@998877665544332211>"}, db_path=self.db_path)
+        self.assertIn("Slacker", p_out)
+        self.assertIn("alts: SlackerAlt", p_out)
+
+        p_alt = raid_db.run_query({"action": "player", "player": "SlackerAlt"}, db_path=self.db_path)
+        self.assertIn("Player Profile: Slacker", p_alt)
+
+        att = raid_db.run_query({"action": "attendance"}, db_path=self.db_path)
+        self.assertIn("Raid Attendance", att)
+        self.assertIn("Slacker", att)
+        self.assertIn("1/1", att)
+
+    def test_player_gear_diff_on_real_repo_db(self) -> None:
+        real_db = os.path.join(ROOT, "data", "raids.sqlite")
+        if not os.path.isfile(real_db):
+            self.skipTest("data/raids.sqlite not built locally")
+        out = raid_db.run_query(
+            {"action": "gear", "player": "Illinari Moonshadow", "mode": "diff"},
+            db_path=real_db,
+        )
+        self.assertIn("Gear vs. WoWSims BiS / Pre-BiS", out)
+        self.assertIn("Illinari Moonshadow", out)
+
+        # Missing preset spec (Druid-Restoration) handled gracefully
+        resto_out = raid_db.run_query(
+            {"action": "gear", "player": "Mr Loverlover", "mode": "diff"},
+            db_path=real_db,
+        )
+        self.assertIn("No Preset", resto_out)
+
+        # No duplicate ring suggestion when neither Finger 1 nor Finger 2 is preset
+        bal_conn = sqlite3.connect(real_db)
+        f_targets = [
+            r[0] for r in bal_conn.execute(
+                "SELECT target_item_id FROM player_gear_diff WHERE player_name = 'Barf Yznarf' AND slot IN ('Finger 1', 'Finger 2') AND target_item_id IS NOT NULL"
+            ).fetchall()
+        ]
+        bal_conn.close()
+        self.assertEqual(len(f_targets), len(set(f_targets)))
+
 
 if __name__ == "__main__":
     unittest.main()

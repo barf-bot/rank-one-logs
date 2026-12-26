@@ -443,11 +443,11 @@
     }
   }
 
-  // Interactive floating tooltips for inline SVG boss progression charts
+  // Interactive floating tooltips for inline SVG boss progression & clump mini-map charts
   function initSvgTooltips() {
-    document.querySelectorAll(".prog-chart-card").forEach((card) => {
-      const circles = card.querySelectorAll("circle[data-tip]");
-      if (!circles.length) return;
+    document.querySelectorAll(".prog-chart-card, .clump-map-card").forEach((card) => {
+      const markers = card.querySelectorAll("circle[data-tip], polygon[data-tip]");
+      if (!markers.length) return;
 
       const tip = document.createElement("div");
       tip.className = "svg-tooltip";
@@ -479,12 +479,50 @@
         tip.hidden = true;
       }
 
-      circles.forEach((c) => {
+      markers.forEach((c) => {
         c.addEventListener("mouseenter", show);
         c.addEventListener("mousemove", show);
         c.addEventListener("mouseleave", hide);
         c.addEventListener("focus", show);
         c.addEventListener("blur", hide);
+      });
+    });
+  }
+
+  // Copy-to-clipboard button for enchant & consumable shopping lists
+  function initCopyChecklists() {
+    document.querySelectorAll(".btn-copy-checklist").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".checklist-card");
+        const pre = card ? card.querySelector(".checklist-pre") : null;
+        if (!pre) return;
+        const txt = pre.textContent || "";
+        const done = () => {
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          btn.classList.add("btn-gold");
+          window.setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("btn-gold");
+          }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(() => {});
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            done();
+          } catch (_err) {
+            /* ignore */
+          }
+          document.body.removeChild(ta);
+        }
       });
     });
   }
@@ -497,6 +535,7 @@
     initIndexFilters();
     initRosterFilters();
     initSvgTooltips();
+    initCopyChecklists();
   }
 
   initIconFallback();

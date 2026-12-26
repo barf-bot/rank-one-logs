@@ -835,6 +835,120 @@ def render_boss_progression_page(
             f"</details>"
         )
 
+    # 5b. Worst Positioning / Clump Mini-Maps (Static SVG)
+    clump_cols = {r[1] for r in conn.execute("PRAGMA table_info(clump_events)").fetchall()}
+    if "actors_json" in clump_cols:
+        clump_rows = conn.execute(
+            """SELECT * FROM clump_events
+               WHERE encounter_id = ? AND actors_json IS NOT NULL AND actors_json != '[]' AND actors_json != ''
+               ORDER BY min_dist_yd ASC, player_count DESC, total_dmg DESC
+               LIMIT 3""",
+            (encounter_id,),
+        ).fetchall()
+        clump_svgs = [bs.render_clump_map_svg(cr) for cr in clump_rows]
+        clump_svgs = [s for s in clump_svgs if s]
+        if clump_svgs:
+            sections.append(
+                f'<details class="report-section kind-boss" id="clump-maps" data-default-open="false">'
+                f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
+                f'<span class="section-title-wrap"><span class="section-title">Worst Positioning / Clump Snapshots</span></span>'
+                f'<span class="badge-group">{bs.render_badge(f"{len(clump_svgs)} maps", "pill-spread")}</span></summary>'
+                f'<div class="section-body"><div class="clump-maps-grid">{"".join(clump_svgs)}</div></div>'
+                f"</details>"
+            )
+
+    # 5c. Guild Upgrade Drops (WoWSims BiS / Pre-BiS matching this boss)
+    has_diff_tbl = bool(
+        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='player_gear_diff'").fetchone()
+    )
+    if has_diff_tbl and boss_name:
+        drop_rows = conn.execute(
+            """SELECT item_id, name, slot_name, ilvl, source
+               FROM sim_items
+               WHERE LOWER(source) LIKE LOWER(?)
+               ORDER BY ilvl DESC, name ASC""",
+            (f"Drop: {boss_name}%",),
+        ).fetchall()
+        if drop_rows:
+            drop_map = {int(r["item_id"]): r for r in drop_rows}
+            d_ids = list(drop_map.keys())
+            ph = ",".join("?" for _ in d_ids)
+            preset_hits = conn.execute(
+                f"""SELECT DISTINCT item_id, wcl_spec, tier
+                    FROM sim_presets WHERE item_id IN ({ph})""",
+                d_ids,
+            ).fetchall()
+            spec_tier_by_item: dict[int, dict[str, str]] = {}
+            for pr in preset_hits:
+                iid = int(pr["item_id"])
+                wsp = str(pr["wcl_spec"])
+                tk = str(pr["tier"]).lower()
+                cur_t = spec_tier_by_item.setdefault(iid, {}).get(wsp)
+                if cur_t != "bis":
+                    spec_tier_by_item[iid][wsp] = tk
+
+            # Active raiders from player_gear_diff
+            raider_gear = conn.execute(
+                """SELECT player_name, spec, wcl_slot, equipped_item_id, status
+                   FROM player_gear_diff"""
+            ).fetchall()
+            needs_trs: list[str] = []
+            for iid, dr in sorted(drop_map.items(), key=lambda kv: (-int(kv[1]["ilvl"] or 0), kv[1]["name"].lower())):
+                st_map = spec_tier_by_item.get(iid) or {}
+                if not st_map:
+                    continue
+                needers_bis: list[str] = []
+                needers_pre: list[str] = []
+                seen_p: set[str] = set()
+                for rg in raider_gear:
+                    pn = str(rg["player_name"])
+                    if pn in seen_p:
+                        continue
+                    tier_want = st_map.get(str(rg["spec"]))
+                    if not tier_want:
+                        continue
+                    if int(rg["equipped_item_id"] or 0) == iid or rg["status"] == "BiS":
+                        continue
+                    # Match slot loosely (pool dual rings/trinkets)
+                    sn = str(dr["slot_name"] or "")
+                    rg_slot = int(rg["wcl_slot"]) if rg["wcl_slot"] is not None else -1
+                    slot_match = (
+                        (sn in ("Finger 1", "Finger 2") and rg_slot in (10, 11))
+                        or (sn in ("Trinket 1", "Trinket 2") and rg_slot in (12, 13))
+                        or (sn and sn == {"0": "Head", "1": "Neck", "2": "Shoulder", "4": "Chest", "5": "Waist", "6": "Legs", "7": "Feet", "8": "Wrist", "9": "Hands", "14": "Back", "15": "Main Hand", "16": "Off Hand", "17": "Ranged"}.get(str(rg_slot), ""))
+                    )
+                    if not slot_match:
+                        continue
+                    seen_p.add(pn)
+                    (needers_bis if tier_want == "bis" else needers_pre).append(pn)
+                all_needers = sorted(needers_bis) + sorted(needers_pre)
+                if not all_needers:
+                    continue
+                tier_pill = bs.render_badge("BiS", "pill-kill") if needers_bis else bs.render_badge("Pre-BiS", "pill-ok")
+                chips = " ".join(
+                    bs.render_player_chip(pn, global_roster, icons, size=14, asset_prefix="../assets")
+                    for pn in all_needers[:10]
+                )
+                if len(all_needers) > 10:
+                    chips += f' <span class="muted">+{len(all_needers) - 10}</span>'
+                needs_trs.append(bs.tr_row([
+                    bs.td(f"<strong>{bs.esc(dr['name'])}</strong>", "left", sort_val=dr["name"].lower()),
+                    bs.td(bs.esc(dr["slot_name"] or "-"), "left"),
+                    bs.td(str(dr["ilvl"] or "-"), "right", sort_val=dr["ilvl"] or 0),
+                    bs.td(tier_pill, "left", sort_val=0 if needers_bis else 1),
+                    bs.td(chips, "left", sort_val=len(all_needers)),
+                ]))
+            if needs_trs:
+                sections.append(
+                    f'<details class="report-section kind-gear" id="guild-upgrade-drops" data-default-open="false">'
+                    f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
+                    f'<span class="section-title-wrap"><span class="section-title">Guild Upgrade Drops (WoWSims BiS / Pre-BiS)</span></span>'
+                    f'<span class="badge-group">{bs.render_badge(f"{len(needs_trs)} drops needed", "pill-gold")}</span></summary>'
+                    f'<div class="section-body">'
+                    f'{bs.render_data_table([("Item", "left"), ("Slot", "left"), ("iLvl", "right"), ("Tier", "left"), ("Raiders Who Need", "left")], needs_trs)}'
+                    f'</div></details>'
+                )
+
     # 6. Top Guild Performers & Tank Logs on This Boss
     perf_all = conn.execute(
         """SELECT pp.*, r.slug AS report_slug

@@ -299,6 +299,156 @@ def render_badge(label: str, css_class: str) -> str:
     return f'<span class="pill {css_class}">{esc(label)}</span>'
 
 
+def _render_delta_chip(label: str, tone: str = "flat", title: str = "") -> str:
+    t = tone if tone in ("good", "bad", "flat") else "flat"
+    t_attr = f' title="{esc(title)}"' if title else ""
+    return f'<span class="delta-chip delta-{t}"{t_attr}>{esc(label)}</span>'
+
+
+def _find_previous_zone_report(
+    conn: sqlite3.Connection,
+    rep: sqlite3.Row,
+) -> sqlite3.Row | None:
+    """Return immediately preceding archived report in the same zone (if any)."""
+    zone = rep["zone"] or ""
+    if not zone:
+        return None
+    rdate = rep["raid_date"] or ""
+    start_ms = int(rep["start_ms"] or 0)
+    code = rep["code"]
+    return conn.execute(
+        """SELECT * FROM reports
+           WHERE zone = ? AND code != ?
+             AND (raid_date < ? OR (raid_date = ? AND COALESCE(start_ms, 0) < ?))
+           ORDER BY raid_date DESC, COALESCE(start_ms, 0) DESC, code DESC
+           LIMIT 1""",
+        (zone, code, rdate, rdate, start_ms),
+    ).fetchone()
+
+
+def render_clump_map_svg(clump_row: sqlite3.Row) -> str:
+    """Pure-stdlib inline SVG scatter plot for one clump/spread violation snapshot."""
+    cols = clump_row.keys() if hasattr(clump_row, "keys") else ()
+    raw_actors = clump_row["actors_json"] if "actors_json" in cols else None
+    actors = _loads(raw_actors, [])
+    if not actors:
+        return ""
+    hit_actors = [a for a in actors if a.get("is_hit") and not a.get("is_boss")]
+    if not hit_actors:
+        return ""
+
+    target_yd = float(clump_row["target_spread_yd"] or 8.0)
+    # Determine bounding box around hit actors + spread ring + nearby raiders/boss
+    max_r = max(target_yd * 1.4, 12.0)
+    xs = [float(a.get("x") or 0.0) for a in actors]
+    ys = [float(a.get("y") or 0.0) for a in actors]
+    # Keep view centered near centroid (0,0) and clamp extreme outliers
+    span_x = max([abs(x) for x in xs if abs(x) <= 35.0] + [max_r])
+    span_y = max([abs(y) for y in ys if abs(y) <= 35.0] + [max_r])
+    half_span = max(span_x, span_y, max_r) + 2.5
+
+    w, h = 340.0, 260.0
+    pad = 18.0
+    scale = min((w - 2 * pad) / (2 * half_span), (h - 2 * pad) / (2 * half_span))
+    cx_px, cy_px = w / 2.0, h / 2.0
+
+    def to_px(x_yd: float, y_yd: float) -> tuple[float, float]:
+        return cx_px + x_yd * scale, cy_px - y_yd * scale
+
+    parts: list[str] = [
+        f'<svg class="clump-svg" viewBox="0 0 {int(w)} {int(h)}" role="img" '
+        f'aria-label="Positioning clump snapshot for {esc(clump_row["ability_name"])}">'
+    ]
+    # Subtle crosshair grid
+    parts.append(f'<line class="svg-grid" x1="{pad:.0f}" y1="{cy_px:.1f}" x2="{w - pad:.0f}" y2="{cy_px:.1f}" />')
+    parts.append(f'<line class="svg-grid" x1="{cx_px:.1f}" y1="{pad:.0f}" x2="{cx_px:.1f}" y2="{h - pad:.0f}" />')
+
+    # Dashed spread-violation ring around hit-players centroid (0, 0)
+    ring_r = target_yd * scale
+    parts.append(f'<circle class="svg-spread-ring" cx="{cx_px:.1f}" cy="{cy_px:.1f}" r="{ring_r:.1f}" />')
+
+    # Connecting dashed lines between close hit pairs
+    by_name = {str(a.get("name")): a for a in actors if not a.get("is_boss")}
+    pairs_raw = str(clump_row["close_pairs"] or "")
+    for m in re.finditer(r"([^,]+?)-([^,(]+?)\s*\(([\d.]+)yd\)", pairs_raw):
+        a_nm, b_nm, d_s = m.group(1).strip(), m.group(2).strip(), m.group(3)
+        aa, ab = by_name.get(a_nm), by_name.get(b_nm)
+        if not aa or not ab:
+            continue
+        x1, y1 = to_px(float(aa.get("x") or 0), float(aa.get("y") or 0))
+        x2, y2 = to_px(float(ab.get("x") or 0), float(ab.get("y") or 0))
+        parts.append(f'<line class="svg-clump-line" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" />')
+        mx, my = (x1 + x2) / 2.0, (y1 + y2) / 2.0
+        parts.append(f'<text class="svg-clump-dist-lbl" x="{mx:.1f}" y="{my - 3:.1f}" text-anchor="middle">{esc(d_s)}y</text>')
+
+    # Unhit raiders first (muted background context)
+    for a in actors:
+        if a.get("is_boss") or a.get("is_hit"):
+            continue
+        ax, ay = float(a.get("x") or 0.0), float(a.get("y") or 0.0)
+        if abs(ax) > half_span or abs(ay) > half_span:
+            continue
+        px, py = to_px(ax, ay)
+        cls_low = str(a.get("class") or "").lower()
+        fill_cls = f"svg-cls-{cls_low}" if cls_low in CLASS_NAMES else "svg-cls-default"
+        tip = f"{a.get('name')} ({a.get('class') or a.get('role') or 'raider'}) · safe"
+        parts.append(
+            f'<circle class="svg-actor-dot is-unhit {fill_cls}" cx="{px:.1f}" cy="{py:.1f}" r="3.5" '
+            f'data-tip="{esc(tip)}"><title>{esc(tip)}</title></circle>'
+        )
+
+    # Hit raiders (prominent with white stroke + short label for up to 6 actors)
+    show_labels = len(hit_actors) <= 6
+    for a in hit_actors:
+        px, py = to_px(float(a.get("x") or 0.0), float(a.get("y") or 0.0))
+        cls_low = str(a.get("class") or "").lower()
+        fill_cls = f"svg-cls-{cls_low}" if cls_low in CLASS_NAMES else "svg-cls-default"
+        dmg = int(a.get("dmg") or 0)
+        tip = f"{a.get('name')} · HIT {fmt_num(dmg)}" if dmg else f"{a.get('name')} · HIT"
+        parts.append(
+            f'<circle class="svg-actor-dot is-hit {fill_cls}" cx="{px:.1f}" cy="{py:.1f}" r="5.5" '
+            f'tabindex="0" data-tip="{esc(tip)}"><title>{esc(tip)}</title></circle>'
+        )
+        if show_labels:
+            short = str(a.get("name") or "").split()[0][:10]
+            parts.append(f'<text class="svg-actor-lbl" x="{px:.1f}" y="{py - 8:.1f}" text-anchor="middle">{esc(short)}</text>')
+
+    # Boss diamond marker
+    for a in actors:
+        if not a.get("is_boss"):
+            continue
+        bx, by = float(a.get("x") or 0.0), float(a.get("y") or 0.0)
+        if abs(bx) > half_span or abs(by) > half_span:
+            continue
+        px, py = to_px(bx, by)
+        pts = f"{px:.1f},{py - 7:.1f} {px + 7:.1f},{py:.1f} {px:.1f},{py + 7:.1f} {px - 7:.1f},{py:.1f}"
+        tip = f"{a.get('name') or 'Boss'} (boss)"
+        parts.append(
+            f'<polygon class="svg-boss-marker" points="{pts}" tabindex="0" data-tip="{esc(tip)}">'
+            f'<title>{esc(tip)}</title></polygon>'
+        )
+
+    # Scale bar (target_spread_yd or 10 yd)
+    bar_yd = 10.0 if half_span >= 14.0 else 5.0
+    bar_px = bar_yd * scale
+    bx0, by0 = 14.0, h - 12.0
+    parts.append(f'<line class="svg-scale-bar" x1="{bx0:.1f}" y1="{by0:.1f}" x2="{bx0 + bar_px:.1f}" y2="{by0:.1f}" />')
+    parts.append(f'<text class="svg-axis-lbl" x="{bx0 + bar_px + 5:.1f}" y="{by0 + 3:.1f}">{bar_yd:g} yd</text>')
+    parts.append(f'<text class="svg-axis-lbl" x="{w - 10:.1f}" y="{h - 10:.1f}" text-anchor="end">ring = {target_yd:g} yd</text>')
+    parts.append("</svg>")
+
+    ab_nm = clump_row["ability_name"] or "Clump"
+    off_s = fmt_dur_s(clump_row["offset_s"])
+    head = (
+        '<div class="clump-map-head">'
+        f'<span class="clump-map-title">{esc(ab_nm)} · #{clump_row["fight_id"]} @{esc(off_s)}</span>'
+        f'<span class="pill pill-high">min {clump_row["min_dist_yd"]} yd · {clump_row["player_count"]} hit</span>'
+        '</div>'
+    )
+    cap = f'<div class="prog-chart-caption muted">{fmt_num(clump_row["total_dmg"])} dmg · {esc(clump_row["players_hit"] or "")}</div>'
+    return f'<div class="clump-map-card">{head}{"".join(parts)}{cap}</div>'
+
+
 @dataclass
 class IconCatalog:
     zone_ids: dict[str, int] = field(default_factory=dict)
@@ -728,14 +878,17 @@ def _render_scorecard_section(
     encs: list[sqlite3.Row],
     boss_targets: dict[int, str],
     icons: IconCatalog,
+    prev_encs_by_eid: dict[int, sqlite3.Row] | None = None,
 ) -> str:
     if not encs:
         return ""
+    prev_map = prev_encs_by_eid or {}
     tr_list: list[str] = []
     kills_cnt = 0
     for idx, e in enumerate(encs):
         eager = idx < 15
         eid = e["encounter_id"]
+        pe = prev_map.get(eid)
         bname = e["encounter_name"] or f"Encounter {eid}"
         b_ic = icons.boss_icon_html(bname, 18, encounter_id=eid, eager=eager)
         target = boss_targets.get(eid)
@@ -747,19 +900,55 @@ def _render_scorecard_section(
         else:
             boss_cell = f'<span class="icon-inline">{b_ic}<span>{esc(bname)}</span></span>'
 
+        pulls_txt = f"{e['pulls']} ({e['kills']}K/{e['wipes']}W)"
+        if pe is not None:
+            dw = int(e["wipes"] or 0) - int(pe["wipes"] or 0)
+            if dw != 0:
+                pulls_txt += _render_delta_chip(
+                    f"{dw:+d}W", "good" if dw < 0 else "bad",
+                    f"vs prev run ({int(pe['wipes'] or 0)}W)",
+                )
+
         is_kill = bool(e["best_kill"])
         if is_kill:
             kills_cnt += 1
             res_html = render_badge("KILL", "pill-kill")
+            if pe is not None and not bool(pe["best_kill"]):
+                res_html += _render_delta_chip("NEW KILL", "good", "Previously a wipe")
             res_sort = 0.0
         else:
             pct = e["best_hp_left_pct"]
             res_html = render_badge(f"{pct:.2f}% left" if pct is not None else "wipe", "pill-pct-left")
+            if pe is not None and not bool(pe["best_kill"]) and pct is not None and pe["best_hp_left_pct"] is not None:
+                prev_pct = float(pe["best_hp_left_pct"])
+                dpct = float(pct) - prev_pct
+                if abs(dpct) >= 0.5:
+                    res_html += _render_delta_chip(
+                        f"{prev_pct:.1f}% → {float(pct):.1f}%",
+                        "good" if dpct < 0 else "bad",
+                        "Best pull HP% vs prev run",
+                    )
             res_sort = float(pct) if pct is not None else 100.0
 
         dur_s = e["best_duration_s"]
         med_s = e["median_kill_duration_s"]
         dur_txt = fmt_dur_s(dur_s) + (f" ({fmt_dur_s(med_s)})" if med_s else "")
+        if pe is not None and is_kill and bool(pe["best_kill"]) and dur_s and pe["best_duration_s"]:
+            dd = int(dur_s) - int(pe["best_duration_s"])
+            if abs(dd) >= 3:
+                dur_txt += _render_delta_chip(
+                    f"{dd:+d}s", "good" if dd < 0 else "bad",
+                    f"vs prev kill ({fmt_dur_s(pe['best_duration_s'])})",
+                )
+
+        ed_html = str(e["early_deaths"])
+        if pe is not None:
+            ded = int(e["early_deaths"] or 0) - int(pe["early_deaths"] or 0)
+            if ded != 0:
+                ed_html += _render_delta_chip(
+                    f"{ded:+d}", "good" if ded < 0 else "bad",
+                    f"vs prev run ({int(pe['early_deaths'] or 0)})",
+                )
 
         bn = e["primary_bottleneck"] or "-"
         bn_ab = e["primary_bottleneck_ability"] or ""
@@ -771,10 +960,10 @@ def _render_scorecard_section(
 
         tr_list.append(tr_row([
             td(boss_cell, "left", "cell-boss"),
-            td(f"{e['pulls']} ({e['kills']}K/{e['wipes']}W)", "right", sort_val=e["pulls"]),
+            td(pulls_txt, "right", sort_val=e["pulls"]),
             td(res_html, "left", sort_val=res_sort),
             td(dur_txt, "right", sort_val=dur_s or 0),
-            td(str(e["early_deaths"]), "right", sort_val=e["early_deaths"]),
+            td(ed_html, "right", sort_val=e["early_deaths"]),
             td(fmt_num(e["raid_dps"]), "right", sort_val=e["raid_dps"] or 0),
             td(fmt_num(e["raid_hps"]), "right", sort_val=e["raid_hps"] or 0),
             td(bn_html, "left"),
@@ -1147,6 +1336,22 @@ def _render_boss_deep_dive_section(
                         nt_bits.append(render_player_chip(nm, roster, icons, size=14, suffix=f" ({h.get('pulls', 1)} pulls)"))
                 if nt_bits:
                     mech_body.append('<p class="md-para"><strong>Non-tanks hit:</strong> ' + ", ".join(nt_bits) + "</p>")
+
+    # Visual Positioning / Clump Mini-Maps (Static SVG from clump_events.actors_json)
+    clump_cols = {r[1] for r in conn.execute("PRAGMA table_info(clump_events)").fetchall()}
+    if "actors_json" in clump_cols:
+        clump_rows = conn.execute(
+            """SELECT * FROM clump_events
+               WHERE report_code = ? AND encounter_id = ?
+                 AND actors_json IS NOT NULL AND actors_json != '[]' AND actors_json != ''
+               ORDER BY min_dist_yd ASC, player_count DESC, total_dmg DESC
+               LIMIT 3""",
+            (code, eid),
+        ).fetchall()
+        clump_svgs = [s for s in (render_clump_map_svg(cr) for cr in clump_rows) if s]
+        if clump_svgs:
+            mech_body.append('<h4 class="sub-banner">Worst Spread / Clump Snapshots</h4>')
+            mech_body.append(f'<div class="clump-maps-grid">{"".join(clump_svgs)}</div>')
 
     if mech_body:
         flagged_cnt = sum(1 for m in shown_mechs if m["flagged"])
@@ -1994,6 +2199,37 @@ def render_raid_report_page(
         "SELECT * FROM encounters WHERE report_code = ? ORDER BY sort_order ASC",
         (code,),
     ).fetchall()
+    prev_rep = _find_previous_zone_report(conn, rep)
+    prev_encs_by_eid: dict[int, sqlite3.Row] = {}
+    prev_early_d = prev_avoid_dmg = prev_miss_ench = None
+    if prev_rep is not None:
+        pcode = prev_rep["code"]
+        prev_encs_by_eid = {
+            int(r["encounter_id"]): r
+            for r in conn.execute("SELECT * FROM encounters WHERE report_code = ?", (pcode,)).fetchall()
+        }
+        prev_early_d = sum(int(r["early_deaths"] or 0) for r in prev_encs_by_eid.values())
+        prev_avoid_dmg = int(
+            conn.execute(
+                "SELECT COALESCE(SUM(total_dmg), 0) FROM mechanic_offenders WHERE report_code = ? AND flagged = 1",
+                (pcode,),
+            ).fetchone()[0]
+            or 0
+        )
+        prev_miss_ench = int(
+            conn.execute(
+                "SELECT COALESCE(SUM(missing_std_enchants_count), 0) FROM player_readiness WHERE report_code = ?",
+                (pcode,),
+            ).fetchone()[0]
+            or 0
+        )
+    cur_avoid_dmg = int(
+        conn.execute(
+            "SELECT COALESCE(SUM(total_dmg), 0) FROM mechanic_offenders WHERE report_code = ? AND flagged = 1",
+            (code,),
+        ).fetchone()[0]
+        or 0
+    )
     boss_targets, deep_slugs = _boss_targets_for_report(encs)
 
     all_anns = conn.execute(
@@ -2018,7 +2254,7 @@ def render_raid_report_page(
         sections_html.append(prio_html)
         jump_items.append(("top-priorities", "Priorities"))
 
-    sc_html = _render_scorecard_section(encs, boss_targets, icons)
+    sc_html = _render_scorecard_section(encs, boss_targets, icons, prev_encs_by_eid=prev_encs_by_eid)
     if sc_html:
         sections_html.append(sc_html)
         jump_items.append(("raid-boss-scorecard", "Scorecard"))
@@ -2073,12 +2309,23 @@ def render_raid_report_page(
     killed_bosses = sum(1 for e in encs if e["best_kill"])
     kpi_cards: list[str] = []
 
+    clear_delta = ""
+    if prev_rep is not None:
+        dw_tot = wipes - int(prev_rep["wipes"] or 0)
+        dk_tot = kills - int(prev_rep["kills"] or 0)
+        bits = []
+        if dk_tot != 0:
+            bits.append(_render_delta_chip(f"{dk_tot:+d}K", "good" if dk_tot > 0 else "bad"))
+        if dw_tot != 0:
+            bits.append(_render_delta_chip(f"{dw_tot:+d}W", "good" if dw_tot < 0 else "bad"))
+        clear_delta = "".join(bits)
+
     kpi_cards.append(
         f'<div class="audit-kpi-card tone-{"good" if encs and killed_bosses == len(encs) else "neutral"}">'
         f'<div class="kpi-group">Clear Progress</div>'
         f'<div class="kpi-label">Bosses Cleared</div>'
         f'<div class="kpi-value">{killed_bosses}/{len(encs)}</div>'
-        f'<div class="kpi-detail">{kills} {k_word} · {wipes} {w_word}</div>'
+        f'<div class="kpi-detail">{kills} {k_word} · {wipes} {w_word}{clear_delta}</div>'
         f"</div>"
     )
 
@@ -2114,25 +2361,36 @@ def render_raid_report_page(
     total_avoid_d = sum(int(e["avoidable_deaths"] or 0) for e in encs)
     total_starved_d = sum(int(e["starved_deaths"] or 0) for e in encs)
     d_tone = "good" if total_early_d == 0 else ("warn" if total_early_d <= 10 else "bad")
+    ed_delta = ""
+    if prev_early_d is not None:
+        ded_tot = total_early_d - prev_early_d
+        if ded_tot != 0:
+            ed_delta = _render_delta_chip(f"{ded_tot:+d} vs prev", "good" if ded_tot < 0 else "bad")
     kpi_cards.append(
         f'<div class="audit-kpi-card tone-{d_tone}">'
         f'<div class="kpi-group">Survivability</div>'
         f'<div class="kpi-label">Early Wipe-Trigger Deaths</div>'
-        f'<div class="kpi-value">{total_early_d}</div>'
+        f'<div class="kpi-value">{total_early_d}{ed_delta}</div>'
         f'<div class="kpi-detail">{total_avoid_d} avoidable · {total_starved_d} heal-gap</div>'
         f"</div>"
     )
 
     if readiness_rows:
         full_ench = sum(1 for r in readiness_rows if int(r["missing_std_enchants_count"] or 0) == 0)
+        cur_miss_ench = sum(int(r["missing_std_enchants_count"] or 0) for r in readiness_rows)
         avg_elix = sum(float(r["elixir_uptime_pct"] or 0) for r in readiness_rows) / len(readiness_rows)
         avg_food = sum(float(r["food_uptime_pct"] or 0) for r in readiness_rows) / len(readiness_rows)
         r_tone = "good" if full_ench == len(readiness_rows) else "warn"
+        ench_delta = ""
+        if prev_miss_ench is not None:
+            dme = cur_miss_ench - prev_miss_ench
+            if dme != 0:
+                ench_delta = _render_delta_chip(f"{dme:+d} miss", "good" if dme < 0 else "bad")
         kpi_cards.append(
             f'<div class="audit-kpi-card tone-{r_tone}">'
             f'<div class="kpi-group">Raid Readiness</div>'
             f'<div class="kpi-label">Full Enchants (6/6)</div>'
-            f'<div class="kpi-value">{full_ench}/{len(readiness_rows)}</div>'
+            f'<div class="kpi-value">{full_ench}/{len(readiness_rows)}{ench_delta}</div>'
             f'<div class="kpi-detail">Avg Flask {avg_elix:.0f}% · Food {avg_food:.0f}%</div>'
             f"</div>"
         )
@@ -2180,6 +2438,19 @@ def render_raid_report_page(
         )
     if rep["owner"]:
         stats_pills.append(f'<span class="meta-chip">Uploader: {esc(rep["owner"])}</span>')
+    if prev_rep is not None:
+        wow_chips: list[str] = []
+        dw_tot = wipes - int(prev_rep["wipes"] or 0)
+        if dw_tot != 0:
+            wow_chips.append(_render_delta_chip(f"{dw_tot:+d} wipes", "good" if dw_tot < 0 else "bad"))
+        if prev_avoid_dmg and prev_avoid_dmg > 0:
+            dav_pct = (cur_avoid_dmg - prev_avoid_dmg) / prev_avoid_dmg * 100.0
+            if abs(dav_pct) >= 5.0:
+                wow_chips.append(_render_delta_chip(f"{dav_pct:+.0f}% avoid dmg", "good" if dav_pct < 0 else "bad"))
+        stats_pills.append(
+            f'<a class="meta-chip meta-chip-link" href="./{esc(prev_rep["slug"])}.html">'
+            f'vs {esc(prev_rep["raid_date"] or "")}{"".join(wow_chips)}</a>'
+        )
     if not rep["source_url"]:
         stats_pills.append(f'<span class="meta-chip muted">WCL: {esc(code)}</span>')
 

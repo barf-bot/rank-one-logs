@@ -38,6 +38,35 @@ def _player_parse_badge(
     return '<span class="muted">-</span>', -1.0
 
 
+def _has_table(conn: sqlite3.Connection, name: str) -> bool:
+    return bool(
+        conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)
+        ).fetchone()
+    )
+
+
+def _load_roster_links(
+    conn: sqlite3.Connection,
+) -> tuple[dict[str, str], dict[str, list[str]], dict[str, sqlite3.Row]]:
+    """Return (char->main, main->[alts], main->member_row) if roster tables exist."""
+    char_to_main: dict[str, str] = {}
+    main_to_alts: dict[str, list[str]] = {}
+    members: dict[str, sqlite3.Row] = {}
+    if _has_table(conn, "roster_aliases"):
+        for r in conn.execute(
+            "SELECT character_name, main_name, is_main FROM roster_aliases ORDER BY is_main DESC, character_name ASC"
+        ).fetchall():
+            cn, mn = str(r["character_name"]), str(r["main_name"])
+            char_to_main[cn] = mn
+            if not r["is_main"] and cn.lower() != mn.lower():
+                main_to_alts.setdefault(mn, []).append(cn)
+    if _has_table(conn, "roster_members"):
+        for r in conn.execute("SELECT * FROM roster_members").fetchall():
+            members[str(r["main_name"])] = r
+    return char_to_main, main_to_alts, members
+
+
 def _avg(vals: list[float]) -> float | None:
     return (sum(vals) / len(vals)) if vals else None
 
@@ -127,6 +156,8 @@ def render_players_index_page(
         "SELECT player_name, COUNT(*) AS cnt FROM audits WHERE player_name IS NOT NULL GROUP BY player_name"
     ).fetchall():
         audit_counts[ar["player_name"]] = int(ar["cnt"])
+
+    char_to_main, main_to_alts, _roster_members = _load_roster_links(conn)
 
     roster = bs.RosterLookup(
         by_name={
@@ -234,12 +265,27 @@ def render_players_index_page(
             asset_prefix="../assets",
             eager=eager,
         )
+        linked_main = char_to_main.get(pname)
+        linked_alts = main_to_alts.get(pname, [])
+        link_bits: list[str] = []
+        if linked_main and linked_main.lower() != pname.lower():
+            m_slug = player_slugs.get(linked_main)
+            m_lbl = f'<a href="./{bs.esc(m_slug)}.html">{bs.esc(linked_main)}</a>' if m_slug else bs.esc(linked_main)
+            link_bits.append(f'<span class="pill pill-neutral">Alt of {m_lbl}</span>')
+        elif linked_alts:
+            link_bits.append(bs.render_badge(f"+{len(linked_alts)} alt" if len(linked_alts) == 1 else f"+{len(linked_alts)} alts", "pill-blue"))
+        player_cell = (
+            bs.stack_html([(p_chip, ""), (" ".join(link_bits), "cell-sub")])
+            if link_bits
+            else p_chip
+        )
 
         roles_attr = "|".join(sorted(set(info["roles"] or [role])))
         fmt_specs = " ".join(bs.format_spec_name(sp) for sp in info["specs"])
-        search_txt = f"{pname} {info['class']} {' '.join(info['specs'])} {fmt_specs} {roles_attr}".lower()
+        linked_search = " ".join([linked_main or ""] + linked_alts)
+        search_txt = f"{pname} {linked_search} {info['class']} {' '.join(info['specs'])} {fmt_specs} {roles_attr}".lower()
         row_cells = [
-            bs.td(p_chip, "left", "cell-player", sort_val=pname.lower()),
+            bs.td(player_cell, "left", "cell-player", sort_val=pname.lower()),
             bs.td(spec_html, "left", sort_val=(info["specs"][0] if info["specs"] else "").lower()),
             bs.td(raids_cell, "right", sort_val=raids_cnt),
             bs.td(str(latest_ilvl or "-"), "right", sort_val=latest_ilvl or 0),
@@ -265,6 +311,118 @@ def render_players_index_page(
 
     total_raids = conn.execute("SELECT COUNT(*) FROM reports").fetchone()[0]
     nav_html = bs.render_site_nav("players", "..", title="Guild Roster")
+
+    # Attendance & Role Coverage Matrix
+    all_reports = conn.execute(
+        "SELECT code, slug, raid_date, zone, zone_id, COALESCE(start_ms, 0) AS start_ms FROM reports ORDER BY raid_date DESC, start_ms DESC, code DESC"
+    ).fetchall()
+    attendance_html = ""
+    if all_reports:
+        cov_trs: list[str] = []
+        zone_by_code = {r["code"]: (r["zone"] or "Raid") for r in all_reports}
+        date_by_code = {r["code"]: (r["raid_date"] or "") for r in all_reports}
+        codes_chrono = [r["code"] for r in all_reports]
+        for rep in all_reports:
+            rc = rep["code"]
+            r_roles = conn.execute(
+                "SELECT role, COUNT(*) AS cnt FROM report_players WHERE report_code = ? GROUP BY role",
+                (rc,),
+            ).fetchall()
+            rm = {(x["role"] or "").lower(): int(x["cnt"]) for x in r_roles}
+            tk, hl, dp = rm.get("tank", 0), rm.get("healer", 0), rm.get("dps", 0)
+            tot = tk + hl + dp
+            z_ic = icons.zone_icon_html(rep["zone"] or "", 15, zone_id=rep["zone_id"])
+            cov_trs.append(bs.tr_row([
+                bs.td(f'<a href="../reports/{bs.esc(rep["slug"])}.html">{bs.esc(rep["raid_date"])}</a>', "left", sort_val=rep["raid_date"] or ""),
+                bs.td(f'<span class="icon-inline">{z_ic}<span>{bs.esc(rep["zone"] or "")}</span></span>', "left"),
+                bs.td(str(tk), "right", sort_val=tk),
+                bs.td(str(hl), "right", sort_val=hl),
+                bs.td(str(dp), "right", sort_val=dp),
+                bs.td(f"<strong>{tot}</strong>", "right", sort_val=tot),
+            ]))
+        cov_tbl = bs.render_data_table(
+            [("Raid Date", "left"), ("Zone", "left"), ("Tanks", "right"), ("Healers", "right"), ("DPS", "right"), ("Total", "right")],
+            cov_trs,
+        )
+
+        # Consolidated member attendance (grouped by main via roster_aliases)
+        mem_att: dict[str, dict[str, Any]] = {}
+        for row in rp_rows:
+            rc = row["code"]
+            pname = str(row["player_name"])
+            main = char_to_main.get(pname, pname)
+            ent = mem_att.setdefault(main, {
+                "main": main,
+                "class": (row["class"] or "").lower(),
+                "role": (row["role"] or "").lower(),
+                "codes": set(),
+                "zones": {},
+                "chars": set(),
+                "last_date": "",
+            })
+            if rc not in ent["codes"]:
+                ent["codes"].add(rc)
+                zn = zone_by_code.get(rc, "Raid")
+                ent["zones"][zn] = ent["zones"].get(zn, 0) + 1
+            ent["chars"].add(pname)
+            d = date_by_code.get(rc, "")
+            if d > ent["last_date"]:
+                ent["last_date"] = d
+                ent["role"] = (row["role"] or ent["role"]).lower()
+                if pname == main and row["class"]:
+                    ent["class"] = (row["class"] or "").lower()
+
+        att_trs: list[str] = []
+        for main, ent in sorted(mem_att.items(), key=lambda kv: (-len(kv[1]["codes"]), kv[0].lower())):
+            att_n = len(ent["codes"])
+            att_pct = (att_n / len(codes_chrono) * 100.0) if codes_chrono else 0.0
+            streak = 0
+            for rc in codes_chrono:
+                if rc in ent["codes"]:
+                    streak += 1
+                else:
+                    break
+            m_chip = bs.render_player_chip(
+                main, roster, icons, size=15,
+                role_override=ent["role"], cls_override=ent["class"],
+                asset_prefix="../assets",
+            )
+            alts_played = sorted(c for c in ent["chars"] if c.lower() != main.lower())
+            if alts_played:
+                alt_links = []
+                for an in alts_played:
+                    asl = player_slugs.get(an)
+                    alt_links.append(f'<a href="./{bs.esc(asl)}.html">{bs.esc(an)}</a>' if asl else bs.esc(an))
+                m_cell = bs.stack_html([(m_chip, ""), ("Alts: " + ", ".join(alt_links), "cell-sub")])
+            else:
+                m_cell = m_chip
+            zone_s = " · ".join(f"{z}: {cnt}" for z, cnt in sorted(ent["zones"].items()))
+            att_trs.append(bs.tr_row([
+                bs.td(m_cell, "left", "cell-player", sort_val=main.lower()),
+                bs.td(bs.esc(bs.ROLE_TITLES.get(ent["role"], ent["role"].capitalize() or "-")), "left"),
+                bs.td(f"{att_n}/{len(codes_chrono)}", "right", sort_val=att_n),
+                bs.td(bs.render_pct_bar(att_pct, warn_below=75.0, bad_below=40.0), "right", sort_val=att_pct),
+                bs.td(bs.esc(zone_s), "left"),
+                bs.td(f"{streak}" if streak else '<span class="muted">0</span>', "right", sort_val=streak),
+                bs.td(bs.esc(ent["last_date"]), "left", sort_val=ent["last_date"]),
+            ]))
+        att_tbl = bs.render_data_table(
+            [
+                ("Member", "left"), ("Role", "left"), ("Raids", "right"), ("Attendance", "right"),
+                ("By Zone", "left"), ("Streak", "right"), ("Last Seen", "left"),
+            ],
+            att_trs,
+        )
+        attendance_html = (
+            f'<details class="report-section kind-readiness" id="attendance-matrix" data-default-open="true" open>'
+            f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
+            f'<span class="section-title-wrap"><span class="section-title">Attendance &amp; Role Coverage Matrix</span></span>'
+            f'<span class="badge-group">{bs.render_badge(f"{len(mem_att)} members · {len(codes_chrono)} raids", "pill-neutral")}</span></summary>'
+            f'<div class="section-body">'
+            f'<h4 class="sub-banner">Role Coverage by Raid</h4>{cov_tbl}'
+            f'<h4 class="sub-banner">Member Attendance &amp; Streak</h4>{att_tbl}'
+            f'</div></details>'
+        )
 
     body_html = f"""
 <header class="index-hero">
@@ -296,6 +454,8 @@ def render_players_index_page(
   <section class="index-section">
     {tbl}
   </section>
+
+  {attendance_html}
 </main>
 """
     return bs.render_page_shell(
@@ -850,6 +1010,108 @@ def render_player_career_page(
             f"</details>"
         )
 
+    # 3b. Gear vs. WoWSims BiS / Pre-BiS Diff + Shopping List
+    if _has_table(conn, "player_gear_diff"):
+        diff_rows = conn.execute(
+            "SELECT * FROM player_gear_diff WHERE player_name = ? ORDER BY COALESCE(wcl_slot, 99), slot",
+            (player_name,),
+        ).fetchall()
+        if diff_rows:
+            bis_cnt = sum(1 for d in diff_rows if d["status"] == "BiS")
+            pre_cnt = sum(1 for d in diff_rows if d["status"] == "Pre-BiS")
+            upg_cnt = sum(1 for d in diff_rows if d["status"] == "Upgrade Available")
+            no_preset = all(d["status"] == "No Preset" for d in diff_rows)
+
+            d_trs: list[str] = []
+            missing_ench_lines: list[str] = []
+            for d in diff_rows:
+                st = d["status"] or "-"
+                st_cls = {
+                    "BiS": "pill-kill",
+                    "Pre-BiS": "pill-ok",
+                    "Upgrade Available": "pill-med",
+                    "2H Equipped": "pill-neutral",
+                    "2H / Optional": "pill-neutral",
+                }.get(st, "pill-neutral")
+                st_sort = {"Upgrade Available": 0, "Pre-BiS": 1, "BiS": 2}.get(st, 3)
+
+                eq_txt = f"{d['equipped_item_name']} ({d['equipped_ilvl']})" if d["equipped_item_name"] else "-"
+                if d["target_item_name"]:
+                    tgt_lines = [(f"<strong>{bs.esc(d['target_item_name'])}</strong> ({d['target_ilvl']})", "")]
+                    if d["target_source"]:
+                        tgt_lines.append((bs.esc(d["target_source"]), "cell-sub"))
+                    tgt_html = bs.stack_html(tgt_lines)
+                else:
+                    tgt_html = '<span class="muted">-</span>'
+
+                eq_e = d["equipped_enchant"] or ""
+                rec_e = d["recommended_enchant"] or ""
+                if not d["enchant_ok"]:
+                    ench_lines = [(f'<span class="cell-warn">{bs.esc(eq_e or "MISSING")}</span>', "")]
+                    if rec_e:
+                        ench_lines.append((f"Rec: {bs.esc(rec_e)}", "cell-sub"))
+                        missing_ench_lines.append(f"- [ ] {d['slot']}: {rec_e}")
+                    else:
+                        missing_ench_lines.append(f"- [ ] {d['slot']}: Enchant missing")
+                    ench_html = bs.stack_html(ench_lines)
+                elif eq_e:
+                    ench_html = f'<span class="text-kill">{bs.esc(eq_e)}</span>'
+                else:
+                    ench_html = '<span class="muted">-</span>'
+
+                d_trs.append(bs.tr_row([
+                    bs.td(f"<strong>{bs.esc(d['slot'])}</strong>", "left", sort_val=d["wcl_slot"] if d["wcl_slot"] is not None else 99),
+                    bs.td(bs.esc(eq_txt), "left"),
+                    bs.td(bs.render_badge(st, st_cls), "left", sort_val=st_sort),
+                    bs.td(tgt_html, "left"),
+                    bs.td(ench_html, "left", sort_val=0 if not d["enchant_ok"] else 1),
+                ]))
+
+            diff_tbl = bs.render_data_table(
+                [("Slot", "left"), ("Equipped (iLvl)", "left"), ("Status", "left"), ("Upgrade & Drop Source", "left"), ("Enchant", "left")],
+                d_trs,
+            )
+
+            # Copyable shopping list (enchants + latest raid missing consumes)
+            shop_lines: list[str] = [f"Shopping List — {player_name} ({diff_rows[0]['spec']})"]
+            if missing_ench_lines:
+                shop_lines.append("Enchants:")
+                shop_lines.extend(missing_ench_lines)
+            if readiness_rows and readiness_rows[0]["missing_consumes"]:
+                shop_lines.append("Consumables (from latest raid):")
+                for mc in str(readiness_rows[0]["missing_consumes"]).split("; "):
+                    if mc.strip():
+                        shop_lines.append(f"- [ ] {mc.strip()}")
+            checklist_html = ""
+            if len(shop_lines) > 1:
+                checklist_txt = "\n".join(shop_lines)
+                checklist_html = (
+                    '<div class="checklist-card">'
+                    '<div class="checklist-head">'
+                    '<span class="checklist-title">Enchant &amp; Consumable Shopping List</span>'
+                    '<button type="button" class="btn btn-sm btn-copy-checklist">Copy Checklist</button>'
+                    '</div>'
+                    f'<pre class="checklist-pre">{bs.esc(checklist_txt)}</pre>'
+                    '</div>'
+                )
+
+            if no_preset:
+                diff_badges = bs.render_badge("No WoWSims Preset", "pill-neutral")
+            else:
+                diff_badges = (
+                    bs.render_badge(f"{bis_cnt} BiS", "pill-kill")
+                    + bs.render_badge(f"{pre_cnt} Pre-BiS", "pill-ok")
+                    + bs.render_badge(f"{upg_cnt} Upgrades", "pill-med" if upg_cnt else "pill-neutral")
+                )
+            sections.append(
+                f'<details class="report-section kind-gear" id="gear-bis-diff" data-default-open="false">'
+                f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
+                f'<span class="section-title-wrap"><span class="section-title">Gear vs. WoWSims BiS / Pre-BiS</span></span>'
+                f'<span class="badge-group">{diff_badges}</span></summary>'
+                f'<div class="section-body">{diff_tbl}{checklist_html}</div>'
+                f"</details>"
+            )
+
     # 4. Deaths & Avoidable Damage History
     if offender_rows or death_rows:
         da_parts: list[str] = []
@@ -1025,6 +1287,7 @@ def render_player_career_page(
         )
 
     # Hero pills & header
+    char_to_main, main_to_alts, _roster_members = _load_roster_links(conn)
     cls_ic = icons.class_icon_html(primary_cls, 28, eager=True)
     cls_attr = f"cls-{primary_cls}" if primary_cls in bs.CLASS_NAMES else ""
     meta_pills = []
@@ -1040,6 +1303,21 @@ def render_player_career_page(
         meta_pills.append(f'<span class="meta-chip">iLvl <strong>{latest_ilvl}</strong>{bs.esc(ilvl_trend)}</span>')
     if audits:
         meta_pills.append(f'<span class="meta-chip zone-chip zone-audit">{len(audits)} {"audit" if len(audits) == 1 else "audits"}</span>')
+    linked_main = char_to_main.get(player_name)
+    if linked_main and linked_main.lower() != player_name.lower():
+        mslug = player_slugs.get(linked_main)
+        if mslug:
+            meta_pills.append(f'<a class="meta-chip meta-chip-link" href="./{bs.esc(mslug)}.html">Main: {bs.esc(linked_main)}</a>')
+        else:
+            meta_pills.append(f'<span class="meta-chip">Main: {bs.esc(linked_main)}</span>')
+    else:
+        alts_list = main_to_alts.get(player_name, [])
+        if alts_list:
+            alt_parts = []
+            for an in alts_list:
+                asl = player_slugs.get(an)
+                alt_parts.append(f'<a href="./{bs.esc(asl)}.html">{bs.esc(an)}</a>' if asl else bs.esc(an))
+            meta_pills.append(f'<span class="meta-chip">Alts: {", ".join(alt_parts)}</span>')
 
     hero_btn = (
         f'<a class="btn btn-gold" href="../reports/{bs.esc(latest_report_slug)}.html">Latest Raid Report</a>'

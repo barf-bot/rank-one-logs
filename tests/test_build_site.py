@@ -386,6 +386,28 @@ class TestBuildSite(unittest.TestCase):
                     target = (html_file.parent / clean).resolve()
                     self.assertTrue(target.exists(), f"{html_file.relative_to(out_dir)} broken local ref: {href}")
 
+            # Phase 1A: Attendance & Role Coverage Matrix on players/index.html
+            players_idx = (out_dir / "players" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Attendance &amp; Role Coverage Matrix", players_idx)
+            self.assertIn("Role Coverage by Raid", players_idx)
+
+            # Phase 1B: Week-over-Week delta chips on 2nd Barrow Deeps run (not 1st!)
+            bd_prev = (out_dir / "reports" / "2026-12-19-barrow-deeps-y8P2rhfAYznKqHMk.html").read_text(encoding="utf-8")
+            self.assertNotIn("vs 2026-12-19", bd_prev)
+            self.assertIn("vs 2026-12-19", bd)
+            self.assertIn("delta-chip", bd)
+
+            # Phase 1C: Gear vs WoWSims diff + checklist on player page, Guild Upgrade Drops on boss page
+            self.assertIn("Gear vs. WoWSims BiS / Pre-BiS", p_ill)
+            self.assertIn("btn-copy-checklist", p_ill)
+            b_anara = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
+            self.assertIn("Guild Upgrade Drops", b_anara)
+
+            # Phase 2: Static SVG clump mini-maps on report & boss pages
+            self.assertIn("clump-svg", bd)
+            self.assertIn("clump-svg", b_sonya)
+            self.assertIn("svg-spread-ring", b_sonya)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -258,6 +258,38 @@ EVENT_RES_Q = """query($c: String!, $f: [Int], $t: EventDataType!, $h: Hostility
 }"""
 
 
+GUILD_REPORTS_Q = """query($guild: String!, $server: String!, $region: String!, $limit: Int) {
+  reportData {
+    reports(guildName: $guild, guildServerSlug: $server, guildServerRegion: $region, limit: $limit) {
+      data {
+        code title startTime endTime
+        zone { id name }
+        owner { name }
+      }
+    }
+  }
+  rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
+}"""
+
+
+def fetch_guild_reports(
+    cli: WclClient,
+    guild: str,
+    server: str,
+    region: str = "EU",
+    limit: int = 10,
+) -> list[dict[str, Any]]:
+    slug = re.sub(r"\s+", "-", (server or "").strip().lower().replace("'", ""))
+    if not slug:
+        raise ValueError("server is required (realm name)")
+    lim = max(1, min(int(limit or 10), 25))
+    data = cli.query(
+        GUILD_REPORTS_Q,
+        {"guild": guild.strip(), "server": slug, "region": (region or "EU").strip().upper(), "limit": lim},
+    )
+    return (((data.get("reportData") or {}).get("reports")) or {}).get("data") or []
+
+
 def fetch_report_meta(cli: WclClient, code: str) -> dict[str, Any]:
     data = cli.query(REPORT_Q, {"c": code})
     rep = (data.get("reportData") or {}).get("report")
