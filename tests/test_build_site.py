@@ -235,6 +235,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("../assets/role-", rep_html)
             self.assertIn("raid-summary-strip", rep_html)
             self.assertNotIn("kpi-bench", rep_html)
+            self.assertNotIn('class="delta-banner"', rep_html)  # first run in zone omits banner
             self.assertIn("mobile-cards", rep_html)
             self.assertIn('data-label="Problem"', rep_html)
             self.assertIn("toolbar-jumps", rep_html)
@@ -359,6 +360,18 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("death-cluster-row", hy)
             self.assertIn("routine cooldown(s) fully used", hy)
 
+            # Delta vs. Last Raid banner: omitted on first-run, rendered on repeat-zone runs
+            hy1 = (out_dir / "reports" / "2026-12-13-hyjal-summit-KLkwACdrxhWfGYZ1.html").read_text(encoding="utf-8")
+            bd1 = (out_dir / "reports" / "2026-12-19-barrow-deeps-y8P2rhfAYznKqHMk.html").read_text(encoding="utf-8")
+            self.assertNotIn('class="delta-banner"', hy1)
+            self.assertNotIn('class="delta-banner"', bd1)
+            for repeat_html in (hy, bd):
+                self.assertIn('class="delta-banner"', repeat_html)
+                self.assertIn("Kill Time", repeat_html)
+                self.assertIn("Early Deaths", repeat_html)
+                self.assertIn("Enchant Gaps", repeat_html)
+                self.assertIn("Top Mechanic Shift", repeat_html)
+
             # Multi-spec player summary strip: compact 3x2, per-spec parse icons, per-zone avoidable, icon-labeled consumes
             p_barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
             self.assertIn("player-summary-strip", p_barf)
@@ -412,11 +425,11 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Attendance &amp; Role Coverage Matrix", players_idx)
             self.assertIn("Role Coverage by Raid", players_idx)
 
-            # Phase 1B: Week-over-Week delta chips on 2nd Barrow Deeps run (not 1st!)
+            # Phase 1B: Week-over-Week delta banner & Prev link on 2nd Barrow Deeps run (not 1st!)
             bd_prev = (out_dir / "reports" / "2026-12-19-barrow-deeps-y8P2rhfAYznKqHMk.html").read_text(encoding="utf-8")
-            self.assertNotIn("vs 2026-12-19", bd_prev)
-            self.assertIn("vs 2026-12-19", bd)
-            self.assertIn("delta-chip", bd)
+            self.assertNotIn("Prev: 2026-12-19", bd_prev)
+            self.assertIn("Prev: 2026-12-19", bd)
+            self.assertIn("delta-banner", bd)
 
             # Phase 1C: Gear vs WoWSims diff + checklist on player page, Guild Upgrade Drops on boss page
             self.assertIn("Gear vs. WoWSims BiS / Pre-BiS", p_ill)

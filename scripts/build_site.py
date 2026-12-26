@@ -2406,6 +2406,131 @@ def _boss_targets_for_report(encs: list[sqlite3.Row]) -> tuple[dict[int, str], d
     return jump_targets, deep_slugs
 
 
+def _render_delta_vs_last_raid_banner(
+    conn: sqlite3.Connection,
+    rep: sqlite3.Row,
+    encs: list[sqlite3.Row],
+    readiness_rows: list[sqlite3.Row],
+    prev_rep: sqlite3.Row | None,
+    prev_encs_by_eid: dict[int, sqlite3.Row],
+    prev_early_d: int | None,
+    prev_miss_ench: int | None,
+    icons: IconCatalog,
+) -> str:
+    """Render a compact 4-metric comparison banner vs. the previous archived run in the same zone."""
+    if prev_rep is None:
+        return ""
+    code = rep["code"]
+    pcode = prev_rep["code"]
+    prev_date = prev_rep["raid_date"] or ""
+
+    # 1. Kill-time delta across shared killed encounters
+    shared_kills = 0
+    dur_delta = 0
+    for e in encs:
+        eid = int(e["encounter_id"])
+        pe = prev_encs_by_eid.get(eid)
+        if (
+            pe is not None
+            and e["best_kill"]
+            and pe["best_kill"]
+            and e["best_duration_s"] is not None
+            and pe["best_duration_s"] is not None
+        ):
+            shared_kills += 1
+            dur_delta += int(e["best_duration_s"]) - int(pe["best_duration_s"])
+    if shared_kills == 0:
+        kt_val, kt_tone = "No shared kills", "flat"
+    elif dur_delta == 0:
+        kt_val, kt_tone = f"0s ({shared_kills} kills)", "flat"
+    else:
+        sign = "-" if dur_delta < 0 else "+"
+        kt_val = f"{sign}{fmt_dur_s(abs(dur_delta))} ({shared_kills} kills)"
+        kt_tone = "good" if dur_delta < 0 else "bad"
+
+    # 2. Early-deaths delta
+    cur_early_d = sum(int(e["early_deaths"] or 0) for e in encs)
+    if prev_early_d is None:
+        ed_val, ed_tone = f"{cur_early_d}", "flat"
+    else:
+        ed_diff = cur_early_d - prev_early_d
+        ed_val = f"{ed_diff:+d} ({cur_early_d} vs {prev_early_d})"
+        ed_tone = "good" if ed_diff < 0 else ("bad" if ed_diff > 0 else "flat")
+
+    # 3. Enchant gaps fixed / remaining
+    cur_miss_ench = sum(int(r["missing_std_enchants_count"] or 0) for r in readiness_rows)
+    if cur_miss_ench == 0 and (prev_miss_ench or 0) == 0:
+        en_val, en_tone = "0 gaps", "good"
+    elif prev_miss_ench is None:
+        en_val, en_tone = f"{cur_miss_ench} left", "flat"
+    else:
+        en_diff = cur_miss_ench - prev_miss_ench
+        if en_diff < 0:
+            en_val, en_tone = f"{abs(en_diff)} fixed · {cur_miss_ench} left", "good"
+        elif en_diff > 0:
+            en_val, en_tone = f"+{en_diff} new · {cur_miss_ench} left", "bad"
+        else:
+            en_val, en_tone = f"{cur_miss_ench} left (flat)", "flat"
+
+    # 4. Top improved / regressed shared mechanic
+    cur_mechs = {
+        (int(r["encounter_id"]), str(r["ability_name"])): r
+        for r in conn.execute(
+            "SELECT encounter_id, ability_name, our_nt_dpm, total_raid_dmg, flagged FROM mechanics WHERE report_code = ?",
+            (code,),
+        ).fetchall()
+    }
+    prev_mechs = {
+        (int(r["encounter_id"]), str(r["ability_name"])): r
+        for r in conn.execute(
+            "SELECT encounter_id, ability_name, our_nt_dpm, total_raid_dmg, flagged FROM mechanics WHERE report_code = ?",
+            (pcode,),
+        ).fetchall()
+    }
+    best_mech: tuple[int, float, float, str] | None = None
+    for key, cm in cur_mechs.items():
+        pm = prev_mechs.get(key)
+        if pm is None:
+            continue
+        c_dpm, p_dpm = float(cm["our_nt_dpm"] or 0), float(pm["our_nt_dpm"] or 0)
+        if c_dpm > 0 or p_dpm > 0:
+            c_val, p_val = c_dpm, p_dpm
+        else:
+            c_val, p_val = float(cm["total_raid_dmg"] or 0), float(pm["total_raid_dmg"] or 0)
+        if p_val <= 0 or max(c_val, p_val) < 500:
+            continue
+        pct = (c_val - p_val) / p_val * 100.0
+        if abs(pct) < 5.0:
+            continue
+        prio = 1 if (cm["flagged"] or pm["flagged"]) else 0
+        cand = (prio, min(abs(pct), 500.0), pct, key[1])
+        if best_mech is None or cand[:2] > best_mech[:2]:
+            best_mech = cand
+
+    if best_mech is None:
+        m_val_html, m_tone = "No major shift", "flat"
+    else:
+        _, _, m_pct, m_name = best_mech
+        m_ic = icons.ability_icon_html(m_name, 14, eager=True)
+        m_tone = "good" if m_pct < 0 else "bad"
+        m_val_html = f'<span class="icon-inline nowrap">{m_ic}<span>{esc(m_name)} {m_pct:+.0f}%</span></span>'
+
+    return (
+        f'<section class="delta-banner" aria-label="Delta vs last raid">'
+        f'<div class="delta-banner-head">'
+        f'<span class="delta-banner-title">Delta vs. Last Raid</span>'
+        f'<a class="delta-banner-link" href="./{esc(prev_rep["slug"])}.html">{esc(prev_date)} ←</a>'
+        f"</div>"
+        f'<div class="delta-banner-grid">'
+        f'<div class="delta-metric tone-{kt_tone}"><span class="delta-metric-label">Kill Time</span><span class="delta-metric-val">{esc(kt_val)}</span></div>'
+        f'<div class="delta-metric tone-{ed_tone}"><span class="delta-metric-label">Early Deaths</span><span class="delta-metric-val">{esc(ed_val)}</span></div>'
+        f'<div class="delta-metric tone-{en_tone}"><span class="delta-metric-label">Enchant Gaps</span><span class="delta-metric-val">{esc(en_val)}</span></div>'
+        f'<div class="delta-metric tone-{m_tone}"><span class="delta-metric-label">Top Mechanic Shift</span><span class="delta-metric-val">{m_val_html}</span></div>'
+        f"</div>"
+        f"</section>"
+    )
+
+
 def render_raid_report_page(
     conn: sqlite3.Connection,
     rep: sqlite3.Row,
@@ -2596,6 +2721,9 @@ def render_raid_report_page(
         )
 
     kpi_strip_html = f'<section class="summary-strip raid-summary-strip" aria-label="Raid summary">{"".join(summary_tiles)}</section>'
+    delta_banner_html = _render_delta_vs_last_raid_banner(
+        conn, rep, encs, readiness_rows, prev_rep, prev_encs_by_eid, prev_early_d, prev_miss_ench, icons,
+    )
 
     # Roster dropdown + Filter Only button
     roster_opts = ['<option value="">Highlight player…</option>']
@@ -2639,17 +2767,9 @@ def render_raid_report_page(
     if rep["owner"]:
         stats_pills.append(f'<span class="meta-chip">Uploader: {esc(rep["owner"])}</span>')
     if prev_rep is not None:
-        wow_chips: list[str] = []
-        dw_tot = wipes - int(prev_rep["wipes"] or 0)
-        if dw_tot != 0:
-            wow_chips.append(_render_delta_chip(f"{dw_tot:+d} wipes", "good" if dw_tot < 0 else "bad"))
-        if prev_avoid_dmg and prev_avoid_dmg > 0:
-            dav_pct = (cur_avoid_dmg - prev_avoid_dmg) / prev_avoid_dmg * 100.0
-            if abs(dav_pct) >= 5.0:
-                wow_chips.append(_render_delta_chip(f"{dav_pct:+.0f}% avoid dmg", "good" if dav_pct < 0 else "bad"))
         stats_pills.append(
             f'<a class="meta-chip meta-chip-link" href="./{esc(prev_rep["slug"])}.html">'
-            f'vs {esc(prev_rep["raid_date"] or "")}{"".join(wow_chips)}</a>'
+            f'Prev: {esc(prev_rep["raid_date"] or "")} ←</a>'
         )
     if not rep["source_url"]:
         stats_pills.append(f'<span class="meta-chip muted">WCL: {esc(code)}</span>')
@@ -2696,6 +2816,7 @@ def render_raid_report_page(
 <main class="container report-main">
   <div class="player-focus-bar" id="player-focus-bar" hidden></div>
   {kpi_strip_html}
+  {delta_banner_html}
   {"".join(sections_html)}
 </main>
 """
