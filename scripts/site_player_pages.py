@@ -1303,10 +1303,16 @@ def render_player_career_page(
             "</div>"
         )
 
+    CONSUME_UPTIME_THRESHOLD = 70.0
     if readiness_rows:
         elix_avg = _avg([float(r["elixir_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
         food_avg = _avg([float(r["food_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
         oil_avg = _avg([float(r["weapon_enchant_pct"] or 0) for r in readiness_rows]) or 0.0
+        combat_rate_pct = (
+            100.0
+            * sum(1 for r in readiness_rows if int(r["combat_consumes_total"] or 0) > 0)
+            / len(readiness_rows)
+        )
         elix_cls = "text-kill" if elix_avg >= 85 else ("cell-bad" if elix_avg < 50 else "cell-warn")
         food_cls = "text-kill" if food_avg >= 85 else ("cell-bad" if food_avg < 50 else "cell-warn")
         oil_cls = "text-kill" if oil_avg >= 70 else ("cell-bad" if oil_avg < 30 else "cell-warn")
@@ -1462,13 +1468,47 @@ def render_player_career_page(
     )
 
     # Card 2: Recommended Consumables (BiS & Budget)
+    def _slot_career_metric(slot_key: str) -> tuple[float | None, str]:
+        if not readiness_rows:
+            return (None, "")
+        if slot_key in ("flask", "elixir_primary", "elixir_secondary"):
+            return (elix_avg, "avg")
+        if slot_key == "food":
+            return (food_avg, "avg")
+        if slot_key == "weapon_imbue":
+            return (oil_avg, "avg")
+        if slot_key in ("combat_potion", "survival"):
+            return (combat_rate_pct, "raids")
+        return (None, "")
+
     latest_r_row = readiness_rows[0] if readiness_rows else None
     latest_miss = str(latest_r_row["missing_consumes"] or "") if latest_r_row else ""
-    cons_meta = bs.format_spec_name(p_spec) or p_sub.replace("_", " ").title()
-    if consume_recs:
+    base_cons_meta = bs.format_spec_name(p_spec) or p_sub.replace("_", " ").title()
+    visible_recs: list[tuple[dict[str, Any], float | None, str]] = []
+    for cr in consume_recs:
+        pct, unit = _slot_career_metric(cr["slot_key"])
+        if pct is None or pct < CONSUME_UPTIME_THRESHOLD:
+            visible_recs.append((cr, pct, unit))
+
+    if readiness_rows and consume_recs:
+        prefix = "<70% avg" if visible_recs else "≥70% avg"
+        cons_meta = f"{prefix} · {base_cons_meta}" if base_cons_meta else prefix
+    else:
+        cons_meta = base_cons_meta
+
+    if not consume_recs:
+        cons_body = '<p class="overview-empty muted">No consumable recommendations configured for this spec yet.</p>'
+    elif not visible_recs:
+        n_raids = len(readiness_rows)
+        raid_lbl = "raid" if n_raids == 1 else "raids"
+        cons_body = (
+            f'<p class="overview-empty"><span class="text-kill">All consumable categories ≥70% avg</span> '
+            f'<span class="muted">across {n_raids} {raid_lbl}.</span></p>'
+        )
+    else:
         c_rows_html = []
         any_miss_dot = False
-        for cr in consume_recs:
+        for cr, pct, unit in visible_recs:
             is_miss = _slot_missing_last_raid(cr["slot_key"], latest_miss, latest_r_row)
             if is_miss:
                 any_miss_dot = True
@@ -1477,11 +1517,15 @@ def render_player_career_page(
                 if is_miss
                 else ""
             )
+            avg_html = ""
+            if pct is not None:
+                avg_cls = "cell-bad" if pct < 50.0 else "cell-warn"
+                avg_html = f'<span class="consume-slot-avg {avg_cls}">{pct:.0f}% {unit}</span>'
             bis_cell = _fmt_rec_item_mini(cr["bis_name"], cr.get("bis_detail") or "")
             chp_cell = _fmt_rec_item_mini(cr["cheap_name"], cr.get("cheap_detail") or "")
             c_rows_html.append(
                 "<tr>"
-                f'<td class="consume-mini-slot">{bs.esc(cr["slot_label"])}{miss_dot}</td>'
+                f'<td class="consume-mini-slot">{bs.esc(cr["slot_label"])}{miss_dot}{avg_html}</td>'
                 f'<td data-label="BiS">{bis_cell}</td>'
                 f'{"<td data-label=\"Budget\">" + chp_cell + "</td>" if chp_cell else "<td></td>"}'
                 "</tr>"
@@ -1498,8 +1542,6 @@ def render_player_career_page(
             f'<tbody>{"".join(c_rows_html)}</tbody>'
             f"</table></div>{legend_html}"
         )
-    else:
-        cons_body = '<p class="overview-empty muted">No consumable recommendations configured for this spec yet.</p>'
 
     card_consumes = (
         '<div class="player-overview-card card-consumes">'

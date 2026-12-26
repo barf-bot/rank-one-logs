@@ -1841,6 +1841,14 @@ tr.boss-focus-row {
   font-weight: 600;
   white-space: nowrap;
 }
+.consume-slot-avg {
+  display: block;
+  font-size: 0.679rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  margin-top: 1px;
+}
 .consume-miss-dot {
   display: inline-block;
   width: 6px;
@@ -2851,6 +2859,11 @@ tr.is-hidden,
     letter-spacing: 0.04em;
     color: var(--text-muted);
     margin-right: 4px;
+  }
+  .consume-slot-avg {
+    display: inline;
+    margin-left: 6px;
+    margin-top: 0;
   }
 
   /* Balanced mobile Top Upgrades rows */

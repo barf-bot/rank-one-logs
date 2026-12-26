@@ -400,8 +400,8 @@ class TestBuildSite(unittest.TestCase):
             ):
                 self.assertIn(token, p_barf)
             self.assertNotIn("skip flask on farm", p_barf)
-            self.assertIn('Flask of Supreme Power', p_barf)
-            self.assertIn('<td></td>', p_barf)
+            self.assertIn("All consumable categories ≥70% avg", p_barf)
+            self.assertNotIn("consume-mini-table", p_barf)
             self.assertIn("wow-icon-item", p_ill)
             self.assertIn("wow-icon-item", bd)
             self.assertNotIn("kpi-bench", p_barf)
@@ -495,9 +495,33 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("consume-icons", bd)
             self.assertIn("combat-consume-chip", bd)
             self.assertIn("consume-icons", p_ill)
-            self.assertIn("Greater Arcane Elixir", p_barf)
-            self.assertIn("Arcane Elixir", p_barf)
-            self.assertIn("Elixir of Nature Power", p_barf)
+            def _cons_card(html_doc: str) -> str:
+                return html_doc.split("card-consumes", 1)[1].split("card-upgrades", 1)[0]
+
+            p_mugi = (out_dir / "players" / "mugisan-xii.html").read_text(encoding="utf-8")
+            p_moon = (out_dir / "players" / "moon-magic.html").read_text(encoding="utf-8")
+            c_mugi = _cons_card(p_mugi)
+            for tok in ("Flask of Supreme Power", "<td></td>", "Greater Arcane Elixir", "Arcane Elixir", "60% avg"):
+                self.assertIn(tok, c_mugi)
+            for tok in ("skip flask on farm", "Baked Salmon", "Wizard Oil", "Major Mana Potion"):
+                self.assertNotIn(tok, c_mugi)
+
+            c_ill = _cons_card(p_ill)
+            for tok in ("Flask of Natural Aggression", "<td></td>", "Weapon Oil", "Combat Potion", "48% avg", "0% avg", "50% raids"):
+                self.assertIn(tok, c_ill)
+            self.assertNotIn("Mightfish Steak", c_ill)
+
+            c_bauern = _cons_card(p_bauern)
+            for tok in ("Weapon Oil", "42% avg"):
+                self.assertIn(tok, c_bauern)
+            for tok in ("Flask of Distilled Wisdom", "Sage&#x27;s Tea", "Sage's Tea", "Major Mana Potion"):
+                self.assertNotIn(tok, c_bauern)
+
+            c_moon = _cons_card(p_moon)
+            for tok in ("Combat Potion", "Survival", "0% raids"):
+                self.assertIn(tok, c_moon)
+            for tok in ("Flask of Supreme Power", "Baked Salmon", "Wizard Oil"):
+                self.assertNotIn(tok, c_moon)
             b_anara = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
             self.assertIn("Guild Upgrade Drops", b_anara)
             self.assertIn("wow-icon-item", b_anara)
