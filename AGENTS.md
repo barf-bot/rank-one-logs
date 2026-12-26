@@ -32,6 +32,9 @@ This repo archives **Rank One** guild Warcraft Logs reports (`forever.warcraftlo
   python3 -m unittest discover -s tests -v
   python3 scripts/raid_db.py build && python3 scripts/raid_db.py validate-editorial
   ```
+- **UI / UX Design & Review (soft rule):**
+  - Keep UI compact, scannable, and concrete — avoid AI filler prose, redundant notes in empty cells (e.g., Flask cheap/budget cell stays empty), or inventing multiple card/widget formats for small metrics. Prefer **official WoW icons** (`IconCatalog` / WCL icon CDN) wherever items, consumes, specs, roles, or spells appear, linked to Wowhead Forever with `power.js` tooltips and no competing `title=` attributes.
+  - Whenever a change meaningfully alters layout, cards, tables, navigation, or styling (`site/style.css`, `site/app.js`, `scripts/build_site.py`, `scripts/site_player_pages.py`, `scripts/site_boss_pages.py`), proactively suggest running `/rank-one-ui-review` (immediately or in a dedicated follow-up session) to inspect rendered screenshots from Player, Raid Leader/Officer, and Visual Craft perspectives. Keep this non-blocking — skip for small data/copy/bugfix edits or if the user prefers to skip.
 
 ## GitHub Issues workflow
 
