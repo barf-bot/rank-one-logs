@@ -33,6 +33,14 @@ This repo archives **Rank One** guild Warcraft Logs reports (`forever.warcraftlo
   python3 scripts/raid_db.py build && python3 scripts/raid_db.py validate-editorial
   ```
 
+## GitHub Issues workflow
+
+- Use GitHub Issues (`barf-bot/rank-one-logs`) as the persistent backlog for planned features, refactors, and non-trivial follow-ups instead of leaving them only in chat.
+- Before starting a slice, read the issue (`gh issue view <n>`) and keep each session/change scoped to one issue.
+- Link work to the issue in commits/PRs: prefer a short branch + PR with `Closes #<n>` for multi-file changes so GitHub keeps a clean diff/history UI, or reference `Closes #<n>` in the commit message when landing small fixes directly on `main`.
+- When done and verified (tests, `raid_db.py build`, `validate-editorial`, and `build_site.py` where applicable), ensure the issue is closed with a brief comment noting the commit/PR and verification results.
+- File newly discovered follow-ups as new issues (`gh issue create`) rather than piling them onto an unrelated change.
+
 ## Extending the repo
 
 - **New boss:** `python3 scripts/discover_encounter.py --report <code> --write-stub`, then refine `reference/encounters/<id>-<slug>.json` and run `python3 scripts/fetch_benchmarks.py --report <code> --with-gear`.
