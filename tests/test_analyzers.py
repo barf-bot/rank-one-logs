@@ -14,8 +14,11 @@ import analyze  # noqa: E402
 import compare  # noqa: E402
 import discover_encounter  # noqa: E402
 import wcl  # noqa: E402
+from analyzers import common as common_mod  # noqa: E402
+from analyzers import consumes as consumes_mod  # noqa: E402
 from analyzers import deaths as deaths_mod  # noqa: E402
 from analyzers import gear as gear_mod  # noqa: E402
+from analyzers import healing as healing_mod  # noqa: E402
 from analyzers import mechanics as mechanics_mod  # noqa: E402
 from analyzers import performance as perf_mod  # noqa: E402
 from analyzers import positioning as pos_mod  # noqa: E402
@@ -513,6 +516,145 @@ class TestV4NewFeatures(unittest.TestCase):
         rules = mechanics_mod._merged_rules(cfg, baseline)
         names = {r["name"] for r in rules}
         self.assertEqual(names, {"Ravish", "Wrack"})
+
+    def test_consumes_zone_flasks_and_slaying_potions(self):
+        ws_cons = [
+            {
+                "name": "Flask of Natural Accuracy",
+                "buff_id": 1293740,
+                "category": "flask",
+                "zone_stats": [{"zone_ids": [16597, 16871], "stats": {"hit": 20}}],
+            },
+            {
+                "name": "Potion of Demon Slaying",
+                "buff_id": 11406,
+                "category": "potion",
+                "mob_type_stats": [{"mob_types": [2], "mob_type_names": ["Demon"], "stats": {"ap": 180}}],
+            },
+        ]
+        ref_cons = {
+            "categories": {
+                "flask": {"ids": [1293740], "name_exact": [], "name_contains": ["flask"]},
+                "food": {"ids": [], "name_exact": [], "name_contains": ["well fed"]},
+            },
+            "excluded_buff_names": [],
+            "role_expectations": {
+                "melee_dps": {"want_flask_or_elixir": ["flask"], "want_food": False, "want_weapon_enchant": False}
+            },
+            "combat_consumables": [],
+        }
+
+        def _bundle(sim_zone, sim_enc, buffs):
+            return {
+                "ref_consumes": ref_cons,
+                "ref_wowsims_consumables": ws_cons,
+                "sim_zone": sim_zone,
+                "sim_encounter": sim_enc,
+                "manifest": {"zone": (sim_zone or {}).get("name") or "", "best_pull": {"fight": 1}},
+                "total_boss_ms": 100_000,
+                "boss_fights": [{"id": 1, "startTime": 0, "endTime": 100_000}],
+                "boss_fights_by_id": {1: {"id": 1, "startTime": 0, "endTime": 100_000}},
+                "abilities_by_id": {11406: "Potion of Demon Slaying"},
+                "players": [{"id": 1, "name": "Rogue", "role": "dps", "subrole": "melee_dps", "spec": "Rogue-Combat", "gear": []}],
+                "tables": {"player_buffs": {"1": buffs}, "healing": []},
+                "best_pull": {"player_buffs": {"1": buffs}},
+                "events": {"combatant_info": [], "consumable_casts": []},
+            }
+
+        # Matching zone flask & matching Demon slaying potion -> credited
+        ok = consumes_mod.analyze(_bundle(
+            {"id": 16871, "name": "The Barrow Deeps"},
+            {"name": "Umbrinoth", "zone_id": 16871, "mob_type": 2, "mob_type_name": "Demon"},
+            [
+                {"guid": 1293740, "name": "Flask of Natural Accuracy", "totalUptime": 100_000, "totalUses": 1},
+                {"guid": 11406, "name": "Potion of Demon Slaying", "totalUptime": 90_000, "totalUses": 1},
+            ],
+        ))
+        p_ok = ok["players"][0]
+        self.assertEqual(p_ok["zone_flasks_active"], ["Flask of Natural Accuracy"])
+        self.assertEqual(p_ok["wrong_zone_flasks"], [])
+        self.assertEqual(p_ok["slaying_potions_active"], ["Potion of Demon Slaying"])
+        self.assertTrue(p_ok["best_has_flask_or_elix"])
+        self.assertEqual(p_ok["missing"], [])
+
+        # Wrong zone flask & wrong mob-type slaying potion -> flagged inactive
+        bad = consumes_mod.analyze(_bundle(
+            {"id": 2717, "name": "Molten Core"},
+            {"name": "Ragnaros", "zone_id": 2717, "mob_type": 4, "mob_type_name": "Elemental"},
+            [
+                {"guid": 1293740, "name": "Flask of Natural Accuracy", "totalUptime": 100_000, "totalUses": 1},
+                {"guid": 11406, "name": "Potion of Demon Slaying", "totalUptime": 90_000, "totalUses": 1},
+            ],
+        ))
+        p_bad = bad["players"][0]
+        self.assertEqual(p_bad["wrong_zone_flasks"], ["Flask of Natural Accuracy"])
+        self.assertEqual(p_bad["wrong_mob_slaying_potions"], ["Potion of Demon Slaying"])
+        self.assertFalse(p_bad["best_has_flask_or_elix"])
+        self.assertTrue(any("inactive in Molten Core" in m for m in p_bad["missing"]))
+        self.assertTrue(any("inactive vs Elemental" in m for m in p_bad["missing"]))
+
+        # Verify repo reference resolvers normalize "Barrow Deeps" -> "The Barrow Deeps"
+        z = common_mod.resolve_sim_zone("Barrow Deeps", os.path.join(ROOT, "reference"))
+        self.assertIsNotNone(z)
+        self.assertEqual(z["id"], 16871)
+        e = common_mod.resolve_sim_encounter("Umbrinoth", os.path.join(ROOT, "reference"))
+        self.assertIsNotNone(e)
+        self.assertTrue(e["parry_haste"])
+
+    def test_healing_sim_encounter_tank_flags(self):
+        bundle = {
+            "manifest": {"best_pull": {"fight": 1}},
+            "total_boss_ms": 100_000,
+            "boss_fights_by_id": {1: {"id": 1, "startTime": 0, "endTime": 100_000}},
+            "is_encounter_scoped": True,
+            "players": [
+                {"id": 1, "name": "MainTank", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "is_tank": True, "is_healer": False},
+            ],
+            "players_by_id": {
+                1: {"id": 1, "name": "MainTank", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "is_tank": True, "is_healer": False},
+            },
+            "players_by_name": {
+                "MainTank": {"id": 1, "name": "MainTank", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "is_tank": True, "is_healer": False},
+            },
+            "sim_encounter": {
+                "name": "Umbrinoth",
+                "parry_haste": True,
+                "can_crush": True,
+                "min_base_damage": 4079.35,
+                "swing_speed": 2.0,
+                "healing_model": {"hps": 828.0},
+            },
+            "tables": {
+                "healing": [],
+                "damagetaken": [{"id": 1, "total": 150_000}],
+                "healing_received": [{"id": 1, "total": 120_000, "overheal": 10_000, "sources": [{"name": "Healer", "total": 120_000}]}],
+                "player_casts": {},
+                "casts": [],
+                "player_healing": {},
+                "deaths": [{
+                    "name": "MainTank",
+                    "fight": 1,
+                    "timestamp": 10_000,
+                    "deathWindow": 3000,
+                    "events": [
+                        {"type": "damage", "timestamp": 7000, "ability": {"name": "Melee"}, "unmitigatedAmount": 5000, "mitigated": 2000, "hitType": 15},
+                        {"type": "damage", "timestamp": 8100, "ability": {"name": "Melee"}, "unmitigatedAmount": 5000, "mitigated": 2000, "hitType": 1},
+                    ],
+                }],
+            },
+            "best_pull": {"healing": [], "damagetaken": [{"id": 1, "total": 150_000}], "healing_received": []},
+            "events": {"dispels": []},
+        }
+        res = healing_mod.analyze(bundle)
+        tank = res["tank_coverage"][0]
+        flags_joined = " | ".join(tank["flags"])
+        self.assertEqual(tank["parry_haste_spikes"], 1)
+        self.assertIn("CRUSHING BLOWS", flags_joined)
+        self.assertIn("PARRY HASTE EXPOSURE", flags_joined)
+        self.assertIn("HIGH TANK DTPS", flags_joined)
+        self.assertIn("LOW MITIGATION VS HEAVY HITTER", flags_joined)
+        md = healing_mod.render_markdown(res)
+        self.assertIn("WoWSims Tank Profile (Umbrinoth)", md)
 
 
 if __name__ == "__main__":

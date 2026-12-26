@@ -100,9 +100,21 @@ def analyze(
         if d.get("fight") in bundle["boss_fights_by_id"]:
             deaths_by_fight[d["fight"]].append(d)
 
-    # Also compute Tank physical mitigation & crits/crushes from death windows
+    # Also compute Tank physical mitigation & crits/crushes/parry-haste spikes from death windows
+    sim_enc = bundle.get("sim_encounter") or {}
+    parry_haste = bool(sim_enc.get("parry_haste"))
+    can_crush = bool(sim_enc.get("can_crush"))
+    min_base_damage = float(sim_enc.get("min_base_damage") or 0.0)
+    swing_speed = float(sim_enc.get("swing_speed") or 0.0)
+    healing_model = sim_enc.get("healing_model") if isinstance(sim_enc.get("healing_model"), dict) else None
+    sim_ref_hps = float(healing_model["hps"]) if (healing_model and healing_model.get("hps")) else None
+    parry_threshold_ms = int(swing_speed * 0.75 * 1000) if (parry_haste and swing_speed > 0) else 0
+
     tank_mit_stats: dict[str, dict[str, int]] = collections.defaultdict(
-        lambda: {"hits": 0, "mitigated": 0, "unmitigated": 0, "crits": 0, "crushes": 0, "early_deaths": 0}
+        lambda: {
+            "hits": 0, "mitigated": 0, "unmitigated": 0,
+            "crits": 0, "crushes": 0, "early_deaths": 0, "parry_haste_spikes": 0,
+        }
     )
 
     for fid, ds in deaths_by_fight.items():
@@ -114,6 +126,7 @@ def analyze(
                 st = tank_mit_stats[dname]
                 if is_early:
                     st["early_deaths"] += 1
+                prev_melee_ts: int | None = None
                 for ev in d.get("events") or []:
                     if ev.get("type") == "damage" and (ev.get("ability") or {}).get("name") == "Melee":
                         u = int(ev.get("unmitigatedAmount") or 0)
@@ -127,6 +140,12 @@ def analyze(
                             st["crits"] += 1
                         elif ht == 15:
                             st["crushes"] += 1
+                        ts = ev.get("timestamp")
+                        if parry_threshold_ms > 0 and isinstance(ts, (int, float)):
+                            ts_i = int(ts)
+                            if prev_melee_ts is not None and 0 < (ts_i - prev_melee_ts) < parry_threshold_ms:
+                                st["parry_haste_spikes"] += 1
+                            prev_melee_ts = ts_i
             if is_early and int(d.get("deathWindow") or 0) >= 2000:
                 for src in (d.get("healing") or {}).get("sources") or []:
                     sname = src.get("name")
@@ -276,14 +295,43 @@ def analyze(
         if p["is_tank"]:
             st = tank_mit_stats[pname]
             mit_pct = (st["mitigated"] / st["unmitigated"] * 100.0) if st["unmitigated"] > 0 else None
+            dtps = round(dt / total_boss_ms * 1000.0, 1)
+            best_dtps = round(dt_b / best_dur_ms * 1000.0, 1)
+            row["dtps"] = dtps
+            row["best_dtps"] = best_dtps
             row["melee_mit_pct"] = round(mit_pct, 1) if mit_pct is not None else None
             row["melee_crits"] = st["crits"]
             row["melee_crushes"] = st["crushes"]
             row["early_deaths"] = st["early_deaths"]
+            row["parry_haste_spikes"] = st["parry_haste_spikes"]
+            row["sim_ref_hps"] = sim_ref_hps
+            row["sim_parry_haste"] = parry_haste
+            row["sim_can_crush"] = can_crush
+            row["sim_min_base_damage"] = min_base_damage or None
             if cov_pct is not None and cov_pct < 75.0:
                 row["flags"].append(f"UNDER-HEALED ({cov_pct:.1f}% cov, {fmt_num(deficit or 0)} deficit)")
             if st["crits"] > 0:
                 row["flags"].append(f"MELEE CRITS ({st['crits']}x in deaths — check crit cap)")
+            if st["crushes"] > 0:
+                if can_crush:
+                    row["flags"].append(f"CRUSHING BLOWS ({st['crushes']}x in deaths — boss can crush; check crush cap)")
+                else:
+                    row["flags"].append(f"CRUSHING BLOWS ({st['crushes']}x in deaths)")
+            if parry_haste:
+                if st["parry_haste_spikes"] > 0:
+                    row["flags"].append(
+                        f"PARRY HASTE EXPOSURE ({st['parry_haste_spikes']}x sub-{swing_speed:.1f}s melee double-hit — keep melee behind boss)"
+                    )
+                elif st["early_deaths"] > 0:
+                    row["flags"].append("PARRY HASTE BOSS (tank died early — verify melee positioning behind boss)")
+            if sim_ref_hps and sim_ref_hps > 0 and dt >= 25_000 and dtps > sim_ref_hps * 1.25:
+                row["flags"].append(
+                    f"HIGH TANK DTPS ({dtps:.0f}/s vs {sim_ref_hps:.0f} WoWSims ref HPS, {dtps / sim_ref_hps:.2f}x)"
+                )
+            if min_base_damage >= 3500 and st["early_deaths"] > 0 and mit_pct is not None and mit_pct < 55.0:
+                row["flags"].append(
+                    f"LOW MITIGATION VS HEAVY HITTER ({mit_pct:.1f}% mit vs {fmt_num(min_base_damage)} base melee)"
+                )
             sh = shred_map.get(pid)
             if sh and sh.get("shredded_hits", 0) > 0:
                 row["shredded_hits"] = sh["shredded_hits"]
@@ -300,12 +348,24 @@ def analyze(
     total_raid_oh = sum(int(e.get("overheal") or 0) for e in hd_all.values())
     raid_oh_pct = (total_raid_oh / (total_raid_heal + total_raid_oh) * 100.0) if (total_raid_heal + total_raid_oh) else 0.0
 
+    sim_tank_profile = None
+    if sim_enc:
+        sim_tank_profile = {
+            "name": sim_enc.get("name"),
+            "parry_haste": parry_haste,
+            "can_crush": can_crush,
+            "min_base_damage": min_base_damage or None,
+            "swing_speed": swing_speed or None,
+            "ref_hps": sim_ref_hps,
+        }
+
     return {
         "has_healing_received": bool(hr_all),
         "has_player_healing": bool(pheal),
         "raid_total_heal": total_raid_heal,
         "raid_hps": round(total_raid_heal / total_boss_ms * 1000.0, 1),
         "raid_overheal_pct": round(raid_oh_pct, 1),
+        "sim_tank_profile": sim_tank_profile,
         "healers": healer_rows,
         "tank_coverage": tank_coverage,
         "raid_coverage_gaps": raid_coverage_gaps,
@@ -319,6 +379,21 @@ def render_markdown(res: dict[str, Any]) -> str:
         f"- **Raid Healing Output:** {fmt_num(res['raid_total_heal'])} effective ({res['raid_hps']:.0f} raid HPS) · "
         f"**Raid Overheal:** {res['raid_overheal_pct']:.1f}%\n"
     )
+    stp = res.get("sim_tank_profile")
+    if stp:
+        bits = []
+        if stp.get("parry_haste"):
+            bits.append("Parry Haste")
+        if stp.get("can_crush"):
+            bits.append("Can Crush")
+        if stp.get("min_base_damage"):
+            bits.append(f"Base Melee {fmt_num(stp['min_base_damage'])}")
+        if stp.get("swing_speed"):
+            bits.append(f"{stp['swing_speed']:.1f}s swing")
+        if stp.get("ref_hps"):
+            bits.append(f"Ref HPS {stp['ref_hps']:.0f}")
+        if bits:
+            lines.append(f"- **WoWSims Tank Profile ({stp.get('name') or 'Boss'}):** " + " · ".join(bits) + "\n")
 
     if res["healers"]:
         lines.append("### Healer Breakdown, Triage & Spell Profile\n")

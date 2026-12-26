@@ -29,6 +29,63 @@ def _match_category(
     return any(pat.lower() in low for pat in cat.get("name_contains", []))
 
 
+def _index_wowsims_conditional_consumables(
+    ws_cons: list[dict[str, Any]],
+) -> tuple[dict[int, dict[str, Any]], dict[str, dict[str, Any]], dict[int, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Index zone-scoped flasks and mob-type slaying potions by buff_id and lowercase name."""
+    zone_by_id: dict[int, dict[str, Any]] = {}
+    zone_by_name: dict[str, dict[str, Any]] = {}
+    slay_by_id: dict[int, dict[str, Any]] = {}
+    slay_by_name: dict[str, dict[str, Any]] = {}
+    for item in ws_cons or []:
+        if not isinstance(item, dict):
+            continue
+        nm = str(item.get("name") or "").strip()
+        if not nm:
+            continue
+        low = nm.lower()
+        bid = item.get("buff_id")
+        z_entries = item.get("zone_stats") or []
+        if z_entries:
+            zids: set[int] = set()
+            for ze in z_entries:
+                if isinstance(ze, dict):
+                    zids.update(int(z) for z in (ze.get("zone_ids") or []) if isinstance(z, int))
+            rec = {"name": nm, "buff_id": bid, "zone_ids": zids}
+            zone_by_name[low] = rec
+            if isinstance(bid, int) and bid > 0:
+                zone_by_id[bid] = rec
+        m_entries = item.get("mob_type_stats") or []
+        if m_entries:
+            mtypes: set[int] = set()
+            mnames: list[str] = []
+            for me in m_entries:
+                if isinstance(me, dict):
+                    mtypes.update(int(m) for m in (me.get("mob_types") or []) if isinstance(m, int))
+                    for mn in me.get("mob_type_names") or []:
+                        if mn and str(mn) not in mnames:
+                            mnames.append(str(mn))
+            rec = {"name": nm, "buff_id": bid, "mob_types": mtypes, "mob_type_names": mnames}
+            slay_by_name[low] = rec
+            if isinstance(bid, int) and bid > 0:
+                slay_by_id[bid] = rec
+    return zone_by_id, zone_by_name, slay_by_id, slay_by_name
+
+
+def _lookup_conditional(
+    gid: int | None,
+    name: str,
+    by_id: dict[int, dict[str, Any]],
+    by_name: dict[str, dict[str, Any]],
+) -> dict[str, Any] | None:
+    if isinstance(gid, int) and gid in by_id:
+        return by_id[gid]
+    low = (name or "").strip().lower()
+    if low and low in by_name:
+        return by_name[low]
+    return None
+
+
 def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     ref = bundle.get("ref_consumes") or {}
     cats = ref.get("categories") or {}
@@ -40,6 +97,21 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
 
     pbuffs_all = bundle["tables"]["player_buffs"] or {}
     pbuffs_best = bundle["best_pull"]["player_buffs"] or {}
+
+    zone_by_id, zone_by_name, slay_by_id, slay_by_name = _index_wowsims_conditional_consumables(
+        bundle.get("ref_wowsims_consumables") or []
+    )
+    sim_zone = bundle.get("sim_zone") or {}
+    sim_enc = bundle.get("sim_encounter") or {}
+    active_zone_id = sim_zone.get("id") or sim_enc.get("zone_id") or None
+    active_zone_name = (
+        sim_zone.get("name")
+        or sim_enc.get("zone_name")
+        or (bundle.get("manifest") or {}).get("zone")
+        or ""
+    )
+    active_mob_type = sim_enc.get("mob_type") or None
+    active_mob_type_name = sim_enc.get("mob_type_name") or ""
 
     # Build numeric temporaryEnchant ID -> readable name map from players' gear
     temp_id_names: dict[int, str] = {}
@@ -56,6 +128,10 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     ci_weap_names: dict[int, set[str]] = collections.defaultdict(set)
     ci_food_pulls: dict[int, set[int]] = collections.defaultdict(set)
     ci_flask_pulls: dict[int, set[int]] = collections.defaultdict(set)
+    ci_zone_flask_hits: dict[int, set[str]] = collections.defaultdict(set)
+    ci_wrong_zone_flask_hits: dict[int, set[str]] = collections.defaultdict(set)
+    ci_slay_hits: dict[int, set[str]] = collections.defaultdict(set)
+    ci_wrong_mob_slay_hits: dict[int, set[str]] = collections.defaultdict(set)
 
     for ev in bundle["events"]["combatant_info"]:
         sid = ev.get("sourceID")
@@ -76,11 +152,25 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             aname = a.get("name") or ""
             if _match_category(aid, aname, cats.get("food", {}), excluded):
                 ci_food_pulls[sid].add(fid)
+            zf = _lookup_conditional(aid, aname, zone_by_id, zone_by_name)
+            if zf is not None:
+                if active_zone_id and zf["zone_ids"] and int(active_zone_id) not in zf["zone_ids"]:
+                    ci_wrong_zone_flask_hits[sid].add(zf["name"])
+                    continue
+                ci_zone_flask_hits[sid].add(zf["name"])
             if _match_category(aid, aname, cats.get("flask", {}), excluded):
                 ci_flask_pulls[sid].add(fid)
+            sp = _lookup_conditional(aid, aname, slay_by_id, slay_by_name)
+            if sp is not None:
+                if active_mob_type and sp["mob_types"] and int(active_mob_type) not in sp["mob_types"]:
+                    ci_wrong_mob_slay_hits[sid].add(sp["name"])
+                else:
+                    ci_slay_hits[sid].add(sp["name"])
 
     # 2. In-combat consumable casts from events/consumable_casts.json
     combat_by_player: dict[int, collections.Counter] = collections.defaultdict(collections.Counter)
+    slay_cast_active: dict[int, set[str]] = collections.defaultdict(set)
+    slay_cast_wrong: dict[int, set[str]] = collections.defaultdict(set)
     id_to_ckey: dict[int, str] = {}
     pat_to_ckey: list[tuple[str, str]] = []
     for cdef in combat_defs:
@@ -96,9 +186,18 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         aid = ev.get("abilityGameID")
         if sid is None or aid is None:
             continue
+        aname_raw = abilities.get(aid) or ""
+        sp = _lookup_conditional(aid, aname_raw, slay_by_id, slay_by_name)
+        if sp is not None:
+            if active_mob_type and sp["mob_types"] and int(active_mob_type) not in sp["mob_types"]:
+                slay_cast_wrong[sid].add(sp["name"])
+            else:
+                slay_cast_active[sid].add(sp["name"])
+                combat_by_player[sid]["slaying_potion"] += 1
+            continue
         ckey = id_to_ckey.get(aid)
         if not ckey:
-            aname = (abilities.get(aid) or "").lower()
+            aname = aname_raw.lower()
             for pat, k in pat_to_ckey:
                 if pat in aname:
                     ckey = k
@@ -128,29 +227,53 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         all_auras = pbuffs_all.get(str(pid)) or []
         best_auras = pbuffs_best.get(str(pid)) or []
 
-        def _extract(aura_list: list[dict[str, Any]], denom_ms: float) -> dict[str, Any]:
+        def _extract(
+            aura_list: list[dict[str, Any]],
+            denom_ms: float,
+        ) -> tuple[dict[str, Any], set[str], set[str], set[str], set[str]]:
             found: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+            z_active: set[str] = set()
+            z_wrong: set[str] = set()
+            s_active: set[str] = set()
+            s_wrong: set[str] = set()
             for a in aura_list:
                 gid = a.get("guid")
                 nm = a.get("name") or ""
+                uptime_pct = round(min(100.0, (a.get("totalUptime") or 0) / max(1, denom_ms) * 100.0), 1)
+                entry = {"name": nm, "uptime_pct": uptime_pct, "uses": a.get("totalUses") or 0}
+                zf = _lookup_conditional(gid, nm, zone_by_id, zone_by_name)
+                if zf is not None:
+                    if active_zone_id and zf["zone_ids"] and int(active_zone_id) not in zf["zone_ids"]:
+                        z_wrong.add(zf["name"])
+                        continue
+                    z_active.add(zf["name"])
+                    found["flask"].append(entry)
+                    continue
+                sp = _lookup_conditional(gid, nm, slay_by_id, slay_by_name)
+                if sp is not None:
+                    if active_mob_type and sp["mob_types"] and int(active_mob_type) not in sp["mob_types"]:
+                        s_wrong.add(sp["name"])
+                    else:
+                        s_active.add(sp["name"])
+                        found["slaying_potion"].append(entry)
+                    continue
                 for cname, cdef in cats.items():
                     if _match_category(gid, nm, cdef, excluded):
-                        found[cname].append(
-                            {
-                                "name": nm,
-                                "uptime_pct": round(min(100.0, (a.get("totalUptime") or 0) / max(1, denom_ms) * 100.0), 1),
-                                "uses": a.get("totalUses") or 0,
-                            }
-                        )
-            return found
+                        found[cname].append(entry)
+            return found, z_active, z_wrong, s_active, s_wrong
 
         best_meta = bundle["manifest"].get("best_pull") or {}
         best_fid = best_meta.get("fight")
         best_f = bundle["boss_fights_by_id"].get(best_fid) if best_fid else None
         best_ms = max(1, (best_f["endTime"] - best_f["startTime"]) if best_f else 1)
 
-        found_all = _extract(all_auras, total_boss_ms)
-        found_best = _extract(best_auras, best_ms)
+        found_all, z_act_all, z_wrong_all, s_act_all, s_wrong_all = _extract(all_auras, total_boss_ms)
+        found_best, z_act_best, z_wrong_best, s_act_best, s_wrong_best = _extract(best_auras, best_ms)
+
+        zone_flasks_active = sorted(z_act_all | z_act_best | ci_zone_flask_hits.get(pid, set()))
+        wrong_zone_flasks = sorted(z_wrong_all | z_wrong_best | ci_wrong_zone_flask_hits.get(pid, set()))
+        slaying_active = sorted(s_act_all | s_act_best | ci_slay_hits.get(pid, set()) | slay_cast_active.get(pid, set()))
+        wrong_mob_slaying = sorted(s_wrong_all | s_wrong_best | ci_wrong_mob_slay_hits.get(pid, set()) | slay_cast_wrong.get(pid, set()))
 
         # Combine flasks & role-appropriate elixirs
         flasks_all = found_all.get("flask", [])
@@ -159,23 +282,33 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             elixirs_all.extend(found_all.get(ck, []))
         food_all = found_all.get("food", [])
         drink_all = found_all.get("stamina_drink", [])
+        slay_all = found_all.get("slaying_potion", [])
 
         # Best-pull check (crucial: did they have consumes on the 4.87% pull?)
-        best_has_flask_or_elix = any(found_best.get(ck) for ck in want_elix_cats)
+        best_has_slay = bool(found_best.get("slaying_potion"))
+        overall_has_slay = bool(slay_all)
+        best_has_flask_or_elix = any(found_best.get(ck) for ck in want_elix_cats) or best_has_slay
         best_has_food = bool(found_best.get("food"))
-        overall_has_flask_or_elix = any(found_all.get(ck) for ck in want_elix_cats)
+        overall_has_flask_or_elix = any(found_all.get(ck) for ck in want_elix_cats) or overall_has_slay
         overall_food_uptime = max((x["uptime_pct"] for x in food_all), default=0.0)
-        overall_elix_uptime = max(
-            (x["uptime_pct"] for ck in want_elix_cats for x in found_all.get(ck, [])),
-            default=0.0,
-        )
+        elix_uptime_cands = [x["uptime_pct"] for ck in want_elix_cats for x in found_all.get(ck, [])]
+        if not elix_uptime_cands and slay_all:
+            elix_uptime_cands = [x["uptime_pct"] for x in slay_all]
+        overall_elix_uptime = max(elix_uptime_cands, default=0.0)
 
         pulls_seen = max(1, len(ci_pulls_by_player.get(pid, set())) or total_pulls)
         weap_pct = round(len(ci_weap_pulls.get(pid, set())) / pulls_seen * 100.0)
-        cc = combat_by_player.get(pid, collections.Counter())
+        cc = collections.Counter(combat_by_player.get(pid, collections.Counter()))
+        if slay_all and "slaying_potion" not in cc:
+            cc["slaying_potion"] += 1
         total_combat_uses = sum(cc.values())
 
         missing: list[str] = []
+        for wf in wrong_zone_flasks:
+            missing.append(f"{wf} inactive in {active_zone_name or 'this zone'}")
+        for ws in wrong_mob_slaying:
+            missing.append(f"{ws} inactive vs {active_mob_type_name or 'this boss'}")
+
         if not overall_has_flask_or_elix:
             missing.append("NO flask/elixirs all raid")
         elif not best_has_flask_or_elix:
@@ -237,6 +370,10 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                 "best_has_food": best_has_food,
                 "combat_consumables": dict(cc),
                 "total_combat_uses": total_combat_uses,
+                "zone_flasks_active": zone_flasks_active,
+                "wrong_zone_flasks": wrong_zone_flasks,
+                "slaying_potions_active": slaying_active,
+                "wrong_mob_slaying_potions": wrong_mob_slaying,
                 "missing": missing,
                 "score": max(0, score),
             }
@@ -251,12 +388,27 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         "players": rows,
         "raid_combat_totals": dict(raid_combat_totals),
         "best_fight_id": (bundle["manifest"].get("best_pull") or {}).get("fight"),
+        "sim_context": {
+            "zone_id": active_zone_id,
+            "zone_name": active_zone_name,
+            "mob_type": active_mob_type,
+            "mob_type_name": active_mob_type_name,
+        },
     }
 
 
 def render_markdown(res: dict[str, Any]) -> str:
     bf = res["best_fight_id"]
     lines = ["## 4. Consumables Audit\n"]
+    sctx = res.get("sim_context") or {}
+    ctx_bits = []
+    if sctx.get("zone_name"):
+        z_bit = f"Zone: {sctx['zone_name']}" + (f" (#{sctx['zone_id']})" if sctx.get("zone_id") else "")
+        ctx_bits.append(z_bit)
+    if sctx.get("mob_type_name"):
+        ctx_bits.append(f"Boss Type: {sctx['mob_type_name']}")
+    if ctx_bits:
+        lines.append("**WoWSims context:** " + " · ".join(ctx_bits) + "\n")
     totals = res["raid_combat_totals"]
     if totals:
         lines.append(
