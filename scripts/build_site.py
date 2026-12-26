@@ -164,6 +164,11 @@ def build_global_roster(
     )
 
 
+def _site_asset_ver(fname: str) -> str:
+    p = REPO_ROOT / "site" / fname
+    return file_hash8(p) if p.is_file() else ""
+
+
 def render_site_nav(
     active: str,
     root_prefix: str,
@@ -192,13 +197,15 @@ def render_site_nav(
         f'<a class="site-nav-link{" is-active" if key == active else ""}" href="{esc(href)}">{esc(lbl)}</a>'
         for key, lbl, href in tabs
     )
-    logo_src = f"{rp}/assets/{BRAND_LOGO_FILE}" if rp else f"./assets/{BRAND_LOGO_FILE}"
+    logo_ver = _site_asset_ver(BRAND_LOGO_FILE)
+    lqs = f"?v={logo_ver}" if logo_ver else ""
+    logo_src = (f"{rp}/assets/{BRAND_LOGO_FILE}" if rp else f"./assets/{BRAND_LOGO_FILE}") + lqs
     if title is not None:
         return (
             '<nav class="site-nav site-nav-hero" aria-label="Primary navigation">'
             '<div class="hero-brand-title">'
             f'<a class="brand-link brand-link-hero" href="{esc(idx_href)}" aria-label="Rank One — Raid Reports home">'
-            f'<img class="brand-crest brand-crest-hero" src="{esc(logo_src)}" width="54" height="42" alt="Rank One" decoding="async">'
+            f'<img class="brand-crest brand-crest-hero" src="{esc(logo_src)}" width="54" height="44" alt="Rank One" decoding="async">'
             "</a>"
             f'<h1 class="index-title">{esc(title)}</h1>'
             "</div>"
@@ -209,7 +216,7 @@ def render_site_nav(
         '<nav class="site-nav" aria-label="Primary navigation">'
         '<div class="breadcrumb-left">'
         f'<a class="brand-link" href="{esc(idx_href)}" aria-label="Rank One — Raid Reports home">'
-        f'<img class="brand-crest" src="{esc(logo_src)}" width="44" height="34" alt="Rank One" decoding="async">'
+        f'<img class="brand-crest" src="{esc(logo_src)}" width="42" height="34" alt="Rank One" decoding="async">'
         "</a>"
         f"{trail_html}"
         "</div>"
@@ -1885,8 +1892,11 @@ def render_page_shell(
 ) -> str:
     cls_attr = f' class="{esc(body_class)}"' if body_class else ""
     rp = ".." if css_href.startswith("../") else "."
-    fav_ver = css_href.split("?v=", 1)[1].split("&", 1)[0] if "?v=" in css_href else ""
+    css_ver = css_href.split("?v=", 1)[1].split("&", 1)[0] if "?v=" in css_href else ""
+    fav_ver = _site_asset_ver("favicon.ico") or css_ver
     fqs = f"?v={esc(fav_ver)}" if fav_ver else ""
+    logo_ver = _site_asset_ver(BRAND_LOGO_FILE) or css_ver
+    lqs = f"?v={esc(logo_ver)}" if logo_ver else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1906,7 +1916,7 @@ def render_page_shell(
 {body_html}
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span class="footer-brand"><img class="footer-crest" src="{rp}/assets/{BRAND_LOGO_FILE}" width="23" height="18" alt="" loading="lazy" decoding="async"><span>Rank One · WoW: Forever Raid Logs</span></span>
+    <span class="footer-brand"><img class="footer-crest" src="{rp}/assets/{BRAND_LOGO_FILE}{lqs}" width="22" height="18" alt="" loading="lazy" decoding="async"><span>Rank One · WoW: Forever Raid Logs</span></span>
     <span class="footer-links">
       <a href="{rp}/index.html">Raids</a>
       <a href="{rp}/players/index.html">Players</a>
