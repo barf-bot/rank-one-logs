@@ -656,6 +656,53 @@ class TestV4NewFeatures(unittest.TestCase):
         md = healing_mod.render_markdown(res)
         self.assertIn("WoWSims Tank Profile (Umbrinoth)", md)
 
+    def test_is_deep_dive_encounter_and_priority_cap(self):
+        clean = {
+            "bundle": {"manifest": {"wipes": 0, "kills": 1}},
+            "deaths": {"early_deaths_count": 0},
+            "healing": {"tank_coverage": [{"flags": []}]},
+            "mechanics": {"unified": [{"flagged": False}]},
+        }
+        self.assertFalse(analyze.is_deep_dive_encounter(clean))
+
+        with_tank_flag = {
+            **clean,
+            "healing": {"tank_coverage": [{"flags": ["UNDER-HEALED"]}]},
+        }
+        self.assertTrue(analyze.is_deep_dive_encounter(with_tank_flag))
+
+        with_mech_flag = {
+            **clean,
+            "mechanics": {"unified": [{"flagged": True, "ratio": 4.5}]},
+        }
+        self.assertTrue(analyze.is_deep_dive_encounter(with_mech_flag))
+
+        routine_pos_flag = {
+            **clean,
+            "mechanics": {"unified": [{"flagged": True, "ratio": 1.5}]},
+        }
+        self.assertFalse(analyze.is_deep_dive_encounter(routine_pos_flag))
+
+        # Top priorities drop individual prep rows and cap at 5 raid-wide causes
+        enc_outs = [
+            {
+                "bundle": {"manifest": {"wipes": 2, "zone": "Hyjal"}, "encounter_id": 100 + i, "encounter_name": f"Boss {i}"},
+                "deaths": {"early_deaths_count": 4, "zero_heal_slow_count": 2, "no_consume_slow_count": 1, "category_counts": {"starved": 4}},
+                "wipes": {"kill_gap": {"fight": 1, "hp_left_pct": 2.0, "est_remaining_hp": 10000, "seconds_short": 5}},
+                "mechanics": {"tank_swap": None, "unified": []},
+                "healing": {"tank_coverage": []},
+            }
+            for i in range(6)
+        ]
+        root_out = {
+            "consumes": {"players": [{"name": "Slacker", "best_has_flask_or_elix": False}]},
+            "gear": {"players": [{"name": "Slacker", "missing_standard": ["a", "b", "c", "d"]}]},
+            "performance": {"raid_debuffs": []},
+        }
+        prios = analyze.build_priority_rows(root_out, enc_outs)
+        self.assertLessEqual(len(prios), 5)
+        self.assertFalse(any(p["finding_type"] in ("missing_consumes", "missing_enchants") for p in prios))
+
 
 if __name__ == "__main__":
     unittest.main()
