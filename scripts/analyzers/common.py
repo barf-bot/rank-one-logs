@@ -121,6 +121,47 @@ def load_prebis(spec_key: str, ref_dir: str = REF_DIR) -> tuple[dict[str, Any] |
     return None, "none"
 
 
+def load_wowsims_consumables(ref_dir: str = REF_DIR) -> list[dict[str, Any]]:
+    data = load_json(os.path.join(ref_dir, "wowsims", "consumables.json"), [])
+    return data if isinstance(data, list) else []
+
+
+def load_wowsims_zones(ref_dir: str = REF_DIR) -> list[dict[str, Any]]:
+    data = load_json(os.path.join(ref_dir, "wowsims", "zones.json"), [])
+    return data if isinstance(data, list) else []
+
+
+def load_wowsims_encounters(ref_dir: str = REF_DIR) -> list[dict[str, Any]]:
+    data = load_json(os.path.join(ref_dir, "wowsims", "encounters.json"), [])
+    return data if isinstance(data, list) else []
+
+
+def _norm_zone_name(name: str | None) -> str:
+    s = (name or "").strip().lower()
+    return s[4:] if s.startswith("the ") else s
+
+
+def resolve_sim_zone(zone_name: str | None, ref_dir: str = REF_DIR) -> dict[str, Any] | None:
+    target = _norm_zone_name(zone_name)
+    if not target:
+        return None
+    for z in load_wowsims_zones(ref_dir):
+        if isinstance(z, dict) and _norm_zone_name(z.get("name")) == target:
+            return z
+    return None
+
+
+def resolve_sim_encounter(encounter_name: str | None, ref_dir: str = REF_DIR) -> dict[str, Any] | None:
+    target = (encounter_name or "").strip().lower()
+    if not target:
+        return None
+    for enc in load_wowsims_encounters(ref_dir):
+        if isinstance(enc, dict) and not enc.get("is_template"):
+            if (enc.get("name") or "").strip().lower() == target:
+                return enc
+    return None
+
+
 def load_consumes_reference(ref_dir: str = REF_DIR) -> dict[str, Any]:
     """Load reference/consumes.json enriched with buff IDs from reference/wowsims/consumables.json."""
     base = load_json(os.path.join(ref_dir, "consumes.json"), {}) or {}
@@ -325,6 +366,9 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
     encounter_cfg = load_encounter_config(primary_eid, ref_dir=ref_dir)
     encounter_baseline = load_encounter_baseline(primary_eid, ref_dir=ref_dir)
     benchmark = load_benchmark(primary_eid, ref_dir=ref_dir)
+    ref_ws_cons = load_wowsims_consumables(ref_dir)
+    sim_zone = resolve_sim_zone(manifest.get("zone") or (report.get("zone") or {}).get("name"), ref_dir=ref_dir)
+    sim_encounter = resolve_sim_encounter(encs[0].get("name") if len(encs) == 1 else None, ref_dir=ref_dir)
 
     return {
         "code": code,
@@ -352,6 +396,9 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
         "positioning": {},
         "add_switches": {},
         "ref_consumes": load_consumes_reference(ref_dir),
+        "ref_wowsims_consumables": ref_ws_cons,
+        "sim_zone": sim_zone,
+        "sim_encounter": sim_encounter,
         "ref_enchants": load_json(os.path.join(ref_dir, "enchants.json"), {}),
         "ref_raid_debuffs": load_json(os.path.join(ref_dir, "raid_debuffs.json"), {}),
         "ref_cooldowns": load_json(os.path.join(ref_dir, "cooldowns.json"), {}),
@@ -515,6 +562,7 @@ def load_encounter_bundle(
         "encounter_cfg": load_encounter_config(eid, ref_dir=ref_dir),
         "encounter_baseline": load_encounter_baseline(eid, ref_dir=ref_dir),
         "benchmark": load_benchmark(eid, ref_dir=ref_dir),
+        "sim_encounter": resolve_sim_encounter(enc_name, ref_dir=ref_dir),
         "rankings": rankings,
         "positioning": positioning,
         "add_switches": add_switches,
