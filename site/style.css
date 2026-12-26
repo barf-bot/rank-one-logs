@@ -1407,6 +1407,74 @@ tr.boss-focus-row {
   margin-top: 2px;
 }
 
+/* Compact uniform summary strip (Raid Report & Player Career pages) */
+.summary-strip {
+  display: grid;
+  gap: 8px;
+}
+.raid-summary-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.player-summary-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.summary-tile {
+  padding: 10px 14px;
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+.summary-tile.tone-good { border-top-color: var(--kill); }
+.summary-tile.tone-warn { border-top-color: var(--warn); }
+.summary-tile.tone-bad  { border-top-color: var(--wipe); }
+.summary-label {
+  font-size: 0.714rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.summary-val {
+  font-family: var(--font-sans);
+  font-size: 1.143rem;
+  font-weight: 700;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.summary-tile.tone-good .summary-val { color: #79f2be; }
+.summary-tile.tone-warn .summary-val { color: #ffea9e; }
+.summary-tile.tone-bad  .summary-val { color: #ffb3b3; }
+.summary-inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.964rem;
+  font-weight: 600;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+.summary-chip-tag {
+  font-size: 0.786rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
 .audit-finding-list {
   display: flex;
   flex-direction: column;
@@ -1936,7 +2004,9 @@ tr.is-hidden,
 }
 
 @media (max-width: 980px) {
-  .raid-kpi-grid {
+  .raid-kpi-grid,
+  .raid-summary-strip,
+  .player-summary-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .toolbar-jumps {
@@ -1955,7 +2025,9 @@ tr.is-hidden,
   .section-summary { padding: 10px 12px; flex-wrap: wrap; }
   .section-body { padding: 10px 12px 12px; }
   .player-picker select { min-width: 140px; }
-  .raid-kpi-grid { grid-template-columns: 1fr; }
+  .raid-kpi-grid,
+  .raid-summary-strip,
+  .player-summary-strip { grid-template-columns: 1fr; }
   .card-top { flex-direction: column; align-items: flex-start; gap: 6px; }
 
   /* Clean wrapping boss icon row on narrow screens */

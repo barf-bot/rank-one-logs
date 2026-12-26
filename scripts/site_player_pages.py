@@ -627,100 +627,155 @@ def render_player_career_page(
     total_avoidable = sum(int(p["avoidable_dmg"] or 0) for p in perf_rows)
     total_boss_kills = sum(1 for p in perf_rows if p["best_kill"])
 
-    # KPI Cards
-    kpi_cards: list[str] = []
+    # Compact uniform 6-tile player summary strip (3x2 grid, no duplicate header-pill stats)
+    summary_tiles: list[str] = []
 
-    kpi_cards.append(
-        f'<div class="audit-kpi-card tone-neutral">'
-        f'<div class="kpi-group">Attendance</div>'
-        f'<div class="kpi-label">Raids Logged</div>'
-        f'<div class="kpi-value">{raids_attended}</div>'
-        f'<div class="kpi-detail">{bs.esc(date_span)}</div>'
-        f'<div class="kpi-bench">{total_boss_kills} boss kills across {len(perf_rows)} encounters</div>'
+    summary_tiles.append(
+        f'<div class="summary-tile tone-neutral">'
+        f'<span class="summary-label">Raids Logged</span>'
+        f'<span class="summary-val">{raids_attended}</span>'
         f"</div>"
     )
 
-    latest_ench_s = ""
-    if readiness_rows:
-        e_done = max(0, 6 - int(readiness_rows[0]["missing_std_enchants_count"] or 0))
-        pb_pct = readiness_rows[0]["prebis_pct"]
-        latest_ench_s = f"Std Ench: {e_done}/6" + (f" · Pre-BiS {pb_pct:.0f}%" if pb_pct is not None else "")
     ilvl_tone = "good" if (readiness_rows and (readiness_rows[0]["missing_std_enchants_count"] or 0) == 0) else "neutral"
-    kpi_cards.append(
-        f'<div class="audit-kpi-card tone-{ilvl_tone}">'
-        f'<div class="kpi-group">Gear</div>'
-        f'<div class="kpi-label">Latest Item Level</div>'
-        f'<div class="kpi-value">{latest_ilvl or "-"}</div>'
-        f'<div class="kpi-detail">{bs.esc(ilvl_trend.strip(" ()") if ilvl_trend else "Current raid gear")}</div>'
-        f'<div class="kpi-bench">{bs.esc(latest_ench_s)}</div>'
+    summary_tiles.append(
+        f'<div class="summary-tile tone-{ilvl_tone}">'
+        f'<span class="summary-label">Latest Item Level</span>'
+        f'<span class="summary-val">{latest_ilvl or "-"}</span>'
         f"</div>"
     )
 
-    if rank_vals:
-        avg_rank = round(sum(rank_vals) / len(rank_vals))
-        best_rank = max(rank_vals)
-        p_tone = "good" if avg_rank >= 75 else ("warn" if avg_rank < 40 else "neutral")
-        kpi_cards.append(
-            f'<div class="audit-kpi-card tone-{p_tone}">'
-            f'<div class="kpi-group">Performance</div>'
-            f'<div class="kpi-label">Average WCL Parse</div>'
-            f'<div class="kpi-value"><span class="{bs.wcl_parse_class(avg_rank)}">{avg_rank}%</span></div>'
-            f'<div class="kpi-detail">Best: <span class="{bs.wcl_parse_class(best_rank)}">{best_rank}%</span> across {len(rank_vals)} ranked bosses</div>'
+    # Per-spec average parse with spec icons (avoid lumping multiple specs into one number)
+    rank_by_spec: dict[str, list[int]] = {}
+    bench_by_spec: dict[str, list[float]] = {}
+    for p in perf_rows:
+        sp = p["spec"] or ""
+        if not sp:
+            continue
+        if p["rank_pct"] is not None:
+            rank_by_spec.setdefault(sp, []).append(int(p["rank_pct"]))
+        if p["bench_pct"] is not None:
+            bench_by_spec.setdefault(sp, []).append(float(p["bench_pct"]))
+
+    if rank_by_spec:
+        spec_items = sorted(rank_by_spec.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        chips = []
+        overall_avg_rank = round(sum(rank_vals) / len(rank_vals)) if rank_vals else 50
+        for sp, vals in spec_items:
+            sp_avg = round(sum(vals) / len(vals))
+            sp_ic = icons.spec_icon_html(sp, 16, eager=True)
+            sp_title = bs.esc(f"{bs.format_spec_name(sp)} ({len(vals)} ranked)")
+            chips.append(
+                f'<span class="summary-chip" title="{sp_title}">'
+                f'{sp_ic}<span class="{bs.wcl_parse_class(sp_avg)}">{sp_avg}%</span></span>'
+            )
+        p_tone = "good" if overall_avg_rank >= 75 else ("warn" if overall_avg_rank < 40 else "neutral")
+        summary_tiles.append(
+            f'<div class="summary-tile tone-{p_tone}">'
+            f'<span class="summary-label">Avg WCL Parse</span>'
+            f'<span class="summary-val summary-inline-list">{"".join(chips)}</span>'
             f"</div>"
         )
-    elif bench_vals:
-        avg_b = round(sum(bench_vals) / len(bench_vals))
-        best_b = round(max(bench_vals))
-        p_tone = "good" if avg_b >= 80 else ("warn" if avg_b < 55 else "neutral")
-        kpi_cards.append(
-            f'<div class="audit-kpi-card tone-{p_tone}">'
-            f'<div class="kpi-group">Performance</div>'
-            f'<div class="kpi-label">Avg vs Top-50 Benchmark</div>'
-            f'<div class="kpi-value"><span class="{bs.wcl_parse_class(avg_b)}">{avg_b}%</span></div>'
-            f'<div class="kpi-detail">Best: {best_b}% T50 ({len(bench_vals)} encounters)</div>'
+    elif bench_by_spec:
+        spec_items = sorted(bench_by_spec.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        chips = []
+        overall_avg_b = round(sum(bench_vals) / len(bench_vals)) if bench_vals else 50
+        for sp, vals in spec_items:
+            sp_avg = round(sum(vals) / len(vals))
+            sp_ic = icons.spec_icon_html(sp, 16, eager=True)
+            sp_title = bs.esc(f"{bs.format_spec_name(sp)} ({len(vals)} encounters vs T50)")
+            chips.append(
+                f'<span class="summary-chip" title="{sp_title}">'
+                f'{sp_ic}<span class="{bs.wcl_parse_class(sp_avg)}">{sp_avg}%</span></span>'
+            )
+        p_tone = "good" if overall_avg_b >= 80 else ("warn" if overall_avg_b < 55 else "neutral")
+        summary_tiles.append(
+            f'<div class="summary-tile tone-{p_tone}">'
+            f'<span class="summary-label">Avg vs Top-50</span>'
+            f'<span class="summary-val summary-inline-list">{"".join(chips)}</span>'
             f"</div>"
+        )
+    else:
+        summary_tiles.append(
+            '<div class="summary-tile tone-neutral">'
+            '<span class="summary-label">Avg WCL Parse</span>'
+            '<span class="summary-val">-</span>'
+            "</div>"
         )
 
     avg_act = _avg(act_vals)
-    avg_alive = _avg(alive_vals)
     act_tone = "good" if (avg_act or 0) >= 92 else ("warn" if (avg_act or 0) < 80 else "neutral")
-    kpi_cards.append(
-        f'<div class="audit-kpi-card tone-{act_tone}">'
-        f'<div class="kpi-group">Uptime</div>'
-        f'<div class="kpi-label">Average Active%</div>'
-        f'<div class="kpi-value">{f"{avg_act:.1f}%" if avg_act is not None else "-"}</div>'
-        f'<div class="kpi-detail">{f"Average Alive: {avg_alive:.1f}%" if avg_alive is not None else ""}</div>'
+    summary_tiles.append(
+        f'<div class="summary-tile tone-{act_tone}">'
+        f'<span class="summary-label">Avg Active</span>'
+        f'<span class="summary-val">{f"{avg_act:.1f}%" if avg_act is not None else "-"}</span>'
         f"</div>"
     )
 
-    ed_rate = (total_early_deaths / raids_attended) if raids_attended else 0.0
-    ed_tone = "good" if total_early_deaths == 0 else ("bad" if ed_rate >= 3.0 else ("warn" if ed_rate >= 1.5 else "neutral"))
-    kpi_cards.append(
-        f'<div class="audit-kpi-card tone-{ed_tone}">'
-        f'<div class="kpi-group">Survivability</div>'
-        f'<div class="kpi-label">Early Wipe-Trigger Deaths</div>'
-        f'<div class="kpi-value">{total_early_deaths}</div>'
-        f'<div class="kpi-detail">{ed_rate:.1f} / raid · {bs.fmt_num(total_avoidable)} avoidable dmg</div>'
-        f"</div>"
-    )
+    # Average avoidable damage per raid, broken down by raid zone/type
+    avoid_by_zone_raid: dict[str, dict[str, int]] = {}
+    for p in perf_rows:
+        zname = p["zone"] or "Raid"
+        rc = p["report_code"] or ""
+        avoid_by_zone_raid.setdefault(zname, {})
+        avoid_by_zone_raid[zname][rc] = avoid_by_zone_raid[zname].get(rc, 0) + int(p["avoidable_dmg"] or 0)
+    if avoid_by_zone_raid:
+        zone_entries = sorted(
+            avoid_by_zone_raid.items(),
+            key=lambda kv: (-len(kv[1]), kv[0]),
+        )
+        z_chips = []
+        avg_all_raid = (sum(sum(rm.values()) for rm in avoid_by_zone_raid.values()) / max(1, sum(len(rm) for rm in avoid_by_zone_raid.values())))
+        for zname, rmap in zone_entries:
+            z_avg = sum(rmap.values()) / max(1, len(rmap))
+            z_ic = icons.zone_icon_html(zname, 14, eager=True)
+            z_short = zname.replace(" Summit", "").replace("The ", "")
+            z_chips.append(
+                f'<span class="summary-chip" title="{bs.esc(zname)} ({len(rmap)} raid(s))">'
+                f'{z_ic}<span class="summary-chip-tag">{bs.esc(z_short)}</span>{bs.fmt_num(z_avg)}</span>'
+            )
+        av_tone = "good" if avg_all_raid == 0 else ("warn" if avg_all_raid >= 15000 else "neutral")
+        summary_tiles.append(
+            f'<div class="summary-tile tone-{av_tone}">'
+            f'<span class="summary-label">Avg Avoidable / Raid</span>'
+            f'<span class="summary-val summary-inline-list">{"".join(z_chips)}</span>'
+            f"</div>"
+        )
+    else:
+        summary_tiles.append(
+            '<div class="summary-tile tone-neutral">'
+            '<span class="summary-label">Avg Avoidable / Raid</span>'
+            '<span class="summary-val">-</span>'
+            "</div>"
+        )
 
     if readiness_rows:
         elix_avg = _avg([float(r["elixir_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
         food_avg = _avg([float(r["food_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
         oil_avg = _avg([float(r["weapon_enchant_pct"] or 0) for r in readiness_rows]) or 0.0
-        pots_tot = sum(int(r["combat_consumes_total"] or 0) for r in readiness_rows)
         c_tone = "good" if (elix_avg >= 90 and food_avg >= 85) else ("warn" if (elix_avg < 70 or food_avg < 60) else "neutral")
-        kpi_cards.append(
-            f'<div class="audit-kpi-card tone-{c_tone}">'
-            f'<div class="kpi-group">Consumables</div>'
-            f'<div class="kpi-label">Flask / Elixir Uptime</div>'
-            f'<div class="kpi-value">{elix_avg:.0f}%</div>'
-            f'<div class="kpi-detail">Food {food_avg:.0f}% · Oil/Stone {oil_avg:.0f}%</div>'
-            f'<div class="kpi-bench">{pots_tot} combat pots / HS used</div>'
+        fl_ic = icons.consumable_icon_html("flask", 15, eager=True)
+        fd_ic = icons.consumable_icon_html("food", 15, eager=True)
+        ol_ic = icons.consumable_icon_html("oil", 15, eager=True)
+        summary_tiles.append(
+            f'<div class="summary-tile tone-{c_tone}">'
+            f'<span class="summary-label">Consumables</span>'
+            f'<span class="summary-val summary-inline-list">'
+            f'<span class="summary-chip" title="Flask / Elixir uptime">{fl_ic}{elix_avg:.0f}%</span>'
+            f'<span class="summary-chip" title="Food uptime">{fd_ic}{food_avg:.0f}%</span>'
+            f'<span class="summary-chip" title="Weapon Oil / Stone uptime">{ol_ic}{oil_avg:.0f}%</span>'
+            f"</span>"
             f"</div>"
         )
+    else:
+        summary_tiles.append(
+            '<div class="summary-tile tone-neutral">'
+            '<span class="summary-label">Consumables</span>'
+            '<span class="summary-val">-</span>'
+            "</div>"
+        )
 
-    sections: list[str] = [f'<div class="audit-kpi-grid">{"".join(kpi_cards)}</div>']
+    sections: list[str] = [f'<section class="summary-strip player-summary-strip" aria-label="Player summary">{"".join(summary_tiles)}</section>']
 
     # 1. Linked Audits & Coaching Notes
     if audits or annotations:
@@ -1298,9 +1353,6 @@ def render_player_career_page(
         )
     for sp in specs_seen[:3]:
         meta_pills.append(f'<span class="meta-chip">{bs.render_spec_cell(sp, primary_cls, icons, eager=True)}</span>')
-    meta_pills.append(f'<span class="meta-chip"><strong>{raids_attended}</strong> {"raid" if raids_attended == 1 else "raids"}</span>')
-    if latest_ilvl:
-        meta_pills.append(f'<span class="meta-chip">iLvl <strong>{latest_ilvl}</strong>{bs.esc(ilvl_trend)}</span>')
     if audits:
         meta_pills.append(f'<span class="meta-chip zone-chip zone-audit">{len(audits)} {"audit" if len(audits) == 1 else "audits"}</span>')
     linked_main = char_to_main.get(player_name)

@@ -521,6 +521,16 @@ class IconCatalog:
             return ""
         return self._img(f"{WCL_ICON_BASE}/abilities/{icon}", size, "wow-icon-ability", eager=eager)
 
+    def consumable_icon_html(self, kind: str, size: int = 15, eager: bool = False) -> str:
+        fallbacks = {
+            "flask": ("Flask of Supreme Power", "inv_potion_41.jpg"),
+            "food": ("Smoked Desert Dumplings", "inv_misc_food_64.jpg"),
+            "oil": ("Wizard Oil", "inv_potion_104.jpg"),
+        }
+        name, icon_file = fallbacks.get(kind, ("", "inv_potion_41.jpg"))
+        icon = self.lookup_ability_icon(name) or icon_file
+        return self._img(f"{WCL_ICON_BASE}/abilities/{icon}", size, "wow-icon-ability", eager=eager)
+
 
 @dataclass
 class RosterLookup:
@@ -2301,31 +2311,19 @@ def render_raid_report_page(
         sections_html.append(pa_html)
         jump_items.append(("player-action-table", "Actions"))
 
-    # Raid summary KPI strip (4 compact cards, not <details>)
+    # Compact uniform 4-tile raid summary strip (no multi-line footers, no duplicate header-pill stats)
     kills = int(rep["kills"] or 0)
     wipes = int(rep["wipes"] or 0)
     k_word = "kill" if kills == 1 else "kills"
     w_word = "wipe" if wipes == 1 else "wipes"
     killed_bosses = sum(1 for e in encs if e["best_kill"])
-    kpi_cards: list[str] = []
+    summary_tiles: list[str] = []
 
-    clear_delta = ""
-    if prev_rep is not None:
-        dw_tot = wipes - int(prev_rep["wipes"] or 0)
-        dk_tot = kills - int(prev_rep["kills"] or 0)
-        bits = []
-        if dk_tot != 0:
-            bits.append(_render_delta_chip(f"{dk_tot:+d}K", "good" if dk_tot > 0 else "bad"))
-        if dw_tot != 0:
-            bits.append(_render_delta_chip(f"{dw_tot:+d}W", "good" if dw_tot < 0 else "bad"))
-        clear_delta = "".join(bits)
-
-    kpi_cards.append(
-        f'<div class="audit-kpi-card tone-{"good" if encs and killed_bosses == len(encs) else "neutral"}">'
-        f'<div class="kpi-group">Clear Progress</div>'
-        f'<div class="kpi-label">Bosses Cleared</div>'
-        f'<div class="kpi-value">{killed_bosses}/{len(encs)}</div>'
-        f'<div class="kpi-detail">{kills} {k_word} · {wipes} {w_word}{clear_delta}</div>'
+    clear_tone = "good" if encs and killed_bosses == len(encs) else "neutral"
+    summary_tiles.append(
+        f'<div class="summary-tile tone-{clear_tone}">'
+        f'<span class="summary-label">Bosses Cleared</span>'
+        f'<span class="summary-val">{killed_bosses}/{len(encs)}</span>'
         f"</div>"
     )
 
@@ -2333,69 +2331,53 @@ def render_raid_report_page(
     if unkilled:
         focus = min(unkilled, key=lambda e: (float(e["best_hp_left_pct"]) if e["best_hp_left_pct"] is not None else 100.0, -int(e["pulls"] or 0)))
         f_pct = focus["best_hp_left_pct"]
-        f_val = f"{f_pct:.2f}% left" if f_pct is not None else f"{focus['pulls']} pulls"
+        f_name = focus["encounter_name"] or "Boss"
+        f_ic = icons.boss_icon_html(f_name, 16, encounter_id=focus["encounter_id"], eager=True)
+        f_short = f_name.split(",")[0]
+        f_val = f"{f_pct:.1f}%" if f_pct is not None else f"{int(focus['pulls'] or 0)}p"
         f_tone = "bad" if int(focus["wipes"] or 0) >= 5 else "warn"
-        f_bench = f"~{fmt_num(focus['kill_gap_hp'])} HP · {focus['kill_gap_s']}s short" if focus["kill_gap_hp"] else ""
-        bench_html = f'<div class="kpi-bench">{esc(f_bench)}</div>' if f_bench else ""
-        kpi_cards.append(
-            f'<div class="audit-kpi-card tone-{f_tone}">'
-            f'<div class="kpi-group">Progression Focus</div>'
-            f'<div class="kpi-label">{esc(focus["encounter_name"] or "Boss")}</div>'
-            f'<div class="kpi-value">{esc(f_val)}</div>'
-            f'<div class="kpi-detail">{int(focus["pulls"] or 0)} pulls</div>'
-            f"{bench_html}"
+        summary_tiles.append(
+            f'<div class="summary-tile tone-{f_tone}">'
+            f'<span class="summary-label">Progression Focus</span>'
+            f'<span class="summary-val summary-inline-list">'
+            f'<span class="summary-chip">{f_ic}{esc(f_short)} · {esc(f_val)}</span>'
+            f"</span>"
             f"</div>"
         )
-    elif encs:
+    else:
         fastest = min((int(e["best_duration_s"]) for e in encs if e["best_duration_s"]), default=None)
-        kpi_cards.append(
-            f'<div class="audit-kpi-card tone-good">'
-            f'<div class="kpi-group">Clear Status</div>'
-            f'<div class="kpi-label">Clean Clear</div>'
-            f'<div class="kpi-value">100%</div>'
-            f'<div class="kpi-detail">{f"Fastest kill: {fmt_dur_s(fastest)}" if fastest else "All bosses defeated"}</div>'
+        summary_tiles.append(
+            f'<div class="summary-tile tone-good">'
+            f'<span class="summary-label">Fastest Kill</span>'
+            f'<span class="summary-val">{fmt_dur_s(fastest) if fastest else "Clean"}</span>'
             f"</div>"
         )
 
     total_early_d = sum(int(e["early_deaths"] or 0) for e in encs)
-    total_avoid_d = sum(int(e["avoidable_deaths"] or 0) for e in encs)
-    total_starved_d = sum(int(e["starved_deaths"] or 0) for e in encs)
     d_tone = "good" if total_early_d == 0 else ("warn" if total_early_d <= 10 else "bad")
-    ed_delta = ""
-    if prev_early_d is not None:
-        ded_tot = total_early_d - prev_early_d
-        if ded_tot != 0:
-            ed_delta = _render_delta_chip(f"{ded_tot:+d} vs prev", "good" if ded_tot < 0 else "bad")
-    kpi_cards.append(
-        f'<div class="audit-kpi-card tone-{d_tone}">'
-        f'<div class="kpi-group">Survivability</div>'
-        f'<div class="kpi-label">Early Wipe-Trigger Deaths</div>'
-        f'<div class="kpi-value">{total_early_d}{ed_delta}</div>'
-        f'<div class="kpi-detail">{total_avoid_d} avoidable · {total_starved_d} heal-gap</div>'
+    summary_tiles.append(
+        f'<div class="summary-tile tone-{d_tone}">'
+        f'<span class="summary-label">Early Deaths</span>'
+        f'<span class="summary-val">{total_early_d}</span>'
         f"</div>"
     )
 
     if readiness_rows:
         full_ench = sum(1 for r in readiness_rows if int(r["missing_std_enchants_count"] or 0) == 0)
-        cur_miss_ench = sum(int(r["missing_std_enchants_count"] or 0) for r in readiness_rows)
         avg_elix = sum(float(r["elixir_uptime_pct"] or 0) for r in readiness_rows) / len(readiness_rows)
-        avg_food = sum(float(r["food_uptime_pct"] or 0) for r in readiness_rows) / len(readiness_rows)
-        r_tone = "good" if full_ench == len(readiness_rows) else "warn"
-        ench_delta = ""
-        if prev_miss_ench is not None:
-            dme = cur_miss_ench - prev_miss_ench
-            if dme != 0:
-                ench_delta = _render_delta_chip(f"{dme:+d} miss", "good" if dme < 0 else "bad")
-        kpi_cards.append(
-            f'<div class="audit-kpi-card tone-{r_tone}">'
-            f'<div class="kpi-group">Raid Readiness</div>'
-            f'<div class="kpi-label">Full Enchants (6/6)</div>'
-            f'<div class="kpi-value">{full_ench}/{len(readiness_rows)}{ench_delta}</div>'
-            f'<div class="kpi-detail">Avg Flask {avg_elix:.0f}% · Food {avg_food:.0f}%</div>'
+        r_tone = "good" if (full_ench == len(readiness_rows) and avg_elix >= 85) else "warn"
+        fl_ic = icons.consumable_icon_html("flask", 14, eager=True)
+        summary_tiles.append(
+            f'<div class="summary-tile tone-{r_tone}">'
+            f'<span class="summary-label">Readiness</span>'
+            f'<span class="summary-val summary-inline-list">'
+            f'<span class="summary-chip" title="Raiders with 6/6 standard enchants">Ench {full_ench}/{len(readiness_rows)}</span>'
+            f'<span class="summary-chip" title="Average Flask / Elixir uptime">{fl_ic}{avg_elix:.0f}%</span>'
+            f"</span>"
             f"</div>"
         )
 
-    kpi_strip_html = f'<section class="audit-kpi-grid raid-kpi-grid" aria-label="Raid summary">{"".join(kpi_cards)}</section>'
+    kpi_strip_html = f'<section class="summary-strip raid-summary-strip" aria-label="Raid summary">{"".join(summary_tiles)}</section>'
 
     # Roster dropdown + Filter Only button
     roster_opts = ['<option value="">Highlight player…</option>']
