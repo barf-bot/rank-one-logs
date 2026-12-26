@@ -247,8 +247,8 @@ def inject_ability_icons_html(text: str, icons: "IconCatalog", size: int = 14) -
             if len(k) >= 6 and re.match(r"^[a-z0-9][a-z0-9 '\-:]+\Z", k)
         ]
         # Skip overly generic words
-        skip = {"attack", "charge", "cleave", "enrage", "strike", "shield", "damage", "healing", "shadow", "frost", "arcane", "nature"}
-        names = sorted((n for n in names if n not in skip), key=len, reverse=True)[:400]
+        skip = {"attack", "charge", "cleave", "enrage", "strike", "shield", "damage", "healing", "shadow", "frost", "arcane", "nature", "execute"}
+        names = sorted((n for n in names if n not in skip), key=len, reverse=True)
         if names:
             pat = r"(?<![A-Za-z0-9])(" + "|".join(re.escape(n) for n in names) + r")(?![A-Za-z0-9])"
             matcher = re.compile(pat, re.IGNORECASE)
@@ -263,6 +263,8 @@ def inject_ability_icons_html(text: str, icons: "IconCatalog", size: int = 14) -
     for m in matcher.finditer(raw):
         key = m.group(1).lower()
         if key in seen:
+            continue
+        if " " not in key and m.group(1).islower():
             continue
         ic = icons.ability_icon_html(key, size)
         if not ic:
@@ -946,13 +948,18 @@ def render_pct_bar(
     bad_below: float = 50.0,
     target_pct: float | None = None,
     miss_best: bool = False,
+    flag_zero: bool = True,
     title: str = "",
 ) -> str:
     """Render a compact percentage value with an inline 4px progress bar."""
     val = 0.0 if pct is None else float(pct)
     clamped = max(0.0, min(100.0, val))
-    if miss_best or val < bad_below or val == 0.0:
-        bar_cls = "bar-bad" if (val < bad_below or val == 0.0) else "bar-warn"
+    is_zero = val <= 0.0
+    if is_zero:
+        bar_cls = "bar-bad"
+        val_cls = "cell-bad"
+    elif miss_best or val < bad_below:
+        bar_cls = "bar-bad" if val < bad_below else "bar-warn"
         val_cls = "cell-warn"
     elif val < warn_below:
         bar_cls = "bar-warn"
@@ -960,7 +967,13 @@ def render_pct_bar(
     else:
         bar_cls = "bar-good"
         val_cls = ""
-    flag_html = ' <span class="miss-flag" title="Missing on best pull">!</span>' if miss_best else ""
+    if miss_best:
+        flag_html = ' <span class="miss-flag" title="Missing on best pull">!</span>'
+    elif is_zero and flag_zero:
+        flag_html = ' <span class="miss-flag miss-flag-bad" title="0% uptime logged">!</span>'
+    else:
+        flag_html = ""
+    track_cls = "pct-bar-track bar-track-empty" if is_zero else "pct-bar-track"
     ref_html = (
         f'<span class="pct-bar-ref" style="left:{max(0.0, min(100.0, float(target_pct))):.0f}%"></span>'
         if target_pct is not None
@@ -970,7 +983,7 @@ def render_pct_bar(
     return (
         f'<div class="pct-bar-cell"{t_attr}>'
         f'<span class="pct-bar-val {val_cls}">{val:.0f}%{flag_html}</span>'
-        f'<div class="pct-bar-track"><span class="pct-bar-fill {bar_cls}" style="width:{clamped:.1f}%"></span>{ref_html}</div>'
+        f'<div class="{track_cls}"><span class="pct-bar-fill {bar_cls}" style="width:{clamped:.1f}%"></span>{ref_html}</div>'
         f"</div>"
     )
 
@@ -1032,6 +1045,7 @@ def tr_row(
 def impact_pill(impact: str) -> str:
     up = (impact or "").upper()
     cls_map = {
+        "CLOSE": "pill-close",
         "KILL": "pill-kill",
         "HIGH": "pill-high",
         "MED": "pill-med",
@@ -1040,6 +1054,21 @@ def impact_pill(impact: str) -> str:
         "INFO": "pill-neutral",
     }
     return render_badge(up or "INFO", cls_map.get(up, "pill-neutral"))
+
+
+def _link_pull_refs(html_str: str, source_url: str) -> str:
+    """Turn #NN pull references outside HTML tags into WCL fight deep links."""
+    if not source_url or "#" not in html_str:
+        return html_str
+    base = source_url.split("#", 1)[0]
+    parts = re.split(r"(<[^>]+>)", html_str)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(
+            r"(?<![A-Za-z0-9&])#(\d+)",
+            lambda m: f'<a class="pull-ref-link" href="{esc(base)}#fight={m.group(1)}" target="_blank" rel="noopener">#{m.group(1)}</a>',
+            parts[i],
+        )
+    return "".join(parts)
 
 
 def mechanic_label_pill(label: str) -> str:
@@ -1114,6 +1143,7 @@ def _render_priorities_section(
     code: str,
     roster: RosterLookup,
     icons: IconCatalog,
+    source_url: str = "",
 ) -> tuple[str, set[str]]:
     rows = conn.execute(
         "SELECT * FROM report_priorities WHERE report_code = ? ORDER BY priority_rank ASC",
@@ -1151,14 +1181,17 @@ def _render_priorities_section(
             finding_html = stack_html(f_lines)
         else:
             ab_ic = icons.ability_icon_html(ab_name, 15, eager=eager) if ab_name else ""
+            hl_clean = str(r["headline"]).replace(">=", "≥").replace("<=", "≤")
+            hl_html = _link_pull_refs(esc(hl_clean), source_url)
             head_html = (
-                f'<span class="icon-inline">{ab_ic}<strong>{esc(r["headline"])}</strong></span>'
+                f'<span class="icon-inline">{ab_ic}<strong>{hl_html}</strong></span>'
                 if ab_ic
-                else esc(r["headline"])
+                else f"<strong>{hl_html}</strong>"
             )
             f_lines = [(head_html, "")]
             if r["subdetail"]:
-                f_lines.append((esc(r["subdetail"]), "cell-sub"))
+                sub_clean = str(r["subdetail"]).replace("<=", "≤")
+                f_lines.append((f"<span>{_link_pull_refs(esc(sub_clean), source_url)}</span>", "cell-sub"))
             finding_html = stack_html(f_lines)
 
         # Structured Owners cell
@@ -1172,9 +1205,13 @@ def _render_priorities_section(
         else:
             owners_html = esc(r["owner_text"] or "Raid")
 
-        # Structured Fix lines
+        # Structured Fix lines (attach official WoW icons + WCL pull links + uniform punctuation)
         fix_lines = _loads(r["fix_lines_json"], []) or ([r["fix_text"]] if r["fix_text"] else [])
-        fix_html = stack_html([(esc(fl), "") for fl in fix_lines]) if fix_lines else '<span class="muted">-</span>'
+        fix_rendered = [
+            (f"<span>{_link_pull_refs(inject_ability_icons_html(str(fl).rstrip('.'), icons, size=14), source_url)}</span>", "")
+            for fl in fix_lines
+        ]
+        fix_html = stack_html(fix_rendered) if fix_rendered else '<span class="muted">-</span>'
 
         imp_low = (r["impact"] or "info").lower()
         boss_td_cls = "cell-boss cell-boss-repeat" if boss_repeat else "cell-boss"
@@ -1215,12 +1252,20 @@ def _render_scorecard_section(
     boss_targets: dict[int, str],
     icons: IconCatalog,
     prev_encs_by_eid: dict[int, sqlite3.Row] | None = None,
+    prev_raid_date: str = "",
 ) -> str:
     if not encs:
         return ""
     prev_map = prev_encs_by_eid or {}
+    has_any_delta = False
     tr_list: list[str] = []
     kills_cnt = 0
+
+    def _stack_metric(main_html: str, chip_html: str) -> str:
+        if not chip_html:
+            return main_html
+        return f'<div class="metric-cell-stack"><span class="metric-main">{main_html}</span><span class="metric-sub">{chip_html}</span></div>'
+
     for idx, e in enumerate(encs):
         eager = idx < 15
         eid = e["encounter_id"]
@@ -1236,20 +1281,25 @@ def _render_scorecard_section(
         else:
             boss_cell = f'<span class="icon-inline">{b_ic}<span>{esc(bname)}</span></span>'
 
-        pulls_txt = f"{e['pulls']} ({e['kills']}K/{e['wipes']}W)"
+        pulls_n = int(e["pulls"] or 0)
+        pulls_main = f"{pulls_n} ({e['kills']}K/{e['wipes']}W)"
+        pulls_chip = ""
         if pe is not None:
             dw = int(e["wipes"] or 0) - int(pe["wipes"] or 0)
             if dw != 0:
-                pulls_txt += _render_delta_chip(
+                has_any_delta = True
+                pulls_chip = _render_delta_chip(
                     f"{dw:+d}W", "good" if dw < 0 else "bad",
                     f"vs prev run ({int(pe['wipes'] or 0)}W)",
                 )
+        pulls_txt = _stack_metric(pulls_main, pulls_chip)
 
         is_kill = bool(e["best_kill"])
         if is_kill:
             kills_cnt += 1
             res_html = render_badge("KILL", "pill-kill")
             if pe is not None and not bool(pe["best_kill"]):
+                has_any_delta = True
                 res_html += _render_delta_chip("NEW KILL", "good", "Previously a wipe")
             res_sort = 0.0
         else:
@@ -1259,32 +1309,43 @@ def _render_scorecard_section(
                 prev_pct = float(pe["best_hp_left_pct"])
                 dpct = float(pct) - prev_pct
                 if abs(dpct) >= 0.5:
+                    has_any_delta = True
                     res_html += _render_delta_chip(
-                        f"{prev_pct:.1f}% → {float(pct):.1f}%",
+                        f"prev {prev_pct:.1f}%",
                         "good" if dpct < 0 else "bad",
-                        "Best pull HP% vs prev run",
+                        f"Best pull HP% vs prev run ({prev_pct:.2f}% → {float(pct):.2f}%)",
                     )
             res_sort = float(pct) if pct is not None else 100.0
 
         dur_s = e["best_duration_s"]
         med_s = e["median_kill_duration_s"]
-        dur_txt = fmt_dur_s(dur_s) + (f" ({fmt_dur_s(med_s)})" if med_s else "")
+        dur_main = fmt_dur_s(dur_s) + (f" ({fmt_dur_s(med_s)})" if med_s else "")
+        dur_chip = ""
         if pe is not None and is_kill and bool(pe["best_kill"]) and dur_s and pe["best_duration_s"]:
             dd = int(dur_s) - int(pe["best_duration_s"])
             if abs(dd) >= 3:
-                dur_txt += _render_delta_chip(
+                has_any_delta = True
+                dur_chip = _render_delta_chip(
                     f"{dd:+d}s", "good" if dd < 0 else "bad",
                     f"vs prev kill ({fmt_dur_s(pe['best_duration_s'])})",
                 )
+        dur_txt = _stack_metric(dur_main, dur_chip)
 
-        ed_html = str(e["early_deaths"])
+        ed_n = int(e["early_deaths"] or 0)
+        if pulls_n > 1 and ed_n > 0:
+            ed_main = f'{ed_n} <span class="muted">({ed_n / pulls_n:.1f}/p)</span>'
+        else:
+            ed_main = str(ed_n)
+        ed_chip = ""
         if pe is not None:
-            ded = int(e["early_deaths"] or 0) - int(pe["early_deaths"] or 0)
+            ded = ed_n - int(pe["early_deaths"] or 0)
             if ded != 0:
-                ed_html += _render_delta_chip(
+                has_any_delta = True
+                ed_chip = _render_delta_chip(
                     f"{ded:+d}", "good" if ded < 0 else "bad",
                     f"vs prev run ({int(pe['early_deaths'] or 0)})",
                 )
+        ed_html = _stack_metric(ed_main, ed_chip)
 
         bn = e["primary_bottleneck"] or "-"
         bn_ab = e["primary_bottleneck_ability"] or ""
@@ -1296,10 +1357,10 @@ def _render_scorecard_section(
 
         tr_list.append(tr_row([
             td(boss_cell, "left", "cell-boss"),
-            td(pulls_txt, "right", sort_val=e["pulls"]),
+            td(pulls_txt, "right", sort_val=pulls_n),
             td(res_html, "left", sort_val=res_sort),
             td(dur_txt, "right", sort_val=dur_s or 0),
-            td(ed_html, "right", sort_val=e["early_deaths"]),
+            td(ed_html, "right", sort_val=ed_n),
             td(fmt_num(e["raid_dps"]), "right", sort_val=e["raid_dps"] or 0),
             td(fmt_num(e["raid_hps"]), "right", sort_val=e["raid_hps"] or 0),
             td(bn_html, "left"),
@@ -1307,11 +1368,18 @@ def _render_scorecard_section(
 
     tbl = render_data_table(
         [
-            ("Boss", "left"), ("Pulls", "right"), ("Result / Best", "left"), ("Dur (Med)", "right"),
+            ("Boss", "left"), ("Pulls", "right"), ("Result / Best", "left"), ("Dur (Ref Med)", "right"),
             ("Early D", "right"), ("Raid DPS", "right"), ("Raid HPS", "right"), ("Primary Bottleneck", "left"),
         ],
         tr_list,
     )
+    footnote_html = ""
+    if has_any_delta:
+        prev_lbl = f"<code>{esc(prev_raid_date)}</code>" if prev_raid_date else "previous run"
+        footnote_html = (
+            f'<p class="table-footnote muted">Delta pills compare vs. previous run ({prev_lbl}); '
+            '<code>(Ref Med)</code> is top-clean reference median.</p>'
+        )
     badge_cls = "pill-kill" if kills_cnt == len(encs) else "pill-neutral"
     badges = render_badge(f"{kills_cnt}/{len(encs)} killed", badge_cls)
     return (
@@ -1322,7 +1390,7 @@ def _render_scorecard_section(
         '<span class="player-dot" title="Contains highlighted player" aria-hidden="true"></span>'
         f'<span class="badge-group">{badges}</span>'
         "</summary>"
-        f'<div class="section-body">{tbl}</div>'
+        f'<div class="section-body">{tbl}{footnote_html}</div>'
         "</details>"
     )
 
@@ -2158,20 +2226,25 @@ def _render_farm_summary_section(
 
 def _prep_exception_counts(rows: list[sqlite3.Row]) -> dict[str, int]:
     ench_gaps = sum(1 for r in rows if int(r["missing_std_enchants_count"] or 0) > 0)
+    ench_slots = sum(int(r["missing_std_enchants_count"] or 0) for r in rows)
     no_flask = sum(1 for r in rows if not bool(r["best_has_flask_or_elix"]))
     no_food = sum(1 for r in rows if not bool(r["best_has_food"]))
+    no_oil = sum(1 for r in rows if float(r["weapon_enchant_pct"] or 0.0) <= 0.0)
     weak_slots = sum(1 for r in rows if int(r["weak_items_count"] or 0) > 0)
     players_any = sum(
         1 for r in rows
         if int(r["missing_std_enchants_count"] or 0) > 0
         or not bool(r["best_has_flask_or_elix"])
         or not bool(r["best_has_food"])
+        or float(r["weapon_enchant_pct"] or 0.0) <= 0.0
         or int(r["weak_items_count"] or 0) > 0
     )
     return {
         "ench_gaps": ench_gaps,
+        "ench_slots": ench_slots,
         "no_flask": no_flask,
         "no_food": no_food,
+        "no_oil": no_oil,
         "weak_slots": weak_slots,
         "players_any": players_any,
     }
@@ -2204,8 +2277,9 @@ def _render_readiness_section(
             if miss_rep:
                 tip_bits.append(f"Missing rep: {miss_rep}")
             ench_tip = " | ".join(tip_bits)
+            pop_cls = "cell-detail-pop ench-rep-only" if (not miss_std and miss_rep) else "cell-detail-pop"
             ench_cell = (
-                f'<details class="cell-detail-pop" title="{esc(ench_tip)}">'
+                f'<details class="{pop_cls}" title="{esc(ench_tip)}">'
                 f'<summary>{ench_done}/6</summary>'
                 f'<div class="cell-detail-body">'
                 + (f'<div><strong>Std:</strong> {esc(miss_std)}</div>' if miss_std else "")
@@ -2302,9 +2376,14 @@ def _render_readiness_section(
         pots = int(r["combat_consumes_total"] or 0)
         pots_html = render_combat_consumes_cell(pots, r["combat_consumes"] or "", icons)
 
-        act_s = f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-"
-        if r["alive_pct"] is not None:
-            act_s += f" ({r['alive_pct']:.0f}%)"
+        act_pct_s = f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-"
+        alive_s = f"({r['alive_pct']:.0f}%)" if r["alive_pct"] is not None else ""
+        act_html = (
+            f'<span class="metric-pair"><span class="metric-main">{act_pct_s}</span>'
+            f'<span class="metric-trail muted">{alive_s}</span></span>'
+        )
+        ed_val = int(r["early_deaths"] or 0)
+        ed_cls = "cell-bad" if ed_val >= 5 else ("cell-warn" if ed_val >= 3 else "")
 
         cells = [
             td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"]), "left", "cell-player"),
@@ -2315,8 +2394,8 @@ def _render_readiness_section(
             td(food_html, "right", sort_val=food or 0),
             td(oil_html, "right", sort_val=oil or 0),
             td(pots_html, "right", sort_val=pots),
-            td(act_s, "right", sort_val=r["active_pct"] or 0),
-            td(str(r["early_deaths"] or 0), "right", "cell-warn" if (r["early_deaths"] or 0) >= 3 else "", sort_val=r["early_deaths"] or 0),
+            td(act_html, "right", sort_val=r["active_pct"] or 0),
+            td(str(ed_val), "right", ed_cls, sort_val=ed_val),
         ]
         if show_avoid:
             av = r["avoidable_per_pull"]
@@ -2327,21 +2406,28 @@ def _render_readiness_section(
     headers = [
         ("Player", "left"), ("Spec", "left"), ("iLvl", "right"), ("Ench", "right"),
         ("Flask/Elix", "right"), ("Food", "right"), ("Oil/Stone", "right"),
-        ("Pots/HS", "right"), ("Active", "right"), ("Early D", "right"),
+        ("Pots/HS", "right"), ("Active (Alive)", "right"), ("Early D", "right"),
     ]
     if show_avoid:
         headers.append(("Avoid/Pull", "right"))
     tbl = render_data_table(headers, tr_list)
     footnote = (
-        '<p class="table-footnote muted"><span class="miss-flag">!</span> Missing flask/food on best pull or weak gear slot. Click an <code>iLvl</code> or <code>Ench</code> value with gaps to inspect details.</p>'
-        if (has_miss_best or prep_counts["weak_slots"] or prep_counts["ench_gaps"])
-        else ""
+        '<p class="table-footnote muted">'
+        '<span class="miss-flag">!</span> Missing flask/food on best pull or weak gear slot · '
+        '<span class="miss-flag miss-flag-bad">!</span> 0% Oil/Stone logged · '
+        '<code>Ench</code> underline: amber = missing std, slate = rep only · '
+        '<code>Pots/HS</code> = combat consumes · <code>Active (Alive)</code> = DPS alive% in parens. '
+        'Click an <code>iLvl</code> or <code>Ench</code> value to inspect details.'
+        '</p>'
     )
     badge_bits = [render_badge(f"{len(rows)} raiders", "pill-neutral")]
     if prep_counts["ench_gaps"]:
-        badge_bits.append(render_badge(f"{prep_counts['ench_gaps']} ench gaps", "pill-med"))
+        badge_bits.append(render_badge(f"{prep_counts['ench_gaps']} raiders · {prep_counts['ench_slots']} ench slots", "pill-med"))
     if prep_counts["no_flask"]:
-        badge_bits.append(render_badge(f"{prep_counts['no_flask']} no flask", "pill-high"))
+        drops_w = "drop" if prep_counts["no_flask"] == 1 else "drops"
+        badge_bits.append(render_badge(f"{prep_counts['no_flask']} flask {drops_w} (best pull)", "pill-high"))
+    if prep_counts["no_oil"]:
+        badge_bits.append(render_badge(f"{prep_counts['no_oil']} no oil/stone", "pill-high"))
     if prep_counts["weak_slots"]:
         badge_bits.append(render_badge(f"{prep_counts['weak_slots']} weak slot", "pill-med"))
     if not prep_counts["players_any"]:
@@ -2492,11 +2578,14 @@ def _render_mvps_tldr_section(
         if prep["players_any"]:
             p_bits = []
             if prep["ench_gaps"]:
-                p_bits.append(f"{prep['ench_gaps']} ench gaps")
+                p_bits.append(f"{prep['ench_gaps']} raiders · {prep['ench_slots']} ench slots")
             if prep["no_flask"]:
-                p_bits.append(f"{prep['no_flask']} no flask")
+                drops_w = "drop" if prep["no_flask"] == 1 else "drops"
+                p_bits.append(f"{prep['no_flask']} flask {drops_w} (best pull)")
             if prep["no_food"]:
                 p_bits.append(f"{prep['no_food']} no food")
+            if prep["no_oil"]:
+                p_bits.append(f"{prep['no_oil']} no oil/stone")
             if prep["weak_slots"]:
                 p_bits.append(f"{prep['weak_slots']} weak slots")
             parts.append(
@@ -2635,6 +2724,15 @@ def _render_utility_section(
         ))
         sec_players.update(c_players)
 
+    buff_gaps = sum(1 for b in buffs if _loads(b["missing_json"], []) or _loads(b["low_json"], []))
+    cd_exceptions = sum(1 for c in cds if _loads(c["unused_by_json"], []) or int(c["total_casts"] or 0) == 0)
+    u_badges: list[str] = []
+    if buff_gaps:
+        u_badges.append(render_badge(f"{buff_gaps} buff gap{'s' if buff_gaps != 1 else ''}", "pill-med"))
+    if cd_exceptions:
+        u_badges.append(render_badge(f"{cd_exceptions} missed CD{'s' if cd_exceptions != 1 else ''}", "pill-high"))
+    if not u_badges:
+        u_badges.append(render_badge("Clean", "pill-ok"))
     dp = f' data-players="|{"|".join(sorted(sec_players))}|"' if sec_players else ""
     sec_html = (
         f'<details class="report-section kind-utility" id="raid-buffs-cooldowns" data-default-open="false"{dp}>'
@@ -2642,7 +2740,7 @@ def _render_utility_section(
         f'<span class="chev" aria-hidden="true"></span>'
         f'<span class="section-title-wrap"><span class="section-title">Raid Buffs &amp; Cooldown Exceptions</span></span>'
         f'<span class="player-dot" title="Contains highlighted player" aria-hidden="true"></span>'
-        f'<span class="badge-group">{render_badge("Buffs · CD Exceptions", "pill-neutral")}</span>'
+        f'<span class="badge-group">{"".join(u_badges)}</span>'
         f"</summary>"
         f'<div class="section-body">{"".join(h3s)}</div>'
         f"</details>"
@@ -2847,20 +2945,27 @@ def _render_delta_vs_last_raid_banner(
         ed_val = f"{ed_diff:+d} ({cur_early_d} vs {prev_early_d})"
         ed_tone = "good" if ed_diff < 0 else ("bad" if ed_diff > 0 else "flat")
 
-    # 3. Enchant gaps fixed / remaining
+    # 3. Enchant gaps fixed / remaining (explicit slot units, split tone!)
     cur_miss_ench = sum(int(r["missing_std_enchants_count"] or 0) for r in readiness_rows)
     if cur_miss_ench == 0 and (prev_miss_ench or 0) == 0:
-        en_val, en_tone = "0 gaps", "good"
+        en_val_html, en_tone = "0 slots", "good"
     elif prev_miss_ench is None:
-        en_val, en_tone = f"{cur_miss_ench} left", "flat"
+        en_val_html, en_tone = esc(f"{cur_miss_ench} slots left"), "flat"
     else:
         en_diff = cur_miss_ench - prev_miss_ench
-        if en_diff < 0:
-            en_val, en_tone = f"{abs(en_diff)} fixed · {cur_miss_ench} left", "good"
+        if en_diff < 0 and cur_miss_ench > 0:
+            en_val_html = (
+                f'<span class="delta-part-good">{abs(en_diff)} fixed</span> · '
+                f'<span class="delta-part-warn">{cur_miss_ench} slots left</span>'
+            )
+            en_tone = "flat"
+        elif en_diff < 0:
+            en_val_html = f'<span class="delta-part-good">{abs(en_diff)} fixed · 0 left</span>'
+            en_tone = "good"
         elif en_diff > 0:
-            en_val, en_tone = f"+{en_diff} new · {cur_miss_ench} left", "bad"
+            en_val_html, en_tone = esc(f"+{en_diff} new · {cur_miss_ench} slots left"), "bad"
         else:
-            en_val, en_tone = f"{cur_miss_ench} left (flat)", "flat"
+            en_val_html, en_tone = esc(f"{cur_miss_ench} slots left (flat)"), "flat"
 
     # 4. Top improved / regressed shared mechanic
     cur_mechs = {
@@ -2914,8 +3019,8 @@ def _render_delta_vs_last_raid_banner(
         f'<div class="delta-banner-grid">'
         f'<div class="delta-metric tone-{kt_tone}"><span class="delta-metric-label">Kill Time</span><span class="delta-metric-val">{esc(kt_val)}</span></div>'
         f'<div class="delta-metric tone-{ed_tone}"><span class="delta-metric-label">Early Deaths</span><span class="delta-metric-val">{esc(ed_val)}</span></div>'
-        f'<div class="delta-metric tone-{en_tone}"><span class="delta-metric-label">Enchant Gaps</span><span class="delta-metric-val">{esc(en_val)}</span></div>'
-        f'<div class="delta-metric tone-{m_tone}"><span class="delta-metric-label">Top Mechanic Shift</span><span class="delta-metric-val">{m_val_html}</span></div>'
+        f'<div class="delta-metric tone-{en_tone}"><span class="delta-metric-label">Enchant Gaps</span><span class="delta-metric-val">{en_val_html}</span></div>'
+        f'<div class="delta-metric tone-{m_tone}" title="vs {esc(prev_date)}"><span class="delta-metric-label">Top Mechanic Shift</span><span class="delta-metric-val">{m_val_html}</span></div>'
         f"</div>"
         f"</section>"
     )
@@ -2990,7 +3095,7 @@ def render_raid_report_page(
         ra_html, _ = render_annotations_block(raid_anns, roster, icons)
         sections_html.append(ra_html)
 
-    prio_html, _ = _render_priorities_section(conn, code, roster, icons)
+    prio_html, _ = _render_priorities_section(conn, code, roster, icons, source_url=rep["source_url"] or "")
     if prio_html:
         sections_html.append(prio_html)
         jump_items.append(("top-priorities", "Priorities"))
@@ -3000,7 +3105,13 @@ def render_raid_report_page(
         (code,),
     ).fetchall()
 
-    sc_html = _render_scorecard_section(encs, boss_targets, icons, prev_encs_by_eid=prev_encs_by_eid)
+    sc_html = _render_scorecard_section(
+        encs,
+        boss_targets,
+        icons,
+        prev_encs_by_eid=prev_encs_by_eid,
+        prev_raid_date=(prev_rep["raid_date"] or "") if prev_rep is not None else "",
+    )
     if sc_html:
         sections_html.append(sc_html)
         jump_items.append(("raid-boss-scorecard", "Scorecard"))
@@ -3104,8 +3215,8 @@ def render_raid_report_page(
             f'<div class="summary-tile tone-{r_tone}">'
             f'<span class="summary-label">Readiness</span>'
             f'<span class="summary-val summary-inline-list">'
-            f'<span class="summary-chip" title="Raiders with 6/6 standard enchants">Ench {full_ench}/{len(readiness_rows)}</span>'
-            f'<span class="summary-chip" title="Average Flask / Elixir uptime">{fl_ic}{avg_elix:.0f}%</span>'
+            f'<span class="summary-chip" title="Raiders with 6/6 standard enchants">Ench {full_ench}/{len(readiness_rows)} raiders</span>'
+            f'<span class="summary-chip" title="Average Flask / Elixir uptime">{fl_ic}{avg_elix:.0f}% avg</span>'
             f"</span>"
             f"</div>"
         )

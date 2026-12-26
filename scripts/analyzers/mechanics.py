@@ -299,7 +299,7 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
             pos_note = ""
             if clumps:
                 worst = clumps[0]
-                pos_note = f"{len(clumps)} clump(s), closest {worst['min_dist_yd']} yd ({worst['player_count']}p @{worst['offset_s']}s)"
+                pos_note = f"{len(clumps)} clump(s), closest {worst['min_dist_yd']} yd (#{worst['fight']}, {worst['player_count']}p @{worst['offset_s']}s)"
             elif rname in boss_dist_by_ab:
                 bd = boss_dist_by_ab[rname]
                 pos_note = f"boss dist med {bd['median_yd']} yd (min {bd['min_yd']})"

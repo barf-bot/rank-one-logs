@@ -564,6 +564,11 @@ def capture_site(
                 out.extend(screenshots.get(k, {}).get(b, []))
         return out
 
+    vc_buckets: tuple[str, ...] = (
+        ("desktop_top", "desktop_default", "desktop_expanded", "mobile_top", "mobile_default")
+        if only_pages
+        else ("desktop_top", "desktop_default", "mobile_top", "mobile_default")
+    )
     persona_screenshots = {
         "player": collect(
             ("home", "players_index", "player_dps", "player_support"),
@@ -575,9 +580,14 @@ def capture_site(
         ),
         "visual_critic": collect(
             ("home", "raid_report", "player_dps", "player_support", "boss_detail"),
-            ("desktop_top", "desktop_default", "mobile_top", "mobile_default"),
+            vc_buckets,
         ),
     }
+    captured_keys = tuple(screenshots.keys())
+    fallback_shots = collect(captured_keys, ("desktop_top", "desktop_expanded", "mobile_top"))
+    for p_key, p_shots in persona_screenshots.items():
+        if not p_shots:
+            persona_screenshots[p_key] = list(fallback_shots)
 
     dom_report = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

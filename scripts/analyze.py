@@ -190,9 +190,27 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
         if kg:
             headline = f"Best #{kg['fight']} left {kg['hp_left_pct']:.2f}%"
             subdetail = f"~{common.fmt_num(kg['est_remaining_hp'])} HP · {kg['seconds_short']}s"
-            fix_lines = ["Clean up 1-2 early deaths", "Finish execute cleanly"]
+            best_pull_rec = next(
+                (p for p in (eo["wipes"].get("pulls") or []) if p.get("fight") == kg["fight"]),
+                None,
+            )
+            victim_names: list[str] = []
+            if best_pull_rec:
+                for d in best_pull_rec.get("early_deaths") or []:
+                    pn = d.get("player") or ""
+                    if pn and pn not in victim_names:
+                        victim_names.append(pn)
+                    if len(victim_names) >= 3:
+                        break
+            if victim_names:
+                fix_lines = [
+                    f"Cut early deaths on #{kg['fight']} ({', '.join(victim_names)})",
+                    "Hold execute cleanly",
+                ]
+            else:
+                fix_lines = ["Clean up 1-2 early deaths", "Hold execute cleanly"]
             rows.append({
-                "impact": "KILL",
+                "impact": "CLOSE",
                 "finding_type": "kill_gap",
                 "encounter_id": eid,
                 "boss": bname,
@@ -203,16 +221,29 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
                 "owners_list": [],
                 "owners": "Raid",
                 "fix_lines": fix_lines,
-                "fix": "Clean up 1-2 early deaths & finish execute cleanly",
+                "fix": " & ".join(fix_lines),
                 "debuffs_detail": [],
             })
-        # 2. Armor-shredded tank swaps (objective proof!)
+        # 2. Armor-shredded tank swaps (objective proof — merged multi-owner row!)
         ts = eo["mechanics"].get("tank_swap") or {}
         ts_ability = ts.get("ability") or "shred debuff"
-        for t in (ts.get("armor_shred") or [])[:2]:
-            headline = f"{t['shredded_hits']} boss melee hits while armor shredded"
-            subdetail = f"<={common.fmt_num(t['threshold_armor'])} · {common.fmt_num(t['shredded_dmg'])} dmg"
-            fix_txt = f"Taunt-swap immediately on {ts_ability}"
+        shred_tanks = ts.get("armor_shred") or []
+        if shred_tanks:
+            total_hits = sum(int(t.get("shredded_hits") or 0) for t in shred_tanks)
+            total_dmg = sum(int(t.get("shredded_dmg") or 0) for t in shred_tanks)
+            pull_ids = sorted({int(fid) for t in shred_tanks for fid in (t.get("by_fight") or {}).keys()})
+            pulls_s = ", ".join(f"#{f}" for f in pull_ids[:4]) + (f" (+{len(pull_ids) - 4})" if len(pull_ids) > 4 else "")
+            worst_ar = min((int(t["worst_armor"]) for t in shred_tanks if t.get("worst_armor") is not None), default=None)
+            sub_bits = [f"{common.fmt_num(total_dmg)} dmg"]
+            if pull_ids:
+                sub_bits.append(f"pulls {pulls_s}")
+            if worst_ar is not None:
+                sub_bits.append(f"min {common.fmt_num(worst_ar)} armor")
+            headline = f"{total_hits} boss melee hits while armor shredded"
+            subdetail = " · ".join(sub_bits)
+            owners_list = [t["name"] for t in shred_tanks if t.get("name")]
+            owners_txt = ", ".join(owners_list) or "Tanks"
+            fix_txt = f"Taunt-swap immediately on {ts_ability}".rstrip(".")
             rows.append({
                 "impact": "HIGH",
                 "finding_type": "armor_shred",
@@ -221,9 +252,9 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
                 "ability_name": ts.get("ability") or "",
                 "headline": headline,
                 "subdetail": subdetail,
-                "finding": f"{headline} (<={common.fmt_num(t['threshold_armor'])}, {common.fmt_num(t['shredded_dmg'])} dmg)",
-                "owners_list": [t["name"]],
-                "owners": t["name"],
+                "finding": f"{headline} ({subdetail})",
+                "owners_list": owners_list,
+                "owners": owners_txt,
                 "fix_lines": [fix_txt],
                 "fix": fix_txt,
                 "debuffs_detail": [],
@@ -237,13 +268,14 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
                 continue
             if not is_prog and enc_mech_added >= 1:
                 continue
+            has_num_ratio = u["ratio"] is not None and not u["ratio_is_inf"]
             ratio_s = "NEW!" if u["ratio_is_inf"] else (f"{u['ratio']:.1f}x" if u["ratio"] is not None else u["label"])
             owners_list = [o["name"] for o in u["offenders"][:3]]
             owners = ", ".join(owners_list) or "Raid"
             detail = u["pos_note"] or f"{common.fmt_num(u['total_raid_dmg'])} dmg ({ratio_s} vs clean)"
-            fix = u["how_to_fix"] or f"Bring {u['ability']} down toward {common.fmt_num(u['base_nt_dpm'])}/min"
+            fix = (u["how_to_fix"] or f"Bring {u['ability']} down toward {common.fmt_num(u['base_nt_dpm'])}/min").rstrip(".")
             high_cond = is_prog and (u["ratio_is_inf"] or (u["ratio"] or 0) >= 2.0 or ("AVOIDABLE" in u["label"] and u["nt_dmg"] >= 15_000))
-            headline = f"{u['ability']} {ratio_s}"
+            headline = f"{u['ability']} {ratio_s} vs clean" if has_num_ratio else f"{u['ability']} {ratio_s}"
             rows.append({
                 "impact": "HIGH" if high_cond else "MED",
                 "finding_type": "mechanic",
@@ -325,8 +357,11 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
             "debuffs_detail": deb_detail,
         })
 
-    order = {"KILL": 0, "HIGH": 1, "MED": 2, "PREP": 3}
+    order = {"CLOSE": 0, "KILL": 0, "HIGH": 1, "MED": 2, "PREP": 3}
     rows.sort(key=lambda r: order.get(r["impact"], 9))
+    for r in rows:
+        r["fix_lines"] = [str(fl).rstrip(".") for fl in (r.get("fix_lines") or [])]
+        r["fix"] = str(r.get("fix") or "").rstrip(".")
     return rows[:5]
 
 

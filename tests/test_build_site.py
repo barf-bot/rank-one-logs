@@ -505,6 +505,29 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn(">Trinket 1<", b_anara)
             self.assertIn("wow-icon-spec", b_anara)
 
+            # Raid Report UI review fixes (P1 + P2)
+            self.assertIn("pill-close", bd)
+            self.assertIn("9 boss melee hits while armor shredded", bd)
+            self.assertIn("Ench 7/10 raiders", bd)
+            self.assertIn("slots left", bd)
+            self.assertIn("flask drop (best pull)", bd)
+            self.assertIn("no oil/stone", bd)
+            self.assertIn("bar-track-empty", bd)
+            self.assertIn("Dur (Ref Med)", bd)
+            self.assertIn("prev 20.6%", bd)
+            self.assertIn("(3.0/p)", bd)
+            self.assertIn("Active (Alive)", bd)
+            self.assertIn("cell-bad", bd)
+            self.assertIn("buff gap", bd)
+            self.assertNotIn("Buffs · CD Exceptions", bd)
+            self.assertIn("spell_shadow_ragingscream.jpg", bd)  # Shadow Protection icon in fix text
+            self.assertIn("ability_rogue_shadowstrike.jpg", bd)  # Shadow Strike icon in fix text
+            self.assertIn("ench-rep-only", bd)
+            self.assertIn("metric-cell-stack", bd)
+            self.assertIn("metric-pair", bd)
+            self.assertIn("pull-ref-link", bd)
+            self.assertIn("Cut early deaths on", bd)
+
             # UI review fixes: Above Pre-BiS status (no downgrade upgrades on Holy Priest) + Onyxia icon alias
             p_bauern = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
             self.assertIn("Above Pre-BiS", p_bauern)
