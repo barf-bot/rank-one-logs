@@ -2114,7 +2114,7 @@ def render_page_shell(
   <link rel="apple-touch-icon" sizes="180x180" href="{rp}/assets/apple-touch-icon.png{fqs}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="{esc(css_href)}">
 </head>
 <body{cls_attr}>
