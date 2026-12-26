@@ -148,6 +148,13 @@ code {
   border-color: var(--gold);
   box-shadow: 0 0 0 1px rgba(212, 168, 83, 0.25);
 }
+.wow-icon-item {
+  border-radius: 4px;
+}
+.wow-icon-item.item-q2 { border-color: #1eff00; }
+.wow-icon-item.item-q3 { border-color: #0070dd; }
+.wow-icon-item.item-q4 { border-color: #a335ee; }
+.wow-icon-item.item-q5 { border-color: #ff8000; }
 
 .consume-cell {
   display: inline-flex;
@@ -1526,12 +1533,18 @@ tr.boss-focus-row {
   color: var(--text-dim);
 }
 
-/* Player Career 3-card overview grid (Summary · Consumes · Top Upgrades) */
+/* Player Career 3-card overview grid (Left: Summary + Gear · Consumes · Top Upgrades) */
 .player-overview-grid {
   display: grid;
-  grid-template-columns: minmax(260px, 0.85fr) minmax(360px, 1.25fr) minmax(360px, 1.25fr);
+  grid-template-columns: minmax(270px, 0.88fr) minmax(350px, 1.22fr) minmax(350px, 1.22fr);
   gap: 10px;
   align-items: stretch;
+}
+.player-overview-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
 }
 .player-overview-card {
   background: #171e2d;
@@ -1544,7 +1557,8 @@ tr.boss-focus-row {
   gap: 8px;
   min-width: 0;
 }
-.player-overview-card.card-summary  { border-top-color: var(--gold); }
+.player-overview-card.card-summary  { border-top-color: var(--gold); flex: 0 0 auto; }
+.player-overview-card.card-gear     { border-top-color: var(--spread); flex: 1; }
 .player-overview-card.card-consumes { border-top-color: var(--blue); }
 .player-overview-card.card-upgrades { border-top-color: var(--kill); }
 .overview-card-head {
@@ -1588,9 +1602,45 @@ tr.boss-focus-row {
 .summary-kv-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 12px;
-  flex: 1;
-  align-content: space-between;
+  gap: 8px 12px;
+  align-content: start;
+}
+.gear-icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.gear-slot-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: transform 110ms ease;
+}
+.gear-slot-tile:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.gear-slot-tile .wow-icon {
+  vertical-align: 0;
+}
+.gear-miss-ench-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+  border: 1px solid #0f1522;
+}
+.gear-ench-summary {
+  font-size: 0.786rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+  margin-top: auto;
 }
 .summary-kv-item {
   display: flex;

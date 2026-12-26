@@ -930,6 +930,9 @@ def extract_wowsims(
         }
         if it.get("setName"):
             rec["set_name"] = str(it["setName"])
+        raw_icon = str(it.get("icon") or "").strip().lower()
+        if raw_icon and raw_icon != "temp.jpg":
+            rec["icon"] = raw_icon if raw_icon.endswith(".jpg") else f"{raw_icon}.jpg"
         area_stats = _extract_item_area_stats(it)
         if area_stats:
             rec["area_stats"] = area_stats

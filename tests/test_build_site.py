@@ -385,15 +385,25 @@ class TestBuildSite(unittest.TestCase):
             p_barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
             for token in (
                 "player-overview-grid",
+                "player-overview-left",
                 "card-summary",
+                "card-gear",
+                "gear-icon-grid",
                 "card-consumes",
                 "card-upgrades",
+                "wow-icon-item",
                 "Career Summary",
+                "Gear &amp; Enchants",
                 "Recommended Consumables (BiS &amp; Budget)",
                 "Top Upgrades",
                 "Full Gear Diff",
             ):
                 self.assertIn(token, p_barf)
+            self.assertNotIn("skip flask on farm", p_barf)
+            self.assertIn('Flask of Supreme Power', p_barf)
+            self.assertIn('<td></td>', p_barf)
+            self.assertIn("wow-icon-item", p_ill)
+            self.assertIn("wow-icon-item", bd)
             self.assertNotIn("kpi-bench", p_barf)
             self.assertIn("Avg Avoidable / Raid", p_barf)
             self.assertIn("Hyjal", p_barf)
@@ -490,6 +500,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Elixir of Nature Power", p_barf)
             b_anara = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
             self.assertIn("Guild Upgrade Drops", b_anara)
+            self.assertIn("wow-icon-item", b_anara)
 
             # Phase 2: Static SVG clump mini-maps on report & boss pages
             self.assertIn("clump-svg", bd)

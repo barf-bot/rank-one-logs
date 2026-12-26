@@ -152,6 +152,7 @@ CREATE TABLE sim_items (
     phase INTEGER,
     set_name TEXT,
     source TEXT,
+    icon TEXT DEFAULT '',
     stats_json TEXT,
     area_stats_json TEXT DEFAULT '[]'
 );
@@ -1004,6 +1005,37 @@ def _ingest_icons_for_report(cur: sqlite3.Cursor, report_dir: str) -> None:
             rows,
         )
 
+    # Collect exact WCL gear icons from players.json (take precedence over static fallback/wowsims)
+    item_rows: list[tuple[str, str, str, str]] = []
+    players_path = os.path.join(report_dir, "players.json")
+    if os.path.isfile(players_path):
+        try:
+            with open(players_path, encoding="utf-8") as fh:
+                players_data = json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            players_data = []
+        if isinstance(players_data, list):
+            for pl in players_data:
+                if not isinstance(pl, dict):
+                    continue
+                for g in pl.get("gear") or []:
+                    if not isinstance(g, dict):
+                        continue
+                    ic = str(g.get("icon") or "").strip().lower()
+                    if not ic or ic == "temp.jpg" or ic.startswith("custom-icon-") or ".jpg" not in ic:
+                        continue
+                    iid = g.get("id")
+                    nm = str(g.get("name") or "").strip()
+                    if iid:
+                        item_rows.append(("item_id", str(int(iid)), nm, ic))
+                    if nm:
+                        item_rows.append(("item_name", nm.lower(), nm, ic))
+    if item_rows:
+        cur.executemany(
+            "INSERT OR REPLACE INTO icons (kind, key_lower, display_name, icon_value) VALUES (?, ?, ?, ?)",
+            item_rows,
+        )
+
 
 def _ingest_fallback_icons(cur: sqlite3.Cursor) -> None:
     cur.executemany(
@@ -1253,7 +1285,7 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
         CREATE TABLE IF NOT EXISTS sim_items (
             item_id INTEGER PRIMARY KEY, name TEXT, slot INTEGER, slot_name TEXT,
             quality INTEGER, ilvl INTEGER, phase INTEGER, set_name TEXT, source TEXT,
-            stats_json TEXT, area_stats_json TEXT DEFAULT '[]'
+            icon TEXT DEFAULT '', stats_json TEXT, area_stats_json TEXT DEFAULT '[]'
         );
         CREATE TABLE IF NOT EXISTS sim_enchants (
             effect_id INTEGER NOT NULL, name TEXT NOT NULL, item_id INTEGER, spell_id INTEGER,
@@ -1297,8 +1329,11 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
         """
     )
     # In-place migrations for pre-existing DBs
-    if "area_stats_json" not in _table_cols(cur, "sim_items"):
+    item_cols = _table_cols(cur, "sim_items")
+    if "area_stats_json" not in item_cols:
         cur.execute("ALTER TABLE sim_items ADD COLUMN area_stats_json TEXT DEFAULT '[]'")
+    if "icon" not in item_cols:
+        cur.execute("ALTER TABLE sim_items ADD COLUMN icon TEXT DEFAULT ''")
     cons_cols = _table_cols(cur, "sim_consumables")
     if "zone_stats_json" not in cons_cols:
         cur.execute("ALTER TABLE sim_consumables ADD COLUMN zone_stats_json TEXT DEFAULT '[]'")
@@ -1315,8 +1350,8 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
     items = common.load_json(os.path.join(ws_dir, "items.json"), []) or []
     cur.executemany(
         """INSERT OR REPLACE INTO sim_items (
-            item_id, name, slot, slot_name, quality, ilvl, phase, set_name, source, stats_json, area_stats_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            item_id, name, slot, slot_name, quality, ilvl, phase, set_name, source, icon, stats_json, area_stats_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         [
             (
                 int(it["id"]),
@@ -1328,6 +1363,7 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 int(it.get("phase") or 0),
                 it.get("set_name") or "",
                 it.get("source") or "",
+                it.get("icon") or "",
                 json.dumps(it.get("stats") or {}, sort_keys=True),
                 json.dumps(it.get("area_stats") or [], sort_keys=True),
             )
@@ -1335,6 +1371,21 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
             if it.get("id")
         ],
     )
+    sim_icon_rows: list[tuple[str, str, str, str]] = []
+    for it in items:
+        iid = it.get("id")
+        ic = str(it.get("icon") or "").strip().lower()
+        if not iid or not ic or ic == "temp.jpg":
+            continue
+        nm = str(it.get("name") or "").strip()
+        sim_icon_rows.append(("item_id", str(int(iid)), nm, ic))
+        if nm:
+            sim_icon_rows.append(("item_name", nm.lower(), nm, ic))
+    if sim_icon_rows:
+        cur.executemany(
+            "INSERT OR IGNORE INTO icons (kind, key_lower, display_name, icon_value) VALUES (?, ?, ?, ?)",
+            sim_icon_rows,
+        )
 
     enchants = common.load_json(os.path.join(ws_dir, "enchants.json"), []) or []
     cur.executemany(
@@ -3757,7 +3808,7 @@ def query_gear(
                     [[
                         f"{rc['slot_label']}{_slot_flag(rc['slot_key'])}",
                         f"{rc['bis_name']} ({rc['bis_detail']})" if rc["bis_detail"] else rc["bis_name"],
-                        f"{rc['cheap_name']} ({rc['cheap_detail']})" if rc["cheap_detail"] else rc["cheap_name"],
+                        f"{rc['cheap_name']} ({rc['cheap_detail']})" if (rc["cheap_name"] and rc["cheap_detail"]) else (rc["cheap_name"] or ""),
                     ] for rc in crecs],
                 )
             )
@@ -3964,7 +4015,7 @@ def query_sim(
                     [[
                         rc["slot_label"],
                         f"{rc['bis_name']} ({rc['bis_detail']})" if rc["bis_detail"] else rc["bis_name"],
-                        f"{rc['cheap_name']} ({rc['cheap_detail']})" if rc["cheap_detail"] else rc["cheap_name"],
+                        f"{rc['cheap_name']} ({rc['cheap_detail']})" if (rc["cheap_name"] and rc["cheap_detail"]) else (rc["cheap_name"] or ""),
                     ] for rc in crecs],
                 )
             )
@@ -4052,7 +4103,7 @@ def query_sim(
                         [[
                             rc["slot_label"],
                             f"{rc['bis_name']} ({rc['bis_detail']})" if rc["bis_detail"] else rc["bis_name"],
-                            f"{rc['cheap_name']} ({rc['cheap_detail']})" if rc["cheap_detail"] else rc["cheap_name"],
+                            f"{rc['cheap_name']} ({rc['cheap_detail']})" if (rc["cheap_name"] and rc["cheap_detail"]) else (rc["cheap_name"] or ""),
                         ] for rc in crecs],
                     )
             elif "-" in q:
@@ -4064,7 +4115,7 @@ def query_sim(
                         [[
                             rc["slot_label"],
                             f"{rc['bis_name']} ({rc['bis_detail']})" if rc["bis_detail"] else rc["bis_name"],
-                            f"{rc['cheap_name']} ({rc['cheap_detail']})" if rc["cheap_detail"] else rc["cheap_name"],
+                            f"{rc['cheap_name']} ({rc['cheap_detail']})" if (rc["cheap_name"] and rc["cheap_detail"]) else (rc["cheap_name"] or ""),
                         ] for rc in crecs],
                     )
             elif ql in ("budget", "cheap", "recommended"):
@@ -4078,7 +4129,7 @@ def query_sim(
                             r["subrole"],
                             r["slot_label"],
                             f"{r['bis_name']} ({r['bis_detail']})" if r["bis_detail"] else r["bis_name"],
-                            f"{r['cheap_name']} ({r['cheap_detail']})" if r["cheap_detail"] else r["cheap_name"],
+                            f"{r['cheap_name']} ({r['cheap_detail']})" if (r["cheap_name"] and r["cheap_detail"]) else (r["cheap_name"] or ""),
                         ] for r in all_r[:lim]],
                     )
         if rec_block:

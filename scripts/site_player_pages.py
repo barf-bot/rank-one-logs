@@ -228,15 +228,19 @@ def _compute_top_upgrades(
             item_ids.add(int(d["target_item_id"]))
 
     stats_by_id: dict[int, dict[str, float]] = {}
+    quality_by_id: dict[int, int] = {}
     if item_ids and _has_table(conn, "sim_items"):
         ph = ",".join("?" for _ in item_ids)
         for r in conn.execute(
-            f"SELECT item_id, stats_json FROM sim_items WHERE item_id IN ({ph})",
+            f"SELECT item_id, stats_json, quality FROM sim_items WHERE item_id IN ({ph})",
             list(item_ids),
         ).fetchall():
+            iid_int = int(r["item_id"])
+            if r["quality"] is not None:
+                quality_by_id[iid_int] = int(r["quality"])
             raw = _loads(r["stats_json"], {})
             if isinstance(raw, dict):
-                stats_by_id[int(r["item_id"])] = {
+                stats_by_id[iid_int] = {
                     str(k): float(v) for k, v in raw.items() if isinstance(v, (int, float))
                 }
 
@@ -354,6 +358,8 @@ def _compute_top_upgrades(
                 all_delta_title.insert(0, f"Current item ({d['equipped_item_name'] or 'empty'}) has no flat stats")
                 results.append({
                     "slot": slot,
+                    "target_item_id": tgt_id,
+                    "target_quality": quality_by_id.get(tgt_id),
                     "target_name": tgt_name,
                     "target_ilvl": tgt_ilvl,
                     "equipped_name": str(d["equipped_item_name"] or ""),
@@ -381,6 +387,8 @@ def _compute_top_upgrades(
 
         results.append({
             "slot": slot,
+            "target_item_id": tgt_id,
+            "target_quality": quality_by_id.get(tgt_id),
             "target_name": tgt_name,
             "target_ilvl": tgt_ilvl,
             "equipped_name": str(d["equipped_item_name"] or ""),
@@ -1004,19 +1012,56 @@ def render_player_career_page(
         return False
 
     def _fmt_rec_item_mini(name: str, detail: str) -> str:
-        ic = icons.ability_icon_html(name, 14, title=name, eager=True)
+        nm = (name or "").strip()
+        if not nm:
+            return ""
+        ic = icons.ability_icon_html(nm, 14, title=nm, eager=True)
         dt = f' <span class="consume-rec-detail">({bs.esc(detail)})</span>' if detail else ""
         if ic:
-            return f'<span class="icon-inline">{ic}<span><strong>{bs.esc(name)}</strong>{dt}</span></span>'
-        return f'<span><strong>{bs.esc(name)}</strong>{dt}</span>'
+            return f'<span class="icon-inline">{ic}<span><strong>{bs.esc(nm)}</strong>{dt}</span></span>'
+        return f'<span><strong>{bs.esc(nm)}</strong>{dt}</span>'
 
-    # Load gear diff upfront so Top Upgrades card and #gear-bis-diff share the query
+    # Load gear diff upfront so Gear card, Top Upgrades card, and #gear-bis-diff share the query
     diff_rows: list[sqlite3.Row] = []
     if _has_table(conn, "player_gear_diff"):
         diff_rows = conn.execute(
             "SELECT * FROM player_gear_diff WHERE player_name = ? ORDER BY COALESCE(wcl_slot, 99), slot",
             (player_name,),
         ).fetchall()
+
+    # Preload item qualities from sim_items + latest player_gear for accurate WoW quality borders
+    item_quality: dict[int, int] = {}
+    q_ids: set[int] = set()
+    for d in diff_rows:
+        if d["equipped_item_id"]:
+            q_ids.add(int(d["equipped_item_id"]))
+        if d["target_item_id"]:
+            q_ids.add(int(d["target_item_id"]))
+    if q_ids and _has_table(conn, "sim_items"):
+        ph = ",".join("?" for _ in q_ids)
+        for qr in conn.execute(
+            f"SELECT item_id, quality FROM sim_items WHERE item_id IN ({ph})",
+            list(q_ids),
+        ).fetchall():
+            if qr["quality"] is not None:
+                item_quality[int(qr["item_id"])] = int(qr["quality"])
+    latest_gear_rows: list[sqlite3.Row] = []
+    if _has_table(conn, "player_gear"):
+        latest_gear_rows = conn.execute(
+            """SELECT slot, item_id, item_name, ilvl, quality, enchant_name, enchant_missing
+               FROM player_gear
+               WHERE player_name = ? AND encounter_id = 0
+                 AND report_code = (
+                   SELECT report_code FROM player_gear
+                   WHERE player_name = ? AND encounter_id = 0
+                   ORDER BY raid_date DESC LIMIT 1
+                 )
+               ORDER BY slot""",
+            (player_name, player_name),
+        ).fetchall()
+        for gr in latest_gear_rows:
+            if gr["item_id"] and gr["quality"] is not None:
+                item_quality.setdefault(int(gr["item_id"]), int(gr["quality"]))
 
     # Card 1: Consolidated Career Summary (all 6 metrics in 1 compact card)
     kv_items: list[str] = []
@@ -1176,6 +1221,105 @@ def render_player_career_page(
         "</div>"
     )
 
+    # Card 1b: Compact Gear & Enchants overview card (fills left column below Career Summary)
+    std_ench_done = max(0, 6 - int(readiness_rows[0]["missing_std_enchants_count"] or 0)) if readiness_rows else None
+    gear_tiles: list[str] = []
+    miss_ench_items: list[str] = []
+    if diff_rows:
+        bis_c = sum(1 for d in diff_rows if d["status"] == "BiS")
+        pre_c = sum(1 for d in diff_rows if d["status"] == "Pre-BiS")
+        no_pre_all = all(d["status"] == "No Preset" for d in diff_rows)
+        meta_bits: list[str] = []
+        if not no_pre_all:
+            if bis_c:
+                meta_bits.append(f"{bis_c} BiS")
+            if pre_c:
+                meta_bits.append(f"{pre_c} Pre-BiS")
+        if std_ench_done is not None:
+            meta_bits.append(f"{std_ench_done}/6 Ench")
+        gear_meta_txt = " · ".join(meta_bits)
+        for d in diff_rows:
+            eq_id = int(d["equipped_item_id"] or 0)
+            eq_nm = str(d["equipped_item_name"] or "")
+            sl = str(d["slot"] or "")
+            if not eq_id and not eq_nm:
+                continue
+            eq_e = str(d["equipped_enchant"] or "")
+            rec_e = str(d["recommended_enchant"] or "")
+            st = str(d["status"] or "")
+            tip = f"{sl}: {eq_nm or 'Empty'} (iLvl {d['equipped_ilvl'] or '?'}) · {eq_e or 'No enchant'}" + (f" [{st}]" if st and st != "No Preset" else "")
+            ic = icons.item_icon_html(
+                item_id=eq_id or None,
+                name=eq_nm,
+                slot=sl,
+                size=24,
+                quality=item_quality.get(eq_id),
+                eager=True,
+                title=tip,
+            )
+            miss_dot = '<span class="gear-miss-ench-dot" aria-label="Missing enchant"></span>' if not d["enchant_ok"] else ""
+            if not d["enchant_ok"]:
+                miss_ench_items.append(f"<strong>{bs.esc(sl)}</strong>: {bs.esc(rec_e or 'missing')}")
+            gear_tiles.append(
+                f'<a class="gear-slot-tile boss-jump" href="#gear-bis-diff" data-jump-target="gear-bis-diff" title="{bs.esc(tip)}">'
+                f"{ic}{miss_dot}</a>"
+            )
+        gear_link = '<a class="overview-card-link boss-jump" href="#gear-bis-diff" data-jump-target="gear-bis-diff">Diff →</a>'
+    elif latest_gear_rows:
+        gear_meta_txt = f"{std_ench_done}/6 Ench" if std_ench_done is not None else ""
+        for gr in latest_gear_rows:
+            eq_id = int(gr["item_id"] or 0)
+            eq_nm = str(gr["item_name"] or "")
+            sl = str(gr["slot"] or "")
+            eq_e = str(gr["enchant_name"] or "")
+            miss = bool(gr["enchant_missing"])
+            tip = f"{sl}: {eq_nm} (iLvl {gr['ilvl'] or '?'}) · {eq_e or 'No enchant'}"
+            ic = icons.item_icon_html(
+                item_id=eq_id or None,
+                name=eq_nm,
+                slot=sl,
+                size=24,
+                quality=gr["quality"],
+                eager=True,
+                title=tip,
+            )
+            miss_dot = '<span class="gear-miss-ench-dot" aria-label="Missing enchant"></span>' if miss else ""
+            if miss:
+                miss_ench_items.append(f"<strong>{bs.esc(sl)}</strong>: missing")
+            gear_tiles.append(f'<span class="gear-slot-tile" title="{bs.esc(tip)}">{ic}{miss_dot}</span>')
+        gear_link = ""
+    else:
+        gear_meta_txt = ""
+        gear_link = ""
+
+    if gear_tiles:
+        if miss_ench_items:
+            ench_line = f'<div class="gear-ench-summary"><span class="cell-warn">Missing enchants:</span> {" · ".join(miss_ench_items)}</div>'
+        else:
+            ench_line = '<div class="gear-ench-summary"><span class="text-kill">All standard enchants applied!</span></div>'
+        gear_body = f'<div class="gear-icon-grid">{"".join(gear_tiles)}</div>{ench_line}'
+    else:
+        gear_body = '<p class="overview-empty muted">No logged gear snapshot yet.</p>'
+
+    gear_head_right = (
+        f'<span class="overview-card-meta muted">{bs.esc(gear_meta_txt)}</span>'
+        if gear_meta_txt and not gear_link
+        else (
+            f'<span class="overview-card-meta muted">{bs.esc(gear_meta_txt)} {gear_link}</span>'
+            if gear_meta_txt
+            else gear_link
+        )
+    )
+    card_gear = (
+        '<div class="player-overview-card card-gear">'
+        '<div class="overview-card-head">'
+        '<span class="overview-card-title">Gear &amp; Enchants</span>'
+        f"{gear_head_right}"
+        "</div>"
+        f"{gear_body}"
+        "</div>"
+    )
+
     # Card 2: Recommended Consumables (BiS & Budget)
     latest_miss = str(readiness_rows[0]["missing_consumes"] or "") if readiness_rows else ""
     cons_meta = bs.format_spec_name(p_spec) or p_sub.replace("_", " ").title()
@@ -1255,11 +1399,21 @@ def render_player_career_page(
                 if u["equipped_name"]
                 else "Empty slot"
             )
+            u_ic = icons.item_icon_html(
+                item_id=u.get("target_item_id"),
+                name=u["target_name"],
+                slot=u["slot"],
+                size=18,
+                quality=u.get("target_quality"),
+                eager=True,
+                title=eq_title,
+            )
             u_rows_html.append(
                 '<div class="upgrade-row">'
                 '<div class="upgrade-row-top">'
                 '<div class="upgrade-item-main">'
                 f'<span class="upgrade-slot">{bs.esc(u["slot"])}</span>'
+                f"{u_ic}"
                 f'<strong class="upgrade-name" title="{bs.esc(eq_title)}">{bs.esc(u["target_name"])}</strong>'
                 f'<span class="muted upgrade-ilvl">({u["target_ilvl"]})</span>'
                 f'<span class="pill pill-mini {tier_cls}">{bs.esc(u["tier"])}</span>'
@@ -1286,7 +1440,8 @@ def render_player_career_page(
 
     sections: list[str] = [
         f'<section class="player-overview-grid" aria-label="Player overview">'
-        f"{card_summary}{card_consumes}{card_upgrades}"
+        f'<div class="player-overview-left">{card_summary}{card_gear}</div>'
+        f"{card_consumes}{card_upgrades}"
         f"</section>"
     ]
 
@@ -1543,7 +1698,17 @@ def render_player_career_page(
 
             weak_list = _loads(r["weak_items_json"], [])
             if weak_list:
-                w_lines = [(bs.esc(f"{w.get('slot')}: {w.get('name')}"), "") for w in weak_list[:2]]
+                w_lines = []
+                for w in weak_list[:2]:
+                    w_ic = icons.item_icon_html(
+                        item_id=w.get("id"),
+                        name=str(w.get("name") or ""),
+                        slot=str(w.get("slot") or ""),
+                        size=15,
+                        quality=w.get("quality"),
+                    )
+                    w_lbl = bs.esc(f"{w.get('slot')}: {w.get('name')}")
+                    w_lines.append((f'<span class="icon-inline">{w_ic}<span>{w_lbl}</span></span>', ""))
                 if len(weak_list) > 2:
                     w_lines.append((f"+{len(weak_list) - 2} more", "cell-sub"))
                 weak_html = bs.stack_html(w_lines)
@@ -1607,9 +1772,28 @@ def render_player_career_page(
                 }.get(st, "pill-neutral")
                 st_sort = {"Upgrade Available": 0, "Pre-BiS": 1, "BiS": 2}.get(st, 3)
 
-                eq_txt = f"{d['equipped_item_name']} ({d['equipped_ilvl']})" if d["equipped_item_name"] else "-"
+                eq_id_d = int(d["equipped_item_id"] or 0)
+                if d["equipped_item_name"]:
+                    eq_ic = icons.item_icon_html(
+                        item_id=eq_id_d or None,
+                        name=str(d["equipped_item_name"] or ""),
+                        slot=str(d["slot"] or ""),
+                        size=16,
+                        quality=item_quality.get(eq_id_d),
+                    )
+                    eq_html = f'<span class="icon-inline">{eq_ic}<span>{bs.esc(d["equipped_item_name"])} ({d["equipped_ilvl"]})</span></span>'
+                else:
+                    eq_html = "-"
                 if d["target_item_name"]:
-                    tgt_lines = [(f"<strong>{bs.esc(d['target_item_name'])}</strong> ({d['target_ilvl']})", "")]
+                    tgt_id_d = int(d["target_item_id"] or 0)
+                    tgt_ic = icons.item_icon_html(
+                        item_id=tgt_id_d or None,
+                        name=str(d["target_item_name"] or ""),
+                        slot=str(d["slot"] or ""),
+                        size=16,
+                        quality=item_quality.get(tgt_id_d),
+                    )
+                    tgt_lines = [(f'<span class="icon-inline">{tgt_ic}<span><strong>{bs.esc(d["target_item_name"])}</strong> ({d["target_ilvl"]})</span></span>', "")]
                     if d["target_source"]:
                         tgt_lines.append((bs.esc(d["target_source"]), "cell-sub"))
                     tgt_html = bs.stack_html(tgt_lines)
@@ -1633,7 +1817,7 @@ def render_player_career_page(
 
                 d_trs.append(bs.tr_row([
                     bs.td(f"<strong>{bs.esc(d['slot'])}</strong>", "left", sort_val=d["wcl_slot"] if d["wcl_slot"] is not None else 99),
-                    bs.td(bs.esc(eq_txt), "left"),
+                    bs.td(eq_html, "left"),
                     bs.td(bs.render_badge(st, st_cls), "left", sort_val=st_sort),
                     bs.td(tgt_html, "left"),
                     bs.td(ench_html, "left", sort_val=0 if not d["enchant_ok"] else 1),
@@ -1668,8 +1852,11 @@ def render_player_career_page(
                         slot_match = rec_by_slot.get("combat_potion")
                     if slot_match:
                         bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
-                        chp_s = f"{slot_match['cheap_name']} ({slot_match['cheap_detail']})" if slot_match.get("cheap_detail") else slot_match["cheap_name"]
-                        shop_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s} [budget: {chp_s}]")
+                        if slot_match.get("cheap_name"):
+                            chp_s = f"{slot_match['cheap_name']} ({slot_match['cheap_detail']})" if slot_match.get("cheap_detail") else slot_match["cheap_name"]
+                            shop_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s} [budget: {chp_s}]")
+                        else:
+                            shop_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s}")
                     else:
                         shop_lines.append(f"- [ ] {mc_clean}")
             checklist_html = ""

@@ -459,11 +459,36 @@ def render_clump_map_svg(clump_row: sqlite3.Row) -> str:
     return f'<div class="clump-map-card">{head}{"".join(parts)}{cap}</div>'
 
 
+SLOT_FALLBACK_ICONS: dict[str, str] = {
+    "head": "inv_helmet_08.jpg",
+    "neck": "inv_jewelry_necklace_07.jpg",
+    "shoulder": "inv_shoulder_23.jpg",
+    "back": "inv_misc_cape_18.jpg",
+    "chest": "inv_chest_cloth_25.jpg",
+    "wrist": "inv_bracer_07.jpg",
+    "hands": "inv_gauntlets_05.jpg",
+    "waist": "inv_belt_03.jpg",
+    "legs": "inv_pants_06.jpg",
+    "feet": "inv_boots_05.jpg",
+    "finger": "inv_jewelry_ring_03.jpg",
+    "finger 1": "inv_jewelry_ring_03.jpg",
+    "finger 2": "inv_jewelry_ring_03.jpg",
+    "trinket": "inv_jewelry_talisman_08.jpg",
+    "trinket 1": "inv_jewelry_talisman_08.jpg",
+    "trinket 2": "inv_jewelry_talisman_08.jpg",
+    "main hand": "inv_sword_19.jpg",
+    "off hand": "inv_shield_06.jpg",
+    "ranged": "inv_weapon_bow_07.jpg",
+}
+
+
 @dataclass
 class IconCatalog:
     zone_ids: dict[str, int] = field(default_factory=dict)
     boss_ids: dict[str, int] = field(default_factory=dict)
     ability_icons: dict[str, str] = field(default_factory=dict)
+    item_icons_by_id: dict[int, str] = field(default_factory=dict)
+    item_icons_by_name: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def from_db(cls, conn: sqlite3.Connection) -> IconCatalog:
@@ -476,6 +501,10 @@ class IconCatalog:
                 cat.boss_ids[key] = int(val)
             elif kind == "ability":
                 cat.ability_icons[key] = str(val)
+            elif kind == "item_id" and str(key).isdigit():
+                cat.item_icons_by_id[int(key)] = str(val)
+            elif kind == "item_name":
+                cat.item_icons_by_name[key] = str(val)
         return cat
 
     def _img(
@@ -556,6 +585,51 @@ class IconCatalog:
         name, icon_file = fallbacks.get(kind, ("", "inv_potion_41.jpg"))
         icon = self.lookup_ability_icon(name) or icon_file
         return self._img(f"{WCL_ICON_BASE}/abilities/{icon}", size, "wow-icon-ability", eager=eager)
+
+    def lookup_item_icon(self, item_id: int | None = None, name: str = "", slot: str = "") -> str | None:
+        if item_id:
+            try:
+                iid = int(item_id)
+                if iid in self.item_icons_by_id:
+                    return self.item_icons_by_id[iid]
+            except (TypeError, ValueError):
+                pass
+        low_nm = (name or "").strip().lower()
+        if low_nm and low_nm in self.item_icons_by_name:
+            return self.item_icons_by_name[low_nm]
+        if low_nm:
+            ab_ic = self.lookup_ability_icon(low_nm)
+            if ab_ic:
+                return ab_ic
+        low_sl = (slot or "").strip().lower()
+        if low_sl in SLOT_FALLBACK_ICONS:
+            return SLOT_FALLBACK_ICONS[low_sl]
+        return None
+
+    def item_icon_html(
+        self,
+        item_id: int | None = None,
+        name: str = "",
+        slot: str = "",
+        size: int = 16,
+        quality: int | None = None,
+        eager: bool = False,
+        title: str | None = None,
+        extra_cls: str = "",
+    ) -> str:
+        icon = self.lookup_item_icon(item_id=item_id, name=name, slot=slot)
+        if not icon:
+            return ""
+        q_cls = ""
+        if quality is not None:
+            try:
+                qv = int(quality)
+                if 2 <= qv <= 5:
+                    q_cls = f"item-q{qv}"
+            except (TypeError, ValueError):
+                pass
+        cls = f"wow-icon-item {q_cls} {extra_cls}".strip()
+        return self._img(f"{WCL_ICON_BASE}/abilities/{icon}", size, cls, eager=eager, title=title)
 
 
 def render_consume_icon_strip(
@@ -1980,13 +2054,27 @@ def _render_readiness_section(
                 for w in weak_list[:4]
                 if isinstance(w, dict)
             ) or str(r["weak_items"] or f"{weak_cnt} weak slot(s)")
+            w_items_html = []
+            for w in weak_list[:4]:
+                if not isinstance(w, dict):
+                    continue
+                w_ic = icons.item_icon_html(
+                    item_id=w.get("id"),
+                    name=str(w.get("name") or ""),
+                    slot=str(w.get("slot") or ""),
+                    size=14,
+                    quality=w.get("quality"),
+                )
+                w_txt = esc(f"{w.get('slot', '?')}: {w.get('name', '?')} ({w.get('ilvl', '?')})")
+                w_items_html.append(f'<div class="icon-inline">{w_ic}<span>{w_txt}</span></div>')
+            weak_body_html = "".join(w_items_html) if w_items_html else f"<div><strong>Weak:</strong> {esc(w_desc)}</div>"
             pb_bit = f"Pre-BiS: {pb_pct:.0f}%" if pb_pct is not None else ""
             ilvl_tip = " · ".join(b for b in (w_desc, pb_bit) if b)
             ilvl_cell = (
                 f'<details class="cell-detail-pop" title="{esc(ilvl_tip)}">'
                 f'<summary>{ilvl_txt}<span class="miss-flag" aria-label="weak slots">!</span></summary>'
                 f'<div class="cell-detail-body">'
-                + (f'<div><strong>Weak:</strong> {esc(w_desc)}</div>' if w_desc else "")
+                f'{weak_body_html}'
                 + (f'<div>{esc(pb_bit)}</div>' if pb_bit else "")
                 + "</div></details>"
             )
@@ -2128,7 +2216,17 @@ def _render_gear_exceptions_section(
                 ench_html = "6/6"
             weak_list = _loads(r["weak_items_json"], [])
             if weak_list:
-                w_lines = [(esc(f"{w.get('slot')}: {w.get('name')} ({w.get('reason')})"), "") for w in weak_list[:3]]
+                w_lines = []
+                for w in weak_list[:3]:
+                    w_ic = icons.item_icon_html(
+                        item_id=w.get("id"),
+                        name=str(w.get("name") or ""),
+                        slot=str(w.get("slot") or ""),
+                        size=14,
+                        quality=w.get("quality"),
+                    )
+                    w_lbl = esc(f"{w.get('slot')}: {w.get('name')} ({w.get('reason')})")
+                    w_lines.append((f'<span class="icon-inline">{w_ic}<span>{w_lbl}</span></span>', ""))
                 if len(weak_list) > 3:
                     w_lines.append((f"+{len(weak_list) - 3} more", "cell-sub"))
                 weak_html = stack_html(w_lines)

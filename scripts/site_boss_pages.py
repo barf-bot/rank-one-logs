@@ -950,7 +950,7 @@ def render_boss_progression_page(
     )
     if has_diff_tbl and boss_name:
         drop_rows = conn.execute(
-            """SELECT item_id, name, slot_name, ilvl, source
+            """SELECT item_id, name, slot_name, ilvl, quality, source
                FROM sim_items
                WHERE LOWER(source) LIKE LOWER(?)
                ORDER BY ilvl DESC, name ASC""",
@@ -1018,8 +1018,17 @@ def render_boss_progression_page(
                 )
                 if len(all_needers) > 10:
                     chips += f' <span class="muted">+{len(all_needers) - 10}</span>'
+                d_ic = icons.item_icon_html(
+                    item_id=iid,
+                    name=str(dr["name"] or ""),
+                    slot=str(dr["slot_name"] or ""),
+                    size=16,
+                    quality=dr["quality"],
+                    title=str(dr["name"] or ""),
+                )
+                d_cell = f'<span class="icon-inline">{d_ic}<strong>{bs.esc(dr["name"])}</strong></span>' if d_ic else f"<strong>{bs.esc(dr['name'])}</strong>"
                 needs_trs.append(bs.tr_row([
-                    bs.td(f"<strong>{bs.esc(dr['name'])}</strong>", "left", sort_val=dr["name"].lower()),
+                    bs.td(d_cell, "left", sort_val=dr["name"].lower()),
                     bs.td(bs.esc(dr["slot_name"] or "-"), "left"),
                     bs.td(str(dr["ilvl"] or "-"), "right", sort_val=dr["ilvl"] or 0),
                     bs.td(tier_pill, "left", sort_val=0 if needers_bis else 1),
