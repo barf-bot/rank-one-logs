@@ -245,7 +245,10 @@ class TestBuildSite(unittest.TestCase):
             parser = DetailsParser()
             parser.feed(rep_html)
             open_h2 = [d["id"] for d in parser.details if "report-section" in str(d["class"]) and d["open"]]
-            self.assertEqual(set(open_h2), {"top-priorities", "raid-boss-scorecard", "raid-mvps"})
+            self.assertEqual(open_h2, [])
+            for d in parser.details:
+                if "report-section" in str(d["class"]):
+                    self.assertEqual(d["default_open"], "false", f"{d['id']} should default collapsed")
             self.assertNotIn('id="gear-enchant-exceptions"', rep_html)
             self.assertIn('id="master-raid-readiness-matrix"', rep_html)
             self.assertIn("tldr-prep-bar", rep_html)
@@ -264,12 +267,18 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn('href="../players/slacker.html"', aud_html)
             self.assertIn('href="../bosses/', aud_html)
 
-            # Verify player career page
+            # Verify player career page (all sections collapsed by default)
             p_html = (out_dir / "players" / "slacker.html").read_text(encoding="utf-8")
             self.assertIn("Slacker", p_html)
             self.assertIn("Boss Performance Progression", p_html)
             self.assertIn("Readiness, Enchants &amp; Consumables History", p_html)
             self.assertIn(f"../reports/{audit_slug}.html", p_html)
+            p_parser = DetailsParser()
+            p_parser.feed(p_html)
+            for d in p_parser.details:
+                if "report-section" in str(d["class"]):
+                    self.assertFalse(d["open"], f"player section {d['id']} should start collapsed")
+                    self.assertEqual(d["default_open"], "false", f"player section {d['id']} should default collapsed")
 
             # Verify boss progression page
             b_html = (out_dir / "bosses" / "3344-ancient-of-decay.html").read_text(encoding="utf-8")
@@ -372,9 +381,19 @@ class TestBuildSite(unittest.TestCase):
                 self.assertIn("Enchant Gaps", repeat_html)
                 self.assertIn("Top Mechanic Shift", repeat_html)
 
-            # Multi-spec player summary strip: compact 3x2, per-spec parse icons, per-zone avoidable, icon-labeled consumes
+            # Multi-spec player 3-card overview + collapsed-by-default sections on raid & player pages
             p_barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
-            self.assertIn("player-summary-strip", p_barf)
+            for token in (
+                "player-overview-grid",
+                "card-summary",
+                "card-consumes",
+                "card-upgrades",
+                "Career Summary",
+                "Recommended Consumables (BiS &amp; Budget)",
+                "Top Upgrades",
+                "Full Gear Diff",
+            ):
+                self.assertIn(token, p_barf)
             self.assertNotIn("kpi-bench", p_barf)
             self.assertIn("Avg Avoidable / Raid", p_barf)
             self.assertIn("Hyjal", p_barf)
@@ -384,6 +403,34 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Druid-Balance.jpg", p_barf)
             self.assertIn("pct-bar-track", bd)
             self.assertIn("Beast Mastery", p_ill)
+
+            for label, html_doc in (("barrow-deeps", bd), ("barf-yznarf", p_barf)):
+                dp_check = DetailsParser()
+                dp_check.feed(html_doc)
+                for d in dp_check.details:
+                    if "report-section" in str(d["class"]):
+                        self.assertFalse(d["open"], f"{label} section {d['id']} should start collapsed")
+                        self.assertEqual(d["default_open"], "false", f"{label} section {d['id']} should default collapsed")
+
+            # DPS % pill appears on calibrated DPS players, NOT on tank or healer pages
+            p_left = (out_dir / "players" / "left-boost.html").read_text(encoding="utf-8")
+            p_arnok = (out_dir / "players" / "arnok-uruk.html").read_text(encoding="utf-8")
+            p_bauern = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
+            p_lover = (out_dir / "players" / "mr-loverlover.html").read_text(encoding="utf-8")
+            self.assertIn("dps-gain-pill", p_barf)
+            self.assertIn("dps-gain-pill", p_ill)
+            self.assertIn("dps-gain-pill", p_left)
+            self.assertIn("stat-pos", p_ill)
+            self.assertIn("stat-pos", p_left)
+            self.assertNotIn("dps-gain-pill", p_arnok)
+            self.assertNotIn("dps-gain-pill", p_bauern)
+            self.assertIn("No WoWSims preset for Restoration yet.", p_lover)
+
+            # Verify sim_stat_weights table has >= 15 calibrated DPS specs
+            conn_sw = sqlite3.connect(str(real_db))
+            sw_specs = conn_sw.execute("SELECT COUNT(DISTINCT wcl_spec) FROM sim_stat_weights").fetchone()[0]
+            conn_sw.close()
+            self.assertGreaterEqual(sw_specs, 15)
 
             # Verify every curated encounter has curated + baseline rulebooks & clean filtering
             conn = sqlite3.connect(str(real_db))

@@ -239,6 +239,15 @@ CREATE TABLE sim_presets (
     PRIMARY KEY (wcl_spec, preset_name, wcl_slot)
 );
 
+CREATE TABLE sim_stat_weights (
+    wcl_spec TEXT NOT NULL,
+    stat_key TEXT NOT NULL,
+    dps_per_pt REAL NOT NULL DEFAULT 0.0,
+    pct_dps_per_pt REAL NOT NULL DEFAULT 0.0,
+    base_dps REAL NOT NULL DEFAULT 0.0,
+    PRIMARY KEY (wcl_spec, stat_key)
+);
+
 CREATE INDEX idx_sim_items_name ON sim_items (name COLLATE NOCASE);
 CREATE INDEX idx_sim_items_slot_ilvl ON sim_items (slot, ilvl);
 CREATE INDEX idx_sim_enchants_slot ON sim_enchants (slot);
@@ -1278,6 +1287,11 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
             slot_name TEXT, item_id INTEGER, item_name TEXT, ilvl INTEGER, enchant_id INTEGER,
             enchant_name TEXT, source_file TEXT, PRIMARY KEY (wcl_spec, preset_name, wcl_slot)
         );
+        CREATE TABLE IF NOT EXISTS sim_stat_weights (
+            wcl_spec TEXT NOT NULL, stat_key TEXT NOT NULL,
+            dps_per_pt REAL NOT NULL DEFAULT 0.0, pct_dps_per_pt REAL NOT NULL DEFAULT 0.0,
+            base_dps REAL NOT NULL DEFAULT 0.0, PRIMARY KEY (wcl_spec, stat_key)
+        );
         CREATE INDEX IF NOT EXISTS idx_sim_zones_name ON sim_zones (name COLLATE NOCASE);
         CREATE INDEX IF NOT EXISTS idx_sim_encounters_name ON sim_encounters (name COLLATE NOCASE);
         """
@@ -1291,7 +1305,7 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
     if "mob_type_stats_json" not in cons_cols:
         cur.execute("ALTER TABLE sim_consumables ADD COLUMN mob_type_stats_json TEXT DEFAULT '[]'")
 
-    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_zones", "sim_encounters", "sim_presets"):
+    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_zones", "sim_encounters", "sim_presets", "sim_stat_weights"):
         cur.execute(f"DELETE FROM {tbl}")
 
     ws_dir = os.path.join(ref_dir, "wowsims")
@@ -1466,6 +1480,26 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         p_rows,
     )
+
+    sw_data = common.load_json(os.path.join(ws_dir, "stat_weights.json"), {}) or {}
+    sw_rows = []
+    for wspec, spec_info in sorted((sw_data.get("specs") or {}).items()):
+        base_dps = float(spec_info.get("base_dps") or 0.0)
+        for skey, svals in sorted((spec_info.get("weights") or {}).items()):
+            sw_rows.append((
+                str(wspec),
+                str(skey),
+                float(svals.get("dps") or 0.0),
+                float(svals.get("pct") or 0.0),
+                base_dps,
+            ))
+    if sw_rows:
+        cur.executemany(
+            """INSERT OR REPLACE INTO sim_stat_weights (
+                wcl_spec, stat_key, dps_per_pt, pct_dps_per_pt, base_dps
+            ) VALUES (?, ?, ?, ?, ?)""",
+            sw_rows,
+        )
 
     meta = common.load_json(os.path.join(ws_dir, "meta.json"), {}) or {}
     if meta:

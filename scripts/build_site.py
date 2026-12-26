@@ -612,16 +612,6 @@ def render_combat_consumes_cell(
         return str(tot)
     return f'<div class="combat-consume-list">{"".join(chips)}</div>'
 
-    def consumable_icon_html(self, kind: str, size: int = 15, eager: bool = False) -> str:
-        fallbacks = {
-            "flask": ("Flask of Supreme Power", "inv_potion_41.jpg"),
-            "food": ("Smoked Desert Dumplings", "inv_misc_food_64.jpg"),
-            "oil": ("Wizard Oil", "inv_potion_104.jpg"),
-        }
-        name, icon_file = fallbacks.get(kind, ("", "inv_potion_41.jpg"))
-        icon = self.lookup_ability_icon(name) or icon_file
-        return self._img(f"{WCL_ICON_BASE}/abilities/{icon}", size, "wow-icon-ability", eager=eager)
-
 
 @dataclass
 class RosterLookup:
@@ -962,7 +952,7 @@ def _render_priorities_section(
     badges = render_badge(f"{len(rows)} items", "pill-gold")
     dp = f' data-players="|{"|".join(sorted(sec_players))}|"' if sec_players else ""
     sec_html = (
-        f'<details class="report-section kind-priorities" id="top-priorities" data-default-open="true"{dp} open>'
+        f'<details class="report-section kind-priorities" id="top-priorities" data-default-open="false"{dp}>'
         f'<summary class="section-summary">'
         f'<span class="chev" aria-hidden="true"></span>'
         f'<span class="section-title-wrap"><span class="section-title">Top Priorities</span></span>'
@@ -1080,7 +1070,7 @@ def _render_scorecard_section(
     badge_cls = "pill-kill" if kills_cnt == len(encs) else "pill-neutral"
     badges = render_badge(f"{kills_cnt}/{len(encs)} killed", badge_cls)
     return (
-        '<details class="report-section kind-scorecard" id="raid-boss-scorecard" data-default-open="true" open>'
+        '<details class="report-section kind-scorecard" id="raid-boss-scorecard" data-default-open="false">'
         '<summary class="section-summary">'
         '<span class="chev" aria-hidden="true"></span>'
         '<span class="section-title-wrap"><span class="section-title">Raid Boss Scorecard</span></span>'
@@ -2234,7 +2224,7 @@ def _render_mvps_tldr_section(
     badge = render_badge(f"{prep['players_any']} prep flags", "pill-med") if (prep and prep["players_any"]) else render_badge("TL;DR", "pill-ok")
     dp = f' data-players="|{"|".join(sorted(sec_players))}|"' if sec_players else ""
     sec_html = (
-        f'<details class="report-section kind-utility" id="raid-mvps" data-default-open="true"{dp} open>'
+        f'<details class="report-section kind-utility" id="raid-mvps" data-default-open="false"{dp}>'
         f'<summary class="section-summary">'
         f'<span class="chev" aria-hidden="true"></span>'
         f'<span class="section-title-wrap"><span class="section-title">MVPs &amp; Prep Summary</span></span>'
