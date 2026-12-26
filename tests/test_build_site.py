@@ -501,6 +501,20 @@ class TestBuildSite(unittest.TestCase):
             b_anara = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
             self.assertIn("Guild Upgrade Drops", b_anara)
             self.assertIn("wow-icon-item", b_anara)
+            self.assertIn("Need", b_anara)
+            self.assertNotIn(">Trinket 1<", b_anara)
+            self.assertIn("wow-icon-spec", b_anara)
+
+            # UI review fixes: Above Pre-BiS status (no downgrade upgrades on Holy Priest) + Onyxia icon alias
+            p_bauern = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
+            self.assertIn("Above Pre-BiS", p_bauern)
+            self.assertNotIn("65 → 50", p_bauern)
+            self.assertNotIn("Budget mana pot", p_bauern)
+            bosses_idx = (out_dir / "bosses" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("1084-icon.jpg", bosses_idx)
+            self.assertNotIn("251084-icon.jpg", bosses_idx)
+            self.assertIn("zone-1001.png", bosses_idx)
+            self.assertIn("Upgrades", bosses_idx)
 
             # Phase 2: Static SVG clump mini-maps on report & boss pages
             self.assertIn("clump-svg", bd)

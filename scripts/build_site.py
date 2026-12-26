@@ -225,6 +225,58 @@ def _site_asset_ver(fname: str) -> str:
     return file_hash8(p) if p.is_file() else ""
 
 
+BOSS_ICON_ID_ALIASES: dict[int, int] = {
+    251084: 1084,  # Onyxia (WoW: Forever encounter ID -> WCL icon ID)
+}
+
+ZONE_ID_FALLBACKS: dict[str, int] = {
+    "onyxia's lair": 1001,
+}
+
+
+def inject_ability_icons_html(text: str, icons: "IconCatalog", size: int = 14) -> str:
+    """Escape plain prose and attach inline WoW icons to known ability names (>=6 chars)."""
+    raw = str(text or "")
+    if not raw or not icons.ability_icons:
+        return esc(raw)
+    # Cache compiled matcher on the IconCatalog instance
+    matcher = getattr(icons, "_prose_ability_re", None)
+    if matcher is None:
+        names = [
+            k for k in icons.ability_icons.keys()
+            if len(k) >= 6 and re.match(r"^[a-z0-9][a-z0-9 '\-:]+\Z", k)
+        ]
+        # Skip overly generic words
+        skip = {"attack", "charge", "cleave", "enrage", "strike", "shield", "damage", "healing", "shadow", "frost", "arcane", "nature"}
+        names = sorted((n for n in names if n not in skip), key=len, reverse=True)[:400]
+        if names:
+            pat = r"(?<![A-Za-z0-9])(" + "|".join(re.escape(n) for n in names) + r")(?![A-Za-z0-9])"
+            matcher = re.compile(pat, re.IGNORECASE)
+        else:
+            matcher = False
+        setattr(icons, "_prose_ability_re", matcher)
+    if not matcher:
+        return esc(raw)
+    seen: set[str] = set()
+    out: list[str] = []
+    pos = 0
+    for m in matcher.finditer(raw):
+        key = m.group(1).lower()
+        if key in seen:
+            continue
+        ic = icons.ability_icon_html(key, size)
+        if not ic:
+            continue
+        seen.add(key)
+        out.append(esc(raw[pos:m.start()]))
+        out.append(f'<span class="icon-inline prose-ability-ref">{ic}{esc(m.group(1))}</span>')
+        pos = m.end()
+        if len(seen) >= 4:
+            break
+    out.append(esc(raw[pos:]))
+    return "".join(out)
+
+
 def render_site_nav(
     active: str,
     root_prefix: str,
@@ -619,7 +671,8 @@ class IconCatalog:
         )
 
     def zone_icon_html(self, zone_name: str, size: int = 22, zone_id: int | None = None, eager: bool = False) -> str:
-        zid = zone_id or self.zone_ids.get((zone_name or "").strip().lower())
+        zlow = (zone_name or "").strip().lower()
+        zid = zone_id or self.zone_ids.get(zlow) or ZONE_ID_FALLBACKS.get(zlow)
         if not zid:
             return ""
         return self._img(f"{WCL_ICON_BASE}/zones/zone-{zid}.png", size, "wow-icon-zone", eager=eager)
@@ -628,7 +681,8 @@ class IconCatalog:
         eid = encounter_id or self.boss_ids.get((boss_name or "").strip().lower())
         if not eid:
             return ""
-        return self._img(f"{WCL_ICON_BASE}/bosses/{eid}-icon.jpg", size, "wow-icon-boss", eager=eager)
+        icon_eid = BOSS_ICON_ID_ALIASES.get(int(eid), int(eid))
+        return self._img(f"{WCL_ICON_BASE}/bosses/{icon_eid}-icon.jpg", size, "wow-icon-boss", eager=eager)
 
     def class_icon_html(self, cls_name: str, size: int = 15, eager: bool = False) -> str:
         low = (cls_name or "").strip().lower()
@@ -825,11 +879,13 @@ def render_player_chip(
     size: int = 15,
     role_override: str | None = None,
     cls_override: str | None = None,
+    spec_override: str | None = None,
     suffix: str = "",
     asset_prefix: str = "../assets",
     href: str | None = None,
     link: bool = True,
     eager: bool = False,
+    prefer_spec_icon: bool = False,
 ) -> str:
     """Centralized player renderer with automatic Player Career page links."""
     clean = (name or "").strip()
@@ -837,7 +893,15 @@ def render_player_chip(
         return '<span class="muted">-</span>'
     cls = (cls_override or "").strip().lower() or roster.cls(clean)
     role = (role_override or "").strip().lower() or roster.role(clean)
-    icon = role_icon_html(role, size, asset_prefix=asset_prefix, eager=eager) if role else icons.class_icon_html(cls, size, eager=eager)
+    spec = (spec_override or "").strip() or roster.spec(clean)
+    if prefer_spec_icon:
+        icon = (
+            icons.spec_icon_html(spec, size, eager=eager)
+            or icons.class_icon_html(cls, size, eager=eager)
+            or role_icon_html(role, size, asset_prefix=asset_prefix, eager=eager)
+        )
+    else:
+        icon = role_icon_html(role, size, asset_prefix=asset_prefix, eager=eager) if role else icons.class_icon_html(cls, size, eager=eager)
     cls_attr = f"player-name cls-{cls}" if cls in CLASS_NAMES else "player-name"
     resolved_href = href if href is not None else (roster.player_href(clean) if link else None)
     inner_name = (
@@ -3226,12 +3290,12 @@ def render_audit_page(
         cards = []
         for m in metrics:
             tone = (m["tone"] or "neutral").lower()
-            det = f'<div class="kpi-detail">{esc(m["detail"])}</div>' if m["detail"] else ""
+            det = f'<div class="kpi-detail">{inject_ability_icons_html(m["detail"], icons, 13)}</div>' if m["detail"] else ""
             bench = f'<div class="kpi-bench">{esc(m["benchmark"])}</div>' if m["benchmark"] else ""
             cards.append(
                 f'<div class="audit-kpi-card tone-{esc(tone)}">'
                 f'<div class="kpi-group">{esc(m["group_name"])}</div>'
-                f'<div class="kpi-label">{esc(m["label"])}</div>'
+                f'<div class="kpi-label">{inject_ability_icons_html(m["label"], icons, 13)}</div>'
                 f'<div class="kpi-value">{esc(m["value"])}</div>'
                 f"{det}{bench}"
                 f"</div>"
@@ -3267,12 +3331,12 @@ def render_audit_page(
             pull_pill = f'<span class="meta-chip muted">{" ".join(pull_bits)}</span>' if pull_bits else ""
             ev_list = _loads(f["evidence_json"], [])
             ev_html = (
-                '<ul class="md-list finding-evidence">' + "".join(f"<li>{esc(e)}</li>" for e in ev_list) + "</ul>"
+                '<ul class="md-list finding-evidence">' + "".join(f"<li>{inject_ability_icons_html(e, icons, 13)}</li>" for e in ev_list) + "</ul>"
                 if ev_list
                 else ""
             )
             rec_html = (
-                f'<div class="finding-rec"><strong>Recommendation:</strong> {esc(f["recommendation"])}</div>'
+                f'<div class="finding-rec"><strong>Recommendation:</strong> {inject_ability_icons_html(f["recommendation"], icons, 13)}</div>'
                 if f["recommendation"]
                 else ""
             )
@@ -3317,7 +3381,23 @@ def render_audit_page(
             f"</details>"
         )
 
-    nav_html = render_site_nav("raids", "..", trail=[("All Reports", "../index.html")])
+    nav_trail: list[tuple[str, str]] = [("All Reports", "../index.html")]
+    if rc and rc in report_slug_map:
+        parent_row = conn.execute(
+            "SELECT raid_date, zone FROM reports WHERE code = ?", (rc,)
+        ).fetchone()
+        p_lbl = (
+            f"{parent_row['zone']} {parent_row['raid_date']}"
+            if parent_row and parent_row["zone"] and parent_row["raid_date"]
+            else "Parent Raid"
+        )
+        nav_trail.append((p_lbl, f"./{report_slug_map[rc]}.html"))
+    nav_html = render_site_nav("raids", "..", trail=nav_trail)
+    audit_title_html = re.sub(
+        r"(\d{4}-\d{2}-\d{2})",
+        r'<span class="nowrap">\1</span>',
+        esc(audit["title"]),
+    )
 
     body_html = f"""
 <header class="report-hero zone-audit">
@@ -3325,7 +3405,7 @@ def render_audit_page(
     {nav_html}
     <div class="hero-row">
       <div>
-        <h1 class="hero-title hero-title-flex">{boss_ic}<span>{esc(audit["title"])}</span></h1>
+        <h1 class="hero-title hero-title-flex">{boss_ic}<span>{audit_title_html}</span></h1>
         <div class="hero-meta">{"".join(meta_pills)}</div>
       </div>
       <div class="hero-actions">{"".join(actions_btns)}</div>
@@ -3445,8 +3525,10 @@ def _render_timeline_parts(
         time_tags = ""
         if rep["start_ms"] and rep["end_ms"]:
             time_tags = (
+                '<div class="timeline-times">'
                 f'<time class="tl-time tl-start" data-epoch-ms="{rep["start_ms"]}">{esc(fmt_hhmm_berlin(rep["start_ms"]))}</time>'
                 f'<time class="tl-time tl-end" data-epoch-ms="{rep["end_ms"]}">{esc(fmt_hhmm_berlin(rep["end_ms"]))}</time>'
+                "</div>"
             )
         bar_html = f'<div class="timeline-bar"><div class="timeline-segments">{"".join(bar_groups)}</div>{time_tags}</div>'
         bosses_html = f'<div class="timeline-bosses">{"".join(boss_slots)}</div>'
@@ -3520,8 +3602,8 @@ def render_index_page(
             p_wipes = int(prog_e["wipes"] or 0)
             prog_line = (
                 f'<div class="card-prog-line">'
-                f'<span class="icon-inline nowrap"><span class="muted">Blocked on</span> {p_ic}<strong>{esc(p_name)}</strong></span> '
-                f'<span class="nowrap"><span class="text-wipe">· {esc(p_best)}</span> '
+                f'<span class="icon-inline nowrap"><span class="muted">Blocked on</span> {p_ic}<strong>{esc(p_name)}</strong></span>'
+                f'<span class="nowrap"><span class="text-wipe">{esc(p_best)}</span> '
                 f'<span class="muted">({p_wipes} {"wipe" if p_wipes == 1 else "wipes"})</span></span>'
                 f"</div>"
             )
@@ -3557,11 +3639,16 @@ def render_index_page(
             cls_low = (a["player_class"] or "").lower()
             cls_attr = f"player-name cls-{cls_low}" if cls_low in CLASS_NAMES else "player-name"
             p_badge = f'<span class="icon-inline nowrap">{p_ic}<span class="{cls_attr}">{esc(a["player_name"])}</span></span>'
+        audit_title_html = re.sub(
+            r"(\d{4}-\d{2}-\d{2})",
+            r'<span class="nowrap">\1</span>',
+            esc(a["title"]),
+        )
         audit_items.append(
             f'<a class="audit-row zone-audit" href="./reports/{esc(a["slug"])}.html" data-zone="audit">'
             f'<span class="pill pill-med">{esc(kind_lbl)}</span>'
             f"{b_ic}"
-            f'<span class="audit-title">{esc(a["title"])}</span>'
+            f'<span class="audit-title">{audit_title_html}</span>'
             f"{p_badge}"
             f'<span class="audit-date">{esc(a["audit_date"] or "")}</span>'
             f"</a>"

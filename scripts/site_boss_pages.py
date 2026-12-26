@@ -10,10 +10,30 @@ Renders:
 from __future__ import annotations
 
 import json
+import math
+import re
 import sqlite3
 from typing import Any
 
 import build_site as bs
+
+_FLASK_ROLE_TAGS: list[tuple[str, str]] = [
+    ("distilled wisdom", "Heal"),
+    ("supreme power", "Caster"),
+    ("titans", "Tank"),
+    ("chromatic resistance", "Resist"),
+    ("natural aggression", "Phys"),
+    ("natural accuracy", "Hit"),
+    ("natural precision", "Crit"),
+    ("natural swiftness", "Haste"),
+]
+
+_SLOT_NORM_MAP: dict[str, str] = {
+    "Finger 1": "Ring",
+    "Finger 2": "Ring",
+    "Trinket 1": "Trinket",
+    "Trinket 2": "Trinket",
+}
 
 
 def _loads(raw: str | None, default: Any) -> Any:
@@ -42,16 +62,6 @@ def _render_boss_sim_profile_html(profile: dict[str, Any], icons: bs.IconCatalog
     if not profile:
         return ""
     rows: list[str] = []
-
-    z = profile.get("zone") or {}
-    if z.get("area_type_names"):
-        chips = [bs.render_badge(nm, "pill-neutral") for nm in z["area_type_names"]]
-        rows.append(
-            '<div class="boss-sim-row">'
-            '<span class="boss-sim-label">Zone / Terrain</span>'
-            f'<span class="boss-sim-values"><span class="muted">{bs.esc(z.get("name") or "")}</span> {" ".join(chips)}</span>'
-            "</div>"
-        )
 
     ec = profile.get("encounter") or {}
     if ec:
@@ -97,15 +107,18 @@ def _render_boss_sim_profile_html(profile: dict[str, Any], icons: bs.IconCatalog
     if zc or mc:
         def _con_chip(c: dict[str, Any], tip: str) -> str:
             nm = c["name"]
+            nl = nm.lower()
+            role_tag = next((lbl for tok, lbl in _FLASK_ROLE_TAGS if tok in nl), "")
+            tag_html = f' <span class="flask-role-tag">{bs.esc(role_tag)}</span>' if role_tag else ""
             cid = icons.lookup_item_id(c.get("item_id"), nm) if icons else None
             ic = icons.ability_icon_html(nm, 15, title=None if cid else nm) if icons else ""
-            inner = f"{ic}<span>{bs.esc(nm)}</span>" if ic else bs.esc(nm)
+            inner = f"{ic}<span>{bs.esc(nm)}</span>{tag_html}" if ic else f"{bs.esc(nm)}{tag_html}"
             cls = "meta-chip item-link icon-inline" if ic else "meta-chip item-link"
             return bs.render_wowhead_item_link(
                 inner,
                 cid,
                 cls=cls,
-                aria_label=f"{nm} ({tip})",
+                aria_label=f"{nm} ({tip}{', ' + role_tag if role_tag else ''})",
                 fallback_tag="span",
                 fallback_title=tip,
             )
@@ -118,6 +131,16 @@ def _render_boss_sim_profile_html(profile: dict[str, Any], icons: bs.IconCatalog
             '<div class="boss-sim-row">'
             '<span class="boss-sim-label">Active Consumes</span>'
             f'<span class="boss-sim-values">{" ".join(con_chips)}</span>'
+            "</div>"
+        )
+
+    z = profile.get("zone") or {}
+    if z.get("area_type_names"):
+        chips = [f'<span class="muted">{bs.esc(nm)}</span>' for nm in z["area_type_names"]]
+        rows.append(
+            '<div class="boss-sim-row boss-sim-row-meta">'
+            '<span class="boss-sim-label">Terrain</span>'
+            f'<span class="boss-sim-values">{" · ".join(chips)}</span>'
             "</div>"
         )
 
@@ -260,7 +283,7 @@ def _render_progression_svg(
             parts.append(f'<line class="svg-target-line" x1="{pad_l}" y1="{ty:.1f}" x2="{w - pad_r}" y2="{ty:.1f}" />')
             parts.append(
                 f'<text class="svg-callout" x="{w - pad_r - 4}" y="{max(pad_t + 11, ty - 5):.1f}" text-anchor="end">'
-                f'Clean Med: {bs.fmt_dur_s(target_kill_s)}</text>'
+                f'Ref Med: {bs.fmt_dur_s(target_kill_s)}</text>'
             )
 
         pts_d: list[tuple[float, float, sqlite3.Row]] = []
@@ -284,7 +307,7 @@ def _render_progression_svg(
                 f'<text class="svg-val-lbl" x="{px:.1f}" y="{max(pad_t + 11, py - 9):.1f}" text-anchor="middle">'
                 f'{bs.fmt_dur_s(f["duration_s"])}</text>'
             )
-        caption = f"Kill duration trend across {n} kill(s)" + (f" vs Clean Median ({bs.fmt_dur_s(target_kill_s)})" if target_kill_s else "")
+        caption = f"Kill duration trend across {n} kill(s)" + (f" vs Ref Top-Clean Median ({bs.fmt_dur_s(target_kill_s)})" if target_kill_s else "")
 
     parts.append("</svg>")
     return f'<div class="prog-chart-card">{"".join(parts)}<div class="prog-chart-caption muted">{bs.esc(caption)}</div></div>'
@@ -307,6 +330,61 @@ def render_bosses_index_page(
         int(r["encounter_id"]): int(r["cnt"])
         for r in conn.execute("SELECT encounter_id, COUNT(*) AS cnt FROM mechanic_rules GROUP BY encounter_id").fetchall()
     }
+    # Precompute guild loot demand per boss (matching #guild-upgrade-drops)
+    boss_loot_demand: dict[str, tuple[int, int]] = {}
+    has_diff_idx = bool(
+        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='player_gear_diff'").fetchone()
+    )
+    if has_diff_idx:
+        slot_by_wcl = {
+            0: "Head", 1: "Neck", 2: "Shoulder", 4: "Chest", 5: "Waist", 6: "Legs",
+            7: "Feet", 8: "Wrist", 9: "Hands", 14: "Back", 15: "Main Hand",
+            16: "Off Hand", 17: "Ranged",
+        }
+        preset_specs: dict[int, dict[str, str]] = {}
+        for pr in conn.execute("SELECT DISTINCT item_id, wcl_spec, tier FROM sim_presets").fetchall():
+            iid = int(pr["item_id"])
+            sp = str(pr["wcl_spec"])
+            tk = str(pr["tier"]).lower()
+            if preset_specs.setdefault(iid, {}).get(sp) != "bis":
+                preset_specs[iid][sp] = tk
+        gear_by_spec: dict[str, list[tuple[str, int, int]]] = {}
+        for rg in conn.execute(
+            "SELECT player_name, spec, wcl_slot, equipped_item_id, status FROM player_gear_diff WHERE status NOT IN ('BiS', 'Above Pre-BiS')"
+        ).fetchall():
+            gear_by_spec.setdefault(str(rg["spec"]), []).append(
+                (str(rg["player_name"]), int(rg["wcl_slot"]) if rg["wcl_slot"] is not None else -1, int(rg["equipped_item_id"] or 0))
+            )
+        items_by_boss: dict[str, list[tuple[int, str]]] = {}
+        for ir in conn.execute("SELECT item_id, slot_name, source FROM sim_items WHERE source LIKE 'Drop: %'").fetchall():
+            src = str(ir["source"] or "")[6:]
+            bname = src.split(" (", 1)[0].strip().lower()
+            if bname:
+                items_by_boss.setdefault(bname, []).append((int(ir["item_id"]), str(ir["slot_name"] or "")))
+        for bname_low, blist in items_by_boss.items():
+            drops_needed = 0
+            total_needs = 0
+            for iid, sn in blist:
+                sp_map = preset_specs.get(iid)
+                if not sp_map:
+                    continue
+                seen_p: set[str] = set()
+                for sp in sp_map:
+                    for pn, rg_slot, eq_id in gear_by_spec.get(sp, ()):
+                        if pn in seen_p or eq_id == iid:
+                            continue
+                        slot_ok = (
+                            (sn in ("Finger 1", "Finger 2") and rg_slot in (10, 11))
+                            or (sn in ("Trinket 1", "Trinket 2") and rg_slot in (12, 13))
+                            or (sn and sn == slot_by_wcl.get(rg_slot, ""))
+                        )
+                        if slot_ok:
+                            seen_p.add(pn)
+                if seen_p:
+                    drops_needed += 1
+                    total_needs += len(seen_p)
+            if drops_needed:
+                boss_loot_demand[bname_low] = (drops_needed, total_needs)
     enc_agg_rows = conn.execute(
         """SELECT e.encounter_id, e.encounter_name, r.zone, r.zone_id,
                   COUNT(DISTINCT e.report_code) AS raids,
@@ -433,7 +511,7 @@ def render_bosses_index_page(
                 best_sort = 99999.0
 
             if b["has_curated"] and b["has_baseline"]:
-                rule_html = bs.render_badge("Curated + Baseline", "pill-gold")
+                rule_html = '<span class="muted">Curated + Baseline</span>'
                 rule_sort = 2
             elif b["has_curated"]:
                 rule_html = bs.render_badge("Curated", "pill-blue")
@@ -444,6 +522,12 @@ def render_bosses_index_page(
             else:
                 rule_html = '<span class="muted">-</span>'
                 rule_sort = -1
+
+            ld_drops, ld_needs = boss_loot_demand.get(b["name"].strip().lower(), (0, 0))
+            if ld_drops:
+                loot_html = f'<span class="nowrap"><strong>{ld_drops}</strong> <span class="muted">({ld_needs} need)</span></span>'
+            else:
+                loot_html = '<span class="muted">-</span>'
 
             if b["latest_rep"]:
                 rslug, rdate, is_dd = b["latest_rep"]
@@ -458,6 +542,7 @@ def render_bosses_index_page(
                 bs.td(str(b["raids"]), "right", sort_val=b["raids"]),
                 bs.td(f"{b['pulls']} ({b['kills']}K/{b['wipes']}W)" if b["pulls"] else "-", "right", sort_val=b["pulls"]),
                 bs.td(best_s, "right", sort_val=best_sort),
+                bs.td(loot_html, "right", sort_val=ld_needs),
                 bs.td(latest_html, "left", sort_val=b["latest_date"]),
                 bs.td(rule_html, "left", sort_val=rule_sort),
                 bs.td(str(b["mech_count"]), "right", sort_val=b["mech_count"]),
@@ -466,7 +551,7 @@ def render_bosses_index_page(
         tbl = bs.render_data_table(
             [
                 ("Boss", "left"), ("Status", "left"), ("Raids", "right"), ("Pulls (K/W)", "right"),
-                ("Best / Median", "right"), ("Latest Raid", "left"), ("Rulebook", "left"), ("Rules", "right"),
+                ("Best / Ref Med", "right"), ("Upgrades", "right"), ("Latest Raid", "left"), ("Rulebook", "left"), ("Rules", "right"),
             ],
             trs,
         )
@@ -606,7 +691,7 @@ def render_boss_progression_page(
     if rule_has_body or sim_html:
         card_parts: list[str] = []
         if rule and rule["summary"]:
-            card_parts.append(f'<p class="audit-summary-text">{bs.esc(rule["summary"])}</p>')
+            card_parts.append(f'<p class="audit-summary-text">{bs.inject_ability_icons_html(rule["summary"], icons, 14)}</p>')
         if sim_html:
             card_parts.append(sim_html)
         if rule and rule["tank_swap_ability"]:
@@ -617,12 +702,12 @@ def render_boss_progression_page(
                 f'<div class="tank-swap-callout">'
                 f'<span class="pill pill-high">TANK SWAP</span>'
                 f'<span class="icon-inline">{ts_ic}<strong>{bs.esc(ts_ab)}{bs.esc(stacks_s)}</strong></span>'
-                f'<span class="tank-swap-desc">{bs.esc(rule["tank_swap_explanation"] or "")}</span>'
+                f'<span class="tank-swap-desc">{bs.inject_ability_icons_html(rule["tank_swap_explanation"] or "", icons, 13)}</span>'
                 f"</div>"
             )
         notes = _loads(rule["analysis_notes_json"], []) if rule else []
         if notes:
-            card_parts.append('<ul class="md-list boss-notes-list">' + "".join(f"<li>{bs.esc(n)}</li>" for n in notes) + "</ul>")
+            card_parts.append('<ul class="md-list boss-notes-list">' + "".join(f"<li>{bs.inject_ability_icons_html(n, icons, 13)}</li>" for n in notes) + "</ul>")
         sections.append(f'<section class="audit-summary-card boss-overview-card">{"".join(card_parts)}</section>')
 
     # 2. Linked Audits & Boss Coaching Annotations
@@ -728,7 +813,17 @@ def render_boss_progression_page(
                 bn_html = bs.render_badge("Clean kill", "pill-ok")
             else:
                 bn_ic = icons.ability_icon_html(bn_ab, 15) if bn_ab else ""
-                bn_html = f'<span class="icon-inline">{bn_ic}<span>{bs.esc(bn)}</span></span>' if bn_ic else bs.esc(bn)
+                m_nested = re.match(r"^(.+?)\s*\(\s*ELEVATED\s*\(([^)]+)\)\s*\)\s*$", bn, re.IGNORECASE)
+                if m_nested:
+                    bn_name, bn_sub = m_nested.group(1).strip(), m_nested.group(2).strip()
+                    bn_sub_cls = "pill-high" if bn_sub.upper() == "NEW" else "pill-med"
+                    bn_html = (
+                        f'<span class="icon-inline">{bn_ic}<span>{bs.esc(bn_name)}</span> '
+                        f'{bs.render_badge("ELEVATED", "pill-med")} '
+                        f'{bs.render_badge(bn_sub, bn_sub_cls)}</span>'
+                    )
+                else:
+                    bn_html = f'<span class="icon-inline">{bn_ic}<span>{bs.esc(bn)}</span></span>' if bn_ic else bs.esc(bn)
 
             p_trs.append(bs.tr_row([
                 bs.td(r_link, "left", sort_val=e["raid_date"] or ""),
@@ -744,7 +839,7 @@ def render_boss_progression_page(
 
         prog_tbl = bs.render_data_table(
             [
-                ("Raid Date", "left"), ("Pulls", "right"), ("Best Result", "left"), ("Dur (Med)", "right"),
+                ("Raid Date", "left"), ("Pulls", "right"), ("Best Result", "left"), ("Dur (Ref Med)", "right"),
                 ("Kill-Gap", "right"), ("Early/Tot D", "right"), ("Raid DPS", "right"), ("Raid HPS", "right"), ("Primary Bottleneck", "left"),
             ],
             p_trs,
@@ -822,7 +917,10 @@ def render_boss_progression_page(
                     r_txt = f"{rv:.2f}x" if rv < 1.0 else f"{rv:.1f}x"
                     r_cls = "cell-bad" if rv >= 2.0 else ("cell-warn" if rv >= 1.25 else "text-kill")
                     r_sort = rv
-                    bar_pct = min(100.0, (rv / 3.0) * 100.0)
+                    if rv <= 1.0:
+                        bar_pct = rv * 33.3
+                    else:
+                        bar_pct = 33.3 + 66.7 * min(1.0, math.log(rv) / math.log(20.0))
                 else:
                     r_txt, r_cls, r_sort, bar_pct = bs.fmt_num(m["our_nt_dpm"]), "", float(m["our_nt_dpm"] or 0), 0.0
 
@@ -987,8 +1085,8 @@ def render_boss_progression_page(
                 """SELECT player_name, spec, wcl_slot, equipped_item_id, status
                    FROM player_gear_diff"""
             ).fetchall()
-            needs_trs: list[str] = []
-            for iid, dr in sorted(drop_map.items(), key=lambda kv: (-int(kv[1]["ilvl"] or 0), kv[1]["name"].lower())):
+            needs_entries: list[tuple[tuple[int, int, int, str], str]] = []
+            for iid, dr in drop_map.items():
                 st_map = spec_tier_by_item.get(iid) or {}
                 if not st_map:
                     continue
@@ -1002,7 +1100,7 @@ def render_boss_progression_page(
                     tier_want = st_map.get(str(rg["spec"]))
                     if not tier_want:
                         continue
-                    if int(rg["equipped_item_id"] or 0) == iid or rg["status"] == "BiS":
+                    if int(rg["equipped_item_id"] or 0) == iid or rg["status"] in ("BiS", "Above Pre-BiS"):
                         continue
                     # Match slot loosely (pool dual rings/trinkets)
                     sn = str(dr["slot_name"] or "")
@@ -1021,16 +1119,18 @@ def render_boss_progression_page(
                     continue
                 tier_pill = bs.render_badge("BiS", "pill-kill") if needers_bis else bs.render_badge("Pre-BiS", "pill-ok")
                 chips = " ".join(
-                    bs.render_player_chip(pn, global_roster, icons, size=14, asset_prefix="../assets")
+                    bs.render_player_chip(pn, global_roster, icons, size=15, asset_prefix="../assets", prefer_spec_icon=True)
                     for pn in all_needers[:10]
                 )
                 if len(all_needers) > 10:
                     chips += f' <span class="muted">+{len(all_needers) - 10}</span>'
                 d_nm = str(dr["name"] or "")
+                slot_raw = str(dr["slot_name"] or "-")
+                slot_norm = _SLOT_NORM_MAP.get(slot_raw, slot_raw)
                 d_ic = icons.item_icon_html(
                     item_id=iid,
                     name=d_nm,
-                    slot=str(dr["slot_name"] or ""),
+                    slot=slot_raw,
                     size=16,
                     quality=dr["quality"],
                 )
@@ -1041,13 +1141,18 @@ def render_boss_progression_page(
                     aria_label=d_nm,
                     fallback_tag="span",
                 )
-                needs_trs.append(bs.tr_row([
-                    bs.td(d_cell, "left", sort_val=dr["name"].lower()),
-                    bs.td(bs.esc(dr["slot_name"] or "-"), "left"),
+                sort_key = (-len(all_needers), 0 if needers_bis else 1, -int(dr["ilvl"] or 0), d_nm.lower())
+                row_html = bs.tr_row([
+                    bs.td(d_cell, "left", sort_val=d_nm.lower()),
+                    bs.td(f'<span class="nowrap">{bs.esc(slot_norm)}</span>', "left", sort_val=slot_norm.lower()),
                     bs.td(str(dr["ilvl"] or "-"), "right", sort_val=dr["ilvl"] or 0),
                     bs.td(tier_pill, "left", sort_val=0 if needers_bis else 1),
+                    bs.td(f"<strong>{len(all_needers)}</strong>", "right", sort_val=len(all_needers)),
                     bs.td(chips, "left", sort_val=len(all_needers)),
-                ]))
+                ])
+                needs_entries.append((sort_key, row_html))
+            needs_entries.sort(key=lambda x: x[0])
+            needs_trs = [row_html for _, row_html in needs_entries]
             if needs_trs:
                 sections.append(
                     f'<details class="report-section kind-gear" id="guild-upgrade-drops" data-default-open="false">'
@@ -1055,7 +1160,7 @@ def render_boss_progression_page(
                     f'<span class="section-title-wrap"><span class="section-title">Guild Upgrade Drops (WoWSims BiS / Pre-BiS)</span></span>'
                     f'<span class="badge-group">{bs.render_badge(f"{len(needs_trs)} drops needed", "pill-gold")}</span></summary>'
                     f'<div class="section-body">'
-                    f'{bs.render_data_table([("Item", "left"), ("Slot", "left"), ("iLvl", "right"), ("Tier", "left"), ("Raiders Who Need", "left")], needs_trs)}'
+                    f'{bs.render_data_table([("Item", "left"), ("Slot", "left"), ("iLvl", "right"), ("Tier", "left"), ("Need", "right"), ("Raiders Who Need", "left")], needs_trs)}'
                     f'</div></details>'
                 )
 
@@ -1193,7 +1298,10 @@ def render_boss_progression_page(
     elif best_wipe_pct is not None:
         meta_pills.append(f'<span class="meta-chip">Best Pull: <strong class="text-wipe">{best_wipe_pct:.2f}% left</strong></span>')
     if target_dur:
-        meta_pills.append(f'<span class="meta-chip">Clean Median: {bs.fmt_dur_s(target_dur)}</span>')
+        meta_pills.append(
+            f'<span class="meta-chip" title="Median kill duration from external WCL top-clean kills (reference benchmark)">'
+            f'Ref Top-Clean Med: {bs.fmt_dur_s(target_dur)}</span>'
+        )
     meta_pills.append(f'<span class="meta-chip muted">WCL ID: {encounter_id}</span>')
 
     latest_btn = ""

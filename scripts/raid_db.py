@@ -1932,8 +1932,13 @@ def _build_player_gear_diff(cur: sqlite3.Connection, ref_dir: str) -> None:
                 status = "Upgrade Available"
                 tgt = bis_t
             elif pre_t[0]:
-                status = "Upgrade Available"
-                tgt = pre_t
+                pre_ilvl = int(pre_t[2] or 0)
+                if eq_ilvl_int > 0 and pre_ilvl > 0 and eq_ilvl_int > pre_ilvl:
+                    status = "Above Pre-BiS"
+                    tgt = (None, "", None, "")
+                else:
+                    status = "Upgrade Available"
+                    tgt = pre_t
             else:
                 status = "2H / Optional" if slot_name == "Off Hand" else "No Preset"
                 tgt = (None, "", None, "")

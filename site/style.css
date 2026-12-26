@@ -1568,7 +1568,7 @@ tr.boss-focus-row {
   display: grid;
   grid-template-columns: minmax(270px, 0.88fr) minmax(350px, 1.22fr) minmax(350px, 1.22fr);
   gap: 10px;
-  align-items: stretch;
+  align-items: start;
 }
 .player-overview-left {
   display: flex;
@@ -1588,16 +1588,27 @@ tr.boss-focus-row {
   min-width: 0;
 }
 .player-overview-card.card-summary  { border-top-color: var(--gold); flex: 0 0 auto; }
-.player-overview-card.card-gear     { border-top-color: var(--spread); flex: 1; }
+.player-overview-card.card-gear     { border-top-color: var(--spread); }
 .player-overview-card.card-consumes { border-top-color: var(--blue); }
 .player-overview-card.card-upgrades { border-top-color: var(--kill); }
+.summary-jump {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.summary-jump:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
 .overview-card-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
   padding-bottom: 6px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.card-gear .overview-card-head {
+  flex-wrap: wrap;
 }
 .overview-card-title {
   font-size: 0.714rem;
@@ -1613,16 +1624,66 @@ tr.boss-focus-row {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.card-gear .overview-card-meta {
+  white-space: normal;
+  overflow: visible;
+}
 .overview-card-link {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-dim);
   white-space: nowrap;
   text-decoration: none;
+  border-bottom: none;
 }
 .overview-card-link:hover {
   color: var(--gold-bright);
   text-decoration: underline;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.prose-ability-ref {
+  gap: 3px;
+  vertical-align: -2px;
+}
+.flask-role-tag {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 0.679rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+  background: rgba(212, 168, 83, 0.14);
+}
+.consume-rec-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 2px;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.consume-mini-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.714rem;
+  padding-top: 2px;
+}
+.upgrade-meta-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.role-gain-pill {
+  color: #a6d0ff;
+  background: var(--blue-bg);
+  border-color: rgba(96, 165, 250, 0.36);
 }
 .overview-empty {
   margin: 4px 0;
@@ -1798,7 +1859,8 @@ tr.boss-focus-row {
   font-size: 0.679rem;
   line-height: 1.45;
 }
-.dps-gain-pill {
+.dps-gain-pill,
+.role-gain-pill {
   display: inline-flex;
   align-items: center;
   padding: 1px 7px;
@@ -1991,8 +2053,22 @@ tr.death-cluster-row > td {
 .finding-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
+}
+.finding-head .pill-neutral,
+.finding-head .meta-chip {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 0.75rem;
+  line-height: 1;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
 }
 .finding-title {
   margin: 0;
@@ -2134,10 +2210,9 @@ tr.is-hidden,
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 9px 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(56, 189, 248, 0.06);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 10px 0 2px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  background: transparent;
   font-size: 0.857rem;
 }
 .boss-sim-row {
@@ -2224,13 +2299,13 @@ tr.is-hidden,
 }
 .svg-axis-lbl {
   fill: var(--text-muted);
-  font-size: 11px;
+  font-size: 13px;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 .svg-date-lbl {
   fill: var(--text-dim);
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 600;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
@@ -2242,14 +2317,14 @@ tr.is-hidden,
 }
 .svg-callout {
   fill: var(--gold-bright);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 .svg-val-lbl {
   fill: var(--text);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
@@ -2280,11 +2355,11 @@ tr.is-hidden,
   text-align: center;
 }
 
-/* Mechanic ratio trend bars (1.0x Top-Clean baseline tick at 33.3%) */
+/* Mechanic ratio trend bars (1.0x Top-Clean baseline tick at 33.3%; log-scaled >1.0x) */
 .ratio-bar-track {
   position: relative;
-  width: 82px;
-  height: 6px;
+  width: 86px;
+  height: 7px;
   margin-left: auto;
   border-radius: 3px;
   background: rgba(148, 163, 184, 0.16);
@@ -2303,9 +2378,9 @@ tr.is-hidden,
   left: 33.3%;
   top: 0;
   bottom: 0;
-  width: 1.5px;
+  width: 2px;
   background: var(--gold-bright);
-  opacity: 0.9;
+  opacity: 1;
 }
 
 /* Week-over-Week Delta Chips */
@@ -2548,12 +2623,88 @@ tr.is-hidden,
   .player-summary-strip,
   .delta-banner-grid { grid-template-columns: 1fr; }
   .card-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .card-prog-line { gap: 3px 10px; }
 
-  /* Clean wrapping boss icon row on narrow screens */
-  .timeline-bosses {
-    flex-wrap: wrap;
+  /* Single-row scrollable filter bar on mobile */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 3px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-pill {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Clean mobile audit header & row stacking (zero hard-clipping) */
+  .report-hero {
+    padding: 14px 0 12px;
+  }
+  .hero-title-flex {
+    align-items: flex-start;
+  }
+  .hero-meta {
     gap: 5px;
+  }
+  .audit-row {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding: 10px 12px;
+  }
+  .audit-row .audit-title {
+    flex: 1 1 100%;
+    order: 3;
+    font-size: 0.9rem;
+  }
+  .audit-row .audit-date {
+    margin-left: auto;
+  }
+
+  /* Mobile timeline: move timestamps cleanly below the pull bar */
+  .timeline-bar {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+    background: transparent;
+    border: none;
+    gap: 3px;
+  }
+  .timeline-segments {
+    height: 22px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .timeline-times {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+  .tl-time {
+    position: static;
+    transform: none;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  /* Scrollable chronological boss icon row on narrow screens */
+  .timeline-bosses {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
     justify-content: flex-start;
+    padding: 2px 0 4px;
+    -webkit-overflow-scrolling: touch;
   }
   .tl-boss-slot {
     flex: 0 0 auto !important;
@@ -2563,13 +2714,85 @@ tr.is-hidden,
   }
   .tl-boss-marker .wow-icon-boss,
   .tl-boss-fallback {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
   .tl-boss-marker {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     padding: 1px;
+  }
+
+  /* Stacked consumables mini-table on narrow viewports */
+  .consume-mini-table thead {
+    display: none;
+  }
+  .consume-mini-table,
+  .consume-mini-table tbody,
+  .consume-mini-table tr,
+  .consume-mini-table td {
+    display: block;
+    width: 100%;
+  }
+  .consume-mini-table tr {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .consume-mini-table tr:last-child {
+    border-bottom: none;
+  }
+  .consume-mini-table td {
+    border-bottom: none;
+    padding: 2px 0;
+  }
+  .consume-mini-table td:empty {
+    display: none;
+  }
+  .consume-mini-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-size: 0.679rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  /* Balanced mobile Top Upgrades rows */
+  .upgrade-row-top {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .upgrade-item-main {
+    flex: 1 1 100%;
+  }
+  .upgrade-source {
+    max-width: 100%;
+  }
+
+  /* Explicit horizontal scroll affordance for wide data tables on mobile */
+  .table-wrap[data-scrollable="true"] {
+    position: relative;
+  }
+  .table-wrap[data-scrollable="true"]:not([data-scrolled-end="true"])::after {
+    content: "Swipe →";
+    position: sticky;
+    right: 8px;
+    bottom: 6px;
+    float: right;
+    margin-top: -24px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(15, 22, 36, 0.92);
+    border: 1px solid rgba(212, 168, 83, 0.45);
+    color: var(--gold-bright);
+    font-size: 0.679rem;
+    font-weight: 700;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .data-table td:first-child {
+    white-space: nowrap;
   }
 
   /* Mobile stacked card view for action & priority tables */

@@ -306,6 +306,8 @@ def _compute_top_upgrades(
             # Remove near-zero noise
             deltas = {k: v for k, v in deltas.items() if abs(v) >= 0.5}
             ep_delta = _score_vec(tgt_raw, ep_weights) - _score_vec(eq_raw, ep_weights)
+            if tier != "BiS" and eq_ilvl > tgt_ilvl and ep_delta <= 0:
+                continue
             if primary_role == "dps" and has_cal_weights and not is_phys_weapon:
                 est_pct = _score_vec(tgt_raw, sw_pct) - _score_vec(eq_raw, sw_pct)
                 if est_pct < 0.05:
@@ -326,6 +328,20 @@ def _compute_top_upgrades(
                     continue
                 sort_tier = 2
                 sort_score = ep_delta
+
+            role_gain_lbl = ""
+            if primary_role == "healer":
+                if deltas.get("heal", 0.0) >= 5.0:
+                    role_gain_lbl = f"+{int(round(deltas['heal']))} Heal"
+                elif deltas.get("mp5", 0.0) >= 2.0:
+                    role_gain_lbl = f"+{int(round(deltas['mp5']))} MP5"
+                elif ilvl_delta > 0:
+                    role_gain_lbl = f"+{ilvl_delta} iLvl"
+            elif primary_role == "tank":
+                if deltas.get("sta", 0.0) >= 3.0:
+                    role_gain_lbl = f"+{int(round(deltas['sta']))} Sta"
+                elif ilvl_delta > 0:
+                    role_gain_lbl = f"+{ilvl_delta} iLvl"
 
             ranked_d = sorted(
                 deltas.items(),
@@ -367,6 +383,7 @@ def _compute_top_upgrades(
                     "ilvl_delta": ilvl_delta,
                     "tier": tier,
                     "dps_pct": None,
+                    "role_gain_lbl": f"+{ilvl_delta} iLvl" if (primary_role != "dps" and ilvl_delta > 0) else "",
                     "chips": chips[:5],
                     "prefix_lbl": prefix_lbl,
                     "title": " · ".join(all_delta_title),
@@ -384,6 +401,7 @@ def _compute_top_upgrades(
             sort_tier = 2 if ilvl_delta >= 10 else 0
             sort_score = float(ilvl_delta) * 2.0
             all_delta_title = [f"iLvl {eq_ilvl} → {tgt_ilvl} (+{ilvl_delta})", tag]
+            role_gain_lbl = f"+{ilvl_delta} iLvl" if (primary_role != "dps" and ilvl_delta > 0) else ""
 
         results.append({
             "slot": slot,
@@ -396,6 +414,7 @@ def _compute_top_upgrades(
             "ilvl_delta": ilvl_delta,
             "tier": tier,
             "dps_pct": dps_pct,
+            "role_gain_lbl": role_gain_lbl,
             "chips": chips[:5],
             "prefix_lbl": "",
             "title": " · ".join(all_delta_title),
@@ -495,6 +514,14 @@ def render_players_index_page(
     ).fetchall():
         audit_counts[ar["player_name"]] = int(ar["cnt"])
 
+    # Missing enchant slots from player_gear_diff (catches non-standard Forever slots like Neck)
+    diff_miss_ench: dict[str, list[str]] = {}
+    if _has_table(conn, "player_gear_diff"):
+        for dr in conn.execute(
+            "SELECT player_name, slot FROM player_gear_diff WHERE enchant_ok = 0 ORDER BY slot"
+        ).fetchall():
+            diff_miss_ench.setdefault(str(dr["player_name"]), []).append(str(dr["slot"]))
+
     char_to_main, main_to_alts, _roster_members = _load_roster_links(conn)
 
     roster = bs.RosterLookup(
@@ -563,26 +590,35 @@ def render_players_index_page(
         # Latest enchants & avg consumes
         if r_rows:
             latest_ench = max(0, 6 - int(r_rows[0]["missing_std_enchants_count"] or 0))
-            ench_cls = "cell-warn" if latest_ench < 6 else ""
-            ench_html = f"{latest_ench}/6"
-            ench_sort = latest_ench
+            miss_slots = diff_miss_ench.get(pname, [])
+            if latest_ench == 6 and miss_slots:
+                ench_cls = "cell-warn"
+                ench_html = f'<span title="Missing: {bs.esc(", ".join(miss_slots))}">6/6*</span>'
+            else:
+                ench_cls = "cell-warn" if latest_ench < 6 else ""
+                ench_html = f"{latest_ench}/6"
+            ench_sort = latest_ench - (0.5 if (latest_ench == 6 and miss_slots) else 0.0)
 
             elix_avg = _avg([float(r["elixir_uptime_pct"] or 0) for r in r_rows]) or 0.0
             food_avg = _avg([float(r["food_uptime_pct"] or 0) for r in r_rows]) or 0.0
+            oil_avg = _avg([float(r["weapon_enchant_pct"] or 0) for r in r_rows]) or 0.0
             pots_sum = sum(int(r["combat_consumes_total"] or 0) for r in r_rows)
+            pots_per_raid = pots_sum / max(1, len(r_rows))
             elix_tone = "is-good" if elix_avg >= 85 else ("is-bad" if elix_avg < 50 else "is-warn")
             food_tone = "is-good" if food_avg >= 85 else ("is-bad" if food_avg < 50 else "is-warn")
+            oil_tone = "is-good" if oil_avg >= 70 else ("is-bad" if oil_avg < 30 else "is-warn")
             cons_html = bs.stack_html([
                 (
                     f'<span class="consume-row">'
                     f'<span class="consume-pill {elix_tone}">Elix {elix_avg:.0f}%</span>'
                     f'<span class="consume-pill {food_tone}">Food {food_avg:.0f}%</span>'
+                    f'<span class="consume-pill {oil_tone}">Oil {oil_avg:.0f}%</span>'
                     f"</span>",
                     "",
                 ),
-                (f"{pots_sum} pots/HS total", "cell-sub"),
+                (f"{pots_per_raid:.1f}/raid ({pots_sum} total pots/HS)", "cell-sub"),
             ])
-            cons_sort = elix_avg + food_avg
+            cons_sort = elix_avg + food_avg + oil_avg
             early_d = sum(int(r["early_deaths"] or 0) for r in r_rows)
         else:
             ench_html, ench_cls, ench_sort = '<span class="muted">-</span>', "", -1
@@ -642,7 +678,7 @@ def render_players_index_page(
         [
             ("Player", "left"), ("Spec(s)", "left"), ("Raids", "right"), ("iLvl", "right"),
             ("Avg Parse", "right"), ("Active%", "right"), ("Ench", "right"),
-            ("Consumes Avg", "left"), ("Early D", "right"), ("Audits", "left"),
+            ("Consumes Avg", "left"), ("Early Deaths", "right"), ("Audits", "left"),
         ],
         tr_list,
     )
@@ -997,19 +1033,50 @@ def render_player_career_page(
                 merged_recs[cr["slot_key"]] = dict(cr)
         consume_recs = sorted(merged_recs.values(), key=lambda x: (int(x.get("sort_order") or 0), str(x.get("slot_key") or "")))
 
-    def _slot_missing_last_raid(slot_key: str, miss_text: str) -> bool:
+    def _slot_missing_last_raid(slot_key: str, miss_text: str, latest_r: sqlite3.Row | None) -> bool:
         ml = (miss_text or "").lower()
-        if not ml:
-            return False
         if slot_key in ("flask", "elixir_primary", "elixir_secondary"):
-            return "flask" in ml or "elixir" in ml
+            if "flask" in ml or "elixir" in ml:
+                return True
+            if latest_r is not None and float(latest_r["elixir_uptime_pct"] or 0.0) < 75.0:
+                return True
         if slot_key == "food":
-            return "food" in ml
+            if "food" in ml:
+                return True
+            if latest_r is not None and float(latest_r["food_uptime_pct"] or 0.0) < 75.0:
+                return True
         if slot_key == "weapon_imbue":
-            return "weapon" in ml or "oil" in ml or "stone" in ml
+            if "weapon" in ml or "oil" in ml or "stone" in ml:
+                return True
+            if latest_r is not None and float(latest_r["weapon_enchant_pct"] or 0.0) < 70.0:
+                return True
         if slot_key == "combat_potion":
             return "combat" in ml or "pot" in ml or "rune" in ml or "hs" in ml
         return False
+
+    def _fmt_secondary_consume(detail: str) -> str:
+        raw = (detail or "").strip()
+        if not raw:
+            return ""
+        # Secondary item pattern e.g. "+ Dark/Demonic Rune", "+ Major Healthstone"
+        if raw.startswith("+ ") and not raw[2:3].isdigit():
+            item_txt = raw[2:].strip()
+            lookup_nm = "Demonic Rune" if "rune" in item_txt.lower() else item_txt.split(",")[0].strip()
+            if item_txt.lower() == "major healthstone":
+                lookup_nm = "Major Healthstone"
+            elif item_txt.lower() == "healthstone":
+                lookup_nm = "Healthstone"
+            sid = icons.lookup_item_id(None, lookup_nm)
+            s_ic = icons.ability_icon_html(lookup_nm, 12, title=None if sid else lookup_nm, eager=True)
+            s_lbl = bs.render_wowhead_item_link(
+                bs.esc(item_txt),
+                sid,
+                cls="item-link",
+                aria_label=lookup_nm,
+                fallback_tag="",
+            )
+            return f'<span class="consume-rec-secondary">+ {s_ic}{s_lbl}</span>'
+        return f' <span class="consume-rec-detail nowrap">({bs.esc(raw)})</span>'
 
     def _fmt_rec_item_mini(name: str, detail: str) -> str:
         nm = (name or "").strip()
@@ -1017,7 +1084,7 @@ def render_player_career_page(
             return ""
         cid = icons.lookup_item_id(None, nm)
         ic = icons.ability_icon_html(nm, 14, title=None if cid else nm, eager=True)
-        dt = f' <span class="consume-rec-detail">({bs.esc(detail)})</span>' if detail else ""
+        dt = _fmt_secondary_consume(detail)
         nm_html = bs.render_wowhead_item_link(
             f"<strong>{bs.esc(nm)}</strong>",
             cid,
@@ -1163,6 +1230,25 @@ def render_player_career_page(
         "</div>"
     )
 
+    # Guild per-zone median avoidable dmg/raid for contextual coloring
+    zone_avoid_medians: dict[str, float] = {}
+    z_totals: dict[str, dict[tuple[str, str], int]] = {}
+    for zr in conn.execute(
+        """SELECT r.zone, pp.report_code, pp.player_name, SUM(COALESCE(pp.avoidable_dmg, 0)) AS tot
+           FROM player_performance pp
+           JOIN reports r ON r.code = pp.report_code
+           GROUP BY r.zone, pp.report_code, pp.player_name"""
+    ).fetchall():
+        zn = str(zr["zone"] or "Raid")
+        z_totals.setdefault(zn, {})[(str(zr["report_code"]), str(zr["player_name"]))] = int(zr["tot"] or 0)
+    for zn, m in z_totals.items():
+        svals = sorted(m.values())
+        if svals:
+            mid = len(svals) // 2
+            zone_avoid_medians[zn] = (
+                float(svals[mid]) if len(svals) % 2 == 1 else (svals[mid - 1] + svals[mid]) / 2.0
+            )
+
     # Average avoidable damage per raid, broken down by raid zone/type
     avoid_by_zone_raid: dict[str, dict[str, int]] = {}
     for p in perf_rows:
@@ -1170,6 +1256,11 @@ def render_player_career_page(
         rc = p["report_code"] or ""
         avoid_by_zone_raid.setdefault(zname, {})
         avoid_by_zone_raid[zname][rc] = avoid_by_zone_raid[zname].get(rc, 0) + int(p["avoidable_dmg"] or 0)
+    av_lbl_html = (
+        '<a class="summary-label summary-jump boss-jump" href="#deaths-avoidable" data-jump-target="deaths-avoidable">Avg Avoidable / Raid →</a>'
+        if (offender_rows or death_rows)
+        else '<span class="summary-label">Avg Avoidable / Raid</span>'
+    )
     if avoid_by_zone_raid:
         zone_entries = sorted(
             avoid_by_zone_raid.items(),
@@ -1177,25 +1268,37 @@ def render_player_career_page(
         )
         z_chips = []
         avg_all_raid = (sum(sum(rm.values()) for rm in avoid_by_zone_raid.values()) / max(1, sum(len(rm) for rm in avoid_by_zone_raid.values())))
+        any_bad = False
         for zname, rmap in zone_entries:
             z_avg = sum(rmap.values()) / max(1, len(rmap))
+            z_med = zone_avoid_medians.get(zname, 0.0)
+            z_cls = ""
+            if z_med > 0:
+                if z_avg >= z_med * 2.5:
+                    z_cls = "cell-bad"
+                    any_bad = True
+                elif z_avg >= z_med * 1.5:
+                    z_cls = "cell-warn"
+                elif z_avg <= z_med * 0.75:
+                    z_cls = "text-kill"
             z_ic = icons.zone_icon_html(zname, 14, eager=True)
             z_short = zname.replace(" Summit", "").replace("The ", "")
+            med_tip = f" · guild med {bs.fmt_num(z_med)}" if z_med > 0 else ""
             z_chips.append(
-                f'<span class="summary-chip" title="{bs.esc(zname)} ({len(rmap)} raid(s))">'
-                f'{z_ic}<span class="summary-chip-tag">{bs.esc(z_short)}</span>{bs.fmt_num(z_avg)}</span>'
+                f'<span class="summary-chip" title="{bs.esc(zname)} ({len(rmap)} raid(s)){bs.esc(med_tip)}">'
+                f'{z_ic}<span class="summary-chip-tag">{bs.esc(z_short)}</span><span class="{z_cls}">{bs.fmt_num(z_avg)}</span></span>'
             )
-        av_tone = "good" if avg_all_raid == 0 else ("warn" if avg_all_raid >= 15000 else "neutral")
+        av_tone = "good" if avg_all_raid == 0 else ("bad" if any_bad else "neutral")
         kv_items.append(
             f'<div class="summary-kv-item tone-{av_tone}">'
-            '<span class="summary-label">Avg Avoidable / Raid</span>'
+            f'{av_lbl_html}'
             f'<span class="summary-kv-val summary-inline-list">{"".join(z_chips)}</span>'
             "</div>"
         )
     else:
         kv_items.append(
-            '<div class="summary-kv-item tone-neutral">'
-            '<span class="summary-label">Avg Avoidable / Raid</span>'
+            f'<div class="summary-kv-item tone-neutral">'
+            f'{av_lbl_html}'
             '<span class="summary-kv-val">-</span>'
             "</div>"
         )
@@ -1204,17 +1307,19 @@ def render_player_career_page(
         elix_avg = _avg([float(r["elixir_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
         food_avg = _avg([float(r["food_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
         oil_avg = _avg([float(r["weapon_enchant_pct"] or 0) for r in readiness_rows]) or 0.0
-        c_tone = "good" if (elix_avg >= 90 and food_avg >= 85) else ("warn" if (elix_avg < 70 or food_avg < 60) else "neutral")
+        elix_cls = "text-kill" if elix_avg >= 85 else ("cell-bad" if elix_avg < 50 else "cell-warn")
+        food_cls = "text-kill" if food_avg >= 85 else ("cell-bad" if food_avg < 50 else "cell-warn")
+        oil_cls = "text-kill" if oil_avg >= 70 else ("cell-bad" if oil_avg < 30 else "cell-warn")
         fl_ic = icons.consumable_icon_html("flask", 14, eager=True)
         fd_ic = icons.consumable_icon_html("food", 14, eager=True)
         ol_ic = icons.consumable_icon_html("oil", 14, eager=True)
         kv_items.append(
-            f'<div class="summary-kv-item tone-{c_tone}">'
-            '<span class="summary-label">Consumables</span>'
+            '<div class="summary-kv-item tone-neutral">'
+            '<a class="summary-label summary-jump boss-jump" href="#readiness-history" data-jump-target="readiness-history">Consumables →</a>'
             '<span class="summary-kv-val summary-inline-list">'
-            f'<span class="summary-chip" title="Flask / Elixir uptime">{fl_ic}{elix_avg:.0f}%</span>'
-            f'<span class="summary-chip" title="Food uptime">{fd_ic}{food_avg:.0f}%</span>'
-            f'<span class="summary-chip" title="Weapon Oil / Stone uptime">{ol_ic}{oil_avg:.0f}%</span>'
+            f'<span class="summary-chip" title="Flask / Elixir uptime"><span class="icon-inline">{fl_ic}<span class="{elix_cls}">{elix_avg:.0f}%</span></span></span>'
+            f'<span class="summary-chip" title="Food uptime"><span class="icon-inline">{fd_ic}<span class="{food_cls}">{food_avg:.0f}%</span></span></span>'
+            f'<span class="summary-chip" title="Weapon Oil / Stone uptime"><span class="icon-inline">{ol_ic}<span class="{oil_cls}">{oil_avg:.0f}%</span></span></span>'
             "</span>"
             "</div>"
         )
@@ -1250,8 +1355,12 @@ def render_player_career_page(
                 meta_bits.append(f"{bis_c} BiS")
             if pre_c:
                 meta_bits.append(f"{pre_c} Pre-BiS")
+        miss_ench_count_diff = sum(1 for d in diff_rows if not d["enchant_ok"])
         if std_ench_done is not None:
-            meta_bits.append(f"{std_ench_done}/6 Ench")
+            if std_ench_done == 6 and miss_ench_count_diff > 0:
+                meta_bits.append(f"6/6 Std · {miss_ench_count_diff} missing")
+            else:
+                meta_bits.append(f"{std_ench_done}/6 Ench")
         gear_meta_txt = " · ".join(meta_bits)
         for d in diff_rows:
             eq_id = int(d["equipped_item_id"] or 0)
@@ -1353,30 +1462,41 @@ def render_player_career_page(
     )
 
     # Card 2: Recommended Consumables (BiS & Budget)
-    latest_miss = str(readiness_rows[0]["missing_consumes"] or "") if readiness_rows else ""
+    latest_r_row = readiness_rows[0] if readiness_rows else None
+    latest_miss = str(latest_r_row["missing_consumes"] or "") if latest_r_row else ""
     cons_meta = bs.format_spec_name(p_spec) or p_sub.replace("_", " ").title()
     if consume_recs:
         c_rows_html = []
+        any_miss_dot = False
         for cr in consume_recs:
-            is_miss = _slot_missing_last_raid(cr["slot_key"], latest_miss)
+            is_miss = _slot_missing_last_raid(cr["slot_key"], latest_miss, latest_r_row)
+            if is_miss:
+                any_miss_dot = True
             miss_dot = (
-                ' <span class="consume-miss-dot" title="Missing in latest raid" aria-label="Missing in latest raid"></span>'
+                ' <span class="consume-miss-dot" title="Missing or low uptime in latest raid" aria-label="Missing or low uptime in latest raid"></span>'
                 if is_miss
                 else ""
             )
+            bis_cell = _fmt_rec_item_mini(cr["bis_name"], cr.get("bis_detail") or "")
+            chp_cell = _fmt_rec_item_mini(cr["cheap_name"], cr.get("cheap_detail") or "")
             c_rows_html.append(
                 "<tr>"
                 f'<td class="consume-mini-slot">{bs.esc(cr["slot_label"])}{miss_dot}</td>'
-                f'<td>{_fmt_rec_item_mini(cr["bis_name"], cr.get("bis_detail") or "")}</td>'
-                f'<td>{_fmt_rec_item_mini(cr["cheap_name"], cr.get("cheap_detail") or "")}</td>'
+                f'<td data-label="BiS">{bis_cell}</td>'
+                f'{"<td data-label=\"Budget\">" + chp_cell + "</td>" if chp_cell else "<td></td>"}'
                 "</tr>"
             )
+        legend_html = (
+            '<div class="consume-mini-legend muted"><span class="consume-miss-dot"></span> Missing or low uptime in latest raid</div>'
+            if any_miss_dot
+            else ""
+        )
         cons_body = (
             '<div class="consume-mini-wrap">'
             '<table class="consume-mini-table">'
             '<thead><tr><th>Slot</th><th>BiS / Progression</th><th>Cheap / Budget</th></tr></thead>'
             f'<tbody>{"".join(c_rows_html)}</tbody>'
-            "</table></div>"
+            f"</table></div>{legend_html}"
         )
     else:
         cons_body = '<p class="overview-empty muted">No consumable recommendations configured for this spec yet.</p>'
@@ -1405,7 +1525,12 @@ def render_player_career_page(
     elif not diff_rows:
         upg_body = '<p class="overview-empty muted">No logged gear snapshot available yet.</p>'
     elif not top_upgrades:
-        upg_body = '<p class="overview-empty muted">All tracked slots are BiS!</p>'
+        has_above_pre = any(d["status"] == "Above Pre-BiS" for d in diff_rows)
+        has_bis_target = any(d["bis_item_id"] is not None for d in diff_rows)
+        if has_above_pre and not has_bis_target:
+            upg_body = '<p class="overview-empty muted">Above Pre-BiS in tracked slots (no Phase BiS preset yet).</p>'
+        else:
+            upg_body = '<p class="overview-empty muted">All tracked slots are BiS!</p>'
     else:
         u_rows_html: list[str] = []
         for u in top_upgrades:
@@ -1416,6 +1541,8 @@ def render_player_career_page(
                     f'<span class="dps-gain-pill" title="Estimated via WoWSims Forever {bs.esc(p_spec)} stat weights">'
                     f'~+{u["dps_pct"]:.1f}% DPS</span>'
                 )
+            elif u.get("role_gain_lbl"):
+                dps_html = f'<span class="role-gain-pill">{bs.esc(u["role_gain_lbl"])}</span>'
             chip_bits = []
             if u["prefix_lbl"]:
                 chip_bits.append(f'<span class="muted upgrade-prefix">{bs.esc(u["prefix_lbl"])}</span>')
@@ -1455,8 +1582,8 @@ def render_player_career_page(
                 '<div class="upgrade-item-main">'
                 f'<span class="upgrade-slot">{bs.esc(u["slot"])}</span>'
                 f"{u_link}"
-                f'<span class="muted upgrade-ilvl">({u["target_ilvl"]})</span>'
-                f'<span class="pill pill-mini {tier_cls}">{bs.esc(u["tier"])}</span>'
+                f'<span class="upgrade-meta-pair nowrap"><span class="muted upgrade-ilvl">({u["target_ilvl"]})</span> '
+                f'<span class="pill pill-mini {tier_cls}">{bs.esc(u["tier"])}</span></span>'
                 "</div>"
                 f"{dps_html}"
                 "</div>"
@@ -1690,7 +1817,8 @@ def render_player_career_page(
     if readiness_rows:
         r_trs: list[str] = []
         has_miss_best = False
-        for r in readiness_rows:
+        latest_missing_ench_slots = [str(d["slot"]) for d in diff_rows if not d["enchant_ok"]]
+        for r_idx, r in enumerate(readiness_rows):
             z_ic = icons.zone_icon_html(r["zone"] or "", 15, zone_id=r["zone_id"])
             raid_cell = bs.stack_html([
                 (f'<span class="icon-inline">{z_ic}<a href="../reports/{bs.esc(r["report_slug"])}.html">{bs.esc(r["raid_date"])}</a></span>', ""),
@@ -1737,8 +1865,8 @@ def render_player_career_page(
             pots_html = bs.render_combat_consumes_cell(pots, r["combat_consumes"] or "", icons)
 
             weak_list = _loads(r["weak_items_json"], [])
+            w_lines: list[tuple[str, str]] = []
             if weak_list:
-                w_lines = []
                 for w in weak_list[:2]:
                     w_nm = str(w.get("name") or "")
                     w_iid = icons.lookup_item_id(w.get("id"), w_nm)
@@ -1757,12 +1885,14 @@ def render_player_career_page(
                         aria_label=w_nm,
                         fallback_tag="span",
                     )
-                    w_lines.append((w_link, ""))
+                    w_lines.append((f'<span class="muted">Low iLvl:</span> {w_link}', ""))
                 if len(weak_list) > 2:
                     w_lines.append((f"+{len(weak_list) - 2} more", "cell-sub"))
-                weak_html = bs.stack_html(w_lines)
-            else:
-                weak_html = '<span class="muted">Clean</span>'
+            if r_idx == 0 and latest_missing_ench_slots:
+                w_lines.append(
+                    (f'<span class="cell-warn">Missing ench: {bs.esc(", ".join(latest_missing_ench_slots))}</span>', "")
+                )
+            weak_html = bs.stack_html(w_lines) if w_lines else '<span class="muted">Clean</span>'
 
             ilvl_s = f"{r['ilvl']}/{r['ref_median_ilvl']:.0f}" if r["ref_median_ilvl"] else str(r["ilvl"] or "-")
             r_trs.append(bs.tr_row([
@@ -1805,8 +1935,13 @@ def render_player_career_page(
     if diff_rows:
             bis_cnt = sum(1 for d in diff_rows if d["status"] == "BiS")
             pre_cnt = sum(1 for d in diff_rows if d["status"] == "Pre-BiS")
+            above_pre_cnt = sum(1 for d in diff_rows if d["status"] == "Above Pre-BiS")
             upg_cnt = sum(1 for d in diff_rows if d["status"] == "Upgrade Available")
             no_preset = all(d["status"] == "No Preset" for d in diff_rows)
+            all_upg_by_slot = {
+                u["slot"]: u
+                for u in _compute_top_upgrades(conn, diff_rows, primary_role, p_sub, p_spec, limit=99)
+            }
 
             d_trs: list[str] = []
             missing_ench_lines: list[str] = []
@@ -1815,11 +1950,12 @@ def render_player_career_page(
                 st_cls = {
                     "BiS": "pill-kill",
                     "Pre-BiS": "pill-ok",
+                    "Above Pre-BiS": "pill-ok",
                     "Upgrade Available": "pill-med",
                     "2H Equipped": "pill-neutral",
                     "2H / Optional": "pill-neutral",
                 }.get(st, "pill-neutral")
-                st_sort = {"Upgrade Available": 0, "Pre-BiS": 1, "BiS": 2}.get(st, 3)
+                st_sort = {"Upgrade Available": 0, "Pre-BiS": 1, "Above Pre-BiS": 2, "BiS": 2}.get(st, 3)
 
                 eq_id_d = int(d["equipped_item_id"] or 0)
                 if d["equipped_item_name"]:
@@ -1860,10 +1996,31 @@ def render_player_career_page(
                     )
                     tgt_lines = [(f'<span class="icon-inline">{tgt_link}<span class="muted">({d["target_ilvl"]})</span></span>', "")]
                     if d["target_source"]:
-                        tgt_lines.append((bs.esc(d["target_source"]), "cell-sub"))
+                        src_norm = str(d["target_source"]).strip()
+                        if src_norm.startswith("Drop: Drop: "):
+                            src_norm = src_norm[6:]
+                        tgt_lines.append((bs.esc(src_norm), "cell-sub"))
                     tgt_html = bs.stack_html(tgt_lines)
                 else:
                     tgt_html = '<span class="muted">-</span>'
+
+                u_info = all_upg_by_slot.get(str(d["slot"] or ""))
+                if u_info:
+                    g_bits: list[str] = []
+                    if primary_role == "dps" and u_info.get("dps_pct") is not None:
+                        g_bits.append(f'<span class="dps-gain-pill">~+{u_info["dps_pct"]:.1f}% DPS</span>')
+                        g_sort = float(u_info["dps_pct"])
+                    elif u_info.get("role_gain_lbl"):
+                        g_bits.append(f'<span class="role-gain-pill">{bs.esc(u_info["role_gain_lbl"])}</span>')
+                        g_sort = float(u_info.get("ilvl_delta") or 0)
+                    else:
+                        g_sort = float(u_info.get("ilvl_delta") or 0)
+                    for clbl, ccls, _imp in (u_info.get("chips") or [])[:2]:
+                        g_bits.append(f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>')
+                    gain_html = f'<div class="upgrade-stats">{"".join(g_bits)}</div>'
+                else:
+                    gain_html = '<span class="muted">-</span>'
+                    g_sort = -99.0
 
                 eq_e = d["equipped_enchant"] or ""
                 rec_e = d["recommended_enchant"] or ""
@@ -1876,7 +2033,12 @@ def render_player_career_page(
                         missing_ench_lines.append(f"- [ ] {d['slot']}: Enchant missing")
                     ench_html = bs.stack_html(ench_lines)
                 elif eq_e:
-                    ench_html = f'<span class="text-kill">{bs.esc(eq_e)}</span>'
+                    if st in ("2H Equipped", "2H / Optional"):
+                        ench_html = bs.stack_html([(f'<span class="text-kill">{bs.esc(eq_e)}</span>', ""), ('<span class="muted">Optional with 2H</span>', "cell-sub")])
+                    else:
+                        ench_html = f'<span class="text-kill">{bs.esc(eq_e)}</span>'
+                elif st in ("2H Equipped", "2H / Optional"):
+                    ench_html = f'<span class="muted">Optional (2H)</span>'
                 else:
                     ench_html = '<span class="muted">-</span>'
 
@@ -1885,45 +2047,68 @@ def render_player_career_page(
                     bs.td(eq_html, "left"),
                     bs.td(bs.render_badge(st, st_cls), "left", sort_val=st_sort),
                     bs.td(tgt_html, "left"),
+                    bs.td(gain_html, "left", sort_val=g_sort),
                     bs.td(ench_html, "left", sort_val=0 if not d["enchant_ok"] else 1),
                 ]))
 
             diff_tbl = bs.render_data_table(
-                [("Slot", "left"), ("Equipped (iLvl)", "left"), ("Status", "left"), ("Upgrade & Drop Source", "left"), ("Enchant", "left")],
+                [("Slot", "left"), ("Equipped (iLvl)", "left"), ("Status", "left"), ("Upgrade & Drop Source", "left"), ("Est. Gain", "left"), ("Enchant", "left")],
                 d_trs,
             )
 
-            # Copyable shopping list (enchants + latest raid missing consumes)
+            # Copyable shopping list (enchants + missing or <85% uptime consumes from latest raid)
             shop_lines: list[str] = [f"Shopping List — {player_name} ({diff_rows[0]['spec']})"]
             if missing_ench_lines:
                 shop_lines.append("Enchants:")
                 shop_lines.extend(missing_ench_lines)
-            if readiness_rows and readiness_rows[0]["missing_consumes"]:
-                shop_lines.append("Consumables (from latest raid):")
-                rec_by_slot = {cr["slot_key"]: cr for cr in consume_recs}
-                for mc in str(readiness_rows[0]["missing_consumes"]).split("; "):
-                    mc_clean = mc.strip()
-                    if not mc_clean:
-                        continue
-                    ml = mc_clean.lower()
-                    slot_match = None
-                    if "flask" in ml or "elixir" in ml:
-                        slot_match = rec_by_slot.get("elixir_primary")
-                    elif "food" in ml:
-                        slot_match = rec_by_slot.get("food")
-                    elif "weapon" in ml or "oil" in ml or "stone" in ml:
-                        slot_match = rec_by_slot.get("weapon_imbue")
-                    elif "combat" in ml or "pot" in ml or "rune" in ml or "hs" in ml:
-                        slot_match = rec_by_slot.get("combat_potion")
-                    if slot_match:
-                        bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
-                        if slot_match.get("cheap_name"):
-                            chp_s = f"{slot_match['cheap_name']} ({slot_match['cheap_detail']})" if slot_match.get("cheap_detail") else slot_match["cheap_name"]
-                            shop_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s} [budget: {chp_s}]")
+            rec_by_slot = {cr["slot_key"]: cr for cr in consume_recs}
+            shop_con_lines: list[str] = []
+            seen_slots: set[str] = set()
+            if readiness_rows:
+                lr = readiness_rows[0]
+                if lr["missing_consumes"]:
+                    for mc in str(lr["missing_consumes"]).split("; "):
+                        mc_clean = mc.strip()
+                        if not mc_clean:
+                            continue
+                        ml = mc_clean.lower()
+                        skey = ""
+                        if "flask" in ml or "elixir" in ml:
+                            skey = "elixir_primary"
+                        elif "food" in ml:
+                            skey = "food"
+                        elif "weapon" in ml or "oil" in ml or "stone" in ml:
+                            skey = "weapon_imbue"
+                        elif "combat" in ml or "pot" in ml or "rune" in ml or "hs" in ml:
+                            skey = "combat_potion"
+                        slot_match = rec_by_slot.get(skey) if skey else None
+                        if slot_match and skey not in seen_slots:
+                            seen_slots.add(skey)
+                            bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                            if slot_match.get("cheap_name"):
+                                chp_s = f"{slot_match['cheap_name']} ({slot_match['cheap_detail']})" if slot_match.get("cheap_detail") else slot_match["cheap_name"]
+                                shop_con_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s} [budget: {chp_s}]")
+                            else:
+                                shop_con_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s}")
+                        elif not skey:
+                            shop_con_lines.append(f"- [ ] {mc_clean}")
+                for skey, col, lbl in (
+                    ("elixir_primary", "elixir_uptime_pct", "Flask/Elixir"),
+                    ("food", "food_uptime_pct", "Food"),
+                    ("weapon_imbue", "weapon_enchant_pct", "Weapon Oil/Stone"),
+                ):
+                    pct_v = float(lr[col] or 0.0)
+                    if pct_v < 85.0 and skey not in seen_slots:
+                        seen_slots.add(skey)
+                        slot_match = rec_by_slot.get(skey)
+                        if slot_match:
+                            bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                            shop_con_lines.append(f"- [ ] {slot_match['slot_label']} ({pct_v:.0f}% last raid): {bis_s}")
                         else:
-                            shop_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s}")
-                    else:
-                        shop_lines.append(f"- [ ] {mc_clean}")
+                            shop_con_lines.append(f"- [ ] {lbl} ({pct_v:.0f}% last raid)")
+            if shop_con_lines:
+                shop_lines.append("Consumables (missing or <85% in latest raid):")
+                shop_lines.extend(shop_con_lines)
             checklist_html = ""
             if len(shop_lines) > 1:
                 checklist_txt = "\n".join(shop_lines)
@@ -1943,6 +2128,7 @@ def render_player_career_page(
                 diff_badges = (
                     bs.render_badge(f"{bis_cnt} BiS", "pill-kill")
                     + bs.render_badge(f"{pre_cnt} Pre-BiS", "pill-ok")
+                    + (bs.render_badge(f"{above_pre_cnt} Above Pre-BiS", "pill-ok") if above_pre_cnt else "")
                     + bs.render_badge(f"{upg_cnt} Upgrades", "pill-med" if upg_cnt else "pill-neutral")
                 )
             sections.append(
