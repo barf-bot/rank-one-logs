@@ -156,6 +156,36 @@ code {
 .wow-icon-item.item-q4 { border-color: #a335ee; }
 .wow-icon-item.item-q5 { border-color: #ff8000; }
 
+.item-link {
+  color: inherit;
+  text-decoration: none;
+}
+.item-link:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.item-link:hover .upgrade-name {
+  color: var(--gold-bright);
+}
+.item-link:hover .wow-icon-item,
+.gear-slot-tile:hover .wow-icon-item,
+.consume-icon-link:hover .wow-icon,
+.item-link-icon:hover .wow-icon {
+  filter: brightness(1.15);
+}
+.consume-icon-link,
+.item-link-icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  flex-shrink: 0;
+}
+.meta-chip.item-link:hover {
+  text-decoration: none;
+  border-color: rgba(212, 168, 83, 0.55);
+}
+
 .consume-cell {
   display: inline-flex;
   flex-direction: column;

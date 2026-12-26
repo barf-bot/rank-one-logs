@@ -1015,11 +1015,26 @@ def render_player_career_page(
         nm = (name or "").strip()
         if not nm:
             return ""
-        ic = icons.ability_icon_html(nm, 14, title=nm, eager=True)
+        cid = icons.lookup_item_id(None, nm)
+        ic = icons.ability_icon_html(nm, 14, title=None if cid else nm, eager=True)
         dt = f' <span class="consume-rec-detail">({bs.esc(detail)})</span>' if detail else ""
+        nm_html = bs.render_wowhead_item_link(
+            f"<strong>{bs.esc(nm)}</strong>",
+            cid,
+            cls="item-link",
+            aria_label=nm,
+            fallback_tag="",
+        )
         if ic:
-            return f'<span class="icon-inline">{ic}<span><strong>{bs.esc(nm)}</strong>{dt}</span></span>'
-        return f'<span><strong>{bs.esc(nm)}</strong>{dt}</span>'
+            ic_html = bs.render_wowhead_item_link(
+                ic,
+                cid,
+                cls="item-link-icon",
+                aria_label=nm,
+                fallback_tag="",
+            )
+            return f'<span class="icon-inline">{ic_html}<span>{nm_html}{dt}</span></span>'
+        return f"<span>{nm_html}{dt}</span>"
 
     # Load gear diff upfront so Gear card, Top Upgrades card, and #gear-bis-diff share the query
     diff_rows: list[sqlite3.Row] = []
@@ -1248,21 +1263,28 @@ def render_player_career_page(
             rec_e = str(d["recommended_enchant"] or "")
             st = str(d["status"] or "")
             tip = f"{sl}: {eq_nm or 'Empty'} (iLvl {d['equipped_ilvl'] or '?'}) · {eq_e or 'No enchant'}" + (f" [{st}]" if st and st != "No Preset" else "")
+            iid = icons.lookup_item_id(eq_id, eq_nm)
             ic = icons.item_icon_html(
-                item_id=eq_id or None,
+                item_id=iid,
                 name=eq_nm,
                 slot=sl,
                 size=24,
                 quality=item_quality.get(eq_id),
                 eager=True,
-                title=tip,
+                title=None if iid else tip,
             )
             miss_dot = '<span class="gear-miss-ench-dot" aria-label="Missing enchant"></span>' if not d["enchant_ok"] else ""
             if not d["enchant_ok"]:
                 miss_ench_items.append(f"<strong>{bs.esc(sl)}</strong>: {bs.esc(rec_e or 'missing')}")
             gear_tiles.append(
-                f'<a class="gear-slot-tile boss-jump" href="#gear-bis-diff" data-jump-target="gear-bis-diff" title="{bs.esc(tip)}">'
-                f"{ic}{miss_dot}</a>"
+                bs.render_wowhead_item_link(
+                    f"{ic}{miss_dot}",
+                    iid,
+                    cls="gear-slot-tile",
+                    aria_label=tip,
+                    fallback_tag="span",
+                    fallback_title=tip,
+                )
             )
         gear_link = '<a class="overview-card-link boss-jump" href="#gear-bis-diff" data-jump-target="gear-bis-diff">Diff →</a>'
     elif latest_gear_rows:
@@ -1274,19 +1296,29 @@ def render_player_career_page(
             eq_e = str(gr["enchant_name"] or "")
             miss = bool(gr["enchant_missing"])
             tip = f"{sl}: {eq_nm} (iLvl {gr['ilvl'] or '?'}) · {eq_e or 'No enchant'}"
+            iid = icons.lookup_item_id(eq_id, eq_nm)
             ic = icons.item_icon_html(
-                item_id=eq_id or None,
+                item_id=iid,
                 name=eq_nm,
                 slot=sl,
                 size=24,
                 quality=gr["quality"],
                 eager=True,
-                title=tip,
+                title=None if iid else tip,
             )
             miss_dot = '<span class="gear-miss-ench-dot" aria-label="Missing enchant"></span>' if miss else ""
             if miss:
                 miss_ench_items.append(f"<strong>{bs.esc(sl)}</strong>: missing")
-            gear_tiles.append(f'<span class="gear-slot-tile" title="{bs.esc(tip)}">{ic}{miss_dot}</span>')
+            gear_tiles.append(
+                bs.render_wowhead_item_link(
+                    f"{ic}{miss_dot}",
+                    iid,
+                    cls="gear-slot-tile",
+                    aria_label=tip,
+                    fallback_tag="span",
+                    fallback_title=tip,
+                )
+            )
         gear_link = ""
     else:
         gear_meta_txt = ""
@@ -1399,22 +1431,30 @@ def render_player_career_page(
                 if u["equipped_name"]
                 else "Empty slot"
             )
+            tid = icons.lookup_item_id(u.get("target_item_id"), u["target_name"])
             u_ic = icons.item_icon_html(
-                item_id=u.get("target_item_id"),
+                item_id=tid,
                 name=u["target_name"],
                 slot=u["slot"],
                 size=18,
                 quality=u.get("target_quality"),
                 eager=True,
-                title=eq_title,
+                title=None if tid else eq_title,
+            )
+            u_link = bs.render_wowhead_item_link(
+                f'{u_ic}<strong class="upgrade-name">{bs.esc(u["target_name"])}</strong>',
+                tid,
+                cls="item-link icon-inline",
+                aria_label=f'{u["target_name"]} ({eq_title})',
+                fallback_tag="span",
+                fallback_title=eq_title,
             )
             u_rows_html.append(
                 '<div class="upgrade-row">'
                 '<div class="upgrade-row-top">'
                 '<div class="upgrade-item-main">'
                 f'<span class="upgrade-slot">{bs.esc(u["slot"])}</span>'
-                f"{u_ic}"
-                f'<strong class="upgrade-name" title="{bs.esc(eq_title)}">{bs.esc(u["target_name"])}</strong>'
+                f"{u_link}"
                 f'<span class="muted upgrade-ilvl">({u["target_ilvl"]})</span>'
                 f'<span class="pill pill-mini {tier_cls}">{bs.esc(u["tier"])}</span>'
                 "</div>"
@@ -1700,15 +1740,24 @@ def render_player_career_page(
             if weak_list:
                 w_lines = []
                 for w in weak_list[:2]:
+                    w_nm = str(w.get("name") or "")
+                    w_iid = icons.lookup_item_id(w.get("id"), w_nm)
                     w_ic = icons.item_icon_html(
-                        item_id=w.get("id"),
-                        name=str(w.get("name") or ""),
+                        item_id=w_iid,
+                        name=w_nm,
                         slot=str(w.get("slot") or ""),
                         size=15,
                         quality=w.get("quality"),
                     )
                     w_lbl = bs.esc(f"{w.get('slot')}: {w.get('name')}")
-                    w_lines.append((f'<span class="icon-inline">{w_ic}<span>{w_lbl}</span></span>', ""))
+                    w_link = bs.render_wowhead_item_link(
+                        f"{w_ic}<span>{w_lbl}</span>",
+                        w_iid,
+                        cls="item-link icon-inline",
+                        aria_label=w_nm,
+                        fallback_tag="span",
+                    )
+                    w_lines.append((w_link, ""))
                 if len(weak_list) > 2:
                     w_lines.append((f"+{len(weak_list) - 2} more", "cell-sub"))
                 weak_html = bs.stack_html(w_lines)
@@ -1774,26 +1823,42 @@ def render_player_career_page(
 
                 eq_id_d = int(d["equipped_item_id"] or 0)
                 if d["equipped_item_name"]:
+                    eq_nm_d = str(d["equipped_item_name"] or "")
+                    eq_iid = icons.lookup_item_id(eq_id_d, eq_nm_d)
                     eq_ic = icons.item_icon_html(
-                        item_id=eq_id_d or None,
-                        name=str(d["equipped_item_name"] or ""),
+                        item_id=eq_iid,
+                        name=eq_nm_d,
                         slot=str(d["slot"] or ""),
                         size=16,
                         quality=item_quality.get(eq_id_d),
                     )
-                    eq_html = f'<span class="icon-inline">{eq_ic}<span>{bs.esc(d["equipped_item_name"])} ({d["equipped_ilvl"]})</span></span>'
+                    eq_link = bs.render_wowhead_item_link(
+                        f"{eq_ic}<span>{bs.esc(eq_nm_d)}</span>",
+                        eq_iid,
+                        cls="item-link icon-inline",
+                        aria_label=eq_nm_d,
+                    )
+                    eq_html = f'<span class="icon-inline">{eq_link}<span class="muted">({d["equipped_ilvl"]})</span></span>'
                 else:
                     eq_html = "-"
                 if d["target_item_name"]:
                     tgt_id_d = int(d["target_item_id"] or 0)
+                    tgt_nm_d = str(d["target_item_name"] or "")
+                    tgt_iid = icons.lookup_item_id(tgt_id_d, tgt_nm_d)
                     tgt_ic = icons.item_icon_html(
-                        item_id=tgt_id_d or None,
-                        name=str(d["target_item_name"] or ""),
+                        item_id=tgt_iid,
+                        name=tgt_nm_d,
                         slot=str(d["slot"] or ""),
                         size=16,
                         quality=item_quality.get(tgt_id_d),
                     )
-                    tgt_lines = [(f'<span class="icon-inline">{tgt_ic}<span><strong>{bs.esc(d["target_item_name"])}</strong> ({d["target_ilvl"]})</span></span>', "")]
+                    tgt_link = bs.render_wowhead_item_link(
+                        f"{tgt_ic}<strong>{bs.esc(tgt_nm_d)}</strong>",
+                        tgt_iid,
+                        cls="item-link icon-inline",
+                        aria_label=tgt_nm_d,
+                    )
+                    tgt_lines = [(f'<span class="icon-inline">{tgt_link}<span class="muted">({d["target_ilvl"]})</span></span>', "")]
                     if d["target_source"]:
                         tgt_lines.append((bs.esc(d["target_source"]), "cell-sub"))
                     tgt_html = bs.stack_html(tgt_lines)

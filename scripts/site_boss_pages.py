@@ -97,10 +97,18 @@ def _render_boss_sim_profile_html(profile: dict[str, Any], icons: bs.IconCatalog
     if zc or mc:
         def _con_chip(c: dict[str, Any], tip: str) -> str:
             nm = c["name"]
-            ic = icons.ability_icon_html(nm, 15, title=nm) if icons else ""
-            if ic:
-                return f'<span class="meta-chip icon-inline" title="{bs.esc(tip)}">{ic}<span>{bs.esc(nm)}</span></span>'
-            return f'<span class="meta-chip" title="{bs.esc(tip)}">{bs.esc(nm)}</span>'
+            cid = icons.lookup_item_id(c.get("item_id"), nm) if icons else None
+            ic = icons.ability_icon_html(nm, 15, title=None if cid else nm) if icons else ""
+            inner = f"{ic}<span>{bs.esc(nm)}</span>" if ic else bs.esc(nm)
+            cls = "meta-chip item-link icon-inline" if ic else "meta-chip item-link"
+            return bs.render_wowhead_item_link(
+                inner,
+                cid,
+                cls=cls,
+                aria_label=f"{nm} ({tip})",
+                fallback_tag="span",
+                fallback_title=tip,
+            )
         con_chips = [
             _con_chip(c, "Zone-scoped consumable") for c in zc
         ] + [
@@ -1018,15 +1026,21 @@ def render_boss_progression_page(
                 )
                 if len(all_needers) > 10:
                     chips += f' <span class="muted">+{len(all_needers) - 10}</span>'
+                d_nm = str(dr["name"] or "")
                 d_ic = icons.item_icon_html(
                     item_id=iid,
-                    name=str(dr["name"] or ""),
+                    name=d_nm,
                     slot=str(dr["slot_name"] or ""),
                     size=16,
                     quality=dr["quality"],
-                    title=str(dr["name"] or ""),
                 )
-                d_cell = f'<span class="icon-inline">{d_ic}<strong>{bs.esc(dr["name"])}</strong></span>' if d_ic else f"<strong>{bs.esc(dr['name'])}</strong>"
+                d_cell = bs.render_wowhead_item_link(
+                    f"{d_ic}<strong>{bs.esc(d_nm)}</strong>",
+                    iid,
+                    cls="item-link icon-inline",
+                    aria_label=d_nm,
+                    fallback_tag="span",
+                )
                 needs_trs.append(bs.tr_row([
                     bs.td(d_cell, "left", sort_val=dr["name"].lower()),
                     bs.td(bs.esc(dr["slot_name"] or "-"), "left"),

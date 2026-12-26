@@ -33,6 +33,17 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 WCL_ICON_BASE = "https://assets.rpglogs.com/img/warcraft"
+WOWHEAD_FOREVER_ITEM_URL = "https://www.wowhead.com/forever/item={item_id}"
+CONSUME_NAME_ALIASES: dict[str, str] = {
+    "elixir of firepower": "elixir of fire power",
+    "fire power": "elixir of fire power",
+    "frost power": "elixir of frost power",
+    "shadow power": "elixir of shadow power",
+    "supreme power": "flask of supreme power",
+    "distilled wisdom": "flask of distilled wisdom",
+    "greater agility": "elixir of greater agility",
+    "greater strength": "elixir of greater strength",
+}
 BERLIN_TZ = ZoneInfo("Europe/Berlin")
 
 CLASS_NAMES = (
@@ -95,6 +106,41 @@ SPEC_CODE_RE = re.compile(r"^[A-Z][a-z]+-[A-Z][A-Za-z]+$")
 
 def esc(text: Any) -> str:
     return html.escape("" if text is None else str(text), quote=True)
+
+
+def wowhead_item_url(item_id: int | None) -> str | None:
+    if item_id is None:
+        return None
+    try:
+        iid = int(item_id)
+    except (TypeError, ValueError):
+        return None
+    if iid <= 0:
+        return None
+    return WOWHEAD_FOREVER_ITEM_URL.format(item_id=iid)
+
+
+def render_wowhead_item_link(
+    inner_html: str,
+    item_id: int | None,
+    *,
+    cls: str = "item-link",
+    aria_label: str = "",
+    fallback_tag: str = "span",
+    fallback_title: str = "",
+) -> str:
+    c_attr = f' class="{esc(cls)}"' if cls else ""
+    url = wowhead_item_url(item_id)
+    if url:
+        a_attr = f' aria-label="{esc(aria_label)}"' if aria_label else ""
+        return (
+            f'<a{c_attr} href="{esc(url)}" target="_blank" '
+            f'rel="noopener noreferrer"{a_attr}>{inner_html}</a>'
+        )
+    if fallback_tag:
+        t_attr = f' title="{esc(fallback_title)}"' if fallback_title else ""
+        return f"<{fallback_tag}{c_attr}{t_attr}>{inner_html}</{fallback_tag}>"
+    return inner_html
 
 
 def slugify(text: str) -> str:
@@ -489,6 +535,7 @@ class IconCatalog:
     ability_icons: dict[str, str] = field(default_factory=dict)
     item_icons_by_id: dict[int, str] = field(default_factory=dict)
     item_icons_by_name: dict[str, str] = field(default_factory=dict)
+    item_ids_by_name: dict[str, int] = field(default_factory=dict)
 
     @classmethod
     def from_db(cls, conn: sqlite3.Connection) -> IconCatalog:
@@ -505,7 +552,55 @@ class IconCatalog:
                 cat.item_icons_by_id[int(key)] = str(val)
             elif kind == "item_name":
                 cat.item_icons_by_name[key] = str(val)
+        tables = {
+            r[0]
+            for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        if "sim_items" in tables:
+            for r in conn.execute(
+                "SELECT item_id, name FROM sim_items "
+                "WHERE item_id IS NOT NULL AND name IS NOT NULL "
+                "ORDER BY COALESCE(ilvl, 0) DESC, item_id DESC"
+            ).fetchall():
+                nm = str(r[1]).strip().lower()
+                if nm and int(r[0]) > 0:
+                    cat.item_ids_by_name.setdefault(nm, int(r[0]))
+        if "sim_consumables" in tables:
+            for r in conn.execute(
+                "SELECT item_id, name FROM sim_consumables "
+                "WHERE item_id IS NOT NULL AND name IS NOT NULL"
+            ).fetchall():
+                nm = str(r[1]).strip().lower()
+                if nm and int(r[0]) > 0:
+                    cat.item_ids_by_name.setdefault(nm, int(r[0]))
+        if "player_gear" in tables:
+            for r in conn.execute(
+                "SELECT item_id, item_name FROM player_gear "
+                "WHERE item_id IS NOT NULL AND item_name IS NOT NULL "
+                "ORDER BY raid_date ASC"
+            ).fetchall():
+                nm = str(r[1]).strip().lower()
+                if nm and int(r[0]) > 0:
+                    cat.item_ids_by_name[nm] = int(r[0])
         return cat
+
+    def lookup_item_id(self, item_id: int | None = None, name: str = "") -> int | None:
+        if item_id is not None:
+            try:
+                iid = int(item_id)
+                if iid > 0:
+                    return iid
+            except (TypeError, ValueError):
+                pass
+        low = (name or "").strip().lower()
+        if not low:
+            return None
+        if low in self.item_ids_by_name:
+            return self.item_ids_by_name[low]
+        alias = CONSUME_NAME_ALIASES.get(low)
+        if alias and alias in self.item_ids_by_name:
+            return self.item_ids_by_name[alias]
+        return None
 
     def _img(
         self,
@@ -649,9 +744,21 @@ def render_consume_icon_strip(
         if not nm:
             continue
         extra = "wow-icon-flask" if nm.lower() in fl_low else ""
-        ic = icons.ability_icon_html(nm, size, title=nm, extra_cls=extra)
+        cid = icons.lookup_item_id(None, nm)
+        ic = icons.ability_icon_html(nm, size, title=None if cid else nm, extra_cls=extra)
         if ic:
-            parts.append(ic)
+            if cid:
+                parts.append(
+                    render_wowhead_item_link(
+                        ic,
+                        cid,
+                        cls="consume-icon-link",
+                        aria_label=nm,
+                        fallback_tag="",
+                    )
+                )
+            else:
+                parts.append(ic)
     if not parts:
         return ""
     return f'<div class="consume-icons">{"".join(parts)}</div>'
@@ -2058,15 +2165,24 @@ def _render_readiness_section(
             for w in weak_list[:4]:
                 if not isinstance(w, dict):
                     continue
+                w_nm = str(w.get("name") or "")
+                w_iid = icons.lookup_item_id(w.get("id"), w_nm)
                 w_ic = icons.item_icon_html(
-                    item_id=w.get("id"),
-                    name=str(w.get("name") or ""),
+                    item_id=w_iid,
+                    name=w_nm,
                     slot=str(w.get("slot") or ""),
                     size=14,
                     quality=w.get("quality"),
                 )
                 w_txt = esc(f"{w.get('slot', '?')}: {w.get('name', '?')} ({w.get('ilvl', '?')})")
-                w_items_html.append(f'<div class="icon-inline">{w_ic}<span>{w_txt}</span></div>')
+                w_link = render_wowhead_item_link(
+                    f"{w_ic}<span>{w_txt}</span>",
+                    w_iid,
+                    cls="item-link icon-inline",
+                    aria_label=w_nm,
+                    fallback_tag="span",
+                )
+                w_items_html.append(f"<div>{w_link}</div>")
             weak_body_html = "".join(w_items_html) if w_items_html else f"<div><strong>Weak:</strong> {esc(w_desc)}</div>"
             pb_bit = f"Pre-BiS: {pb_pct:.0f}%" if pb_pct is not None else ""
             ilvl_tip = " · ".join(b for b in (w_desc, pb_bit) if b)
@@ -2218,15 +2334,24 @@ def _render_gear_exceptions_section(
             if weak_list:
                 w_lines = []
                 for w in weak_list[:3]:
+                    w_nm = str(w.get("name") or "")
+                    w_iid = icons.lookup_item_id(w.get("id"), w_nm)
                     w_ic = icons.item_icon_html(
-                        item_id=w.get("id"),
-                        name=str(w.get("name") or ""),
+                        item_id=w_iid,
+                        name=w_nm,
                         slot=str(w.get("slot") or ""),
                         size=14,
                         quality=w.get("quality"),
                     )
                     w_lbl = esc(f"{w.get('slot')}: {w.get('name')} ({w.get('reason')})")
-                    w_lines.append((f'<span class="icon-inline">{w_ic}<span>{w_lbl}</span></span>', ""))
+                    w_link = render_wowhead_item_link(
+                        f"{w_ic}<span>{w_lbl}</span>",
+                        w_iid,
+                        cls="item-link icon-inline",
+                        aria_label=w_nm,
+                        fallback_tag="span",
+                    )
+                    w_lines.append((w_link, ""))
                 if len(weak_list) > 3:
                     w_lines.append((f"+{len(weak_list) - 3} more", "cell-sub"))
                 weak_html = stack_html(w_lines)
@@ -2554,6 +2679,8 @@ def render_page_shell(
     </span>
   </div>
 </footer>
+<script>const whTooltips = {{colorLinks: false, iconizeLinks: false, renameLinks: false}};</script>
+<script src="https://wow.zamimg.com/widgets/power.js" defer></script>
 <script src="{esc(js_href)}" defer></script>
 </body>
 </html>

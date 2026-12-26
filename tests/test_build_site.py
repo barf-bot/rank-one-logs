@@ -519,6 +519,25 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Potion of Demon Slaying", b_umb)
             self.assertIn("inv_potion_27.jpg", b_umb)
             self.assertIn("Tank Ref:", b_umb)
+
+            # Wowhead Forever links + power.js tooltips across pages (no competing title= on <a>)
+            wh_cfg = "const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};"
+            wh_src = "https://wow.zamimg.com/widgets/power.js"
+            wh_item_prefix = "https://www.wowhead.com/forever/item="
+            for page_html in (idx, bd, p_barf, b_anara, b_umb):
+                self.assertIn(wh_cfg, page_html)
+                self.assertIn(wh_src, page_html)
+            for page_html in (bd, p_barf, b_anara, b_umb):
+                self.assertIn(wh_item_prefix, page_html)
+                self.assertIn('target="_blank" rel="noopener noreferrer"', page_html)
+            self.assertIn('href="https://www.wowhead.com/forever/item=13512"', p_barf)
+            import re as _re
+            for label, page_html in (("report", bd), ("barf", p_barf), ("anara", b_anara), ("umbrinoth", b_umb)):
+                wh_tags = _re.findall(r'<a\b[^>]*href="https://www\.wowhead\.com/forever/item=[^"]*"[^>]*>', page_html)
+                self.assertTrue(wh_tags, f"{label} should contain Wowhead Forever item links")
+                for tag in wh_tags:
+                    self.assertNotIn(" title=", tag, f"{label} Wowhead link has competing title attr: {tag}")
+                    self.assertNotIn("item=0\"", tag, f"{label} has invalid item=0 link: {tag}")
             b_ony_path = out_dir / "bosses" / "251084-onyxia.html"
             if b_ony_path.exists():
                 b_ony = b_ony_path.read_text(encoding="utf-8")
