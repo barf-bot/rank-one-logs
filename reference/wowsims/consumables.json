@@ -1992,6 +1992,20 @@
     "category": "potion",
     "item_id": 9224,
     "lvl": 40,
+    "mob_type_stats": [
+      {
+        "mob_type_names": [
+          "Demon"
+        ],
+        "mob_types": [
+          2
+        ],
+        "stats": {
+          "ap": 180,
+          "rap": 180
+        }
+      }
+    ],
     "name": "Potion of Demon Slaying",
     "potion_classes": [
       3
@@ -4665,6 +4679,19 @@
     "category": "potion",
     "item_id": 250954,
     "lvl": 40,
+    "mob_type_stats": [
+      {
+        "mob_type_names": [
+          "Elemental"
+        ],
+        "mob_types": [
+          4
+        ],
+        "stats": {
+          "sp": 105
+        }
+      }
+    ],
     "name": "Potion of Elemental Purging",
     "potion_classes": [
       3
@@ -4677,6 +4704,20 @@
     "category": "potion",
     "item_id": 250955,
     "lvl": 40,
+    "mob_type_stats": [
+      {
+        "mob_type_names": [
+          "Beast"
+        ],
+        "mob_types": [
+          1
+        ],
+        "stats": {
+          "ap": 180,
+          "rap": 180
+        }
+      }
+    ],
     "name": "Potion of Beast Slaying",
     "potion_classes": [
       3
@@ -4901,7 +4942,32 @@
     "stats": {
       "sta": 30
     },
-    "temp_enchant_id": null
+    "temp_enchant_id": null,
+    "zone_stats": [
+      {
+        "stats": {
+          "hit": 20
+        },
+        "zone_ids": [
+          616,
+          16587,
+          16590,
+          16597,
+          16805,
+          16848,
+          16871,
+          17179,
+          17181,
+          17182,
+          17183,
+          17184,
+          17185,
+          17186,
+          17187,
+          17188
+        ]
+      }
+    ]
   },
   {
     "buff_id": 1293741,
@@ -4913,7 +4979,32 @@
     "stats": {
       "sta": 30
     },
-    "temp_enchant_id": null
+    "temp_enchant_id": null,
+    "zone_stats": [
+      {
+        "stats": {
+          "crit": 28
+        },
+        "zone_ids": [
+          616,
+          16587,
+          16590,
+          16597,
+          16805,
+          16848,
+          16871,
+          17179,
+          17181,
+          17182,
+          17183,
+          17184,
+          17185,
+          17186,
+          17187,
+          17188
+        ]
+      }
+    ]
   },
   {
     "buff_id": 1293742,
@@ -4925,7 +5016,32 @@
     "stats": {
       "sta": 30
     },
-    "temp_enchant_id": null
+    "temp_enchant_id": null,
+    "zone_stats": [
+      {
+        "stats": {
+          "exp": 20
+        },
+        "zone_ids": [
+          616,
+          16587,
+          16590,
+          16597,
+          16805,
+          16848,
+          16871,
+          17179,
+          17181,
+          17182,
+          17183,
+          17184,
+          17185,
+          17186,
+          17187,
+          17188
+        ]
+      }
+    ]
   },
   {
     "buff_id": 1293743,
@@ -4937,7 +5053,32 @@
     "stats": {
       "sta": 30
     },
-    "temp_enchant_id": null
+    "temp_enchant_id": null,
+    "zone_stats": [
+      {
+        "stats": {
+          "haste": 20
+        },
+        "zone_ids": [
+          616,
+          16587,
+          16590,
+          16597,
+          16805,
+          16848,
+          16871,
+          17179,
+          17181,
+          17182,
+          17183,
+          17184,
+          17185,
+          17186,
+          17187,
+          17188
+        ]
+      }
+    ]
   },
   {
     "buff_id": 1295688,

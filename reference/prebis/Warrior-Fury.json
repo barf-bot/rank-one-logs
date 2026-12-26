@@ -62,6 +62,11 @@
     "10": {
       "bis": [
         {
+          "id": 280212,
+          "ilvl": 72,
+          "name": "Band of Fallen Ambition"
+        },
+        {
           "id": 18821,
           "ilvl": 67,
           "name": "Quick Strike Ring"
@@ -88,6 +93,11 @@
           "name": "Band of Fallen Ambition"
         },
         {
+          "id": 278311,
+          "ilvl": 65,
+          "name": "Ring of Last Light"
+        },
+        {
           "id": 15855,
           "ilvl": 60,
           "name": "Ring of Protection"
@@ -104,14 +114,14 @@
     "12": {
       "bis": [
         {
+          "id": 19289,
+          "ilvl": 65,
+          "name": "Darkmoon Card: Maelstrom"
+        },
+        {
           "id": 22321,
           "ilvl": 61,
           "name": "Heart of Wyrmthalak"
-        },
-        {
-          "id": 11815,
-          "ilvl": 58,
-          "name": "Hand of Justice"
         },
         {
           "id": 10659,
@@ -160,11 +170,6 @@
     },
     "14": {
       "bis": [
-        {
-          "id": 278412,
-          "ilvl": 70,
-          "name": "Cloak of the Unerring"
-        },
         {
           "id": 18204,
           "ilvl": 65,
@@ -230,9 +235,9 @@
     "16": {
       "bis": [
         {
-          "id": 278218,
+          "id": 276786,
           "ilvl": 70,
-          "name": "Rumination"
+          "name": "Quel'Shalla, the Perfect Darkness"
         },
         {
           "id": 17016,
@@ -277,6 +282,11 @@
     },
     "2": {
       "bis": [
+        {
+          "id": 278915,
+          "ilvl": 72,
+          "name": "Pauldrons of Shattered Summits"
+        },
         {
           "id": 280903,
           "ilvl": 70,
@@ -379,6 +389,11 @@
     "7": {
       "bis": [
         {
+          "id": 278459,
+          "ilvl": 70,
+          "name": "Direclaw Greaves"
+        },
+        {
           "id": 280900,
           "ilvl": 70,
           "name": "Greaves of Glory"
@@ -410,6 +425,11 @@
     },
     "8": {
       "bis": [
+        {
+          "id": 278948,
+          "ilvl": 72,
+          "name": "Destructive Bindings"
+        },
         {
           "id": 278977,
           "ilvl": 72,
@@ -460,6 +480,10 @@
       ],
       "enchants": [
         {
+          "effect_id": 2563,
+          "name": "Enchant Gloves - Superior Strength"
+        },
+        {
           "effect_id": 8207,
           "name": "Enchant Gloves - Greater Strength"
         }
@@ -473,6 +497,6 @@
       ]
     }
   },
-  "source": "wowsims-forever (v1.0.146)",
+  "source": "wowsims-forever (a281b2b)",
   "spec": "Warrior-Fury"
 }

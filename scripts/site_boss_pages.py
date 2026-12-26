@@ -38,6 +38,82 @@ def _classification_pill(classification: str | None) -> str:
     return bs.render_badge(lbl, css)
 
 
+def _render_boss_sim_profile_html(profile: dict[str, Any]) -> str:
+    if not profile:
+        return ""
+    rows: list[str] = []
+
+    z = profile.get("zone") or {}
+    if z.get("area_type_names"):
+        chips = [bs.render_badge(nm, "pill-neutral") for nm in z["area_type_names"]]
+        rows.append(
+            '<div class="boss-sim-row">'
+            '<span class="boss-sim-label">Zone / Terrain</span>'
+            f'<span class="boss-sim-values"><span class="muted">{bs.esc(z.get("name") or "")}</span> {" ".join(chips)}</span>'
+            "</div>"
+        )
+
+    ec = profile.get("encounter") or {}
+    if ec:
+        c_chips: list[str] = []
+        if ec.get("mob_type_name"):
+            fam = f" · {ec['creature_family_name']}" if ec.get("creature_family_name") else ""
+            c_chips.append(bs.render_badge(f"{ec['mob_type_name']}{fam}", "pill-blue"))
+        if ec.get("armor"):
+            c_chips.append(f'<span class="meta-chip">Armor {int(ec["armor"]):,}</span>')
+        if ec.get("min_base_damage") and ec.get("swing_speed"):
+            c_chips.append(
+                f'<span class="meta-chip">Melee {float(ec["min_base_damage"]):,.0f} / {float(ec["swing_speed"]):.1f}s</span>'
+            )
+        flag_styles = {
+            "Parry Haste": "pill-med",
+            "Can Crush": "pill-high",
+            "Dual Wield": "pill-med",
+            "Bleed Immune": "pill-neutral",
+            "Mounted": "pill-neutral",
+            "Suppress Dodge": "pill-high",
+        }
+        for fl in ec.get("flags") or []:
+            c_chips.append(bs.render_badge(fl, flag_styles.get(fl, "pill-neutral")))
+        hm = ec.get("healing_model") or {}
+        if hm.get("hps"):
+            insp_pct = float(hm.get("inspiration_uptime") or 0.0) * 100.0
+            c_chips.append(
+                bs.render_badge(
+                    f"Tank Ref: {float(hm['hps']):.0f} HPS · {float(hm.get('cadence_seconds') or 0):.2f}s · {insp_pct:.0f}% Insp",
+                    "pill-gold",
+                )
+            )
+        if c_chips:
+            rows.append(
+                '<div class="boss-sim-row">'
+                '<span class="boss-sim-label">WoWSims Profile</span>'
+                f'<span class="boss-sim-values">{" ".join(c_chips)}</span>'
+                "</div>"
+            )
+
+    zc = profile.get("zone_consumables") or []
+    mc = profile.get("mob_consumables") or []
+    if zc or mc:
+        con_chips = [
+            f'<span class="meta-chip" title="Zone-scoped consumable">{bs.esc(c["name"])}</span>'
+            for c in zc
+        ] + [
+            f'<span class="meta-chip" title="Mob-type slaying consumable">{bs.esc(c["name"])}</span>'
+            for c in mc
+        ]
+        rows.append(
+            '<div class="boss-sim-row">'
+            '<span class="boss-sim-label">Active Consumes</span>'
+            f'<span class="boss-sim-values">{" ".join(con_chips)}</span>'
+            "</div>"
+        )
+
+    if not rows:
+        return ""
+    return f'<div class="boss-sim-profile">{"".join(rows)}</div>'
+
+
 def _render_progression_svg(
     fights: list[sqlite3.Row],
     target_kill_s: float | None,
@@ -509,12 +585,19 @@ def render_boss_progression_page(
     global_roster = bs.build_global_roster(conn, player_slugs, player_href_prefix="../players")
     sections: list[str] = []
 
-    # 1. Overview / Tactics Summary Card from encounter_rules
-    if rule and (rule["summary"] or rule["tank_swap_ability"] or _loads(rule["analysis_notes_json"], [])):
+    # 1. Overview / Tactics Summary Card from encounter_rules + WoWSims combat profile
+    import raid_db as rdb
+
+    sim_profile = rdb.get_boss_sim_profile(conn, boss_name, zone)
+    sim_html = _render_boss_sim_profile_html(sim_profile)
+    rule_has_body = bool(rule and (rule["summary"] or rule["tank_swap_ability"] or _loads(rule["analysis_notes_json"], [])))
+    if rule_has_body or sim_html:
         card_parts: list[str] = []
-        if rule["summary"]:
+        if rule and rule["summary"]:
             card_parts.append(f'<p class="audit-summary-text">{bs.esc(rule["summary"])}</p>')
-        if rule["tank_swap_ability"]:
+        if sim_html:
+            card_parts.append(sim_html)
+        if rule and rule["tank_swap_ability"]:
             ts_ab = rule["tank_swap_ability"]
             ts_ic = icons.ability_icon_html(ts_ab, 16)
             stacks_s = f" (max {rule['tank_swap_max_stacks']} stack)" if rule["tank_swap_max_stacks"] else ""
@@ -525,7 +608,7 @@ def render_boss_progression_page(
                 f'<span class="tank-swap-desc">{bs.esc(rule["tank_swap_explanation"] or "")}</span>'
                 f"</div>"
             )
-        notes = _loads(rule["analysis_notes_json"], [])
+        notes = _loads(rule["analysis_notes_json"], []) if rule else []
         if notes:
             card_parts.append('<ul class="md-list boss-notes-list">' + "".join(f"<li>{bs.esc(n)}</li>" for n in notes) + "</ul>")
         sections.append(f'<section class="audit-summary-card boss-overview-card">{"".join(card_parts)}</section>')

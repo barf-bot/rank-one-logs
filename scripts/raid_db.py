@@ -138,7 +138,8 @@ CREATE TABLE sim_items (
     phase INTEGER,
     set_name TEXT,
     source TEXT,
-    stats_json TEXT
+    stats_json TEXT,
+    area_stats_json TEXT DEFAULT '[]'
 );
 
 CREATE TABLE sim_enchants (
@@ -163,7 +164,50 @@ CREATE TABLE sim_consumables (
     lvl INTEGER,
     buff_id INTEGER,
     temp_enchant_id INTEGER,
-    stats_json TEXT
+    stats_json TEXT,
+    zone_stats_json TEXT DEFAULT '[]',
+    mob_type_stats_json TEXT DEFAULT '[]'
+);
+
+CREATE TABLE sim_zones (
+    zone_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    instance_type INTEGER DEFAULT 0,
+    parent_zone_id INTEGER DEFAULT 0,
+    area_types_json TEXT DEFAULT '[]',
+    area_type_names_json TEXT DEFAULT '[]'
+);
+
+CREATE TABLE sim_encounters (
+    path TEXT PRIMARY KEY,
+    category TEXT,
+    name TEXT NOT NULL,
+    is_template INTEGER DEFAULT 0,
+    zone_id INTEGER DEFAULT 0,
+    zone_name TEXT,
+    npc_id INTEGER DEFAULT 0,
+    level INTEGER DEFAULT 0,
+    mob_type INTEGER DEFAULT 0,
+    mob_type_name TEXT,
+    creature_family INTEGER DEFAULT 0,
+    creature_family_name TEXT,
+    health INTEGER DEFAULT 0,
+    armor INTEGER DEFAULT 0,
+    attack_power REAL DEFAULT 0.0,
+    min_base_damage REAL DEFAULT 0.0,
+    damage_spread REAL DEFAULT 0.0,
+    swing_speed REAL DEFAULT 0.0,
+    creature_melee_damage_mod REAL DEFAULT 0.0,
+    parry_haste INTEGER DEFAULT 0,
+    can_crush INTEGER DEFAULT 0,
+    dual_wield INTEGER DEFAULT 0,
+    bleed_immune INTEGER DEFAULT 0,
+    mounted INTEGER DEFAULT 0,
+    suppress_dodge INTEGER DEFAULT 0,
+    healing_model_json TEXT,
+    adds_json TEXT DEFAULT '[]',
+    target_inputs_json TEXT DEFAULT '[]',
+    raw_targets_json TEXT DEFAULT '[]'
 );
 
 CREATE TABLE sim_presets (
@@ -186,6 +230,8 @@ CREATE INDEX idx_sim_items_slot_ilvl ON sim_items (slot, ilvl);
 CREATE INDEX idx_sim_enchants_slot ON sim_enchants (slot);
 CREATE INDEX idx_sim_consumables_cat ON sim_consumables (category);
 CREATE INDEX idx_sim_consumables_buff ON sim_consumables (buff_id);
+CREATE INDEX idx_sim_zones_name ON sim_zones (name COLLATE NOCASE);
+CREATE INDEX idx_sim_encounters_name ON sim_encounters (name COLLATE NOCASE);
 CREATE INDEX idx_sim_presets_spec ON sim_presets (wcl_spec);
 CREATE INDEX idx_sim_presets_item ON sim_presets (item_id);
 
@@ -1035,13 +1081,48 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
     )
 
 
+def _normalize_zone_key(name: str) -> str:
+    """Normalize zone name so 'Barrow Deeps' matches 'The Barrow Deeps'."""
+    s = (name or "").strip().lower()
+    if s.startswith("the "):
+        s = s[4:]
+    return s
+
+
+def _table_cols(conn_or_cur: sqlite3.Connection | sqlite3.Cursor, table: str) -> set[str]:
+    """Return column names using sqlite_master (safe under SQLITE_PRAGMA-denying RO authorizer)."""
+    row = conn_or_cur.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name=?", (table,)
+    ).fetchone()
+    if not row or not row[0]:
+        return set()
+    raw_sql = str(row[0])
+    inner = raw_sql[raw_sql.find("(") + 1 : raw_sql.rfind(")")] if "(" in raw_sql and ")" in raw_sql else ""
+    inner = re.split(r",\s*(?:PRIMARY|UNIQUE|FOREIGN|CHECK|CONSTRAINT)\b", inner, maxsplit=1, flags=re.I)[0]
+    cols: set[str] = set()
+    for part in inner.split(","):
+        toks = part.strip().split()
+        if toks:
+            cols.add(toks[0].strip('"`[]'))
+    return cols
+
+
+def _has_table(conn_or_cur: sqlite3.Connection | sqlite3.Cursor, table: str) -> bool:
+    return bool(
+        conn_or_cur.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)
+        ).fetchone()
+    )
+
+
 def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
-    """Populate sim_items, sim_enchants, sim_consumables, sim_presets from reference/wowsims/."""
+    """Populate sim_* tables (items, enchants, consumables, zones, encounters, presets) from reference/wowsims/."""
     cur.executescript(
         """
         CREATE TABLE IF NOT EXISTS sim_items (
             item_id INTEGER PRIMARY KEY, name TEXT, slot INTEGER, slot_name TEXT,
-            quality INTEGER, ilvl INTEGER, phase INTEGER, set_name TEXT, source TEXT, stats_json TEXT
+            quality INTEGER, ilvl INTEGER, phase INTEGER, set_name TEXT, source TEXT,
+            stats_json TEXT, area_stats_json TEXT DEFAULT '[]'
         );
         CREATE TABLE IF NOT EXISTS sim_enchants (
             effect_id INTEGER NOT NULL, name TEXT NOT NULL, item_id INTEGER, spell_id INTEGER,
@@ -1050,16 +1131,45 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
         );
         CREATE TABLE IF NOT EXISTS sim_consumables (
             item_id INTEGER PRIMARY KEY, name TEXT, category TEXT, lvl INTEGER,
-            buff_id INTEGER, temp_enchant_id INTEGER, stats_json TEXT
+            buff_id INTEGER, temp_enchant_id INTEGER, stats_json TEXT,
+            zone_stats_json TEXT DEFAULT '[]', mob_type_stats_json TEXT DEFAULT '[]'
+        );
+        CREATE TABLE IF NOT EXISTS sim_zones (
+            zone_id INTEGER PRIMARY KEY, name TEXT NOT NULL, instance_type INTEGER DEFAULT 0,
+            parent_zone_id INTEGER DEFAULT 0, area_types_json TEXT DEFAULT '[]',
+            area_type_names_json TEXT DEFAULT '[]'
+        );
+        CREATE TABLE IF NOT EXISTS sim_encounters (
+            path TEXT PRIMARY KEY, category TEXT, name TEXT NOT NULL, is_template INTEGER DEFAULT 0,
+            zone_id INTEGER DEFAULT 0, zone_name TEXT, npc_id INTEGER DEFAULT 0, level INTEGER DEFAULT 0,
+            mob_type INTEGER DEFAULT 0, mob_type_name TEXT, creature_family INTEGER DEFAULT 0,
+            creature_family_name TEXT, health INTEGER DEFAULT 0, armor INTEGER DEFAULT 0,
+            attack_power REAL DEFAULT 0.0, min_base_damage REAL DEFAULT 0.0, damage_spread REAL DEFAULT 0.0,
+            swing_speed REAL DEFAULT 0.0, creature_melee_damage_mod REAL DEFAULT 0.0,
+            parry_haste INTEGER DEFAULT 0, can_crush INTEGER DEFAULT 0, dual_wield INTEGER DEFAULT 0,
+            bleed_immune INTEGER DEFAULT 0, mounted INTEGER DEFAULT 0, suppress_dodge INTEGER DEFAULT 0,
+            healing_model_json TEXT, adds_json TEXT DEFAULT '[]',
+            target_inputs_json TEXT DEFAULT '[]', raw_targets_json TEXT DEFAULT '[]'
         );
         CREATE TABLE IF NOT EXISTS sim_presets (
             wcl_spec TEXT NOT NULL, preset_name TEXT NOT NULL, tier TEXT, wcl_slot INTEGER NOT NULL,
             slot_name TEXT, item_id INTEGER, item_name TEXT, ilvl INTEGER, enchant_id INTEGER,
             enchant_name TEXT, source_file TEXT, PRIMARY KEY (wcl_spec, preset_name, wcl_slot)
         );
+        CREATE INDEX IF NOT EXISTS idx_sim_zones_name ON sim_zones (name COLLATE NOCASE);
+        CREATE INDEX IF NOT EXISTS idx_sim_encounters_name ON sim_encounters (name COLLATE NOCASE);
         """
     )
-    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_presets"):
+    # In-place migrations for pre-existing DBs
+    if "area_stats_json" not in _table_cols(cur, "sim_items"):
+        cur.execute("ALTER TABLE sim_items ADD COLUMN area_stats_json TEXT DEFAULT '[]'")
+    cons_cols = _table_cols(cur, "sim_consumables")
+    if "zone_stats_json" not in cons_cols:
+        cur.execute("ALTER TABLE sim_consumables ADD COLUMN zone_stats_json TEXT DEFAULT '[]'")
+    if "mob_type_stats_json" not in cons_cols:
+        cur.execute("ALTER TABLE sim_consumables ADD COLUMN mob_type_stats_json TEXT DEFAULT '[]'")
+
+    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_zones", "sim_encounters", "sim_presets"):
         cur.execute(f"DELETE FROM {tbl}")
 
     ws_dir = os.path.join(ref_dir, "wowsims")
@@ -1069,8 +1179,8 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
     items = common.load_json(os.path.join(ws_dir, "items.json"), []) or []
     cur.executemany(
         """INSERT OR REPLACE INTO sim_items (
-            item_id, name, slot, slot_name, quality, ilvl, phase, set_name, source, stats_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            item_id, name, slot, slot_name, quality, ilvl, phase, set_name, source, stats_json, area_stats_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         [
             (
                 int(it["id"]),
@@ -1083,6 +1193,7 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 it.get("set_name") or "",
                 it.get("source") or "",
                 json.dumps(it.get("stats") or {}, sort_keys=True),
+                json.dumps(it.get("area_stats") or [], sort_keys=True),
             )
             for it in items
             if it.get("id")
@@ -1117,8 +1228,9 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
     consumables = common.load_json(os.path.join(ws_dir, "consumables.json"), []) or []
     cur.executemany(
         """INSERT OR REPLACE INTO sim_consumables (
-            item_id, name, category, lvl, buff_id, temp_enchant_id, stats_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            item_id, name, category, lvl, buff_id, temp_enchant_id, stats_json,
+            zone_stats_json, mob_type_stats_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         [
             (
                 int(c["item_id"]),
@@ -1128,9 +1240,77 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 c.get("buff_id"),
                 c.get("temp_enchant_id"),
                 json.dumps(c.get("stats") or {}, sort_keys=True),
+                json.dumps(c.get("zone_stats") or [], sort_keys=True),
+                json.dumps(c.get("mob_type_stats") or [], sort_keys=True),
             )
             for c in consumables
             if c.get("item_id")
+        ],
+    )
+
+    zones = common.load_json(os.path.join(ws_dir, "zones.json"), []) or []
+    cur.executemany(
+        """INSERT OR REPLACE INTO sim_zones (
+            zone_id, name, instance_type, parent_zone_id, area_types_json, area_type_names_json
+        ) VALUES (?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                int(z["id"]),
+                z.get("name") or "",
+                int(z.get("instance_type") or 0),
+                int(z.get("parent_zone_id") or 0),
+                json.dumps(z.get("area_types") or []),
+                json.dumps(z.get("area_type_names") or []),
+            )
+            for z in zones
+            if z.get("id")
+        ],
+    )
+
+    encounters = common.load_json(os.path.join(ws_dir, "encounters.json"), []) or []
+    cur.executemany(
+        """INSERT OR REPLACE INTO sim_encounters (
+            path, category, name, is_template, zone_id, zone_name, npc_id, level,
+            mob_type, mob_type_name, creature_family, creature_family_name,
+            health, armor, attack_power, min_base_damage, damage_spread, swing_speed,
+            creature_melee_damage_mod, parry_haste, can_crush, dual_wield, bleed_immune,
+            mounted, suppress_dodge, healing_model_json, adds_json, target_inputs_json,
+            raw_targets_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                str(ec["path"]),
+                ec.get("category") or "",
+                ec.get("name") or "",
+                1 if ec.get("is_template") else 0,
+                int(ec.get("zone_id") or 0),
+                ec.get("zone_name") or "",
+                int(ec.get("npc_id") or 0),
+                int(ec.get("level") or 0),
+                int(ec.get("mob_type") or 0),
+                ec.get("mob_type_name") or "",
+                int(ec.get("creature_family") or 0),
+                ec.get("creature_family_name") or "",
+                int(ec.get("health") or 0),
+                int(ec.get("armor") or 0),
+                float(ec.get("attack_power") or 0.0),
+                float(ec.get("min_base_damage") or 0.0),
+                float(ec.get("damage_spread") or 0.0),
+                float(ec.get("swing_speed") or 0.0),
+                float(ec.get("creature_melee_damage_mod") or 0.0),
+                1 if ec.get("parry_haste") else 0,
+                1 if ec.get("can_crush") else 0,
+                1 if ec.get("dual_wield") else 0,
+                1 if ec.get("bleed_immune") else 0,
+                1 if ec.get("mounted") else 0,
+                1 if ec.get("suppress_dodge") else 0,
+                json.dumps(ec["healing_model"], sort_keys=True) if ec.get("healing_model") else None,
+                json.dumps(ec.get("adds") or [], sort_keys=True),
+                json.dumps(ec.get("target_inputs") or []),
+                json.dumps(ec.get("raw_targets") or []),
+            )
+            for ec in encounters
+            if ec.get("path")
         ],
     )
 
@@ -1174,6 +1354,143 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 ("wowsims_commit", str(meta.get("wowsims_commit") or "")),
             ],
         )
+
+
+def get_boss_sim_profile(conn: sqlite3.Connection, boss_name: str, zone_name: str = "") -> dict[str, Any]:
+    """Defensively resolve WoWSims zone terrain, boss combat profile, healing ref, and active consumes."""
+    out: dict[str, Any] = {}
+    z_row = None
+    enc_row = None
+
+    if _has_table(conn, "sim_encounters") and boss_name:
+        r = conn.execute(
+            "SELECT * FROM sim_encounters WHERE is_template = 0 AND LOWER(name) = LOWER(?) LIMIT 1",
+            (boss_name.strip(),),
+        ).fetchone()
+        if r:
+            enc_row = r
+            hm = json.loads(r["healing_model_json"]) if r["healing_model_json"] else None
+            flags: list[str] = []
+            for col, lbl in (
+                ("parry_haste", "Parry Haste"),
+                ("can_crush", "Can Crush"),
+                ("dual_wield", "Dual Wield"),
+                ("bleed_immune", "Bleed Immune"),
+                ("mounted", "Mounted"),
+                ("suppress_dodge", "Suppress Dodge"),
+            ):
+                if r[col]:
+                    flags.append(lbl)
+            out["encounter"] = {
+                "path": r["path"],
+                "name": r["name"],
+                "zone_id": int(r["zone_id"] or 0),
+                "zone_name": r["zone_name"] or "",
+                "npc_id": int(r["npc_id"] or 0),
+                "level": int(r["level"] or 0),
+                "mob_type": int(r["mob_type"] or 0),
+                "mob_type_name": r["mob_type_name"] or "",
+                "creature_family": int(r["creature_family"] or 0),
+                "creature_family_name": r["creature_family_name"] or "",
+                "health": int(r["health"] or 0),
+                "armor": int(r["armor"] or 0),
+                "attack_power": float(r["attack_power"] or 0.0),
+                "min_base_damage": float(r["min_base_damage"] or 0.0),
+                "damage_spread": float(r["damage_spread"] or 0.0),
+                "swing_speed": float(r["swing_speed"] or 0.0),
+                "flags": flags,
+                "healing_model": hm,
+                "adds": json.loads(r["adds_json"] or "[]"),
+            }
+
+    if _has_table(conn, "sim_zones"):
+        target_zone_id = int((enc_row["zone_id"] if enc_row else 0) or 0)
+        if target_zone_id:
+            z_row = conn.execute("SELECT * FROM sim_zones WHERE zone_id = ?", (target_zone_id,)).fetchone()
+        if not z_row and zone_name:
+            z_norm = _normalize_zone_key(zone_name)
+            for cand in conn.execute("SELECT * FROM sim_zones").fetchall():
+                if _normalize_zone_key(str(cand["name"] or "")) == z_norm:
+                    z_row = cand
+                    break
+        if z_row:
+            out["zone"] = {
+                "zone_id": int(z_row["zone_id"]),
+                "name": z_row["name"],
+                "area_types": json.loads(z_row["area_types_json"] or "[]"),
+                "area_type_names": json.loads(z_row["area_type_names_json"] or "[]"),
+            }
+
+    zone_id = int((out.get("zone") or {}).get("zone_id") or 0)
+    mob_type = int((out.get("encounter") or {}).get("mob_type") or 0)
+    zone_consumables: list[dict[str, Any]] = []
+    mob_consumables: list[dict[str, Any]] = []
+    if _has_table(conn, "sim_consumables") and (zone_id or mob_type):
+        ccols = _table_cols(conn, "sim_consumables")
+        if zone_id and "zone_stats_json" in ccols:
+            for cr in conn.execute(
+                "SELECT item_id, name, category, zone_stats_json FROM sim_consumables WHERE zone_stats_json IS NOT NULL AND zone_stats_json != '[]' ORDER BY name"
+            ).fetchall():
+                try:
+                    entries = json.loads(cr["zone_stats_json"] or "[]")
+                except (TypeError, ValueError):
+                    entries = []
+                for e in entries:
+                    if zone_id in (e.get("zone_ids") or []):
+                        zone_consumables.append({"item_id": int(cr["item_id"]), "name": cr["name"], "category": cr["category"], "stats": e.get("stats") or {}})
+                        break
+        if mob_type and "mob_type_stats_json" in ccols:
+            for cr in conn.execute(
+                "SELECT item_id, name, category, mob_type_stats_json FROM sim_consumables WHERE mob_type_stats_json IS NOT NULL AND mob_type_stats_json != '[]' ORDER BY name"
+            ).fetchall():
+                try:
+                    entries = json.loads(cr["mob_type_stats_json"] or "[]")
+                except (TypeError, ValueError):
+                    entries = []
+                for e in entries:
+                    if mob_type in (e.get("mob_types") or []):
+                        mob_consumables.append({"item_id": int(cr["item_id"]), "name": cr["name"], "category": cr["category"], "stats": e.get("stats") or {}})
+                        break
+    if zone_consumables:
+        out["zone_consumables"] = zone_consumables
+    if mob_consumables:
+        out["mob_consumables"] = mob_consumables
+    return out
+
+
+def _format_boss_sim_profile_md(profile: dict[str, Any]) -> list[str]:
+    if not profile:
+        return []
+    lines = ["", "#### WoWSims Combat Profile"]
+    z = profile.get("zone")
+    if z and z.get("area_type_names"):
+        lines.append(f"- **Zone / Terrain:** {z['name']} ({', '.join(z['area_type_names'])})")
+    ec = profile.get("encounter")
+    if ec:
+        tparts = []
+        if ec.get("mob_type_name"):
+            fam = f" ({ec['creature_family_name']})" if ec.get("creature_family_name") else ""
+            tparts.append(f"{ec['mob_type_name']}{fam}")
+        if ec.get("armor"):
+            tparts.append(f"Armor {ec['armor']:,}")
+        if ec.get("min_base_damage") and ec.get("swing_speed"):
+            tparts.append(f"Melee {ec['min_base_damage']:,.0f} / {ec['swing_speed']:.1f}s")
+        if ec.get("flags"):
+            tparts.append(", ".join(ec["flags"]))
+        if tparts:
+            lines.append("- **Combat:** " + " · ".join(tparts))
+        hm = ec.get("healing_model")
+        if hm and hm.get("hps"):
+            lines.append(
+                f"- **Tank Healing Ref:** {hm['hps']:.0f} HPS · {hm.get('cadence_seconds', 0):.2f}s cadence · {hm.get('inspiration_uptime', 0) * 100:.0f}% Insp"
+            )
+    zc = profile.get("zone_consumables") or []
+    if zc:
+        lines.append("- **Active Zone Consumes:** " + ", ".join(c["name"] for c in zc))
+    mc = profile.get("mob_consumables") or []
+    if mc:
+        lines.append("- **Active Slaying Consumes:** " + ", ".join(c["name"] for c in mc))
+    return lines
 
 
 def _ingest_roster(cur: sqlite3.Cursor, ref_dir: str) -> None:
@@ -3532,14 +3849,21 @@ def query_sim(
     n_cons = conn.execute("SELECT COUNT(*) FROM sim_consumables").fetchone()[0]
     n_pres = conn.execute("SELECT COUNT(DISTINCT wcl_spec || ':' || preset_name) FROM sim_presets").fetchone()[0]
     specs = [r[0] for r in conn.execute("SELECT DISTINCT wcl_spec FROM sim_presets ORDER BY wcl_spec").fetchall()]
+    summary_rows: list[list[Any]] = [
+        ["sim_items", n_items],
+        ["sim_enchants", n_ench],
+        ["sim_consumables", n_cons],
+    ]
+    if _has_table(conn, "sim_zones"):
+        summary_rows.append(["sim_zones", conn.execute("SELECT COUNT(*) FROM sim_zones").fetchone()[0]])
+    if _has_table(conn, "sim_encounters"):
+        summary_rows.append(["sim_encounters", conn.execute("SELECT COUNT(*) FROM sim_encounters").fetchone()[0]])
+    summary_rows.extend([["sim_presets (sets)", n_pres], ["specs", len(specs)]])
     tag_s = meta_rows.get("wowsims_tag") or "-"
     sha_s = meta_rows.get("wowsims_commit") or "-"
     return _clamp(
         f"### WoWSims Forever Reference (`{tag_s}` / `{sha_s}`)\n\n"
-        + _md_table(
-            ["Table", "Count"],
-            [["sim_items", n_items], ["sim_enchants", n_ench], ["sim_consumables", n_cons], ["sim_presets (sets)", n_pres], ["specs", len(specs)]],
-        )
+        + _md_table(["Table", "Count"], summary_rows)
         + f"\n\n**Available Specs ({len(specs)}):** " + (", ".join(specs) if specs else "-")
     )
 
@@ -3592,6 +3916,9 @@ def query_rules(conn: sqlite3.Connection, encounter: str | None = None) -> str:
                 for m in mechs
             ],
         ))
+    sim_prof = get_boss_sim_profile(conn, enc["name"] or "", enc["zone"] or "")
+    if sim_prof:
+        lines.extend(_format_boss_sim_profile_md(sim_prof))
     return _clamp("\n".join(lines))
 
 

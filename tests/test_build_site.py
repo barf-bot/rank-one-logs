@@ -408,6 +408,22 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("clump-svg", b_sonya)
             self.assertIn("svg-spread-ring", b_sonya)
 
+            # WoWSims combat profile strip on boss pages (zone terrain, mob type/family, consumes)
+            self.assertIn("boss-sim-profile", b_sonya)
+            self.assertIn("Haunted", b_sonya)
+            self.assertIn("Cavernous", b_sonya)
+            self.assertIn("Flask of Natural", b_sonya)
+            b_umb = (out_dir / "bosses" / "3488-umbrinoth.html").read_text(encoding="utf-8")
+            self.assertIn("boss-sim-profile", b_umb)
+            self.assertIn("Demon · Winged", b_umb)
+            self.assertIn("Potion of Demon Slaying", b_umb)
+            self.assertIn("Tank Ref:", b_umb)
+            b_ony_path = out_dir / "bosses" / "251084-onyxia.html"
+            if b_ony_path.exists():
+                b_ony = b_ony_path.read_text(encoding="utf-8")
+                self.assertIn("Dragonkin", b_ony)
+                self.assertIn("Parry Haste", b_ony)
+
 
 if __name__ == "__main__":
     unittest.main()

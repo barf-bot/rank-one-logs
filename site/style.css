@@ -1563,6 +1563,36 @@ tr.is-hidden,
   font-size: 0.857rem;
 }
 .tank-swap-desc { color: var(--text-dim); }
+.boss-sim-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  font-size: 0.857rem;
+}
+.boss-sim-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.boss-sim-label {
+  min-width: 112px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+.boss-sim-values {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 .boss-notes-list { margin-top: 2px; }
 
 /* Inline SVG Boss Progression Chart */

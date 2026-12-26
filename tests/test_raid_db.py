@@ -183,6 +183,8 @@ class TestRaidDb(unittest.TestCase):
         self._build()
         ov = raid_db.run_query({"action": "sim"}, db_path=self.db_path)
         self.assertIn("sim_items", ov)
+        self.assertIn("sim_zones", ov)
+        self.assertIn("sim_encounters", ov)
         self.assertIn("Warrior-Fury", ov)
         spec_out = raid_db.run_query({"action": "sim", "spec": "Warrior-Fury", "tier": "bis"}, db_path=self.db_path)
         self.assertIn("Thaloruun", spec_out)
@@ -194,6 +196,21 @@ class TestRaidDb(unittest.TestCase):
         self.assertIn("Enchant Necklace - Strength", ench_out)
         cons_out = raid_db.run_query({"action": "sim", "consumable": "flask"}, db_path=self.db_path)
         self.assertIn("Flask of", cons_out)
+
+        # Zone normalization ('Barrow Deeps' -> 'The Barrow Deeps') & boss combat profile
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        prof = raid_db.get_boss_sim_profile(conn, "Umbrinoth", "Barrow Deeps")
+        self.assertEqual(prof["zone"]["name"], "The Barrow Deeps")
+        self.assertEqual(prof["encounter"]["mob_type_name"], "Demon")
+        self.assertEqual(prof["encounter"]["creature_family_name"], "Winged")
+        self.assertTrue(any(c["name"] == "Potion of Demon Slaying" for c in prof.get("mob_consumables", [])))
+        self.assertTrue(any("Flask of Natural" in c["name"] for c in prof.get("zone_consumables", [])))
+        rules_out = raid_db.query_rules(conn, "Umbrinoth")
+        self.assertIn("WoWSims Combat Profile", rules_out)
+        self.assertIn("Demon (Winged)", rules_out)
+        self.assertIn("Potion of Demon Slaying", rules_out)
+        conn.close()
 
     def test_roster_alt_linking_discord_resolution_and_attendance(self) -> None:
         # Build a temp ref_dir with a roster.json mapping Slacker + alt + Discord ID

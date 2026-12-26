@@ -19,8 +19,90 @@ def _make_fake_wowsims(root: Path) -> Path:
     db_dir = root / "assets" / "database"
     db_dir.mkdir(parents=True)
     db = {
-        "zones": [{"id": 16597, "name": "Hyjal Summit"}],
-        "npcs": [{"id": 250079, "name": "The Wild King", "zoneId": 16597}],
+        "zones": [
+            {"id": 16597, "name": "Hyjal Summit", "instanceType": 2, "areaTypes": [1, 2]},
+            {"id": 16871, "name": "The Barrow Deeps", "instanceType": 2, "areaTypes": [7, 8]},
+        ],
+        "npcs": [
+            {"id": 250079, "name": "The Wild King", "zoneId": 16597},
+            {"id": 259913, "name": "Umbrinoth", "zoneId": 16871},
+        ],
+        "encounters": [
+            {
+                "path": "Default/Raid Target",
+                "targets": [
+                    {
+                        "path": "Default/Raid Target",
+                        "target": {
+                            "id": 31146,
+                            "name": "Raid Target",
+                            "level": 63,
+                            "stats": [0] * 14 + [337.47] + [0] * 12 + [3731, 0, 1428900],
+                            "minBaseDamage": 5085.15,
+                            "damageSpread": 0.116,
+                            "swingSpeed": 3,
+                            "parryHaste": True,
+                            "canCrush": True,
+                        },
+                    }
+                ],
+                "healingModel": {"hps": 550, "cadenceSeconds": 0.63, "inspirationUptime": 0.53},
+            },
+            {
+                "path": "Barrow Deeps/Umbrinoth",
+                "targets": [
+                    {
+                        "path": "Barrow Deeps/Umbrinoth",
+                        "target": {
+                            "id": 259913,
+                            "name": "Umbrinoth",
+                            "level": 63,
+                            "mobType": 2,
+                            "creatureFamily": 20,
+                            "stats": [0] * 14 + [353.54] + [0] * 12 + [3731, 0, 2260000],
+                            "minBaseDamage": 4079.35,
+                            "swingSpeed": 2,
+                            "parryHaste": True,
+                            "canCrush": True,
+                            "creatureMeleeDamageMod": 1.1,
+                            "targetInputs": [{"label": "Infernal Slash soakers"}],
+                        },
+                    },
+                    {
+                        "path": "Barrow Deeps/Fel Imp",
+                        "target": {
+                            "id": 265793,
+                            "name": "Fel Imp",
+                            "level": 60,
+                            "mobType": 2,
+                            "stats": [0] * 27 + [3566],
+                            "minBaseDamage": 213,
+                            "swingSpeed": 2,
+                        },
+                    },
+                    {
+                        "path": "Barrow Deeps/Fel Imp",
+                        "target": {
+                            "id": 265793,
+                            "name": "Fel Imp",
+                            "level": 60,
+                            "mobType": 2,
+                            "stats": [0] * 27 + [3566],
+                            "minBaseDamage": 213,
+                            "swingSpeed": 2,
+                        },
+                    },
+                ],
+                "healingModel": {
+                    "hps": 828,
+                    "cadenceSeconds": 0.81,
+                    "cadenceVariation": 2.44,
+                    "absorbFrac": 0.0255,
+                    "burstWindow": 6,
+                    "inspirationUptime": 0.244,
+                },
+            },
+        ],
         "items": [
             {
                 "id": 278488,
@@ -46,7 +128,13 @@ def _make_fake_wowsims(root: Path) -> Path:
                 "quality": 4,
                 "phase": 1,
                 "sources": [{"crafted": {}}],
-                "scalingOptions": {"0": {"ilvl": 61, "stats": {"0": 18, "18": 2}}},
+                "scalingOptions": {
+                    "0": {
+                        "ilvl": 61,
+                        "stats": {"0": 18, "18": 2},
+                        "areaStats": [{"areaType": 7, "unitStats": {"stats": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12]}}],
+                    }
+                },
             },
             {
                 "id": 9999,
@@ -95,6 +183,19 @@ def _make_fake_wowsims(root: Path) -> Path:
                 "lvl": 55,
                 "itemEffects": [{"buffId": 1293743}],
                 "unitStats": {"stats": [0] * 19 + [15] + [0] * 20},
+                "zoneStats": [{"zoneIds": [16871, 16597], "unitStats": {"stats": [0] * 19 + [20] + [0] * 20}}],
+            },
+            {
+                "id": 9224,
+                "type": 1,
+                "name": "Potion of Demon Slaying",
+                "lvl": 55,
+                "itemEffects": [],
+                "unitStats": {"stats": []},
+                "mobTypeStats": [
+                    {"mobTypes": [2], "unitStats": {"stats": [0] * 14 + [180]}},
+                    {"mobTypes": [2], "unitStats": {"stats": [0] * 15 + [180]}},
+                ],
             },
             {
                 "id": 250354,
@@ -146,7 +247,32 @@ class TestImportWowsims(unittest.TestCase):
             self.assertEqual(r1["meta"]["counts"]["items"], 3)  # Starter Rag excluded
             self.assertEqual(r1["meta"]["counts"]["enchants"], 3)  # Shared effectId 856 kept for both slots!
             self.assertEqual(r1["meta"]["counts"]["presets"], 2)
+            self.assertEqual(r1["meta"]["counts"]["zones"], 2)
+            self.assertEqual(r1["meta"]["counts"]["encounters"], 2)
             self.assertEqual(r1["unresolved"], [])
+
+            zones = json.loads((ref / "wowsims" / "zones.json").read_text(encoding="utf-8"))
+            self.assertEqual(zones[1]["area_type_names"], ["Haunted", "Cavernous"])
+            encs = json.loads((ref / "wowsims" / "encounters.json").read_text(encoding="utf-8"))
+            self.assertFalse(encs[0]["is_template"])
+            self.assertEqual(encs[0]["mob_type_name"], "Demon")
+            self.assertEqual(encs[0]["creature_family_name"], "Winged")
+            self.assertEqual(encs[0]["adds"][0]["count"], 2)
+            self.assertEqual(encs[0]["healing_model"]["hps"], 828.0)
+            self.assertTrue(encs[1]["is_template"])
+
+            items = json.loads((ref / "wowsims" / "items.json").read_text(encoding="utf-8"))
+            lion = next(i for i in items if i["id"] == 12640)
+            self.assertEqual(lion["area_stats"][0]["area_name"], "Haunted")
+            self.assertEqual(lion["area_stats"][0]["stats"], {"ap": 12})
+
+            cons = json.loads((ref / "wowsims" / "consumables.json").read_text(encoding="utf-8"))
+            demon_pot = next(c for c in cons if c["item_id"] == 9224)
+            # Duplicate mobTypes entries (ap + rap) must merge into one record
+            self.assertEqual(len(demon_pot["mob_type_stats"]), 1)
+            self.assertEqual(demon_pot["mob_type_stats"][0]["stats"], {"ap": 180, "rap": 180})
+            flask = next(c for c in cons if c["item_id"] == 274276)
+            self.assertEqual(flask["zone_stats"][0]["zone_ids"], [16597, 16871])
 
             wf = json.loads((ref / "prebis" / "Warrior-Fury.json").read_text(encoding="utf-8"))
             self.assertEqual(wf["slots"]["0"]["bis"][0]["id"], 278488)

@@ -170,8 +170,286 @@ CONSUMABLE_TYPES: dict[int, str] = {
     13: "weapon_imbue",
 }
 
+# Exact proto/common.proto enum AreaType (1..17)
+AREA_TYPE_NAMES: dict[int, str] = {
+    1: "Forest / Grassland",
+    2: "Mountainous",
+    3: "Snowy",
+    4: "Desert",
+    5: "Swamp",
+    6: "Wasteland",
+    7: "Haunted",
+    8: "Cavernous",
+    9: "Volcanic",
+    10: "Strongholds / Cities",
+    11: "Day",
+    12: "Night",
+    13: "Water",
+    14: "Spring",
+    15: "Summer",
+    16: "Autumn",
+    17: "Winter",
+}
+
+# Exact proto/common.proto enum MobType (1..8)
+MOB_TYPE_NAMES: dict[int, str] = {
+    1: "Beast",
+    2: "Demon",
+    3: "Dragonkin",
+    4: "Elemental",
+    5: "Giant",
+    6: "Humanoid",
+    7: "Mechanical",
+    8: "Undead",
+}
+
+# Exact proto/common.proto enum CreatureFamily (1..20)
+CREATURE_FAMILY_NAMES: dict[int, str] = {
+    1: "Naga",
+    2: "Satyr",
+    3: "Aquatic",
+    4: "Earth Elemental",
+    5: "Fire Elemental",
+    6: "Mountain Giant",
+    7: "Swine",
+    8: "Plant",
+    9: "Troll",
+    10: "Orc",
+    11: "Ogre",
+    12: "Wolf",
+    13: "Worgen",
+    14: "Murloc",
+    15: "Furbolg",
+    16: "Dwarf",
+    17: "Dinosaur",
+    18: "Serpentine",
+    19: "Elf",
+    20: "Winged",
+}
+
 ILVL_SUFFIX_RE = re.compile(r"_ilvl(\d+)$")
 PREBIS_MARKERS = ("pre_raid", "preraid", "prebis", "pre_bis")
+
+
+def _normalize_zone_key(name: str) -> str:
+    """Normalize zone name so 'Barrow Deeps' matches 'The Barrow Deeps'."""
+    s = (name or "").strip().lower()
+    if s.startswith("the "):
+        s = s[4:]
+    return s
+
+
+def _extract_item_area_stats(item: dict[str, Any]) -> list[dict[str, Any]]:
+    raw_entries: list[Any] = []
+    sc = item.get("scalingOptions")
+    if isinstance(sc, dict):
+        opt0 = sc.get("0")
+        if isinstance(opt0, dict) and isinstance(opt0.get("areaStats"), list):
+            raw_entries = opt0["areaStats"]
+    if not raw_entries and isinstance(item.get("areaStats"), list):
+        raw_entries = item["areaStats"]
+    merged: dict[int, dict[str, int | float]] = {}
+    for entry in raw_entries:
+        if not isinstance(entry, dict):
+            continue
+        at = entry.get("areaType")
+        if not at:
+            continue
+        stats = _extract_stats_from_unit_stats(entry.get("unitStats"))
+        if not stats:
+            continue
+        at_i = int(at)
+        bucket = merged.setdefault(at_i, {})
+        for k, v in stats.items():
+            total = bucket.get(k, 0) + v
+            bucket[k] = int(total) if isinstance(total, (int, float)) and float(total).is_integer() else round(float(total), 2)
+    out: list[dict[str, Any]] = []
+    for at_i in sorted(merged):
+        out.append({
+            "area_type": at_i,
+            "area_name": AREA_TYPE_NAMES.get(at_i, f"Area {at_i}"),
+            "stats": dict(sorted(merged[at_i].items())),
+        })
+    return out
+
+
+def _extract_zone_stats(raw_entries: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw_entries, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for entry in raw_entries:
+        if not isinstance(entry, dict):
+            continue
+        zids = sorted({int(z) for z in (entry.get("zoneIds") or []) if z})
+        stats = _extract_stats_from_unit_stats(entry.get("unitStats"))
+        if not zids or not stats:
+            continue
+        out.append({
+            "zone_ids": zids,
+            "stats": stats,
+        })
+    return out
+
+
+def _extract_mob_type_stats(raw_entries: Any) -> list[dict[str, Any]]:
+    """Merge mobTypeStats entries sharing the same mobTypes tuple (e.g. ap + rap)."""
+    if not isinstance(raw_entries, list):
+        return []
+    merged: dict[tuple[int, ...], dict[str, int | float]] = {}
+    for entry in raw_entries:
+        if not isinstance(entry, dict):
+            continue
+        mtypes = tuple(sorted({int(m) for m in (entry.get("mobTypes") or []) if m}))
+        stats = _extract_stats_from_unit_stats(entry.get("unitStats"))
+        if not mtypes or not stats:
+            continue
+        bucket = merged.setdefault(mtypes, {})
+        for k, v in stats.items():
+            total = bucket.get(k, 0) + v
+            bucket[k] = int(total) if isinstance(total, (int, float)) and float(total).is_integer() else round(float(total), 2)
+    out: list[dict[str, Any]] = []
+    for mtypes in sorted(merged):
+        out.append({
+            "mob_types": list(mtypes),
+            "mob_type_names": [MOB_TYPE_NAMES.get(m, f"Mob {m}") for m in mtypes],
+            "stats": dict(sorted(merged[mtypes].items())),
+        })
+    return out
+
+
+def _extract_zones(db: dict[str, Any]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for z in db.get("zones") or []:
+        if not isinstance(z, dict) or not z.get("id"):
+            continue
+        area_types = sorted({int(a) for a in (z.get("areaTypes") or []) if a})
+        out.append({
+            "id": int(z["id"]),
+            "name": str(z.get("name") or ""),
+            "instance_type": int(z["instanceType"]) if z.get("instanceType") is not None else 0,
+            "parent_zone_id": int(z["parentZoneId"]) if z.get("parentZoneId") else 0,
+            "area_types": area_types,
+            "area_type_names": [AREA_TYPE_NAMES.get(a, f"Area {a}") for a in area_types],
+        })
+    out.sort(key=lambda x: x["id"])
+    return out
+
+
+def _extract_encounters(
+    db: dict[str, Any],
+    zones_out: list[dict[str, Any]],
+    npcs: dict[int, tuple[str, int | None]],
+) -> list[dict[str, Any]]:
+    zone_by_id = {int(z["id"]): z["name"] for z in zones_out}
+    zone_by_norm = {_normalize_zone_key(z["name"]): (int(z["id"]), z["name"]) for z in zones_out if z.get("name")}
+    out: list[dict[str, Any]] = []
+    for enc in db.get("encounters") or []:
+        if not isinstance(enc, dict) or not enc.get("path"):
+            continue
+        path = str(enc["path"])
+        if "/" in path:
+            category, name = path.split("/", 1)
+        else:
+            category, name = "", path
+        is_template = category.strip().lower() == "default"
+        targets = [t for t in (enc.get("targets") or []) if isinstance(t, dict) and isinstance(t.get("target"), dict)]
+        if not targets:
+            continue
+        t0 = targets[0]["target"]
+        stats0 = t0.get("stats") if isinstance(t0.get("stats"), list) else []
+        npc_id = int(t0["id"]) if t0.get("id") else 0
+        mob_type = int(t0["mobType"]) if t0.get("mobType") else 0
+        creature_family = int(t0["creatureFamily"]) if t0.get("creatureFamily") else 0
+
+        zone_id = 0
+        zone_name = ""
+        if npc_id and npc_id in npcs and npcs[npc_id][1]:
+            zone_id = int(npcs[npc_id][1] or 0)
+            zone_name = zone_by_id.get(zone_id, "")
+        if not zone_id and category and not is_template:
+            hit = zone_by_norm.get(_normalize_zone_key(category))
+            if hit:
+                zone_id, zone_name = hit
+
+        def _stat_at(idx: int) -> float:
+            if idx < len(stats0) and isinstance(stats0[idx], (int, float)):
+                return float(stats0[idx])
+            return 0.0
+
+        hm_raw = enc.get("healingModel")
+        healing_model = None
+        if isinstance(hm_raw, dict) and hm_raw:
+            healing_model = {
+                "hps": float(hm_raw.get("hps") or 0.0),
+                "cadence_seconds": float(hm_raw.get("cadenceSeconds") or 0.0),
+                "cadence_variation": float(hm_raw.get("cadenceVariation") or 0.0),
+                "absorb_frac": float(hm_raw.get("absorbFrac") or 0.0),
+                "burst_window": int(hm_raw.get("burstWindow") or 0),
+                "inspiration_uptime": float(hm_raw.get("inspirationUptime") or 0.0),
+            }
+
+        adds_acc: dict[tuple[int, str], dict[str, Any]] = {}
+        for t in targets[1:]:
+            td = t["target"]
+            aid = int(td["id"]) if td.get("id") else 0
+            anm = str(td.get("name") or "")
+            astats = td.get("stats") if isinstance(td.get("stats"), list) else []
+            amt = int(td["mobType"]) if td.get("mobType") else 0
+            key = (aid, anm)
+            if key not in adds_acc:
+                adds_acc[key] = {
+                    "npc_id": aid,
+                    "name": anm,
+                    "count": 0,
+                    "level": int(td.get("level") or 0),
+                    "mob_type": amt,
+                    "mob_type_name": MOB_TYPE_NAMES.get(amt, "") if amt else "",
+                    "armor": int(astats[27]) if len(astats) > 27 and isinstance(astats[27], (int, float)) else 0,
+                    "min_base_damage": float(td.get("minBaseDamage") or 0.0),
+                    "swing_speed": float(td.get("swingSpeed") or 0.0),
+                }
+            adds_acc[key]["count"] += 1
+        adds = sorted(adds_acc.values(), key=lambda x: (x["npc_id"], x["name"]))
+
+        target_inputs = [
+            str(inp.get("label"))
+            for inp in (t0.get("targetInputs") or [])
+            if isinstance(inp, dict) and inp.get("label")
+        ]
+
+        out.append({
+            "path": path,
+            "category": category,
+            "name": name,
+            "is_template": is_template,
+            "zone_id": zone_id,
+            "zone_name": zone_name,
+            "npc_id": npc_id,
+            "level": int(t0.get("level") or 0),
+            "mob_type": mob_type,
+            "mob_type_name": MOB_TYPE_NAMES.get(mob_type, "") if mob_type else "",
+            "creature_family": creature_family,
+            "creature_family_name": CREATURE_FAMILY_NAMES.get(creature_family, "") if creature_family else "",
+            "health": int(round(_stat_at(29))),
+            "armor": int(round(_stat_at(27))),
+            "attack_power": round(_stat_at(14), 2),
+            "min_base_damage": round(float(t0.get("minBaseDamage") or 0.0), 2),
+            "damage_spread": round(float(t0.get("damageSpread") or 0.0), 4),
+            "swing_speed": float(t0.get("swingSpeed") or 0.0),
+            "creature_melee_damage_mod": float(t0.get("creatureMeleeDamageMod") or 0.0),
+            "parry_haste": bool(t0.get("parryHaste")),
+            "can_crush": bool(t0.get("canCrush")),
+            "dual_wield": bool(t0.get("dualWield")),
+            "bleed_immune": bool(t0.get("bleedImmune")),
+            "mounted": bool(t0.get("mounted")),
+            "suppress_dodge": bool(t0.get("suppressDodge")),
+            "healing_model": healing_model,
+            "adds": adds,
+            "target_inputs": target_inputs,
+            "raw_targets": [t["target"] for t in targets],
+        })
+    out.sort(key=lambda x: (x["is_template"], x["path"]))
+    return out
 
 
 def siml_slug(text: str) -> str:
@@ -652,6 +930,9 @@ def extract_wowsims(
         }
         if it.get("setName"):
             rec["set_name"] = str(it["setName"])
+        area_stats = _extract_item_area_stats(it)
+        if area_stats:
+            rec["area_stats"] = area_stats
         items_out.append(rec)
     items_out.sort(key=lambda x: x["id"])
 
@@ -700,7 +981,7 @@ def extract_wowsims(
         stats = _extract_stats_from_unit_stats(c.get("unitStats"))
         if not stats and isinstance(te, dict):
             stats = _extract_stats_from_unit_stats(te.get("unitStats"))
-        consumables_out.append({
+        c_rec: dict[str, Any] = {
             "item_id": int(c["id"]),
             "name": str(c["name"]),
             "category": cat,
@@ -709,8 +990,19 @@ def extract_wowsims(
             "temp_enchant_id": temp_ench_id,
             "potion_classes": sorted(int(x) for x in (c.get("potionClasses") or [])),
             "stats": stats,
-        })
+        }
+        zone_stats = _extract_zone_stats(c.get("zoneStats"))
+        if zone_stats:
+            c_rec["zone_stats"] = zone_stats
+        mob_type_stats = _extract_mob_type_stats(c.get("mobTypeStats"))
+        if mob_type_stats:
+            c_rec["mob_type_stats"] = mob_type_stats
+        consumables_out.append(c_rec)
     consumables_out.sort(key=lambda x: x["item_id"])
+
+    # 4b. Extract zones (with areaTypes) and encounters (boss stats, flags, healing models, adds)
+    zones_out = _extract_zones(db)
+    encounters_out = _extract_encounters(db, zones_out, npcs)
 
     # 5. Write deterministic JSON files under reference/wowsims/
     ws_dir = ref_dir / "wowsims"
@@ -721,6 +1013,8 @@ def extract_wowsims(
         ("enchants.json", enchants_out),
         ("consumables.json", consumables_out),
         ("presets.json", presets_out),
+        ("zones.json", zones_out),
+        ("encounters.json", encounters_out),
     ):
         fpath = ws_dir / fname
         if _write_if_changed(fpath, _canonical_json(payload), dry_run=dry_run):
@@ -798,6 +1092,8 @@ def extract_wowsims(
             "consumables": len(consumables_out),
             "presets": len(presets_out),
             "wcl_specs": len(by_spec),
+            "zones": len(zones_out),
+            "encounters": len(encounters_out),
         },
         "unresolved_count": len(unresolved_all),
         "unresolved_sample": unresolved_all[:10],
