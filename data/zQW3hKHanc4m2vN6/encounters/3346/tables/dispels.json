@@ -1,0 +1,207 @@
+{
+ "data": {
+  "entries": [
+   {
+    "entries": [
+     {
+      "abilityIcon": "ability_hunter_quickshot.jpg",
+      "details": [
+       {
+        "abilities": [
+         {
+          "name": "Cure Poison",
+          "total": 1,
+          "type": 8
+         }
+        ],
+        "actors": [
+         {
+          "name": "Arnok Uruk",
+          "total": 1,
+          "type": "Warrior"
+         }
+        ],
+        "guid": 6870075,
+        "icon": "Druid",
+        "id": 33,
+        "name": "Mr Loverlover",
+        "total": 1,
+        "type": "Druid"
+       }
+      ],
+      "guid": 13553,
+      "missedCasts": [],
+      "name": "Serpent Sting (Rank 6)",
+      "spellChannelsInterrupted": 0,
+      "spellsBegun": 1,
+      "spellsCompleted": 0,
+      "spellsInterrupted": 1,
+      "timestamp": 4637563,
+      "type": 8
+     },
+     {
+      "abilityIcon": "spell_shadow_possession.jpg",
+      "details": [
+       {
+        "abilities": [
+         {
+          "name": "Remove Curse",
+          "total": 2,
+          "type": 64
+         }
+        ],
+        "actors": [
+         {
+          "name": "Ziz Questionable",
+          "total": 1,
+          "type": "Shaman"
+         },
+         {
+          "name": "Agnes Sunflame",
+          "total": 1,
+          "type": "Mage"
+         }
+        ],
+        "guid": 12840985,
+        "icon": "Druid",
+        "id": 26,
+        "name": "Barf Yznarf",
+        "total": 2,
+        "type": "Druid"
+       },
+       {
+        "abilities": [
+         {
+          "name": "Remove Lesser Curse",
+          "total": 2,
+          "type": 64
+         }
+        ],
+        "actors": [
+         {
+          "name": "Nyuki One",
+          "total": 1,
+          "type": "Paladin"
+         },
+         {
+          "name": "Joga Bonito",
+          "total": 1,
+          "type": "Hunter"
+         }
+        ],
+        "guid": 5196531,
+        "icon": "Mage",
+        "id": 28,
+        "name": "Mugisan Xii",
+        "total": 2,
+        "type": "Mage"
+       },
+       {
+        "abilities": [
+         {
+          "name": "Remove Curse",
+          "total": 14,
+          "type": 64
+         }
+        ],
+        "actors": [
+         {
+          "name": "Evo Godslayer",
+          "total": 3,
+          "type": "Rogue"
+         },
+         {
+          "name": "Bauern Milch",
+          "total": 2,
+          "type": "Priest"
+         },
+         {
+          "name": "Nahato Zz",
+          "total": 2,
+          "type": "Warrior"
+         },
+         {
+          "name": "Green Ka",
+          "total": 2,
+          "type": "Druid"
+         },
+         {
+          "name": "Kenpachi Zaaraki",
+          "total": 1,
+          "type": "Rogue"
+         },
+         {
+          "name": "Sukuna Sama",
+          "total": 1,
+          "type": "Warlock"
+         },
+         {
+          "name": "Arthas Lichtschwur",
+          "total": 1,
+          "type": "Paladin"
+         },
+         {
+          "name": "Ziz Questionable",
+          "total": 1,
+          "type": "Shaman"
+         }
+        ],
+        "guid": 6870075,
+        "icon": "Druid",
+        "id": 33,
+        "name": "Mr Loverlover",
+        "total": 14,
+        "type": "Druid"
+       }
+      ],
+      "guid": 1289435,
+      "missedCasts": [
+       {
+        "guid": 250077,
+        "icon": "custom-icon-ability_warlock_haunt.jpg",
+        "id": 111,
+        "name": "Kathris",
+        "target": {
+         "guid": 6796760,
+         "icon": "Hunter-BeastMastery",
+         "id": 20,
+         "name": "Joga Bonito",
+         "region": "EU",
+         "server": "PvP",
+         "type": "Hunter"
+        },
+        "timestamp": 146689,
+        "type": "Boss"
+       },
+       {
+        "guid": 250077,
+        "icon": "custom-icon-ability_warlock_haunt.jpg",
+        "id": 111,
+        "name": "Kathris",
+        "target": {
+         "guid": 5196531,
+         "icon": "Mage-Arcane",
+         "id": 28,
+         "name": "Mugisan Xii",
+         "region": "EU",
+         "server": "PvP",
+         "type": "Mage"
+        },
+        "timestamp": 192683,
+        "type": "Boss"
+       }
+      ],
+      "name": "Tortured Mind",
+      "spellChannelsInterrupted": 0,
+      "spellsBegun": 20,
+      "spellsCompleted": 2,
+      "spellsInterrupted": 18,
+      "timestamp": 4490357,
+      "type": 32
+     }
+    ]
+   }
+  ],
+  "totalTime": 203642
+ }
+}

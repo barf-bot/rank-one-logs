@@ -1,0 +1,452 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1272606,
+       "icon": "inv_ammo_arrow_01.jpg",
+       "name": "Rain of Arrows",
+       "total": 7936,
+       "type": 1
+      },
+      {
+       "guid": 1272758,
+       "icon": "inv_ability_darkrangerhunter_blackarrow.jpg",
+       "name": "Ricochet",
+       "total": 1031,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2683,
+     "sources": [
+      {
+       "name": "Sylvestris Dusksong",
+       "total": 8967,
+       "type": "Boss"
+      }
+     ],
+     "total": 8967
+    },
+    "deathWindow": 15257,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_ammo_arrow_01.jpg",
+       "guid": 1272606,
+       "name": "Rain of Arrows",
+       "type": 1
+      },
+      "amount": 1484,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 475,
+      "overkill": 103,
+      "sourceID": 88,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 2480026,
+      "type": "damage",
+      "unmitigatedAmount": 2062
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_ammo_arrow_01.jpg",
+       "guid": 1272606,
+       "name": "Rain of Arrows",
+       "type": 1
+      },
+      "amount": 1587,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 475,
+      "sourceID": 88,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 2479018,
+      "type": "damage",
+      "unmitigatedAmount": 2062
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_ammo_arrow_01.jpg",
+       "guid": 1272606,
+       "name": "Rain of Arrows",
+       "type": 1
+      },
+      "amount": 1587,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 475,
+      "sourceID": 88,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 2478030,
+      "type": "damage",
+      "unmitigatedAmount": 2062
+     }
+    ],
+    "fight": 19,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1823,
+       "type": 2
+      },
+      {
+       "guid": 2050,
+       "icon": "spell_holy_lesserheal.jpg",
+       "name": "Lesser Heal (Rank 1)",
+       "total": 91,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1272758,
+       "icon": "inv_ability_darkrangerhunter_blackarrow.jpg",
+       "name": "Ricochet",
+       "total": 1002,
+       "type": 1
+      },
+      {
+       "guid": 1272606,
+       "icon": "inv_ammo_arrow_01.jpg",
+       "name": "Rain of Arrows",
+       "total": 912,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1914,
+       "type": "Priest"
+      }
+     ],
+     "total": 1914
+    },
+    "icon": "Mage-Arcane",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "inv_ammo_arrow_01.jpg",
+     "guid": 1272606,
+     "name": "Rain of Arrows",
+     "type": 1
+    },
+    "name": "Mugisan Xii",
+    "overkill": 103,
+    "timestamp": 2480058,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1272973,
+       "icon": "ability_creature_cursed_03.jpg",
+       "name": "Ruination",
+       "total": 8339,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2085,
+     "sources": [
+      {
+       "name": "Stormwraith",
+       "total": 8339,
+       "type": "Boss"
+      }
+     ],
+     "total": 8339
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_creature_cursed_03.jpg",
+       "guid": 1272973,
+       "name": "Ruination",
+       "type": 32
+      },
+      "amount": 5898,
+      "fight": 19,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 2085,
+      "overkill": 2441,
+      "resisted": 2085,
+      "sourceID": 89,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 2522430,
+      "type": "damage",
+      "unmitigatedAmount": 10424
+     }
+    ],
+    "fight": 19,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 32,
+    "killingBlow": {
+     "abilityIcon": "ability_creature_cursed_03.jpg",
+     "guid": 1272973,
+     "name": "Ruination",
+     "type": 32
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 2441,
+    "timestamp": 2522432,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1272973,
+       "icon": "ability_creature_cursed_03.jpg",
+       "name": "Ruination",
+       "total": 8508,
+       "type": 32
+      },
+      {
+       "guid": 1272771,
+       "icon": "ability_hunter_zenarchery.jpg",
+       "name": "Charged Shot",
+       "total": 3521,
+       "type": 1
+      },
+      {
+       "guid": 1272941,
+       "icon": "ability_marksmanship.jpg",
+       "name": "Shoot",
+       "total": 1834,
+       "type": 1
+      },
+      {
+       "guid": 1272606,
+       "icon": "inv_ammo_arrow_01.jpg",
+       "name": "Rain of Arrows",
+       "total": 1608,
+       "type": 1
+      },
+      {
+       "guid": 1272758,
+       "icon": "inv_ability_darkrangerhunter_blackarrow.jpg",
+       "name": "Ricochet",
+       "total": 522,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 424,
+     "damageAbilities": [],
+     "overheal": 14920,
+     "sources": [
+      {
+       "name": "Stormwraith",
+       "total": 8758,
+       "type": "Boss"
+      },
+      {
+       "name": "Sylvestris Dusksong",
+       "total": 7485,
+       "type": "Boss"
+      }
+     ],
+     "total": 16243
+    },
+    "deathWindow": 7306,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_ammo_arrow_01.jpg",
+       "guid": 1272606,
+       "name": "Rain of Arrows",
+       "type": 1
+      },
+      "amount": 235,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1258,
+      "overkill": 569,
+      "sourceID": 88,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 2623771,
+      "type": "damage",
+      "unmitigatedAmount": 2062
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_creature_cursed_03.jpg",
+       "guid": 1272973,
+       "name": "Ruination",
+       "type": 32
+      },
+      "amount": 8508,
+      "fight": 19,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 1996,
+      "resisted": 1050,
+      "sourceID": 89,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 2623090,
+      "type": "damage",
+      "unmitigatedAmount": 10504
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_ammo_arrow_01.jpg",
+       "guid": 1272606,
+       "name": "Rain of Arrows",
+       "type": 1
+      },
+      "amount": 804,
+      "fight": 19,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1258,
+      "sourceID": 88,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 2622785,
+      "type": "damage",
+      "unmitigatedAmount": 2062
+     }
+    ],
+    "fight": 19,
+    "guid": 7441453,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 2279,
+       "type": 2
+      },
+      {
+       "guid": 19943,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash of Light (Rank 6)",
+       "total": 978,
+       "type": 2
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 563,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1272771,
+       "icon": "ability_hunter_zenarchery.jpg",
+       "name": "Charged Shot",
+       "total": 1610,
+       "type": 1
+      },
+      {
+       "guid": 1272941,
+       "icon": "ability_marksmanship.jpg",
+       "name": "Shoot",
+       "total": 1438,
+       "type": 1
+      },
+      {
+       "guid": 1272758,
+       "icon": "inv_ability_darkrangerhunter_blackarrow.jpg",
+       "name": "Ricochet",
+       "total": 522,
+       "type": 1
+      },
+      {
+       "guid": 1307008,
+       "icon": "spell_nature_lightning.jpg",
+       "name": "Lightning Aura",
+       "total": 250,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 2279,
+       "type": "Priest"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 978,
+       "type": "Paladin"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 563,
+       "type": "Druid"
+      }
+     ],
+     "total": 3820
+    },
+    "icon": "Warrior-Protection",
+    "id": 16,
+    "killingBlow": {
+     "abilityIcon": "inv_ammo_arrow_01.jpg",
+     "guid": 1272606,
+     "name": "Rain of Arrows",
+     "type": 1
+    },
+    "name": "Nahato Zz",
+    "overkill": 569,
+    "timestamp": 2623788,
+    "type": "Warrior"
+   }
+  ]
+ }
+}

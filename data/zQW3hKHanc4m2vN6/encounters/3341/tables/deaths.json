@@ -1,0 +1,3717 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 44,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 25,
+    "name": "Bauern Milch",
+    "overkill": 0,
+    "timestamp": 5523692,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1294928,
+       "icon": "spell_priest_shadoworbs.jpg",
+       "name": "Gravity Well",
+       "total": 7814,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 3231,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 546,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 391,
+     "sources": [
+      {
+       "name": "Umbral Void",
+       "total": 8360,
+       "type": "NPC"
+      },
+      {
+       "name": "Anara Chillwind",
+       "total": 3231,
+       "type": "Boss"
+      }
+     ],
+     "total": 11591
+    },
+    "deathWindow": 19206,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_priest_shadoworbs.jpg",
+       "guid": 1294928,
+       "name": "Gravity Well",
+       "type": 32
+      },
+      "amount": 2043,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 391,
+      "overkill": 1473,
+      "resisted": 391,
+      "sourceID": 124,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 5573502,
+      "type": "damage",
+      "unmitigatedAmount": 3907
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_priest_shadoworbs.jpg",
+       "guid": 1294928,
+       "name": "Gravity Well",
+       "type": 32
+      },
+      "amount": 4298,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 124,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 5572450,
+      "type": "damage",
+      "unmitigatedAmount": 3907
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_engineering_90_blackhole.jpg",
+       "guid": 1294914,
+       "name": "Umbral Collapse",
+       "type": 32
+      },
+      "amount": 546,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 124,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5571509,
+      "type": "damage",
+      "unmitigatedAmount": 496
+     }
+    ],
+    "fight": 44,
+    "guid": 1514170,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1164,
+       "type": 8
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 671,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 455,
+       "type": 8
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 225,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2225,
+       "type": 64
+      },
+      {
+       "guid": 1294928,
+       "icon": "spell_priest_shadoworbs.jpg",
+       "name": "Gravity Well",
+       "total": 167,
+       "type": 32
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 123,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1164,
+       "type": "Druid"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 680,
+       "type": "Druid"
+      },
+      {
+       "name": "Firedust Asheborn",
+       "total": 671,
+       "type": "Warrior"
+      }
+     ],
+     "total": 2515
+    },
+    "icon": "Warrior-Fury",
+    "id": 7,
+    "killingBlow": {
+     "abilityIcon": "spell_priest_shadoworbs.jpg",
+     "guid": 1294928,
+     "name": "Gravity Well",
+     "type": 32
+    },
+    "name": "Firedust Asheborn",
+    "overkill": 1473,
+    "timestamp": 5573509,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 5303,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4334,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 529,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 279,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 9637,
+       "type": "Boss"
+      },
+      {
+       "name": "Umbral Void",
+       "total": 529,
+       "type": "NPC"
+      }
+     ],
+     "total": 10166
+    },
+    "deathWindow": 31224,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1652,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1139,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "timestamp": 5585520,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_engineering_90_blackhole.jpg",
+       "guid": 1294914,
+       "name": "Umbral Collapse",
+       "type": 32
+      },
+      "amount": 529,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 124,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5571304,
+      "type": "damage",
+      "unmitigatedAmount": 529
+     }
+    ],
+    "fight": 44,
+    "guid": 6674972,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 993,
+       "type": 8
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 549,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 455,
+       "type": 8
+      },
+      {
+       "guid": 1310912,
+       "icon": "ability_paladin_judgementofthepure.jpg",
+       "name": "Light's Vigil (Rank 1)",
+       "total": 406,
+       "type": 2
+      },
+      {
+       "guid": 20007,
+       "icon": "spell_holy_blessingofstrength.jpg",
+       "name": "Holy Strength",
+       "total": 251,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2328,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 326,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 1448,
+       "type": "Druid"
+      },
+      {
+       "name": "Evo Godslayer",
+       "total": 800,
+       "type": "Rogue"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 406,
+       "type": "Paladin"
+      }
+     ],
+     "total": 2654
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 9,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Evo Godslayer",
+    "overkill": 1139,
+    "timestamp": 5585524,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 5833,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4990,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 2578,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 557,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 54,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 13401,
+       "type": "Boss"
+      },
+      {
+       "name": "Umbral Void",
+       "total": 557,
+       "type": "NPC"
+      }
+     ],
+     "total": 13958
+    },
+    "deathWindow": 54986,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1677,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 28,
+      "overkill": 1086,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 10,
+      "targetIsFriendly": true,
+      "timestamp": 5585520,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 3070,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 10,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_engineering_90_blackhole.jpg",
+       "guid": 1294914,
+       "name": "Umbral Collapse",
+       "type": 32
+      },
+      "amount": 557,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 124,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 10,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5571116,
+      "type": "damage",
+      "unmitigatedAmount": 507
+     }
+    ],
+    "fight": 44,
+    "guid": 3119133,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1986,
+       "type": 8
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 1830,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 1365,
+       "type": 8
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 1014,
+       "type": 8
+      },
+      {
+       "guid": 1310912,
+       "icon": "ability_paladin_judgementofthepure.jpg",
+       "name": "Light's Vigil (Rank 1)",
+       "total": 412,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 3089,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 2578,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 557,
+       "type": 32
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 244,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 4365,
+       "type": "Druid"
+      },
+      {
+       "name": "Oldy Jr",
+       "total": 1830,
+       "type": "Warrior"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 412,
+       "type": "Paladin"
+      }
+     ],
+     "total": 6607
+    },
+    "icon": "Warrior-Fury",
+    "id": 10,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Oldy Jr",
+    "overkill": 1086,
+    "timestamp": 5585527,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 5582,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 5582,
+       "type": "Boss"
+      }
+     ],
+     "total": 5582
+    },
+    "deathWindow": 4008,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1901,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 890,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 25,
+      "targetIsFriendly": true,
+      "timestamp": 5585521,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2791,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 25,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1328570,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Holy Binding",
+       "total": 665,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 665,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 665,
+       "type": "Priest"
+      }
+     ],
+     "total": 665
+    },
+    "icon": "Priest-Holy",
+    "id": 25,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Bauern Milch",
+    "overkill": 890,
+    "timestamp": 5585528,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 5303,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 3067,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 2474,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 1055,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 409,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 10844,
+       "type": "Boss"
+      },
+      {
+       "name": "Umbral Void",
+       "total": 1055,
+       "type": "NPC"
+      }
+     ],
+     "total": 11899
+    },
+    "deathWindow": 54987,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2458,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 333,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 5585521,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_engineering_90_blackhole.jpg",
+       "guid": 1294914,
+       "name": "Umbral Collapse",
+       "type": 32
+      },
+      "amount": 533,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 124,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5573043,
+      "type": "damage",
+      "unmitigatedAmount": 533
+     }
+    ],
+    "fight": 44,
+    "guid": 11588795,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2383,
+       "type": 8
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1095,
+       "type": 8
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 732,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 455,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2619,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 1695,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 229,
+       "type": 32
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 122,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2838,
+       "type": "Druid"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1095,
+       "type": "Druid"
+      },
+      {
+       "name": "Nyuki One",
+       "total": 732,
+       "type": "Paladin"
+      }
+     ],
+     "total": 4665
+    },
+    "icon": "Paladin-Retribution",
+    "id": 1,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Nyuki One",
+    "overkill": 333,
+    "timestamp": 5585535,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 6978,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4358,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1395,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 11336,
+       "type": "Boss"
+      }
+     ],
+     "total": 11336
+    },
+    "deathWindow": 35228,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 361,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 558,
+      "overkill": 1872,
+      "resisted": 558,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5589524,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2233,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 558,
+      "resisted": 558,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5585522,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 6720256,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 18881,
+       "icon": "spell_shadow_requiem.jpg",
+       "name": "Siphon Life (Rank 4)",
+       "total": 1618,
+       "type": 32
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 1014,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 455,
+       "type": 8
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 229,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 3138,
+       "type": 64
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 178,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Sukuna Sama",
+       "total": 1618,
+       "type": "Warlock"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 1469,
+       "type": "Druid"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 229,
+       "type": "Druid"
+      }
+     ],
+     "total": 3316
+    },
+    "icon": "Warlock-Affliction",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Sukuna Sama",
+    "overkill": 1872,
+    "timestamp": 5589543,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 7536,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4583,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 837,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 12119,
+       "type": "Boss"
+      }
+     ],
+     "total": 12119
+    },
+    "deathWindow": 35228,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 627,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 558,
+      "overkill": 1606,
+      "resisted": 558,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "timestamp": 5589524,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2791,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "timestamp": 5585520,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 6870075,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2185,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 682,
+       "type": 8
+      },
+      {
+       "guid": 19943,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash of Light (Rank 6)",
+       "total": 602,
+       "type": 2
+      },
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 383,
+       "type": 2
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 230,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4082,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2867,
+       "type": "Druid"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 602,
+       "type": "Paladin"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 383,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 230,
+       "type": "Druid"
+      }
+     ],
+     "total": 4082
+    },
+    "icon": "Druid-Restoration",
+    "id": 33,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Mr Loverlover",
+    "overkill": 1606,
+    "timestamp": 5589546,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 8373,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4446,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 2604,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 2066,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 15423,
+       "type": "Boss"
+      },
+      {
+       "name": "Umbral Void",
+       "total": 2066,
+       "type": "NPC"
+      }
+     ],
+     "total": 17489
+    },
+    "deathWindow": 58991,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1496,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1295,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 5589525,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_engineering_90_blackhole.jpg",
+       "guid": 1294914,
+       "name": "Umbral Collapse",
+       "type": 32
+      },
+      "amount": 516,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 124,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 5585729,
+      "type": "damage",
+      "unmitigatedAmount": 516
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2791,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 5585522,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 731833,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 4418,
+       "type": 8
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 1891,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1289,
+       "type": 2
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1149,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 455,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4446,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 2399,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 2066,
+       "type": 32
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 630,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 4873,
+       "type": "Druid"
+      },
+      {
+       "name": "Kenpachi Zaaraki",
+       "total": 2230,
+       "type": "Rogue"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 1289,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1149,
+       "type": "Druid"
+      }
+     ],
+     "total": 9541
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 2,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Kenpachi Zaaraki",
+    "overkill": 1295,
+    "timestamp": 5589550,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 8596,
+       "type": 32
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 1150,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 56,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 8596,
+       "type": "Boss"
+      },
+      {
+       "name": "Umbral Void",
+       "total": 1150,
+       "type": "NPC"
+      }
+     ],
+     "total": 9746
+    },
+    "deathWindow": 17145,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2792,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 278,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 5589523,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2763,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 28,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 5585521,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2763,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 28,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1323968,
+       "icon": "racial_troll_berserk.jpg",
+       "name": "Gore Drinker",
+       "total": 497,
+       "type": 1
+      },
+      {
+       "guid": 20343,
+       "icon": "spell_holy_healingaura.jpg",
+       "name": "Judgement of Light (Rank 4)",
+       "total": 488,
+       "type": 2
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 106,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 553,
+       "type": 32
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 538,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Arnok Uruk",
+       "total": 985,
+       "type": "Warrior"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 106,
+       "type": "Druid"
+      }
+     ],
+     "total": 1091
+    },
+    "icon": "Warrior-Fury",
+    "id": 22,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Arnok Uruk",
+    "overkill": 278,
+    "timestamp": 5589554,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 7535,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 838,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 7535,
+       "type": "Boss"
+      }
+     ],
+     "total": 7535
+    },
+    "deathWindow": 8010,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1844,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 947,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 5589523,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2232,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 559,
+      "resisted": 558,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 5585521,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 6796760,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 901,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 901,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 901,
+       "type": "Druid"
+      }
+     ],
+     "total": 901
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Joga Bonito",
+    "overkill": 947,
+    "timestamp": 5589560,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 7536,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 3026,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 2344,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1097,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 12906,
+       "type": "Boss"
+      }
+     ],
+     "total": 12906
+    },
+    "deathWindow": 58991,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1564,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1227,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 29,
+      "targetIsFriendly": true,
+      "timestamp": 5589525,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2233,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 558,
+      "resisted": 558,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 29,
+      "targetIsFriendly": true,
+      "timestamp": 5585521,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 29,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 7499744,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 4176,
+       "type": 8
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1156,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 455,
+       "type": 8
+      },
+      {
+       "guid": 1310912,
+       "icon": "ability_paladin_judgementofthepure.jpg",
+       "name": "Light's Vigil (Rank 1)",
+       "total": 416,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 3026,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 1752,
+       "type": 64
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 1425,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 4631,
+       "type": "Druid"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1156,
+       "type": "Druid"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 416,
+       "type": "Paladin"
+      }
+     ],
+     "total": 6203
+    },
+    "icon": "Mage-Fire",
+    "id": 29,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Agnes Sunflame",
+    "overkill": 1227,
+    "timestamp": 5589563,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 7815,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4365,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 558,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 12180,
+       "type": "Boss"
+      }
+     ],
+     "total": 12180
+    },
+    "deathWindow": 35228,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 485,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "overkill": 2027,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "timestamp": 5589524,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2791,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "timestamp": 5585520,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 44,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "timestamp": 5581513,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 2165871,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 2547,
+       "type": 8
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1096,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 455,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2083,
+       "type": 64
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 2015,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 3002,
+       "type": "Druid"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1096,
+       "type": "Druid"
+      }
+     ],
+     "total": 4098
+    },
+    "icon": "Shaman-Elemental",
+    "id": 30,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Ziz Questionable",
+    "overkill": 2027,
+    "timestamp": 5589564,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 44,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 25,
+    "name": "Bauern Milch",
+    "overkill": 0,
+    "timestamp": 5600550,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271351,
+       "icon": "spell_nature_moonglow.jpg",
+       "name": "Lunar Mark",
+       "total": 15092,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 14039,
+       "type": 1
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 7837,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 3926,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 1445,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 741,
+     "damageAbilities": [],
+     "overheal": 38751,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 40894,
+       "type": "Boss"
+      },
+      {
+       "name": "Umbral Void",
+       "total": 1445,
+       "type": "NPC"
+      }
+     ],
+     "total": 42339
+    },
+    "deathWindow": 58633,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1308,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 2853,
+      "overkill": 515,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "timestamp": 5603346,
+      "type": "damage",
+      "unmitigatedAmount": 4676
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1728,
+      "blocked": 105,
+      "fight": 44,
+      "hitType": 4,
+      "isAoE": false,
+      "mitigated": 2972,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "timestamp": 5601344,
+      "type": "damage",
+      "unmitigatedAmount": 4700
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1005,
+      "fight": 44,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 1786,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "timestamp": 5597509,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     }
+    ],
+    "fight": 44,
+    "guid": 7441453,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 9705,
+       "type": 8
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 3869,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 3606,
+       "type": 8
+      },
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 2671,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 2096,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271351,
+       "icon": "spell_nature_moonglow.jpg",
+       "name": "Lunar Mark",
+       "total": 13778,
+       "type": 64
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 5147,
+       "type": 1
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 2988,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2913,
+       "type": 64
+      },
+      {
+       "guid": 1294914,
+       "icon": "inv_engineering_90_blackhole.jpg",
+       "name": "Umbral Collapse",
+       "total": 1445,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 10468,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 7774,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 4939,
+       "type": "Druid"
+      },
+      {
+       "name": "Nahato Zz",
+       "total": 3090,
+       "type": "Warrior"
+      }
+     ],
+     "total": 26271
+    },
+    "icon": "Warrior-Protection",
+    "id": 16,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Nahato Zz",
+    "overkill": 515,
+    "timestamp": 5603360,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1294728,
+       "icon": "ability_druid_starfall.jpg",
+       "name": "Starfall",
+       "total": 6931,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 494,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 6931,
+       "type": "Boss"
+      }
+     ],
+     "total": 6931
+    },
+    "deathWindow": 1,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_starfall.jpg",
+       "guid": 1294728,
+       "name": "Starfall",
+       "type": 64
+      },
+      "amount": 2445,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 30,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 5993230,
+      "type": "damage",
+      "unmitigatedAmount": 2475
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_starfall.jpg",
+       "guid": 1294728,
+       "name": "Starfall",
+       "type": 64
+      },
+      "amount": 2228,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 247,
+      "resisted": 248,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 5993229,
+      "type": "damage",
+      "unmitigatedAmount": 2475
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_druid_starfall.jpg",
+       "guid": 1294728,
+       "name": "Starfall",
+       "type": 64
+      },
+      "amount": 2228,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 247,
+      "resisted": 248,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 5993229,
+      "type": "damage",
+      "unmitigatedAmount": 2475
+     }
+    ],
+    "fight": 45,
+    "guid": 11588795,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Paladin-Retribution",
+    "id": 1,
+    "killingBlow": {
+     "abilityIcon": "ability_druid_starfall.jpg",
+     "guid": 1294728,
+     "name": "Starfall",
+     "type": 64
+    },
+    "name": "Nyuki One",
+    "overkill": 30,
+    "timestamp": 5993255,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271351,
+       "icon": "spell_nature_moonglow.jpg",
+       "name": "Lunar Mark",
+       "total": 7666,
+       "type": 64
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 1533,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 1302,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 10501,
+       "type": "Boss"
+      }
+     ],
+     "total": 10501
+    },
+    "deathWindow": 24218,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_moonglow.jpg",
+       "guid": 1271351,
+       "name": "Lunar Mark",
+       "type": 64
+      },
+      "amount": 100,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 589,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 6021107,
+      "type": "damage",
+      "unmitigatedAmount": 689
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_arcane_starfire.jpg",
+       "guid": 1294848,
+       "name": "Lunar Cascade",
+       "type": 64
+      },
+      "amount": 1533,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 6020668,
+      "type": "damage",
+      "unmitigatedAmount": 1533
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_moonglow.jpg",
+       "guid": 1271351,
+       "name": "Lunar Mark",
+       "type": 64
+      },
+      "amount": 695,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 6020096,
+      "type": "damage",
+      "unmitigatedAmount": 695
+     }
+    ],
+    "fight": 45,
+    "guid": 6720256,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1391,
+       "type": 8
+      },
+      {
+       "guid": 18881,
+       "icon": "spell_shadow_requiem.jpg",
+       "name": "Siphon Life (Rank 4)",
+       "total": 1164,
+       "type": 32
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 962,
+       "type": 2
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 936,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271351,
+       "icon": "spell_nature_moonglow.jpg",
+       "name": "Lunar Mark",
+       "total": 3738,
+       "type": 64
+      },
+      {
+       "guid": 1271100,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Lunar Venting",
+       "total": 715,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 1391,
+       "type": "Druid"
+      },
+      {
+       "name": "Sukuna Sama",
+       "total": 1164,
+       "type": "Warlock"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 962,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 936,
+       "type": "Druid"
+      }
+     ],
+     "total": 4453
+    },
+    "icon": "Warlock-Affliction",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_moonglow.jpg",
+     "guid": 1271351,
+     "name": "Lunar Mark",
+     "type": 64
+    },
+    "name": "Sukuna Sama",
+    "overkill": 589,
+    "timestamp": 6021107,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 4744,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4526,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 838,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 9270,
+       "type": "Boss"
+      }
+     ],
+     "total": 9270
+    },
+    "deathWindow": 31226,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1984,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 559,
+      "overkill": 248,
+      "resisted": 558,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 6051895,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 6047891,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_arcane_starfire.jpg",
+       "guid": 1294848,
+       "name": "Lunar Cascade",
+       "type": 64
+      },
+      "amount": 1438,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 6026669,
+      "type": "damage",
+      "unmitigatedAmount": 1438
+     }
+    ],
+    "fight": 45,
+    "guid": 12840985,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1193,
+       "type": 8
+      },
+      {
+       "guid": 1238214,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 2)",
+       "total": 1017,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 546,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2756,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2756,
+       "type": "Druid"
+      }
+     ],
+     "total": 2756
+    },
+    "icon": "Druid-Balance",
+    "id": 26,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Barf Yznarf",
+    "overkill": 248,
+    "timestamp": 6051927,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271351,
+       "icon": "spell_nature_moonglow.jpg",
+       "name": "Lunar Mark",
+       "total": 6289,
+       "type": 64
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 5024,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4437,
+       "type": 64
+      },
+      {
+       "guid": 1271414,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Collapsing Star",
+       "total": 530,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 558,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 15750,
+       "type": "Boss"
+      },
+      {
+       "name": "Anara Chillwind",
+       "total": 530,
+       "type": "NPC"
+      }
+     ],
+     "total": 16280
+    },
+    "deathWindow": 36793,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2507,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "overkill": 5,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 6051897,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2512,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 6047891,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_wispsplode.jpg",
+       "guid": 1271414,
+       "name": "Collapsing Star",
+       "type": 64
+      },
+      "amount": 530,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 123,
+      "sourceInstance": 9,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 6030864,
+      "type": "damage",
+      "unmitigatedAmount": 530
+     }
+    ],
+    "fight": 45,
+    "guid": 6796760,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 3576,
+       "type": 8
+      },
+      {
+       "guid": 10329,
+       "icon": "spell_holy_holybolt.jpg",
+       "name": "Holy Light (Rank 8)",
+       "total": 1797,
+       "type": 2
+      },
+      {
+       "guid": 17534,
+       "icon": "temp.jpg",
+       "name": "Healing Potion",
+       "total": 1640,
+       "type": 1
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1361,
+       "type": 2
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1095,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271351,
+       "icon": "spell_nature_moonglow.jpg",
+       "name": "Lunar Mark",
+       "total": 4656,
+       "type": 64
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4437,
+       "type": 64
+      },
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 965,
+       "type": 32
+      },
+      {
+       "guid": 1271414,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Collapsing Star",
+       "total": 530,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 4122,
+       "type": "Druid"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 2370,
+       "type": "Paladin"
+      },
+      {
+       "name": "Joga Bonito",
+       "total": 1640,
+       "type": "Hunter"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 1361,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1095,
+       "type": "Druid"
+      }
+     ],
+     "total": 10588
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Joga Bonito",
+    "overkill": 5,
+    "timestamp": 6051931,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 4744,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 4300,
+       "type": 64
+      },
+      {
+       "guid": 1271352,
+       "icon": "artifactability_balancedruid_newmoon.jpg",
+       "name": "Umbral Mark",
+       "total": 3637,
+       "type": 32
+      },
+      {
+       "guid": 1271414,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Collapsing Star",
+       "total": 531,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 838,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 12681,
+       "type": "Boss"
+      },
+      {
+       "name": "Anara Chillwind",
+       "total": 531,
+       "type": "NPC"
+      }
+     ],
+     "total": 13212
+    },
+    "deathWindow": 31226,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1056,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 279,
+      "overkill": 1456,
+      "resisted": 279,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "timestamp": 6051895,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2232,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 559,
+      "resisted": 558,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "timestamp": 6047891,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "artifactability_balancedruid_newmoon.jpg",
+       "guid": 1271352,
+       "name": "Umbral Mark",
+       "type": 32
+      },
+      "amount": 1181,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 6043154,
+      "type": "damage",
+      "unmitigatedAmount": 1181
+     }
+    ],
+    "fight": 45,
+    "guid": 2165871,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2186,
+       "type": 8
+      },
+      {
+       "guid": 10623,
+       "icon": "spell_nature_healingwavegreater.jpg",
+       "name": "Chain Heal (Rank 3)",
+       "total": 1202,
+       "type": 8
+      },
+      {
+       "guid": 1238214,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 2)",
+       "total": 1032,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 683,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2870,
+       "type": 64
+      },
+      {
+       "guid": 1271352,
+       "icon": "artifactability_balancedruid_newmoon.jpg",
+       "name": "Umbral Mark",
+       "total": 1886,
+       "type": 32
+      },
+      {
+       "guid": 1271414,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Collapsing Star",
+       "total": 347,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 3901,
+       "type": "Druid"
+      },
+      {
+       "name": "Ziz Questionable",
+       "total": 1202,
+       "type": "Shaman"
+      }
+     ],
+     "total": 5103
+    },
+    "icon": "Shaman-Elemental",
+    "id": 30,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Ziz Questionable",
+    "overkill": 1456,
+    "timestamp": 6051933,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271047,
+       "icon": "ability_warlock_shadowfurytga.jpg",
+       "name": "Umbral Venting",
+       "total": 5023,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2984,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 559,
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 8007,
+       "type": "Boss"
+      }
+     ],
+     "total": 8007
+    },
+    "deathWindow": 28228,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 1793,
+      "fight": 45,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 559,
+      "overkill": 439,
+      "resisted": 558,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 6051896,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+       "guid": 1271047,
+       "name": "Umbral Venting",
+       "type": 32
+      },
+      "amount": 2791,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 6047891,
+      "type": "damage",
+      "unmitigatedAmount": 2791
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_arcane_starfire.jpg",
+       "guid": 1294848,
+       "name": "Lunar Cascade",
+       "type": 64
+      },
+      "amount": 1462,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 6026669,
+      "type": "damage",
+      "unmitigatedAmount": 1462
+     }
+    ],
+    "fight": 45,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1238214,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 2)",
+       "total": 1080,
+       "type": 8
+      },
+      {
+       "guid": 10838,
+       "icon": "spell_holy_heal.jpg",
+       "name": "First Aid",
+       "total": 250,
+       "type": 1
+      },
+      {
+       "guid": 10623,
+       "icon": "spell_nature_healingwavegreater.jpg",
+       "name": "Chain Heal (Rank 3)",
+       "total": 188,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 1518,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 1080,
+       "type": "Druid"
+      },
+      {
+       "name": "Mugisan Xii",
+       "total": 250,
+       "type": "Mage"
+      },
+      {
+       "name": "Ziz Questionable",
+       "total": 188,
+       "type": "Shaman"
+      }
+     ],
+     "total": 1518
+    },
+    "icon": "Mage-Arcane",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+     "guid": 1271047,
+     "name": "Umbral Venting",
+     "type": 32
+    },
+    "name": "Mugisan Xii",
+    "overkill": 439,
+    "timestamp": 6051935,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271352,
+       "icon": "artifactability_balancedruid_newmoon.jpg",
+       "name": "Umbral Mark",
+       "total": 12092,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 2988,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Anara Chillwind",
+       "total": 15080,
+       "type": "Boss"
+      }
+     ],
+     "total": 15080
+    },
+    "deathWindow": 43490,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "artifactability_balancedruid_newmoon.jpg",
+       "guid": 1271352,
+       "name": "Umbral Mark",
+       "type": 32
+      },
+      "amount": 707,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 495,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 6064159,
+      "type": "damage",
+      "unmitigatedAmount": 1202
+     },
+     {
+      "ability": {
+       "abilityIcon": "artifactability_balancedruid_newmoon.jpg",
+       "guid": 1271352,
+       "name": "Umbral Mark",
+       "type": 32
+      },
+      "amount": 1185,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 6061165,
+      "type": "damage",
+      "unmitigatedAmount": 1185
+     },
+     {
+      "ability": {
+       "abilityIcon": "artifactability_balancedruid_newmoon.jpg",
+       "guid": 1271352,
+       "name": "Umbral Mark",
+       "type": 32
+      },
+      "amount": 1215,
+      "fight": 45,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 122,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 6058153,
+      "type": "damage",
+      "unmitigatedAmount": 1215
+     }
+    ],
+    "fight": 45,
+    "guid": 2348326,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 3284,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2185,
+       "type": 8
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1620,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 455,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271352,
+       "icon": "artifactability_balancedruid_newmoon.jpg",
+       "name": "Umbral Mark",
+       "total": 6580,
+       "type": 32
+      },
+      {
+       "guid": 1294848,
+       "icon": "spell_arcane_starfire.jpg",
+       "name": "Lunar Cascade",
+       "total": 964,
+       "type": 64
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 5924,
+       "type": "Druid"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1620,
+       "type": "Druid"
+      }
+     ],
+     "total": 7544
+    },
+    "icon": "Paladin-Holy",
+    "id": 5,
+    "killingBlow": {
+     "abilityIcon": "artifactability_balancedruid_newmoon.jpg",
+     "guid": 1271352,
+     "name": "Umbral Mark",
+     "type": 32
+    },
+    "name": "Arthas Lichtschwur",
+    "overkill": 495,
+    "timestamp": 6064159,
+    "type": "Paladin"
+   }
+  ]
+ }
+}

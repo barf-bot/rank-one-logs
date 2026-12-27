@@ -1,0 +1,3213 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 3,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 19,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 10,
+      "max": 2008,
+      "min": 119,
+      "total": 5563,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 601,
+      "min": 227,
+      "total": 1081,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 1884,
+      "min": 1456,
+      "total": 9735,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 16,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 11,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 23661,
+    "sources": [
+     {
+      "name": "Kathris",
+      "total": 13188,
+      "type": "Boss"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 1721,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 1470,
+      "type": "Warrior"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 111,
+      "actorIcon": "custom-icon-ability_warlock_haunt.jpg",
+      "actorName": "Kathris",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 8,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 2008,
+        "min": 1445,
+        "total": 3453,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 1884,
+        "min": 1456,
+        "total": 9735,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 14,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 10,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 3,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 22653,
+      "sources": [
+       {
+        "name": "Kathris",
+        "total": 13188,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 11743,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 1445,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 13188,
+      "type": 1,
+      "uses": 22
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 20,
+      "actorIcon": "Hunter",
+      "actorName": "Joga Bonito",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 348,
+        "min": 258,
+        "total": 1721,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 791,
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 1721,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 1168,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 553,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1721,
+      "type": 1,
+      "uses": 6
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 3,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 5,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 270,
+        "min": 119,
+        "total": 389,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 601,
+        "min": 227,
+        "total": 1081,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 2,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 217,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 1470,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 1470,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1470,
+      "type": 1,
+      "uses": 7
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 11743,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 1470,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 1445,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 1168,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 553,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 16379,
+    "type": 1,
+    "uses": 35
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 310,
+      "min": 310,
+      "total": 310,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 692,
+      "min": 579,
+      "total": 1271,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 641,
+      "min": 641,
+      "total": 641,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 78,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 692,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 641,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 579,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 310,
+      "type": "Rogue"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 692,
+        "min": 692,
+        "total": 692,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 692,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 692,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 692,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 14,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 641,
+        "min": 641,
+        "total": 641,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 641,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 641,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 641,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 579,
+        "min": 579,
+        "total": 579,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 579,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 579,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 579,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 9,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 310,
+        "min": 310,
+        "total": 310,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 78,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 310,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 310,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 310,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 692,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 641,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 579,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 310,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2222,
+    "type": 4,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "ability_hunter_swiftstrike.jpg",
+    "actor": 20,
+    "actorIcon": "Hunter",
+    "actorName": "Joga Bonito",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 14269,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 339,
+      "min": 339,
+      "total": 339,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mongoose Bite (Rank 2)",
+    "overheal": 91,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 339,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 339,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 339,
+    "type": 1,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_warlock_haunt.jpg",
+    "actor": 111,
+    "actorIcon": "custom-icon-ability_warlock_haunt.jpg",
+    "actorName": "Kathris",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269554,
+    "hitCount": 196,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 125,
+      "max": 1089,
+      "min": 475,
+      "total": 89894,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 71,
+      "max": 1210,
+      "min": 651,
+      "total": 59431,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 4,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Haunt",
+    "overheal": 15015,
+    "sources": [
+     {
+      "name": "Kathris",
+      "total": 149325,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 12441,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 11439,
+      "type": "Priest"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 10204,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 8993,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 8086,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 149325,
+    "type": 32,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_nature_cyclone.jpg",
+    "actor": 26,
+    "actorIcon": "Druid",
+    "actorName": "Barf Yznarf",
+    "actorType": "Druid",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1278759,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 204,
+      "min": 204,
+      "total": 408,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hurricane (Rank 3)",
+    "sources": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Barf Yznarf",
+      "total": 408,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 408,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 408,
+    "type": 8,
+    "uptime": 1005,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "spell_shadow_possession.jpg",
+    "actor": 111,
+    "actorIcon": "custom-icon-ability_warlock_haunt.jpg",
+    "actorName": "Kathris",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289435,
+    "hitCount": 20,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 12,
+      "max": 2013,
+      "min": 1075,
+      "total": 18117,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 8,
+      "max": 2743,
+      "min": 1198,
+      "total": 13666,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Tortured Mind",
+    "overheal": 3769,
+    "sources": [
+     {
+      "name": "Kathris",
+      "total": 31783,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 4467,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 4130,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 3235,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 2830,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 2815,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 31783,
+    "type": 32,
+    "uptime": 34238,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 462891,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 143,
+      "min": 143,
+      "total": 143,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 304,
+      "min": 304,
+      "total": 304,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Whirlwind",
+    "overheal": 79,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 447,
+      "type": "Warrior"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "ability_whirlwind.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 462891,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 143,
+        "min": 143,
+        "total": 143,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 304,
+        "min": 304,
+        "total": 304,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Whirlwind",
+      "overheal": 79,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 447,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 447,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 447,
+      "type": 1
+     },
+     {
+      "abilityIcon": "ability_whirlwind.jpg",
+      "actor": 22,
+      "actorIcon": "Warrior",
+      "actorName": "Arnok Uruk",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 462891,
+      "hitCount": 0,
+      "hitdetails": [],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Whirlwind",
+      "sources": [],
+      "targets": [],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 0,
+      "type": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 447,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 447,
+    "type": 1
+   },
+   {
+    "abilityIcon": "ability_backstab.jpg",
+    "actor": 7,
+    "actorIcon": "Warrior",
+    "actorName": "Firedust Asheborn",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 412613,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 46,
+      "min": 46,
+      "total": 184,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Deep Wound",
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 184,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 184,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 184,
+    "type": 1
+   },
+   {
+    "abilityIcon": "inv_shadowflame_debuff.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269557,
+    "hitCount": 44,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1016,
+      "count": 44,
+      "max": 3936,
+      "min": 1679,
+      "total": 94780,
+      "totalReduced": 93764,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Fractured Soul",
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 13987,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 12076,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 12000,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 9640,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 8227,
+      "type": "Warrior"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 9,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 7,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 2194,
+        "min": 1818,
+        "total": 13987,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 13987,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 3824,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 2194,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 2085,
+        "type": "Mage"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 2070,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 1996,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 13987,
+      "type": 32,
+      "uptime": 3988
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 12,
+      "actorIcon": "Warlock",
+      "actorName": "Qwerty Bane",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 2194,
+        "min": 1818,
+        "total": 12076,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 12076,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 2194,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 2085,
+        "type": "Mage"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 2071,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 1996,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 1912,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 12076,
+      "type": 32,
+      "uptime": 18
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 6,
+        "max": 2194,
+        "min": 1818,
+        "total": 12000,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 12000,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 3992,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 2194,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 2085,
+        "type": "Mage"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 1911,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 1818,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 12000,
+      "type": 32,
+      "uptime": 4008
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 14,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 3,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 3936,
+        "min": 1769,
+        "total": 9640,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 9640,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 7871,
+        "type": "Druid"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Erzdruide Ranni",
+        "total": 1769,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 9640,
+      "type": 32,
+      "uptime": 3995
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 3,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 2750,
+        "min": 2727,
+        "total": 8227,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 8227,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 5500,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Arnok Uruk",
+        "total": 2727,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 8227,
+      "type": 32,
+      "uptime": 3995
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 15,
+      "actorIcon": "Hunter",
+      "actorName": "Illinari Moonshadow",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 2071,
+        "min": 1818,
+        "total": 7779,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 7779,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 4142,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 3637,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 7779,
+      "type": 32,
+      "uptime": 3996
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 1,
+      "actorIcon": "Paladin",
+      "actorName": "Nyuki One",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 4,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 2071,
+        "min": 1818,
+        "total": 7778,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 7778,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 4141,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 3637,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 7778,
+      "type": 32,
+      "uptime": 4014
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 5,
+      "actorIcon": "Paladin",
+      "actorName": "Arthas Lichtschwur",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 3,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 2112,
+        "min": 2112,
+        "total": 6336,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Paladin-Holy",
+        "name": "Arthas Lichtschwur",
+        "total": 6336,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Holy",
+        "name": "Arthas Lichtschwur",
+        "total": 6336,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 6336,
+      "type": 32,
+      "uptime": 5997
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 22,
+      "actorIcon": "Warrior",
+      "actorName": "Arnok Uruk",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 2750,
+        "min": 2727,
+        "total": 5477,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Arnok Uruk",
+        "total": 5477,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 2750,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Arnok Uruk",
+        "total": 2727,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 5477,
+      "type": 32,
+      "uptime": 2007
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 10,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 2727,
+        "min": 2727,
+        "total": 2727,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 2727,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 2727,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 2727,
+      "type": 32,
+      "uptime": 1988
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 33,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1831,
+        "min": 1831,
+        "total": 1831,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 1831,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 1831,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1831,
+      "type": 32,
+      "uptime": 2008
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 30,
+      "actorIcon": "Shaman",
+      "actorName": "Ziz Questionable",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1816,
+        "min": 1816,
+        "total": 1816,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 1816,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 1816,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1816,
+      "type": 32,
+      "uptime": 2008
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 25,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 1016,
+        "count": 1,
+        "max": 1721,
+        "min": 1721,
+        "total": 1721,
+        "totalReduced": 705,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 1721,
+        "totalReduced": 705,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 1721,
+        "totalReduced": 705,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1721,
+      "totalReduced": 705,
+      "type": 32,
+      "uptime": 1988
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 20,
+      "actorIcon": "Hunter",
+      "actorName": "Joga Bonito",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1706,
+        "min": 1706,
+        "total": 1706,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 1706,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 1706,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1706,
+      "type": 32,
+      "uptime": 2001
+     },
+     {
+      "abilityIcon": "inv_shadowflame_debuff.jpg",
+      "actor": 26,
+      "actorIcon": "Druid",
+      "actorName": "Barf Yznarf",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269557,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1679,
+        "min": 1679,
+        "total": 1679,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Fractured Soul",
+      "sources": [
+       {
+        "icon": "Druid-Balance",
+        "name": "Barf Yznarf",
+        "total": 1679,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Balance",
+        "name": "Barf Yznarf",
+        "total": 1679,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1679,
+      "type": 32,
+      "uptime": 2008
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 12728,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 12424,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 8250,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 7984,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 7871,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 94780,
+    "totalReduced": 93764,
+    "type": 32,
+    "uptime": 6020
+   },
+   {
+    "abilityIcon": "inv_misc_stonetablet_10.jpg",
+    "actor": 7,
+    "actorIcon": "Warrior",
+    "actorName": "Firedust Asheborn",
+    "actorType": "Warrior",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1265634,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 69,
+      "min": 69,
+      "total": 69,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 120,
+      "min": 120,
+      "total": 120,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ancient Power",
+    "overheal": 8,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 189,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 189,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 189,
+    "type": 64
+   },
+   {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "actor": 26,
+    "actorIcon": "Druid",
+    "actorName": "Barf Yznarf",
+    "actorType": "Druid",
+    "critHitCount": 0,
+    "critTickCount": 2,
+    "guid": 9835,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 303,
+      "min": 303,
+      "total": 303,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 216,
+      "min": 216,
+      "total": 216,
+      "type": "Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 432,
+      "min": 431,
+      "total": 863,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Moonfire (Rank 10)",
+    "sources": [
+     {
+      "icon": "Druid-Balance",
+      "name": "Barf Yznarf",
+      "total": 1382,
+      "type": "Druid"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 1382,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 3,
+    "tickMissCount": 0,
+    "total": 1382,
+    "type": 64,
+    "uptime": 10319,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_hunter_animalhandler.jpg",
+    "composite": true,
+    "critHitCount": 4,
+    "critTickCount": 0,
+    "guid": 1312637,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 42,
+      "min": 42,
+      "total": 42,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 86,
+      "min": 81,
+      "total": 335,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Summon Hawk",
+    "overheal": 23,
+    "sources": [
+     {
+      "name": "Hawk",
+      "total": 377,
+      "type": "Pet"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 44,
+      "actorIcon": "abilities/ability_hunter_animalhandler.jpg",
+      "actorName": "Hawk",
+      "actorType": "Pet",
+      "critHitCount": 4,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 5,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 42,
+        "min": 42,
+        "total": 42,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 86,
+        "min": 81,
+        "total": 335,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 1,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 23,
+      "sources": [
+       {
+        "name": "Hawk",
+        "total": 377,
+        "type": "Pet"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 377,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 377,
+      "type": 1,
+      "uptime": 3991,
+      "uses": 6
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 377,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 377,
+    "type": 1,
+    "uptime": 3991
+   },
+   {
+    "abilityIcon": "ability_hunter_quickshot.jpg",
+    "actor": 20,
+    "actorIcon": "Hunter",
+    "actorName": "Joga Bonito",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13553,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 147,
+      "min": 147,
+      "total": 147,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Serpent Sting (Rank 6)",
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 147,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 147,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 1,
+    "tickMissCount": 0,
+    "total": 147,
+    "type": 8,
+    "uptime": 3471,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_possession.jpg",
+    "actor": 111,
+    "actorIcon": "custom-icon-ability_warlock_haunt.jpg",
+    "actorName": "Kathris",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294620,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 26,
+      "max": 752,
+      "min": 510,
+      "total": 16077,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Aura of Fear",
+    "overheal": 168,
+    "sources": [
+     {
+      "name": "Kathris",
+      "total": 16077,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 3954,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3894,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 3492,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 1530,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 1337,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 26,
+    "tickMissCount": 0,
+    "total": 16077,
+    "type": 32,
+    "uptime": 26522
+   },
+   {
+    "abilityIcon": "ability_marksmanship.jpg",
+    "actor": 20,
+    "actorIcon": "Hunter",
+    "actorName": "Joga Bonito",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1279715,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 142,
+      "min": 142,
+      "total": 142,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 174,
+      "min": 158,
+      "total": 332,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Volley (Rank 3)",
+    "overheal": 15,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 474,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 174,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 158,
+      "type": "Priest"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 142,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 474,
+    "type": 64,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_holy_auraoflight.jpg",
+    "actor": 7,
+    "actorIcon": "Warrior",
+    "actorName": "Firedust Asheborn",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 10301,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 41,
+      "min": 37,
+      "total": 189,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Retribution Aura (Rank 5)",
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 189,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 189,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 189,
+    "type": 2
+   },
+   {
+    "abilityIcon": "ability_hunter_animalhandler.jpg",
+    "actor": 20,
+    "actorIcon": "Hunter",
+    "actorName": "Joga Bonito",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 39,
+      "min": 39,
+      "total": 39,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Summon Hawk (Rank 1)",
+    "overheal": 76,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 39,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 39,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 39,
+    "type": 1,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_rogue_envelopingshadows.jpg",
+    "actor": 111,
+    "actorIcon": "custom-icon-ability_warlock_haunt.jpg",
+    "actorName": "Kathris",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289433,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 52,
+      "max": 993,
+      "min": 567,
+      "total": 39183,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shadow Vent",
+    "sources": [
+     {
+      "name": "Kathris",
+      "total": 39183,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 9623,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 6900,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 6355,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 4326,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Barf Yznarf",
+      "total": 2801,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 52,
+    "tickMissCount": 0,
+    "total": 39183,
+    "type": 32,
+    "uptime": 33499,
+    "uses": 52
+   },
+   {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1680,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 260,
+      "min": 207,
+      "total": 467,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 610,
+      "min": 610,
+      "total": 610,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Whirlwind",
+    "overheal": 260,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 870,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 207,
+      "type": "Warrior"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "ability_whirlwind.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 1680,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 260,
+        "min": 260,
+        "total": 260,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 610,
+        "min": 610,
+        "total": 610,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Whirlwind",
+      "overheal": 145,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 870,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 870,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 870,
+      "type": 1,
+      "uses": 15
+     },
+     {
+      "abilityIcon": "ability_whirlwind.jpg",
+      "actor": 22,
+      "actorIcon": "Warrior",
+      "actorName": "Arnok Uruk",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1680,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 207,
+        "min": 207,
+        "total": 207,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Whirlwind",
+      "overheal": 115,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Arnok Uruk",
+        "total": 207,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 207,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 207,
+      "type": 1,
+      "uses": 11
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 1077,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1077,
+    "type": 1,
+    "uses": 26
+   },
+   {
+    "abilityIcon": "spell_nature_bloodlust.jpg",
+    "actor": 7,
+    "actorIcon": "Warrior",
+    "actorName": "Firedust Asheborn",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 23894,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 459,
+      "min": 459,
+      "total": 459,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Bloodthirst (Rank 4)",
+    "overheal": 254,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 459,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 459,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 459,
+    "type": 1,
+    "uptime": 124568,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "ability_meleedamage.jpg",
+    "actor": 20,
+    "actorIcon": "Hunter",
+    "actorName": "Joga Bonito",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 14266,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Raptor Strike (Rank 8)",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 1,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_deathsembrace.jpg",
+    "actor": 111,
+    "actorIcon": "custom-icon-ability_warlock_haunt.jpg",
+    "actorName": "Kathris",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269546,
+    "hitCount": 17,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 17,
+      "max": 3224,
+      "min": 2512,
+      "total": 48159,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shriek",
+    "overheal": 279,
+    "sources": [
+     {
+      "name": "Kathris",
+      "total": 48159,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 3224,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 3070,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 3070,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 2791,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 2791,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 48159,
+    "type": 32,
+    "uptime": 6014,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "spell_shadow_shadowbolt.jpg",
+    "actor": 111,
+    "actorIcon": "custom-icon-ability_warlock_haunt.jpg",
+    "actorName": "Kathris",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269404,
+    "hitCount": 14,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 14,
+      "max": 9644,
+      "min": 1082,
+      "total": 51738,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shrouding Bolt",
+    "overheal": 2596,
+    "sources": [
+     {
+      "name": "Kathris",
+      "total": 51738,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 23362,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 19415,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 3990,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 2681,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 1170,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 51738,
+    "type": 32,
+    "uptime": 75042,
+    "uses": 5
+   },
+   {
+    "abilityIcon": "spell_nature_windfury.jpg",
+    "actor": 7,
+    "actorIcon": "Warrior",
+    "actorName": "Firedust Asheborn",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 10610,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 298,
+      "min": 298,
+      "total": 298,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Windfury Totem (Rank 3)",
+    "overheal": 165,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 298,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 298,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 298,
+    "type": 1
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 203642
+ }
+}

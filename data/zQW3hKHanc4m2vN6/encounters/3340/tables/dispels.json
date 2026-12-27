@@ -1,0 +1,134 @@
+{
+ "data": {
+  "entries": [
+   {
+    "entries": [
+     {
+      "abilityIcon": "ability_creature_cursed_03.jpg",
+      "details": [
+       {
+        "abilities": [
+         {
+          "name": "Remove Curse",
+          "total": 22,
+          "type": 64
+         }
+        ],
+        "actors": [
+         {
+          "name": "Illinari Moonshadow",
+          "total": 4,
+          "type": "Hunter"
+         },
+         {
+          "name": "Arnok Uruk",
+          "total": 3,
+          "type": "Warrior"
+         },
+         {
+          "name": "Green Ka",
+          "total": 3,
+          "type": "Druid"
+         },
+         {
+          "name": "Joga Bonito",
+          "total": 2,
+          "type": "Hunter"
+         },
+         {
+          "name": "Sukuna Sama",
+          "total": 2,
+          "type": "Warlock"
+         },
+         {
+          "name": "Barf Yznarf",
+          "total": 2,
+          "type": "Druid"
+         },
+         {
+          "name": "Evo Godslayer",
+          "total": 1,
+          "type": "Rogue"
+         },
+         {
+          "name": "Qwerty Bane",
+          "total": 1,
+          "type": "Warlock"
+         }
+        ],
+        "guid": 6870075,
+        "icon": "Druid",
+        "id": 33,
+        "name": "Mr Loverlover",
+        "total": 22,
+        "type": "Druid"
+       }
+      ],
+      "guid": 1272973,
+      "missedCasts": [
+       {
+        "guid": 250071,
+        "icon": "custom-icon-spell_nature_lightning.jpg",
+        "id": 89,
+        "name": "Stormwraith",
+        "target": {
+         "guid": 2914551,
+         "icon": "Druid-Restoration",
+         "id": 32,
+         "name": "Erzdruide Ranni",
+         "region": "EU",
+         "server": "PvP",
+         "type": "Druid"
+        },
+        "timestamp": 73440,
+        "type": "Boss"
+       },
+       {
+        "guid": 250071,
+        "icon": "custom-icon-spell_nature_lightning.jpg",
+        "id": 89,
+        "name": "Stormwraith",
+        "target": {
+         "guid": 7441453,
+         "icon": "Warrior-Protection",
+         "id": 16,
+         "name": "Nahato Zz",
+         "region": "EU",
+         "server": "PvP",
+         "type": "Warrior"
+        },
+        "timestamp": 174101,
+        "type": "Boss"
+       },
+       {
+        "guid": 250071,
+        "icon": "custom-icon-spell_nature_lightning.jpg",
+        "id": 89,
+        "name": "Stormwraith",
+        "target": {
+         "guid": 7441453,
+         "icon": "Warrior-Protection",
+         "id": 16,
+         "name": "Nahato Zz",
+         "region": "EU",
+         "server": "PvP",
+         "type": "Warrior"
+        },
+        "timestamp": 206889,
+        "type": "Boss"
+       }
+      ],
+      "name": "Ruination",
+      "spellChannelsInterrupted": 0,
+      "spellsBegun": 25,
+      "spellsCompleted": 3,
+      "spellsInterrupted": 22,
+      "timestamp": 2508718,
+      "type": 32
+     }
+    ]
+   }
+  ],
+  "totalTime": 226252
+ }
+}

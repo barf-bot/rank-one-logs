@@ -1,0 +1,119 @@
+{
+ "data": {
+  "entries": [
+   {
+    "entries": [
+     {
+      "abilityIcon": "spell_nature_stranglevines.jpg",
+      "details": [
+       {
+        "abilities": [
+         {
+          "name": "Dispel Magic (Rank 2)",
+          "total": 7,
+          "type": 2
+         }
+        ],
+        "actors": [
+         {
+          "name": "Nahato Zz",
+          "total": 2,
+          "type": "Warrior"
+         },
+         {
+          "name": "Firedust Asheborn",
+          "total": 2,
+          "type": "Warrior"
+         },
+         {
+          "name": "Bauern Milch",
+          "total": 1,
+          "type": "Priest"
+         },
+         {
+          "name": "Arnok Uruk",
+          "total": 1,
+          "type": "Warrior"
+         },
+         {
+          "name": "Barf Yznarf",
+          "total": 1,
+          "type": "Druid"
+         }
+        ],
+        "guid": 2148740,
+        "icon": "Priest",
+        "id": 25,
+        "name": "Bauern Milch",
+        "total": 7,
+        "type": "Priest"
+       }
+      ],
+      "guid": 1250381,
+      "missedCasts": [
+       {
+        "guid": 249790,
+        "icon": "custom-icon-spell_nature_thorns.jpg",
+        "id": 42,
+        "name": "Bandalar, Summit Guardian",
+        "target": {
+         "guid": 6870075,
+         "icon": "Druid-Restoration",
+         "id": 33,
+         "name": "Mr Loverlover",
+         "region": "EU",
+         "server": "PvP",
+         "type": "Druid"
+        },
+        "timestamp": 57866,
+        "type": "Boss"
+       },
+       {
+        "guid": 249790,
+        "icon": "custom-icon-spell_nature_thorns.jpg",
+        "id": 42,
+        "name": "Bandalar, Summit Guardian",
+        "target": {
+         "guid": 2914551,
+         "icon": "Druid-Restoration",
+         "id": 32,
+         "name": "Erzdruide Ranni",
+         "region": "EU",
+         "server": "PvP",
+         "type": "Druid"
+        },
+        "timestamp": 57866,
+        "type": "Boss"
+       },
+       {
+        "guid": 249790,
+        "icon": "custom-icon-spell_nature_thorns.jpg",
+        "id": 42,
+        "name": "Bandalar, Summit Guardian",
+        "target": {
+         "guid": 11588795,
+         "icon": "Paladin-Retribution",
+         "id": 1,
+         "name": "Nyuki One",
+         "region": "EU",
+         "server": "PvP",
+         "type": "Paladin"
+        },
+        "timestamp": 118969,
+        "type": "Boss"
+       }
+      ],
+      "name": "Entangling Roots",
+      "spellChannelsInterrupted": 0,
+      "spellsBegun": 10,
+      "spellsCompleted": 3,
+      "spellsInterrupted": 7,
+      "timestamp": 310379,
+      "type": 1
+     }
+    ]
+   }
+  ],
+  "totalTime": 169826
+ }
+}

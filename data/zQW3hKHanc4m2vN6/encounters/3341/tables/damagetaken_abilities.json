@@ -1,0 +1,1363 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_engineering_90_blackhole.jpg",
+    "actor": 124,
+    "actorIcon": "custom-icon-inv_engineering_90_blackhole.jpg",
+    "actorName": "Umbral Void",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294914,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 31,
+      "max": 666,
+      "min": 194,
+      "total": 15959,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 4,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Umbral Collapse",
+    "overheal": 506,
+    "sources": [
+     {
+      "name": "Umbral Void",
+      "total": 15959,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3115,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 3099,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 2091,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 1816,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 1639,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 31,
+    "tickMissCount": 0,
+    "total": 15959,
+    "type": 32,
+    "uptime": 35861,
+    "uses": 40
+   },
+   {
+    "abilityIcon": "spell_mage_arcaneorb_nightborne.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1270830,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2674,
+      "min": 2640,
+      "total": 5314,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 3318,
+      "min": 3005,
+      "total": 6323,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lunar Expulsion",
+    "overheal": 591,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 11637,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 5645,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 3318,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Mage-Fire",
+      "name": "Agnes Sunflame",
+      "total": 2674,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 11637,
+    "type": 64
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 54,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1016,
+      "count": 26,
+      "max": 2262,
+      "min": 1271,
+      "total": 38249,
+      "totalReduced": 37233,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2811,
+      "min": 1421,
+      "total": 4232,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 17,
+      "max": 1728,
+      "min": 611,
+      "total": 22949,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 9,
+      "max": 2054,
+      "min": 859,
+      "total": 16997,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 34,
+    "missdetails": [
+     {
+      "count": 12,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 16,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 132978,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 82427,
+      "totalReduced": 81411,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 44335,
+      "totalReduced": 43319,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 35830,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 2262,
+      "type": "Shaman"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 82427,
+    "totalReduced": 81411,
+    "type": 1,
+    "uses": 88
+   },
+   {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1270651,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 3164,
+      "min": 2777,
+      "total": 9076,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Umbral Fire",
+    "overheal": 309,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 9076,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 6299,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 2777,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 9076,
+    "type": 32,
+    "uptime": 36544,
+    "uses": 3
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 7,
+    "actorIcon": "Warrior",
+    "actorName": "Firedust Asheborn",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 367,
+      "min": 367,
+      "total": 367,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 452,
+      "min": 452,
+      "total": 452,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 31,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 819,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 819,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 819,
+    "type": 4,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "spell_priest_shadoworbs.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294928,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 3516,
+      "min": 3516,
+      "total": 3516,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 4298,
+      "min": 3517,
+      "total": 7815,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Gravity Well",
+    "overheal": 781,
+    "sources": [
+     {
+      "name": "Umbral Void",
+      "total": 7814,
+      "type": "NPC"
+     },
+     {
+      "name": "Anara Chillwind",
+      "total": 3517,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_priest_shadoworbs.jpg",
+      "actor": 124,
+      "actorIcon": "custom-icon-inv_engineering_90_blackhole.jpg",
+      "actorName": "Umbral Void",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1294928,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 3516,
+        "min": 3516,
+        "total": 3516,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 4298,
+        "min": 4298,
+        "total": 4298,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Gravity Well",
+      "overheal": 391,
+      "sources": [
+       {
+        "name": "Umbral Void",
+        "total": 7814,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 7814,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 7814,
+      "type": 32
+     },
+     {
+      "abilityIcon": "spell_priest_shadoworbs.jpg",
+      "actor": 122,
+      "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+      "actorName": "Anara Chillwind",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1294928,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 3517,
+        "min": 3517,
+        "total": 3517,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Gravity Well",
+      "overheal": 390,
+      "sources": [
+       {
+        "name": "Anara Chillwind",
+        "total": 3517,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 3517,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 3517,
+      "type": 32
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 7814,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 3517,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 11331,
+    "type": 32
+   },
+   {
+    "abilityIcon": "artifactability_balancedruid_newmoon.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1271352,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1005,
+      "count": 50,
+      "max": 1231,
+      "min": 1175,
+      "total": 60270,
+      "totalReduced": 59265,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Umbral Mark",
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 60270,
+      "totalReduced": 59265,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 14507,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Barf Yznarf",
+      "total": 14409,
+      "totalReduced": 13404,
+      "type": "Druid"
+     },
+     {
+      "icon": "Mage-Fire",
+      "name": "Agnes Sunflame",
+      "total": 10851,
+      "type": "Mage"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 8455,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 4782,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 50,
+    "tickMissCount": 0,
+    "total": 60270,
+    "totalReduced": 59265,
+    "type": 32,
+    "uptime": 96428,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "inv_engineering_90_blackhole.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1293991,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 107,
+      "max": 183,
+      "min": 40,
+      "total": 13828,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 61,
+      "max": 197,
+      "min": 55,
+      "total": 9225,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Singularity",
+    "overheal": 2325,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 23053,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 2063,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 1918,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 1764,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 1738,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 1700,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 168,
+    "tickMissCount": 0,
+    "total": 23053,
+    "type": 32,
+    "uptime": 12920,
+    "uses": 14
+   },
+   {
+    "abilityIcon": "ability_druid_starfall.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294728,
+    "hitCount": 12,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 8,
+      "max": 2228,
+      "min": 1980,
+      "total": 16831,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 2475,
+      "min": 2475,
+      "total": 9900,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Starfall",
+    "overheal": 2969,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 26731,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 9157,
+      "type": "Priest"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 6931,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 6683,
+      "type": "Mage"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 1980,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 1980,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 26731,
+    "type": 64,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1270650,
+    "hitCount": 5,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 2673,
+      "min": 2165,
+      "total": 12009,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lunar Fire",
+    "overheal": 241,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 12009,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 4777,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 2673,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Mage-Fire",
+      "name": "Agnes Sunflame",
+      "total": 2394,
+      "type": "Mage"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 2165,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 12009,
+    "type": 64,
+    "uptime": 28266,
+    "uses": 5
+   },
+   {
+    "abilityIcon": "spell_nature_wispsplode.jpg",
+    "actor": 123,
+    "actorIcon": "custom-icon-spell_nature_wispsplode.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1271414,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 1012,
+      "min": 522,
+      "total": 3660,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Collapsing Star",
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 3660,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 1059,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 1059,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 1012,
+      "type": "Druid"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 530,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 6,
+    "tickMissCount": 0,
+    "total": 3660,
+    "type": 64,
+    "uptime": 24638,
+    "uses": 36
+   },
+   {
+    "abilityIcon": "ability_warlock_shadowfurytga.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1271047,
+    "hitCount": 85,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1016,
+      "count": 54,
+      "max": 2901,
+      "min": 803,
+      "total": 129809,
+      "totalReduced": 128793,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 31,
+      "max": 3070,
+      "min": 1005,
+      "total": 84065,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Umbral Venting",
+    "overheal": 25424,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 213874,
+      "totalReduced": 212858,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 19537,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 17145,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 16188,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 14122,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 12559,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 213874,
+    "totalReduced": 212858,
+    "type": 32
+   },
+   {
+    "abilityIcon": "spell_nature_moonglow.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1271351,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 156,
+      "max": 822,
+      "min": 617,
+      "total": 109280,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lunar Mark",
+    "overheal": 1678,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 109280,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 18232,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 15092,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 11902,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 11216,
+      "type": "Priest"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 10855,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 156,
+    "tickMissCount": 0,
+    "total": 109280,
+    "type": 64,
+    "uptime": 71057,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "spell_nature_wispsplode.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1271100,
+    "hitCount": 49,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 28,
+      "max": 1289,
+      "min": 937,
+      "total": 31974,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 21,
+      "max": 1504,
+      "min": 1302,
+      "total": 27674,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lunar Venting",
+    "overheal": 4482,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 59648,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 4225,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3906,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 3867,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 3776,
+      "type": "Druid"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 3776,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 59648,
+    "type": 64
+   },
+   {
+    "abilityIcon": "spell_arcane_starfire.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1294848,
+    "hitCount": 104,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 104,
+      "max": 1715,
+      "min": 1280,
+      "total": 156173,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 11,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 10,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lunar Cascade",
+    "overheal": 894,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 156173,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 9731,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 9196,
+      "type": "Mage"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 9074,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 9005,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 8944,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 156173,
+    "type": 64,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "spell_shadow_seedofdestruction.jpg",
+    "actor": 122,
+    "actorIcon": "custom-icon-spell_arcane_starfire.jpg",
+    "actorName": "Anara Chillwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1271008,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2694,
+      "min": 2351,
+      "total": 5045,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2990,
+      "min": 2875,
+      "total": 5865,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Umbral Expulsion",
+    "overheal": 851,
+    "sources": [
+     {
+      "name": "Anara Chillwind",
+      "total": 10910,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 8559,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 2351,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 10910,
+    "type": 32
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 277723
+ }
+}

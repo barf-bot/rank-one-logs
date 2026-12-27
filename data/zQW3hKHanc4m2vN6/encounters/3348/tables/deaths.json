@@ -1,0 +1,3845 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 6015,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 2122,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 198,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 8137,
+       "type": "Boss"
+      }
+     ],
+     "total": 8137
+    },
+    "deathWindow": 24740,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1052,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 151,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9653033,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 160,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "timestamp": 9652290,
+      "type": "damage",
+      "unmitigatedAmount": 178
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 15,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9651523,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 9036279,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1318,
+       "type": 2
+      },
+      {
+       "guid": 19943,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash of Light (Rank 6)",
+       "total": 606,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 1153,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 771,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1318,
+       "type": "Priest"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 606,
+       "type": "Paladin"
+      }
+     ],
+     "total": 1924
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 15,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Illinari Moonshadow",
+    "overkill": 151,
+    "timestamp": 9653060,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 7218,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 1775,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 197,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 8993,
+       "type": "Boss"
+      }
+     ],
+     "total": 8993
+    },
+    "deathWindow": 20225,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 986,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 217,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9654521,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 163,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "timestamp": 9654299,
+      "type": "damage",
+      "unmitigatedAmount": 181
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 5,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9653033,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 2348326,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1825,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 1502,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 323,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1825,
+       "type": "Priest"
+      }
+     ],
+     "total": 1825
+    },
+    "icon": "Paladin-Holy",
+    "id": 5,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Arthas Lichtschwur",
+    "overkill": 217,
+    "timestamp": 9654544,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 7478,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 6015,
+       "type": 8
+      },
+      {
+       "guid": 3,
+       "icon": "inv_axe_02.jpg",
+       "name": "Falling",
+       "total": 312,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 803,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 13493,
+       "type": "Boss"
+      },
+      {
+       "name": "Environment",
+       "total": 312,
+       "type": "NPC"
+      }
+     ],
+     "total": 13805
+    },
+    "deathWindow": 91760,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 187,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 1016,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 29,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9704039,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 29,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9702529,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 161,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 29,
+      "targetIsFriendly": true,
+      "timestamp": 9702283,
+      "type": "damage",
+      "unmitigatedAmount": 179
+     }
+    ],
+    "fight": 65,
+    "guid": 7499744,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 2370,
+       "type": 8
+      },
+      {
+       "guid": 10961,
+       "icon": "spell_holy_prayerofhealing02.jpg",
+       "name": "Prayer of Healing (Rank 4)",
+       "total": 2316,
+       "type": 2
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1262,
+       "type": 2
+      },
+      {
+       "guid": 9474,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 4)",
+       "total": 761,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 6397,
+       "type": 8
+      },
+      {
+       "guid": 3,
+       "icon": "inv_axe_02.jpg",
+       "name": "Falling",
+       "total": 312,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 4339,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 2370,
+       "type": "Druid"
+      }
+     ],
+     "total": 6709
+    },
+    "icon": "Mage-Fire",
+    "id": 29,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Agnes Sunflame",
+    "overkill": 1016,
+    "timestamp": 9704084,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 7697,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4466,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 4289,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 18,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 16452,
+       "type": "Boss"
+      }
+     ],
+     "total": 16452
+    },
+    "deathWindow": 33281,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1226,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 698,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9753570,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 288,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 9752302,
+      "type": "damage",
+      "unmitigatedAmount": 180
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1925,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9752057,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 12840985,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 2772,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2584,
+       "type": 8
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 1577,
+       "type": 8
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1368,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 910,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 3908,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 3379,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 1924,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 5071,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 4140,
+       "type": "Priest"
+      }
+     ],
+     "total": 9211
+    },
+    "icon": "Druid-Balance",
+    "id": 26,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Barf Yznarf",
+    "overkill": 698,
+    "timestamp": 9753572,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 8902,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 7244,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4466,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 327,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 20612,
+       "type": "Boss"
+      }
+     ],
+     "total": 20612
+    },
+    "deathWindow": 70786,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 394,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 809,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9755074,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 230,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "resisted": 36,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "timestamp": 9754293,
+      "type": "damage",
+      "unmitigatedAmount": 180
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1924,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 9,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9753571,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 6674972,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 5901,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2188,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1428,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1369,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 1138,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 5420,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4223,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 2587,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 9227,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 2797,
+       "type": "Priest"
+      },
+      {
+       "name": "Evo Godslayer",
+       "total": 206,
+       "type": "Rogue"
+      }
+     ],
+     "total": 12230
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 9,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Evo Godslayer",
+    "overkill": 809,
+    "timestamp": 9755096,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 4825,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4466,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 3420,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 936,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 12711,
+       "type": "Boss"
+      }
+     ],
+     "total": 12711
+    },
+    "deathWindow": 58801,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_deathknight_necroticplague.jpg",
+       "guid": 1315237,
+       "name": "Breath of Decay",
+       "type": 8
+      },
+      "amount": 2442,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 2024,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 9761084,
+      "type": "damage",
+      "unmitigatedAmount": 4466
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 165,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 9760291,
+      "type": "damage",
+      "unmitigatedAmount": 183
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 157,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 17,
+      "resisted": 17,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 9758292,
+      "type": "damage",
+      "unmitigatedAmount": 174
+     }
+    ],
+    "fight": 65,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 2282,
+       "type": 2
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1324,
+       "type": 2
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1283,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 3420,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 1469,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 3606,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1283,
+       "type": "Druid"
+      }
+     ],
+     "total": 4889
+    },
+    "icon": "Mage-Arcane",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "spell_deathknight_necroticplague.jpg",
+     "guid": 1315237,
+     "name": "Breath of Decay",
+     "type": 8
+    },
+    "name": "Mugisan Xii",
+    "overkill": 2024,
+    "timestamp": 9761102,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 12030,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 4360,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 3732,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 271,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 20122,
+       "type": "Boss"
+      }
+     ],
+     "total": 20122
+    },
+    "deathWindow": 50010,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 8,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 172,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 9764308,
+      "type": "damage",
+      "unmitigatedAmount": 180
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "guid": 1270262,
+       "name": "Emerald Lightning",
+       "type": 8
+      },
+      "amount": 1815,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 9763721,
+      "type": "damage",
+      "unmitigatedAmount": 1815
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9762569,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 6796760,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 8442,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2583,
+       "type": 8
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 2328,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 910,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 9504,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 2842,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 1917,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 10770,
+       "type": "Priest"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 3493,
+       "type": "Druid"
+      }
+     ],
+     "total": 14263
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "inv_misc_root_02.jpg",
+     "guid": 1270260,
+     "name": "Rootbound Agony",
+     "type": 8
+    },
+    "name": "Joga Bonito",
+    "overkill": 172,
+    "timestamp": 9764311,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 6015,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 3884,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 397,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 9899,
+       "type": "Boss"
+      }
+     ],
+     "total": 9899
+    },
+    "deathWindow": 47796,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 837,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 366,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9808087,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9806595,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 157,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 9806283,
+      "type": "damage",
+      "unmitigatedAmount": 175
+     }
+    ],
+    "fight": 65,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 2146,
+       "type": 8
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 913,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 366,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 2551,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 874,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2146,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 913,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 366,
+       "type": "Druid"
+      }
+     ],
+     "total": 3425
+    },
+    "icon": "Druid-Restoration",
+    "id": 32,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 366,
+    "timestamp": 9808092,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 8014,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 7942,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 376,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 15956,
+       "type": "Boss"
+      }
+     ],
+     "total": 15956
+    },
+    "deathWindow": 91302,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 711,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 613,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9809594,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 173,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 2,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "timestamp": 9808284,
+      "type": "damage",
+      "unmitigatedAmount": 175
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1323,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 7,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9808087,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 1514170,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 4177,
+       "type": 8
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1369,
+       "type": 2
+      },
+      {
+       "guid": 1238214,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 2)",
+       "total": 943,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 645,
+       "type": 8
+      },
+      {
+       "guid": 20007,
+       "icon": "spell_holy_blessingofstrength.jpg",
+       "name": "Holy Strength",
+       "total": 578,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 7358,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 346,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 5765,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 1369,
+       "type": "Priest"
+      },
+      {
+       "name": "Firedust Asheborn",
+       "total": 578,
+       "type": "Warrior"
+      }
+     ],
+     "total": 7712
+    },
+    "icon": "Warrior-Fury",
+    "id": 7,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Firedust Asheborn",
+    "overkill": 613,
+    "timestamp": 9809600,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 9767,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 9263,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4913,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 229,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 23943,
+       "type": "Boss"
+      }
+     ],
+     "total": 23943
+    },
+    "deathWindow": 86793,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 76,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 1247,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 10,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9811088,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 154,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 21,
+      "resisted": 35,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 10,
+      "targetIsFriendly": true,
+      "timestamp": 9810295,
+      "type": "damage",
+      "unmitigatedAmount": 175
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1323,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 10,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9809624,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 3119133,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 5505,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 3194,
+       "type": 2
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 2475,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1987,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1332,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 8948,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4913,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 2960,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 10031,
+       "type": "Priest"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 4376,
+       "type": "Druid"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 2475,
+       "type": "Druid"
+      },
+      {
+       "name": "Oldy Jr",
+       "total": 393,
+       "type": "Warrior"
+      }
+     ],
+     "total": 17275
+    },
+    "icon": "Warrior-Fury",
+    "id": 10,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Oldy Jr",
+    "overkill": 1247,
+    "timestamp": 9811088,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 16972,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 3949,
+       "type": 1
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 3562,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 5046,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 24483,
+       "type": "Boss"
+      }
+     ],
+     "total": 24483
+    },
+    "deathWindow": 19437,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_deathknight_necroticplague.jpg",
+       "guid": 1315237,
+       "name": "Breath of Decay",
+       "type": 8
+      },
+      "amount": 4459,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 5367,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "timestamp": 9816921,
+      "type": "damage",
+      "unmitigatedAmount": 4466
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 396,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "timestamp": 9816286,
+      "type": "damage",
+      "unmitigatedAmount": 180
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 313,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "resisted": 36,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 14,
+      "targetIsFriendly": true,
+      "targetMarker": 1,
+      "timestamp": 9814297,
+      "type": "damage",
+      "unmitigatedAmount": 178
+     }
+    ],
+    "fight": 65,
+    "guid": 1445977,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 3102,
+       "type": 8
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 1504,
+       "type": 8
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1392,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 2568,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 2461,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 969,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 4407,
+       "type": "Druid"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1591,
+       "type": "Druid"
+      }
+     ],
+     "total": 5998
+    },
+    "icon": "Druid-Guardian",
+    "id": 14,
+    "killingBlow": {
+     "abilityIcon": "spell_deathknight_necroticplague.jpg",
+     "guid": 1315237,
+     "name": "Breath of Decay",
+     "type": 8
+    },
+    "name": "Green Ka",
+    "overkill": 5367,
+    "timestamp": 9816936,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 16458,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 10450,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 9850,
+       "type": 1
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 5192,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 4528,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 634,
+     "damageAbilities": [],
+     "overheal": 20782,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 46478,
+       "type": "Boss"
+      }
+     ],
+     "total": 46478
+    },
+    "deathWindow": 57433,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_deathknight_necroticplague.jpg",
+       "guid": 1315237,
+       "name": "Breath of Decay",
+       "type": 8
+      },
+      "amount": 5710,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 721,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "timestamp": 9855737,
+      "type": "damage",
+      "unmitigatedAmount": 4466
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1733,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "tick": true,
+      "timestamp": 9854941,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 236,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 16,
+      "targetIsFriendly": true,
+      "targetMarker": 2,
+      "timestamp": 9854290,
+      "type": "damage",
+      "unmitigatedAmount": 182
+     }
+    ],
+    "fight": 65,
+    "guid": 7441453,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 7922,
+       "type": 8
+      },
+      {
+       "guid": 18562,
+       "icon": "inv_relics_idolofrejuvenation.jpg",
+       "name": "Swiftmend",
+       "total": 6084,
+       "type": 8
+      },
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 5539,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 5168,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 3373,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 14165,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 8221,
+       "type": 1
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4019,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 3754,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 3593,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 20595,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 12227,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 930,
+       "type": "Druid"
+      }
+     ],
+     "total": 33752
+    },
+    "icon": "Warrior-Protection",
+    "id": 16,
+    "killingBlow": {
+     "abilityIcon": "spell_deathknight_necroticplague.jpg",
+     "guid": 1315237,
+     "name": "Breath of Decay",
+     "type": 8
+    },
+    "name": "Nahato Zz",
+    "overkill": 721,
+    "timestamp": 9855770,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 4812,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 804,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 90,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 5616,
+       "type": "Boss"
+      }
+     ],
+     "total": 5616
+    },
+    "deathWindow": 8014,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 124,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 36,
+      "overkill": 21,
+      "resisted": 36,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 9858303,
+      "type": "damage",
+      "unmitigatedAmount": 181
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9857937,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9856450,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 6720256,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 18881,
+       "icon": "spell_shadow_requiem.jpg",
+       "name": "Siphon Life (Rank 4)",
+       "total": 206,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 103,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 103,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Sukuna Sama",
+       "total": 206,
+       "type": "Warlock"
+      }
+     ],
+     "total": 206
+    },
+    "icon": "Warlock-Affliction",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "inv_misc_root_02.jpg",
+     "guid": 1270260,
+     "name": "Rootbound Agony",
+     "type": 8
+    },
+    "name": "Sukuna Sama",
+    "overkill": 21,
+    "timestamp": 9858333,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 6015,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 448,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 91,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 6463,
+       "type": "Boss"
+      }
+     ],
+     "total": 6463
+    },
+    "deathWindow": 6008,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 857,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 346,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9859457,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 142,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 36,
+      "resisted": 36,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "timestamp": 9858303,
+      "type": "damage",
+      "unmitigatedAmount": 178
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9857937,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 6870075,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 33,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Mr Loverlover",
+    "overkill": 346,
+    "timestamp": 9859458,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 8339,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 1320,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 14,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 9659,
+       "type": "Boss"
+      }
+     ],
+     "total": 9659
+    },
+    "deathWindow": 12648,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 912,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 478,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9860936,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 182,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 9860280,
+      "type": "damage",
+      "unmitigatedAmount": 175
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1390,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9859457,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 65,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1323968,
+       "icon": "racial_troll_berserk.jpg",
+       "name": "Gore Drinker",
+       "total": 432,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 259,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 173,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Arnok Uruk",
+       "total": 432,
+       "type": "Warrior"
+      }
+     ],
+     "total": 432
+    },
+    "icon": "Warrior-Fury",
+    "id": 22,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Arnok Uruk",
+    "overkill": 478,
+    "timestamp": 9860979,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 15639,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 7617,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 5766,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1791,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 29022,
+       "type": "Boss"
+      }
+     ],
+     "total": 29022
+    },
+    "deathWindow": 93746,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "guid": 1270262,
+       "name": "Emerald Lightning",
+       "type": 8
+      },
+      "amount": 1229,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 342,
+      "overkill": 1853,
+      "resisted": 342,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 25,
+      "targetIsFriendly": true,
+      "timestamp": 9862030,
+      "type": "damage",
+      "unmitigatedAmount": 3424
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 25,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9860936,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 144,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 37,
+      "resisted": 36,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 25,
+      "targetIsFriendly": true,
+      "timestamp": 9860280,
+      "type": "damage",
+      "unmitigatedAmount": 181
+     }
+    ],
+    "fight": 65,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 6388,
+       "type": 2
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 4771,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 3389,
+       "type": 2
+      },
+      {
+       "guid": 10963,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 2)",
+       "total": 2012,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1988,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 13717,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 5031,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 2684,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 13573,
+       "type": "Priest"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 7859,
+       "type": "Druid"
+      }
+     ],
+     "total": 21432
+    },
+    "icon": "Priest-Holy",
+    "id": 25,
+    "killingBlow": {
+     "abilityIcon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+     "guid": 1270262,
+     "name": "Emerald Lightning",
+     "type": 8
+    },
+    "name": "Bauern Milch",
+    "overkill": 1853,
+    "timestamp": 9862030,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 12518,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 7239,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4466,
+       "type": 8
+      },
+      {
+       "guid": 11684,
+       "icon": "spell_fire_incinerate.jpg",
+       "name": "Hellfire (Rank 3)",
+       "total": 3441,
+       "type": 4
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1741,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 24223,
+       "type": "Boss"
+      },
+      {
+       "name": "Qwerty Bane",
+       "total": 3441,
+       "type": "Warlock"
+      }
+     ],
+     "total": 27664
+    },
+    "deathWindow": 137734,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "guid": 1270262,
+       "name": "Emerald Lightning",
+       "type": 8
+      },
+      "amount": 3353,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 392,
+      "overkill": 178,
+      "resisted": 392,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 9862029,
+      "type": "damage",
+      "unmitigatedAmount": 3923
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_incinerate.jpg",
+       "guid": 11684,
+       "name": "Hellfire (Rank 3)",
+       "type": 4
+      },
+      "amount": 222,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 12,
+      "sourceIsFriendly": true,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9861562,
+      "type": "damage",
+      "unmitigatedAmount": 222
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_incinerate.jpg",
+       "guid": 11684,
+       "name": "Hellfire (Rank 3)",
+       "type": 4
+      },
+      "amount": 222,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 12,
+      "sourceIsFriendly": true,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9860512,
+      "type": "damage",
+      "unmitigatedAmount": 222
+     }
+    ],
+    "fight": 65,
+    "guid": 8744025,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 10493,
+       "type": 2
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 5529,
+       "type": 8
+      },
+      {
+       "guid": 18881,
+       "icon": "spell_shadow_requiem.jpg",
+       "name": "Siphon Life (Rank 4)",
+       "total": 5064,
+       "type": 32
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2538,
+       "type": 8
+      },
+      {
+       "guid": 11700,
+       "icon": "spell_shadow_lifedrain02.jpg",
+       "name": "Drain Life (Rank 6)",
+       "total": 2473,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 12032,
+       "type": 8
+      },
+      {
+       "guid": 1315237,
+       "icon": "spell_deathknight_necroticplague.jpg",
+       "name": "Breath of Decay",
+       "total": 4466,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 3708,
+       "type": 8
+      },
+      {
+       "guid": 11684,
+       "icon": "spell_fire_incinerate.jpg",
+       "name": "Hellfire (Rank 3)",
+       "total": 2017,
+       "type": 4
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 10737,
+       "type": "Priest"
+      },
+      {
+       "name": "Qwerty Bane",
+       "total": 9998,
+       "type": "Warlock"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 7374,
+       "type": "Druid"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 2866,
+       "type": "Druid"
+      }
+     ],
+     "total": 30975
+    },
+    "icon": "Warlock-Affliction",
+    "id": 12,
+    "killingBlow": {
+     "abilityIcon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+     "guid": 1270262,
+     "name": "Emerald Lightning",
+     "type": 8
+    },
+    "name": "Qwerty Bane",
+    "overkill": 178,
+    "timestamp": 9862031,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6836,
+       "type": 1
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 1912,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 450,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2317,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 9198,
+       "type": "Boss"
+      }
+     ],
+     "total": 9198
+    },
+    "deathWindow": 5720,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 17,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 2227,
+      "overkill": 2245,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "timestamp": 9864023,
+      "type": "damage",
+      "unmitigatedAmount": 4489
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 161,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "timestamp": 9862287,
+      "type": "damage",
+      "unmitigatedAmount": 179
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "guid": 1270262,
+       "name": "Emerald Lightning",
+       "type": 8
+      },
+      "amount": 1912,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 30,
+      "targetIsFriendly": true,
+      "timestamp": 9862030,
+      "type": "damage",
+      "unmitigatedAmount": 1912
+     }
+    ],
+    "fight": 65,
+    "guid": 2165871,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Shaman-Elemental",
+    "id": 30,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Ziz Questionable",
+    "overkill": 2245,
+    "timestamp": 9864035,
+    "type": "Shaman"
+   },
+   {
+    "damage": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "deathWindow": 0,
+    "events": [],
+    "fight": 65,
+    "guid": 2148740,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Priest-Holy",
+    "id": 25,
+    "name": "Bauern Milch",
+    "overkill": 0,
+    "timestamp": 9877082,
+    "type": "Priest"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271091,
+       "icon": "spell_nature_corrosivebreath.jpg",
+       "name": "Anguished Outburst",
+       "total": 6475,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 1449,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 983,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 677,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 8907,
+       "type": "Boss"
+      }
+     ],
+     "total": 8907
+    },
+    "deathWindow": 11072,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "guid": 1270262,
+       "name": "Emerald Lightning",
+       "type": 8
+      },
+      "amount": 536,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 363,
+      "overkill": 913,
+      "resisted": 362,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 9879354,
+      "type": "damage",
+      "unmitigatedAmount": 1812
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 142,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 36,
+      "resisted": 36,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 9878290,
+      "type": "damage",
+      "unmitigatedAmount": 178
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 178,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 9876322,
+      "type": "damage",
+      "unmitigatedAmount": 178
+     }
+    ],
+    "fight": 65,
+    "guid": 731833,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 1341,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271091,
+       "icon": "spell_nature_corrosivebreath.jpg",
+       "name": "Anguished Outburst",
+       "total": 1004,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 337,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1341,
+       "type": "Priest"
+      }
+     ],
+     "total": 1341
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 2,
+    "killingBlow": {
+     "abilityIcon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+     "guid": 1270262,
+     "name": "Emerald Lightning",
+     "type": 8
+    },
+    "name": "Kenpachi Zaaraki",
+    "overkill": 913,
+    "timestamp": 9879371,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 7740,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 3466,
+       "type": 8
+      },
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 2406,
+       "type": 8
+      },
+      {
+       "guid": 1271091,
+       "icon": "spell_nature_corrosivebreath.jpg",
+       "name": "Anguished Outburst",
+       "total": 2010,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1936,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 15622,
+       "type": "Boss"
+      }
+     ],
+     "total": 15622
+    },
+    "deathWindow": 95556,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 676,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 527,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9905851,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 65,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 9904344,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 159,
+      "fight": 65,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 9904288,
+      "type": "damage",
+      "unmitigatedAmount": 177
+     }
+    ],
+    "fight": 65,
+    "guid": 11588795,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2510,
+       "type": 8
+      },
+      {
+       "guid": 10929,
+       "icon": "spell_holy_renew.jpg",
+       "name": "Renew (Rank 9)",
+       "total": 1914,
+       "type": 2
+      },
+      {
+       "guid": 10329,
+       "icon": "spell_holy_holybolt.jpg",
+       "name": "Holy Light (Rank 8)",
+       "total": 1331,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 913,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 326,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 4420,
+       "type": 8
+      },
+      {
+       "guid": 1271091,
+       "icon": "spell_nature_corrosivebreath.jpg",
+       "name": "Anguished Outburst",
+       "total": 1924,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 650,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 2836,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 2827,
+       "type": "Priest"
+      },
+      {
+       "name": "Nyuki One",
+       "total": 1331,
+       "type": "Paladin"
+      }
+     ],
+     "total": 6994
+    },
+    "icon": "Paladin-Retribution",
+    "id": 1,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Nyuki One",
+    "overkill": 527,
+    "timestamp": 9905854,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6979,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 6979,
+       "type": "Boss"
+      }
+     ],
+     "total": 6979
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 6328,
+      "fight": 66,
+      "hitType": 2,
+      "isAoE": false,
+      "overkill": 651,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 10343383,
+      "type": "damage",
+      "unmitigatedAmount": 4582
+     }
+    ],
+    "fight": 66,
+    "guid": 731833,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 2,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Kenpachi Zaaraki",
+    "overkill": 651,
+    "timestamp": 10343386,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 10827,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 1577,
+       "totalReduced": 561,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 992,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 467,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 13396,
+       "totalReduced": 12380,
+       "type": "Boss"
+      }
+     ],
+     "total": 13396,
+     "totalReduced": 12380
+    },
+    "deathWindow": 11985,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 423,
+      "fight": 66,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 780,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 10382993,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 157,
+      "fight": 66,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 10381694,
+      "type": "damage",
+      "unmitigatedAmount": 175
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 66,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 10381505,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 66,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 1988,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1988,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1589,
+       "type": 8
+      },
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1016,
+       "totalReduced": 0,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 480,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 5210,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 1016,
+       "totalReduced": 0,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 835,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 4057,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 3004,
+       "totalReduced": 1988,
+       "type": "Priest"
+      }
+     ],
+     "total": 7061,
+     "totalReduced": 6045
+    },
+    "icon": "Mage-Arcane",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Mugisan Xii",
+    "overkill": 780,
+    "timestamp": 10382993,
+    "type": "Mage"
+   }
+  ]
+ }
+}

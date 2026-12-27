@@ -1,0 +1,637 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 88542,
+      "totalReduced": 66423,
+      "type": 1
+     },
+     {
+      "guid": 1325758,
+      "icon": "ability_creature_cursed_02.jpg",
+      "name": "Death Mark (Rank 4)",
+      "total": 23703,
+      "type": 1
+     },
+     {
+      "guid": 15208,
+      "icon": "spell_nature_lightning.jpg",
+      "name": "Lightning Bolt (Rank 10)",
+      "total": 22991,
+      "type": 8
+     },
+     {
+      "guid": 1316697,
+      "icon": "ability_deathknight_hemorrhagicfever.jpg",
+      "name": "Wrack",
+      "total": 21161,
+      "type": 32
+     },
+     {
+      "guid": 75,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Auto Shot",
+      "total": 20456,
+      "type": 1
+     }
+    ],
+    "activeTime": 79783,
+    "activeTimeReduced": 79311,
+    "blocked": 5,
+    "damageAbilities": [],
+    "guid": 250080,
+    "icon": "custom-icon-spell_shaman_earthquake.jpg",
+    "id": 71,
+    "name": "Basaltus",
+    "sources": [
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 56698,
+      "type": "Rogue"
+     },
+     {
+      "name": "Evo Godslayer",
+      "total": 48282,
+      "type": "Rogue"
+     },
+     {
+      "name": "Sukuna Sama",
+      "total": 41006,
+      "type": "Warlock"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 37416,
+      "totalReduced": 34145,
+      "type": "Shaman"
+     },
+     {
+      "name": "Joga Bonito",
+      "total": 36444,
+      "totalReduced": 21589,
+      "type": "Hunter"
+     }
+    ],
+    "total": 528998,
+    "totalReduced": 495049,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 11682,
+      "icon": "spell_fire_incinerate.jpg",
+      "name": "Hellfire Effect (Rank 3)",
+      "total": 4106,
+      "type": 4
+     },
+     {
+      "guid": 10202,
+      "icon": "spell_nature_wispsplode.jpg",
+      "name": "Arcane Explosion (Rank 6)",
+      "total": 2476,
+      "type": 64
+     },
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 1982,
+      "type": 1
+     },
+     {
+      "guid": 13241,
+      "icon": "spell_fire_selfdestruct.jpg",
+      "name": "Goblin Sapper Charge",
+      "total": 1558,
+      "type": 4
+     },
+     {
+      "guid": 1302309,
+      "icon": "inv_glyph_minormage.jpg",
+      "name": "Greater Cryoblast",
+      "total": 1453,
+      "type": 16
+     }
+    ],
+    "activeTime": 16511,
+    "activeTimeReduced": 16511,
+    "damageAbilities": [],
+    "guid": 264138,
+    "icon": "NPC",
+    "id": 76,
+    "name": "Treant Sapling",
+    "sources": [
+     {
+      "name": "Sukuna Sama",
+      "total": 4106,
+      "type": "Warlock"
+     },
+     {
+      "name": "Nyuki One",
+      "total": 4053,
+      "type": "Paladin"
+     },
+     {
+      "name": "Agnes Sunflame",
+      "total": 3790,
+      "type": "Mage"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 2964,
+      "totalReduced": 2257,
+      "type": "Shaman"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 1971,
+      "type": "Druid"
+     }
+    ],
+    "total": 26887,
+    "totalReduced": 26070,
+    "type": "NPC"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 3250,
+      "type": 1
+     },
+     {
+      "guid": 10202,
+      "icon": "spell_nature_wispsplode.jpg",
+      "name": "Arcane Explosion (Rank 6)",
+      "total": 2692,
+      "type": 64
+     },
+     {
+      "guid": 11682,
+      "icon": "spell_fire_incinerate.jpg",
+      "name": "Hellfire Effect (Rank 3)",
+      "total": 2452,
+      "type": 4
+     },
+     {
+      "guid": 16511,
+      "icon": "spell_shadow_lifedrain.jpg",
+      "name": "Hemorrhage",
+      "total": 1247,
+      "type": 1
+     },
+     {
+      "guid": 1680,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Whirlwind",
+      "total": 936,
+      "type": 1
+     }
+    ],
+    "activeTime": 9704,
+    "activeTimeReduced": 9704,
+    "damageAbilities": [],
+    "guid": 264135,
+    "icon": "custom-icon-ability_racial_bearform.jpg",
+    "id": 81,
+    "name": "Druid of the Claw",
+    "sources": [
+     {
+      "name": "Sukuna Sama",
+      "total": 2452,
+      "type": "Warlock"
+     },
+     {
+      "name": "Evo Godslayer",
+      "total": 2442,
+      "type": "Rogue"
+     },
+     {
+      "name": "Agnes Sunflame",
+      "total": 2200,
+      "type": "Mage"
+     },
+     {
+      "name": "Nyuki One",
+      "total": 2058,
+      "type": "Paladin"
+     },
+     {
+      "name": "Firedust Asheborn",
+      "total": 1851,
+      "type": "Warrior"
+     }
+    ],
+    "total": 18516,
+    "totalReduced": 17906,
+    "type": "NPC"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 79098,
+      "totalReduced": 67234,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 23483,
+      "type": 1
+     },
+     {
+      "guid": 1316697,
+      "icon": "ability_deathknight_hemorrhagicfever.jpg",
+      "name": "Wrack",
+      "total": 23104,
+      "type": 32
+     },
+     {
+      "guid": 18809,
+      "icon": "spell_fire_fireball02.jpg",
+      "name": "Pyroblast (Rank 8)",
+      "total": 20308,
+      "type": 4
+     },
+     {
+      "guid": 10199,
+      "icon": "spell_fire_fireball.jpg",
+      "name": "Fire Blast (Rank 7)",
+      "total": 19665,
+      "type": 4
+     }
+    ],
+    "activeTime": 80279,
+    "activeTimeReduced": 80279,
+    "blocked": 4,
+    "damageAbilities": [],
+    "guid": 261790,
+    "icon": "custom-icon-inv_jewelcrafting_90_reagent_purple.jpg",
+    "id": 74,
+    "name": "Astraea",
+    "sources": [
+     {
+      "name": "Evo Godslayer",
+      "total": 50352,
+      "type": "Rogue"
+     },
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 48982,
+      "type": "Rogue"
+     },
+     {
+      "name": "Agnes Sunflame",
+      "total": 46608,
+      "type": "Mage"
+     },
+     {
+      "name": "Sukuna Sama",
+      "total": 37660,
+      "type": "Warlock"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 36742,
+      "type": "Warrior"
+     }
+    ],
+    "total": 489135,
+    "totalReduced": 470134,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 79689,
+      "totalReduced": 53570,
+      "type": 1
+     },
+     {
+      "guid": 1325758,
+      "icon": "ability_creature_cursed_02.jpg",
+      "name": "Death Mark (Rank 4)",
+      "total": 23443,
+      "type": 1
+     },
+     {
+      "guid": 16511,
+      "icon": "spell_shadow_lifedrain.jpg",
+      "name": "Hemorrhage",
+      "total": 23139,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 18717,
+      "type": 1
+     },
+     {
+      "guid": 1316697,
+      "icon": "ability_deathknight_hemorrhagicfever.jpg",
+      "name": "Wrack",
+      "total": 17750,
+      "type": 32
+     }
+    ],
+    "activeTime": 78861,
+    "activeTimeReduced": 78861,
+    "blocked": 14,
+    "damageAbilities": [],
+    "guid": 250081,
+    "icon": "custom-icon-spell_fire_felfire.jpg",
+    "id": 66,
+    "name": "Vaelorian",
+    "sources": [
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 58290,
+      "type": "Rogue"
+     },
+     {
+      "name": "Evo Godslayer",
+      "total": 53814,
+      "type": "Rogue"
+     },
+     {
+      "name": "Agnes Sunflame",
+      "total": 37945,
+      "type": "Mage"
+     },
+     {
+      "name": "Illinari Moonshadow",
+      "total": 35243,
+      "totalReduced": 15963,
+      "type": "Hunter"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 34983,
+      "type": "Warrior"
+     }
+    ],
+    "total": 485826,
+    "totalReduced": 451128,
+    "type": "Boss"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 15208,
+      "icon": "spell_nature_lightning.jpg",
+      "name": "Lightning Bolt (Rank 10)",
+      "total": 4602,
+      "type": 8
+     },
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 3877,
+      "totalReduced": 2866,
+      "type": 1
+     },
+     {
+      "guid": 10605,
+      "icon": "spell_nature_chainlightning.jpg",
+      "name": "Chain Lightning (Rank 4)",
+      "total": 2802,
+      "type": 8
+     },
+     {
+      "guid": 10274,
+      "icon": "spell_nature_starfall.jpg",
+      "name": "Arcane Missiles (Rank 7)",
+      "total": 2029,
+      "type": 64
+     },
+     {
+      "guid": 11713,
+      "icon": "spell_shadow_curseofsargeras.jpg",
+      "name": "Bane of Agony (Rank 6)",
+      "total": 1927,
+      "type": 32
+     }
+    ],
+    "activeTime": 34195,
+    "activeTimeReduced": 34154,
+    "blocked": 2,
+    "damageAbilities": [],
+    "guid": 264133,
+    "icon": "custom-icon-ability_upgrademoonglaive.jpg",
+    "id": 68,
+    "name": "Huntress",
+    "sources": [
+     {
+      "name": "Ziz Questionable",
+      "total": 11964,
+      "type": "Shaman"
+     },
+     {
+      "name": "Mugisan Xii",
+      "total": 5474,
+      "type": "Mage"
+     },
+     {
+      "name": "Green Ka",
+      "total": 3974,
+      "type": "Druid"
+     },
+     {
+      "name": "Qwerty Bane",
+      "total": 3418,
+      "totalReduced": 3287,
+      "type": "Warlock"
+     },
+     {
+      "name": "Firedust Asheborn",
+      "total": 2842,
+      "type": "Warrior"
+     }
+    ],
+    "total": 37032,
+    "totalReduced": 35604,
+    "type": "NPC"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 6409,
+      "totalReduced": 4767,
+      "type": 1
+     },
+     {
+      "guid": 9876,
+      "icon": "spell_arcane_starfire.jpg",
+      "name": "Starfire (Rank 6)",
+      "total": 4216,
+      "type": 64
+     },
+     {
+      "guid": 20569,
+      "icon": "ability_warrior_cleave.jpg",
+      "name": "Cleave (Rank 5)",
+      "total": 3488,
+      "type": 1
+     },
+     {
+      "guid": 75,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Auto Shot",
+      "total": 3340,
+      "type": 1
+     },
+     {
+      "guid": 10610,
+      "icon": "spell_nature_windfury.jpg",
+      "name": "Windfury Totem (Rank 3)",
+      "total": 3095,
+      "type": 1
+     }
+    ],
+    "activeTime": 47153,
+    "activeTimeReduced": 41439,
+    "damageAbilities": [],
+    "guid": 264137,
+    "icon": "custom-icon-ability_searingarrow.jpg",
+    "id": 70,
+    "name": "Archer",
+    "sources": [
+     {
+      "name": "Firedust Asheborn",
+      "total": 13928,
+      "type": "Warrior"
+     },
+     {
+      "name": "Joga Bonito",
+      "total": 8134,
+      "totalReduced": 5823,
+      "type": "Hunter"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 7398,
+      "type": "Druid"
+     },
+     {
+      "name": "Ziz Questionable",
+      "total": 3630,
+      "totalReduced": 3327,
+      "type": "Shaman"
+     },
+     {
+      "name": "Green Ka",
+      "total": 3452,
+      "type": "Druid"
+     }
+    ],
+    "total": 44795,
+    "totalReduced": 42098,
+    "type": "NPC"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 3375,
+      "totalReduced": 1637,
+      "type": 1
+     },
+     {
+      "guid": 15208,
+      "icon": "spell_nature_lightning.jpg",
+      "name": "Lightning Bolt (Rank 10)",
+      "total": 3151,
+      "type": 8
+     },
+     {
+      "guid": 75,
+      "icon": "ability_whirlwind.jpg",
+      "name": "Auto Shot",
+      "total": 2072,
+      "type": 1
+     },
+     {
+      "guid": 20647,
+      "icon": "inv_sword_48.jpg",
+      "name": "Execute",
+      "total": 1035,
+      "type": 1
+     },
+     {
+      "guid": 9908,
+      "icon": "inv_misc_monsterclaw_03.jpg",
+      "name": "Swipe (Rank 5)",
+      "total": 1025,
+      "type": 1
+     }
+    ],
+    "activeTime": 15881,
+    "activeTimeReduced": 15881,
+    "blocked": 1,
+    "damageAbilities": [],
+    "guid": 264134,
+    "icon": "custom-icon-ability_throw.jpg",
+    "id": 75,
+    "name": "Dryad",
+    "sources": [
+     {
+      "name": "Ziz Questionable",
+      "total": 5278,
+      "type": "Shaman"
+     },
+     {
+      "name": "Illinari Moonshadow",
+      "total": 4986,
+      "totalReduced": 2817,
+      "type": "Hunter"
+     },
+     {
+      "name": "Firedust Asheborn",
+      "total": 4619,
+      "type": "Warrior"
+     },
+     {
+      "name": "Green Ka",
+      "total": 2213,
+      "type": "Druid"
+     },
+     {
+      "name": "Nyuki One",
+      "total": 744,
+      "type": "Paladin"
+     }
+    ],
+    "total": 18516,
+    "totalReduced": 16347,
+    "type": "NPC"
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 217204
+ }
+}

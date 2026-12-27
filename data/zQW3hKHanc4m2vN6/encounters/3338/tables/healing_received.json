@@ -1,0 +1,5373 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 4387,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 2278,
+      "type": 2
+     },
+     {
+      "guid": 10965,
+      "icon": "spell_holy_greaterheal.jpg",
+      "name": "Greater Heal (Rank 4)",
+      "total": 2043,
+      "type": 2
+     },
+     {
+      "guid": 20343,
+      "icon": "spell_holy_healingaura.jpg",
+      "name": "Judgement of Light (Rank 4)",
+      "total": 1425,
+      "type": 2
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 1365,
+      "type": 2
+     }
+    ],
+    "activeTime": 122821,
+    "activeTimeReduced": 75392,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8913,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 4365,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_08.jpg",
+      "id": 16727,
+      "itemLevel": 62,
+      "name": "Lightforge Helm",
+      "quality": 3,
+      "setID": 188,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_05.jpg",
+      "id": 12929,
+      "itemLevel": 61,
+      "name": "Emberfury Talisman",
+      "permanentEnchant": 8218,
+      "permanentEnchantName": "+6 Spell Power",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_10.jpg",
+      "id": 16729,
+      "itemLevel": 60,
+      "name": "Lightforge Spaulders",
+      "quality": 3,
+      "setID": 188,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_red_01.jpg",
+      "id": 2575,
+      "itemLevel": 10,
+      "name": "Red Linen Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_plate07.jpg",
+      "id": 280073,
+      "itemLevel": 61,
+      "name": "Burnished Pridescales",
+      "permanentEnchant": 1891,
+      "permanentEnchantName": "All Stats +4",
+      "quality": 3,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_11.jpg",
+      "id": 16723,
+      "itemLevel": 58,
+      "name": "Lightforge Belt",
+      "quality": 3,
+      "setID": 188,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_mail_36.jpg",
+      "id": 252606,
+      "itemLevel": 61,
+      "name": "Pristine Scorpid Leggings",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_plate_03.jpg",
+      "id": 16725,
+      "itemLevel": 59,
+      "name": "Lightforge Boots",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "setID": 188,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_14.jpg",
+      "id": 16722,
+      "itemLevel": 57,
+      "name": "Lightforge Bracers",
+      "permanentEnchant": 7665,
+      "permanentEnchantName": "+16 Spell Power",
+      "quality": 3,
+      "setID": 188,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_19.jpg",
+      "id": 16724,
+      "itemLevel": 59,
+      "name": "Lightforge Gauntlets",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "setID": 188,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_16.jpg",
+      "id": 18103,
+      "itemLevel": 63,
+      "name": "Band of Rumination",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_18.jpg",
+      "id": 13098,
+      "itemLevel": 63,
+      "name": "Painweaver Band",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_armorkit_09.jpg",
+      "id": 13965,
+      "itemLevel": 63,
+      "name": "Blackhand's Breadth",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_bloodstone_01.jpg",
+      "id": 22321,
+      "itemLevel": 61,
+      "name": "Heart of Wyrmthalak",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_05.jpg",
+      "id": 272411,
+      "itemLevel": 65,
+      "name": "Arcanoweave Cloak",
+      "permanentEnchant": 7667,
+      "permanentEnchantName": "+5 Agility",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_axe_2h_raidhyjalc60_d_01.jpg",
+      "id": 278217,
+      "itemLevel": 70,
+      "name": "Wyr'raendor, the Rotcleaver",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_misc_book_02.jpg",
+      "id": 278278,
+      "itemLevel": 70,
+      "name": "Libram of the Wild Sky",
+      "quality": 4,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 11588795,
+    "icon": "Paladin-Retribution",
+    "id": 1,
+    "itemLevel": 62,
+    "name": "Nyuki One",
+    "overheal": 15076,
+    "sources": [
+     {
+      "name": "Bauern Milch",
+      "total": 6316,
+      "type": "Priest"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 5145,
+      "type": "Druid"
+     },
+     {
+      "name": "Nyuki One",
+      "total": 1425,
+      "type": "Paladin"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 392,
+      "type": "Druid"
+     }
+    ],
+    "talents": [],
+    "total": 13278,
+    "type": "Paladin"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 5329,
+      "type": 8
+     },
+     {
+      "guid": 20343,
+      "icon": "spell_holy_healingaura.jpg",
+      "name": "Judgement of Light (Rank 4)",
+      "total": 3733,
+      "type": 2
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 2393,
+      "type": 2
+     },
+     {
+      "guid": 19943,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash of Light (Rank 6)",
+      "total": 2187,
+      "type": 2
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 771,
+      "type": 8
+     }
+    ],
+    "activeTime": 166026,
+    "activeTimeReduced": 153403,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8771,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 7349,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_misc_bandana_01.jpg",
+      "id": 278237,
+      "itemLevel": 65,
+      "name": "Mask of Festering Madness",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_13.jpg",
+      "id": 276740,
+      "itemLevel": 54,
+      "name": "Sentimental Locket",
+      "permanentEnchant": 904,
+      "permanentEnchantName": "Agility +5",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_leather_raidroguehyjalc60_d_01.jpg",
+      "id": 273930,
+      "itemLevel": 60,
+      "name": "Grimstitch Spaulders",
+      "quality": 4,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_05.jpg",
+      "id": 49,
+      "itemLevel": 1,
+      "name": "Footpad's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_leather_10.jpg",
+      "id": 275708,
+      "itemLevel": 61,
+      "name": "Ghansurok Hide Tunic",
+      "permanentEnchant": 928,
+      "permanentEnchantName": "All Stats +3",
+      "quality": 3,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_25.jpg",
+      "id": 278965,
+      "itemLevel": 70,
+      "name": "Lover's Guile",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_08.jpg",
+      "id": 278294,
+      "itemLevel": 70,
+      "name": "Dusksong Dungarees",
+      "permanentEnchant": 8491,
+      "permanentEnchantName": "Attack Power +10 and Armor +40",
+      "quality": 4,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_cloth_02.jpg",
+      "id": 278480,
+      "itemLevel": 68,
+      "name": "Foreststalker Treads",
+      "permanentEnchant": 8737,
+      "permanentEnchantName": "Speed Increase",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_02.jpg",
+      "id": 272186,
+      "itemLevel": 43,
+      "name": "Overgrown Cuffs",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_24.jpg",
+      "id": 16712,
+      "itemLevel": 59,
+      "name": "Shadowcraft Gloves",
+      "permanentEnchant": 8206,
+      "permanentEnchantName": "Agility +10",
+      "quality": 3,
+      "setID": 184,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_04.jpg",
+      "id": 22255,
+      "itemLevel": 57,
+      "name": "Magma Forged Band",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_01.jpg",
+      "id": 272408,
+      "itemLevel": 65,
+      "name": "Cutthroat's Signet",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_gem_bloodstone_01.jpg",
+      "id": 22321,
+      "itemLevel": 61,
+      "name": "Heart of Wyrmthalak",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_armorkit_09.jpg",
+      "id": 13965,
+      "itemLevel": 63,
+      "name": "Blackhand's Breadth",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_20.jpg",
+      "id": 13340,
+      "itemLevel": 63,
+      "name": "Cape of the Black Baron",
+      "permanentEnchant": 849,
+      "permanentEnchantName": "Agility +3",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_knife_1h_raidbarrowc60_d_01.jpg",
+      "id": 278670,
+      "itemLevel": 70,
+      "name": "Edge of Obsession",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_sword_21.jpg",
+      "id": 12062,
+      "itemLevel": 60,
+      "name": "Skilled Fighting Blade",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 2,
+      "slot": 16,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_weapon_crossbow_04.jpg",
+      "id": 18738,
+      "itemLevel": 61,
+      "name": "Carapace Spine Crossbow",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_shirt_guildtabard_01.jpg",
+      "id": 5976,
+      "itemLevel": 1,
+      "name": "Guild Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 6674972,
+    "icon": "Rogue-Subtlety",
+    "id": 9,
+    "itemLevel": 61,
+    "name": "Evo Godslayer",
+    "overheal": 9394,
+    "sources": [
+     {
+      "name": "Mr Loverlover",
+      "total": 6276,
+      "type": "Druid"
+     },
+     {
+      "name": "Evo Godslayer",
+      "total": 4493,
+      "type": "Rogue"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 2393,
+      "type": "Priest"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 2187,
+      "type": "Paladin"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 771,
+      "type": "Druid"
+     }
+    ],
+    "talents": [],
+    "total": 16120,
+    "type": "Rogue"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 6429,
+      "type": 8
+     },
+     {
+      "guid": 9858,
+      "icon": "spell_nature_resistnature.jpg",
+      "name": "Regrowth (Rank 9)",
+      "total": 2436,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 1588,
+      "type": 2
+     },
+     {
+      "guid": 19943,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash of Light (Rank 6)",
+      "total": 1437,
+      "type": 2
+     },
+     {
+      "guid": 10961,
+      "icon": "spell_holy_prayerofhealing02.jpg",
+      "name": "Prayer of Healing (Rank 4)",
+      "total": 903,
+      "type": 2
+     }
+    ],
+    "activeTime": 88289,
+    "activeTimeReduced": 55590,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8345,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 6887,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_09.jpg",
+      "id": 252605,
+      "itemLevel": 61,
+      "name": "Black Dragonscale Helm",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_amulet_05.jpg",
+      "id": 22150,
+      "itemLevel": 63,
+      "name": "Beads of Ogre Might",
+      "permanentEnchant": 904,
+      "permanentEnchantName": "Agility +5",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_03.jpg",
+      "id": 18686,
+      "itemLevel": 62,
+      "name": "Bone Golem Shoulders",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_black_01.jpg",
+      "id": 11840,
+      "itemLevel": 55,
+      "name": "Master Builder's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_leather_08.jpg",
+      "id": 252483,
+      "itemLevel": 61,
+      "name": "Dawn Armor",
+      "permanentEnchant": 928,
+      "permanentEnchantName": "All Stats +3",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_25.jpg",
+      "id": 272397,
+      "itemLevel": 60,
+      "name": "Ranger's Belt",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_wolf.jpg",
+      "id": 15062,
+      "itemLevel": 60,
+      "name": "Devilsaur Leggings",
+      "quality": 3,
+      "setID": 143,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_plate_07.jpg",
+      "id": 226881,
+      "itemLevel": 60,
+      "name": "Beastmaster's Treads",
+      "permanentEnchant": 904,
+      "permanentEnchantName": "Agility +5",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_17.jpg",
+      "id": 226885,
+      "itemLevel": 65,
+      "name": "Beastmaster's Bindings",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_26.jpg",
+      "id": 15063,
+      "itemLevel": 58,
+      "name": "Devilsaur Gauntlets",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "setID": 143,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_01.jpg",
+      "id": 272408,
+      "itemLevel": 65,
+      "name": "Cutthroat's Signet",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_25.jpg",
+      "id": 275972,
+      "itemLevel": 68,
+      "name": "Tracker's Signet of Ferocity",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_armorkit_09.jpg",
+      "id": 13965,
+      "itemLevel": 63,
+      "name": "Blackhand's Breadth",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_bloodstone_01.jpg",
+      "id": 22321,
+      "itemLevel": 61,
+      "name": "Heart of Wyrmthalak",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_20.jpg",
+      "id": 13340,
+      "itemLevel": 63,
+      "name": "Cape of the Black Baron",
+      "permanentEnchant": 7667,
+      "permanentEnchantName": "+5 Agility",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_spear_04.jpg",
+      "id": 279910,
+      "itemLevel": 62,
+      "name": "Beastslayer's Trident",
+      "permanentEnchant": 2646,
+      "permanentEnchantName": "Agility +25",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 2625,
+      "temporaryEnchantName": "Lesser Mana Oil"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_bow_1h_raidbarrowc60_d_01.jpg",
+      "id": 278666,
+      "itemLevel": 70,
+      "name": "Crystalstring Hornbow",
+      "permanentEnchant": 8720,
+      "permanentEnchantName": "+2% Crit",
+      "quality": 4,
+      "slot": 17
+     },
+     {
+      "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+      "id": 275042,
+      "itemLevel": 20,
+      "name": "Farholde Keep Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 6796760,
+    "icon": "Hunter-BeastMastery",
+    "id": 20,
+    "itemLevel": 63,
+    "name": "Joga Bonito",
+    "overheal": 20869,
+    "sources": [
+     {
+      "name": "Erzdruide Ranni",
+      "total": 5683,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 3925,
+      "type": "Priest"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 3902,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 1722,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 15232,
+    "type": "Hunter"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 18881,
+      "icon": "spell_shadow_requiem.jpg",
+      "name": "Siphon Life (Rank 4)",
+      "total": 7959,
+      "type": 32
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 5625,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 3663,
+      "type": 2
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 2387,
+      "type": 8
+     },
+     {
+      "guid": 1238214,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 2)",
+      "total": 1374,
+      "type": 8
+     }
+    ],
+    "activeTime": 184888,
+    "activeTimeReduced": 152899,
+    "damageAbilities": [
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 8872,
+      "type": 1
+     },
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8637,
+      "type": 8
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_62.jpg",
+      "id": 22267,
+      "itemLevel": 63,
+      "name": "Spellweaver's Turban",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_10.jpg",
+      "id": 22403,
+      "itemLevel": 61,
+      "name": "Nacreous Shell Necklace",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_02.jpg",
+      "id": 14538,
+      "itemLevel": 62,
+      "name": "Deadwalker Mantle",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_01.jpg",
+      "id": 6097,
+      "itemLevel": 1,
+      "name": "Acolyte's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_cloth_51.jpg",
+      "id": 14153,
+      "itemLevel": 62,
+      "name": "Robe of the Void",
+      "permanentEnchant": 8485,
+      "permanentEnchantName": "Spell Power +4 and Armor +24",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_43a.jpg",
+      "id": 272393,
+      "itemLevel": 60,
+      "name": "Magician's Cord",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_13.jpg",
+      "id": 13170,
+      "itemLevel": 60,
+      "name": "Skyshroud Leggings",
+      "permanentEnchant": 8485,
+      "permanentEnchantName": "Spell Power +4 and Armor +24",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_cloth_05.jpg",
+      "id": 22311,
+      "itemLevel": 61,
+      "name": "Ironweave Boots",
+      "quality": 3,
+      "setID": 520,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_13.jpg",
+      "id": 18497,
+      "itemLevel": 60,
+      "name": "Sublime Wristguards",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_19.jpg",
+      "id": 18407,
+      "itemLevel": 62,
+      "name": "Felcloth Gloves",
+      "permanentEnchant": 8485,
+      "permanentEnchantName": "Spell Power +4 and Armor +24",
+      "quality": 3,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_05.jpg",
+      "id": 12543,
+      "itemLevel": 60,
+      "name": "Songstone of Ironforge",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_14.jpg",
+      "id": 281635,
+      "itemLevel": 35,
+      "name": "Philanthropist's Ring",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_coin_08.jpg",
+      "id": 270276,
+      "itemLevel": 51,
+      "name": "Cleansed Vilebranch Icon",
+      "quality": 2,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_blizzcon09_graphicscard.jpg",
+      "id": 272438,
+      "itemLevel": 65,
+      "name": "Weakness Analyzer",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_05.jpg",
+      "id": 272411,
+      "itemLevel": 65,
+      "name": "Arcanoweave Cloak",
+      "permanentEnchant": 1888,
+      "permanentEnchantName": "+5 All Resistances",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_sword_51.jpg",
+      "id": 22383,
+      "itemLevel": 64,
+      "name": "Sageblade",
+      "permanentEnchant": 8217,
+      "permanentEnchantName": "Revelation",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 2627,
+      "temporaryEnchantName": "Wizard Oil"
+     },
+     {
+      "icon": "inv_misc_book_06.jpg",
+      "id": 19309,
+      "itemLevel": 60,
+      "name": "Tome of Shadow Force",
+      "quality": 4,
+      "slot": 16
+     },
+     {
+      "icon": "inv_wand_07.jpg",
+      "id": 287036,
+      "itemLevel": 59,
+      "name": "Satyr's Touch",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 8744025,
+    "icon": "Warlock-Affliction",
+    "id": 12,
+    "itemLevel": 59,
+    "name": "Qwerty Bane",
+    "overheal": 12427,
+    "sources": [
+     {
+      "name": "Qwerty Bane",
+      "total": 8958,
+      "type": "Warlock"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 7261,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 6185,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 3107,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 57,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 25568,
+    "type": "Warlock"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 20343,
+      "icon": "spell_holy_healingaura.jpg",
+      "name": "Judgement of Light (Rank 4)",
+      "total": 5626,
+      "type": 2
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 5158,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 3517,
+      "type": 2
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 1468,
+      "type": 2
+     },
+     {
+      "guid": 25903,
+      "icon": "spell_holy_searinglight.jpg",
+      "name": "Holy Shock (Rank 4)",
+      "total": 1420,
+      "type": 2
+     }
+    ],
+    "activeTime": 171657,
+    "activeTimeReduced": 156718,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 10017,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 7093,
+      "type": 1
+     },
+     {
+      "guid": 13241,
+      "icon": "spell_fire_selfdestruct.jpg",
+      "name": "Goblin Sapper Charge",
+      "total": 612,
+      "type": 4
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_01.jpg",
+      "id": 20521,
+      "itemLevel": 52,
+      "name": "Fury Visor",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_talisman_07.jpg",
+      "id": 17044,
+      "itemLevel": 61,
+      "name": "Will of the Martyr",
+      "permanentEnchant": 856,
+      "permanentEnchantName": "Strength +5",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_30.jpg",
+      "id": 16733,
+      "itemLevel": 60,
+      "name": "Spaulders of Valor",
+      "permanentEnchant": 2486,
+      "permanentEnchantName": "+5 Nature Resistance",
+      "quality": 3,
+      "setID": 189,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_red_01.jpg",
+      "id": 2575,
+      "itemLevel": 10,
+      "name": "Red Linen Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_fur.jpg",
+      "id": 252484,
+      "itemLevel": 61,
+      "name": "Timbermaw Tunic",
+      "permanentEnchant": 866,
+      "permanentEnchantName": "All Stats +2",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_13.jpg",
+      "id": 13959,
+      "itemLevel": 60,
+      "name": "Omokk's Girth Restrainer",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_wolf.jpg",
+      "id": 15062,
+      "itemLevel": 60,
+      "name": "Devilsaur Leggings",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 3,
+      "setID": 143,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_plate_03.jpg",
+      "id": 16734,
+      "itemLevel": 59,
+      "name": "Boots of Valor",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 3,
+      "setID": 189,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_17.jpg",
+      "id": 12936,
+      "itemLevel": 63,
+      "name": "Battleborn Armbraces",
+      "permanentEnchant": 927,
+      "permanentEnchantName": "Strength +7",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_26.jpg",
+      "id": 15063,
+      "itemLevel": 58,
+      "name": "Devilsaur Gauntlets",
+      "permanentEnchant": 8207,
+      "permanentEnchantName": "Strength +10",
+      "quality": 3,
+      "setID": 143,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_18.jpg",
+      "id": 13098,
+      "itemLevel": 63,
+      "name": "Painweaver Band",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_25.jpg",
+      "id": 275968,
+      "itemLevel": 63,
+      "name": "Initiate's Signet of Ferocity",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_armorkit_09.jpg",
+      "id": 13965,
+      "itemLevel": 63,
+      "name": "Blackhand's Breadth",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_stonetablet_10.jpg",
+      "id": 260205,
+      "itemLevel": 55,
+      "name": "Highborne Research Tablet",
+      "quality": 2,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_10.jpg",
+      "id": 272414,
+      "itemLevel": 65,
+      "name": "Howler's Furs",
+      "permanentEnchant": 849,
+      "permanentEnchantName": "Agility +3",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_axe_1h_raidhyjalc60_d_01.jpg",
+      "id": 278227,
+      "itemLevel": 70,
+      "name": "Dreadmire Hatchet",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_sword_34.jpg",
+      "id": 15806,
+      "itemLevel": 61,
+      "name": "Mirah's Song",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 3,
+      "slot": 16,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_weapon_crossbow_04.jpg",
+      "id": 12651,
+      "itemLevel": 59,
+      "name": "Blackcrow",
+      "permanentEnchant": 664,
+      "permanentEnchantName": "Scope (+7 Damage)",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+      "id": 275042,
+      "itemLevel": 20,
+      "name": "Farholde Keep Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 1514170,
+    "icon": "Warrior-Fury",
+    "id": 7,
+    "itemLevel": 60,
+    "name": "Firedust Asheborn",
+    "overheal": 7457,
+    "sources": [
+     {
+      "name": "Bauern Milch",
+      "total": 6347,
+      "type": "Priest"
+     },
+     {
+      "name": "Firedust Asheborn",
+      "total": 6334,
+      "type": "Warrior"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 4417,
+      "type": "Druid"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 3499,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 2474,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 23071,
+    "type": "Warrior"
+   },
+   {
+    "abilities": [],
+    "activeTime": 131261,
+    "damageAbilities": [],
+    "guid": 4010007,
+    "icon": "abilities/ability_hunter_beastcall.jpg",
+    "id": 31,
+    "name": "Cat",
+    "overheal": 8580,
+    "sources": [],
+    "total": 0,
+    "type": "Pet"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 18881,
+      "icon": "spell_shadow_requiem.jpg",
+      "name": "Siphon Life (Rank 4)",
+      "total": 3738,
+      "type": 32
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 2241,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 1527,
+      "type": 2
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 1308,
+      "type": 2
+     },
+     {
+      "guid": 9858,
+      "icon": "spell_nature_resistnature.jpg",
+      "name": "Regrowth (Rank 9)",
+      "total": 1231,
+      "type": 8
+     }
+    ],
+    "activeTime": 102964,
+    "activeTimeReduced": 85353,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 5539,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 5533,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_62.jpg",
+      "id": 22267,
+      "itemLevel": 63,
+      "name": "Spellweaver's Turban",
+      "permanentEnchant": 2544,
+      "permanentEnchantName": "Healing and Spell Damage +8",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_10.jpg",
+      "id": 22403,
+      "itemLevel": 61,
+      "name": "Nacreous Shell Necklace",
+      "permanentEnchant": 8218,
+      "permanentEnchantName": "+6 Spell Power",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_02.jpg",
+      "id": 13374,
+      "itemLevel": 60,
+      "name": "Soulstealer Mantle",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_14.jpg",
+      "id": 3342,
+      "itemLevel": 15,
+      "name": "Captain Sander's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_cloth_25.jpg",
+      "id": 280057,
+      "itemLevel": 59,
+      "name": "Robes of Dark Summons",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 3,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_12.jpg",
+      "id": 13956,
+      "itemLevel": 61,
+      "name": "Clutch of Andros",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_13.jpg",
+      "id": 13170,
+      "itemLevel": 60,
+      "name": "Skyshroud Leggings",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_cloth_05.jpg",
+      "id": 22311,
+      "itemLevel": 61,
+      "name": "Ironweave Boots",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 3,
+      "setID": 520,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_13.jpg",
+      "id": 18497,
+      "itemLevel": 60,
+      "name": "Sublime Wristguards",
+      "permanentEnchant": 7665,
+      "permanentEnchantName": "+16 Spell Power",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_glove_cloth_raidwarlockhyjalc60_d_01.jpg",
+      "id": 280888,
+      "itemLevel": 70,
+      "name": "Demonheart Gloves",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "setID": 2100,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_41.jpg",
+      "id": 280015,
+      "itemLevel": 63,
+      "name": "Venomvessel Ring",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_24.jpg",
+      "id": 272406,
+      "itemLevel": 65,
+      "name": "Channeler's Ring",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_blizzcon09_graphicscard.jpg",
+      "id": 272438,
+      "itemLevel": 65,
+      "name": "Weakness Analyzer",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_pearl_01.jpg",
+      "id": 13213,
+      "itemLevel": 60,
+      "name": "Smolderweb's Eye",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_05.jpg",
+      "id": 272411,
+      "itemLevel": 65,
+      "name": "Arcanoweave Cloak",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_sword_51.jpg",
+      "id": 22383,
+      "itemLevel": 64,
+      "name": "Sageblade",
+      "permanentEnchant": 8217,
+      "permanentEnchantName": "Revelation",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 2627,
+      "temporaryEnchantName": "Wizard Oil"
+     },
+     {
+      "icon": "inv_misc_orb_04.jpg",
+      "id": 18316,
+      "itemLevel": 58,
+      "name": "Obsidian Bauble",
+      "quality": 3,
+      "slot": 16
+     },
+     {
+      "icon": "inv_misc_bone_taurenskull_01.jpg",
+      "id": 13938,
+      "itemLevel": 62,
+      "name": "Bonecreeper Stylus",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+      "id": 275042,
+      "itemLevel": 20,
+      "name": "Farholde Keep Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 6720256,
+    "icon": "Warlock-Affliction",
+    "id": 6,
+    "itemLevel": 62,
+    "name": "Sukuna Sama",
+    "overheal": 5701,
+    "sources": [
+     {
+      "name": "Bauern Milch",
+      "total": 3773,
+      "type": "Priest"
+     },
+     {
+      "name": "Sukuna Sama",
+      "total": 3738,
+      "type": "Warlock"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 2241,
+      "type": "Druid"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 1337,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 1106,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 12195,
+    "type": "Warlock"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 6092,
+      "type": 8
+     },
+     {
+      "guid": 9474,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 4)",
+      "total": 1476,
+      "type": 2
+     },
+     {
+      "guid": 6064,
+      "icon": "spell_holy_heal02.jpg",
+      "name": "Heal (Rank 4)",
+      "total": 1468,
+      "type": 2
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 999,
+      "type": 2
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 899,
+      "type": 8
+     }
+    ],
+    "activeTime": 106815,
+    "activeTimeReduced": 68427,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8628,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 5052,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_27.jpg",
+      "id": 226773,
+      "itemLevel": 60,
+      "name": "Feralheart Cowl",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_10.jpg",
+      "id": 22403,
+      "itemLevel": 61,
+      "name": "Nacreous Shell Necklace",
+      "permanentEnchant": 8218,
+      "permanentEnchantName": "+6 Spell Power",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_01.jpg",
+      "id": 226778,
+      "itemLevel": 65,
+      "name": "Feralheart Spaulders",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_plate06.jpg",
+      "id": 226776,
+      "itemLevel": 60,
+      "name": "Feralheart Vest",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_15.jpg",
+      "id": 226772,
+      "itemLevel": 65,
+      "name": "Feralheart Sash",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_leather_26.jpg",
+      "id": 252486,
+      "itemLevel": 61,
+      "name": "Ironfeather Leggings",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 4,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_08.jpg",
+      "id": 226774,
+      "itemLevel": 60,
+      "name": "Feralheart Galoshes",
+      "permanentEnchant": 8737,
+      "permanentEnchantName": "Speed Increase",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_09.jpg",
+      "id": 226775,
+      "itemLevel": 65,
+      "name": "Feralheart Wraps",
+      "permanentEnchant": 7665,
+      "permanentEnchantName": "+16 Spell Power",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_17.jpg",
+      "id": 226777,
+      "itemLevel": 55,
+      "name": "Feralheart Hands",
+      "permanentEnchant": 8489,
+      "permanentEnchantName": "Spell Power +5 and Armor +32",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_16.jpg",
+      "id": 275738,
+      "itemLevel": 61,
+      "name": "Jereman's Bauble",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_09.jpg",
+      "id": 275973,
+      "itemLevel": 68,
+      "name": "Tracker's Signet of Brilliance",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_armorkit_09.jpg",
+      "id": 13965,
+      "itemLevel": 63,
+      "name": "Blackhand's Breadth",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_coin_08.jpg",
+      "id": 270276,
+      "itemLevel": 51,
+      "name": "Cleansed Vilebranch Icon",
+      "quality": 2,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_05.jpg",
+      "id": 272411,
+      "itemLevel": 65,
+      "name": "Arcanoweave Cloak",
+      "permanentEnchant": 1889,
+      "permanentEnchantName": "Armor +70",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_staff_32.jpg",
+      "id": 18534,
+      "itemLevel": 63,
+      "name": "Rod of the Ogre Magi",
+      "permanentEnchant": 7662,
+      "permanentEnchantName": "+65 Spell Power",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 2627,
+      "temporaryEnchantName": "Wizard Oil"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "trade_archaeology_insect-in-amber.jpg",
+      "id": 272430,
+      "itemLevel": 65,
+      "name": "Swarming Idol",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 12840985,
+    "icon": "Druid-Balance",
+    "id": 26,
+    "itemLevel": 61,
+    "name": "Barf Yznarf",
+    "overheal": 15751,
+    "sources": [
+     {
+      "name": "Mr Loverlover",
+      "total": 7285,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 5076,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 899,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 417,
+      "type": "Paladin"
+     },
+     {
+      "name": "Barf Yznarf",
+      "total": 278,
+      "type": "Druid"
+     }
+    ],
+    "talents": [],
+    "total": 13955,
+    "type": "Druid"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 5930,
+      "type": 8
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 3974,
+      "type": 2
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 2184,
+      "type": 2
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 1393,
+      "type": 8
+     },
+     {
+      "guid": 1328622,
+      "icon": "inv_misc_herb_felblossom.jpg",
+      "name": "Bloom",
+      "total": 1346,
+      "type": 8
+     }
+    ],
+    "activeTime": 62915,
+    "activeTimeReduced": 62915,
+    "damageAbilities": [
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 9282,
+      "type": 1
+     },
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8690,
+      "type": 8
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_62.jpg",
+      "id": 22267,
+      "itemLevel": 63,
+      "name": "Spellweaver's Turban",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_misc_gem_topaz_01.jpg",
+      "id": 20037,
+      "itemLevel": 52,
+      "name": "Arcane Crystal Pendant",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_23.jpg",
+      "id": 18720,
+      "itemLevel": 63,
+      "name": "Shroud of the Nathrezim",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_01.jpg",
+      "id": 6096,
+      "itemLevel": 1,
+      "name": "Apprentice's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_cloth_43.jpg",
+      "id": 14626,
+      "itemLevel": 61,
+      "name": "Necropile Robe",
+      "permanentEnchant": 913,
+      "permanentEnchantName": "Intellect +8",
+      "quality": 3,
+      "setID": 122,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_12.jpg",
+      "id": 13956,
+      "itemLevel": 61,
+      "name": "Clutch of Andros",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_07.jpg",
+      "id": 278389,
+      "itemLevel": 70,
+      "name": "Wildweave Pants",
+      "quality": 4,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_cloth_05.jpg",
+      "id": 22311,
+      "itemLevel": 61,
+      "name": "Ironweave Boots",
+      "permanentEnchant": 852,
+      "permanentEnchantName": "Stamina +5",
+      "quality": 3,
+      "setID": 520,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_07.jpg",
+      "id": 14629,
+      "itemLevel": 61,
+      "name": "Necropile Cuffs",
+      "permanentEnchant": 905,
+      "permanentEnchantName": "Intellect +5",
+      "quality": 3,
+      "setID": 122,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_17.jpg",
+      "id": 226930,
+      "itemLevel": 55,
+      "name": "Sorcerer's Gauntlets",
+      "permanentEnchant": 931,
+      "permanentEnchantName": "Haste +1%",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_16.jpg",
+      "id": 22433,
+      "itemLevel": 63,
+      "name": "Don Mauricio's Band of Domination",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_25.jpg",
+      "id": 17045,
+      "itemLevel": 61,
+      "name": "Blood of the Martyr",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_coin_08.jpg",
+      "id": 270276,
+      "itemLevel": 51,
+      "name": "Cleansed Vilebranch Icon",
+      "quality": 2,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_coin_09.jpg",
+      "id": 270275,
+      "itemLevel": 51,
+      "name": "Cleansed Vilebranch Medallion",
+      "quality": 2,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_05.jpg",
+      "id": 272411,
+      "itemLevel": 65,
+      "name": "Arcanoweave Cloak",
+      "permanentEnchant": 884,
+      "permanentEnchantName": "Armor +60",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_weapon_shortblade_25.jpg",
+      "id": 13964,
+      "itemLevel": 62,
+      "name": "Witchblade",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 2627,
+      "temporaryEnchantName": "Wizard Oil"
+     },
+     {
+      "icon": "inv_misc_orb_04.jpg",
+      "id": 18316,
+      "itemLevel": 58,
+      "name": "Obsidian Bauble",
+      "quality": 3,
+      "slot": 16
+     },
+     {
+      "icon": "inv_misc_bone_taurenskull_01.jpg",
+      "id": 13938,
+      "itemLevel": 62,
+      "name": "Bonecreeper Stylus",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 5196531,
+    "icon": "Mage-Arcane",
+    "id": 28,
+    "itemLevel": 59,
+    "name": "Mugisan Xii",
+    "overheal": 3609,
+    "sources": [
+     {
+      "name": "Bauern Milch",
+      "total": 7889,
+      "type": "Priest"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 6908,
+      "type": "Druid"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 2804,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 417,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 18018,
+    "type": "Mage"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 7263,
+      "type": 2
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 3599,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 3519,
+      "type": 2
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 2575,
+      "type": 8
+     },
+     {
+      "guid": 10929,
+      "icon": "spell_holy_renew.jpg",
+      "name": "Renew (Rank 9)",
+      "total": 1487,
+      "type": 2
+     }
+    ],
+    "activeTime": 128429,
+    "activeTimeReduced": 99442,
+    "damageAbilities": [
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 11540,
+      "type": 1
+     },
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8554,
+      "type": 8
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_27.jpg",
+      "id": 16720,
+      "itemLevel": 62,
+      "name": "Wildheart Cowl",
+      "quality": 3,
+      "setID": 185,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_09.jpg",
+      "id": 13141,
+      "itemLevel": 63,
+      "name": "Tooth of Gnarr",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_01.jpg",
+      "id": 226785,
+      "itemLevel": 65,
+      "name": "Feralheart Mantle",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_plate06.jpg",
+      "id": 16706,
+      "itemLevel": 63,
+      "name": "Wildheart Vest",
+      "permanentEnchant": 8489,
+      "permanentEnchantName": "Spell Power +5 and Armor +32",
+      "quality": 3,
+      "setID": 185,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_15.jpg",
+      "id": 226780,
+      "itemLevel": 65,
+      "name": "Feralheart Cord",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_08.jpg",
+      "id": 226787,
+      "itemLevel": 66,
+      "name": "Feralheart Pants",
+      "permanentEnchant": 8489,
+      "permanentEnchantName": "Spell Power +5 and Armor +32",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_08.jpg",
+      "id": 226781,
+      "itemLevel": 60,
+      "name": "Feralheart Sandals",
+      "permanentEnchant": 8489,
+      "permanentEnchantName": "Spell Power +5 and Armor +32",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_09.jpg",
+      "id": 226782,
+      "itemLevel": 65,
+      "name": "Feralheart Bindings",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_17.jpg",
+      "id": 226784,
+      "itemLevel": 55,
+      "name": "Feralheart Gauntlets",
+      "permanentEnchant": 8489,
+      "permanentEnchantName": "Spell Power +5 and Armor +32",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_16.jpg",
+      "id": 22433,
+      "itemLevel": 63,
+      "name": "Don Mauricio's Band of Domination",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "bonusIDs": [
+       12749
+      ],
+      "icon": "inv_jewelry_ring_08.jpg",
+      "id": 12016,
+      "itemLevel": 61,
+      "name": "Jungle Ring",
+      "quality": 2,
+      "slot": 11
+     },
+     {
+      "icon": "inv_jewelry_talisman_08.jpg",
+      "id": 17774,
+      "itemLevel": 48,
+      "name": "Mark of the Chosen",
+      "quality": 2,
+      "slot": 12
+     },
+     {
+      "icon": "inv_jewelry_talisman_08.jpg",
+      "id": 13968,
+      "itemLevel": 63,
+      "name": "Eye of the Beast",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_18.jpg",
+      "id": 12608,
+      "itemLevel": 58,
+      "name": "Butcher's Apron",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_staff_29.jpg",
+      "id": 22394,
+      "itemLevel": 62,
+      "name": "Staff of Metanoia",
+      "permanentEnchant": 8216,
+      "permanentEnchantName": "Insight",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 2625,
+      "temporaryEnchantName": "Lesser Mana Oil"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_relics_idolofrejuvenation.jpg",
+      "id": 263411,
+      "itemLevel": 16,
+      "name": "Idol of Shifting Tides",
+      "quality": 2,
+      "slot": 17
+     },
+     {
+      "icon": "inv_misc_cape_18.jpg",
+      "id": 23192,
+      "itemLevel": 1,
+      "name": "Tabard of the Scarlet Crusade",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 2914551,
+    "icon": "Druid-Restoration",
+    "id": 32,
+    "itemLevel": 61,
+    "name": "Erzdruide Ranni",
+    "overheal": 11481,
+    "sources": [
+     {
+      "name": "Bauern Milch",
+      "total": 13897,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 3965,
+      "type": "Druid"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 2209,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 23,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 20094,
+    "type": "Druid"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1328570,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Holy Binding",
+      "total": 7922,
+      "type": 2
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 2160,
+      "type": 8
+     },
+     {
+      "guid": 18562,
+      "icon": "inv_relics_idolofrejuvenation.jpg",
+      "name": "Swiftmend",
+      "total": 1569,
+      "type": 8
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 1387,
+      "type": 2
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 1193,
+      "type": 8
+     }
+    ],
+    "activeTime": 173091,
+    "activeTimeReduced": 88877,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8325,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 7803,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_crown_01.jpg",
+      "id": 226947,
+      "itemLevel": 60,
+      "name": "Virtuous Crown",
+      "permanentEnchant": 2544,
+      "permanentEnchantName": "Healing and Spell Damage +8",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_01.jpg",
+      "id": 18723,
+      "itemLevel": 62,
+      "name": "Animated Chain Necklace",
+      "permanentEnchant": 8219,
+      "permanentEnchantName": "Healing Spells +11, Damage Spells +4",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_02.jpg",
+      "id": 226951,
+      "itemLevel": 65,
+      "name": "Virtuous Mantle",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_cloth_11.jpg",
+      "id": 226945,
+      "itemLevel": 60,
+      "name": "Virtuous Robe",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_37b.jpg",
+      "id": 272394,
+      "itemLevel": 60,
+      "name": "Penitent's Cinch",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_08.jpg",
+      "id": 226946,
+      "itemLevel": 66,
+      "name": "Virtuous Skirt",
+      "permanentEnchant": 8489,
+      "permanentEnchantName": "Spell Power +5 and Armor +32",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_05.jpg",
+      "id": 226952,
+      "itemLevel": 60,
+      "name": "Virtuous Sandals",
+      "permanentEnchant": 8737,
+      "permanentEnchantName": "Speed Increase",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_belt_31.jpg",
+      "id": 226949,
+      "itemLevel": 65,
+      "name": "Virtuous Bracers",
+      "permanentEnchant": 2566,
+      "permanentEnchantName": "Healing Spells +24",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_32.jpg",
+      "id": 12554,
+      "itemLevel": 59,
+      "name": "Hands of the Exalted Herald",
+      "permanentEnchant": 8489,
+      "permanentEnchantName": "Spell Power +5 and Armor +32",
+      "quality": 3,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_19.jpg",
+      "id": 16058,
+      "itemLevel": 63,
+      "name": "Fordring's Seal",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_05.jpg",
+      "id": 22334,
+      "itemLevel": 62,
+      "name": "Band of Mending",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_enggizmos_36.jpg",
+      "id": 272439,
+      "itemLevel": 65,
+      "name": "Serenity Field",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_jewelry_talisman_10.jpg",
+      "id": 18469,
+      "itemLevel": 62,
+      "name": "Royal Seal of Eldre'Thalas",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_01.jpg",
+      "id": 18510,
+      "itemLevel": 62,
+      "name": "Hide of the Wild",
+      "permanentEnchant": 903,
+      "permanentEnchantName": "+3 All Resistances",
+      "quality": 4,
+      "slot": 14
+     },
+     {
+      "icon": "inv_staff_2h_raidbarrowc60_d_01.jpg",
+      "id": 278664,
+      "itemLevel": 70,
+      "name": "Gallowsbough",
+      "permanentEnchant": 8216,
+      "permanentEnchantName": "Insight",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 2625,
+      "temporaryEnchantName": "Lesser Mana Oil"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_wand_02.jpg",
+      "id": 22254,
+      "itemLevel": 57,
+      "name": "Wand of Eternal Light",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 2148740,
+    "icon": "Priest-Holy",
+    "id": 25,
+    "itemLevel": 63,
+    "name": "Bauern Milch",
+    "overheal": 33669,
+    "sources": [
+     {
+      "name": "Bauern Milch",
+      "total": 9309,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 4328,
+      "type": "Druid"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 2491,
+      "type": "Druid"
+     }
+    ],
+    "talents": [],
+    "total": 16128,
+    "type": "Priest"
+   },
+   {
+    "abilities": [],
+    "activeTime": 139355,
+    "damageAbilities": [],
+    "guid": 264850,
+    "icon": "abilities/ability_hunter_animalhandler.jpg",
+    "id": 44,
+    "name": "Hawk",
+    "overheal": 3599,
+    "sources": [],
+    "total": 0,
+    "type": "Pet"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 10329,
+      "icon": "spell_holy_holybolt.jpg",
+      "name": "Holy Light (Rank 8)",
+      "total": 12405,
+      "type": 2
+     },
+     {
+      "guid": 9858,
+      "icon": "spell_nature_resistnature.jpg",
+      "name": "Regrowth (Rank 9)",
+      "total": 11091,
+      "type": 8
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 10534,
+      "type": 8
+     },
+     {
+      "guid": 19943,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash of Light (Rank 6)",
+      "total": 9197,
+      "type": 2
+     },
+     {
+      "guid": 10929,
+      "icon": "spell_holy_renew.jpg",
+      "name": "Renew (Rank 9)",
+      "total": 1303,
+      "type": 2
+     }
+    ],
+    "activeTime": 164289,
+    "activeTimeReduced": 153181,
+    "damageAbilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 41299,
+      "type": 1
+     },
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 7059,
+      "type": 8
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helm_plate_raidwarriorhyjalc60_d_01.jpg",
+      "id": 280910,
+      "itemLevel": 70,
+      "name": "Greathelm of Glory",
+      "permanentEnchant": 1503,
+      "permanentEnchantName": "HP +100",
+      "quality": 4,
+      "setID": 2103,
+      "slot": 0
+     },
+     {
+      "icon": "inv_misc_horn_03.jpg",
+      "id": 275736,
+      "itemLevel": 61,
+      "name": "Horn of Ve'han",
+      "permanentEnchant": 925,
+      "permanentEnchantName": "Defense +5",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_30.jpg",
+      "id": 226867,
+      "itemLevel": 65,
+      "name": "Pauldrons of Heroism",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_05.jpg",
+      "id": 38,
+      "itemLevel": 1,
+      "name": "Recruit's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_plate03.jpg",
+      "id": 226872,
+      "itemLevel": 60,
+      "name": "Chestguard of Heroism",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_33.jpg",
+      "id": 278513,
+      "itemLevel": 65,
+      "name": "Belt of Fallen Kingdoms",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_04.jpg",
+      "id": 226868,
+      "itemLevel": 66,
+      "name": "Legguards of Heroism",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_plate_03.jpg",
+      "id": 226871,
+      "itemLevel": 60,
+      "name": "Sabatons of Heroism",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_18.jpg",
+      "id": 226865,
+      "itemLevel": 65,
+      "name": "Wristguards of Heroism",
+      "permanentEnchant": 1886,
+      "permanentEnchantName": "Stamina +9",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_26.jpg",
+      "id": 226870,
+      "itemLevel": 55,
+      "name": "Handguards of Heroism",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_01.jpg",
+      "id": 272408,
+      "itemLevel": 65,
+      "name": "Cutthroat's Signet",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_17.jpg",
+      "id": 17713,
+      "itemLevel": 54,
+      "name": "Blackstone Ring",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_jewelry_talisman_10.jpg",
+      "id": 18466,
+      "itemLevel": 62,
+      "name": "Royal Seal of Eldre'Thalas",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_pearl_01.jpg",
+      "id": 13213,
+      "itemLevel": 60,
+      "name": "Smolderweb's Eye",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_16.jpg",
+      "id": 272415,
+      "itemLevel": 65,
+      "name": "Stalwart Cloak",
+      "permanentEnchant": 7667,
+      "permanentEnchantName": "+5 Agility",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_weapon_shortblade_25.jpg",
+      "id": 12590,
+      "itemLevel": 63,
+      "name": "Felstriker",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 4,
+      "slot": 15
+     },
+     {
+      "icon": "inv_shield_20.jpg",
+      "id": 12602,
+      "itemLevel": 63,
+      "name": "Draconian Deflector",
+      "permanentEnchant": 7663,
+      "permanentEnchantName": "+12 Stamina",
+      "quality": 3,
+      "slot": 16
+     },
+     {
+      "icon": "inv_weapon_crossbow_04.jpg",
+      "id": 12651,
+      "itemLevel": 59,
+      "name": "Blackcrow",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 7441453,
+    "icon": "Warrior-Protection",
+    "id": 16,
+    "itemLevel": 62,
+    "name": "Nahato Zz",
+    "overheal": 6351,
+    "sources": [
+     {
+      "name": "Mr Loverlover",
+      "total": 23723,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 21602,
+      "type": "Paladin"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 1980,
+      "type": "Priest"
+     },
+     {
+      "name": "Nahato Zz",
+      "total": 1330,
+      "type": "Warrior"
+     }
+    ],
+    "talents": [],
+    "total": 48635,
+    "type": "Warrior"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 8521,
+      "type": 8
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 2638,
+      "type": 2
+     },
+     {
+      "guid": 9858,
+      "icon": "spell_nature_resistnature.jpg",
+      "name": "Regrowth (Rank 9)",
+      "total": 2594,
+      "type": 8
+     },
+     {
+      "guid": 19943,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash of Light (Rank 6)",
+      "total": 1646,
+      "type": 2
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 968,
+      "type": 8
+     }
+    ],
+    "activeTime": 99394,
+    "activeTimeReduced": 66971,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8845,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 8692,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_19.jpg",
+      "id": 18421,
+      "itemLevel": 63,
+      "name": "Backwood Helm",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_talisman_07.jpg",
+      "id": 15411,
+      "itemLevel": 63,
+      "name": "Mark of Fordring",
+      "permanentEnchant": 904,
+      "permanentEnchantName": "Agility +5",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_11.jpg",
+      "id": 275737,
+      "itemLevel": 61,
+      "name": "Hermit's Pauldron",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_leather_06.jpg",
+      "id": 280084,
+      "itemLevel": 57,
+      "name": "Furbolg Rib Protector",
+      "permanentEnchant": 928,
+      "permanentEnchantName": "All Stats +3",
+      "quality": 3,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_28.jpg",
+      "id": 16680,
+      "itemLevel": 58,
+      "name": "Beaststalker's Belt",
+      "quality": 3,
+      "setID": 186,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_wolf.jpg",
+      "id": 17754,
+      "itemLevel": 50,
+      "name": "Infernal Trickster Leggings",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_cloth_12.jpg",
+      "id": 278930,
+      "itemLevel": 68,
+      "name": "Stillwater Striders",
+      "permanentEnchant": 904,
+      "permanentEnchantName": "Agility +5",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_06.jpg",
+      "id": 18296,
+      "itemLevel": 56,
+      "name": "Marksman Bands",
+      "permanentEnchant": 7656,
+      "permanentEnchantName": "+9 Agility",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_glove_mail_raidhunterhyjalc60_d_01.jpg",
+      "id": 280893,
+      "itemLevel": 70,
+      "name": "Wildstalker's Gauntlets",
+      "permanentEnchant": 8206,
+      "permanentEnchantName": "Agility +10",
+      "quality": 4,
+      "setID": 2101,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_25.jpg",
+      "id": 275972,
+      "itemLevel": 68,
+      "name": "Tracker's Signet of Ferocity",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_19.jpg",
+      "id": 22326,
+      "itemLevel": 63,
+      "name": "Amalgam's Band",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_armorkit_09.jpg",
+      "id": 13965,
+      "itemLevel": 63,
+      "name": "Blackhand's Breadth",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_coin_09.jpg",
+      "id": 270275,
+      "itemLevel": 51,
+      "name": "Cleansed Vilebranch Medallion",
+      "quality": 2,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_18.jpg",
+      "id": 11626,
+      "itemLevel": 53,
+      "name": "Blackveil Cape",
+      "permanentEnchant": 247,
+      "permanentEnchantName": "Agility +3",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_spear_04.jpg",
+      "id": 279910,
+      "itemLevel": 62,
+      "name": "Beastslayer's Trident",
+      "permanentEnchant": 2618,
+      "permanentEnchantName": "Agility +15",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 2625,
+      "temporaryEnchantName": "Lesser Mana Oil"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_weapon_crossbow_07.jpg",
+      "id": 19107,
+      "itemLevel": 63,
+      "name": "Bloodseeker",
+      "permanentEnchant": 664,
+      "permanentEnchantName": "Scope (+7 Damage)",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 9036279,
+    "icon": "Hunter-BeastMastery",
+    "id": 15,
+    "itemLevel": 60,
+    "name": "Illinari Moonshadow",
+    "overheal": 11885,
+    "sources": [
+     {
+      "name": "Erzdruide Ranni",
+      "total": 6929,
+      "type": "Druid"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 5892,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 3070,
+      "type": "Priest"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 1646,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 17537,
+    "type": "Hunter"
+   },
+   {
+    "abilities": [],
+    "activeTime": 23766,
+    "damageAbilities": [],
+    "guid": 83230,
+    "icon": "abilities/spell_shadow_summonimp.jpg",
+    "id": 11,
+    "name": "Ancient (Spires) 2",
+    "overheal": 6382,
+    "sources": [],
+    "total": 0,
+    "type": "Pet"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 5724,
+      "type": 2
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 5373,
+      "type": 8
+     },
+     {
+      "guid": 20343,
+      "icon": "spell_holy_healingaura.jpg",
+      "name": "Judgement of Light (Rank 4)",
+      "total": 2751,
+      "type": 2
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 2715,
+      "type": 2
+     },
+     {
+      "guid": 19943,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash of Light (Rank 6)",
+      "total": 1167,
+      "type": 2
+     }
+    ],
+    "activeTime": 125823,
+    "activeTimeReduced": 98251,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 9721,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 6205,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_36.jpg",
+      "id": 12640,
+      "itemLevel": 61,
+      "name": "Lionheart Helm",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_talisman_07.jpg",
+      "id": 15411,
+      "itemLevel": 63,
+      "name": "Mark of Fordring",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "bonusIDs": [
+       13899
+      ],
+      "icon": "inv_shoulder_20.jpg",
+      "id": 272741,
+      "itemLevel": 60,
+      "name": "Premier Plate Pauldrons",
+      "quality": 3,
+      "setID": 282,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_grey_01.jpg",
+      "id": 3428,
+      "itemLevel": 20,
+      "name": "Common Gray Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_fur.jpg",
+      "id": 252484,
+      "itemLevel": 61,
+      "name": "Timbermaw Tunic",
+      "permanentEnchant": 928,
+      "permanentEnchantName": "All Stats +3",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_33.jpg",
+      "id": 272403,
+      "itemLevel": 60,
+      "name": "Valiant's Waistguard",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_wolf.jpg",
+      "id": 15062,
+      "itemLevel": 60,
+      "name": "Devilsaur Leggings",
+      "permanentEnchant": 2543,
+      "permanentEnchantName": "Attack Speed +1%",
+      "quality": 3,
+      "setID": 143,
+      "slot": 6
+     },
+     {
+      "bonusIDs": [
+       13899
+      ],
+      "icon": "inv_boots_plate_09.jpg",
+      "id": 272716,
+      "itemLevel": 60,
+      "name": "Premier Plate Boots",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "setID": 282,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_17.jpg",
+      "id": 12936,
+      "itemLevel": 63,
+      "name": "Battleborn Armbraces",
+      "permanentEnchant": 1885,
+      "permanentEnchantName": "Strength +9",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_26.jpg",
+      "id": 15063,
+      "itemLevel": 58,
+      "name": "Devilsaur Gauntlets",
+      "permanentEnchant": 8207,
+      "permanentEnchantName": "Strength +10",
+      "quality": 3,
+      "setID": 143,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_35.jpg",
+      "id": 19325,
+      "itemLevel": 60,
+      "name": "Don Julio's Band",
+      "quality": 4,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_01.jpg",
+      "id": 272408,
+      "itemLevel": 65,
+      "name": "Cutthroat's Signet",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_armorkit_09.jpg",
+      "id": 13965,
+      "itemLevel": 63,
+      "name": "Blackhand's Breadth",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_bloodstone_01.jpg",
+      "id": 22321,
+      "itemLevel": 61,
+      "name": "Heart of Wyrmthalak",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_10.jpg",
+      "id": 272414,
+      "itemLevel": 65,
+      "name": "Howler's Furs",
+      "permanentEnchant": 7667,
+      "permanentEnchantName": "+5 Agility",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_hammer_21.jpg",
+      "id": 19104,
+      "itemLevel": 65,
+      "name": "Stormstrike Hammer",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 1703,
+      "temporaryEnchantName": "Weighted +8"
+     },
+     {
+      "icon": "inv_axe_1h_raidbarrowc60_d_01.jpg",
+      "id": 278665,
+      "itemLevel": 70,
+      "name": "Riftbite",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 4,
+      "slot": 16,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_weapon_crossbow_07.jpg",
+      "id": 19107,
+      "itemLevel": 63,
+      "name": "Bloodseeker",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_shirt_guildtabard_01.jpg",
+      "id": 5976,
+      "itemLevel": 1,
+      "name": "Guild Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 3119133,
+    "icon": "Warrior-Fury",
+    "id": 10,
+    "itemLevel": 62,
+    "name": "Oldy Jr",
+    "overheal": 8282,
+    "sources": [
+     {
+      "name": "Bauern Milch",
+      "total": 8439,
+      "type": "Priest"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 6365,
+      "type": "Druid"
+     },
+     {
+      "name": "Oldy Jr",
+      "total": 3141,
+      "type": "Warrior"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 1167,
+      "type": "Paladin"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 360,
+      "type": "Druid"
+     }
+    ],
+    "talents": [],
+    "total": 19472,
+    "type": "Warrior"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9858,
+      "icon": "spell_nature_resistnature.jpg",
+      "name": "Regrowth (Rank 9)",
+      "total": 18712,
+      "type": 8
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 17726,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 15972,
+      "type": 2
+     },
+     {
+      "guid": 10929,
+      "icon": "spell_holy_renew.jpg",
+      "name": "Renew (Rank 9)",
+      "total": 7357,
+      "type": 2
+     },
+     {
+      "guid": 10965,
+      "icon": "spell_holy_greaterheal.jpg",
+      "name": "Greater Heal (Rank 4)",
+      "total": 7315,
+      "type": 2
+     }
+    ],
+    "activeTime": 195438,
+    "activeTimeReduced": 182200,
+    "damageAbilities": [
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 70077,
+      "type": 1
+     },
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 9165,
+      "type": 8
+     },
+     {
+      "guid": 1306438,
+      "icon": "ability_kick.jpg",
+      "name": "Mournful Blow",
+      "total": 4567,
+      "type": 1
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 2655,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_misc_bandana_01.jpg",
+      "id": 13404,
+      "itemLevel": 57,
+      "name": "Mask of the Unforgiven",
+      "permanentEnchant": 1503,
+      "permanentEnchantName": "HP +100",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_misc_horn_03.jpg",
+      "id": 275736,
+      "itemLevel": 61,
+      "name": "Horn of Ve'han",
+      "permanentEnchant": 925,
+      "permanentEnchantName": "Defense +5",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_01.jpg",
+      "id": 226798,
+      "itemLevel": 65,
+      "name": "Feralheart Pauldrons",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_05.jpg",
+      "id": 49,
+      "itemLevel": 1,
+      "name": "Footpad's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_cloth_38.jpg",
+      "id": 13378,
+      "itemLevel": 58,
+      "name": "Songbird Blouse",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 3,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_15.jpg",
+      "id": 226797,
+      "itemLevel": 65,
+      "name": "Feralheart Waistguard",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_09.jpg",
+      "id": 278248,
+      "itemLevel": 65,
+      "name": "Leggings of Forgotten Duty",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 4,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_08.jpg",
+      "id": 226803,
+      "itemLevel": 60,
+      "name": "Feralheart Treads",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_09.jpg",
+      "id": 226796,
+      "itemLevel": 65,
+      "name": "Feralheart Wristguards",
+      "permanentEnchant": 8214,
+      "permanentEnchantName": "Defense +9",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_17.jpg",
+      "id": 226802,
+      "itemLevel": 55,
+      "name": "Feralheart Grips",
+      "permanentEnchant": 8719,
+      "permanentEnchantName": "Defense +4 and Stamina +10",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_64.jpg",
+      "id": 279518,
+      "itemLevel": 65,
+      "name": "Nordrassil's Ward",
+      "quality": 4,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_01.jpg",
+      "id": 272409,
+      "itemLevel": 65,
+      "name": "Ring of Awareness",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "ui_profession_engineering.jpg",
+      "id": 272440,
+      "itemLevel": 65,
+      "name": "Defender's Grip Stabilizer",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_jewelry_amulet_01.jpg",
+      "id": 11810,
+      "itemLevel": 60,
+      "name": "Force of Will",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_06.jpg",
+      "id": 18413,
+      "itemLevel": 62,
+      "name": "Cloak of Warding",
+      "permanentEnchant": 1889,
+      "permanentEnchantName": "Armor +70",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_polearm_2h_raidhyjalc60_d_01.jpg",
+      "id": 278228,
+      "itemLevel": 70,
+      "name": "Halberd of Regret",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 4,
+      "slot": 15
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_relics_idolofferocity.jpg",
+      "id": 23198,
+      "itemLevel": 65,
+      "name": "Idol of Brutality",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_shirt_guildtabard_01.jpg",
+      "id": 5976,
+      "itemLevel": 1,
+      "name": "Guild Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 1445977,
+    "icon": "Druid-Guardian",
+    "id": 14,
+    "itemLevel": 63,
+    "name": "Green Ka",
+    "overheal": 21603,
+    "sources": [
+     {
+      "name": "Mr Loverlover",
+      "total": 33294,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 32780,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 15947,
+      "type": "Druid"
+     },
+     {
+      "name": "Green Ka",
+      "total": 3228,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 1215,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 86464,
+    "type": "Druid"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 5839,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 3645,
+      "type": 2
+     },
+     {
+      "guid": 9858,
+      "icon": "spell_nature_resistnature.jpg",
+      "name": "Regrowth (Rank 9)",
+      "total": 2252,
+      "type": 8
+     },
+     {
+      "guid": 1328622,
+      "icon": "inv_misc_herb_felblossom.jpg",
+      "name": "Bloom",
+      "total": 1431,
+      "type": 8
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 1322,
+      "type": 2
+     }
+    ],
+    "activeTime": 90743,
+    "activeTimeReduced": 84729,
+    "damageAbilities": [
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 11046,
+      "type": 1
+     },
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 7351,
+      "type": 8
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_crown_02.jpg",
+      "id": 226935,
+      "itemLevel": 60,
+      "name": "Sorcerer's Crown",
+      "permanentEnchant": 2544,
+      "permanentEnchantName": "Healing and Spell Damage +8",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_10.jpg",
+      "id": 22403,
+      "itemLevel": 61,
+      "name": "Nacreous Shell Necklace",
+      "permanentEnchant": 8218,
+      "permanentEnchantName": "+6 Spell Power",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_23.jpg",
+      "id": 226936,
+      "itemLevel": 65,
+      "name": "Sorcerer's Mantle",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_red_01.jpg",
+      "id": 14617,
+      "itemLevel": 1,
+      "name": "Sawbones Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_cloth_38.jpg",
+      "id": 14152,
+      "itemLevel": 62,
+      "name": "Robe of the Archmage",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_31.jpg",
+      "id": 18405,
+      "itemLevel": 62,
+      "name": "Belt of the Archmage",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_06.jpg",
+      "id": 226933,
+      "itemLevel": 66,
+      "name": "Sorcerer's Leggings",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_02.jpg",
+      "id": 226931,
+      "itemLevel": 60,
+      "name": "Sorcerer's Sandals",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_jewelry_ring_23.jpg",
+      "id": 226929,
+      "itemLevel": 65,
+      "name": "Sorcerer's Bindings",
+      "permanentEnchant": 7665,
+      "permanentEnchantName": "+16 Spell Power",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_17.jpg",
+      "id": 226930,
+      "itemLevel": 55,
+      "name": "Sorcerer's Gauntlets",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_24.jpg",
+      "id": 272406,
+      "itemLevel": 65,
+      "name": "Channeler's Ring",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_16.jpg",
+      "id": 22433,
+      "itemLevel": 63,
+      "name": "Don Mauricio's Band of Domination",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_jewelry_talisman_08.jpg",
+      "id": 13968,
+      "itemLevel": 63,
+      "name": "Eye of the Beast",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_pearl_01.jpg",
+      "id": 13213,
+      "itemLevel": 60,
+      "name": "Smolderweb's Eye",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_05.jpg",
+      "id": 272411,
+      "itemLevel": 65,
+      "name": "Arcanoweave Cloak",
+      "permanentEnchant": 1888,
+      "permanentEnchantName": "+5 All Resistances",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_staff_07.jpg",
+      "id": 944,
+      "itemLevel": 61,
+      "name": "Elemental Mage Staff",
+      "permanentEnchant": 7662,
+      "permanentEnchantName": "+65 Spell Power",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 2627,
+      "temporaryEnchantName": "Wizard Oil"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_misc_bone_taurenskull_01.jpg",
+      "id": 13938,
+      "itemLevel": 62,
+      "name": "Bonecreeper Stylus",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 7499744,
+    "icon": "Mage-Fire",
+    "id": 29,
+    "itemLevel": 62,
+    "name": "Agnes Sunflame",
+    "overheal": 15122,
+    "sources": [
+     {
+      "name": "Mr Loverlover",
+      "total": 7607,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 6994,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 3571,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 225,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 18397,
+    "type": "Mage"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 20343,
+      "icon": "spell_holy_healingaura.jpg",
+      "name": "Judgement of Light (Rank 4)",
+      "total": 4350,
+      "type": 2
+     },
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 4063,
+      "type": 8
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 2707,
+      "type": 2
+     },
+     {
+      "guid": 9858,
+      "icon": "spell_nature_resistnature.jpg",
+      "name": "Regrowth (Rank 9)",
+      "total": 2254,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 1756,
+      "type": 2
+     }
+    ],
+    "activeTime": 186636,
+    "activeTimeReduced": 138562,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 8602,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 5025,
+      "type": 1
+     },
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 3735,
+      "type": 1
+     },
+     {
+      "guid": 13241,
+      "icon": "spell_fire_selfdestruct.jpg",
+      "name": "Goblin Sapper Charge",
+      "total": 482,
+      "type": 4
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_30.jpg",
+      "id": 19984,
+      "itemLevel": 52,
+      "name": "Ebon Mask",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_talisman_07.jpg",
+      "id": 15411,
+      "itemLevel": 63,
+      "name": "Mark of Fordring",
+      "permanentEnchant": 904,
+      "permanentEnchantName": "Agility +5",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_07.jpg",
+      "id": 16708,
+      "itemLevel": 60,
+      "name": "Shadowcraft Spaulders",
+      "quality": 3,
+      "setID": 184,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_05.jpg",
+      "id": 49,
+      "itemLevel": 1,
+      "name": "Footpad's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_leather_08.jpg",
+      "id": 252483,
+      "itemLevel": 61,
+      "name": "Dawn Armor",
+      "permanentEnchant": 928,
+      "permanentEnchantName": "All Stats +3",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_26.jpg",
+      "id": 272395,
+      "itemLevel": 60,
+      "name": "Assassin's Waistguard",
+      "quality": 4,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_wolf.jpg",
+      "id": 15062,
+      "itemLevel": 60,
+      "name": "Devilsaur Leggings",
+      "quality": 3,
+      "setID": 143,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_cloth_12.jpg",
+      "id": 278930,
+      "itemLevel": 68,
+      "name": "Stillwater Striders",
+      "permanentEnchant": 8737,
+      "permanentEnchantName": "Speed Increase",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_07.jpg",
+      "id": 226830,
+      "itemLevel": 65,
+      "name": "Darkmantle Bracers",
+      "permanentEnchant": 7656,
+      "permanentEnchantName": "+9 Agility",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_26.jpg",
+      "id": 15063,
+      "itemLevel": 58,
+      "name": "Devilsaur Gauntlets",
+      "permanentEnchant": 1887,
+      "permanentEnchantName": "Agility +7",
+      "quality": 3,
+      "setID": 143,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_17.jpg",
+      "id": 17713,
+      "itemLevel": 54,
+      "name": "Blackstone Ring",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_18.jpg",
+      "id": 13098,
+      "itemLevel": 63,
+      "name": "Painweaver Band",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_coin_09.jpg",
+      "id": 270275,
+      "itemLevel": 51,
+      "name": "Cleansed Vilebranch Medallion",
+      "quality": 2,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_gem_bloodstone_01.jpg",
+      "id": 22321,
+      "itemLevel": 61,
+      "name": "Heart of Wyrmthalak",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_20.jpg",
+      "id": 22269,
+      "itemLevel": 63,
+      "name": "Shadow Prowler's Cloak",
+      "permanentEnchant": 7667,
+      "permanentEnchantName": "+5 Agility",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_sword_39.jpg",
+      "id": 6622,
+      "itemLevel": 63,
+      "name": "Sword of Zeal",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_knife_1h_raidbarrowc60_d_01.jpg",
+      "id": 278670,
+      "itemLevel": 70,
+      "name": "Edge of Obsession",
+      "permanentEnchant": 1900,
+      "permanentEnchantName": "Crusader",
+      "quality": 4,
+      "slot": 16,
+      "temporaryEnchant": 1643,
+      "temporaryEnchantName": "Sharpened +8"
+     },
+     {
+      "icon": "inv_weapon_bow_08.jpg",
+      "id": 18680,
+      "itemLevel": 61,
+      "name": "Ancient Bone Bow",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+      "id": 275042,
+      "itemLevel": 20,
+      "name": "Farholde Keep Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 731833,
+    "icon": "Rogue-Subtlety",
+    "id": 2,
+    "itemLevel": 60,
+    "name": "Kenpachi Zaaraki",
+    "overheal": 19422,
+    "sources": [
+     {
+      "name": "Bauern Milch",
+      "total": 5377,
+      "type": "Priest"
+     },
+     {
+      "name": "Kenpachi Zaaraki",
+      "total": 5325,
+      "type": "Rogue"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 4431,
+      "type": "Druid"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 2711,
+      "type": "Druid"
+     }
+    ],
+    "talents": [],
+    "total": 17844,
+    "type": "Rogue"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 5474,
+      "type": 8
+     },
+     {
+      "guid": 1323968,
+      "icon": "racial_troll_berserk.jpg",
+      "name": "Gore Drinker",
+      "total": 5253,
+      "type": 1
+     },
+     {
+      "guid": 20343,
+      "icon": "spell_holy_healingaura.jpg",
+      "name": "Judgement of Light (Rank 4)",
+      "total": 3248,
+      "type": 2
+     },
+     {
+      "guid": 19943,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash of Light (Rank 6)",
+      "total": 993,
+      "type": 2
+     },
+     {
+      "guid": 10961,
+      "icon": "spell_holy_prayerofhealing02.jpg",
+      "name": "Prayer of Healing (Rank 4)",
+      "total": 936,
+      "type": 2
+     }
+    ],
+    "activeTime": 175132,
+    "activeTimeReduced": 161400,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 10557,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 5909,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_01.jpg",
+      "id": 20521,
+      "itemLevel": 52,
+      "name": "Fury Visor",
+      "quality": 3,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_04.jpg",
+      "id": 22340,
+      "itemLevel": 63,
+      "name": "Pendant of Celerity",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_16.jpg",
+      "id": 20517,
+      "itemLevel": 52,
+      "name": "Razorsteel Shoulders",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_grey_01.jpg",
+      "id": 2587,
+      "itemLevel": 20,
+      "name": "Gray Woolen Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_plate08.jpg",
+      "id": 11678,
+      "itemLevel": 55,
+      "name": "Carapace of Anub'shiah",
+      "permanentEnchant": 8490,
+      "permanentEnchantName": "Stamina +5 and Armor +40",
+      "quality": 3,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_34.jpg",
+      "id": 226864,
+      "itemLevel": 65,
+      "name": "Belt of Heroism",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_04.jpg",
+      "id": 11802,
+      "itemLevel": 58,
+      "name": "Lavacrest Leggings",
+      "permanentEnchant": 8490,
+      "permanentEnchantName": "Stamina +5 and Armor +40",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "bonusIDs": [
+       12732
+      ],
+      "icon": "inv_boots_plate_06.jpg",
+      "id": 9387,
+      "itemLevel": 42,
+      "name": "Revelosh's Boots",
+      "permanentEnchant": 8490,
+      "permanentEnchantName": "Stamina +5 and Armor +40",
+      "quality": 3,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_18.jpg",
+      "id": 226863,
+      "itemLevel": 65,
+      "name": "Bracers of Heroism",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_26.jpg",
+      "id": 226861,
+      "itemLevel": 55,
+      "name": "Gauntlets of Heroism",
+      "permanentEnchant": 8490,
+      "permanentEnchantName": "Stamina +5 and Armor +40",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_01.jpg",
+      "id": 272408,
+      "itemLevel": 65,
+      "name": "Cutthroat's Signet",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_17.jpg",
+      "id": 275000,
+      "itemLevel": 45,
+      "name": "Zarmok's Plated Signet",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_coin_09.jpg",
+      "id": 270275,
+      "itemLevel": 51,
+      "name": "Cleansed Vilebranch Medallion",
+      "quality": 2,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_armorkit_18.jpg",
+      "id": 13209,
+      "itemLevel": 61,
+      "name": "Seal of the Dawn",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_16.jpg",
+      "id": 272415,
+      "itemLevel": 65,
+      "name": "Stalwart Cloak",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_axe_21.jpg",
+      "id": 279908,
+      "itemLevel": 62,
+      "name": "Crystal-Infused Cleaver",
+      "quality": 3,
+      "slot": 15
+     },
+     {
+      "icon": "inv_axe_09.jpg",
+      "id": 280029,
+      "itemLevel": 63,
+      "name": "Cinderedge Crescent",
+      "quality": 3,
+      "slot": 16
+     },
+     {
+      "icon": "inv_throwingknife_05.jpg",
+      "id": 278540,
+      "itemLevel": 70,
+      "name": "Starlight Throwing Knives",
+      "quality": 4,
+      "slot": 17
+     },
+     {
+      "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+      "id": 275042,
+      "itemLevel": 20,
+      "name": "Farholde Keep Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 19402240,
+    "icon": "Warrior-Fury",
+    "id": 22,
+    "itemLevel": 57,
+    "name": "Arnok Uruk",
+    "overheal": 7873,
+    "sources": [
+     {
+      "name": "Arnok Uruk",
+      "total": 8501,
+      "type": "Warrior"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 5313,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 1871,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 1491,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 1393,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 18569,
+    "type": "Warrior"
+   },
+   {
+    "abilities": [],
+    "activeTime": 139745,
+    "damageAbilities": [],
+    "guid": 264850,
+    "icon": "abilities/ability_hunter_animalhandler.jpg",
+    "id": 45,
+    "name": "Hawk",
+    "overheal": 3782,
+    "sources": [],
+    "total": 0,
+    "type": "Pet"
+   },
+   {
+    "abilities": [],
+    "activeTime": 152508,
+    "damageAbilities": [],
+    "guid": 1317859,
+    "icon": "abilities/ability_hunter_beastsoothe.jpg",
+    "id": 21,
+    "name": "Zerbrochener Zahn",
+    "overheal": 12032,
+    "sources": [],
+    "total": 0,
+    "type": "Pet"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 5092,
+      "type": 8
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 3280,
+      "type": 8
+     },
+     {
+      "guid": 10929,
+      "icon": "spell_holy_renew.jpg",
+      "name": "Renew (Rank 9)",
+      "total": 2222,
+      "type": 2
+     },
+     {
+      "guid": 25903,
+      "icon": "spell_holy_searinglight.jpg",
+      "name": "Holy Shock (Rank 4)",
+      "total": 1118,
+      "type": 2
+     },
+     {
+      "guid": 10961,
+      "icon": "spell_holy_prayerofhealing02.jpg",
+      "name": "Prayer of Healing (Rank 4)",
+      "total": 920,
+      "type": 2
+     }
+    ],
+    "activeTime": 88487,
+    "activeTimeReduced": 83497,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 7352,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 6807,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helm_plate_raidpaladinhyjalc60_d_01.jpg",
+      "id": 280936,
+      "itemLevel": 70,
+      "name": "Justice Headpiece",
+      "quality": 4,
+      "setID": 2107,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_04.jpg",
+      "id": 278453,
+      "itemLevel": 70,
+      "name": "Whisperchain Amulet",
+      "quality": 4,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_21.jpg",
+      "id": 278526,
+      "itemLevel": 68,
+      "name": "Pauldrons of Zin-Azshari",
+      "quality": 4,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_14.jpg",
+      "id": 3342,
+      "itemLevel": 15,
+      "name": "Captain Sander's Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_cloth_12.jpg",
+      "id": 278662,
+      "itemLevel": 65,
+      "name": "Garb of Endless Gleam",
+      "permanentEnchant": 913,
+      "permanentEnchantName": "Intellect +8",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_33.jpg",
+      "id": 11783,
+      "itemLevel": 57,
+      "name": "Chillsteel Girdle",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_04.jpg",
+      "id": 14522,
+      "itemLevel": 62,
+      "name": "Maelstrom Leggings",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "bonusIDs": [
+       12748
+      ],
+      "icon": "inv_boots_plate_08.jpg",
+      "id": 10376,
+      "itemLevel": 60,
+      "name": "Commander's Boots",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 2,
+      "slot": 7
+     },
+     {
+      "icon": "inv_misc_desecrated_platebracer.jpg",
+      "id": 278657,
+      "itemLevel": 65,
+      "name": "Deepwell Armguards",
+      "permanentEnchant": 905,
+      "permanentEnchantName": "Intellect +5",
+      "quality": 4,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_14.jpg",
+      "id": 16692,
+      "itemLevel": 59,
+      "name": "Devout Gloves",
+      "permanentEnchant": 931,
+      "permanentEnchantName": "Haste +1%",
+      "quality": 3,
+      "setID": 182,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_43.jpg",
+      "id": 20505,
+      "itemLevel": 52,
+      "name": "Chivalrous Signet",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_24.jpg",
+      "id": 279512,
+      "itemLevel": 65,
+      "name": "Ring of Feral Hunger",
+      "quality": 4,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_gem_pearl_04.jpg",
+      "id": 20512,
+      "itemLevel": 52,
+      "name": "Sanctified Orb",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_enggizmos_36.jpg",
+      "id": 272439,
+      "itemLevel": 65,
+      "name": "Serenity Field",
+      "quality": 3,
+      "slot": 13
+     },
+     {
+      "bonusIDs": [
+       13048
+      ],
+      "icon": "inv_misc_cape_19.jpg",
+      "id": 13386,
+      "itemLevel": 61,
+      "name": "Archivist Cape",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_hammer_02.jpg",
+      "id": 276404,
+      "itemLevel": 60,
+      "name": "Masterwork Crimson Hammer",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 2625,
+      "temporaryEnchantName": "Lesser Mana Oil"
+     },
+     {
+      "icon": "inv_shield_1h_raidbarrowc60_d_01.jpg",
+      "id": 278992,
+      "itemLevel": 65,
+      "name": "Barrow Bastion",
+      "quality": 4,
+      "slot": 16
+     },
+     {
+      "icon": "inv_relics_libramofhope.jpg",
+      "id": 23201,
+      "itemLevel": 65,
+      "name": "Libram of Divinity",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_tabard_rivergladesc60_b_01.jpg",
+      "id": 275042,
+      "itemLevel": 20,
+      "name": "Farholde Keep Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 2348326,
+    "icon": "Paladin-Holy",
+    "id": 5,
+    "itemLevel": 62,
+    "name": "Arthas Lichtschwur",
+    "overheal": 6897,
+    "sources": [
+     {
+      "name": "Erzdruide Ranni",
+      "total": 7680,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 4152,
+      "type": "Priest"
+     },
+     {
+      "name": "Mr Loverlover",
+      "total": 1193,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 1134,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 14159,
+    "type": "Paladin"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 6183,
+      "type": 8
+     },
+     {
+      "guid": 1313381,
+      "icon": "spell_holy_prayerofmendingtga.jpg",
+      "name": "Prayer of Mending",
+      "total": 2746,
+      "type": 2
+     },
+     {
+      "guid": 10929,
+      "icon": "spell_holy_renew.jpg",
+      "name": "Renew (Rank 9)",
+      "total": 2080,
+      "type": 2
+     },
+     {
+      "guid": 1328622,
+      "icon": "inv_misc_herb_felblossom.jpg",
+      "name": "Bloom",
+      "total": 923,
+      "type": 8
+     },
+     {
+      "guid": 10961,
+      "icon": "spell_holy_prayerofhealing02.jpg",
+      "name": "Prayer of Healing (Rank 4)",
+      "total": 872,
+      "type": 2
+     }
+    ],
+    "activeTime": 84350,
+    "activeTimeReduced": 61452,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 7821,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 6790,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_04.jpg",
+      "id": 227002,
+      "itemLevel": 60,
+      "name": "Coif of The Five Thunders",
+      "permanentEnchant": 2544,
+      "permanentEnchantName": "Healing and Spell Damage +8",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_10.jpg",
+      "id": 22403,
+      "itemLevel": 61,
+      "name": "Nacreous Shell Necklace",
+      "permanentEnchant": 8218,
+      "permanentEnchantName": "+6 Spell Power",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_14.jpg",
+      "id": 278431,
+      "itemLevel": 68,
+      "name": "Pauldrons of the Hollow God",
+      "quality": 4,
+      "slot": 2
+     },
+     {
+      "icon": "inv_shirt_05.jpg",
+      "id": 270334,
+      "itemLevel": 1,
+      "name": "Sweat-Stained Shirt",
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_chain_11.jpg",
+      "id": 227004,
+      "itemLevel": 60,
+      "name": "Vest of The Five Thunders",
+      "quality": 4,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_16.jpg",
+      "id": 227008,
+      "itemLevel": 65,
+      "name": "Cord of The Five Thunders",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_03.jpg",
+      "id": 227005,
+      "itemLevel": 66,
+      "name": "Kilt of The Five Thunders",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boot_mail_raidshamanhyjalc60_d_01.jpg",
+      "id": 280959,
+      "itemLevel": 70,
+      "name": "Spiritcaller Boots",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "setID": 2111,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_02.jpg",
+      "id": 227001,
+      "itemLevel": 65,
+      "name": "Bindings of The Five Thunders",
+      "permanentEnchant": 7665,
+      "permanentEnchantName": "+16 Spell Power",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_11.jpg",
+      "id": 227006,
+      "itemLevel": 55,
+      "name": "Gauntlets of The Five Thunders",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_05.jpg",
+      "id": 12543,
+      "itemLevel": 60,
+      "name": "Songstone of Ironforge",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_24.jpg",
+      "id": 272406,
+      "itemLevel": 65,
+      "name": "Channeler's Ring",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_jewelry_talisman_10.jpg",
+      "id": 18471,
+      "itemLevel": 62,
+      "name": "Royal Seal of Eldre'Thalas",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_coin_08.jpg",
+      "id": 270276,
+      "itemLevel": 51,
+      "name": "Cleansed Vilebranch Icon",
+      "quality": 2,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_05.jpg",
+      "id": 272411,
+      "itemLevel": 65,
+      "name": "Arcanoweave Cloak",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_hammer_06.jpg",
+      "id": 18048,
+      "itemLevel": 60,
+      "name": "Mastersmith's Hammer",
+      "permanentEnchant": 8217,
+      "permanentEnchantName": "Revelation",
+      "quality": 3,
+      "slot": 15,
+      "temporaryEnchant": 2627,
+      "temporaryEnchantName": "Wizard Oil"
+     },
+     {
+      "icon": "inv_shield_1h_raidbarrowc60_d_01.jpg",
+      "id": 278658,
+      "itemLevel": 70,
+      "name": "Crystalline Rampart",
+      "permanentEnchant": 7664,
+      "permanentEnchantName": "+1% Critical Strike Chance",
+      "quality": 4,
+      "slot": 16
+     },
+     {
+      "icon": "inv_relics_totemofrage.jpg",
+      "id": 23199,
+      "itemLevel": 65,
+      "name": "Totem of the Storm",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 2165871,
+    "icon": "Shaman-Elemental",
+    "id": 30,
+    "itemLevel": 62,
+    "name": "Ziz Questionable",
+    "overheal": 8782,
+    "sources": [
+     {
+      "name": "Mr Loverlover",
+      "total": 6933,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 5799,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 1586,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 406,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 14724,
+    "type": "Shaman"
+   },
+   {
+    "abilities": [
+     {
+      "guid": 9841,
+      "icon": "spell_nature_rejuvenation.jpg",
+      "name": "Rejuvenation (Rank 10)",
+      "total": 7970,
+      "type": 8
+     },
+     {
+      "guid": 10917,
+      "icon": "spell_holy_flashheal.jpg",
+      "name": "Flash Heal (Rank 7)",
+      "total": 2830,
+      "type": 2
+     },
+     {
+      "guid": 9858,
+      "icon": "spell_nature_resistnature.jpg",
+      "name": "Regrowth (Rank 9)",
+      "total": 2408,
+      "type": 8
+     },
+     {
+      "guid": 1238215,
+      "icon": "ability_druid_flourish.jpg",
+      "name": "Wild Growth (Rank 3)",
+      "total": 2323,
+      "type": 8
+     },
+     {
+      "guid": 10329,
+      "icon": "spell_holy_holybolt.jpg",
+      "name": "Holy Light (Rank 8)",
+      "total": 1839,
+      "type": 2
+     }
+    ],
+    "activeTime": 118331,
+    "activeTimeReduced": 78585,
+    "damageAbilities": [
+     {
+      "guid": 1271867,
+      "icon": "spell_warlock_soulburn.jpg",
+      "name": "Writhing Agony",
+      "total": 7790,
+      "type": 8
+     },
+     {
+      "guid": 1271848,
+      "icon": "spell_shadow_deathscream.jpg",
+      "name": "Gruesome Wail",
+      "total": 7628,
+      "type": 1
+     },
+     {
+      "guid": 1,
+      "icon": "inv_axe_02.jpg",
+      "name": "Melee",
+      "total": 4860,
+      "type": 1
+     }
+    ],
+    "gear": [
+     {
+      "icon": "inv_helmet_32.jpg",
+      "id": 252561,
+      "itemLevel": 61,
+      "name": "Living Crown",
+      "quality": 4,
+      "slot": 0
+     },
+     {
+      "icon": "inv_jewelry_necklace_01.jpg",
+      "id": 18723,
+      "itemLevel": 62,
+      "name": "Animated Chain Necklace",
+      "permanentEnchant": 8219,
+      "permanentEnchantName": "Healing Spells +11, Damage Spells +4",
+      "quality": 3,
+      "slot": 1
+     },
+     {
+      "icon": "inv_shoulder_01.jpg",
+      "id": 226785,
+      "itemLevel": 65,
+      "name": "Feralheart Mantle",
+      "quality": 3,
+      "slot": 2
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 3
+     },
+     {
+      "icon": "inv_chest_cloth_08.jpg",
+      "id": 13346,
+      "itemLevel": 63,
+      "name": "Robes of the Exalted",
+      "permanentEnchant": 928,
+      "permanentEnchantName": "All Stats +3",
+      "quality": 3,
+      "slot": 4
+     },
+     {
+      "icon": "inv_belt_15.jpg",
+      "id": 226780,
+      "itemLevel": 65,
+      "name": "Feralheart Cord",
+      "quality": 3,
+      "slot": 5
+     },
+     {
+      "icon": "inv_pants_08.jpg",
+      "id": 226787,
+      "itemLevel": 66,
+      "name": "Feralheart Pants",
+      "permanentEnchant": 8489,
+      "permanentEnchantName": "Spell Power +5 and Armor +32",
+      "quality": 3,
+      "slot": 6
+     },
+     {
+      "icon": "inv_boots_08.jpg",
+      "id": 226781,
+      "itemLevel": 60,
+      "name": "Feralheart Sandals",
+      "permanentEnchant": 8737,
+      "permanentEnchantName": "Speed Increase",
+      "quality": 4,
+      "slot": 7
+     },
+     {
+      "icon": "inv_bracer_09.jpg",
+      "id": 226782,
+      "itemLevel": 65,
+      "name": "Feralheart Bindings",
+      "permanentEnchant": 1884,
+      "permanentEnchantName": "Spirit +9",
+      "quality": 3,
+      "slot": 8
+     },
+     {
+      "icon": "inv_gauntlets_17.jpg",
+      "id": 226784,
+      "itemLevel": 55,
+      "name": "Feralheart Gauntlets",
+      "permanentEnchant": 8492,
+      "permanentEnchantName": "Spell Power +6 and Armor +40",
+      "quality": 4,
+      "slot": 9
+     },
+     {
+      "icon": "inv_jewelry_ring_60.jpg",
+      "id": 272407,
+      "itemLevel": 65,
+      "name": "Blessed Band of Light",
+      "quality": 3,
+      "slot": 10
+     },
+     {
+      "icon": "inv_jewelry_ring_11.jpg",
+      "id": 18395,
+      "itemLevel": 62,
+      "name": "Emerald Flame Ring",
+      "quality": 3,
+      "slot": 11
+     },
+     {
+      "icon": "inv_misc_enggizmos_36.jpg",
+      "id": 272439,
+      "itemLevel": 65,
+      "name": "Serenity Field",
+      "quality": 3,
+      "slot": 12
+     },
+     {
+      "icon": "inv_misc_ticket_tarot_bluedragon_01.jpg",
+      "id": 19288,
+      "itemLevel": 65,
+      "name": "Darkmoon Card: Blue Dragon",
+      "quality": 4,
+      "slot": 13
+     },
+     {
+      "icon": "inv_misc_cape_01.jpg",
+      "id": 18389,
+      "itemLevel": 62,
+      "name": "Cloak of the Cosmos",
+      "permanentEnchant": 1888,
+      "permanentEnchantName": "+5 All Resistances",
+      "quality": 3,
+      "slot": 14
+     },
+     {
+      "icon": "inv_staff_29.jpg",
+      "id": 812,
+      "itemLevel": 54,
+      "name": "Glowing Brightwood Staff",
+      "permanentEnchant": 8216,
+      "permanentEnchantName": "Insight",
+      "quality": 4,
+      "slot": 15,
+      "temporaryEnchant": 2625,
+      "temporaryEnchantName": "Lesser Mana Oil"
+     },
+     {
+      "icon": "inv_axe_02.jpg",
+      "id": 0,
+      "itemLevel": 0,
+      "quality": 1,
+      "slot": 16
+     },
+     {
+      "icon": "inv_elemental_primal_life.jpg",
+      "id": 272429,
+      "itemLevel": 65,
+      "name": "Idol of Synthesis",
+      "quality": 3,
+      "slot": 17
+     },
+     {
+      "icon": "inv_shirt_guildtabard_01.jpg",
+      "id": 5976,
+      "itemLevel": 1,
+      "name": "Guild Tabard",
+      "quality": 1,
+      "slot": 18
+     }
+    ],
+    "guid": 6870075,
+    "icon": "Druid-Restoration",
+    "id": 33,
+    "itemLevel": 61,
+    "name": "Mr Loverlover",
+    "overheal": 22864,
+    "sources": [
+     {
+      "name": "Mr Loverlover",
+      "total": 8615,
+      "type": "Druid"
+     },
+     {
+      "name": "Bauern Milch",
+      "total": 5026,
+      "type": "Priest"
+     },
+     {
+      "name": "Erzdruide Ranni",
+      "total": 4798,
+      "type": "Druid"
+     },
+     {
+      "name": "Arthas Lichtschwur",
+      "total": 1839,
+      "type": "Paladin"
+     }
+    ],
+    "talents": [],
+    "total": 20278,
+    "type": "Druid"
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 197097
+ }
+}

@@ -1,0 +1,277 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6979,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 6979,
+       "type": "Boss"
+      }
+     ],
+     "total": 6979
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 6328,
+      "fight": 66,
+      "hitType": 2,
+      "isAoE": false,
+      "overkill": 651,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 2,
+      "targetIsFriendly": true,
+      "timestamp": 10343383,
+      "type": "damage",
+      "unmitigatedAmount": 4582
+     }
+    ],
+    "fight": 66,
+    "guid": 731833,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Rogue-Subtlety",
+    "id": 2,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Kenpachi Zaaraki",
+    "overkill": 651,
+    "timestamp": 10343386,
+    "type": "Rogue"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 10827,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 1577,
+       "totalReduced": 561,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 992,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 467,
+     "sources": [
+      {
+       "name": "Nythus the Dreambound",
+       "total": 13396,
+       "totalReduced": 12380,
+       "type": "Boss"
+      }
+     ],
+     "total": 13396,
+     "totalReduced": 12380
+    },
+    "deathWindow": 11985,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 423,
+      "fight": 66,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 780,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 10382993,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_misc_root_02.jpg",
+       "guid": 1270260,
+       "name": "Rootbound Agony",
+       "type": 8
+      },
+      "amount": 157,
+      "fight": 66,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 18,
+      "resisted": 18,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 10381694,
+      "type": "damage",
+      "unmitigatedAmount": 175
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_stranglevines.jpg",
+       "guid": 1271000,
+       "name": "Crushing Brambles",
+       "type": 8
+      },
+      "amount": 1203,
+      "fight": 66,
+      "hitType": 1,
+      "isAoE": false,
+      "sourceID": 146,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 10381505,
+      "type": "damage",
+      "unmitigatedAmount": 1203
+     }
+    ],
+    "fight": 66,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 1988,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1988,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1589,
+       "type": 8
+      },
+      {
+       "guid": 10901,
+       "icon": "spell_holy_powerwordshield.jpg",
+       "name": "Power Word: Shield (Rank 10)",
+       "total": 1016,
+       "totalReduced": 0,
+       "type": 2
+      },
+      {
+       "guid": 1328622,
+       "icon": "inv_misc_herb_felblossom.jpg",
+       "name": "Bloom",
+       "total": 480,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1271000,
+       "icon": "spell_nature_stranglevines.jpg",
+       "name": "Crushing Brambles",
+       "total": 5210,
+       "type": 8
+      },
+      {
+       "guid": 1270262,
+       "icon": "ability_deathwing_grasping_tendrilsgreen.jpg",
+       "name": "Emerald Lightning",
+       "total": 1016,
+       "totalReduced": 0,
+       "type": 8
+      },
+      {
+       "guid": 1270260,
+       "icon": "inv_misc_root_02.jpg",
+       "name": "Rootbound Agony",
+       "total": 835,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 4057,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 3004,
+       "totalReduced": 1988,
+       "type": "Priest"
+      }
+     ],
+     "total": 7061,
+     "totalReduced": 6045
+    },
+    "icon": "Mage-Arcane",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_stranglevines.jpg",
+     "guid": 1271000,
+     "name": "Crushing Brambles",
+     "type": 8
+    },
+    "name": "Mugisan Xii",
+    "overkill": 780,
+    "timestamp": 10382993,
+    "type": "Mage"
+   }
+  ]
+ }
+}

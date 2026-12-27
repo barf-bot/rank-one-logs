@@ -1,0 +1,1352 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_fire_incinerate.jpg",
+    "actor": 6,
+    "actorIcon": "Warlock",
+    "actorName": "Sukuna Sama",
+    "actorType": "Warlock",
+    "critHitCount": 0,
+    "critTickCount": 50,
+    "guid": 11684,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 12497,
+      "count": 142,
+      "max": 297,
+      "min": 294,
+      "total": 41901,
+      "totalReduced": 29404,
+      "type": "Tick"
+     },
+     {
+      "absorbOrOverheal": 8824,
+      "count": 50,
+      "max": 592,
+      "min": 589,
+      "total": 29494,
+      "totalReduced": 20670,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hellfire (Rank 3)",
+    "sources": [
+     {
+      "icon": "Warlock-Demonology",
+      "name": "Sukuna Sama",
+      "total": 71395,
+      "totalReduced": 50074,
+      "type": "Warlock"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Demonology",
+      "name": "Sukuna Sama",
+      "total": 71395,
+      "totalReduced": 50074,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 192,
+    "tickMissCount": 0,
+    "total": 71395,
+    "totalReduced": 50074,
+    "type": 4,
+    "uptime": 196645,
+    "uses": 15
+   },
+   {
+    "abilityIcon": "ability_druid_disembowel.jpg",
+    "actor": 17,
+    "actorIcon": "custom-icon-ability_druid_maul.jpg",
+    "actorName": "Baelin Ashleaf",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289140,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 379,
+      "min": 379,
+      "total": 379,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 267,
+      "min": 267,
+      "total": 534,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 7,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rake",
+    "overheal": 100,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 913,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 913,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 2,
+    "tickMissCount": 0,
+    "total": 913,
+    "type": 1,
+    "uptime": 5995,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "spell_arcane_invocation.jpg",
+    "actor": 19,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1280472,
+    "hitCount": 10,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 10,
+      "max": 5793,
+      "min": 4000,
+      "total": 52867,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Starsurge",
+    "sources": [
+     {
+      "name": "Lady Starsong",
+      "total": 52867,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 47857,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 5010,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 52867,
+    "type": 64,
+    "uses": 10
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 108,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 19,
+      "max": 1790,
+      "min": 743,
+      "total": 23347,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 1605,
+      "min": 1605,
+      "total": 1605,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 1015,
+      "count": 76,
+      "max": 1785,
+      "min": 664,
+      "total": 79754,
+      "totalReduced": 78739,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 12,
+      "max": 2800,
+      "min": 1171,
+      "total": 18110,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 75,
+    "missdetails": [
+     {
+      "count": 15,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 32,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 28,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 198565,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 95647,
+      "type": "Boss"
+     },
+     {
+      "name": "Mave Whisperwind",
+      "total": 23872,
+      "totalReduced": 22857,
+      "type": "Boss"
+     },
+     {
+      "name": "Lady Starsong",
+      "total": 3297,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 17,
+      "actorIcon": "custom-icon-ability_druid_maul.jpg",
+      "actorName": "Baelin Ashleaf",
+      "actorType": "Boss",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 81,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 17,
+        "max": 1790,
+        "min": 743,
+        "total": 20050,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1605,
+        "min": 1605,
+        "total": 1605,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 53,
+        "max": 1785,
+        "min": 664,
+        "total": 58859,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 10,
+        "max": 2800,
+        "min": 1171,
+        "total": 15133,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 48,
+      "missdetails": [
+       {
+        "count": 9,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 20,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 19,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 151733,
+      "sources": [
+       {
+        "name": "Baelin Ashleaf",
+        "total": 95647,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Arnok Uruk",
+        "total": 95647,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 95647,
+      "type": 1,
+      "uses": 129
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 18,
+      "actorIcon": "custom-icon-inv_ability_holyfire_missile.jpg",
+      "actorName": "Mave Whisperwind",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 25,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 1015,
+        "count": 23,
+        "max": 1026,
+        "min": 813,
+        "total": 20895,
+        "totalReduced": 19880,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 1596,
+        "min": 1381,
+        "total": 2977,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 27,
+      "missdetails": [
+       {
+        "count": 6,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 12,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 9,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 41253,
+      "sources": [
+       {
+        "name": "Mave Whisperwind",
+        "total": 23872,
+        "totalReduced": 22857,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 23872,
+        "totalReduced": 22857,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 23872,
+      "totalReduced": 22857,
+      "type": 1,
+      "uses": 52
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 19,
+      "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+      "actorName": "Lady Starsong",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 1752,
+        "min": 1545,
+        "total": 3297,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 5579,
+      "sources": [
+       {
+        "name": "Lady Starsong",
+        "total": 3297,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 1752,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 1545,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 3297,
+      "type": 1,
+      "uses": 2
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 95647,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 25624,
+      "totalReduced": 24609,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 1545,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 122816,
+    "totalReduced": 121801,
+    "type": 1,
+    "uses": 183
+   },
+   {
+    "abilityIcon": "ability_druid_ferociousbite.jpg",
+    "actor": 17,
+    "actorIcon": "custom-icon-ability_druid_maul.jpg",
+    "actorName": "Baelin Ashleaf",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289142,
+    "hitCount": 7,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 921,
+      "min": 702,
+      "total": 3219,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 907,
+      "min": 668,
+      "total": 2462,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 4,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ferocious Bite",
+    "overheal": 882,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 5681,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 5681,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 5681,
+    "type": 1,
+    "uses": 11
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 502,
+      "min": 416,
+      "total": 918,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 1275,
+      "min": 653,
+      "total": 1928,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 231,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 1275,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 653,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 502,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 416,
+      "type": "Rogue"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1275,
+        "min": 1275,
+        "total": 1275,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 1275,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 1275,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1275,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 653,
+        "min": 653,
+        "total": 653,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 653,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 653,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 653,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 14,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 502,
+        "min": 502,
+        "total": 502,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 126,
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 502,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 502,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 502,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 9,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 416,
+        "min": 416,
+        "total": 416,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 105,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 416,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 416,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 416,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 1275,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 653,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 502,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 416,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2846,
+    "type": 4,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "actor": 19,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1280468,
+    "hitCount": 15,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 15,
+      "max": 2833,
+      "min": 1907,
+      "total": 37881,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 1824,
+      "min": 1756,
+      "total": 8978,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Moonfire",
+    "sources": [
+     {
+      "name": "Lady Starsong",
+      "total": 46859,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 40735,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 6124,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 5,
+    "tickMissCount": 0,
+    "total": 46859,
+    "type": 64,
+    "uptime": 41056,
+    "uses": 15
+   },
+   {
+    "abilityIcon": "ability_druid_maul.jpg",
+    "actor": 17,
+    "actorIcon": "custom-icon-ability_druid_maul.jpg",
+    "actorName": "Baelin Ashleaf",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289144,
+    "hitCount": 7,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 4141,
+      "min": 3944,
+      "total": 12226,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 4263,
+      "min": 3868,
+      "total": 16656,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 8,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Maul",
+    "overheal": 48071,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 28882,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 28882,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 28882,
+    "type": 1,
+    "uses": 15
+   },
+   {
+    "abilityIcon": "inv_ability_holyfire_missile.jpg",
+    "actor": 18,
+    "actorIcon": "custom-icon-inv_ability_holyfire_missile.jpg",
+    "actorName": "Mave Whisperwind",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1280669,
+    "hitCount": 33,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 26,
+      "max": 1014,
+      "min": 804,
+      "total": 23494,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 7,
+      "max": 1124,
+      "min": 942,
+      "total": 7122,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Sunfire",
+    "overheal": 7174,
+    "sources": [
+     {
+      "name": "Mave Whisperwind",
+      "total": 30616,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 30616,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 30616,
+    "type": 4,
+    "uses": 33
+   },
+   {
+    "abilityIcon": "spell_nature_insectswarm.jpg",
+    "actor": 19,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289133,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 497,
+      "count": 32,
+      "max": 1823,
+      "min": 1205,
+      "total": 46732,
+      "totalReduced": 46235,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mass Insect Swarm",
+    "sources": [
+     {
+      "name": "Lady Starsong",
+      "total": 46732,
+      "totalReduced": 46235,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 9642,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 6448,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 5469,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 5121,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3977,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 32,
+    "tickMissCount": 0,
+    "total": 46732,
+    "totalReduced": 46235,
+    "type": 8,
+    "uptime": 21108,
+    "uses": 5
+   },
+   {
+    "abilityIcon": "spell_arcane_arcane03.jpg",
+    "actor": 19,
+    "actorIcon": "custom-icon-spell_arcane_arcane03.jpg",
+    "actorName": "Lady Starsong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1280471,
+    "hitCount": 73,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 45,
+      "max": 1398,
+      "min": 841,
+      "total": 54844,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 1594,
+      "count": 28,
+      "max": 1576,
+      "min": 1055,
+      "total": 37969,
+      "totalReduced": 36375,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Arcane Wrath",
+    "overheal": 529,
+    "sources": [
+     {
+      "name": "Lady Starsong",
+      "total": 92813,
+      "totalReduced": 91219,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 76811,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 5860,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warlock-Demonology",
+      "name": "Sukuna Sama",
+      "total": 5319,
+      "totalReduced": 3725,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 4823,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 92813,
+    "totalReduced": 91219,
+    "type": 64,
+    "uses": 74
+   },
+   {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "actor": 17,
+    "actorIcon": "custom-icon-ability_druid_maul.jpg",
+    "actorName": "Baelin Ashleaf",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1289141,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 14,
+      "max": 813,
+      "min": 358,
+      "total": 6263,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rip",
+    "overheal": 685,
+    "sources": [
+     {
+      "name": "Baelin Ashleaf",
+      "total": 6263,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Arnok Uruk",
+      "total": 6263,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 14,
+    "tickMissCount": 0,
+    "total": 6263,
+    "type": 1,
+    "uptime": 42002,
+    "uses": 4
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 239140
+ }
+}

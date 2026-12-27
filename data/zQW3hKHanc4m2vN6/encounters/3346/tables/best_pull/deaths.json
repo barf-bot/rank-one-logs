@@ -1,0 +1,758 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269557,
+       "icon": "inv_shadowflame_debuff.jpg",
+       "name": "Fractured Soul",
+       "total": 6582,
+       "type": 32
+      },
+      {
+       "guid": 1269546,
+       "icon": "spell_shadow_deathsembrace.jpg",
+       "name": "Shriek",
+       "total": 2791,
+       "type": 32
+      },
+      {
+       "guid": 1269554,
+       "icon": "ability_warlock_haunt.jpg",
+       "name": "Haunt",
+       "total": 2449,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 351,
+     "sources": [
+      {
+       "name": "Kathris",
+       "total": 5240,
+       "type": "Boss"
+      },
+      {
+       "name": "Kenpachi Zaaraki",
+       "total": 2194,
+       "type": "Rogue"
+      },
+      {
+       "name": "Evo Godslayer",
+       "total": 2194,
+       "type": "Rogue"
+      },
+      {
+       "name": "Qwerty Bane",
+       "total": 2194,
+       "type": "Warlock"
+      }
+     ],
+     "total": 11822
+    },
+    "deathWindow": 40808,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_shadowflame_debuff.jpg",
+       "guid": 1269557,
+       "name": "Fractured Soul",
+       "type": 32
+      },
+      "amount": 2145,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 49,
+      "sourceID": 2,
+      "sourceIsFriendly": true,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 4522925,
+      "type": "damage",
+      "unmitigatedAmount": 2194
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_shadowflame_debuff.jpg",
+       "guid": 1269557,
+       "name": "Fractured Soul",
+       "type": 32
+      },
+      "amount": 2194,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 9,
+      "sourceIsFriendly": true,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 4522923,
+      "type": "damage",
+      "unmitigatedAmount": 2194
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_shadowflame_debuff.jpg",
+       "guid": 1269557,
+       "name": "Fractured Soul",
+       "type": 32
+      },
+      "amount": 2194,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 12,
+      "sourceIsFriendly": true,
+      "targetID": 12,
+      "targetIsFriendly": true,
+      "timestamp": 4522923,
+      "type": "damage",
+      "unmitigatedAmount": 2194
+     }
+    ],
+    "fight": 35,
+    "guid": 8744025,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10961,
+       "icon": "spell_holy_prayerofhealing02.jpg",
+       "name": "Prayer of Healing (Rank 4)",
+       "total": 2771,
+       "type": 2
+      },
+      {
+       "guid": 18881,
+       "icon": "spell_shadow_requiem.jpg",
+       "name": "Siphon Life (Rank 4)",
+       "total": 1790,
+       "type": 32
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 397,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269546,
+       "icon": "spell_shadow_deathsembrace.jpg",
+       "name": "Shriek",
+       "total": 2581,
+       "type": 32
+      },
+      {
+       "guid": 1269554,
+       "icon": "ability_warlock_haunt.jpg",
+       "name": "Haunt",
+       "total": 2377,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 2771,
+       "type": "Priest"
+      },
+      {
+       "name": "Qwerty Bane",
+       "total": 1790,
+       "type": "Warlock"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 397,
+       "type": "Druid"
+      }
+     ],
+     "total": 4958
+    },
+    "icon": "Warlock-Affliction",
+    "id": 12,
+    "killingBlow": {
+     "abilityIcon": "inv_shadowflame_debuff.jpg",
+     "guid": 1269557,
+     "name": "Fractured Soul",
+     "type": 32
+    },
+    "name": "Qwerty Bane",
+    "overkill": 49,
+    "timestamp": 4522927,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269557,
+       "icon": "inv_shadowflame_debuff.jpg",
+       "name": "Fractured Soul",
+       "total": 6255,
+       "type": 32
+      },
+      {
+       "guid": 1269546,
+       "icon": "spell_shadow_deathsembrace.jpg",
+       "name": "Shriek",
+       "total": 2791,
+       "type": 32
+      },
+      {
+       "guid": 1269554,
+       "icon": "ability_warlock_haunt.jpg",
+       "name": "Haunt",
+       "total": 1163,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 203,
+     "sources": [
+      {
+       "name": "Kathris",
+       "total": 3954,
+       "type": "Boss"
+      },
+      {
+       "name": "Kenpachi Zaaraki",
+       "total": 2085,
+       "type": "Rogue"
+      },
+      {
+       "name": "Evo Godslayer",
+       "total": 2085,
+       "type": "Rogue"
+      },
+      {
+       "name": "Qwerty Bane",
+       "total": 2085,
+       "type": "Warlock"
+      }
+     ],
+     "total": 10209
+    },
+    "deathWindow": 40807,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_shadowflame_debuff.jpg",
+       "guid": 1269557,
+       "name": "Fractured Soul",
+       "type": 32
+      },
+      "amount": 1606,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 479,
+      "sourceID": 2,
+      "sourceIsFriendly": true,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 4522924,
+      "type": "damage",
+      "unmitigatedAmount": 2085
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_shadowflame_debuff.jpg",
+       "guid": 1269557,
+       "name": "Fractured Soul",
+       "type": 32
+      },
+      "amount": 2085,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 9,
+      "sourceIsFriendly": true,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 4522923,
+      "type": "damage",
+      "unmitigatedAmount": 2085
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_shadowflame_debuff.jpg",
+       "guid": 1269557,
+       "name": "Fractured Soul",
+       "type": 32
+      },
+      "amount": 2085,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 12,
+      "sourceIsFriendly": true,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 4522923,
+      "type": "damage",
+      "unmitigatedAmount": 2085
+     }
+    ],
+    "fight": 35,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10961,
+       "icon": "spell_holy_prayerofhealing02.jpg",
+       "name": "Prayer of Healing (Rank 4)",
+       "total": 2780,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269546,
+       "icon": "spell_shadow_deathsembrace.jpg",
+       "name": "Shriek",
+       "total": 1855,
+       "type": 32
+      },
+      {
+       "guid": 1269554,
+       "icon": "ability_warlock_haunt.jpg",
+       "name": "Haunt",
+       "total": 925,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 2780,
+       "type": "Priest"
+      }
+     ],
+     "total": 2780
+    },
+    "icon": "Mage-Arcane",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "inv_shadowflame_debuff.jpg",
+     "guid": 1269557,
+     "name": "Fractured Soul",
+     "type": 32
+    },
+    "name": "Mugisan Xii",
+    "overkill": 479,
+    "timestamp": 4522931,
+    "type": "Mage"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269554,
+       "icon": "ability_warlock_haunt.jpg",
+       "name": "Haunt",
+       "total": 2385,
+       "type": 32
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 1847,
+       "type": 1
+      },
+      {
+       "guid": 1289435,
+       "icon": "spell_shadow_possession.jpg",
+       "name": "Tortured Mind",
+       "total": 1632,
+       "type": 32
+      },
+      {
+       "guid": 9835,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire (Rank 10)",
+       "total": 1382,
+       "type": 64
+      },
+      {
+       "guid": 1680,
+       "icon": "ability_whirlwind.jpg",
+       "name": "Whirlwind",
+       "total": 1077,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1175,
+     "sources": [
+      {
+       "name": "Firedust Asheborn",
+       "total": 4106,
+       "type": "Warrior"
+      },
+      {
+       "name": "Kathris",
+       "total": 4017,
+       "type": "Boss"
+      },
+      {
+       "name": "Barf Yznarf",
+       "total": 1790,
+       "type": "Druid"
+      },
+      {
+       "name": "Hawk",
+       "total": 377,
+       "type": "Pet"
+      },
+      {
+       "name": "Arnok Uruk",
+       "total": 207,
+       "type": "Warrior"
+      }
+     ],
+     "total": 10497
+    },
+    "deathWindow": 30944,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_cyclone.jpg",
+       "guid": 1278759,
+       "name": "Hurricane (Rank 3)",
+       "type": 8
+      },
+      "amount": 186,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 18,
+      "sourceID": 26,
+      "sourceIsFriendly": true,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 4638302,
+      "type": "damage",
+      "unmitigatedAmount": 204
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 81,
+      "fight": 35,
+      "hitType": 2,
+      "isAoE": false,
+      "sourceID": 44,
+      "sourceInstance": 14,
+      "sourceIsFriendly": true,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 4637563,
+      "type": "damage",
+      "unmitigatedAmount": 62
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_cyclone.jpg",
+       "guid": 1278759,
+       "name": "Hurricane (Rank 3)",
+       "type": 8
+      },
+      "amount": 204,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 26,
+      "sourceIsFriendly": true,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 4637296,
+      "type": "damage",
+      "unmitigatedAmount": 204
+     }
+    ],
+    "fight": 35,
+    "guid": 6796760,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 2520,
+       "type": 8
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1268,
+       "type": 8
+      },
+      {
+       "guid": 19943,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash of Light (Rank 6)",
+       "total": 594,
+       "type": 2
+      },
+      {
+       "guid": 1310912,
+       "icon": "ability_paladin_judgementofthepure.jpg",
+       "name": "Light's Vigil (Rank 1)",
+       "total": 410,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269554,
+       "icon": "ability_warlock_haunt.jpg",
+       "name": "Haunt",
+       "total": 2385,
+       "type": 32
+      },
+      {
+       "guid": 1289435,
+       "icon": "spell_shadow_possession.jpg",
+       "name": "Tortured Mind",
+       "total": 1147,
+       "type": 32
+      },
+      {
+       "guid": 9835,
+       "icon": "spell_nature_starfall.jpg",
+       "name": "Moonfire (Rank 10)",
+       "total": 674,
+       "type": 64
+      },
+      {
+       "guid": 1680,
+       "icon": "ability_whirlwind.jpg",
+       "name": "Whirlwind",
+       "total": 260,
+       "type": 1
+      },
+      {
+       "guid": 462891,
+       "icon": "ability_whirlwind.jpg",
+       "name": "Whirlwind",
+       "total": 100,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Erzdruide Ranni",
+       "total": 3788,
+       "type": "Druid"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 1004,
+       "type": "Paladin"
+      }
+     ],
+     "total": 4792
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_cyclone.jpg",
+     "guid": 1278759,
+     "name": "Hurricane (Rank 3)",
+     "type": 8
+    },
+    "name": "Joga Bonito",
+    "overkill": 18,
+    "timestamp": 4638330,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269554,
+       "icon": "ability_warlock_haunt.jpg",
+       "name": "Haunt",
+       "total": 5331,
+       "type": 32
+      },
+      {
+       "guid": 1289435,
+       "icon": "spell_shadow_possession.jpg",
+       "name": "Tortured Mind",
+       "total": 2743,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 185,
+     "sources": [
+      {
+       "name": "Kathris",
+       "total": 8074,
+       "type": "Boss"
+      }
+     ],
+     "total": 8074
+    },
+    "deathWindow": 54534,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_shadow_possession.jpg",
+       "guid": 1289435,
+       "name": "Tortured Mind",
+       "type": 32
+      },
+      "amount": 1469,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 1274,
+      "sourceID": 111,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 4665366,
+      "type": "damage",
+      "unmitigatedAmount": 2743
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_haunt.jpg",
+       "guid": 1269554,
+       "name": "Haunt",
+       "type": 32
+      },
+      "amount": 905,
+      "fight": 35,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 100,
+      "resisted": 101,
+      "sourceID": 111,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 4662570,
+      "type": "damage",
+      "unmitigatedAmount": 1005
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_warlock_haunt.jpg",
+       "guid": 1269554,
+       "name": "Haunt",
+       "type": 32
+      },
+      "amount": 1039,
+      "fight": 35,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 111,
+      "sourceIsFriendly": false,
+      "targetID": 28,
+      "targetIsFriendly": true,
+      "timestamp": 4660565,
+      "type": "damage",
+      "unmitigatedAmount": 1039
+     }
+    ],
+    "fight": 35,
+    "guid": 5196531,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1360,
+       "type": 2
+      },
+      {
+       "guid": 1238215,
+       "icon": "ability_druid_flourish.jpg",
+       "name": "Wild Growth (Rank 3)",
+       "total": 1235,
+       "type": 8
+      },
+      {
+       "guid": 10838,
+       "icon": "spell_holy_heal.jpg",
+       "name": "First Aid",
+       "total": 250,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269554,
+       "icon": "ability_warlock_haunt.jpg",
+       "name": "Haunt",
+       "total": 2845,
+       "type": 32
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1360,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 1235,
+       "type": "Druid"
+      },
+      {
+       "name": "Mugisan Xii",
+       "total": 250,
+       "type": "Mage"
+      }
+     ],
+     "total": 2845
+    },
+    "icon": "Mage-Arcane",
+    "id": 28,
+    "killingBlow": {
+     "abilityIcon": "spell_shadow_possession.jpg",
+     "guid": 1289435,
+     "name": "Tortured Mind",
+     "type": 32
+    },
+    "name": "Mugisan Xii",
+    "overkill": 1274,
+    "timestamp": 4665405,
+    "type": "Mage"
+   }
+  ]
+ }
+}

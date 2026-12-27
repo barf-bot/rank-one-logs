@@ -1,0 +1,678 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 97,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 44,
+      "max": 2453,
+      "min": 1050,
+      "total": 54851,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 40,
+      "max": 1350,
+      "min": 922,
+      "total": 41087,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 13,
+      "max": 3735,
+      "min": 1610,
+      "total": 27391,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 64,
+    "missdetails": [
+     {
+      "count": 20,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 37,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 7,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 188900,
+    "sources": [
+     {
+      "name": "Old Gloomlurker",
+      "total": 74761,
+      "type": "Boss"
+     },
+     {
+      "name": "Foglurker",
+      "total": 48568,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 94,
+      "actorIcon": "custom-icon-spell_shadow_deathscream.jpg",
+      "actorName": "Old Gloomlurker",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 53,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 40,
+        "max": 1448,
+        "min": 1050,
+        "total": 47370,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 13,
+        "max": 3735,
+        "min": 1610,
+        "total": 27391,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 39,
+      "missdetails": [
+       {
+        "count": 9,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 30,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 106607,
+      "sources": [
+       {
+        "name": "Old Gloomlurker",
+        "total": 74761,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 71026,
+        "type": "Druid"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 3735,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 74761,
+      "type": 1,
+      "uses": 81
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 95,
+      "actorIcon": "NPC",
+      "actorName": "Foglurker",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 44,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 2453,
+        "min": 1149,
+        "total": 7481,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 40,
+        "max": 1350,
+        "min": 922,
+        "total": 41087,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 25,
+      "missdetails": [
+       {
+        "count": 11,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 7,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 7,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 82293,
+      "sources": [
+       {
+        "name": "Foglurker",
+        "total": 48568,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 43674,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 4894,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 48568,
+      "type": 1,
+      "uses": 31
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 71026,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 43674,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 4894,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 3735,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 123329,
+    "type": 1,
+    "uses": 112
+   },
+   {
+    "abilityIcon": "ability_kick.jpg",
+    "actor": 94,
+    "actorIcon": "custom-icon-spell_shadow_deathscream.jpg",
+    "actorName": "Old Gloomlurker",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1306438,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2284,
+      "min": 2283,
+      "total": 4567,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mournful Blow",
+    "overheal": 8383,
+    "sources": [
+     {
+      "name": "Old Gloomlurker",
+      "total": 4567,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 4567,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 4567,
+    "type": 1,
+    "uses": 5
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 612,
+      "min": 482,
+      "total": 1094,
+      "type": "Resisted Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 54,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 612,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 482,
+      "type": "Rogue"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 612,
+        "min": 612,
+        "total": 612,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 612,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 612,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 612,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 482,
+        "min": 482,
+        "total": 482,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 54,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 482,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 482,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 482,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 612,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 482,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1094,
+    "type": 4,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "spell_shadow_deathscream.jpg",
+    "actor": 94,
+    "actorIcon": "custom-icon-spell_shadow_deathscream.jpg",
+    "actorName": "Old Gloomlurker",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1271848,
+    "hitCount": 138,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 138,
+      "max": 1161,
+      "min": 531,
+      "total": 134745,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 34,
+    "missdetails": [
+     {
+      "count": 12,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 16,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Gruesome Wail",
+    "overheal": 73221,
+    "sources": [
+     {
+      "name": "Old Gloomlurker",
+      "total": 134745,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Erzdruide Ranni",
+      "total": 11540,
+      "type": "Druid"
+     },
+     {
+      "icon": "Mage-Fire",
+      "name": "Agnes Sunflame",
+      "total": 11064,
+      "type": "Mage"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 9282,
+      "type": "Mage"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 8956,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Illinari Moonshadow",
+      "total": 8692,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 134745,
+    "type": 1,
+    "uses": 10
+   },
+   {
+    "abilityIcon": "spell_warlock_soulburn.jpg",
+    "actor": 97,
+    "actorIcon": "custom-icon-spell_warlock_soulburn.jpg",
+    "actorName": "Mist-Forgotten Horror",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1271867,
+    "hitCount": 566,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 416,
+      "max": 415,
+      "min": 207,
+      "total": 124075,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 150,
+      "max": 408,
+      "min": 297,
+      "total": 52580,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 26,
+    "missdetails": [
+     {
+      "count": 26,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Writhing Agony",
+    "overheal": 19448,
+    "sources": [
+     {
+      "name": "Mist-Forgotten Horror",
+      "total": 176655,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 10577,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 10043,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 9721,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 9428,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 9338,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 176655,
+    "type": 8,
+    "uses": 4
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 197097
+ }
+}

@@ -1,0 +1,1051 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "spell_fire_incinerate.jpg",
+    "critHitCount": 0,
+    "critTickCount": 15,
+    "guid": 11684,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 64,
+      "max": 224,
+      "min": 222,
+      "total": 14244,
+      "type": "Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 15,
+      "max": 335,
+      "min": 333,
+      "total": 5011,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hellfire (Rank 3)",
+    "sources": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 10103,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 9152,
+      "type": "Warlock"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_incinerate.jpg",
+      "actor": 6,
+      "actorIcon": "Warlock",
+      "actorName": "Sukuna Sama",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 7,
+      "guid": 11684,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 35,
+        "max": 223,
+        "min": 222,
+        "total": 7772,
+        "type": "Tick"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 333,
+        "min": 333,
+        "total": 2331,
+        "type": "Critical Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Hellfire (Rank 3)",
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 10103,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 10103,
+        "type": "Warlock"
+       }
+      ],
+      "tickCount": 42,
+      "tickMissCount": 0,
+      "total": 10103,
+      "type": 4,
+      "uptime": 43988,
+      "uses": 5
+     },
+     {
+      "abilityIcon": "spell_fire_incinerate.jpg",
+      "actor": 12,
+      "actorIcon": "Warlock",
+      "actorName": "Qwerty Bane",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 8,
+      "guid": 11684,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 29,
+        "max": 224,
+        "min": 223,
+        "total": 6472,
+        "type": "Tick"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 8,
+        "max": 335,
+        "min": 335,
+        "total": 2680,
+        "type": "Critical Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Hellfire (Rank 3)",
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 9152,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 9152,
+        "type": "Warlock"
+       }
+      ],
+      "tickCount": 37,
+      "tickMissCount": 0,
+      "total": 9152,
+      "type": 4,
+      "uptime": 37654,
+      "uses": 3
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 10103,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 9152,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 79,
+    "tickMissCount": 0,
+    "total": 19255,
+    "type": 4,
+    "uptime": 49403,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 2,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 146,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 117,
+      "max": 1281,
+      "min": 307,
+      "total": 55278,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2076,
+      "min": 1471,
+      "total": 3547,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 26,
+      "max": 1201,
+      "min": 258,
+      "total": 27402,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 1711,
+      "min": 1711,
+      "total": 1711,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 77,
+    "missdetails": [
+     {
+      "count": 18,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 52,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 7,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 127937,
+    "sources": [
+     {
+      "name": "Treant",
+      "total": 56028,
+      "type": "NPC"
+     },
+     {
+      "name": "Bandalar, Summit Guardian",
+      "total": 31910,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 46,
+      "actorIcon": "NPC",
+      "actorName": "Treant",
+      "actorType": "NPC",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 119,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 114,
+        "max": 991,
+        "min": 307,
+        "total": 51673,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 2076,
+        "min": 1471,
+        "total": 3547,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 281,
+        "min": 258,
+        "total": 808,
+        "type": "Blocked Hit"
+       }
+      ],
+      "missCount": 59,
+      "missdetails": [
+       {
+        "count": 12,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 45,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 72468,
+      "sources": [
+       {
+        "name": "Treant",
+        "total": 56028,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 30209,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 11292,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 3545,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 2940,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Erzdruide Ranni",
+        "total": 2444,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 56028,
+      "type": 1,
+      "uses": 178
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 42,
+      "actorIcon": "custom-icon-spell_nature_thorns.jpg",
+      "actorName": "Bandalar, Summit Guardian",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 27,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 1281,
+        "min": 1101,
+        "total": 3605,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 23,
+        "max": 1201,
+        "min": 1108,
+        "total": 26594,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1711,
+        "min": 1711,
+        "total": 1711,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 18,
+      "missdetails": [
+       {
+        "count": 6,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 7,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 55469,
+      "sources": [
+       {
+        "name": "Bandalar, Summit Guardian",
+        "total": 31910,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 29098,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 2812,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 31910,
+      "type": 1,
+      "uses": 45
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 33021,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 30289,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 11292,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 3545,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 2940,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 87938,
+    "type": 1,
+    "uses": 223
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 4,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 323,
+      "min": 323,
+      "total": 323,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 621,
+      "min": 471,
+      "total": 1092,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 851,
+      "min": 851,
+      "total": 851,
+      "type": "Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 81,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 851,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 621,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 471,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 323,
+      "type": "Rogue"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 851,
+        "min": 851,
+        "total": 851,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 851,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 851,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 851,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 14,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 621,
+        "min": 621,
+        "total": 621,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 621,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 621,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 621,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 9,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 471,
+        "min": 471,
+        "total": 471,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 471,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 471,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 471,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 323,
+        "min": 323,
+        "total": 323,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 81,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 323,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 323,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 323,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 851,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 621,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 471,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 323,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2266,
+    "type": 4,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "spell_nature_thorns.jpg",
+    "actor": 42,
+    "actorIcon": "custom-icon-spell_nature_thorns.jpg",
+    "actorName": "Bandalar, Summit Guardian",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1330887,
+    "hitCount": 1454,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 991,
+      "max": 110,
+      "min": 45,
+      "total": 70033,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 463,
+      "max": 121,
+      "min": 66,
+      "total": 39854,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 18,
+    "missdetails": [
+     {
+      "count": 18,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Thorns Aura",
+    "overheal": 10279,
+    "sources": [
+     {
+      "name": "Bandalar, Summit Guardian",
+      "total": 109887,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 23091,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 18833,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 17165,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 12995,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 12974,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 109887,
+    "type": 8
+   },
+   {
+    "abilityIcon": "ability_vehicle_electrocharge.jpg",
+    "actor": 42,
+    "actorIcon": "custom-icon-spell_nature_thorns.jpg",
+    "actorName": "Bandalar, Summit Guardian",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1250396,
+    "hitCount": 9,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 7,
+      "max": 2184,
+      "min": 1917,
+      "total": 14510,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2572,
+      "min": 2500,
+      "total": 5072,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Heaven's Wrath",
+    "overheal": 2727,
+    "sources": [
+     {
+      "name": "Bandalar, Summit Guardian",
+      "total": 19582,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 6718,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Shaman-Elemental",
+      "name": "Ziz Questionable",
+      "total": 4346,
+      "type": "Shaman"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Erzdruide Ranni",
+      "total": 4001,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 2572,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Mage-Fire",
+      "name": "Agnes Sunflame",
+      "total": 1945,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 19582,
+    "type": 8,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "inv_sword_1h_nature_d_01.jpg",
+    "actor": 42,
+    "actorIcon": "custom-icon-spell_nature_thorns.jpg",
+    "actorName": "Bandalar, Summit Guardian",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1250494,
+    "hitCount": 8,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 7,
+      "max": 4356,
+      "min": 3387,
+      "total": 27582,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 4840,
+      "min": 4840,
+      "total": 4840,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Wild Slash",
+    "overheal": 10594,
+    "sources": [
+     {
+      "name": "Bandalar, Summit Guardian",
+      "total": 32422,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 32422,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 32422,
+    "type": 8,
+    "uses": 8
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 169826
+ }
+}

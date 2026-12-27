@@ -1,0 +1,1343 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "actor": 56,
+    "actorIcon": "custom-icon-spell_deathknight_necroticplague.jpg",
+    "actorName": "Ancient of Decay",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 17,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 1015,
+      "count": 13,
+      "max": 2062,
+      "min": 1491,
+      "total": 21711,
+      "totalReduced": 20696,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 2041,
+      "min": 1550,
+      "total": 5267,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 2327,
+      "min": 2327,
+      "total": 2327,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 7,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 50111,
+    "sources": [
+     {
+      "name": "Ancient of Decay",
+      "total": 29305,
+      "totalReduced": 28290,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 22335,
+      "totalReduced": 21320,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 5267,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Barf Yznarf",
+      "total": 1703,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 29305,
+    "totalReduced": 28290,
+    "type": 1,
+    "uses": 24
+   },
+   {
+    "abilityIcon": "ability_smash.jpg",
+    "actor": 56,
+    "actorIcon": "custom-icon-spell_deathknight_necroticplague.jpg",
+    "actorName": "Ancient of Decay",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1258277,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 4351,
+      "min": 3936,
+      "total": 8287,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 1633,
+      "min": 1633,
+      "total": 1633,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 3,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Putrid Strike",
+    "overheal": 23572,
+    "sources": [
+     {
+      "name": "Ancient of Decay",
+      "total": 9920,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 5984,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 3936,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 9920,
+    "type": 1,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "actor": 7,
+    "actorIcon": "Warrior",
+    "actorName": "Firedust Asheborn",
+    "actorType": "Warrior",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 1,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 658,
+      "min": 658,
+      "total": 658,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 658,
+      "type": "Warrior"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 658,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 658,
+    "type": 4,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_mushroom_09.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1258971,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 792,
+      "count": 462,
+      "max": 599,
+      "min": 133,
+      "total": 97527,
+      "totalReduced": 96735,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Mycosis",
+    "overheal": 142,
+    "sources": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 19357,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Barf Yznarf",
+      "total": 15292,
+      "type": "Druid"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 14744,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 8922,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 6105,
+      "type": "Paladin"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 14,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 107,
+        "max": 337,
+        "min": 168,
+        "total": 19357,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 19357,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 19357,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 107,
+      "tickMissCount": 0,
+      "total": 19357,
+      "type": 8,
+      "uptime": 107596
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 26,
+      "actorIcon": "Druid",
+      "actorName": "Barf Yznarf",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 48,
+        "max": 599,
+        "min": 199,
+        "total": 15292,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Druid-Balance",
+        "name": "Barf Yznarf",
+        "total": 15292,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Balance",
+        "name": "Barf Yznarf",
+        "total": 15292,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 48,
+      "tickMissCount": 0,
+      "total": 15292,
+      "type": 8,
+      "uptime": 48930
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 20,
+      "actorIcon": "Hunter",
+      "actorName": "Joga Bonito",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 67,
+        "max": 337,
+        "min": 168,
+        "total": 14744,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 14744,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 14744,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 67,
+      "tickMissCount": 0,
+      "total": 14744,
+      "type": 8,
+      "uptime": 67880
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 41,
+        "max": 363,
+        "min": 181,
+        "total": 8922,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 8922,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 8922,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 41,
+      "tickMissCount": 0,
+      "total": 8922,
+      "type": 8,
+      "uptime": 41251
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 5,
+      "actorIcon": "Paladin",
+      "actorName": "Arthas Lichtschwur",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 31,
+        "max": 330,
+        "min": 165,
+        "total": 6105,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Paladin-Holy",
+        "name": "Arthas Lichtschwur",
+        "total": 6105,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Holy",
+        "name": "Arthas Lichtschwur",
+        "total": 6105,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 31,
+      "tickMissCount": 0,
+      "total": 6105,
+      "type": 8,
+      "uptime": 31479
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 12,
+      "actorIcon": "Warlock",
+      "actorName": "Qwerty Bane",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 26,
+        "max": 198,
+        "min": 165,
+        "total": 4983,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 4983,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 4983,
+        "type": "Warlock"
+       }
+      ],
+      "tickCount": 26,
+      "tickMissCount": 0,
+      "total": 4983,
+      "type": 8,
+      "uptime": 27068
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 10,
+      "actorIcon": "Warrior",
+      "actorName": "Oldy Jr",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 22,
+        "max": 267,
+        "min": 181,
+        "total": 4893,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 4893,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 4893,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 22,
+      "tickMissCount": 0,
+      "total": 4893,
+      "type": 8,
+      "uptime": 23071
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 28,
+      "actorIcon": "Mage",
+      "actorName": "Mugisan Xii",
+      "actorType": "Mage",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 19,
+        "max": 462,
+        "min": 165,
+        "total": 4653,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 4653,
+        "type": "Mage"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 4653,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 19,
+      "tickMissCount": 0,
+      "total": 4653,
+      "type": 8,
+      "uptime": 19387
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 30,
+      "actorIcon": "Shaman",
+      "actorName": "Ziz Questionable",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 792,
+        "count": 20,
+        "max": 198,
+        "min": 165,
+        "total": 3696,
+        "totalReduced": 2904,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 3696,
+        "totalReduced": 2904,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 3696,
+        "totalReduced": 2904,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 20,
+      "tickMissCount": 0,
+      "total": 3696,
+      "totalReduced": 2904,
+      "type": 8,
+      "uptime": 21190
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 1,
+      "actorIcon": "Paladin",
+      "actorName": "Nyuki One",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 16,
+        "max": 231,
+        "min": 165,
+        "total": 2904,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 2904,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 2904,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 16,
+      "tickMissCount": 0,
+      "total": 2904,
+      "type": 8,
+      "uptime": 18081
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 33,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 13,
+        "max": 218,
+        "min": 181,
+        "total": 2650,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 2650,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 2650,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 13,
+      "tickMissCount": 0,
+      "total": 2650,
+      "type": 8,
+      "uptime": 14283
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 22,
+      "actorIcon": "Warrior",
+      "actorName": "Arnok Uruk",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 10,
+        "max": 436,
+        "min": 181,
+        "total": 2432,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Arnok Uruk",
+        "total": 2432,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Arnok Uruk",
+        "total": 2432,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 10,
+      "tickMissCount": 0,
+      "total": 2432,
+      "type": 8,
+      "uptime": 11213
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 25,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 12,
+        "max": 231,
+        "min": 165,
+        "total": 2277,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 2277,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 2277,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 12,
+      "tickMissCount": 0,
+      "total": 2277,
+      "type": 8,
+      "uptime": 13334
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 16,
+      "actorIcon": "Warrior",
+      "actorName": "Nahato Zz",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 14,
+        "max": 161,
+        "min": 133,
+        "total": 1979,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "overheal": 142,
+      "sources": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 1979,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 1979,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 14,
+      "tickMissCount": 0,
+      "total": 1979,
+      "type": 8,
+      "uptime": 14511
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 6,
+      "actorIcon": "Warlock",
+      "actorName": "Sukuna Sama",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 11,
+        "max": 165,
+        "min": 165,
+        "total": 1815,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 1815,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 1815,
+        "type": "Warlock"
+       }
+      ],
+      "tickCount": 11,
+      "tickMissCount": 0,
+      "total": 1815,
+      "type": 8,
+      "uptime": 11997
+     },
+     {
+      "abilityIcon": "inv_mushroom_09.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1258971,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 165,
+        "min": 165,
+        "total": 825,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Mycosis",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 825,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 825,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 5,
+      "tickMissCount": 0,
+      "total": 825,
+      "type": 8,
+      "uptime": 5336
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 19357,
+      "type": "Druid"
+     },
+     {
+      "icon": "Druid-Balance",
+      "name": "Barf Yznarf",
+      "total": 15292,
+      "type": "Druid"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 14744,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 8922,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 6105,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 462,
+    "tickMissCount": 0,
+    "total": 97527,
+    "totalReduced": 96735,
+    "type": 8,
+    "uptime": 117989
+   },
+   {
+    "abilityIcon": "spell_deathknight_necroticplague.jpg",
+    "actor": 56,
+    "actorIcon": "custom-icon-spell_deathknight_necroticplague.jpg",
+    "actorName": "Ancient of Decay",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1258572,
+    "hitCount": 8,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 8,
+      "max": 3986,
+      "min": 3163,
+      "total": 27266,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rotting Breath",
+    "sources": [
+     {
+      "name": "Ancient of Decay",
+      "total": 27266,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 12652,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 7971,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 3480,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 3163,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 27266,
+    "type": 8,
+    "uptime": 112431,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "inv_helm_armor_fungarian_d_01_red.jpg",
+    "actor": 57,
+    "actorIcon": "custom-icon-inv_helm_armor_fungarian_d_01_red.jpg",
+    "actorName": "Fungus",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1315458,
+    "hitCount": 8,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 1878,
+      "min": 1565,
+      "total": 10413,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2349,
+      "min": 1957,
+      "total": 4306,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Spore Explosion",
+    "overheal": 1329,
+    "sources": [
+     {
+      "name": "Fungus",
+      "total": 14719,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 2349,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Mage-Fire",
+      "name": "Agnes Sunflame",
+      "total": 1957,
+      "type": "Mage"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1878,
+      "type": "Priest"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 1761,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 1761,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 14719,
+    "type": 8,
+    "uses": 72
+   },
+   {
+    "abilityIcon": "ability_creature_poison_06.jpg",
+    "actor": 56,
+    "actorIcon": "custom-icon-spell_deathknight_necroticplague.jpg",
+    "actorName": "Ancient of Decay",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1259290,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Putrefaction",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 8
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 128317
+ }
+}

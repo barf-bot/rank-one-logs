@@ -1,0 +1,1467 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 3898,
+       "type": 1
+      },
+      {
+       "guid": 1269508,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Detonate",
+       "total": 3436,
+       "type": 8
+      },
+      {
+       "guid": 1269624,
+       "icon": "ability_creature_poison_06.jpg",
+       "name": "Malignancy",
+       "total": 990,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 366,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1780,
+     "sources": [
+      {
+       "name": "Wild Spirit",
+       "total": 7334,
+       "type": "NPC"
+      },
+      {
+       "name": "Valdrus Blackthorne",
+       "total": 1356,
+       "type": "Boss"
+      }
+     ],
+     "total": 8690
+    },
+    "deathWindow": 5323,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_wispsplode.jpg",
+       "guid": 1269508,
+       "name": "Detonate",
+       "type": 8
+      },
+      "amount": 3003,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 433,
+      "sourceID": 153,
+      "sourceInstance": 13,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 18359457,
+      "type": "damage",
+      "unmitigatedAmount": 3436
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 3898,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1644,
+      "sourceID": 153,
+      "sourceInstance": 13,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 18359420,
+      "type": "damage",
+      "unmitigatedAmount": 5542
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_druid_sunfall.jpg",
+       "guid": 1269185,
+       "name": "Dreamfall",
+       "type": 8
+      },
+      "amount": 119,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 13,
+      "resisted": 13,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 18358476,
+      "type": "damage",
+      "unmitigatedAmount": 132
+     }
+    ],
+    "fight": 77,
+    "guid": 6720256,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 796,
+       "type": 8
+      },
+      {
+       "guid": 17926,
+       "icon": "spell_shadow_deathcoil.jpg",
+       "name": "Death Coil (Rank 3)",
+       "total": 739,
+       "type": 32
+      },
+      {
+       "guid": 18881,
+       "icon": "spell_shadow_requiem.jpg",
+       "name": "Siphon Life (Rank 4)",
+       "total": 321,
+       "type": 32
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269624,
+       "icon": "ability_creature_poison_06.jpg",
+       "name": "Malignancy",
+       "total": 990,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 366,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Sukuna Sama",
+       "total": 1060,
+       "type": "Warlock"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 796,
+       "type": "Druid"
+      }
+     ],
+     "total": 1856
+    },
+    "icon": "Warlock-Affliction",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_wispsplode.jpg",
+     "guid": 1269508,
+     "name": "Detonate",
+     "type": 8
+    },
+    "name": "Sukuna Sama",
+    "overkill": 433,
+    "timestamp": 18359488,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 10160,
+       "type": 1
+      },
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 5967,
+       "type": 8
+      },
+      {
+       "guid": 1269603,
+       "icon": "ability_ironmaidens_corruptedblood.jpg",
+       "name": "Dire Laceration",
+       "total": 3181,
+       "type": 1
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 1616,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 532,
+     "damageAbilities": [],
+     "overheal": 22349,
+     "sources": [
+      {
+       "name": "Valdrus Blackthorne",
+       "total": 20924,
+       "type": "Boss"
+      }
+     ],
+     "total": 20924
+    },
+    "deathWindow": 26992,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_chainlightning.jpg",
+       "guid": 1269904,
+       "name": "Chain Lightning",
+       "type": 8
+      },
+      "amount": 3425,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 808,
+      "overkill": 24,
+      "resisted": 426,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 18361466,
+      "type": "damage",
+      "unmitigatedAmount": 4257
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_druid_sunfall.jpg",
+       "guid": 1269185,
+       "name": "Dreamfall",
+       "type": 8
+      },
+      "amount": 106,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 25,
+      "resisted": 13,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 18360471,
+      "type": "damage",
+      "unmitigatedAmount": 131
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_ironmaidens_corruptedblood.jpg",
+       "guid": 1269603,
+       "name": "Dire Laceration",
+       "type": 1
+      },
+      "amount": 324,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 501,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 18360235,
+      "type": "damage",
+      "unmitigatedAmount": 825
+     }
+    ],
+    "fight": 77,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 2663,
+       "type": 8
+      },
+      {
+       "guid": 18562,
+       "icon": "inv_relics_idolofrejuvenation.jpg",
+       "name": "Swiftmend",
+       "total": 2028,
+       "type": 8
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1360,
+       "type": 2
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 1352,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1192,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6599,
+       "type": 1
+      },
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 2518,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 1125,
+       "type": 8
+      },
+      {
+       "guid": 1269603,
+       "icon": "ability_ironmaidens_corruptedblood.jpg",
+       "name": "Dire Laceration",
+       "total": 97,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 5883,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 3562,
+       "type": "Priest"
+      },
+      {
+       "name": "Ziz Questionable",
+       "total": 467,
+       "type": "Shaman"
+      },
+      {
+       "name": "Arnok Uruk",
+       "total": 427,
+       "type": "Warrior"
+      }
+     ],
+     "total": 10339
+    },
+    "icon": "Warrior-Protection",
+    "id": 22,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_chainlightning.jpg",
+     "guid": 1269904,
+     "name": "Chain Lightning",
+     "type": 8
+    },
+    "name": "Arnok Uruk",
+    "overkill": 24,
+    "timestamp": 18361487,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269603,
+       "icon": "ability_ironmaidens_corruptedblood.jpg",
+       "name": "Dire Laceration",
+       "total": 10498,
+       "totalReduced": 9586,
+       "type": 1
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 6685,
+       "type": 1
+      },
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 5404,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 1469,
+       "totalReduced": 1368,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 370,
+     "damageAbilities": [],
+     "overheal": 33060,
+     "sources": [
+      {
+       "name": "Valdrus Blackthorne",
+       "total": 24056,
+       "totalReduced": 23043,
+       "type": "Boss"
+      }
+     ],
+     "total": 24056,
+     "totalReduced": 23043
+    },
+    "deathWindow": 30056,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "ability_ironmaidens_corruptedblood.jpg",
+       "guid": 1269603,
+       "name": "Dire Laceration",
+       "type": 1
+      },
+      "amount": 66,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 999,
+      "overkill": 585,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 18434378,
+      "type": "damage",
+      "unmitigatedAmount": 1650
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_druid_sunfall.jpg",
+       "guid": 1269185,
+       "name": "Dreamfall",
+       "type": 8
+      },
+      "amount": 100,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 38,
+      "resisted": 28,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 18432459,
+      "type": "damage",
+      "unmitigatedAmount": 138
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_ironmaidens_corruptedblood.jpg",
+       "guid": 1269603,
+       "name": "Dire Laceration",
+       "type": 1
+      },
+      "amount": 574,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1076,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 18432371,
+      "type": "damage",
+      "unmitigatedAmount": 1650
+     }
+    ],
+    "fight": 77,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9889,
+       "icon": "spell_nature_healingtouch.jpg",
+       "name": "Healing Touch (Rank 10)",
+       "total": 2675,
+       "type": 8
+      },
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 2340,
+       "type": 8
+      },
+      {
+       "guid": 10623,
+       "icon": "spell_nature_healingwavegreater.jpg",
+       "name": "Chain Heal (Rank 3)",
+       "total": 1802,
+       "type": 8
+      },
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 1391,
+       "type": 2
+      },
+      {
+       "guid": 9841,
+       "icon": "spell_nature_rejuvenation.jpg",
+       "name": "Rejuvenation (Rank 10)",
+       "total": 1268,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269603,
+       "icon": "ability_ironmaidens_corruptedblood.jpg",
+       "name": "Dire Laceration",
+       "total": 5700,
+       "totalReduced": 4788,
+       "type": 1
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4548,
+       "type": 1
+      },
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 2536,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 1138,
+       "totalReduced": 1037,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Mr Loverlover",
+       "total": 4903,
+       "type": "Druid"
+      },
+      {
+       "name": "Bauern Milch",
+       "total": 3530,
+       "totalReduced": 2517,
+       "type": "Priest"
+      },
+      {
+       "name": "Erzdruide Ranni",
+       "total": 2849,
+       "type": "Druid"
+      },
+      {
+       "name": "Ziz Questionable",
+       "total": 2456,
+       "type": "Shaman"
+      },
+      {
+       "name": "Arnok Uruk",
+       "total": 184,
+       "type": "Warrior"
+      }
+     ],
+     "total": 13922,
+     "totalReduced": 12909
+    },
+    "icon": "Warrior-Protection",
+    "id": 22,
+    "killingBlow": {
+     "abilityIcon": "ability_ironmaidens_corruptedblood.jpg",
+     "guid": 1269603,
+     "name": "Dire Laceration",
+     "type": 1
+    },
+    "name": "Arnok Uruk",
+    "overkill": 585,
+    "timestamp": 18434381,
+    "type": "Warrior"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 6178,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 1881,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2250,
+     "sources": [
+      {
+       "name": "Valdrus Blackthorne",
+       "total": 8059,
+       "type": "Boss"
+      }
+     ],
+     "total": 8059
+    },
+    "deathWindow": 36973,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_chainlightning.jpg",
+       "guid": 1269904,
+       "name": "Chain Lightning",
+       "type": 8
+      },
+      "amount": 4576,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 1544,
+      "overkill": 1602,
+      "resisted": 1544,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "timestamp": 18473440,
+      "type": "damage",
+      "unmitigatedAmount": 7722
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_druid_sunfall.jpg",
+       "guid": 1269185,
+       "name": "Dreamfall",
+       "type": 8
+      },
+      "amount": 115,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 28,
+      "resisted": 29,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "timestamp": 18472481,
+      "type": "damage",
+      "unmitigatedAmount": 143
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_druid_sunfall.jpg",
+       "guid": 1269185,
+       "name": "Dreamfall",
+       "type": 8
+      },
+      "amount": 93,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 40,
+      "resisted": 40,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 33,
+      "targetIsFriendly": true,
+      "timestamp": 18470475,
+      "type": "damage",
+      "unmitigatedAmount": 133
+     }
+    ],
+    "fight": 77,
+    "guid": 6870075,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1302540,
+       "icon": "spell_holy_prayerofhealing02.jpg",
+       "name": "Libram of Divinity",
+       "total": 26,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 26,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 26,
+       "type": "Paladin"
+      }
+     ],
+     "total": 26
+    },
+    "icon": "Druid-Restoration",
+    "id": 33,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_chainlightning.jpg",
+     "guid": 1269904,
+     "name": "Chain Lightning",
+     "type": 8
+    },
+    "name": "Mr Loverlover",
+    "overkill": 1602,
+    "timestamp": 18473458,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 6819,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2923,
+     "sources": [
+      {
+       "name": "Valdrus Blackthorne",
+       "total": 6819,
+       "type": "Boss"
+      }
+     ],
+     "total": 6819
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_chainlightning.jpg",
+       "guid": 1269904,
+       "name": "Chain Lightning",
+       "type": 8
+      },
+      "amount": 5687,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 2923,
+      "overkill": 1132,
+      "resisted": 2923,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 18473439,
+      "type": "damage",
+      "unmitigatedAmount": 9742
+     }
+    ],
+    "fight": 77,
+    "guid": 6796760,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_chainlightning.jpg",
+     "guid": 1269904,
+     "name": "Chain Lightning",
+     "type": 8
+    },
+    "name": "Joga Bonito",
+    "overkill": 1132,
+    "timestamp": 18473460,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 5195,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 1823,
+       "type": 8
+      },
+      {
+       "guid": 1269624,
+       "icon": "ability_creature_poison_06.jpg",
+       "name": "Malignancy",
+       "total": 1650,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1614,
+     "sources": [
+      {
+       "name": "Valdrus Blackthorne",
+       "total": 8668,
+       "type": "Boss"
+      }
+     ],
+     "total": 8668
+    },
+    "deathWindow": 32973,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_chainlightning.jpg",
+       "guid": 1269904,
+       "name": "Chain Lightning",
+       "type": 8
+      },
+      "amount": 3514,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 576,
+      "overkill": 1681,
+      "resisted": 577,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 18473440,
+      "type": "damage",
+      "unmitigatedAmount": 5771
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_druid_sunfall.jpg",
+       "guid": 1269185,
+       "name": "Dreamfall",
+       "type": 8
+      },
+      "amount": 124,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 13,
+      "resisted": 14,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 18472480,
+      "type": "damage",
+      "unmitigatedAmount": 137
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_druid_sunfall.jpg",
+       "guid": 1269185,
+       "name": "Dreamfall",
+       "type": 8
+      },
+      "amount": 107,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 27,
+      "resisted": 27,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 18470475,
+      "type": "damage",
+      "unmitigatedAmount": 134
+     }
+    ],
+    "fight": 77,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 1239243,
+       "icon": "spell_nature_riptide.jpg",
+       "name": "Riptide (Rank 3)",
+       "total": 837,
+       "type": 8
+      },
+      {
+       "guid": 1302540,
+       "icon": "spell_holy_prayerofhealing02.jpg",
+       "name": "Libram of Divinity",
+       "total": 42,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269624,
+       "icon": "ability_creature_poison_06.jpg",
+       "name": "Malignancy",
+       "total": 517,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 362,
+       "type": 8
+      }
+     ],
+     "sources": [
+      {
+       "name": "Ziz Questionable",
+       "total": 837,
+       "type": "Shaman"
+      },
+      {
+       "name": "Arthas Lichtschwur",
+       "total": 42,
+       "type": "Paladin"
+      }
+     ],
+     "total": 879
+    },
+    "icon": "Druid-Restoration",
+    "id": 32,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_chainlightning.jpg",
+     "guid": 1269904,
+     "name": "Chain Lightning",
+     "type": 8
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 1681,
+    "timestamp": 18473460,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4855,
+       "type": 1
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1457,
+     "sources": [
+      {
+       "name": "Wild Spirit",
+       "total": 4855,
+       "type": "NPC"
+      }
+     ],
+     "total": 4855
+    },
+    "deathWindow": 0,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1103,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 1457,
+      "overkill": 3752,
+      "sourceID": 153,
+      "sourceInstance": 30,
+      "sourceIsFriendly": false,
+      "targetID": 6,
+      "targetIsFriendly": true,
+      "timestamp": 18486703,
+      "type": "damage",
+      "unmitigatedAmount": 6312
+     }
+    ],
+    "fight": 77,
+    "guid": 6720256,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Warlock-Affliction",
+    "id": 6,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Sukuna Sama",
+    "overkill": 3752,
+    "timestamp": 18486727,
+    "type": "Warlock"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 3579,
+       "type": 1
+      },
+      {
+       "guid": 1269508,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Detonate",
+       "total": 3436,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 450,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 2816,
+     "sources": [
+      {
+       "name": "Wild Spirit",
+       "total": 7015,
+       "type": "NPC"
+      },
+      {
+       "name": "Valdrus Blackthorne",
+       "total": 450,
+       "type": "Boss"
+      }
+     ],
+     "total": 7465
+    },
+    "deathWindow": 7904,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_wispsplode.jpg",
+       "guid": 1269508,
+       "name": "Detonate",
+       "type": 8
+      },
+      "amount": 2872,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": true,
+      "overkill": 564,
+      "sourceID": 153,
+      "sourceInstance": 29,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 18490374,
+      "type": "damage",
+      "unmitigatedAmount": 3436
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 3579,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 2721,
+      "sourceID": 153,
+      "sourceInstance": 29,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 18490342,
+      "type": "damage",
+      "unmitigatedAmount": 6300
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_druid_sunfall.jpg",
+       "guid": 1269185,
+       "name": "Dreamfall",
+       "type": 8
+      },
+      "amount": 107,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": true,
+      "mitigated": 26,
+      "resisted": 27,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 1,
+      "targetIsFriendly": true,
+      "timestamp": 18488467,
+      "type": "damage",
+      "unmitigatedAmount": 133
+     }
+    ],
+    "fight": 77,
+    "guid": 11588795,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Paladin-Retribution",
+    "id": 1,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_wispsplode.jpg",
+     "guid": 1269508,
+     "name": "Detonate",
+     "type": 8
+    },
+    "name": "Nyuki One",
+    "overkill": 564,
+    "timestamp": 18490379,
+    "type": "Paladin"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 5224,
+       "type": 8
+      },
+      {
+       "guid": 1269603,
+       "icon": "ability_ironmaidens_corruptedblood.jpg",
+       "name": "Dire Laceration",
+       "total": 3675,
+       "type": 1
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 3332,
+       "type": 1
+      },
+      {
+       "guid": 1269508,
+       "icon": "spell_nature_wispsplode.jpg",
+       "name": "Detonate",
+       "total": 3092,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 1489,
+       "type": 8
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "blocked": 144,
+     "damageAbilities": [],
+     "overheal": 16468,
+     "sources": [
+      {
+       "name": "Valdrus Blackthorne",
+       "total": 13720,
+       "type": "Boss"
+      },
+      {
+       "name": "Wild Spirit",
+       "total": 3092,
+       "type": "NPC"
+      }
+     ],
+     "total": 16812
+    },
+    "deathWindow": 31771,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_wispsplode.jpg",
+       "guid": 1269508,
+       "name": "Detonate",
+       "type": 8
+      },
+      "amount": 2770,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": true,
+      "mitigated": 344,
+      "overkill": 322,
+      "sourceID": 153,
+      "sourceInstance": 29,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 18490375,
+      "type": "damage",
+      "unmitigatedAmount": 3436
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_ironmaidens_corruptedblood.jpg",
+       "guid": 1269603,
+       "name": "Dire Laceration",
+       "type": 1
+      },
+      "amount": 287,
+      "fight": 77,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 538,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 18489539,
+      "type": "damage",
+      "unmitigatedAmount": 825
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_nature_chainlightning.jpg",
+       "guid": 1269904,
+       "name": "Chain Lightning",
+       "type": 8
+      },
+      "amount": 3000,
+      "fight": 77,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 1166,
+      "resisted": 833,
+      "sourceID": 149,
+      "sourceIsFriendly": false,
+      "targetID": 22,
+      "targetIsFriendly": true,
+      "timestamp": 18488017,
+      "type": "damage",
+      "unmitigatedAmount": 4166
+     }
+    ],
+    "fight": 77,
+    "guid": 19402240,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 9858,
+       "icon": "spell_nature_resistnature.jpg",
+       "name": "Regrowth (Rank 9)",
+       "total": 4236,
+       "type": 8
+      },
+      {
+       "guid": 1313381,
+       "icon": "spell_holy_prayerofmendingtga.jpg",
+       "name": "Prayer of Mending",
+       "total": 2930,
+       "type": 2
+      },
+      {
+       "guid": 10965,
+       "icon": "spell_holy_greaterheal.jpg",
+       "name": "Greater Heal (Rank 4)",
+       "total": 1420,
+       "type": 2
+      },
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1390,
+       "type": 2
+      },
+      {
+       "guid": 10961,
+       "icon": "spell_holy_prayerofhealing02.jpg",
+       "name": "Prayer of Healing (Rank 4)",
+       "total": 965,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1269603,
+       "icon": "ability_ironmaidens_corruptedblood.jpg",
+       "name": "Dire Laceration",
+       "total": 2979,
+       "type": 1
+      },
+      {
+       "guid": 1269904,
+       "icon": "spell_nature_chainlightning.jpg",
+       "name": "Chain Lightning",
+       "total": 1577,
+       "type": 8
+      },
+      {
+       "guid": 1269185,
+       "icon": "spell_druid_sunfall.jpg",
+       "name": "Dreamfall",
+       "total": 1321,
+       "type": 8
+      },
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 56,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 7009,
+       "type": "Priest"
+      },
+      {
+       "name": "Mr Loverlover",
+       "total": 4399,
+       "type": "Druid"
+      },
+      {
+       "name": "Ziz Questionable",
+       "total": 349,
+       "type": "Shaman"
+      }
+     ],
+     "total": 11757
+    },
+    "icon": "Warrior-Protection",
+    "id": 22,
+    "killingBlow": {
+     "abilityIcon": "spell_nature_wispsplode.jpg",
+     "guid": 1269508,
+     "name": "Detonate",
+     "type": 8
+    },
+    "name": "Arnok Uruk",
+    "overkill": 322,
+    "timestamp": 18490383,
+    "type": "Warrior"
+   }
+  ]
+ }
+}

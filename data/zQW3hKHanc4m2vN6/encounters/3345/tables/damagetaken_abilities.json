@@ -1,0 +1,1837 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 45,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 34,
+      "max": 2481,
+      "min": 1119,
+      "total": 42895,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 2302,
+      "min": 2302,
+      "total": 2302,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 4,
+      "max": 1562,
+      "min": 1226,
+      "total": 5352,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 6,
+      "max": 1902,
+      "min": 1682,
+      "total": 10598,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 27,
+    "missdetails": [
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 19,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 94105,
+    "sources": [
+     {
+      "name": "Gharalis the Abyssal",
+      "total": 38848,
+      "type": "Boss"
+     },
+     {
+      "name": "Kathris",
+      "total": 22299,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 98,
+      "actorIcon": "custom-icon-ability_ironmaidens_corruptedblood.jpg",
+      "actorName": "Gharalis the Abyssal",
+      "actorType": "Boss",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 29,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 23,
+        "max": 1542,
+        "min": 1119,
+        "total": 27742,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 2302,
+        "min": 2302,
+        "total": 2302,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 1902,
+        "min": 1682,
+        "total": 8804,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 18,
+      "missdetails": [
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 13,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 58269,
+      "sources": [
+       {
+        "name": "Gharalis the Abyssal",
+        "total": 38848,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 38848,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 38848,
+      "type": 1,
+      "uses": 47
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 100,
+      "actorIcon": "custom-icon-spell_shadow_psychicscream.jpg",
+      "actorName": "Kathris",
+      "actorType": "NPC",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 16,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 11,
+        "max": 2481,
+        "min": 1186,
+        "total": 15153,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 1562,
+        "min": 1226,
+        "total": 5352,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1794,
+        "min": 1794,
+        "total": 1794,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 9,
+      "missdetails": [
+       {
+        "count": 3,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 6,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 35836,
+      "sources": [
+       {
+        "name": "Kathris",
+        "total": 22299,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 12845,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 6973,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 2481,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 22299,
+      "type": 1,
+      "uses": 25
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 51693,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 6973,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 2481,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 61147,
+    "type": 1,
+    "uses": 72
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 558,
+      "min": 558,
+      "total": 558,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 537,
+      "min": 537,
+      "total": 537,
+      "type": "Resisted Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 46,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 558,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 537,
+      "type": "Rogue"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 558,
+        "min": 558,
+        "total": 558,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 46,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 558,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 558,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 558,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 537,
+        "min": 537,
+        "total": 537,
+        "type": "Resisted Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 537,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 537,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 537,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 558,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 537,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1095,
+    "type": 4,
+    "uses": 2
+   },
+   {
+    "abilityIcon": "spell_yorsahj_bloodboil_purple.jpg",
+    "actor": 98,
+    "actorIcon": "custom-icon-ability_ironmaidens_corruptedblood.jpg",
+    "actorName": "Gharalis the Abyssal",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1263738,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 13,
+      "max": 1161,
+      "min": 862,
+      "total": 13050,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 9,
+      "max": 1191,
+      "min": 996,
+      "total": 9864,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rotting Spit",
+    "overheal": 1365,
+    "sources": [
+     {
+      "name": "Gharalis the Abyssal",
+      "total": 22914,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 4532,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 3418,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 2996,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Paladin-Holy",
+      "name": "Arthas Lichtschwur",
+      "total": 2915,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 2156,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 22,
+    "tickMissCount": 0,
+    "total": 22914,
+    "type": 32,
+    "uptime": 27360,
+    "uses": 21
+   },
+   {
+    "abilityIcon": "spell_yorsahj_bloodboil_purple.jpg",
+    "actor": 98,
+    "actorIcon": "custom-icon-ability_ironmaidens_corruptedblood.jpg",
+    "actorName": "Gharalis the Abyssal",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1263733,
+    "hitCount": 24,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 24,
+      "max": 2257,
+      "min": 1758,
+      "total": 47045,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 5,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rotting Spit",
+    "overheal": 391,
+    "sources": [
+     {
+      "name": "Gharalis the Abyssal",
+      "total": 47045,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 10547,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 4298,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 3815,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 3815,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 3722,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 47045,
+    "type": 32,
+    "uses": 7
+   },
+   {
+    "abilityIcon": "ability_creature_disease_02.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1298630,
+    "hitCount": 233,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 164,
+      "max": 369,
+      "min": 208,
+      "total": 48655,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 69,
+      "max": 407,
+      "min": 297,
+      "total": 24154,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Reeking Miasma",
+    "overheal": 7713,
+    "sources": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 14040,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 13542,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 10912,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 8078,
+      "type": "Druid"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 7687,
+      "type": "Mage"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 1,
+      "actorIcon": "Paladin",
+      "actorName": "Nyuki One",
+      "actorType": "Paladin",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 44,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 33,
+        "max": 369,
+        "min": 217,
+        "total": 10047,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 11,
+        "max": 407,
+        "min": 328,
+        "total": 3993,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 1363,
+      "sources": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 14040,
+        "type": "Paladin"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 4018,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 2615,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 2310,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 2187,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 1177,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 14040,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 9,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 43,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 29,
+        "max": 363,
+        "min": 211,
+        "total": 8605,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 14,
+        "max": 399,
+        "min": 328,
+        "total": 4937,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 1396,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 13542,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 3933,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 1960,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 1476,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 1092,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 972,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 13542,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 16,
+      "actorIcon": "Warrior",
+      "actorName": "Nahato Zz",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 36,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 27,
+        "max": 352,
+        "min": 208,
+        "total": 7739,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 9,
+        "max": 395,
+        "min": 297,
+        "total": 3173,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 1546,
+      "sources": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 10912,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Arnok Uruk",
+        "total": 2069,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 1740,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 1691,
+        "type": "Priest"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 1624,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Druid-Balance",
+        "name": "Barf Yznarf",
+        "total": 1600,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 10912,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 33,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 27,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 22,
+        "max": 347,
+        "min": 243,
+        "total": 6350,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 360,
+        "min": 339,
+        "total": 1728,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 1254,
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 8078,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 3947,
+        "type": "Druid"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 847,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Arnok Uruk",
+        "total": 642,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Mage-Fire",
+        "name": "Agnes Sunflame",
+        "total": 553,
+        "type": "Mage"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Illinari Moonshadow",
+        "total": 344,
+        "type": "Hunter"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 8078,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 28,
+      "actorIcon": "Mage",
+      "actorName": "Mugisan Xii",
+      "actorType": "Mage",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 24,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 11,
+        "max": 319,
+        "min": 261,
+        "total": 3224,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 13,
+        "max": 360,
+        "min": 331,
+        "total": 4463,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 514,
+      "sources": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 7687,
+        "type": "Mage"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 3537,
+        "type": "Mage"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 2607,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 928,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 347,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Mage-Fire",
+        "name": "Agnes Sunflame",
+        "total": 268,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 7687,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 30,
+      "actorIcon": "Shaman",
+      "actorName": "Ziz Questionable",
+      "actorType": "Shaman",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 21,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 14,
+        "max": 321,
+        "min": 263,
+        "total": 4190,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 354,
+        "min": 330,
+        "total": 2365,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 580,
+      "sources": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 6555,
+        "type": "Shaman"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 2771,
+        "type": "Shaman"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 962,
+        "type": "Mage"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 949,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Mage-Fire",
+        "name": "Agnes Sunflame",
+        "total": 871,
+        "type": "Mage"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 661,
+        "type": "Warlock"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 6555,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 12,
+      "actorIcon": "Warlock",
+      "actorName": "Qwerty Bane",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 15,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 11,
+        "max": 320,
+        "min": 268,
+        "total": 3337,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 357,
+        "min": 339,
+        "total": 1396,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 409,
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 4733,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 1969,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 933,
+        "type": "Mage"
+       },
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 609,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 563,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 339,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 4733,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 11,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 354,
+        "min": 261,
+        "total": 2186,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 4,
+        "max": 362,
+        "min": 337,
+        "total": 1401,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 254,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 3587,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 1619,
+        "type": "Rogue"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 668,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 362,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Paladin-Holy",
+        "name": "Arthas Lichtschwur",
+        "total": 321,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 311,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 3587,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 326,
+        "min": 295,
+        "total": 1528,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 348,
+        "min": 348,
+        "total": 348,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 161,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 1876,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 1228,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 648,
+        "type": "Paladin"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 1876,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 20,
+      "actorIcon": "Hunter",
+      "actorName": "Joga Bonito",
+      "actorType": "Hunter",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 265,
+        "min": 265,
+        "total": 265,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 350,
+        "min": 350,
+        "total": 350,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 67,
+      "sources": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 615,
+        "type": "Hunter"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Hunter-BeastMastery",
+        "name": "Joga Bonito",
+        "total": 350,
+        "type": "Hunter"
+       },
+       {
+        "icon": "Shaman-Elemental",
+        "name": "Ziz Questionable",
+        "total": 265,
+        "type": "Shaman"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 615,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 14,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 319,
+        "min": 296,
+        "total": 615,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 69,
+      "sources": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 615,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 615,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 615,
+      "type": 8
+     },
+     {
+      "abilityIcon": "ability_creature_disease_02.jpg",
+      "actor": 29,
+      "actorIcon": "Mage",
+      "actorName": "Agnes Sunflame",
+      "actorType": "Mage",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1298630,
+      "hitCount": 2,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 307,
+        "min": 262,
+        "total": 569,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Reeking Miasma",
+      "overheal": 100,
+      "sources": [
+       {
+        "icon": "Mage-Fire",
+        "name": "Agnes Sunflame",
+        "total": 569,
+        "type": "Mage"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 307,
+        "type": "Mage"
+       },
+       {
+        "icon": "Mage-Fire",
+        "name": "Agnes Sunflame",
+        "total": 262,
+        "type": "Mage"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 569,
+      "type": 8
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 7553,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 6083,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 6012,
+      "type": "Mage"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 5682,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 5473,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 72809,
+    "type": 8
+   },
+   {
+    "abilityIcon": "ability_ironmaidens_corruptedblood.jpg",
+    "actor": 98,
+    "actorIcon": "custom-icon-ability_ironmaidens_corruptedblood.jpg",
+    "actorName": "Gharalis the Abyssal",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1263086,
+    "hitCount": 80,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 80,
+      "max": 800,
+      "min": 310,
+      "total": 48782,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1200,
+      "max": 137,
+      "min": 49,
+      "total": 118857,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Boiling Scream",
+    "overheal": 98120,
+    "sources": [
+     {
+      "name": "Gharalis the Abyssal",
+      "total": 167639,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Restoration",
+      "name": "Erzdruide Ranni",
+      "total": 10369,
+      "type": "Druid"
+     },
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 10217,
+      "type": "Mage"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 9884,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 9800,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Mage-Fire",
+      "name": "Agnes Sunflame",
+      "total": 9673,
+      "type": "Mage"
+     }
+    ],
+    "tickCount": 1200,
+    "tickMissCount": 0,
+    "total": 167639,
+    "type": 1,
+    "uptime": 120001,
+    "uses": 4
+   },
+   {
+    "abilityIcon": "ability_racial_cannibalize.jpg",
+    "actor": 98,
+    "actorIcon": "custom-icon-ability_ironmaidens_corruptedblood.jpg",
+    "actorName": "Gharalis the Abyssal",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1263129,
+    "hitCount": 2,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 2604,
+      "min": 2480,
+      "total": 5084,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 40,
+      "max": 438,
+      "min": 242,
+      "total": 10718,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 4,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Vicious Bite",
+    "overheal": 26775,
+    "sources": [
+     {
+      "name": "Gharalis the Abyssal",
+      "total": 15802,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 15802,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 40,
+    "tickMissCount": 0,
+    "total": 15802,
+    "type": 1,
+    "uptime": 40007,
+    "uses": 6
+   },
+   {
+    "abilityIcon": "spell_yorsahj_bloodboil_blue.jpg",
+    "actor": 20,
+    "actorIcon": "Hunter",
+    "actorName": "Joga Bonito",
+    "actorType": "Hunter",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1328846,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 2028,
+      "min": 2028,
+      "total": 2028,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Boiling Water",
+    "overheal": 1126,
+    "sources": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 2028,
+      "type": "Hunter"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 2028,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 1,
+    "tickMissCount": 0,
+    "total": 2028,
+    "type": 1,
+    "uptime": 807,
+    "uses": 1
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 189419
+ }
+}

@@ -1,0 +1,1184 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "ability_marksmanship.jpg",
+    "actor": 88,
+    "actorIcon": "custom-icon-ability_marksmanship.jpg",
+    "actorName": "Sylvestris Dusksong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1272941,
+    "hitCount": 88,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 62,
+      "max": 1187,
+      "min": 444,
+      "total": 42130,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 26,
+      "max": 547,
+      "min": 116,
+      "total": 10698,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 8,
+    "missdetails": [
+     {
+      "count": 8,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Shoot",
+    "overheal": 74625,
+    "sources": [
+     {
+      "name": "Sylvestris Dusksong",
+      "total": 52828,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 22630,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 10713,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 7967,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 3396,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 2111,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 52828,
+    "type": 1,
+    "uses": 96
+   },
+   {
+    "abilityIcon": "spell_nature_lightning.jpg",
+    "actor": 89,
+    "actorIcon": "custom-icon-spell_nature_lightning.jpg",
+    "actorName": "Stormwraith",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1307008,
+    "hitCount": 335,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 214,
+      "max": 198,
+      "min": 51,
+      "total": 34873,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 121,
+      "max": 221,
+      "min": 163,
+      "total": 23433,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 7,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Lightning Aura",
+    "overheal": 5136,
+    "sources": [
+     {
+      "name": "Stormwraith",
+      "total": 58306,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 8587,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 8513,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 7593,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 7092,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 6805,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 58306,
+    "type": 8,
+    "uses": 1
+   },
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 1,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 43,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 29,
+      "max": 1582,
+      "min": 853,
+      "total": 36962,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 3180,
+      "min": 3180,
+      "total": 3180,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 1094,
+      "min": 390,
+      "total": 3889,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 8,
+      "max": 2100,
+      "min": 1779,
+      "total": 15050,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 35,
+    "missdetails": [
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 29,
+      "total": 0,
+      "type": "Dodge"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 95012,
+    "sources": [
+     {
+      "name": "Stormwraith",
+      "total": 51656,
+      "type": "Boss"
+     },
+     {
+      "name": "Sylvestris Dusksong",
+      "total": 7425,
+      "type": "Boss"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 89,
+      "actorIcon": "custom-icon-spell_nature_lightning.jpg",
+      "actorName": "Stormwraith",
+      "actorType": "Boss",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 35,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 27,
+        "max": 1582,
+        "min": 1001,
+        "total": 35238,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 3180,
+        "min": 3180,
+        "total": 3180,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 7,
+        "max": 2100,
+        "min": 1779,
+        "total": 13238,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 33,
+      "missdetails": [
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 28,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 80248,
+      "sources": [
+       {
+        "name": "Stormwraith",
+        "total": 51656,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 51656,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 51656,
+      "type": 1,
+      "uses": 68
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 88,
+      "actorIcon": "custom-icon-ability_marksmanship.jpg",
+      "actorName": "Sylvestris Dusksong",
+      "actorType": "Boss",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 8,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 871,
+        "min": 853,
+        "total": 1724,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 1094,
+        "min": 390,
+        "total": 3889,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 1812,
+        "min": 1812,
+        "total": 1812,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 2,
+      "missdetails": [
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 1,
+        "total": 0,
+        "type": "Dodge"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 14764,
+      "sources": [
+       {
+        "name": "Sylvestris Dusksong",
+        "total": 7425,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 6572,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Druid-Guardian",
+        "name": "Green Ka",
+        "total": 853,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 7425,
+      "type": 1,
+      "uses": 10
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 52509,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 6572,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 59081,
+    "type": 1,
+    "uses": 78
+   },
+   {
+    "abilityIcon": "inv_ability_darkrangerhunter_blackarrow.jpg",
+    "actor": 88,
+    "actorIcon": "custom-icon-ability_marksmanship.jpg",
+    "actorName": "Sylvestris Dusksong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1272758,
+    "hitCount": 60,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 60,
+      "max": 1031,
+      "min": 378,
+      "total": 49494,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ricochet",
+    "overheal": 30906,
+    "sources": [
+     {
+      "name": "Sylvestris Dusksong",
+      "total": 49494,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 4666,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 4645,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 4520,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 4452,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 3500,
+      "type": "Hunter"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 49494,
+    "type": 1,
+    "uses": 14
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 3,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 627,
+      "min": 386,
+      "total": 1013,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 596,
+      "min": 596,
+      "total": 596,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 43,
+    "sources": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 627,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 596,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 386,
+      "type": "Rogue"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 627,
+        "min": 627,
+        "total": 627,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 627,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 627,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 627,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 9,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 596,
+        "min": 596,
+        "total": 596,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 596,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 596,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 596,
+      "type": 4,
+      "uses": 1
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 386,
+        "min": 386,
+        "total": 386,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 43,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 386,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 386,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 386,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 627,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 596,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 386,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1609,
+    "type": 4,
+    "uses": 3
+   },
+   {
+    "abilityIcon": "ability_hunter_zenarchery.jpg",
+    "actor": 88,
+    "actorIcon": "custom-icon-ability_marksmanship.jpg",
+    "actorName": "Sylvestris Dusksong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1272771,
+    "hitCount": 8,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 3281,
+      "min": 3281,
+      "total": 9843,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 3814,
+      "min": 3520,
+      "total": 17899,
+      "type": "Blocked Hit"
+     }
+    ],
+    "missCount": 1,
+    "missdetails": [
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Charged Shot",
+    "overheal": 46682,
+    "sources": [
+     {
+      "name": "Sylvestris Dusksong",
+      "total": 27742,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 17899,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 9843,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 27742,
+    "type": 1,
+    "uses": 9
+   },
+   {
+    "abilityIcon": "inv_ammo_arrow_01.jpg",
+    "actor": 88,
+    "actorIcon": "custom-icon-ability_marksmanship.jpg",
+    "actorName": "Sylvestris Dusksong",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1272606,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 19,
+      "max": 1588,
+      "min": 642,
+      "total": 22244,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rain of Arrows",
+    "overheal": 16934,
+    "sources": [
+     {
+      "name": "Sylvestris Dusksong",
+      "total": 22244,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Mage-Arcane",
+      "name": "Mugisan Xii",
+      "total": 7936,
+      "type": "Mage"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 4316,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 4193,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 2755,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 1608,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 19,
+    "tickMissCount": 0,
+    "total": 22244,
+    "type": 1,
+    "uptime": 16345,
+    "uses": 14
+   },
+   {
+    "abilityIcon": "ability_thunderking_thunderstruck.jpg",
+    "actor": 89,
+    "actorIcon": "custom-icon-spell_nature_lightning.jpg",
+    "actorName": "Stormwraith",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1272962,
+    "hitCount": 26,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 26,
+      "max": 2150,
+      "min": 1954,
+      "total": 52366,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 6,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Storm Leap",
+    "sources": [
+     {
+      "name": "Stormwraith",
+      "total": 52366,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Arnok Uruk",
+      "total": 8598,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 6447,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 5862,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 5862,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 5862,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 52366,
+    "type": 8,
+    "uptime": 109062,
+    "uses": 11
+   },
+   {
+    "abilityIcon": "ability_druid_ravage.jpg",
+    "actor": 89,
+    "actorIcon": "custom-icon-spell_nature_lightning.jpg",
+    "actorName": "Stormwraith",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1272982,
+    "hitCount": 21,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 19,
+      "max": 1116,
+      "min": 501,
+      "total": 15700,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 470,
+      "min": 469,
+      "total": 939,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 58,
+      "max": 486,
+      "min": 163,
+      "total": 14275,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 19,
+    "missdetails": [
+     {
+      "count": 6,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 11,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Parry"
+     },
+     {
+      "count": 1,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Rupture",
+    "overheal": 36825,
+    "sources": [
+     {
+      "name": "Stormwraith",
+      "total": 30914,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Druid-Guardian",
+      "name": "Green Ka",
+      "total": 13239,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 4777,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 4288,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 4038,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 2035,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 58,
+    "tickMissCount": 0,
+    "total": 30914,
+    "type": 1,
+    "uptime": 58941,
+    "uses": 15
+   },
+   {
+    "abilityIcon": "ability_creature_cursed_03.jpg",
+    "actor": 89,
+    "actorIcon": "custom-icon-spell_nature_lightning.jpg",
+    "actorName": "Stormwraith",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1272973,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 8508,
+      "min": 8339,
+      "total": 16847,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 1,
+      "max": 3775,
+      "min": 3775,
+      "total": 3775,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Ruination",
+    "overheal": 10792,
+    "sources": [
+     {
+      "name": "Stormwraith",
+      "total": 20622,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 12283,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Erzdruide Ranni",
+      "total": 8339,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 3,
+    "tickMissCount": 0,
+    "total": 20622,
+    "type": 32,
+    "uptime": 65737,
+    "uses": 6
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 226252
+ }
+}

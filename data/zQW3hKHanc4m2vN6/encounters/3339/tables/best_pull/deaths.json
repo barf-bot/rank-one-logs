@@ -1,0 +1,648 @@
+{
+ "data": {
+  "entries": [
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 4733,
+       "type": 1
+      },
+      {
+       "guid": 1291138,
+       "icon": "spell_shaman_earthquake.jpg",
+       "name": "Avalanche Wave",
+       "total": 1136,
+       "type": 1
+      },
+      {
+       "guid": 1294938,
+       "icon": "inv_jewelcrafting_90_reagent_purple.jpg",
+       "name": "Phasic Rend",
+       "total": 575,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 1820,
+     "sources": [
+      {
+       "name": "Dryad",
+       "total": 3572,
+       "type": "NPC"
+      },
+      {
+       "name": "Treant Sapling",
+       "total": 1161,
+       "type": "NPC"
+      },
+      {
+       "name": "Basaltus",
+       "total": 1136,
+       "type": "Boss"
+      },
+      {
+       "name": "Environment",
+       "total": 575,
+       "type": "NPC"
+      }
+     ],
+     "total": 6444
+    },
+    "deathWindow": 3494,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1217,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 548,
+      "overkill": 546,
+      "sourceID": 75,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 1819383,
+      "type": "damage",
+      "unmitigatedAmount": 2311
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_jewelcrafting_90_reagent_purple.jpg",
+       "guid": 1294938,
+       "name": "Phasic Rend",
+       "type": 64
+      },
+      "amount": 575,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": true,
+      "source": {
+       "guid": 0,
+       "icon": "NPC",
+       "id": -1,
+       "name": "Environment",
+       "type": "NPC"
+      },
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 1818427,
+      "type": "damage",
+      "unmitigatedAmount": 575
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 580,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 182,
+      "sourceID": 76,
+      "sourceInstance": 1,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 1817881,
+      "type": "damage",
+      "unmitigatedAmount": 762
+     }
+    ],
+    "fight": 14,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 32,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 546,
+    "timestamp": 1819406,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1291143,
+       "icon": "spell_arcane_invocation.jpg",
+       "name": "Arcane Bloom",
+       "total": 2977,
+       "type": 64
+      },
+      {
+       "guid": 3,
+       "icon": "inv_axe_02.jpg",
+       "name": "Falling",
+       "total": 1872,
+       "type": 1
+      },
+      {
+       "guid": 1291138,
+       "icon": "spell_shaman_earthquake.jpg",
+       "name": "Avalanche Wave",
+       "total": 747,
+       "type": 1
+      },
+      {
+       "guid": 1291383,
+       "icon": "spell_arcane_invocation.jpg",
+       "name": "Arcane Bloom",
+       "total": 656,
+       "type": 64
+      },
+      {
+       "guid": 1294938,
+       "icon": "inv_jewelcrafting_90_reagent_purple.jpg",
+       "name": "Phasic Rend",
+       "total": 554,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 869,
+     "sources": [
+      {
+       "name": "Environment",
+       "total": 3082,
+       "type": "NPC"
+      },
+      {
+       "name": "Astraea",
+       "total": 2977,
+       "type": "Boss"
+      },
+      {
+       "name": "Basaltus",
+       "total": 747,
+       "type": "Boss"
+      },
+      {
+       "name": "Archer",
+       "total": 350,
+       "type": "NPC"
+      }
+     ],
+     "total": 7156
+    },
+    "deathWindow": 6917,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_arcane_invocation.jpg",
+       "guid": 1291383,
+       "name": "Arcane Bloom",
+       "type": 64
+      },
+      "amount": 549,
+      "fight": 14,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 281,
+      "overkill": 107,
+      "resisted": 281,
+      "source": {
+       "guid": 0,
+       "icon": "NPC",
+       "id": -1,
+       "name": "Environment",
+       "type": "NPC"
+      },
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 1822990,
+      "type": "damage",
+      "unmitigatedAmount": 937
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 3,
+       "name": "Falling",
+       "type": 1
+      },
+      "amount": 1872,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 0,
+      "source": {
+       "guid": 0,
+       "icon": "NPC",
+       "id": -1,
+       "name": "Environment",
+       "type": "NPC"
+      },
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 1821978,
+      "type": "damage",
+      "unmitigatedAmount": 1872
+     },
+     {
+      "ability": {
+       "abilityIcon": "ability_searingarrow.jpg",
+       "guid": 1294122,
+       "name": "Time-Lost Arrow",
+       "type": 1
+      },
+      "amount": 350,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 192,
+      "sourceID": 70,
+      "sourceInstance": 3,
+      "sourceIsFriendly": false,
+      "targetID": 20,
+      "targetIsFriendly": true,
+      "timestamp": 1819294,
+      "type": "damage",
+      "unmitigatedAmount": 542
+     }
+    ],
+    "fight": 14,
+    "guid": 6796760,
+    "healing": {
+     "abilities": [
+      {
+       "guid": 10917,
+       "icon": "spell_holy_flashheal.jpg",
+       "name": "Flash Heal (Rank 7)",
+       "total": 1362,
+       "type": 2
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [
+      {
+       "guid": 1294938,
+       "icon": "inv_jewelcrafting_90_reagent_purple.jpg",
+       "name": "Phasic Rend",
+       "total": 554,
+       "type": 64
+      },
+      {
+       "guid": 1291143,
+       "icon": "spell_arcane_invocation.jpg",
+       "name": "Arcane Bloom",
+       "total": 458,
+       "type": 64
+      },
+      {
+       "guid": 1294122,
+       "icon": "ability_searingarrow.jpg",
+       "name": "Time-Lost Arrow",
+       "total": 350,
+       "type": 1
+      }
+     ],
+     "sources": [
+      {
+       "name": "Bauern Milch",
+       "total": 1362,
+       "type": "Priest"
+      }
+     ],
+     "total": 1362
+    },
+    "icon": "Hunter-BeastMastery",
+    "id": 20,
+    "killingBlow": {
+     "abilityIcon": "spell_arcane_invocation.jpg",
+     "guid": 1291383,
+     "name": "Arcane Bloom",
+     "type": 64
+    },
+    "name": "Joga Bonito",
+    "overkill": 107,
+    "timestamp": 1823014,
+    "type": "Hunter"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1291143,
+       "icon": "spell_arcane_invocation.jpg",
+       "name": "Arcane Bloom",
+       "total": 2977,
+       "type": 64
+      },
+      {
+       "guid": 3,
+       "icon": "inv_axe_02.jpg",
+       "name": "Falling",
+       "total": 2139,
+       "type": 1
+      },
+      {
+       "guid": 1291383,
+       "icon": "spell_arcane_invocation.jpg",
+       "name": "Arcane Bloom",
+       "total": 750,
+       "type": 64
+      },
+      {
+       "guid": 1294938,
+       "icon": "inv_jewelcrafting_90_reagent_purple.jpg",
+       "name": "Phasic Rend",
+       "total": 634,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 187,
+     "sources": [
+      {
+       "name": "Environment",
+       "total": 3523,
+       "type": "NPC"
+      },
+      {
+       "name": "Astraea",
+       "total": 2977,
+       "type": "Boss"
+      }
+     ],
+     "total": 6500
+    },
+    "deathWindow": 8490,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "spell_arcane_invocation.jpg",
+       "guid": 1291383,
+       "name": "Arcane Bloom",
+       "type": 64
+      },
+      "amount": 748,
+      "fight": 14,
+      "hitType": 16,
+      "isAoE": false,
+      "mitigated": 187,
+      "overkill": 2,
+      "resisted": 187,
+      "source": {
+       "guid": 0,
+       "icon": "NPC",
+       "id": -1,
+       "name": "Environment",
+       "type": "NPC"
+      },
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 1869800,
+      "type": "damage",
+      "unmitigatedAmount": 937
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 3,
+       "name": "Falling",
+       "type": 1
+      },
+      "amount": 2139,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": false,
+      "overkill": 0,
+      "source": {
+       "guid": 0,
+       "icon": "NPC",
+       "id": -1,
+       "name": "Environment",
+       "type": "NPC"
+      },
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 1868838,
+      "type": "damage",
+      "unmitigatedAmount": 2139
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_arcane_invocation.jpg",
+       "guid": 1291143,
+       "name": "Arcane Bloom",
+       "type": 64
+      },
+      "amount": 2977,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 74,
+      "sourceIsFriendly": false,
+      "targetID": 26,
+      "targetIsFriendly": true,
+      "timestamp": 1865172,
+      "type": "damage",
+      "unmitigatedAmount": 2977
+     }
+    ],
+    "fight": 14,
+    "guid": 12840985,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Balance",
+    "id": 26,
+    "killingBlow": {
+     "abilityIcon": "spell_arcane_invocation.jpg",
+     "guid": 1291383,
+     "name": "Arcane Bloom",
+     "type": 64
+    },
+    "name": "Barf Yznarf",
+    "overkill": 2,
+    "timestamp": 1869833,
+    "type": "Druid"
+   },
+   {
+    "damage": {
+     "abilities": [
+      {
+       "guid": 1,
+       "icon": "inv_axe_02.jpg",
+       "name": "Melee",
+       "total": 2062,
+       "type": 1
+      },
+      {
+       "guid": 1290729,
+       "icon": "spell_fire_felimmolation.jpg",
+       "name": "Fel Kindling",
+       "total": 1376,
+       "type": 4
+      },
+      {
+       "guid": 1294938,
+       "icon": "inv_jewelcrafting_90_reagent_purple.jpg",
+       "name": "Phasic Rend",
+       "total": 817,
+       "type": 64
+      }
+     ],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "overheal": 483,
+     "sources": [
+      {
+       "name": "Huntress",
+       "total": 2062,
+       "type": "NPC"
+      },
+      {
+       "name": "Vaelorian",
+       "total": 1376,
+       "type": "Boss"
+      },
+      {
+       "name": "Environment",
+       "total": 817,
+       "type": "NPC"
+      }
+     ],
+     "total": 4255
+    },
+    "deathWindow": 13062,
+    "events": [
+     {
+      "ability": {
+       "abilityIcon": "inv_axe_02.jpg",
+       "guid": 1,
+       "name": "Melee",
+       "type": 1
+      },
+      "amount": 1995,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": false,
+      "mitigated": 483,
+      "overkill": 67,
+      "sourceID": 68,
+      "sourceInstance": 2,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 1874372,
+      "type": "damage",
+      "unmitigatedAmount": 2545
+     },
+     {
+      "ability": {
+       "abilityIcon": "spell_fire_felimmolation.jpg",
+       "guid": 1290729,
+       "name": "Fel Kindling",
+       "type": 4
+      },
+      "amount": 344,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": true,
+      "sourceID": 66,
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "tick": true,
+      "timestamp": 1873613,
+      "type": "damage",
+      "unmitigatedAmount": 344
+     },
+     {
+      "ability": {
+       "abilityIcon": "inv_jewelcrafting_90_reagent_purple.jpg",
+       "guid": 1294938,
+       "name": "Phasic Rend",
+       "type": 64
+      },
+      "amount": 409,
+      "fight": 14,
+      "hitType": 1,
+      "isAoE": true,
+      "source": {
+       "guid": 0,
+       "icon": "NPC",
+       "id": -1,
+       "name": "Environment",
+       "type": "NPC"
+      },
+      "sourceIsFriendly": false,
+      "targetID": 32,
+      "targetIsFriendly": true,
+      "timestamp": 1873045,
+      "type": "damage",
+      "unmitigatedAmount": 409
+     }
+    ],
+    "fight": 14,
+    "guid": 2914551,
+    "healing": {
+     "abilities": [],
+     "activeTime": 0,
+     "activeTimeReduced": 0,
+     "damageAbilities": [],
+     "sources": [],
+     "total": 0
+    },
+    "icon": "Druid-Restoration",
+    "id": 32,
+    "killingBlow": {
+     "abilityIcon": "inv_axe_02.jpg",
+     "guid": 1,
+     "name": "Melee",
+     "type": 1
+    },
+    "name": "Erzdruide Ranni",
+    "overkill": 67,
+    "timestamp": 1874410,
+    "type": "Druid"
+   }
+  ]
+ }
+}

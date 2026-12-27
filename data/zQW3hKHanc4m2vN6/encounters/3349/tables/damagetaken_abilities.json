@@ -1,0 +1,1810 @@
+{
+ "data": {
+  "entries": [
+   {
+    "abilityIcon": "inv_axe_02.jpg",
+    "critHitCount": 8,
+    "critTickCount": 0,
+    "guid": 1,
+    "hitCount": 696,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 230,
+      "max": 4855,
+      "min": 502,
+      "total": 370555,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 8,
+      "max": 8375,
+      "min": 1931,
+      "total": 37919,
+      "type": "Critical Hit"
+     },
+     {
+      "absorbOrOverheal": 1938,
+      "count": 398,
+      "max": 1446,
+      "min": 292,
+      "total": 422685,
+      "totalReduced": 420747,
+      "type": "Blocked Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 60,
+      "max": 3699,
+      "min": 748,
+      "total": 107831,
+      "type": "Crushing Blow"
+     }
+    ],
+    "missCount": 360,
+    "missdetails": [
+     {
+      "count": 87,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 191,
+      "total": 0,
+      "type": "Dodge"
+     },
+     {
+      "count": 82,
+      "total": 0,
+      "type": "Parry"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Melee",
+    "overheal": 1415770,
+    "sources": [
+     {
+      "name": "Valdrus Blackthorne",
+      "total": 788109,
+      "totalReduced": 786171,
+      "type": "Boss"
+     },
+     {
+      "name": "Wild Spirit",
+      "total": 150881,
+      "type": "NPC"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 149,
+      "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+      "actorName": "Valdrus Blackthorne",
+      "actorType": "Boss",
+      "critHitCount": 5,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 654,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 191,
+        "max": 2806,
+        "min": 502,
+        "total": 241059,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 4215,
+        "min": 1931,
+        "total": 16534,
+        "type": "Critical Hit"
+       },
+       {
+        "absorbOrOverheal": 1938,
+        "count": 398,
+        "max": 1446,
+        "min": 292,
+        "total": 422685,
+        "totalReduced": 420747,
+        "type": "Blocked Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 60,
+        "max": 3699,
+        "min": 748,
+        "total": 107831,
+        "type": "Crushing Blow"
+       }
+      ],
+      "missCount": 347,
+      "missdetails": [
+       {
+        "count": 81,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 186,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 80,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 1317867,
+      "sources": [
+       {
+        "name": "Valdrus Blackthorne",
+        "total": 788109,
+        "totalReduced": 786171,
+        "type": "Boss"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Protection",
+        "name": "Nahato Zz",
+        "total": 438093,
+        "totalReduced": 436155,
+        "type": "Warrior"
+       },
+       {
+        "name": "Green Ka",
+        "total": 187234,
+        "type": "Druid"
+       },
+       {
+        "name": "Arnok Uruk",
+        "total": 84418,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 14477,
+        "type": "Warrior"
+       },
+       {
+        "icon": "Warrior-Fury",
+        "name": "Oldy Jr",
+        "total": 11161,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 788109,
+      "totalReduced": 786171,
+      "type": 1,
+      "uses": 1001
+     },
+     {
+      "abilityIcon": "inv_axe_02.jpg",
+      "actor": 153,
+      "actorIcon": "custom-icon-ability_fixated_state_blue.jpg",
+      "actorName": "Wild Spirit",
+      "actorType": "NPC",
+      "critHitCount": 3,
+      "critTickCount": 0,
+      "guid": 1,
+      "hitCount": 42,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 39,
+        "max": 4855,
+        "min": 1368,
+        "total": 129496,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 8375,
+        "min": 5867,
+        "total": 21385,
+        "type": "Critical Hit"
+       }
+      ],
+      "missCount": 13,
+      "missdetails": [
+       {
+        "count": 6,
+        "total": 0,
+        "type": "Miss"
+       },
+       {
+        "count": 5,
+        "total": 0,
+        "type": "Dodge"
+       },
+       {
+        "count": 2,
+        "total": 0,
+        "type": "Parry"
+       }
+      ],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Melee",
+      "overheal": 97903,
+      "sources": [
+       {
+        "name": "Wild Spirit",
+        "total": 150881,
+        "type": "NPC"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Erzdruide Ranni",
+        "total": 17163,
+        "type": "Druid"
+       },
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 17032,
+        "type": "Warlock"
+       },
+       {
+        "icon": "Paladin-Retribution",
+        "name": "Nyuki One",
+        "total": 16059,
+        "type": "Paladin"
+       },
+       {
+        "icon": "Mage-Arcane",
+        "name": "Mugisan Xii",
+        "total": 13656,
+        "type": "Mage"
+       },
+       {
+        "icon": "Druid-Balance",
+        "name": "Barf Yznarf",
+        "total": 13059,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 150881,
+      "type": 1,
+      "uses": 55
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 442632,
+      "totalReduced": 440694,
+      "type": "Warrior"
+     },
+     {
+      "name": "Green Ka",
+      "total": 197081,
+      "type": "Druid"
+     },
+     {
+      "name": "Arnok Uruk",
+      "total": 86265,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 25889,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 23376,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 938990,
+    "totalReduced": 937052,
+    "type": 1,
+    "uses": 1056
+   },
+   {
+    "abilityIcon": "spell_fire_moltenbloodgreen.jpg",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269532,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 5,
+      "max": 1701,
+      "min": 1030,
+      "total": 6837,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 884,
+      "count": 1,
+      "max": 1718,
+      "min": 1718,
+      "total": 1718,
+      "totalReduced": 834,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Assimilation",
+    "overheal": 2095,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 3435,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3402,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1718,
+      "totalReduced": 834,
+      "type": "Priest"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_moltenbloodgreen.jpg",
+      "actor": 9,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269532,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 3,
+        "max": 1375,
+        "min": 1030,
+        "total": 3435,
+        "type": "Resisted Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Assimilation",
+      "overheal": 1719,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 3435,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 3435,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 3,
+      "tickMissCount": 0,
+      "total": 3435,
+      "type": 8,
+      "uptime": 9689,
+      "uses": 3
+     },
+     {
+      "abilityIcon": "spell_fire_moltenbloodgreen.jpg",
+      "actor": 33,
+      "actorIcon": "Druid",
+      "actorName": "Mr Loverlover",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269532,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 1701,
+        "min": 1701,
+        "total": 3402,
+        "type": "Resisted Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Assimilation",
+      "overheal": 376,
+      "sources": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 3402,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Druid-Restoration",
+        "name": "Mr Loverlover",
+        "total": 3402,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 2,
+      "tickMissCount": 0,
+      "total": 3402,
+      "type": 8,
+      "uptime": 5398,
+      "uses": 2
+     },
+     {
+      "abilityIcon": "spell_fire_moltenbloodgreen.jpg",
+      "actor": 25,
+      "actorIcon": "Priest",
+      "actorName": "Bauern Milch",
+      "actorType": "Priest",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 1269532,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 884,
+        "count": 1,
+        "max": 1718,
+        "min": 1718,
+        "total": 1718,
+        "totalReduced": 834,
+        "type": "Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Assimilation",
+      "sources": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 1718,
+        "totalReduced": 834,
+        "type": "Priest"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Priest-Holy",
+        "name": "Bauern Milch",
+        "total": 1718,
+        "totalReduced": 834,
+        "type": "Priest"
+       }
+      ],
+      "tickCount": 1,
+      "tickMissCount": 0,
+      "total": 1718,
+      "totalReduced": 834,
+      "type": 8,
+      "uptime": 3239,
+      "uses": 3
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 3435,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Mr Loverlover",
+      "total": 3402,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 1718,
+      "totalReduced": 834,
+      "type": "Priest"
+     }
+    ],
+    "tickCount": 6,
+    "tickMissCount": 0,
+    "total": 8555,
+    "totalReduced": 7671,
+    "type": 8,
+    "uptime": 17900,
+    "uses": 8
+   },
+   {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "critHitCount": 3,
+    "critTickCount": 0,
+    "guid": 13241,
+    "hitCount": 25,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 20,
+      "max": 561,
+      "min": 349,
+      "total": 8714,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 2,
+      "max": 490,
+      "min": 419,
+      "total": 909,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 3,
+      "max": 838,
+      "min": 513,
+      "total": 2121,
+      "type": "Resisted Critical Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Goblin Sapper Charge",
+    "overheal": 900,
+    "sources": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 4670,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 3796,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 2929,
+      "type": "Warrior"
+     },
+     {
+      "name": "Green Ka",
+      "total": 349,
+      "type": "Druid"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 2,
+      "actorIcon": "Rogue",
+      "actorName": "Kenpachi Zaaraki",
+      "actorType": "Rogue",
+      "critHitCount": 1,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 10,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 9,
+        "max": 553,
+        "min": 403,
+        "total": 3900,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 770,
+        "min": 770,
+        "total": 770,
+        "type": "Resisted Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 612,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 4670,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Kenpachi Zaaraki",
+        "total": 4670,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 4670,
+      "type": 4,
+      "uses": 10
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 9,
+      "actorIcon": "Rogue",
+      "actorName": "Evo Godslayer",
+      "actorType": "Rogue",
+      "critHitCount": 2,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 8,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 459,
+        "min": 352,
+        "total": 2026,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 419,
+        "min": 419,
+        "total": 419,
+        "type": "Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 2,
+        "max": 838,
+        "min": 513,
+        "total": 1351,
+        "type": "Resisted Critical Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 225,
+      "sources": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 3796,
+        "type": "Rogue"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Rogue-Subtlety",
+        "name": "Evo Godslayer",
+        "total": 3796,
+        "type": "Rogue"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 3796,
+      "type": 4,
+      "uses": 8
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 7,
+      "actorIcon": "Warrior",
+      "actorName": "Firedust Asheborn",
+      "actorType": "Warrior",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 6,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 5,
+        "max": 561,
+        "min": 406,
+        "total": 2439,
+        "type": "Resisted Hit"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 490,
+        "min": 490,
+        "total": 490,
+        "type": "Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 25,
+      "sources": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 2929,
+        "type": "Warrior"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warrior-Fury",
+        "name": "Firedust Asheborn",
+        "total": 2929,
+        "type": "Warrior"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 2929,
+      "type": 4,
+      "uses": 6
+     },
+     {
+      "abilityIcon": "spell_fire_selfdestruct.jpg",
+      "actor": 14,
+      "actorIcon": "Druid",
+      "actorName": "Green Ka",
+      "actorType": "Druid",
+      "critHitCount": 0,
+      "critTickCount": 0,
+      "guid": 13241,
+      "hitCount": 1,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 1,
+        "max": 349,
+        "min": 349,
+        "total": 349,
+        "type": "Resisted Hit"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Goblin Sapper Charge",
+      "overheal": 38,
+      "sources": [
+       {
+        "name": "Green Ka",
+        "total": 349,
+        "type": "Druid"
+       }
+      ],
+      "targets": [
+       {
+        "name": "Green Ka",
+        "total": 349,
+        "type": "Druid"
+       }
+      ],
+      "tickCount": 0,
+      "tickMissCount": 0,
+      "total": 349,
+      "type": 4,
+      "uses": 1
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Kenpachi Zaaraki",
+      "total": 4670,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 3796,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 2929,
+      "type": "Warrior"
+     },
+     {
+      "name": "Green Ka",
+      "total": 349,
+      "type": "Druid"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 11744,
+    "type": 4,
+    "uses": 25
+   },
+   {
+    "abilityIcon": "spell_frost_stun.jpg",
+    "actor": 149,
+    "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+    "actorName": "Valdrus Blackthorne",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269877,
+    "hitCount": 57,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 57,
+      "max": 2578,
+      "min": 1120,
+      "total": 101176,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Savage Slam",
+    "overheal": 89717,
+    "sources": [
+     {
+      "name": "Valdrus Blackthorne",
+      "total": 101176,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 23062,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Shaman-Restoration",
+      "name": "Ziz Questionable",
+      "total": 17734,
+      "type": "Shaman"
+     },
+     {
+      "name": "Green Ka",
+      "total": 14373,
+      "type": "Druid"
+     },
+     {
+      "name": "Arnok Uruk",
+      "total": 6256,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 5820,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 101176,
+    "type": 1,
+    "uptime": 100347,
+    "uses": 28
+   },
+   {
+    "abilityIcon": "spell_nature_wispsplode.jpg",
+    "actor": 153,
+    "actorIcon": "custom-icon-ability_fixated_state_blue.jpg",
+    "actorName": "Wild Spirit",
+    "actorType": "NPC",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269508,
+    "hitCount": 145,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 145,
+      "max": 3969,
+      "min": 1298,
+      "total": 501767,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 40,
+    "missdetails": [
+     {
+      "count": 5,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 35,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Detonate",
+    "overheal": 6607,
+    "sources": [
+     {
+      "name": "Wild Spirit",
+      "total": 501767,
+      "type": "NPC"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 64442,
+      "type": "Warrior"
+     },
+     {
+      "name": "Green Ka",
+      "total": 51540,
+      "type": "Druid"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 46311,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 34360,
+      "type": "Paladin"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 34360,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 501767,
+    "type": 8
+   },
+   {
+    "abilityIcon": "spell_nature_chainlightning.jpg",
+    "actor": 149,
+    "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+    "actorName": "Valdrus Blackthorne",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269904,
+    "hitCount": 237,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 211,
+      "max": 55244,
+      "min": 828,
+      "total": 1106816,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 26,
+      "max": 28722,
+      "min": 1264,
+      "total": 156817,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 4,
+    "missdetails": [
+     {
+      "count": 4,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Chain Lightning",
+    "overheal": 338274,
+    "sources": [
+     {
+      "name": "Valdrus Blackthorne",
+      "total": 1263633,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 153322,
+      "type": "Warrior"
+     },
+     {
+      "name": "Green Ka",
+      "total": 143250,
+      "type": "Druid"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 121859,
+      "type": "Priest"
+     },
+     {
+      "icon": "Druid-Restoration",
+      "name": "Erzdruide Ranni",
+      "total": 111859,
+      "type": "Druid"
+     },
+     {
+      "name": "Arnok Uruk",
+      "total": 104382,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 1263633,
+    "type": 8,
+    "uses": 94
+   },
+   {
+    "abilityIcon": "ability_creature_poison_06.jpg",
+    "actor": 149,
+    "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+    "actorName": "Valdrus Blackthorne",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269624,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 259,
+      "count": 588,
+      "max": 1144,
+      "min": 237,
+      "total": 508578,
+      "totalReduced": 508319,
+      "type": "Resisted Tick"
+     },
+     {
+      "absorbOrOverheal": 990,
+      "count": 60,
+      "max": 1210,
+      "min": 990,
+      "total": 65670,
+      "totalReduced": 64680,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Malignancy",
+    "overheal": 139080,
+    "sources": [
+     {
+      "name": "Valdrus Blackthorne",
+      "total": 574248,
+      "totalReduced": 572999,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 38002,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Priest-Holy",
+      "name": "Bauern Milch",
+      "total": 37950,
+      "totalReduced": 36960,
+      "type": "Priest"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 36410,
+      "type": "Hunter"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 33550,
+      "type": "Rogue"
+     },
+     {
+      "name": "Arnok Uruk",
+      "total": 32338,
+      "type": "Warrior"
+     }
+    ],
+    "tickCount": 648,
+    "tickMissCount": 0,
+    "total": 574248,
+    "totalReduced": 572999,
+    "type": 8,
+    "uptime": 525098,
+    "uses": 90
+   },
+   {
+    "abilityIcon": "spell_fire_incinerate.jpg",
+    "critHitCount": 0,
+    "critTickCount": 25,
+    "guid": 11684,
+    "hitCount": 0,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 99,
+      "max": 223,
+      "min": 221,
+      "total": 22007,
+      "type": "Tick"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 25,
+      "max": 334,
+      "min": 332,
+      "total": 8336,
+      "type": "Critical Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Hellfire (Rank 3)",
+    "sources": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 15343,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 15000,
+      "type": "Warlock"
+     }
+    ],
+    "subentries": [
+     {
+      "abilityIcon": "spell_fire_incinerate.jpg",
+      "actor": 6,
+      "actorIcon": "Warlock",
+      "actorName": "Sukuna Sama",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 10,
+      "guid": 11684,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 54,
+        "max": 223,
+        "min": 222,
+        "total": 12008,
+        "type": "Tick"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 10,
+        "max": 334,
+        "min": 333,
+        "total": 3335,
+        "type": "Critical Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Hellfire (Rank 3)",
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 15343,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Sukuna Sama",
+        "total": 15343,
+        "type": "Warlock"
+       }
+      ],
+      "tickCount": 64,
+      "tickMissCount": 0,
+      "total": 15343,
+      "type": 4,
+      "uptime": 69616,
+      "uses": 9
+     },
+     {
+      "abilityIcon": "spell_fire_incinerate.jpg",
+      "actor": 12,
+      "actorIcon": "Warlock",
+      "actorName": "Qwerty Bane",
+      "actorType": "Warlock",
+      "critHitCount": 0,
+      "critTickCount": 15,
+      "guid": 11684,
+      "hitCount": 0,
+      "hitdetails": [
+       {
+        "absorbOrOverheal": 0,
+        "count": 45,
+        "max": 223,
+        "min": 221,
+        "total": 9999,
+        "type": "Tick"
+       },
+       {
+        "absorbOrOverheal": 0,
+        "count": 15,
+        "max": 334,
+        "min": 332,
+        "total": 5001,
+        "type": "Critical Tick"
+       }
+      ],
+      "missCount": 0,
+      "missdetails": [],
+      "multistrikeHitCount": 0,
+      "multistrikeMissCount": 0,
+      "multistrikeTickCount": 0,
+      "multistrikeTickMissCount": 0,
+      "multistrikedetails": [],
+      "multistrikemissdetails": [],
+      "name": "Hellfire (Rank 3)",
+      "sources": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 15000,
+        "type": "Warlock"
+       }
+      ],
+      "targets": [
+       {
+        "icon": "Warlock-Affliction",
+        "name": "Qwerty Bane",
+        "total": 15000,
+        "type": "Warlock"
+       }
+      ],
+      "tickCount": 60,
+      "tickMissCount": 0,
+      "total": 15000,
+      "type": 4,
+      "uptime": 63341,
+      "uses": 8
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 15343,
+      "type": "Warlock"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Qwerty Bane",
+      "total": 15000,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 124,
+    "tickMissCount": 0,
+    "total": 30343,
+    "type": 4,
+    "uptime": 103780,
+    "uses": 17
+   },
+   {
+    "abilityIcon": "spell_nzinsanity_fearofdeath.jpg",
+    "actor": 149,
+    "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+    "actorName": "Valdrus Blackthorne",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269585,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 7,
+    "missdetails": [
+     {
+      "count": 7,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dreadful Screech",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 1,
+    "uptime": 104928,
+    "uses": 10
+   },
+   {
+    "abilityIcon": "spell_nature_lightning.jpg",
+    "actor": 149,
+    "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+    "actorName": "Valdrus Blackthorne",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1270178,
+    "hitCount": 169,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 2027,
+      "count": 154,
+      "max": 6400,
+      "min": 2911,
+      "total": 652968,
+      "totalReduced": 650941,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 0,
+      "count": 15,
+      "max": 6834,
+      "min": 2563,
+      "total": 87805,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 2,
+    "missdetails": [
+     {
+      "count": 2,
+      "total": 0,
+      "type": "Miss"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Cosmic Wrath",
+    "overheal": 326467,
+    "sources": [
+     {
+      "name": "Valdrus Blackthorne",
+      "total": 740773,
+      "totalReduced": 738746,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 534505,
+      "totalReduced": 532478,
+      "type": "Warrior"
+     },
+     {
+      "name": "Green Ka",
+      "total": 96576,
+      "type": "Druid"
+     },
+     {
+      "name": "Arnok Uruk",
+      "total": 49714,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 11717,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warlock-Affliction",
+      "name": "Sukuna Sama",
+      "total": 9518,
+      "type": "Warlock"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 740773,
+    "totalReduced": 738746,
+    "type": 8,
+    "uses": 171
+   },
+   {
+    "abilityIcon": "spell_druid_sunfall.jpg",
+    "actor": 149,
+    "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+    "actorName": "Valdrus Blackthorne",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269185,
+    "hitCount": 23379,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 21177,
+      "max": 177,
+      "min": 28,
+      "total": 2270939,
+      "type": "Resisted Hit"
+     },
+     {
+      "absorbOrOverheal": 1094,
+      "count": 2202,
+      "max": 198,
+      "min": 48,
+      "total": 301700,
+      "totalReduced": 300606,
+      "type": "Hit"
+     }
+    ],
+    "missCount": 263,
+    "missdetails": [
+     {
+      "count": 252,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 11,
+      "total": 0,
+      "type": "Immune"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dreamfall",
+    "overheal": 626322,
+    "sources": [
+     {
+      "name": "Valdrus Blackthorne",
+      "total": 2572639,
+      "totalReduced": 2571545,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Fury",
+      "name": "Oldy Jr",
+      "total": 148991,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Warrior-Fury",
+      "name": "Firedust Asheborn",
+      "total": 146487,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Hunter-BeastMastery",
+      "name": "Joga Bonito",
+      "total": 141623,
+      "type": "Hunter"
+     },
+     {
+      "name": "Green Ka",
+      "total": 139511,
+      "type": "Druid"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 139240,
+      "type": "Rogue"
+     }
+    ],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 2572639,
+    "totalReduced": 2571545,
+    "type": 8,
+    "uses": 10
+   },
+   {
+    "abilityIcon": "spell_druid_sunfall.jpg",
+    "actor": 149,
+    "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+    "actorName": "Valdrus Blackthorne",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1327341,
+    "hitCount": 0,
+    "hitdetails": [],
+    "missCount": 62,
+    "missdetails": [
+     {
+      "count": 3,
+      "total": 0,
+      "type": "Miss"
+     },
+     {
+      "count": 10,
+      "total": 0,
+      "type": "Immune"
+     },
+     {
+      "count": 49,
+      "total": 0,
+      "type": "Resist"
+     }
+    ],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dreamfall",
+    "sources": [],
+    "targets": [],
+    "tickCount": 0,
+    "tickMissCount": 0,
+    "total": 0,
+    "type": 8,
+    "uptime": 2749396,
+    "uses": 275
+   },
+   {
+    "abilityIcon": "ability_ironmaidens_corruptedblood.jpg",
+    "actor": 149,
+    "actorIcon": "custom-icon-spell_druid_sunfall.jpg",
+    "actorName": "Valdrus Blackthorne",
+    "actorType": "Boss",
+    "critHitCount": 0,
+    "critTickCount": 0,
+    "guid": 1269603,
+    "hitCount": 82,
+    "hitdetails": [
+     {
+      "absorbOrOverheal": 0,
+      "count": 82,
+      "max": 5056,
+      "min": 1083,
+      "total": 215828,
+      "type": "Hit"
+     },
+     {
+      "absorbOrOverheal": 917,
+      "count": 919,
+      "max": 1053,
+      "min": 100,
+      "total": 284929,
+      "totalReduced": 284012,
+      "type": "Tick"
+     }
+    ],
+    "missCount": 0,
+    "missdetails": [],
+    "multistrikeHitCount": 0,
+    "multistrikeMissCount": 0,
+    "multistrikeTickCount": 0,
+    "multistrikeTickMissCount": 0,
+    "multistrikedetails": [],
+    "multistrikemissdetails": [],
+    "name": "Dire Laceration",
+    "overheal": 883842,
+    "sources": [
+     {
+      "name": "Valdrus Blackthorne",
+      "total": 500757,
+      "totalReduced": 499840,
+      "type": "Boss"
+     }
+    ],
+    "targets": [
+     {
+      "icon": "Warrior-Protection",
+      "name": "Nahato Zz",
+      "total": 246132,
+      "totalReduced": 246127,
+      "type": "Warrior"
+     },
+     {
+      "name": "Green Ka",
+      "total": 187019,
+      "type": "Druid"
+     },
+     {
+      "name": "Arnok Uruk",
+      "total": 58346,
+      "totalReduced": 57434,
+      "type": "Warrior"
+     },
+     {
+      "icon": "Rogue-Subtlety",
+      "name": "Evo Godslayer",
+      "total": 5056,
+      "type": "Rogue"
+     },
+     {
+      "icon": "Paladin-Retribution",
+      "name": "Nyuki One",
+      "total": 4204,
+      "type": "Paladin"
+     }
+    ],
+    "tickCount": 919,
+    "tickMissCount": 0,
+    "total": 500757,
+    "totalReduced": 499840,
+    "type": 1,
+    "uptime": 1339557,
+    "uses": 82
+   }
+  ],
+  "exploitDetails": [],
+  "gameVersion": 7,
+  "logVersion": 17,
+  "totalTime": 3152051
+ }
+}
