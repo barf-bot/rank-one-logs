@@ -256,8 +256,21 @@ class TestWclHelpers(unittest.TestCase):
         url = "https://forever.warcraftlogs.com/reports/KLkwACdrxhWfGYZ1?boss=-3&difficulty=0"
         self.assertEqual(wcl.report_code(url), "KLkwACdrxhWfGYZ1")
         self.assertEqual(wcl.detect_site(url), "forever")
-        self.assertEqual(wcl.SITES["forever"], "vanilla.warcraftlogs.com")
+        self.assertEqual(wcl.SITES["forever"], "forever.warcraftlogs.com")
         self.assertEqual(wcl.detect_site("https://www.warcraftlogs.com/reports/KLkwACdrxhWfGYZ1"), "retail")
+
+    def test_load_sites_prefers_hermes_plugin_and_falls_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # Missing plugin -> standalone defaults
+            self.assertEqual(wcl._load_sites(tmp)["forever"], "forever.warcraftlogs.com")
+            # Deployed plugin -> inherited verbatim
+            plugin_file = os.path.join(tmp, "plugins", "warcraftlogs", "wcl_tool.py")
+            os.makedirs(os.path.dirname(plugin_file), exist_ok=True)
+            with open(plugin_file, "w", encoding="utf-8") as fh:
+                fh.write('SITES = {"forever": "custom-forever.warcraftlogs.com", "retail": "www.warcraftlogs.com"}\n')
+            loaded = wcl._load_sites(tmp)
+            self.assertEqual(loaded["forever"], "custom-forever.warcraftlogs.com")
+            self.assertEqual(loaded["retail"], "www.warcraftlogs.com")
 
 
 class TestAnalyzers(unittest.TestCase):

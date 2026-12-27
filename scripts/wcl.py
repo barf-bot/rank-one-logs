@@ -16,19 +16,41 @@ import urllib.error
 import urllib.request
 from typing import Any
 
-# WoW: Forever reports live on Warcraft Logs' vanilla v2 instance
-# (vanilla.warcraftlogs.com/api/v2/client). Accept "forever" as a first-class alias.
-SITES = {
-    "forever": "vanilla.warcraftlogs.com",
+ENV_PATH = os.environ.get("RANK_ONE_LOGS_ENV", "/opt/data/.env")
+_CODE_RE = re.compile(r"(?:/reports/)?([A-Za-z0-9]{16})\b")
+_HOST_RE = re.compile(r"https?://([a-z0-9-]+)\.warcraftlogs\.com/", re.I)
+
+# Standalone defaults; inside barf-bot we load SITES directly from the deployed
+# Hermes warcraftlogs plugin ($HERMES_HOME/plugins/warcraftlogs/wcl_tool.py) so
+# host-mapping updates in frzi-strix propagate automatically with zero drift.
+_DEFAULT_SITES: dict[str, str] = {
+    "forever": "forever.warcraftlogs.com",
     "vanilla": "vanilla.warcraftlogs.com",
     "classic": "classic.warcraftlogs.com",
     "fresh": "fresh.warcraftlogs.com",
     "retail": "www.warcraftlogs.com",
 }
 
-ENV_PATH = os.environ.get("RANK_ONE_LOGS_ENV", "/opt/data/.env")
-_CODE_RE = re.compile(r"(?:/reports/)?([A-Za-z0-9]{16})\b")
-_HOST_RE = re.compile(r"https?://([a-z0-9-]+)\.warcraftlogs\.com/", re.I)
+
+def _load_sites(hermes_home: str | None = None) -> dict[str, str]:
+    base = hermes_home or os.environ.get("HERMES_HOME") or os.path.dirname(ENV_PATH)
+    plugin_wcl = os.path.join(base, "plugins", "warcraftlogs", "wcl_tool.py") if base else ""
+    if plugin_wcl and os.path.isfile(plugin_wcl):
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("_hermes_wcl_tool_sites", plugin_wcl)
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                plugin_sites = getattr(mod, "SITES", None)
+                if isinstance(plugin_sites, dict) and plugin_sites:
+                    return {str(k): str(v) for k, v in plugin_sites.items()}
+        except Exception:
+            pass
+    return dict(_DEFAULT_SITES)
+
+
+SITES = _load_sites()
 
 
 class WclError(RuntimeError):
