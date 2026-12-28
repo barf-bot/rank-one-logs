@@ -1638,6 +1638,9 @@ tr.boss-focus-row {
 .raid-summary-strip {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.raid-summary-strip.tiles-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
 .raid-summary-strip.tiles-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -1700,6 +1703,14 @@ tr.boss-focus-row {
 }
 .summary-chip.summary-chip-good { color: #79f2be; }
 .summary-chip.summary-chip-bad  { color: #ffb3b3; }
+.summary-delta {
+  font-size: 0.786rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.summary-delta.is-good { color: #79f2be; }
+.summary-delta.is-bad  { color: #ffb3b3; }
 .summary-chip-tag {
   font-size: 0.786rem;
   font-weight: 600;
@@ -3602,6 +3613,7 @@ a.boss-card-name:hover {
 @media (max-width: 980px) {
   .raid-kpi-grid,
   .raid-summary-strip,
+  .raid-summary-strip.tiles-5,
   .raid-summary-strip.tiles-3,
   .player-summary-strip,
   .delta-banner-grid {

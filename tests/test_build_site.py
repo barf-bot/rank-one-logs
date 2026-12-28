@@ -711,7 +711,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertTrue(hy2_path.exists(), f"Missing expected report {hy2_path}")
             hy2 = hy2_path.read_text(encoding="utf-8")
             self.assertNotIn("Fastest Kill", hy2)
-            self.assertIn("raid-summary-strip tiles-3", hy2)
+            self.assertNotIn("Bosses Cleared", hy2)
+            self.assertIn("Raid Duration", hy2)
+            self.assertIn("Avoidable Damage", hy2)
+            self.assertIn("raid-summary-strip tiles-4", hy2)
             self.assertIn("boss-grid-detailed", hy2)
             self.assertIn("boss-grid-compact", hy2)
             hy2_ce = hy2.split('id="consumes-and-enchants"', 1)[1].split("</details>", 1)[0]

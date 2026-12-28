@@ -3747,19 +3747,67 @@ def render_raid_report_page(
         sections_html.append(pa_html)
         jump_items.append(("player-action-table", "Actions"))
 
-    # Compact uniform 4-tile raid summary strip (no multi-line footers, no duplicate header-pill stats)
+    # Compact uniform raid summary strip (no multi-line footers, no duplicate header stats)
     kills = int(rep["kills"] or 0)
     wipes = int(rep["wipes"] or 0)
     k_word = "kill" if kills == 1 else "kills"
     w_word = "wipe" if wipes == 1 else "wipes"
-    killed_bosses = sum(1 for e in encs if e["best_kill"])
     summary_tiles: list[str] = []
 
-    clear_tone = "good" if encs and killed_bosses == len(encs) else "neutral"
+    def _fmt_raid_dur(ms: int) -> str:
+        tot_m = max(0, round(ms / 60000.0))
+        h, m = divmod(tot_m, 60)
+        return f"{h}h {m:02d}m" if h else f"{m}m"
+
+    def _fmt_dmg_short(dmg: int) -> str:
+        if dmg >= 1_000_000:
+            return f"{dmg / 1_000_000:.2f}M"
+        if dmg >= 1_000:
+            return f"{round(dmg / 1_000)}k"
+        return str(dmg)
+
+    prev_date = (prev_rep["raid_date"] or "") if prev_rep is not None else ""
+    if rep["start_ms"] and rep["end_ms"] and int(rep["end_ms"]) > int(rep["start_ms"]):
+        dur_ms = int(rep["end_ms"]) - int(rep["start_ms"])
+        dur_str = _fmt_raid_dur(dur_ms)
+        clock_tip = f"{fmt_hhmm_berlin(rep['start_ms'])} – {fmt_hhmm_berlin(rep['end_ms'])}"
+        dur_delta_html = ""
+        if prev_rep is not None and prev_rep["start_ms"] and prev_rep["end_ms"] and int(prev_rep["end_ms"]) > int(prev_rep["start_ms"]):
+            prev_dur_ms = int(prev_rep["end_ms"]) - int(prev_rep["start_ms"])
+            diff_m = round((dur_ms - prev_dur_ms) / 60000.0)
+            if abs(diff_m) >= 1:
+                sign = "+" if diff_m > 0 else "-"
+                d_str = f"{sign}{_fmt_raid_dur(abs(diff_m) * 60000)}"
+                d_cls = "summary-delta is-good" if diff_m < 0 else "summary-delta"
+                dur_delta_html = f'<span class="{d_cls}" title="vs. previous {esc(zone)} ({esc(prev_date)})">{esc(d_str)}</span>'
+        summary_tiles.append(
+            f'<div class="summary-tile tone-neutral" title="{esc(clock_tip)}">'
+            f'<span class="summary-label">Raid Duration</span>'
+            f'<span class="summary-val summary-inline-list"><span>{esc(dur_str)}</span>{dur_delta_html}</span>'
+            f"</div>"
+        )
+
+    avoid_str = _fmt_dmg_short(cur_avoid_dmg)
+    avoid_delta_html = ""
+    if cur_avoid_dmg == 0:
+        avoid_tone = "good"
+    elif prev_avoid_dmg is not None and prev_avoid_dmg > 0:
+        pct_diff = round(((cur_avoid_dmg - prev_avoid_dmg) / prev_avoid_dmg) * 100.0)
+        if pct_diff <= -10:
+            avoid_tone = "good"
+        elif pct_diff >= 15:
+            avoid_tone = "bad"
+        else:
+            avoid_tone = "warn"
+        if pct_diff != 0:
+            d_cls = "summary-delta is-good" if pct_diff <= -5 else ("summary-delta is-bad" if pct_diff >= 15 else "summary-delta")
+            avoid_delta_html = f'<span class="{d_cls}" title="vs. previous {esc(zone)} ({esc(prev_date)}): {esc(_fmt_dmg_short(prev_avoid_dmg))}">{pct_diff:+d}%</span>'
+    else:
+        avoid_tone = "warn"
     summary_tiles.append(
-        f'<div class="summary-tile tone-{clear_tone}">'
-        f'<span class="summary-label">Bosses Cleared</span>'
-        f'<span class="summary-val">{killed_bosses}/{len(encs)}</span>'
+        f'<div class="summary-tile tone-{avoid_tone}" title="Total flagged avoidable damage: {fmt_num(cur_avoid_dmg)}">'
+        f'<span class="summary-label">Avoidable Damage</span>'
+        f'<span class="summary-val summary-inline-list"><span>{esc(avoid_str)}</span>{avoid_delta_html}</span>'
         f"</div>"
     )
 
