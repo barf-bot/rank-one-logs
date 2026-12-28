@@ -307,6 +307,74 @@ class TestRaidDb(unittest.TestCase):
         self.assertIn("Elixir of Nature Power", sim_out)
         self.assertIn("Arcane Elixir", sim_out)
 
+    def test_raid_debuffs_casters_and_trash_casts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = os.path.join(tmp, "data")
+            ed_dir = os.path.join(tmp, "editorial")
+            os.makedirs(ed_dir, exist_ok=True)
+            code = test_analyzers._build_fixture(data_dir)
+            rep_dir = os.path.join(data_dir, code)
+            # Add a trash fight and trash_player_casts.json
+            rep_path = os.path.join(rep_dir, "report.json")
+            with open(rep_path, encoding="utf-8") as fh:
+                rep_json = json.load(fh)
+            rep_json["fights"].append({
+                "id": 99, "name": "Trash Pack", "encounterID": 0, "kill": True,
+                "startTime": 300000, "endTime": 330000, "duration_s": 30,
+            })
+            with open(rep_path, "w", encoding="utf-8") as fh:
+                json.dump(rep_json, fh)
+            # Give boss casts & trash casts for Druid Faerie Fire (pid 4 in fixture?)
+            with open(os.path.join(rep_dir, "players.json"), encoding="utf-8") as fh:
+                players = json.load(fh)
+            druid = next((p for p in players if p.get("class") == "Druid"), players[0])
+            pc_path = os.path.join(rep_dir, "tables", "player_casts.json")
+            with open(pc_path, encoding="utf-8") as fh:
+                pc = json.load(fh)
+            pc[str(druid["id"])] = [{"guid": 9907, "name": "Faerie Fire (Rank 4)", "total": 12}]
+            with open(pc_path, "w", encoding="utf-8") as fh:
+                json.dump(pc, fh)
+            with open(os.path.join(rep_dir, "tables", "trash_player_casts.json"), "w", encoding="utf-8") as fh:
+                json.dump({str(druid["id"]): [{"guid": 9907, "name": "Faerie Fire (Rank 4)", "total": 7}]}, fh)
+
+            db_path = os.path.join(tmp, "raids.sqlite")
+            raid_db.build_db(data_dir=data_dir, ref_dir=os.path.join(ROOT, "reference"), editorial_dir=ed_dir, db_path=db_path)
+
+            conn = sqlite3.connect(db_path)
+            conn.row_factory = sqlite3.Row
+            rep_row = conn.execute("SELECT trash_pulls, has_trash_casts FROM reports WHERE code = ?", (code,)).fetchone()
+            self.assertEqual(rep_row["trash_pulls"], 1)
+            self.assertEqual(rep_row["has_trash_casts"], 1)
+            ff_row = conn.execute(
+                "SELECT * FROM raid_debuffs WHERE report_code = ? AND encounter_id = 0 AND debuff_name = 'Faerie Fire'",
+                (code,),
+            ).fetchone()
+            self.assertIsNotNone(ff_row)
+            self.assertEqual(ff_row["boss_casts_total"], 12)
+            self.assertEqual(ff_row["trash_casts_total"], 7)
+            caster_row = conn.execute(
+                "SELECT * FROM raid_debuff_casters WHERE report_code = ? AND debuff_name = 'Faerie Fire' AND player_name = ?",
+                (code, druid["name"]),
+            ).fetchone()
+            self.assertIsNotNone(caster_row)
+            self.assertEqual(caster_row["boss_casts"], 12)
+            self.assertEqual(caster_row["trash_casts"], 7)
+            trash_ac = conn.execute(
+                "SELECT casts FROM ability_casts WHERE report_code = ? AND encounter_id = -1 AND player_name = ?",
+                (code, druid["name"]),
+            ).fetchone()
+            self.assertEqual(trash_ac["casts"], 7)
+            conn.close()
+
+            casts_out = raid_db.run_query({"action": "casts", "report": code, "encounter": "trash"}, db_path=db_path)
+            self.assertIn("__TRASH__", casts_out)
+            self.assertIn("Faerie Fire", casts_out)
+
+            util_out = raid_db.run_query({"action": "utility", "report": code}, db_path=db_path)
+            self.assertIn("#### Raid Debuffs & Applicators", util_out)
+            self.assertIn("Trash Casts", util_out)
+            self.assertIn("Faerie Fire", util_out)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -756,6 +756,171 @@ class TestV4NewFeatures(unittest.TestCase):
         res = consumes_mod.analyze(bundle)
         self.assertEqual(res["players"][0]["weapon_enchants"], ["Lesser Wizard Oil"])
 
+    def test_raid_debuffs_comp_aware_and_trash_casters(self):
+        ref_debuffs = {
+            "debuffs": [
+                {
+                    "name": "Sunder / Expose Armor",
+                    "category": "armor",
+                    "icon_spell_id": 11597,
+                    "ids": [11597],
+                    "match_names": ["Sunder Armor", "Expose Armor"],
+                    "cast_match_names": ["Sunder Armor", "Expose Armor"],
+                    "required_classes": ["Warrior"],
+                    "show_zero_for_classes": ["Warrior"],
+                    "target_uptime_pct": 85,
+                    "impact": "Armor shred",
+                },
+                {
+                    "name": "Curse of Recklessness",
+                    "category": "curse",
+                    "icon_spell_id": 11717,
+                    "ids": [11717],
+                    "match_names": ["Curse of Recklessness"],
+                    "cast_match_names": ["Curse of Recklessness"],
+                    "required_classes": ["Warlock"],
+                    "show_zero_for_classes": ["Warlock"],
+                    "exclusive_group": "warlock_curse",
+                    "group_class": "Warlock",
+                    "target_uptime_pct": 80,
+                    "impact": "Physical shred",
+                },
+                {
+                    "name": "Curse of the Elements",
+                    "category": "curse",
+                    "icon_spell_id": 11722,
+                    "ids": [11722],
+                    "match_names": ["Curse of the Elements"],
+                    "cast_match_names": ["Curse of the Elements"],
+                    "required_classes": ["Warlock"],
+                    "show_zero_for_classes": ["Warlock"],
+                    "exclusive_group": "warlock_curse",
+                    "group_class": "Warlock",
+                    "optional_if_other_curse": True,
+                    "target_uptime_pct": 80,
+                    "impact": "Caster amp",
+                },
+                {
+                    "name": "Judgement of Wisdom",
+                    "category": "raid_utility",
+                    "icon_spell_id": 20355,
+                    "ids": [20355],
+                    "match_names": ["Judgement of Wisdom"],
+                    "required_classes": ["Paladin"],
+                    "exclusive_group": "paladin_judgement",
+                    "group_class": "Paladin",
+                    "target_uptime_pct": 80,
+                    "impact": "Mana sustain",
+                },
+                {
+                    "name": "Judgement of the Crusader",
+                    "category": "raid_utility",
+                    "icon_spell_id": 20303,
+                    "ids": [20303],
+                    "match_names": ["Judgement of the Crusader"],
+                    "required_classes": ["Paladin"],
+                    "exclusive_group": "paladin_judgement",
+                    "group_class": "Paladin",
+                    "target_uptime_pct": 75,
+                    "impact": "Holy amp",
+                },
+            ]
+        }
+
+        def _make_bundle(players, boss_casts, trash_casts=None, enemy_debuffs=None):
+            has_trash = trash_casts is not None
+            return {
+                "players": players,
+                "players_by_id": {p["id"]: p for p in players},
+                "total_boss_ms": 120000,
+                "boss_fights": [
+                    {"id": 1, "startTime": 0, "endTime": 60000},
+                    {"id": 2, "startTime": 100000, "endTime": 160000},
+                ],
+                "boss_fights_by_id": {
+                    1: {"id": 1, "startTime": 0, "endTime": 60000},
+                    2: {"id": 2, "startTime": 100000, "endTime": 160000},
+                },
+                "meaningful_trash_fights": [{"id": 10, "startTime": 60000, "endTime": 90000}],
+                "total_trash_ms": 30000,
+                "has_trash_data": has_trash,
+                "manifest": {"best_pull": {"fight": 1}},
+                "tables": {
+                    "damagedone": [],
+                    "healing": [],
+                    "player_casts": boss_casts,
+                    "casts": [],
+                    "enemy_debuffs": enemy_debuffs or [],
+                    "trash_player_casts": trash_casts or {},
+                    "trash_enemy_debuffs": [],
+                },
+                "best_pull": {"damagedone": [], "healing": []},
+                "events": {"deaths": [], "dispels": []},
+                "rankings": {},
+                "benchmark": {},
+                "encounter_baseline": {},
+                "ref_raid_debuffs": ref_debuffs,
+                "is_encounter_scoped": False,
+            }
+
+        # Case 1: 0 Warlocks, 2 Warriors (one casts 0 sunders), trash archived
+        players_no_lock = [
+            {"id": 1, "name": "TankWar", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "subrole": "tank", "is_tank": True, "is_healer": False},
+            {"id": 2, "name": "LazyWar", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps", "is_tank": False, "is_healer": False},
+        ]
+        res1 = perf_mod.analyze(_make_bundle(
+            players_no_lock,
+            boss_casts={"1": [{"guid": 11597, "name": "Sunder Armor (Rank 5)", "total": 20}]},
+            trash_casts={"1": [{"guid": 11597, "name": "Sunder Armor (Rank 5)", "total": 5}]},
+            enemy_debuffs=[{"guid": 11597, "name": "Sunder Armor (Rank 5)", "totalUses": 20, "bands": [{"startTime": 0, "endTime": 60000}, {"startTime": 100000, "endTime": 154000}]}],
+        ))
+        names1 = [d["name"] for d in res1["raid_debuffs"]]
+        self.assertIn("Sunder / Expose Armor", names1)
+        self.assertNotIn("Curse of Recklessness", names1)
+        self.assertNotIn("Curse of the Elements", names1)
+        sunder = next(d for d in res1["raid_debuffs"] if d["name"] == "Sunder / Expose Armor")
+        self.assertAlmostEqual(sunder["uptime_pct"], 95.0)
+        self.assertFalse(sunder["low"])
+        self.assertEqual(sunder["boss_casts_total"], 20)
+        self.assertEqual(sunder["boss_casts_per_pull"], 10.0)
+        self.assertEqual(sunder["trash_casts_total"], 5)
+        self.assertEqual(sunder["trash_casts_per_pull"], 5.0)
+        casters_by_n = {c["name"]: c for c in sunder["casters"]}
+        self.assertIn("LazyWar", casters_by_n)
+        self.assertEqual(casters_by_n["LazyWar"]["boss_casts"], 0)
+        self.assertEqual(casters_by_n["LazyWar"]["trash_casts"], 0)
+        self.assertEqual(casters_by_n["TankWar"]["trash_casts"], 5)
+
+        # Case 2: No trash data -> trash fields stay None (not 0)
+        res2 = perf_mod.analyze(_make_bundle(
+            players_no_lock,
+            boss_casts={"1": [{"guid": 11597, "name": "Sunder Armor (Rank 5)", "total": 10}]},
+            trash_casts=None,
+        ))
+        sunder2 = next(d for d in res2["raid_debuffs"] if d["name"] == "Sunder / Expose Armor")
+        self.assertIsNone(sunder2["trash_casts_total"])
+        self.assertIsNone(sunder2["trash_casts_per_pull"])
+        self.assertIsNone(sunder2["casters"][0]["trash_casts"])
+
+        # Case 3: 1 Warlock + 1 Paladin -> single curse & single judgement kept without flagging unused sibling
+        players_solo = [
+            {"id": 3, "name": "SoloLock", "class": "Warlock", "spec": "Warlock-Affliction", "role": "dps", "subrole": "caster_dps", "is_tank": False, "is_healer": False},
+            {"id": 4, "name": "SoloPala", "class": "Paladin", "spec": "Paladin-Protection", "role": "tank", "subrole": "tank", "is_tank": True, "is_healer": False},
+        ]
+        res3 = perf_mod.analyze(_make_bundle(
+            players_solo,
+            boss_casts={"3": [{"guid": 11717, "name": "Curse of Recklessness (Rank 4)", "total": 12}]},
+            enemy_debuffs=[
+                {"guid": 11717, "name": "Curse of Recklessness (Rank 4)", "totalUses": 12, "bands": [{"startTime": 0, "endTime": 60000}, {"startTime": 100000, "endTime": 150000}]},
+                {"guid": 20303, "name": "Judgement of the Crusader (Rank 6)", "totalUses": 15, "bands": [{"startTime": 0, "endTime": 60000}, {"startTime": 100000, "endTime": 155000}]},
+            ],
+        ))
+        names3 = [d["name"] for d in res3["raid_debuffs"]]
+        self.assertIn("Curse of Recklessness", names3)
+        self.assertNotIn("Curse of the Elements", names3)
+        self.assertIn("Judgement of the Crusader", names3)
+        self.assertNotIn("Judgement of Wisdom", names3)
+
 
 if __name__ == "__main__":
     unittest.main()

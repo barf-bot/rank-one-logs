@@ -2,10 +2,17 @@
 from __future__ import annotations
 
 import collections
+import re
 import statistics
 from typing import Any
 
 from .common import fmt_num
+
+_RANK_SUFFIX_RE = re.compile(r"\s*\(rank\s+\d+\)\s*$", re.IGNORECASE)
+
+
+def _strip_rank(name: str | None) -> str:
+    return _RANK_SUFFIX_RE.sub("", (name or "").strip()).strip().lower()
 
 
 def _merge_bands_ms(bands: list[tuple[int, int]]) -> int:
@@ -268,48 +275,193 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         if r["overheal_pct"] > 50.0:
             r["flags"].append(f"{r['overheal_pct']:.0f}% OH")
 
-    # Equivalent Raid-Debuff Uptime using merged overlapping bands!
-    classes_present = {p["class"] for p in bundle["players"] if p.get("class")}
+    # Equivalent Raid-Debuff Uptime using merged overlapping bands + per-player boss/trash casts!
+    class_counts = collections.Counter(p["class"] for p in bundle["players"] if p.get("class"))
+    classes_present = set(class_counts.keys())
     specs_present = {p["spec"] for p in bundle["players"] if p.get("spec")}
     enemy_auras = bundle["tables"]["enemy_debuffs"]
+    trash_auras = bundle["tables"].get("trash_enemy_debuffs") or []
+    has_trash_data = bool(bundle.get("has_trash_data"))
+    trash_pcasts = bundle["tables"].get("trash_player_casts") or {}
     fight_intervals = [(int(f.get("startTime") or 0), int(f.get("endTime") or 0)) for f in bundle["boss_fights"]]
-    raid_debuffs_out = []
-    for rd in (bundle.get("ref_raid_debuffs") or {}).get("debuffs", []):
-        req = set(rd.get("required_classes", []))
-        if req and not (req & classes_present):
-            continue
-        req_specs = set(rd.get("required_specs", []))
-        if rd.get("optional_if_absent_spec") and req_specs and not (req_specs & specs_present):
-            continue
-        ids = set(rd.get("ids", []))
-        match_low = {n.lower() for n in (rd.get("match_names") or [rd["name"]])}
+    meaningful_trash = bundle.get("meaningful_trash_fights") or []
+    trash_intervals = [(int(f.get("startTime") or 0), int(f.get("endTime") or 0)) for f in meaningful_trash]
+    boss_pulls = max(1, len(bundle["boss_fights"]))
+    trash_pulls = len(meaningful_trash)
+    total_trash_ms = int(bundle.get("total_trash_ms") or 0)
+    total_trash_min = total_trash_ms / 60_000.0 if total_trash_ms > 0 else 0.0
+
+    # Index per-player casts by (pid -> list of (guid, stripped_name_low, total))
+    def _index_pcasts(raw_pc: dict[str, Any]) -> dict[int, list[tuple[int | None, str, int]]]:
+        idx: dict[int, list[tuple[int | None, str, int]]] = {}
+        for pid_s, ab_list in (raw_pc or {}).items():
+            try:
+                pid_i = int(pid_s)
+            except (TypeError, ValueError):
+                continue
+            items: list[tuple[int | None, str, int]] = []
+            for ab in ab_list or []:
+                cnt = int(ab.get("total") or 0)
+                if cnt > 0:
+                    gid = ab.get("guid")
+                    items.append((int(gid) if isinstance(gid, int) else None, _strip_rank(ab.get("name")), cnt))
+            if items:
+                idx[pid_i] = items
+        return idx
+
+    boss_pc_idx = _index_pcasts(pcasts) if not is_enc_scoped else {}
+    trash_pc_idx = _index_pcasts(trash_pcasts) if (not is_enc_scoped and has_trash_data) else {}
+
+    def _sum_band_uptime(auras: list[dict[str, Any]], intervals: list[tuple[int, int]], ids: set[int], match_low: set[str]) -> tuple[int, int, bool]:
         bands: list[tuple[int, int]] = []
         fallback_ms = 0
         uses = 0
-        for a in enemy_auras:
-            if a.get("guid") in ids or (a.get("name") or "").lower() in match_low:
+        for a in auras:
+            if a.get("guid") in ids or _strip_rank(a.get("name")) in match_low:
                 uses += int(a.get("totalUses") or 0)
                 fallback_ms = max(fallback_ms, int(a.get("totalUptime") or 0))
                 for b in a.get("bands") or []:
                     bs, be = b.get("startTime"), b.get("endTime")
                     if isinstance(bs, (int, float)) and isinstance(be, (int, float)) and be > bs:
-                        # Clip to active boss fight intervals
-                        for fs, fe in fight_intervals:
+                        for fs, fe in intervals:
                             cs, ce = max(int(bs), fs), min(int(be), fe)
                             if ce > cs:
                                 bands.append((cs, ce))
         uptime_ms = _merge_bands_ms(bands) if bands else fallback_ms
+        return uptime_ms, uses, bool(bands)
+
+    rd_candidates: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for rd in (bundle.get("ref_raid_debuffs") or {}).get("debuffs", []):
+        req = set(rd.get("required_classes", []))
+        if req and not (req & classes_present):
+            continue
+        ids = set(rd.get("ids", []))
+        match_low = {_strip_rank(n) for n in (rd.get("match_names") or [rd["name"]])}
+        cast_names = rd.get("cast_match_names") or []
+        cast_match_low = {_strip_rank(n) for n in cast_names}
+        uptime_ms, uses, merged_bands = _sum_band_uptime(enemy_auras, fight_intervals, ids, match_low)
         pct = min(100.0, uptime_ms / total_boss_ms * 100.0)
         target = rd.get("target_uptime_pct", 80)
-        raid_debuffs_out.append({
-            "name": rd["name"],
-            "uptime_pct": round(pct, 1),
-            "target_pct": target,
-            "uses": uses,
-            "merged_bands": bool(bands),
-            "low": pct < target and not rd.get("optional_if_other_curse"),
-            "impact": rd.get("impact", ""),
-        })
+
+        casters: list[dict[str, Any]] = []
+        boss_casts_total: int | None = None
+        boss_casts_per_pull: float | None = None
+        trash_casts_total: int | None = None
+        trash_casts_per_pull: float | None = None
+        trash_uptime_pct: float | None = None
+
+        if not is_enc_scoped:
+            if has_trash_data and total_trash_ms > 0:
+                t_up_ms, _, _ = _sum_band_uptime(trash_auras, trash_intervals, ids, match_low)
+                trash_uptime_pct = round(min(100.0, t_up_ms / total_trash_ms * 100.0), 1)
+            if cast_match_low:
+                show_zero_cls = set(rd.get("show_zero_for_classes") or [])
+                show_zero_tank_cls = set(rd.get("show_zero_for_tank_classes") or [])
+                b_tot = 0
+                t_tot = 0
+                for p in bundle["players"]:
+                    pid_i = p["id"]
+                    b_cnt = sum(
+                        cnt for gid, nm_l, cnt in boss_pc_idx.get(pid_i, [])
+                        if (gid in ids) or (nm_l in cast_match_low)
+                    )
+                    t_cnt = (
+                        sum(
+                            cnt for gid, nm_l, cnt in trash_pc_idx.get(pid_i, [])
+                            if (gid in ids) or (nm_l in cast_match_low)
+                        )
+                        if has_trash_data
+                        else None
+                    )
+                    p_cls = p.get("class") or ""
+                    want_zero = (p_cls in show_zero_cls) or (p.get("is_tank") and p_cls in show_zero_tank_cls)
+                    if b_cnt > 0 or (t_cnt or 0) > 0 or want_zero:
+                        b_tot += b_cnt
+                        if t_cnt is not None:
+                            t_tot += t_cnt
+                        casters.append({
+                            "name": p["name"],
+                            "class": p_cls,
+                            "spec": p.get("spec") or "",
+                            "role": p.get("role") or "dps",
+                            "boss_casts": b_cnt,
+                            "boss_per_pull": round(b_cnt / boss_pulls, 1),
+                            "boss_cpm": round(b_cnt / total_boss_min, 2) if total_boss_min > 0 else 0.0,
+                            "trash_casts": t_cnt,
+                            "trash_per_pull": round(t_cnt / trash_pulls, 1) if (t_cnt is not None and trash_pulls > 0) else None,
+                            "trash_cpm": round(t_cnt / total_trash_min, 2) if (t_cnt is not None and total_trash_min > 0) else None,
+                        })
+                casters.sort(
+                    key=lambda c: (
+                        -(c["boss_casts"] + (c["trash_casts"] or 0)),
+                        -(1 if c["role"] == "tank" else 0),
+                        c["name"].lower(),
+                    )
+                )
+                boss_casts_total = b_tot
+                boss_casts_per_pull = round(b_tot / boss_pulls, 1)
+                if has_trash_data:
+                    trash_casts_total = t_tot
+                    trash_casts_per_pull = round(t_tot / trash_pulls, 1) if trash_pulls > 0 else None
+
+        req_specs = set(rd.get("required_specs", []))
+        if rd.get("optional_if_absent_spec") and req_specs and not (req_specs & specs_present):
+            if uses == 0 and (boss_casts_total or 0) == 0:
+                continue
+        if rd.get("optional_if_unused") and uses == 0 and (boss_casts_total or 0) == 0 and (trash_casts_total or 0) == 0:
+            continue
+
+        rd_candidates.append((
+            rd,
+            {
+                "name": rd["name"],
+                "category": rd.get("category") or "utility",
+                "icon_spell_id": rd.get("icon_spell_id"),
+                "uptime_pct": round(pct, 1),
+                "target_pct": target,
+                "uses": uses,
+                "merged_bands": merged_bands,
+                "low": pct < target and not rd.get("optional_if_other_curse"),
+                "impact": rd.get("impact", ""),
+                "boss_casts_total": boss_casts_total,
+                "boss_casts_per_pull": boss_casts_per_pull,
+                "trash_casts_total": trash_casts_total,
+                "trash_casts_per_pull": trash_casts_per_pull,
+                "trash_uptime_pct": trash_uptime_pct,
+                "casters": casters,
+            },
+        ))
+
+    # Post-pass exclusive groups (e.g. single Warlock can only hold 1 curse; single Paladin 1 judgement)
+    groups: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = collections.defaultdict(list)
+    for cfg, item in rd_candidates:
+        eg = cfg.get("exclusive_group")
+        if eg:
+            groups[eg].append((cfg, item))
+
+    dropped_ids: set[int] = set()
+    for eg, grp in groups.items():
+        g_cls = grp[0][0].get("group_class") or ""
+        g_cnt = class_counts.get(g_cls, 0) if g_cls else 0
+        any_covered = any(item["uptime_pct"] >= 50.0 for _, item in grp)
+        best_item = max((item for _, item in grp), key=lambda x: x["uptime_pct"])
+        if g_cnt == 1 and any_covered:
+            for cfg, item in grp:
+                is_unused = (
+                    item["uses"] == 0
+                    and (item["boss_casts_total"] or 0) == 0
+                    and (item["trash_casts_total"] or 0) == 0
+                )
+                if is_unused:
+                    dropped_ids.add(id(item))
+                elif item is not best_item or cfg.get("optional_if_other_curse"):
+                    item["low"] = False
+        elif eg == "warlock_curse" and any_covered:
+            for cfg, item in grp:
+                if cfg.get("optional_if_other_curse"):
+                    item["low"] = False
+
+    raid_debuffs_out = [item for _, item in rd_candidates if id(item) not in dropped_ids]
 
     underperformers = [r for r in dps_rows + healer_rows if r["flags"]]
     return {

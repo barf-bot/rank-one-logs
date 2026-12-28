@@ -51,6 +51,20 @@ FALLBACK_ABILITY_ICONS: dict[str, str] = {
     "sunder / expose armor": "ability_warrior_sunder.jpg",
     "expose armor": "ability_warrior_riposte.jpg",
     "demo shout / roar": "ability_warrior_warcry.jpg",
+    "thunder clap / thunderfury": "spell_nature_thunderclap.jpg",
+    "faerie fire": "spell_nature_faeriefire.jpg",
+    "curse of recklessness": "spell_shadow_unholystrength.jpg",
+    "curse of the elements": "warlock_curse_shadow.jpg",
+    "curse of shadow": "spell_shadow_curseofachimonde.jpg",
+    "judgement of wisdom": "spell_holy_righteousnessaura.jpg",
+    "judgement of the crusader": "spell_holy_holysmite.jpg",
+    "judgement of light": "spell_holy_healingaura.jpg",
+    "hunter's mark": "ability_hunter_snipershot.jpg",
+    "insect swarm": "spell_nature_insectswarm.jpg",
+    "shadow weaving": "spell_shadow_blackplague.jpg",
+    "winter's chill": "spell_frost_chillingblast.jpg",
+    "fire vulnerability": "spell_fire_soulburn.jpg",
+    "gift of arthas": "spell_shadow_fingerofdeath.jpg",
     "rebirth": "spell_nature_reincarnation.jpg",
     "vanish": "ability_vanish.jpg",
     "melee": "ability_meleedamage.jpg",
@@ -70,6 +84,7 @@ REPORT_SCOPED_TABLES = (
     "tank_armor_shred",
     "add_switches",
     "raid_debuffs",
+    "raid_debuff_casters",
     "ability_casts",
     "tank_survivability",
     "healer_details",
@@ -328,6 +343,9 @@ CREATE TABLE reports (
     pulls INTEGER,
     kills INTEGER,
     wipes INTEGER,
+    trash_pulls INTEGER,
+    trash_duration_ms INTEGER,
+    has_trash_casts INTEGER,
     schema_version INTEGER,
     fetched_at TEXT
 );
@@ -645,12 +663,37 @@ CREATE TABLE raid_debuffs (
     encounter_id INTEGER,
     encounter_name TEXT,
     debuff_name TEXT,
+    category TEXT,
+    icon_spell_id INTEGER,
     uptime_pct REAL,
     target_pct REAL,
     uses INTEGER,
     is_low INTEGER,
     impact TEXT,
+    boss_casts_total INTEGER,
+    boss_casts_per_pull REAL,
+    trash_casts_total INTEGER,
+    trash_casts_per_pull REAL,
+    trash_uptime_pct REAL,
+    casters_json TEXT,
     PRIMARY KEY (report_code, encounter_id, debuff_name)
+);
+
+CREATE TABLE raid_debuff_casters (
+    report_code TEXT,
+    raid_date TEXT,
+    debuff_name TEXT,
+    player_name TEXT,
+    class TEXT,
+    spec TEXT,
+    role TEXT,
+    boss_casts INTEGER,
+    boss_per_pull REAL,
+    boss_cpm REAL,
+    trash_casts INTEGER,
+    trash_per_pull REAL,
+    trash_cpm REAL,
+    PRIMARY KEY (report_code, debuff_name, player_name)
 );
 
 CREATE TABLE ability_casts (
@@ -876,6 +919,7 @@ CREATE INDEX idx_deaths_player_date ON deaths(player_name, raid_date);
 CREATE INDEX idx_deaths_enc_fight ON deaths(report_code, encounter_id, fight_id);
 CREATE INDEX idx_offenders_player_flag ON mechanic_offenders(player_name, flagged);
 CREATE INDEX idx_casts_player_ability ON ability_casts(player_name, ability_name);
+CREATE INDEX idx_debuff_casters_report ON raid_debuff_casters(report_code, debuff_name);
 CREATE INDEX idx_gear_player_report ON player_gear(player_name, report_code);
 CREATE INDEX idx_clumps_enc ON clump_events(report_code, encounter_id);
 CREATE INDEX idx_audits_report ON audits(report_code);
@@ -2081,12 +2125,17 @@ def _ingest_report_conn(
     start_ms = int(raw_report.get("startTime") or 0) or None
     end_ms = int(raw_report.get("endTime") or 0) or None
 
+    trash_pull_cnt = len(root_bundle.get("meaningful_trash_fights") or [])
+    trash_dur_ms = int(root_bundle.get("total_trash_ms") or 0)
+    has_trash_casts = 1 if root_bundle.get("has_trash_data") else 0
+
     cur.execute(
         """INSERT INTO reports (
             code, slug, title, label, zone, zone_id, raid_date, start_iso,
             start_ms, end_ms, owner, guild, source_url, pulls, kills, wipes,
+            trash_pulls, trash_duration_ms, has_trash_casts,
             schema_version, fetched_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (
             code,
             rslug,
@@ -2104,6 +2153,9 @@ def _ingest_report_conn(
             int(manifest.get("boss_pulls") or 0),
             int(manifest.get("kills") or 0),
             int(manifest.get("wipes") or 0),
+            trash_pull_cnt,
+            trash_dur_ms,
+            has_trash_casts,
             int(manifest.get("schema_version") or 3),
             manifest.get("fetched_at") or "",
         ),
@@ -2247,6 +2299,102 @@ def _ingest_report_conn(
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         raid_cast_rows,
     )
+
+    # Trash ability casts (encounter_id = -1) when archived
+    if root_bundle.get("has_trash_data"):
+        trash_min = max(1e-6, float(root_bundle.get("total_trash_ms") or 0) / 60_000.0)
+        tpcasts_raw = (root_bundle["tables"].get("trash_player_casts") or {})
+        trash_cast_rows = []
+        for pid_s, ab_list in tpcasts_raw.items():
+            try:
+                pid = int(pid_s)
+            except ValueError:
+                continue
+            p = root_bundle["players_by_id"].get(pid)
+            if not p:
+                continue
+            merged_t: dict[str, int] = collections.defaultdict(int)
+            for ab in ab_list or []:
+                nm = ab.get("name") or ""
+                cnt = int(ab.get("total") or 0)
+                if nm and cnt > 0:
+                    merged_t[nm] += cnt
+            for nm, cnt in merged_t.items():
+                trash_cast_rows.append((
+                    code, rdate, -1, "__TRASH__", p["name"], p["role"], p["spec"],
+                    nm, cnt, round(cnt / trash_min, 2),
+                ))
+        if trash_cast_rows:
+            cur.executemany(
+                """INSERT OR REPLACE INTO ability_casts (
+                    report_code, raid_date, encounter_id, encounter_name, player_name,
+                    role, spec, ability_name, casts, cpm
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                trash_cast_rows,
+            )
+
+    # Raid-wide debuff uptimes + caster breakdowns (encounter_id = 0)
+    root_debuffs = (root_out.get("performance") or {}).get("raid_debuffs") or []
+    if root_debuffs:
+        cur.executemany(
+            """INSERT OR REPLACE INTO raid_debuffs (
+                report_code, raid_date, encounter_id, encounter_name, debuff_name,
+                category, icon_spell_id, uptime_pct, target_pct, uses, is_low, impact,
+                boss_casts_total, boss_casts_per_pull, trash_casts_total,
+                trash_casts_per_pull, trash_uptime_pct, casters_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            [
+                (
+                    code,
+                    rdate,
+                    0,
+                    "__RAID__",
+                    rd.get("name") or "",
+                    rd.get("category") or "utility",
+                    rd.get("icon_spell_id"),
+                    rd.get("uptime_pct"),
+                    rd.get("target_pct"),
+                    int(rd.get("uses") or 0),
+                    1 if rd.get("low") else 0,
+                    rd.get("impact") or "",
+                    rd.get("boss_casts_total"),
+                    rd.get("boss_casts_per_pull"),
+                    rd.get("trash_casts_total"),
+                    rd.get("trash_casts_per_pull"),
+                    rd.get("trash_uptime_pct"),
+                    json.dumps(rd.get("casters") or [], ensure_ascii=False),
+                )
+                for rd in root_debuffs
+            ],
+        )
+        caster_rows = []
+        for rd in root_debuffs:
+            dname = rd.get("name") or ""
+            for c in rd.get("casters") or []:
+                caster_rows.append((
+                    code,
+                    rdate,
+                    dname,
+                    c.get("name") or "",
+                    c.get("class") or "",
+                    c.get("spec") or "",
+                    c.get("role") or "",
+                    int(c.get("boss_casts") or 0),
+                    c.get("boss_per_pull"),
+                    c.get("boss_cpm"),
+                    c.get("trash_casts"),
+                    c.get("trash_per_pull"),
+                    c.get("trash_cpm"),
+                ))
+        if caster_rows:
+            cur.executemany(
+                """INSERT OR REPLACE INTO raid_debuff_casters (
+                    report_code, raid_date, debuff_name, player_name, class, spec, role,
+                    boss_casts, boss_per_pull, boss_cpm,
+                    trash_casts, trash_per_pull, trash_cpm
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                caster_rows,
+            )
 
     # Raid-wide utility: buffs, cooldowns, MVP awards & rankings
     util_res = root_out["utility"]
@@ -2838,19 +2986,29 @@ def _ingest_report_conn(
                 eid,
                 ename,
                 rd.get("name") or "",
+                rd.get("category") or "utility",
+                rd.get("icon_spell_id"),
                 rd.get("uptime_pct"),
                 rd.get("target_pct"),
                 int(rd.get("uses") or 0),
                 1 if rd.get("low") else 0,
                 rd.get("impact") or "",
+                rd.get("boss_casts_total"),
+                rd.get("boss_casts_per_pull"),
+                rd.get("trash_casts_total"),
+                rd.get("trash_casts_per_pull"),
+                rd.get("trash_uptime_pct"),
+                json.dumps(rd.get("casters") or [], ensure_ascii=False),
             )
             for rd in (perf_res.get("raid_debuffs") or [])
         ]
         cur.executemany(
             """INSERT OR REPLACE INTO raid_debuffs (
                 report_code, raid_date, encounter_id, encounter_name, debuff_name,
-                uptime_pct, target_pct, uses, is_low, impact
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                category, icon_spell_id, uptime_pct, target_pct, uses, is_low, impact,
+                boss_casts_total, boss_casts_per_pull, trash_casts_total,
+                trash_casts_per_pull, trash_uptime_pct, casters_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             debuff_rows,
         )
 
@@ -3832,9 +3990,12 @@ def query_gear(
     else:
         sql += " AND report_code = (SELECT code FROM reports ORDER BY raid_date DESC, fetched_at DESC LIMIT 1)"
     if encounter:
-        ec, ep = _enc_clause(encounter)
-        sql += ec
-        params.extend(ep)
+        if encounter.strip().lower() in ("trash", "__trash__"):
+            sql += " AND encounter_id = -1"
+        else:
+            ec, ep = _enc_clause(encounter)
+            sql += ec
+            params.extend(ep)
     else:
         sql += " AND encounter_id = 0"
     if exceptions_only:
@@ -3869,9 +4030,12 @@ def query_casts(
         sql += " AND report_code = ?"
         params.append(ecode)
     if encounter:
-        ec, ep = _enc_clause(encounter)
-        sql += ec
-        params.extend(ep)
+        if encounter.strip().lower() in ("trash", "__trash__"):
+            sql += " AND encounter_id = -1"
+        else:
+            ec, ep = _enc_clause(encounter)
+            sql += ec
+            params.extend(ep)
     else:
         sql += " AND encounter_id = 0"
     if player:
@@ -3899,6 +4063,62 @@ def query_utility(
     if not ecode:
         return "No archived raids found."
     lines = [f"### Utility, Survivability & MVPs (`{ecode}`)\n"]
+
+    rep_row = conn.execute(
+        "SELECT pulls, trash_pulls, has_trash_casts FROM reports WHERE code = ?", (ecode,)
+    ).fetchone()
+    has_trash = bool(rep_row and rep_row["has_trash_casts"])
+    debuffs = conn.execute(
+        "SELECT * FROM raid_debuffs WHERE report_code = ? AND encounter_id = 0 ORDER BY debuff_name",
+        (ecode,),
+    ).fetchall()
+    if debuffs:
+        dc_by_name: dict[str, list[sqlite3.Row]] = collections.defaultdict(list)
+        for c in conn.execute(
+            "SELECT * FROM raid_debuff_casters WHERE report_code = ? ORDER BY debuff_name, (boss_casts + COALESCE(trash_casts, 0)) DESC, player_name",
+            (ecode,),
+        ).fetchall():
+            dc_by_name[c["debuff_name"]].append(c)
+        lines.append("#### Raid Debuffs & Applicators")
+        hdr = ["Debuff", "Uptime", "Target", "Status", "Boss Casts"]
+        if has_trash:
+            hdr.append("Trash Casts")
+        hdr.append("Casters")
+        d_rows = []
+        for d in debuffs:
+            b_str = (
+                f"{d['boss_casts_total']} ({d['boss_casts_per_pull']:.1f}/p)"
+                if d["boss_casts_total"] is not None
+                else f"{d['uses']} uses"
+            )
+            cs = dc_by_name.get(d["debuff_name"]) or []
+            if cs:
+                c_parts = []
+                for c in cs[:5]:
+                    if has_trash and c["trash_casts"] is not None:
+                        c_parts.append(f"{c['player_name']} (B:{c['boss_casts']}/T:{c['trash_casts']})")
+                    else:
+                        c_parts.append(f"{c['player_name']} ({c['boss_casts']})")
+                c_str = ", ".join(c_parts)
+            else:
+                c_str = "-"
+            row = [
+                d["debuff_name"],
+                f"{d['uptime_pct']:.1f}%" if d["uptime_pct"] is not None else "-",
+                f"{d['target_pct']:.0f}%" if d["target_pct"] is not None else "-",
+                "LOW" if d["is_low"] else "OK",
+                b_str,
+            ]
+            if has_trash:
+                row.append(
+                    f"{d['trash_casts_total']} ({d['trash_casts_per_pull']:.1f}/p)"
+                    if (d["trash_casts_total"] is not None and d["trash_casts_per_pull"] is not None)
+                    else (str(d["trash_casts_total"]) if d["trash_casts_total"] is not None else "-")
+                )
+            row.append(c_str)
+            d_rows.append(row)
+        lines.append(_md_table(hdr, d_rows))
+        lines.append("")
 
     if encounter:
         ec, ep = _enc_clause(encounter)

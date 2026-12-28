@@ -333,6 +333,8 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
         "player_buffs": load_json(os.path.join(tables_dir, "player_buffs.json"), {}),
         "player_casts": load_json(os.path.join(tables_dir, "player_casts.json"), {}),
         "player_healing": load_json(os.path.join(tables_dir, "player_healing.json"), {}),
+        "trash_player_casts": load_json(os.path.join(tables_dir, "trash_player_casts.json"), None),
+        "trash_enemy_debuffs": ((load_json(os.path.join(tables_dir, "trash_enemy_debuffs.json"), {}) or {}).get("data") or {}).get("auras", []),
     }
 
     best_pull = {
@@ -356,6 +358,13 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
 
     boss_fights = [f for f in report.get("fights", []) if (f.get("encounterID") or 0) > 0]
     total_boss_ms = sum(max(0, (f.get("endTime") or 0) - (f.get("startTime") or 0)) for f in boss_fights)
+    trash_fights = [f for f in report.get("fights", []) if (f.get("encounterID") or 0) == 0]
+    meaningful_trash_fights = [
+        f for f in trash_fights
+        if max(0, (f.get("endTime") or 0) - (f.get("startTime") or 0)) >= 5000
+    ] or trash_fights
+    total_trash_ms = sum(max(0, (f.get("endTime") or 0) - (f.get("startTime") or 0)) for f in meaningful_trash_fights)
+    has_trash_data = tables["trash_player_casts"] is not None
     players_by_id = _resolve_players(
         players_raw, best_pull["player_details"],
         tables["damagedone"], tables["healing"], tables["damagetaken"],
@@ -379,6 +388,10 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
         "boss_fights": boss_fights,
         "boss_fights_by_id": {f["id"]: f for f in boss_fights},
         "total_boss_ms": total_boss_ms,
+        "trash_fights": trash_fights,
+        "meaningful_trash_fights": meaningful_trash_fights,
+        "total_trash_ms": total_trash_ms,
+        "has_trash_data": has_trash_data,
         "players": sorted(players_by_id.values(), key=lambda x: x["name"].lower()),
         "players_by_id": players_by_id,
         "players_by_name": {p["name"]: p for p in players_by_id.values()},

@@ -500,6 +500,38 @@ def _archive_encounter(
     return meta
 
 
+def _fetch_trash_tables(
+    cli: wcl.WclClient,
+    code: str,
+    fights: list[dict[str, Any]],
+    player_ids: list[int],
+    out: str,
+) -> tuple[dict[str, list[dict[str, Any]]] | None, int]:
+    """Fetch per-player trash Casts and enemy Debuffs tables (best-effort)."""
+    trash_fights = [f for f in fights if (f.get("encounterID") or 0) == 0]
+    trash_ids = [f["id"] for f in trash_fights]
+    meaningful_trash = [
+        f for f in trash_fights
+        if max(0, (f.get("endTime") or 0) - (f.get("startTime") or 0)) >= 5000
+    ] or trash_fights
+    if not trash_ids or not player_ids:
+        return None, len(meaningful_trash)
+    trash_pcasts: dict[str, list[dict[str, Any]]] | None = None
+    try:
+        trash_pcasts = wcl.fetch_player_casts_batch(cli, code, trash_ids, player_ids)
+        wcl.dump_json(os.path.join(out, "tables", "trash_player_casts.json"), trash_pcasts)
+        trash_deb = wcl.fetch_table(cli, code, "Debuffs", trash_ids, hostility="Enemies")
+        wcl.dump_json(os.path.join(out, "tables", "trash_enemy_debuffs.json"), trash_deb)
+        deb_rows = (trash_deb.get("data") or {}).get("auras") or []
+        print(
+            f"  trash tables ({len(meaningful_trash)}/{len(trash_fights)} pulls >=5s): "
+            f"casts={len(trash_pcasts)}, enemy_debuffs={len(deb_rows)}"
+        )
+    except wcl.WclError as e:
+        print(f"    warn trash tables: {e}")
+    return trash_pcasts, len(meaningful_trash)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Archive a Warcraft Logs report into data/<code>/ (v4 multi-boss).")
     ap.add_argument("report", help="Warcraft Logs report code or URL")
@@ -507,11 +539,46 @@ def main() -> None:
     ap.add_argument("--label", default=None, help="Friendly label for manifest.json")
     ap.add_argument("--include-trash", action="store_true", help="Include trash fights if no boss pulls exist")
     ap.add_argument("--all-positions", action="store_true", help="Fetch positioning telemetry for 0-death farm kills too")
+    ap.add_argument("--trash-only", action="store_true", help="Backfill trash casts & enemy debuffs for an existing archive")
     args = ap.parse_args()
 
     code = wcl.report_code(args.report)
     site = args.site or wcl.detect_site(args.report, default="forever")
     cli = wcl.client(site)
+
+    out = os.path.join(ROOT, "data", code)
+    if args.trash_only:
+        rep_path = os.path.join(out, "report.json")
+        players_path = os.path.join(out, "players.json")
+        man_path = os.path.join(out, "manifest.json")
+        if not (os.path.isfile(rep_path) and os.path.isfile(players_path) and os.path.isfile(man_path)):
+            raise SystemExit(f"Archive {code} missing report.json/players.json/manifest.json in {out}.")
+        with open(rep_path, encoding="utf-8") as fh:
+            rep_local = json.load(fh)
+        with open(players_path, encoding="utf-8") as fh:
+            players_local = json.load(fh)
+        with open(man_path, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        player_ids = [p["id"] for p in players_local if isinstance(p.get("id"), int)]
+        os.makedirs(os.path.join(out, "tables"), exist_ok=True)
+        print(f"Backfilling trash tables for {code} (site={site}, host={cli.host})...")
+        trash_pcasts, trash_pull_cnt = _fetch_trash_tables(
+            cli, code, rep_local.get("fights") or [], player_ids, out,
+        )
+        manifest["trash_pulls"] = trash_pull_cnt
+        manifest["has_trash_casts"] = trash_pcasts is not None
+        manifest["rate_limit"] = cli.last_rate_limit
+        wcl.dump_json(man_path, manifest)
+        try:
+            import raid_db  # noqa: E402
+            db_info = raid_db.build_db(data_dir=os.path.join(ROOT, "data"), ref_dir=os.path.join(ROOT, "reference"), report_code=code)
+            print(f"Updated SQLite index -> {db_info['db_path']} ({db_info['mode']}, {db_info['elapsed_s']}s)")
+        except Exception as exc:
+            print(f"WARNING: failed to update SQLite index: {exc}", file=sys.stderr)
+        if cli.last_rate_limit:
+            rl = cli.last_rate_limit
+            print(f"WCL API points spent this hour: {rl.get('pointsSpentThisHour')} / {rl.get('limitPerHour')}")
+        return
 
     print(f"Fetching report {code} (site={site}, host={cli.host})...")
     raw = wcl.fetch_report_meta(cli, code)
@@ -522,7 +589,8 @@ def main() -> None:
         dur = round((e - s) / 1000) if isinstance(s, (int, float)) and isinstance(e, (int, float)) else None
         fights.append({**f, "duration_s": dur})
 
-    boss_fights = [f for f in fights if (f.get("encounterID") or 0) > 0]
+    real_boss_fights = [f for f in fights if (f.get("encounterID") or 0) > 0]
+    boss_fights = real_boss_fights
     if not boss_fights:
         if args.include_trash:
             boss_fights = fights
@@ -530,7 +598,6 @@ def main() -> None:
             raise SystemExit("Report has no boss fights (encounterID > 0). Pass --include-trash to archive trash.")
     boss_ids = [f["id"] for f in boss_fights]
 
-    out = os.path.join(ROOT, "data", code)
     os.makedirs(os.path.join(out, "tables", "best_pull"), exist_ok=True)
     os.makedirs(os.path.join(out, "events"), exist_ok=True)
     os.makedirs(os.path.join(out, "encounters"), exist_ok=True)
@@ -595,6 +662,12 @@ def main() -> None:
     pheal = wcl.fetch_player_healing_batch(cli, code, boss_ids, healer_like_ids)
     wcl.dump_json(os.path.join(out, "tables", "player_healing.json"), pheal)
     print(f"  per-player tables: buffs={len(pbuffs)}, casts={len(pcasts)}, healing={len(pheal)}")
+
+    # 5b. Trash per-player casts & enemy debuffs (when report has real boss fights)
+    trash_pcasts: dict[str, list[dict[str, Any]]] | None = None
+    trash_pull_cnt = 0
+    if real_boss_fights:
+        trash_pcasts, trash_pull_cnt = _fetch_trash_tables(cli, code, fights, player_ids, out)
 
     # 6. Overall best pull snapshot (prefers unresolved progression boss if wipes exist? No, keep shortest kill / best wipe for v3 compat)
     kills = [f for f in boss_fights if f.get("kill")]
@@ -683,6 +756,8 @@ def main() -> None:
         "encounters": enc_summaries,
         "boss_fight_ids": boss_ids,
         "boss_pulls": len(boss_ids),
+        "trash_pulls": trash_pull_cnt,
+        "has_trash_casts": trash_pcasts is not None,
         "kills": len(kills),
         "wipes": len(wipes),
         "best_pull": {

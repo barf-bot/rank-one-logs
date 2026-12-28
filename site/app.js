@@ -214,6 +214,8 @@
     document.querySelectorAll(".player-name.is-highlighted").forEach((sp) => sp.classList.remove("is-highlighted"));
     document.querySelectorAll("details.has-player-match").forEach((d) => d.classList.remove("has-player-match"));
     document.querySelectorAll("details.is-filtered-out").forEach((d) => d.classList.remove("is-filtered-out"));
+    document.querySelectorAll(".debuff-card.player-highlight").forEach((c) => c.classList.remove("player-highlight"));
+    document.querySelectorAll(".debuff-card.is-filtered-out").forEach((c) => c.classList.remove("is-filtered-out"));
 
     if (!name) {
       filterOnlyMode = false;
@@ -244,6 +246,13 @@
       } else if (filterOnlyMode) {
         d.open = false;
         d.classList.add("is-filtered-out");
+      }
+    });
+    document.querySelectorAll(".debuff-card[data-players]").forEach((c) => {
+      if (c.dataset.players.includes(token)) {
+        c.classList.add("player-highlight");
+      } else if (filterOnlyMode) {
+        c.classList.add("is-filtered-out");
       }
     });
     document.body.classList.toggle("is-player-filtered", filterOnlyMode);

@@ -39,15 +39,15 @@ Available `raid_logs` actions:
 - `action="mechanics" [, encounter="...", player="...", classification="...", flagged_only=true/false]` — flagged spells or per-player hit totals
 - `action="gear" [, player="...", encounter="...", exceptions_only=true/false, mode="diff"]` — roster enchant/weak-slot exceptions, exact best-pull gear snapshot per boss, OR `mode="diff"` for automatic WoWSims BiS / Pre-BiS upgrade diff, drop sources & recommended enchants/consumables
 - `action="attendance" [, zone="...", player="..."]` — consolidated raid attendance, current streak & role coverage (resolves Mains ↔ Alts via `reference/roster.json`)
-- `action="casts" [, encounter="...", player="...", ability="sunder"]` — ability cast counts & encounter-scoped CPM
-- `action="utility" [, report="...", encounter="..."]` — tank survivability, raid buff coverage, major cooldown usage, and Raid MVPs
+- `action="casts" [, encounter="...", player="...", ability="sunder"]` — ability cast counts & encounter-scoped CPM (pass `encounter="trash"` for trash pulls, `encounter_id = -1` / `__TRASH__`; default is boss pulls combined, `encounter_id = 0` / `__RAID__`)
+- `action="utility" [, report="...", encounter="..."]` — comp-aware Raid Debuffs & Applicators (boss uptime + per-player boss & trash casts/pull for Sunder, Faerie Fire, Demo Shout/Roar, Thunder Clap, Warlock Curses, Judgements, Hunter's Mark, etc.), tank survivability, raid buff coverage, major cooldown usage, and Raid MVPs
 - `action="rules" [, encounter="..."]` — curated boss rules, spread yards, tank-swap rules, empirical Top-Clean baselines, and analysis notes
 - `action="sim" [, spec="...", item="...", enchant="...", consumable="...", tier="bis|prebis", limit=25]` — WoWSims Forever BiS/Pre-BiS presets, items, enchants, and consumables (open to all Discord users)
 - `action="audits" [, slug="...", report="...", player="..."]` — list structured audits or read one full audit (metrics, findings, priorities)
 - `action="annotations" [, report="...", encounter="...", player="..."]` — list coaching/tactical annotations attached to a raid/boss/player
 - `action="compare" [, encounter="...", player="..."]` — multi-raid progression & delta
 - `action="schema"` — list all SQLite tables & columns (call before writing custom SQL)
-- `action="sql", query="SELECT ..."` — any single read-only `SELECT`/`WITH` query for ad-hoc cross-raid questions
+- `action="sql", query="SELECT ..."` — any single read-only `SELECT`/`WITH` query for ad-hoc cross-raid questions (`raid_debuffs` with `encounter_id = 0` and `raid_debuff_casters` store raid-wide debuff uptimes and per-player boss/trash casts directly)
 
 **Discord-ID & Alt auto-resolution:** Passing a player's Discord mention/ID (`<@123...>` or `123...`), `discord_name`, main name, or alt name to `player`, `gear`, or `attendance` automatically resolves linked characters via `reference/roster.json`. For item-compare questions (*"is Item X better than what I wore?"*), use `wowsims_compare` when enabled.
 

@@ -34,6 +34,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 WCL_ICON_BASE = "https://assets.rpglogs.com/img/warcraft"
 WOWHEAD_FOREVER_ITEM_URL = "https://www.wowhead.com/forever/item={item_id}"
+WOWHEAD_FOREVER_SPELL_URL = "https://www.wowhead.com/forever/spell={spell_id}"
 CONSUME_NAME_ALIASES: dict[str, str] = {
     "elixir of firepower": "elixir of fire power",
     "fire power": "elixir of fire power",
@@ -131,6 +132,41 @@ def render_wowhead_item_link(
 ) -> str:
     c_attr = f' class="{esc(cls)}"' if cls else ""
     url = wowhead_item_url(item_id)
+    if url:
+        a_attr = f' aria-label="{esc(aria_label)}"' if aria_label else ""
+        return (
+            f'<a{c_attr} href="{esc(url)}" target="_blank" '
+            f'rel="noopener noreferrer"{a_attr}>{inner_html}</a>'
+        )
+    if fallback_tag:
+        t_attr = f' title="{esc(fallback_title)}"' if fallback_title else ""
+        return f"<{fallback_tag}{c_attr}{t_attr}>{inner_html}</{fallback_tag}>"
+    return inner_html
+
+
+def wowhead_spell_url(spell_id: int | None) -> str | None:
+    if spell_id is None:
+        return None
+    try:
+        sid = int(spell_id)
+    except (TypeError, ValueError):
+        return None
+    if sid <= 0:
+        return None
+    return WOWHEAD_FOREVER_SPELL_URL.format(spell_id=sid)
+
+
+def render_wowhead_spell_link(
+    inner_html: str,
+    spell_id: int | None,
+    *,
+    cls: str = "spell-link",
+    aria_label: str = "",
+    fallback_tag: str = "span",
+    fallback_title: str = "",
+) -> str:
+    c_attr = f' class="{esc(cls)}"' if cls else ""
+    url = wowhead_spell_url(spell_id)
     if url:
         a_attr = f' aria-label="{esc(aria_label)}"' if aria_label else ""
         return (
@@ -2014,7 +2050,9 @@ def _render_boss_deep_dive_section(
             rd_trs = []
             for rd in debuff_rows:
                 d_ic = icons.ability_icon_html(rd["debuff_name"], 16)
-                d_cell = f'<span class="icon-inline">{d_ic}<span>{esc(rd["debuff_name"])}</span></span>' if d_ic else esc(rd["debuff_name"])
+                d_inner = f'<span class="icon-inline">{d_ic}<span>{esc(rd["debuff_name"])}</span></span>' if d_ic else esc(rd["debuff_name"])
+                d_spell_id = rd["icon_spell_id"] if "icon_spell_id" in rd.keys() else None
+                d_cell = render_wowhead_spell_link(d_inner, d_spell_id, cls="debuff-name-link", fallback_tag="")
                 st_pill = render_badge("LOW", "pill-med") if rd["is_low"] else render_badge("OK", "pill-ok")
                 tgt = float(rd["target_pct"]) if rd["target_pct"] is not None else 80.0
                 up_html = (
@@ -3026,6 +3064,175 @@ def _render_delta_vs_last_raid_banner(
     )
 
 
+_DEBUFF_CAT_ORDER = {
+    "armor": 0,
+    "mitigation": 1,
+    "curse": 2,
+    "raid_utility": 3,
+    "dps": 4,
+}
+
+
+def _render_raid_debuffs_cards(
+    conn: sqlite3.Connection,
+    rep: sqlite3.Row,
+    roster: RosterLookup,
+    icons: IconCatalog,
+) -> tuple[str, set[str]]:
+    code = rep["code"]
+    debuffs = conn.execute(
+        "SELECT * FROM raid_debuffs WHERE report_code = ? AND encounter_id = 0",
+        (code,),
+    ).fetchall()
+    if not debuffs:
+        return "", set()
+
+    debuffs = sorted(
+        debuffs,
+        key=lambda r: (_DEBUFF_CAT_ORDER.get(r["category"] or "", 9), (r["debuff_name"] or "").lower()),
+    )
+    casters_by_debuff: dict[str, list[sqlite3.Row]] = {}
+    for c in conn.execute(
+        """SELECT * FROM raid_debuff_casters
+           WHERE report_code = ?
+           ORDER BY debuff_name, (boss_casts + COALESCE(trash_casts, 0)) DESC,
+                    CASE WHEN role = 'tank' THEN 0 ELSE 1 END, LOWER(player_name)""",
+        (code,),
+    ).fetchall():
+        casters_by_debuff.setdefault(c["debuff_name"], []).append(c)
+
+    has_trash = bool(rep["has_trash_casts"]) if "has_trash_casts" in rep.keys() else False
+    boss_pulls = int(rep["pulls"] or 0)
+    trash_pulls = int(rep["trash_pulls"] or 0) if "trash_pulls" in rep.keys() else 0
+
+    low_count = sum(1 for r in debuffs if r["is_low"])
+    status_badge = (
+        render_badge(f"{low_count} below target", "pill-med")
+        if low_count
+        else render_badge("All targets met", "pill-ok")
+    )
+    meta_parts = [f"{boss_pulls} boss pull{'s' if boss_pulls != 1 else ''}"]
+    if has_trash and trash_pulls > 0:
+        meta_parts.append(f"{trash_pulls} trash pull{'s' if trash_pulls != 1 else ''}")
+
+    cards_html: list[str] = []
+    panel_players: set[str] = set()
+    for rd in debuffs:
+        dname = rd["debuff_name"] or ""
+        up = float(rd["uptime_pct"] or 0.0)
+        tgt = float(rd["target_pct"]) if rd["target_pct"] is not None else 80.0
+        is_low = bool(rd["is_low"])
+        if up >= tgt or (not is_low and up >= tgt - 5.0):
+            tone = "good"
+        elif is_low and up < max(25.0, tgt - 25.0):
+            tone = "bad"
+        elif is_low:
+            tone = "warn"
+        else:
+            tone = "neutral"
+
+        d_ic = icons.ability_icon_html(dname, 18, eager=True)
+        d_inner = f'{d_ic}<span class="debuff-name-text">{esc(dname)}</span>'
+        d_link = render_wowhead_spell_link(
+            d_inner,
+            rd["icon_spell_id"] if "icon_spell_id" in rd.keys() else None,
+            cls="debuff-name-link",
+            fallback_tag="span",
+        )
+
+        fill_pct = max(0.0, min(100.0, up))
+        tick_pct = max(0.0, min(100.0, tgt))
+        bar_html = (
+            f'<div class="debuff-bar tone-{tone}">'
+            f'<div class="debuff-bar-fill" style="width:{fill_pct:.1f}%"></div>'
+            f'<span class="debuff-bar-tick" style="left:{tick_pct:.1f}%"></span>'
+            f"</div>"
+        )
+
+        b_tot = rd["boss_casts_total"]
+        b_pp = rd["boss_casts_per_pull"]
+        t_tot = rd["trash_casts_total"]
+        t_pp = rd["trash_casts_per_pull"]
+        if b_tot is not None:
+            b_pp_s = f" ({b_pp:.1f}/p)" if b_pp is not None else ""
+            tot_parts = [f'<span>Boss <strong>{int(b_tot)}</strong>{esc(b_pp_s)}</span>']
+            if has_trash and t_tot is not None:
+                t_pp_s = f" ({t_pp:.1f}/p)" if t_pp is not None else ""
+                tot_parts.append(f'<span>Trash <strong>{int(t_tot)}</strong>{esc(t_pp_s)}</span>')
+            totals_html = f'<div class="debuff-totals">{"".join(tot_parts)}</div>'
+        else:
+            uses = int(rd["uses"] or 0)
+            totals_html = f'<div class="debuff-totals"><span>Boss uses <strong>{uses}</strong></span></div>'
+
+        casters = casters_by_debuff.get(dname) or []
+        card_players: set[str] = set()
+        casters_html = ""
+        if casters:
+            c_rows: list[str] = []
+            if has_trash:
+                c_rows.append(
+                    '<div class="debuff-caster-head">'
+                    '<span>Player</span><span class="num">Boss</span><span class="num">Trash</span>'
+                    "</div>"
+                )
+            for c in casters[:4]:
+                pname = c["player_name"]
+                card_players.add(pname)
+                panel_players.add(pname)
+                bc = int(c["boss_casts"] or 0)
+                bpp = c["boss_per_pull"]
+                tc = c["trash_casts"]
+                tpp = c["trash_per_pull"]
+                b_zero_cls = " flag-bad" if (bc == 0 and is_low) else (" muted" if bc == 0 else "")
+                b_sub = f'<span class="debuff-cast-sub">{bpp:.1f}/p</span>' if (bpp is not None and bc > 0) else ""
+                b_cell = f'<span class="debuff-cast-num{b_zero_cls}">{bc}{b_sub}</span>'
+                p_chip = render_player_chip(
+                    pname, roster, icons, size=14,
+                    role_override=c["role"], cls_override=c["class"],
+                )
+                if has_trash:
+                    if tc is not None:
+                        tc_i = int(tc)
+                        t_zero_cls = " muted" if tc_i == 0 else ""
+                        t_sub = f'<span class="debuff-cast-sub">{tpp:.1f}/p</span>' if (tpp is not None and tc_i > 0) else ""
+                        t_cell = f'<span class="debuff-cast-num{t_zero_cls}">{tc_i}{t_sub}</span>'
+                    else:
+                        t_cell = '<span class="debuff-cast-num muted">-</span>'
+                    c_rows.append(f'<div class="debuff-caster-row has-trash">{p_chip}{b_cell}{t_cell}</div>')
+                else:
+                    c_rows.append(f'<div class="debuff-caster-row">{p_chip}{b_cell}</div>')
+            if len(casters) > 4:
+                c_rows.append(f'<div class="debuff-caster-more muted">+{len(casters) - 4} more</div>')
+            casters_html = f'<div class="debuff-casters">{"".join(c_rows)}</div>'
+
+        dp = f' data-players="|{"|".join(sorted(card_players))}|"' if card_players else ""
+        cards_html.append(
+            f'<article class="debuff-card tone-{tone}"{dp}>'
+            f'<div class="debuff-card-head">'
+            f"{d_link}"
+            f'<span class="debuff-uptime">{up:.0f}%<span class="debuff-target">/{tgt:.0f}%</span></span>'
+            f"</div>"
+            f"{bar_html}"
+            f"{totals_html}"
+            f"{casters_html}"
+            f"</article>"
+        )
+
+    panel_html = (
+        f'<section class="debuff-overview-panel" id="raid-debuffs-overview" aria-label="Raid debuffs and applicators">'
+        f'<div class="debuff-panel-head">'
+        f'<div class="debuff-panel-title-wrap">'
+        f'<span class="debuff-panel-title">Raid Debuffs &amp; Applicators</span>'
+        f'<span class="debuff-panel-meta">{esc(" · ".join(meta_parts))}</span>'
+        f"</div>"
+        f"{status_badge}"
+        f"</div>"
+        f'<div class="debuff-card-grid">{"".join(cards_html)}</div>'
+        f"</section>"
+    )
+    return panel_html, panel_players
+
+
 def render_raid_report_page(
     conn: sqlite3.Connection,
     rep: sqlite3.Row,
@@ -3225,6 +3432,9 @@ def render_raid_report_page(
     delta_banner_html = _render_delta_vs_last_raid_banner(
         conn, rep, encs, readiness_rows, prev_rep, prev_encs_by_eid, prev_early_d, prev_miss_ench, icons,
     )
+    debuffs_panel_html, _ = _render_raid_debuffs_cards(conn, rep, roster, icons)
+    if debuffs_panel_html:
+        jump_items.insert(0, ("raid-debuffs-overview", "Debuffs"))
 
     # Roster dropdown + Filter Only button
     roster_opts = ['<option value="">Highlight player…</option>']
@@ -3318,6 +3528,7 @@ def render_raid_report_page(
   <div class="player-focus-bar" id="player-focus-bar" hidden></div>
   {kpi_strip_html}
   {delta_banner_html}
+  {debuffs_panel_html}
   {"".join(sections_html)}
 </main>
 """

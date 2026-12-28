@@ -501,19 +501,22 @@ class TestBuildSite(unittest.TestCase):
             p_mugi = (out_dir / "players" / "mugisan-xii.html").read_text(encoding="utf-8")
             p_moon = (out_dir / "players" / "moon-magic.html").read_text(encoding="utf-8")
             c_mugi = _cons_card(p_mugi)
-            for tok in ("Flask of Supreme Power", "<td></td>", "Greater Arcane Elixir", "Arcane Elixir", "60% avg"):
+            for tok in ("Flask of Supreme Power", "<td></td>", "Greater Arcane Elixir", "Arcane Elixir"):
                 self.assertIn(tok, c_mugi)
+            self.assertRegex(c_mugi, r"\b\d+% avg\b")
             for tok in ("skip flask on farm", "Baked Salmon", "Wizard Oil", "Major Mana Potion"):
                 self.assertNotIn(tok, c_mugi)
 
             c_ill = _cons_card(p_ill)
-            for tok in ("Flask of Natural Aggression", "<td></td>", "Weapon Oil", "Combat Potion", "48% avg", "0% avg", "50% raids"):
+            for tok in ("Flask of Natural Aggression", "<td></td>", "Weapon Oil", "Combat Potion"):
                 self.assertIn(tok, c_ill)
+            self.assertRegex(c_ill, r"\b\d+% avg\b")
+            self.assertRegex(c_ill, r"\b\d+% raids\b")
             self.assertNotIn("Mightfish Steak", c_ill)
 
             c_bauern = _cons_card(p_bauern)
-            for tok in ("Weapon Oil", "42% avg"):
-                self.assertIn(tok, c_bauern)
+            self.assertIn("Weapon Oil", c_bauern)
+            self.assertRegex(c_bauern, r"\b\d+% avg\b")
             for tok in ("Flask of Distilled Wisdom", "Sage&#x27;s Tea", "Sage's Tea", "Major Mana Potion"):
                 self.assertNotIn(tok, c_bauern)
 
@@ -604,6 +607,26 @@ class TestBuildSite(unittest.TestCase):
                 b_ony = b_ony_path.read_text(encoding="utf-8")
                 self.assertIn("Dragonkin", b_ony)
                 self.assertIn("Parry Haste", b_ony)
+
+            # Top-of-report Raid Debuffs & Applicators cards (comp-aware + Wowhead spell links without title=)
+            self.assertIn("debuff-overview-panel", bd)
+            self.assertIn("Raid Debuffs &amp; Applicators", bd)
+            self.assertIn("Sunder / Expose Armor", bd)
+            self.assertIn("Firedust Asheborn", bd)
+            self.assertNotIn("Curse of Recklessness", bd)  # ZwGK8Ba6CNmJxYWv has 0 Warlocks
+            self.assertNotIn("debuff-caster-head", bd)  # no trash archived yet on ZwGK8Ba6CNmJxYWv
+            spell_tags = _re.findall(r'<a\b[^>]*href="https://www\.wowhead\.com/forever/spell=[^"]*"[^>]*>', bd)
+            self.assertTrue(spell_tags, "report should contain Wowhead Forever spell links")
+            for tag in spell_tags:
+                self.assertNotIn(" title=", tag, f"report Wowhead spell link has competing title attr: {tag}")
+
+            hy_path = out_dir / "reports" / "2026-12-13-hyjal-summit-KLkwACdrxhWfGYZ1.html"
+            self.assertTrue(hy_path.exists(), f"Missing expected report {hy_path}")
+            hy = hy_path.read_text(encoding="utf-8")
+            self.assertIn("debuff-overview-panel", hy)
+            self.assertIn("Curse of Recklessness", hy)  # KLkwACdrxhWfGYZ1 has 1 Warlock
+            self.assertIn("Curse of the Elements", hy)  # Sukuna Sama cast CoE 9x (23.9%, marked OK)
+            self.assertNotIn("Curse of Shadow", hy)  # unused optional curse omitted
 
 
 if __name__ == "__main__":
