@@ -42,6 +42,43 @@ DISPEL_SCHOOL_CLASSES = {
 ELEVATED_UNAVOIDABLE_RATIO = 1.65
 ELEVATED_SPREAD_RATIO = 1.75
 
+NON_PERSONAL_MECHANIC_KINDS = frozenset({
+    "raid_aoe",
+    "raid_dot",
+    "boss_aura",
+    "dispel_drops_hazard",
+    "dispel_bomb",
+})
+
+RAID_WIDE_MECHANIC_KINDS = frozenset({
+    "raid_aoe",
+    "raid_dot",
+    "boss_aura",
+})
+
+
+def is_personal_avoidable_mechanic(u: dict[str, Any]) -> bool:
+    """True when a flagged mechanic can be fairly attributed to individual players."""
+    if not u.get("flagged"):
+        return False
+    if u.get("attribution_mode") == "fault":
+        return True
+    if u.get("classification") == "unavoidable_raid":
+        return False
+    if (u.get("mechanic_kind") or "").lower() in NON_PERSONAL_MECHANIC_KINDS:
+        return False
+    return True
+
+
+def is_raid_wide_unavoidable_mechanic(u: dict[str, Any]) -> bool:
+    """True for unavoidable raid-wide pulses/DoTs/auras (heal/mitigation check, not personal blame)."""
+    if u.get("attribution_mode") == "fault":
+        return False
+    return (
+        u.get("classification") == "unavoidable_raid"
+        or (u.get("mechanic_kind") or "").lower() in RAID_WIDE_MECHANIC_KINDS
+    )
+
 MECHANIC_CLASSIFICATIONS = (
     "strictly_avoidable",
     "tank_only",

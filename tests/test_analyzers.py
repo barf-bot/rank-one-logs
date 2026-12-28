@@ -1908,6 +1908,54 @@ class UtilityRaidBuffsTests(unittest.TestCase):
         self.assertEqual(rows["Slacker"]["gaps"][0]["text"], "0 dispels on Ruination (Sylvestris Dusksong)")
         self.assertEqual(rows["Slacker"]["fix"], "Help decurse (Ruination) on Sylvestris Dusksong")
 
+    def test_utility_aggregates_enc_mech_avoidable_issue_14(self):
+        from analyzers import utility as util_mod
+
+        bundle = {
+            "players": [
+                {"id": 1, "name": "Oldy Jr", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps"},
+                {"id": 2, "name": "Clean Mage", "class": "Mage", "spec": "Mage-Fire", "role": "dps", "subrole": "caster_dps"},
+            ],
+            "players_by_id": {
+                1: {"id": 1, "name": "Oldy Jr", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps"},
+                2: {"id": 2, "name": "Clean Mage", "class": "Mage", "spec": "Mage-Fire", "role": "dps", "subrole": "caster_dps"},
+            },
+            "boss_fights": [{"id": 1, "startTime": 0, "endTime": 60000}],
+            "total_boss_ms": 60000,
+            "tables": {"player_buffs": {}, "player_casts": {}, "casts": []},
+            "events": {},
+            "ref_cooldowns": {},
+            "ref_wowsims_buffs": {},
+        }
+        enc_mechs = [
+            {
+                "unified": [
+                    {
+                        "ability": "Cosmic Wrath",
+                        "classification": "tank_only",
+                        "mechanic_kind": "targeted_hit",
+                        "flagged": True,
+                        "attribution_mode": "damage_taken",
+                        "offenders": [{"name": "Oldy Jr", "total": 11717}],
+                    },
+                    {
+                        "ability": "Lunar Venting",
+                        "classification": "unavoidable_raid",
+                        "mechanic_kind": "raid_aoe",
+                        "flagged": True,
+                        "attribution_mode": "damage_taken",
+                        "offenders": [{"name": "Clean Mage", "total": 50000}],
+                    },
+                ]
+            }
+        ]
+        res = util_mod.analyze(bundle, enc_mech_results=enc_mechs)
+        by_name = {r["name"]: r for r in res["mvp_rankings"]}
+        self.assertEqual(by_name["Oldy Jr"]["avoidable_dmg"], 11717)
+        self.assertEqual(by_name["Clean Mage"]["avoidable_dmg"], 0)
+        clean_award = next(a for a in res["awards"] if a["award"] == "Cleanest Mechanics")
+        self.assertEqual(clean_award["player"], "Clean Mage")
+
 
 if __name__ == "__main__":
     unittest.main()

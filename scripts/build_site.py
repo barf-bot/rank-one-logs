@@ -1497,6 +1497,21 @@ def _render_priorities_section(
         key = (int(mo["encounter_id"]), (mo["ability_name"] or "").strip().lower())
         off_map.setdefault(key, []).append(mo)
 
+    # Pre-load mechanic classification/kind metadata for raid-wide unavoidable summaries
+    mech_meta: dict[tuple[int, str], sqlite3.Row] = {}
+    for mm in conn.execute(
+        """SELECT m.encounter_id, m.ability_name, m.classification,
+                  COALESCE(mr.mechanic_kind, '') AS mechanic_kind,
+                  m.total_raid_dmg, m.our_nt_dpm, m.base_nt_dpm, m.attribution_mode
+           FROM mechanics m
+           LEFT JOIN mechanic_rules mr
+             ON mr.encounter_id = m.encounter_id
+            AND LOWER(mr.ability_name) = LOWER(m.ability_name)
+           WHERE m.report_code = ?""",
+        (code,),
+    ).fetchall():
+        mech_meta[(int(mm["encounter_id"]), (mm["ability_name"] or "").strip().lower())] = mm
+
     btargets = boss_targets or {}
     cards_html: list[str] = []
     sec_players: set[str] = set()
@@ -1563,10 +1578,82 @@ def _render_priorities_section(
             f"</div></div>"
         )
 
-        # Middle: top 5 offenders with quick numbers, fallback to owners_json / owner_text
+        # Middle: top 5 offenders, raid-wide mitigation summary, or starved-death player/pull rows
         off_rows_html: list[str] = []
-        matched_off = off_map.get((int(eid), ab_name.strip().lower()), []) if (eid is not None and ab_name) else []
-        if matched_off:
+        ftype = (r["finding_type"] or "").strip().lower()
+        mm_key = (int(eid), ab_name.strip().lower()) if (eid is not None and ab_name) else None
+        mm = mech_meta.get(mm_key) if mm_key is not None else None
+        is_raid_wide_unav = bool(
+            ftype == "mechanic"
+            and mm is not None
+            and (mm["attribution_mode"] or "") != "fault"
+            and (
+                (mm["classification"] or "") == "unavoidable_raid"
+                or (mm["mechanic_kind"] or "").lower() in {"raid_aoe", "raid_dot", "boss_aura"}
+            )
+        )
+        matched_off = off_map.get(mm_key, []) if (mm_key is not None and not is_raid_wide_unav) else []
+        if is_raid_wide_unav and mm is not None:
+            mkind = (mm["mechanic_kind"] or "").lower()
+            rw_lbl = "Raid-wide AoE" if mkind == "raid_aoe" else ("Raid-wide DoT" if mkind == "raid_dot" else "Raid-wide")
+            off_rows_html.append(
+                f'<div class="prio-offender-row">'
+                f'{render_badge(rw_lbl, "pill-neutral")}'
+                f'<span class="prio-offender-val">{fmt_num(mm["total_raid_dmg"] or 0)} raid dmg</span>'
+                f'</div>'
+            )
+            if mm["our_nt_dpm"] is not None:
+                base_s = f' vs {fmt_num(mm["base_nt_dpm"])}/m clean' if mm["base_nt_dpm"] else ""
+                off_rows_html.append(
+                    f'<div class="prio-offender-fallback muted">{fmt_num(mm["our_nt_dpm"])}/m{esc(base_s)}</div>'
+                )
+        elif ftype == "starved_deaths" and eid is not None:
+            st_rows = conn.execute(
+                """SELECT fight_id, player_name, player_class, role, spec,
+                          healing_total, killing_blow, danger_s
+                   FROM deaths
+                   WHERE report_code = ? AND encounter_id = ?
+                     AND is_early = 1 AND category = 'starved'
+                   ORDER BY fight_id ASC, offset_s ASC""",
+                (code, int(eid)),
+            ).fetchall()
+            by_p: dict[str, list[sqlite3.Row]] = {}
+            for sr in st_rows:
+                by_p.setdefault(sr["player_name"], []).append(sr)
+            ranked_st = sorted(
+                by_p.items(),
+                key=lambda kv: (-len(kv[1]), int(kv[1][0]["fight_id"] or 0), kv[0].lower()),
+            )
+            if ranked_st:
+                for pn, srs in ranked_st[:5]:
+                    row_p.add(pn)
+                    first = srs[0]
+                    p_chip = render_player_chip(
+                        pn, roster, icons, size=14,
+                        role_override=first["role"], cls_override=first["player_class"],
+                        spec_override=first["spec"], eager=True,
+                    )
+                    pulls_s = ", ".join(f"#{int(s['fight_id'])}" for s in srs[:3] if s["fight_id"] is not None)
+                    if len(srs) > 3:
+                        pulls_s += f" (+{len(srs) - 3})"
+                    zero_cnt = sum(1 for s in srs if int(s["healing_total"] or 0) == 0)
+                    if zero_cnt == len(srs):
+                        heal_s = "0 heal"
+                    elif len(srs) == 1:
+                        heal_s = f"{fmt_num(int(srs[0]['healing_total'] or 0))} heal"
+                    else:
+                        heal_s = f"{zero_cnt}/{len(srs)} @0 heal"
+                    tip_bits = []
+                    for s in srs[:3]:
+                        kb = str(s["killing_blow"] or "").strip()
+                        ds_v = f"{float(s['danger_s']):.1f}s" if s["danger_s"] is not None else ""
+                        tip_bits.append(f"#{int(s['fight_id'])}: {kb or 'death'} ({fmt_num(int(s['healing_total'] or 0))} heal{', ' + ds_v if ds_v else ''})")
+                    t_attr = f' title="{esc(" · ".join(tip_bits))}"' if tip_bits else ""
+                    val_html = f'<span class="prio-offender-val"{t_attr}>{_link_pull_refs(esc(f"{pulls_s} · {heal_s}"), source_url)}</span>'
+                    off_rows_html.append(f'<div class="prio-offender-row">{p_chip}{val_html}</div>')
+            else:
+                off_rows_html.append(f'<div class="prio-offender-fallback muted">{esc(r["owner_text"] or "Healers / All")}</div>')
+        elif matched_off:
             for mo in matched_off[:5]:
                 pn = mo["player_name"]
                 row_p.add(pn)

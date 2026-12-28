@@ -2793,8 +2793,10 @@ def _ingest_report_conn(
     root_early_map = dict(root_out["wipes"].get("early_by_player") or [])
     root_pulls = max(1, int(manifest.get("boss_pulls") or 1))
     root_avoid_map: dict[str, int] = {}
-    for u in root_out["mechanics"].get("unified") or []:
-        if u.get("flagged"):
+    for eo in enc_outs:
+        for u in eo["mechanics"].get("unified") or []:
+            if not mech_mod.is_personal_avoidable_mechanic(u):
+                continue
             for o in u.get("offenders") or []:
                 root_avoid_map[o["name"]] = root_avoid_map.get(o["name"], 0) + int(o.get("total") or 0)
 

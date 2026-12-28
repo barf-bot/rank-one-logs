@@ -106,6 +106,17 @@ def run_multi(
                 continue
     if not enc_outs:
         enc_outs = [root_out]
+    elif enc_outs[0] is not root_out:
+        # Aggregate per-encounter personal avoidable damage into raid-wide MVPs/reliability.
+        root_out["utility"] = utility.analyze(
+            root_out["bundle"],
+            wipes_res=root_out["wipes"],
+            perf_res=root_out["performance"],
+            cons_res=root_out["consumes"],
+            mech_res=root_out["mechanics"],
+            heal_res=root_out["healing"],
+            enc_mech_results=[eo["mechanics"] for eo in enc_outs],
+        )
     return root_out, enc_outs
 
 
@@ -271,9 +282,19 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
                 continue
             has_num_ratio = u["ratio"] is not None and not u["ratio_is_inf"]
             ratio_s = "NEW!" if u["ratio_is_inf"] else (f"{u['ratio']:.1f}x" if u["ratio"] is not None else u["label"])
-            owners_list = [o["name"] for o in u["offenders"][:3]]
-            owners = ", ".join(owners_list) or "Raid"
-            if u.get("attribution_mode") == "fault":
+            is_raid_wide = mechanics.is_raid_wide_unavoidable_mechanic(u)
+            if is_raid_wide:
+                owners_list = []
+                owners = "Raid / Healers"
+            else:
+                owners_list = [o["name"] for o in u["offenders"][:3]]
+                owners = ", ".join(owners_list) or "Raid"
+            if is_raid_wide:
+                detail = (
+                    f"{common.fmt_num(u['total_raid_dmg'])} raid dmg · "
+                    f"{common.fmt_num(u['our_nt_dpm'])}/min vs {common.fmt_num(u['base_nt_dpm'])}/min clean"
+                )
+            elif u.get("attribution_mode") == "fault":
                 fc_lbl = faults.format_fault_count(
                     int(u.get("fault_count_total") or 0),
                     u.get("fault_label_singular") or "",
@@ -331,6 +352,14 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
             headline = f"{starved}/{d_res['early_deaths_count']} early deaths starved >=3s"
             subdetail = f"{d_res['zero_heal_slow_count']} @0 heal · {d_res['no_consume_slow_count']} no HS/pot"
             fix_txt = "Assign triage/Healthstone usage inside dangerous windows"
+            st_counts: dict[str, int] = {}
+            for sd in d_res.get("starved_deaths") or []:
+                pn = str(sd.get("player") or "").strip()
+                if pn:
+                    st_counts[pn] = st_counts.get(pn, 0) + 1
+            st_owners = [
+                pn for pn, _c in sorted(st_counts.items(), key=lambda kv: (-kv[1], kv[0].lower()))[:5]
+            ]
             rows.append({
                 "impact": "HIGH",
                 "finding_type": "starved_deaths",
@@ -340,7 +369,7 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
                 "headline": headline,
                 "subdetail": subdetail,
                 "finding": f"{headline} ({d_res['zero_heal_slow_count']} @0 heal, {d_res['no_consume_slow_count']} no HS/pot)",
-                "owners_list": [],
+                "owners_list": st_owners,
                 "owners": "Healers / All",
                 "fix_lines": [fix_txt],
                 "fix": fix_txt,
@@ -528,14 +557,9 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
         for t in ((eo["mechanics"].get("tank_swap") or {}).get("armor_shred") or []):
             prog_shred[t["name"]] = prog_shred.get(t["name"], 0) + t["shredded_hits"]
         for u in eo["mechanics"]["unified"]:
-            if not u["flagged"]:
+            if not mechanics.is_personal_avoidable_mechanic(u):
                 continue
             is_fault = u.get("attribution_mode") == "fault"
-            if not is_fault:
-                if u.get("classification") == "unavoidable_raid":
-                    continue
-                if (u.get("mechanic_kind") or "").lower() in _NON_PERSONAL_MECHANIC_KINDS:
-                    continue
             fix_txt = _player_mechanic_fix(u)
             for o in u["offenders"][:3]:
                 if is_fault:

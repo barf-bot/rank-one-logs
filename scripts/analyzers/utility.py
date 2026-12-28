@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from .common import fmt_num
+from . import mechanics as mech_mod
 
 MANA_CLASSES = {"Priest", "Mage", "Warlock", "Paladin", "Shaman", "Druid", "Hunter"}
 PHYSICAL_SUBROLES = {"melee_dps", "ranged_physical", "tank"}
@@ -104,6 +105,7 @@ def analyze(
     cons_res: dict[str, Any] | None = None,
     mech_res: dict[str, Any] | None = None,
     heal_res: dict[str, Any] | None = None,
+    enc_mech_results: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     players = bundle["players"]
     players_by_id = bundle["players_by_id"]
@@ -374,10 +376,25 @@ def analyze(
     all_deaths_map = dict(wipes_res["all_by_player"]) if wipes_res else {}
     cons_map = {r["name"]: r for r in (cons_res or {}).get("players", [])}
     avoid_by_player: collections.Counter = collections.Counter()
-    if mech_res:
-        for sec in mech_res.get("avoidable", []):
-            for o in sec.get("offenders", []):
-                avoid_by_player[o["name"]] += int(o.get("total") or 0)
+    mech_sources = enc_mech_results if enc_mech_results else ([mech_res] if mech_res else [])
+    for mres in mech_sources:
+        if not mres:
+            continue
+        unified = mres.get("unified")
+        if unified:
+            for u in unified:
+                if not mech_mod.is_personal_avoidable_mechanic(u):
+                    continue
+                for o in u.get("offenders") or []:
+                    pn = o.get("name")
+                    if pn:
+                        avoid_by_player[pn] += int(o.get("total") or 0)
+        else:
+            for sec in mres.get("avoidable") or []:
+                for o in sec.get("offenders") or []:
+                    pn = o.get("name")
+                    if pn:
+                        avoid_by_player[pn] += int(o.get("total") or 0)
 
     perf_by_name: dict[str, dict[str, Any]] = {}
     if perf_res:

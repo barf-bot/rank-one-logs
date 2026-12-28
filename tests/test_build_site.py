@@ -4,6 +4,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 import os
 from pathlib import Path
+import re
 import sqlite3
 import sys
 import tempfile
@@ -1056,6 +1057,32 @@ class TestBuildSite(unittest.TestCase):
             legs_row = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", oj_diff, re.S) if "Mortal King Legguards" in tr][0]
             self.assertIn("+1.3% Exp", legs_row)
             self.assertIn("+16 Agi", legs_row)
+
+    def test_mvp_and_top_priorities_alignment_issue_14(self) -> None:
+        real_db = Path(__file__).resolve().parent.parent / "data" / "raids.sqlite"
+        if not real_db.is_file():
+            self.skipTest("data/raids.sqlite not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "_site"
+            build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
+            hy2 = (out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
+
+            # Cleanest Mechanics must NOT award a player flagged for avoidable/tank_only damage (e.g. Oldy Jr Cosmic Wrath)
+            mvps = hy2.split('id="raid-mvps"', 1)[1].split("</section>", 1)[0]
+            clean_card = mvps.split("Cleanest Mechanics", 1)[1].split("</article>", 1)[0]
+            self.assertNotIn("Oldy Jr", clean_card)
+
+            # Top Priorities: Lunar Venting is raid-wide AoE summary (no named individuals)
+            prios = hy2.split('id="top-priorities"', 1)[1].split("</section>", 1)[0]
+            for card in re.findall(r'<article class="prio-card.*?</article>', prios, re.S):
+                if "Lunar Venting" in card:
+                    offs = card.split('class="prio-offenders"', 1)[1].split('class="prio-fix"', 1)[0]
+                    self.assertIn("Raid-wide AoE", offs)
+                    self.assertNotIn("data-player=", offs)
+                if "early deaths starved" in card:
+                    offs = card.split('class="prio-offenders"', 1)[1].split('class="prio-fix"', 1)[0]
+                    self.assertIn("data-player=", offs)
+                    self.assertIn("#", offs)
 
 
 if __name__ == "__main__":
