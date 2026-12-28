@@ -463,6 +463,7 @@ def capture_site(
                             expanded_targets = [
                                 ("#consumes-and-enchants", "consumes_enchants"),
                                 ("#raid-buffs-cooldowns", "buffs_cooldowns"),
+                                ("#player-action-table", "player_actions"),
                             ]
                         elif kind == "player":
                             expanded_targets = [

@@ -434,6 +434,22 @@ class TestBuildSite(unittest.TestCase):
             hy = (out_dir / "reports" / "2026-12-20-hyjal-summit-LaRBjCkPzcYJXM43.html").read_text(encoding="utf-8")
             self.assertIn("death-cluster-row", hy)
             self.assertNotIn("routine cooldown(s) fully used", hy)
+            # Player Actions card-first layout on LaRBjCkPzcYJXM43 (clean strip + no table)
+            hy20_pa = hy.split('id="player-action-table"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("Player Actions", hy20_pa)
+            self.assertIn("action-grid", hy20_pa)
+            self.assertIn("action-card", hy20_pa)
+            self.assertIn("action-gap-row", hy20_pa)
+            self.assertIn("action-fix", hy20_pa)
+            self.assertIn("filterable-card", hy20_pa)
+            self.assertIn("data-specs=", hy20_pa)
+            self.assertNotIn("data-table", hy20_pa)
+            self.assertIn("action-ok-strip", hy20_pa)
+            ok_slice = hy20_pa.split("action-ok-strip", 1)[1]
+            for clean_p in ("Barf Yznarf", "Diggo Joysauce", "Joga Bonito"):
+                self.assertIn(f'data-player="{clean_p}"', ok_slice)
+            cards_slice = hy20_pa.split("action-ok-strip", 1)[0]
+            self.assertNotIn("Keep current routine", cards_slice)
 
             # Delta vs. Last Raid banner removed from raid report pages
             hy1 = (out_dir / "reports" / "2026-12-13-hyjal-summit-KLkwACdrxhWfGYZ1.html").read_text(encoding="utf-8")
@@ -624,6 +640,15 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Battle Rezzes", bc_slice)
             for hidden_cd in ("Lay on Hands", "Tranquility", "Blessing of Protection", "Ice Block"):
                 self.assertNotIn(hidden_cd, bc_slice)
+            bd_pa = bd.split('id="player-action-table"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("Player Actions", bd_pa)
+            self.assertIn("action-grid", bd_pa)
+            self.assertIn("action-card", bd_pa)
+            self.assertIn("action-gap-row", bd_pa)
+            self.assertIn("action-fix", bd_pa)
+            self.assertIn("filterable-card", bd_pa)
+            self.assertIn("data-specs=", bd_pa)
+            self.assertNotIn("data-table", bd_pa)
             self.assertIn("spell_shadow_ragingscream.jpg", bd)  # Shadow Protection icon in fix text
             self.assertIn("ability_rogue_shadowstrike.jpg", bd)  # Shadow Strike icon in fix text
             self.assertIn("pull-ref-link", bd)
@@ -724,6 +749,24 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Soulstones", hy2_bc)
             for hidden_cd in ("Lay on Hands", "Tranquility", "Blessing of Protection", "Ice Block"):
                 self.assertNotIn(hidden_cd, hy2_bc)
+            hy2_pa = hy2.split('id="player-action-table"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("Player Actions", hy2_pa)
+            self.assertIn("action-grid", hy2_pa)
+            self.assertIn("action-card", hy2_pa)
+            self.assertIn("action-gap-row", hy2_pa)
+            self.assertIn("action-fix", hy2_pa)
+            self.assertIn("filterable-card", hy2_pa)
+            self.assertIn("data-specs=", hy2_pa)
+            self.assertNotIn("data-table", hy2_pa)
+            for tok in ("6x", "near tank", "2x", "hit by ghost", "≥12 yd"):
+                self.assertIn(tok, hy2_pa, f"Expected compacted label token {tok!r} in hy2 Player Actions")
+            pa_cards = _re.findall(r'<article class="action-card (tone-(?:bad|warn))', hy2_pa)
+            self.assertTrue(pa_cards)
+            self.assertIn("tone-bad", pa_cards)
+            self.assertIn("tone-warn", pa_cards)
+            last_bad = max(i for i, t in enumerate(pa_cards) if t == "tone-bad")
+            first_warn = min(i for i, t in enumerate(pa_cards) if t == "tone-warn")
+            self.assertLess(last_bad, first_warn, "tone-bad action cards must appear before tone-warn cards")
             panel = hy2.split('id="raid-debuffs-overview"', 1)[1].split("</section>", 1)[0]
             self.assertNotIn("debuff-totals", panel)
             self.assertNotIn("debuff-cast-sub", panel)

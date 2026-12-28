@@ -343,7 +343,7 @@
     const opt = select ? Array.from(select.options).find((o) => o.value === name) : null;
     const cls = opt ? opt.dataset.cls || "" : "";
     const href = opt ? opt.dataset.href || "" : "";
-    const rowMatches = document.querySelectorAll("tr.player-highlight").length;
+    const itemMatches = document.querySelectorAll("tr.player-highlight, .filterable-card.player-highlight").length;
     const secMatches = document.querySelectorAll("details.has-player-match").length;
 
     focusBar.textContent = "";
@@ -362,7 +362,7 @@
 
     const stats = document.createElement("span");
     stats.className = "meta-chip";
-    stats.textContent = `${rowMatches} ${rowMatches === 1 ? "row" : "rows"} · ${secMatches} ${secMatches === 1 ? "section" : "sections"}`;
+    stats.textContent = `${itemMatches} ${itemMatches === 1 ? "match" : "matches"} · ${secMatches} ${secMatches === 1 ? "section" : "sections"}`;
     left.appendChild(stats);
 
     const right = document.createElement("div");

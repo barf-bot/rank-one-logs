@@ -3110,6 +3110,133 @@ def _render_utility_section(
     return sec_html, sec_players
 
 
+_ACTION_KIND_META: dict[str, tuple[int, str, str]] = {
+    "shred": (0, "Tank Swap", "pill-high"),
+    "dispel": (1, "Dispel", "pill-high"),
+    "mechanic": (2, "Mechanic", "pill-high"),
+    "deaths": (3, "Survival", "pill-med"),
+    "enchants": (4, "Enchants", "pill-med"),
+    "consumes": (5, "Consumes", "pill-med"),
+    "perf": (6, "Uptime", "pill-med"),
+}
+
+
+def _classify_player_action(
+    gaps: list[dict[str, Any]],
+) -> tuple[bool, str, int, tuple[str, str]]:
+    non_clean = [g for g in gaps if (g.get("kind") or "").lower() != "clean" and (g.get("text") or "").strip()]
+    if not non_clean:
+        return True, "good", 99, ("Clean", "pill-ok")
+
+    primary = non_clean[0]
+    p_kind = (primary.get("kind") or "").lower()
+    rank, pill_lbl, pill_cls = _ACTION_KIND_META.get(p_kind, (7, "Action", "pill-med"))
+
+    deaths_cnt = 0
+    enchants_done: int | None = None
+    for g in non_clean:
+        txt = str(g.get("text") or "").strip()
+        m_d = re.match(r"^(\d+)\s+early\s+deaths?\b", txt, re.IGNORECASE)
+        if m_d:
+            deaths_cnt = max(deaths_cnt, int(m_d.group(1)))
+        m_e = re.match(r"^(\d+)/6\s+std\s+enchants\b", txt, re.IGNORECASE)
+        if m_e:
+            val = int(m_e.group(1))
+            enchants_done = val if enchants_done is None else min(enchants_done, val)
+
+    if p_kind == "deaths" and deaths_cnt >= 4:
+        pill_cls = "pill-high"
+    if p_kind == "enchants" and enchants_done is not None and enchants_done <= 2:
+        pill_cls = "pill-high"
+
+    is_bad = (
+        p_kind in {"shred", "dispel", "mechanic"}
+        or deaths_cnt >= 4
+        or (enchants_done is not None and enchants_done <= 2)
+    )
+    tone = "bad" if is_bad else "warn"
+    return False, tone, rank, (pill_lbl, pill_cls)
+
+
+def _render_action_gap_row(gap: dict[str, Any], icons: IconCatalog) -> str:
+    kind = (gap.get("kind") or "").lower()
+    ab = (gap.get("ability_name") or "").strip()
+    raw_text = str(gap.get("text") or "").strip()
+    text = raw_text.replace(">=", "≥").replace("<=", "≤")
+    text = re.sub(r"\b(\d+)\s+times?\b", r"\1x", text)
+
+    def _pair_row(icon_html: str, label_html: str, val_html: str) -> str:
+        return (
+            '<div class="action-gap-row">'
+            f'<span class="action-gap-label">{icon_html}'
+            f'<span class="action-gap-label-text">{label_html}</span></span>'
+            f"{val_html}</div>"
+        )
+
+    def _full_row(icon_html: str, label_html: str) -> str:
+        return (
+            '<div class="action-gap-row">'
+            f'<span class="action-gap-label is-full">{icon_html}<span>{label_html}</span></span>'
+            "</div>"
+        )
+
+    if kind == "shred":
+        ic = icons.ability_icon_html("Sunder Armor", 14)
+        m = re.match(r"^(\d+)\s+shredded tank melee hits?\b", text, re.IGNORECASE)
+        if m:
+            n = int(m.group(1))
+            return _pair_row(
+                ic,
+                "Shredded melee",
+                f'<span class="action-gap-val flag-bad">{n} {"hit" if n == 1 else "hits"}</span>',
+            )
+        return _full_row(ic, esc(text))
+
+    if kind == "mechanic":
+        ic = icons.ability_icon_html(ab, 14) if ab else ""
+        m = re.match(r"^(.+?)\s*\(([^()]+)\)$", text)
+        if m:
+            left_s, detail_s = m.group(1).strip(), m.group(2).strip()
+            return _pair_row(
+                ic,
+                esc(left_s),
+                f'<span class="action-gap-val">{render_metric_label_html(detail_s)}</span>',
+            )
+        return _full_row(ic, esc(text))
+
+    if kind == "dispel":
+        ic = icons.ability_icon_html(ab, 14) if ab else ""
+        m = re.match(r"^Fast dispel on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
+        if m:
+            d_ab, detail_s = m.group(1).strip(), m.group(2).strip()
+            return _pair_row(
+                ic,
+                f"Fast dispel · {esc(d_ab)}",
+                f'<span class="action-gap-val flag-bad">{esc(detail_s)}</span>',
+            )
+        return _full_row(ic, esc(text))
+
+    if kind == "deaths":
+        m = re.match(r"^(\d+)\s+early deaths?$", text, re.IGNORECASE)
+        if m:
+            n = int(m.group(1))
+            v_cls = "flag-bad" if n >= 4 else "flag-warn"
+            return _pair_row("", "Early deaths", f'<span class="action-gap-val {v_cls}">{n}</span>')
+        return _full_row("", esc(text))
+
+    if kind == "enchants":
+        ic = icons.ability_icon_html(ab or "Enchanting", 14)
+        m = re.match(r"^(\d+)/6\s+std enchants$", text, re.IGNORECASE)
+        if m:
+            done = int(m.group(1))
+            v_cls = "flag-bad" if done <= 2 else "flag-warn"
+            return _pair_row(ic, "Std enchants", f'<span class="action-gap-val {v_cls}">{done}/6</span>')
+        return _full_row(ic, esc(text))
+
+    ic = icons.ability_icon_html(ab, 14) if ab else ""
+    return _full_row(ic, esc(text))
+
+
 def _render_player_actions_section(
     conn: sqlite3.Connection,
     code: str,
@@ -3122,38 +3249,100 @@ def _render_player_actions_section(
     ).fetchall()
     if not rows:
         return "", set()
-    tr_list: list[str] = []
+
+    action_items: list[tuple[int, int, int, str, sqlite3.Row, list[dict[str, Any]], str, tuple[str, str]]] = []
+    clean_rows: list[sqlite3.Row] = []
     sec_players: set[str] = set()
+
     for r in rows:
         pname = r["player_name"]
         sec_players.add(pname)
         gaps = _loads(r["gaps_json"], [])
-        g_lines = []
-        for g in gaps:
-            ab = g.get("ability_name") or ""
-            ic = icons.ability_icon_html(ab, 14) if ab else ""
-            g_lines.append((f"{ic}<span>{esc(g.get('text') or '')}</span>" if ic else esc(g.get("text") or ""), ""))
-        tr_list.append(tr_row([
-            td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
-            td(stack_html(g_lines) if g_lines else '<span class="muted">-</span>', "left"),
-            td(esc(r["fix_text"] or "-"), "left"),
-        ], players={pname}, roster=roster))
+        non_clean = [g for g in gaps if (g.get("kind") or "").lower() != "clean" and (g.get("text") or "").strip()]
+        is_clean, tone, sort_rank, pill_meta = _classify_player_action(gaps)
+        if is_clean:
+            clean_rows.append(r)
+        else:
+            tone_ord = 0 if tone == "bad" else 1
+            action_items.append((tone_ord, sort_rank, -len(non_clean), pname.lower(), r, non_clean[:2], tone, pill_meta))
 
-    tbl = render_data_table(
-        [("Player", "left"), ("Verified Gap", "left"), ("#1 Fix Next Raid", "left")],
-        tr_list,
-    )
+    action_items.sort(key=lambda it: (it[0], it[1], it[2], it[3]))
+    clean_rows.sort(key=lambda r: (r["player_name"] or "").lower())
+
+    body_parts: list[str] = []
+    if action_items:
+        cards_html: list[str] = []
+        for _tord, _rank, _ng, _low, r, shown_gaps, tone, (pill_lbl, pill_cls) in action_items:
+            pname = r["player_name"]
+            p_chip = render_player_chip(
+                pname, roster, icons, size=16,
+                role_override=r["role"], cls_override=r["class"], spec_override=r["spec"],
+            )
+            pill_html = render_badge(pill_lbl, pill_cls)
+            gap_rows_html = "".join(_render_action_gap_row(g, icons) for g in shown_gaps)
+
+            fix_raw = str(r["fix_text"] or "").strip()
+            fix_clean = fix_raw.replace(">=", "≥").replace("<=", "≤").rstrip(".")
+            fix_inner = inject_ability_icons_html(fix_clean, icons, size=13) if fix_clean else '<span class="muted">-</span>'
+            fix_html = (
+                '<div class="action-fix">'
+                '<span class="action-fix-arrow" aria-hidden="true">→</span>'
+                f'<span>{fix_inner}</span>'
+                "</div>"
+            )
+
+            dp_attr = f' data-players="|{esc(pname)}|"'
+            ds_attr = _specs_attr(players={pname}, roster=roster)
+            cards_html.append(
+                f'<article class="action-card tone-{tone} filterable-card"{dp_attr}{ds_attr}>'
+                f'<div class="action-card-head">{p_chip}{pill_html}</div>'
+                f'<div class="action-gaps">{gap_rows_html}</div>'
+                f"{fix_html}"
+                f"</article>"
+            )
+        body_parts.append(f'<div class="action-grid">{"".join(cards_html)}</div>')
+
+    if clean_rows:
+        chips: list[str] = []
+        for r in clean_rows:
+            pname = r["player_name"]
+            p_chip = render_player_chip(
+                pname, roster, icons, size=14,
+                role_override=r["role"], cls_override=r["class"], spec_override=r["spec"],
+            )
+            ds_attr = _specs_attr(players={pname}, roster=roster)
+            chips.append(
+                f'<span class="prep-ok-chip filterable-card" data-players="|{esc(pname)}|"{ds_attr} '
+                'title="Clean / consistent — Keep current routine">'
+                f"{p_chip}</span>"
+            )
+        body_parts.append(
+            f'<div class="action-ok-strip">'
+            f'<span class="prep-ok-title">Clean / Consistent ({len(clean_rows)})</span>'
+            f'<div class="prep-ok-chips">{"".join(chips)}</div>'
+            f"</div>"
+        )
+
+    badge_bits: list[str] = []
+    if action_items:
+        has_bad = any(it[6] == "bad" for it in action_items)
+        badge_bits.append(render_badge(f"{len(action_items)} with fixes", "pill-high" if has_bad else "pill-med"))
+        if clean_rows:
+            badge_bits.append(render_badge(f"{len(clean_rows)} clean", "pill-ok"))
+    else:
+        badge_bits.append(render_badge("All clean", "pill-ok"))
+
     dp = f' data-players="|{"|".join(sorted(sec_players))}|"' if sec_players else ""
     ds = _specs_attr(players=sec_players, roster=roster)
     sec_html = (
         f'<details class="report-section kind-actions" id="player-action-table" data-default-open="false"{dp}{ds}>'
         f'<summary class="section-summary">'
         f'<span class="chev" aria-hidden="true"></span>'
-        f'<span class="section-title-wrap"><span class="section-title">Player Action Table</span></span>'
+        f'<span class="section-title-wrap"><span class="section-title">Player Actions</span></span>'
         f'<span class="player-dot" title="Contains highlighted player" aria-hidden="true"></span>'
-        f'<span class="badge-group">{render_badge(f"{len(rows)} players", "pill-neutral")}</span>'
+        f'<span class="badge-group">{"".join(badge_bits)}</span>'
         f"</summary>"
-        f'<div class="section-body">{tbl}</div>'
+        f'<div class="section-body">{"".join(body_parts)}</div>'
         f"</details>"
     )
     return sec_html, sec_players

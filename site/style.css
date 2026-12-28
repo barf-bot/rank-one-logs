@@ -3492,7 +3492,8 @@ a.boss-card-name:hover {
   text-overflow: ellipsis;
   max-width: 165px;
 }
-.prep-ok-strip {
+.prep-ok-strip,
+.action-ok-strip {
   margin-top: 10px;
   padding: 9px 11px;
   background: #141a27;
@@ -3525,6 +3526,90 @@ a.boss-card-name:hover {
   background: rgba(52, 211, 153, 0.08);
   border: 1px solid rgba(52, 211, 153, 0.24);
   font-size: 0.786rem;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 8px;
+}
+.action-card {
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--warn);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.action-card.tone-bad { border-top-color: var(--wipe); }
+.action-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.857rem;
+}
+.action-gaps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.action-gap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.786rem;
+  min-width: 0;
+}
+.action-gap-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  min-width: 0;
+}
+.action-gap-label-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.action-gap-label.is-full {
+  flex: 1 1 auto;
+  white-space: normal;
+  line-height: 1.35;
+}
+.action-gap-val {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #ffb3b3;
+  text-align: right;
+}
+.action-fix {
+  margin-top: auto;
+  padding: 5px 8px;
+  background: rgba(212, 168, 83, 0.07);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.786rem;
+  line-height: 1.35;
+  color: var(--text-dim);
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+.action-fix-arrow {
+  color: var(--gold-bright);
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 /* Raid Buffs & Cooldowns — cards + number-only pills */
@@ -3715,6 +3800,7 @@ a.boss-card-name:hover {
   .boss-grid-compact,
   .mvp-awards-grid,
   .prep-grid-exceptions,
+  .action-grid,
   .buff-grid-detailed,
   .buff-grid-compact,
   .cd-card-grid {
