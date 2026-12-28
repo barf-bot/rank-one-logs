@@ -800,8 +800,8 @@ class TestBuildSite(unittest.TestCase):
             build_site.build_site(db_path, site_dir, REPO_ROOT / "site")
 
             rep_html = (site_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
-            self.assertIn("3x hit by ghost", rep_html)
-            self.assertIn("6x near tank", rep_html)
+            self.assertIn('3x <span class="fault-desc">hit by ghost</span>', rep_html)
+            self.assertIn('6x <span class="fault-desc">near tank</span>', rep_html)
             self.assertIn("Mechanic Fault Log", rep_html)
             self.assertIn("Sampled 3/10 pulls", rep_html)
 
@@ -810,7 +810,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertIsNotNone(det_match)
             det_card = det_match.group(0)
             self.assertIn("Nyuki One", det_card)
-            self.assertIn("3x hit by ghost", det_card)
+            self.assertIn('3x <span class="fault-desc">hit by ghost</span>', det_card)
             self.assertNotIn("Oldy Jr", det_card)
 
             # Player career pages reflect fault attribution

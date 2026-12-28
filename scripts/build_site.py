@@ -940,6 +940,15 @@ def compact_metric_label(label: str) -> str:
     return re.sub(r"^(\d+)\s+times?\b", r"\1x", (label or "").strip())
 
 
+def render_metric_label_html(label: str) -> str:
+    """Render '6x near tank' with the count highlighted and descriptor in regular white."""
+    compact = compact_metric_label(label)
+    m = re.match(r"^(\d+x)\s+(.+)$", compact)
+    if not m:
+        return esc(compact)
+    return f'{esc(m.group(1))} <span class="fault-desc">{esc(m.group(2))}</span>'
+
+
 def render_player_chip(
     name: str,
     roster: RosterLookup,
@@ -1416,7 +1425,7 @@ def _render_priorities_section(
                         mo["avg_distance_yd"],
                     )
                     t_attr = f' title="{esc(tip)}"' if tip else ""
-                    val_html = f'<span class="prio-offender-val"{t_attr}>{esc(compact_metric_label(mo["metric_label"]))}</span>'
+                    val_html = f'<span class="prio-offender-val"{t_attr}>{render_metric_label_html(mo["metric_label"])}</span>'
                 else:
                     val_html = f'<span class="prio-offender-val">{fmt_num(mo["total_dmg"])}</span>'
                 off_rows_html.append(
@@ -2547,7 +2556,7 @@ def _render_raid_bosses_panel(
                             mo["avg_distance_yd"],
                         )
                         t_attr = f' title="{esc(tip)}"' if tip else ""
-                        val_html = f'<span class="boss-offender-val"{t_attr}>{esc(compact_metric_label(mo["metric_label"]))}</span>'
+                        val_html = f'<span class="boss-offender-val"{t_attr}>{render_metric_label_html(mo["metric_label"])}</span>'
                     else:
                         val_html = f'<span class="boss-offender-val">{fmt_num(mo["total_dmg"])}</span>'
                     off_lines.append(
