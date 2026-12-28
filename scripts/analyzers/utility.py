@@ -447,7 +447,7 @@ def analyze(
                 {
                     "award": "Top Boss DPS (Best Pull)",
                     "player": top_dps["name"],
-                    "detail": f"{top_dps['best_dps']:.0f} DPS ({top_dps['spec']})",
+                    "detail": f"{top_dps['best_dps']:.0f} DPS",
                 }
             )
         # Triage / Healing MVP
@@ -482,7 +482,7 @@ def analyze(
                 {
                     "award": "Dispel Workhorse",
                     "player": top_d["name"],
-                    "detail": f"{top_d['dispels']} dispels ({top_d['spec']})",
+                    "detail": f"{top_d['dispels']} dispels",
                 }
             )
 

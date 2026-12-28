@@ -2216,7 +2216,7 @@ tr.death-cluster-row > td {
   flex-wrap: wrap;
 }
 .debuff-panel-title {
-  font-size: 0.786rem;
+  font-size: 0.929rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -3023,7 +3023,7 @@ tr.is-hidden,
   margin-bottom: 10px;
 }
 .panel-title {
-  font-size: 0.786rem;
+  font-size: 0.929rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -3311,7 +3311,7 @@ a.boss-card-name:hover {
   display: none;
 }
 
-/* MVPs & Prep Summary Card Panel */
+/* MVPs & Prep Card Panel */
 .mvp-awards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

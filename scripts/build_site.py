@@ -3002,9 +3002,9 @@ def _render_mvps_tldr_section(
     badge = render_badge(f"{prep['players_any']} prep flags", "pill-med") if (prep and prep["players_any"]) else render_badge("Prep OK", "pill-ok")
     dp = f' data-players="|{"|".join(sorted(sec_players))}|"' if sec_players else ""
     sec_html = (
-        f'<section class="mvp-overview-panel" id="raid-mvps" aria-label="MVPs and prep summary"{dp}>'
+        f'<section class="mvp-overview-panel" id="raid-mvps" aria-label="MVPs and prep"{dp}>'
         f'<div class="panel-head">'
-        f'<span class="panel-title">MVPs &amp; Prep Summary</span>'
+        f'<span class="panel-title">MVPs &amp; Prep</span>'
         f'<span class="badge-group">{badge}</span>'
         f"</div>"
         f'{"".join(body_parts)}'
