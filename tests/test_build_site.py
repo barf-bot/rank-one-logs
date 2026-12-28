@@ -78,6 +78,47 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("wow-icon", badge)
         self.assertEqual(build_site.role_icon_html(""), "")
 
+    def test_render_player_chip_prefers_spec_icon_with_fallbacks(self) -> None:
+        icons = build_site.IconCatalog()
+        roster = build_site.RosterLookup(
+            by_name={
+                "Tanky": {"class": "warrior", "role": "tank", "spec": "Warrior-Protection"},
+                "ClassOnly": {"class": "mage", "role": "dps", "spec": ""},
+                "RoleOnly": {"class": "", "role": "healer", "spec": ""},
+            }
+        )
+        # Default prefers spec icon with "<Spec> <Class>" hover title
+        spec_chip = build_site.render_player_chip("Tanky", roster, icons)
+        self.assertIn("wow-icon-spec", spec_chip)
+        self.assertIn("/icons/Warrior-Protection.jpg", spec_chip)
+        self.assertIn('title="Protection Warrior"', spec_chip)
+        self.assertNotIn("role-icon", spec_chip)
+
+        # Fallback to class icon when spec is missing
+        cls_chip = build_site.render_player_chip("ClassOnly", roster, icons)
+        self.assertIn("wow-icon-class", cls_chip)
+        self.assertIn("/icons/Mage.jpg", cls_chip)
+        self.assertNotIn("wow-icon-spec", cls_chip)
+        self.assertNotIn("role-icon", cls_chip)
+
+        # Fallback to role icon when spec and class are missing
+        role_chip = build_site.render_player_chip("RoleOnly", roster, icons)
+        self.assertIn("role-icon role-healer", role_chip)
+
+        # Explicit prefer_spec_icon=False preserves role icon behavior
+        explicit_role = build_site.render_player_chip("Tanky", roster, icons, prefer_spec_icon=False)
+        self.assertIn("role-icon role-tank", explicit_role)
+        self.assertNotIn("wow-icon-spec", explicit_role)
+
+    def test_render_spec_cell_show_icon_false(self) -> None:
+        icons = build_site.IconCatalog()
+        with_icon = build_site.render_spec_cell("Warrior-Protection", "Warrior", icons)
+        self.assertIn("wow-icon-spec", with_icon)
+        no_icon = build_site.render_spec_cell("Warrior-Protection", "Warrior", icons, show_icon=False)
+        self.assertNotIn("wow-icon-spec", no_icon)
+        self.assertIn('class="spec-text cls-warrior"', no_icon)
+        self.assertIn("Protection", no_icon)
+
     def test_group_timeline_pulls(self) -> None:
         pulls = [
             {"id": 1, "encounter_id": 100, "name": "Chillhowl", "kill": True, "dur_ms": 120_000, "pct": 0},
@@ -232,7 +273,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Boss Progression &amp; Rules", rep_html)
             self.assertIn("Outer edge dispels", rep_html)
             self.assertIn("data-sort=", rep_html)
-            self.assertIn("../assets/role-", rep_html)
+            self.assertIn("wow-icon-spec", rep_html)
+            players_idx_html = (out_dir / "players" / "index.html").read_text(encoding="utf-8")
+            for role in ("tank", "healer", "dps"):
+                self.assertIn(f"../assets/role-{role}.png", players_idx_html)
             self.assertIn("raid-summary-strip", rep_html)
             self.assertNotIn("kpi-bench", rep_html)
             self.assertNotIn('class="delta-banner"', rep_html)  # first run in zone omits banner
@@ -318,9 +362,12 @@ class TestBuildSite(unittest.TestCase):
 
             bd = (out_dir / "reports" / "2026-12-23-barrow-deeps-ZwGK8Ba6CNmJxYWv.html").read_text(encoding="utf-8")
             self.assertIn("Sonya Darkhallow", bd)
-            self.assertIn("../assets/role-tank.png", bd)
-            self.assertIn("../assets/role-healer.png", bd)
-            self.assertIn("../assets/role-dps.png", bd)
+            self.assertIn("wow-icon-spec", bd)
+            self.assertNotIn("../assets/role-", bd)
+            players_idx = (out_dir / "players" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("../assets/role-tank.png", players_idx)
+            self.assertIn("../assets/role-healer.png", players_idx)
+            self.assertIn("../assets/role-dps.png", players_idx)
             self.assertIn("../players/illinari-moonshadow.html", bd)
             self.assertIn("../bosses/3490-sonya-darkhallow.html", bd)
             self.assertNotIn("Raw Markdown", bd)

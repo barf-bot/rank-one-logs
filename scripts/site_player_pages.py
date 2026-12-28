@@ -559,7 +559,7 @@ def render_players_index_page(
         # Spec display (primary + alt specs)
         spec_lines: list[tuple[str, str]] = []
         if info["specs"]:
-            spec_lines.append((bs.render_spec_cell(info["specs"][0], info["class"], icons, eager=eager), ""))
+            spec_lines.append((bs.render_spec_cell(info["specs"][0], info["class"], icons, eager=eager, show_icon=False), ""))
             if len(info["specs"]) > 1:
                 alt_names = ", ".join(bs.format_spec_name(sp) for sp in info["specs"][1:])
                 spec_lines.append((bs.esc("Alt: " + alt_names), "cell-sub"))
@@ -636,6 +636,7 @@ def render_players_index_page(
         p_chip = bs.render_player_chip(
             pname, roster, icons, size=15,
             role_override=role, cls_override=info["class"],
+            spec_override=info["latest_spec"],
             asset_prefix="../assets",
             eager=eager,
         )
@@ -729,6 +730,7 @@ def render_players_index_page(
                 "main": main,
                 "class": (row["class"] or "").lower(),
                 "role": (row["role"] or "").lower(),
+                "spec": row["spec"] or "",
                 "codes": set(),
                 "zones": {},
                 "chars": set(),
@@ -745,6 +747,12 @@ def render_players_index_page(
                 ent["role"] = (row["role"] or ent["role"]).lower()
                 if pname == main and row["class"]:
                     ent["class"] = (row["class"] or "").lower()
+                if pname == main and row["spec"]:
+                    ent["spec"] = row["spec"]
+                elif not ent["spec"] and row["spec"]:
+                    ent["spec"] = row["spec"]
+            elif d == ent["last_date"] and pname == main and row["spec"]:
+                ent["spec"] = row["spec"]
 
         att_trs: list[str] = []
         for main, ent in sorted(mem_att.items(), key=lambda kv: (-len(kv[1]["codes"]), kv[0].lower())):
@@ -759,6 +767,7 @@ def render_players_index_page(
             m_chip = bs.render_player_chip(
                 main, roster, icons, size=15,
                 role_override=ent["role"], cls_override=ent["class"],
+                spec_override=ent["spec"],
                 asset_prefix="../assets",
             )
             alts_played = sorted(c for c in ent["chars"] if c.lower() != main.lower())

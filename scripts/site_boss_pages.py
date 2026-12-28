@@ -719,10 +719,11 @@ def render_boss_progression_page(
                 klbl = bs.AUDIT_KIND_LABELS.get(a["kind"], "Audit")
                 p_badge = ""
                 if a["player_name"]:
-                    p_ic = bs.role_icon_html(a["player_role"], 14, asset_prefix="../assets")
-                    cls_low = (a["player_class"] or "").lower()
-                    cls_attr = f"player-name cls-{cls_low}" if cls_low in bs.CLASS_NAMES else "player-name"
-                    p_badge = f'<span class="icon-inline nowrap">{p_ic}<span class="{cls_attr}">{bs.esc(a["player_name"])}</span></span>'
+                    p_badge = bs.render_player_chip(
+                        a["player_name"], global_roster, icons, size=14,
+                        role_override=a["player_role"], cls_override=a["player_class"],
+                        asset_prefix="../assets", link=False,
+                    )
                 a_cards.append(
                     f'<a class="audit-row zone-audit" href="../reports/{bs.esc(a["slug"])}.html">'
                     f'<span class="pill pill-med">{bs.esc(klbl)}</span>'
@@ -1213,8 +1214,8 @@ def render_boss_progression_page(
             for r in sorted(best_dps_by_p.values(), key=lambda x: -(x["best_dps"] or 0))[:20]:
                 p_html, p_sort = _parse_cell(r)
                 d_trs.append(bs.tr_row([
-                    bs.td(bs.render_player_chip(r["player_name"], global_roster, icons, size=15, role_override="dps", cls_override=r["class"], asset_prefix="../assets"), "left", "cell-player", sort_val=r["player_name"].lower()),
-                    bs.td(bs.render_spec_cell(r["spec"], r["class"], icons), "left"),
+                    bs.td(bs.render_player_chip(r["player_name"], global_roster, icons, size=15, role_override="dps", cls_override=r["class"], spec_override=r["spec"], asset_prefix="../assets"), "left", "cell-player", sort_val=r["player_name"].lower()),
+                    bs.td(bs.render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
                     bs.td(p_html, "right", sort_val=p_sort),
                     bs.td(f"<strong>{r['best_dps']:.0f}</strong>" if r["best_dps"] is not None else "-", "right", sort_val=r["best_dps"] or 0),
                     bs.td(f"{r['boss_dps']:.0f}" if r["boss_dps"] is not None else "-", "right", sort_val=r["boss_dps"] or 0),
@@ -1234,8 +1235,8 @@ def render_boss_progression_page(
             for r in sorted(best_hps_by_p.values(), key=lambda x: -(x["best_hps"] or 0))[:15]:
                 p_html, p_sort = _parse_cell(r)
                 h_trs.append(bs.tr_row([
-                    bs.td(bs.render_player_chip(r["player_name"], global_roster, icons, size=15, role_override="healer", cls_override=r["class"], asset_prefix="../assets"), "left", "cell-player", sort_val=r["player_name"].lower()),
-                    bs.td(bs.render_spec_cell(r["spec"], r["class"], icons), "left"),
+                    bs.td(bs.render_player_chip(r["player_name"], global_roster, icons, size=15, role_override="healer", cls_override=r["class"], spec_override=r["spec"], asset_prefix="../assets"), "left", "cell-player", sort_val=r["player_name"].lower()),
+                    bs.td(bs.render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
                     bs.td(p_html, "right", sort_val=p_sort),
                     bs.td(f"<strong>{r['best_hps']:.0f}</strong>" if r["best_hps"] is not None else "-", "right", sort_val=r["best_hps"] or 0),
                     bs.td(f"{r['overheal_pct']:.0f}%" if r["overheal_pct"] is not None else "-", "right", sort_val=r["overheal_pct"] or 0),
@@ -1257,7 +1258,7 @@ def render_boss_progression_page(
                 fl_html = bs.stack_html([(bs.highlight_tag(f), "") for f in flags]) if flags else bs.render_badge("OK", "pill-ok")
                 t_trs.append(bs.tr_row([
                     bs.td(f'<a href="../reports/{bs.esc(t["report_slug"])}.html">{bs.esc(t["raid_date"])}</a>', "left", sort_val=t["raid_date"] or ""),
-                    bs.td(bs.render_player_chip(t["tank_name"], global_roster, icons, size=15, role_override="tank", cls_override=t["class"], asset_prefix="../assets"), "left", "cell-player", sort_val=t["tank_name"].lower()),
+                    bs.td(bs.render_player_chip(t["tank_name"], global_roster, icons, size=15, role_override="tank", cls_override=t["class"], spec_override=t["spec"], asset_prefix="../assets"), "left", "cell-player", sort_val=t["tank_name"].lower()),
                     bs.td(bs.fmt_num(t["dmg_taken"]), "right", sort_val=t["dmg_taken"] or 0),
                     bs.td(f"{t['coverage_pct']:.1f}%" if t["coverage_pct"] is not None else "-", "right", sort_val=t["coverage_pct"] or 0),
                     bs.td(f"{t['melee_mit_pct']:.1f}%" if t["melee_mit_pct"] is not None else "-", "right", sort_val=t["melee_mit_pct"] or 0),

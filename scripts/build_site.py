@@ -728,11 +728,28 @@ class IconCatalog:
             return ""
         return self._img(f"{WCL_ICON_BASE}/icons/{low.capitalize()}.jpg", size, "wow-icon-class", eager=eager)
 
-    def spec_icon_html(self, spec_text: str, size: int = 15, eager: bool = False) -> str:
+    def spec_icon_html(
+        self,
+        spec_text: str,
+        size: int = 15,
+        eager: bool = False,
+        title: str | None = None,
+    ) -> str:
         s = (spec_text or "").strip()
         if not SPEC_CODE_RE.match(s):
             return ""
-        return self._img(f"{WCL_ICON_BASE}/icons/{s}.jpg", size, "wow-icon-spec", eager=eager)
+        resolved_title = (
+            f"{format_spec_name(s)} {s.split('-', 1)[0]}"
+            if title is None
+            else title
+        )
+        return self._img(
+            f"{WCL_ICON_BASE}/icons/{s}.jpg",
+            size,
+            "wow-icon-spec",
+            eager=eager,
+            title=resolved_title or None,
+        )
 
     def lookup_ability_icon(self, name: str) -> str | None:
         raw = (name or "").strip().lower()
@@ -923,7 +940,7 @@ def render_player_chip(
     href: str | None = None,
     link: bool = True,
     eager: bool = False,
-    prefer_spec_icon: bool = False,
+    prefer_spec_icon: bool = True,
 ) -> str:
     """Centralized player renderer with automatic Player Career page links."""
     clean = (name or "").strip()
@@ -961,7 +978,13 @@ def format_spec_name(spec: str) -> str:
     return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", part)
 
 
-def render_spec_cell(spec: str, cls_hint: str, icons: IconCatalog, eager: bool = False) -> str:
+def render_spec_cell(
+    spec: str,
+    cls_hint: str,
+    icons: IconCatalog,
+    eager: bool = False,
+    show_icon: bool = True,
+) -> str:
     s = (spec or "").strip()
     if not s:
         return '<span class="muted">-</span>'
@@ -970,10 +993,12 @@ def render_spec_cell(spec: str, cls_hint: str, icons: IconCatalog, eager: bool =
         cand = s.split("-", 1)[0].strip().lower()
         if cand in CLASS_NAMES:
             cls = cand
-    ic = icons.spec_icon_html(s, 15, eager=eager)
+    ic = icons.spec_icon_html(s, 15, eager=eager) if show_icon else ""
     disp = format_spec_name(s)
     if cls in CLASS_NAMES:
-        return f'<span class="icon-inline">{ic}<span class="spec-text cls-{cls}" title="{esc(s)}">{esc(disp)}</span></span>'
+        if show_icon:
+            return f'<span class="icon-inline">{ic}<span class="spec-text cls-{cls}" title="{esc(s)}">{esc(disp)}</span></span>'
+        return f'<span class="spec-text cls-{cls}" title="{esc(s)}">{esc(disp)}</span>'
     return f'<span class="icon-inline">{ic}<span title="{esc(s)}">{esc(disp)}</span></span>' if ic else f'<span title="{esc(s)}">{esc(disp)}</span>'
 
 
@@ -1486,6 +1511,7 @@ def _render_death_table(
             p_cell = render_player_chip(
                 pname, roster, icons, size=15,
                 role_override=d["role"], cls_override=d["player_class"],
+                spec_override=d["spec"],
             )
 
             dmg_abs = _loads(d["damage_abilities_json"], [])
@@ -1570,7 +1596,7 @@ def _render_death_table(
             pname = d["player_name"]
             rp.add(pname)
             p_lines.append((
-                render_player_chip(pname, roster, icons, size=14, role_override=d["role"], cls_override=d["player_class"]),
+                render_player_chip(pname, roster, icons, size=14, role_override=d["role"], cls_override=d["player_class"], spec_override=d["spec"]),
                 "cell-sub",
             ))
             for a in _loads(d["damage_abilities_json"], [])[:3]:
@@ -1803,8 +1829,8 @@ def _render_boss_deep_dive_section(
                 pname = ar["player_name"]
                 mech_players.add(pname)
                 a_trs.append(tr_row([
-                    td(render_player_chip(pname, roster, icons, size=15, role_override=ar["role"], cls_override=ar["player_class"]), "left", "cell-player"),
-                    td(render_spec_cell(ar["spec"], ar["player_class"], icons), "left"),
+                    td(render_player_chip(pname, roster, icons, size=15, role_override=ar["role"], cls_override=ar["player_class"], spec_override=ar["spec"]), "left", "cell-player"),
+                    td(render_spec_cell(ar["spec"], ar["player_class"], icons, show_icon=False), "left"),
                     td(f"{ar['delay_s']:.1f}s" if ar["delay_s"] is not None else "-", "right", sort_val=ar["delay_s"] if ar["delay_s"] is not None else 999),
                     td(fmt_num(ar["total_dmg"]), "right", sort_val=ar["total_dmg"] or 0),
                     td(str(ar["hits"]), "right", sort_val=ar["hits"] or 0),
@@ -1983,8 +2009,8 @@ def _render_boss_deep_dive_section(
                     act_s += f" ({r['alive_pct']:.0f}%)"
                 flags_html = stack_html([(esc(f), "") for f in r["flags"].split("; ") if f]) if r["flags"] else '<span class="muted">-</span>'
                 d_trs.append(tr_row([
-                    td(render_player_chip(pname, roster, icons, size=15, role_override="dps", cls_override=r["class"]), "left", "cell-player"),
-                    td(render_spec_cell(r["spec"], r["class"], icons), "left"),
+                    td(render_player_chip(pname, roster, icons, size=15, role_override="dps", cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
+                    td(render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
                     td(str(r["ilvl"] or "-"), "right", sort_val=r["ilvl"] or 0),
                     td(p_html, "right", sort_val=p_sort),
                     td(f"{r['boss_dps']:.0f}" if r["boss_dps"] is not None else "-", "right", sort_val=r["boss_dps"] or 0),
@@ -2009,8 +2035,8 @@ def _render_boss_deep_dive_section(
                 p_players.add(pname)
                 p_html, p_sort = _parse_cell(r)
                 t_trs.append(tr_row([
-                    td(render_player_chip(pname, roster, icons, size=15, role_override="tank", cls_override=r["class"]), "left", "cell-player"),
-                    td(render_spec_cell(r["spec"], r["class"], icons), "left"),
+                    td(render_player_chip(pname, roster, icons, size=15, role_override="tank", cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
+                    td(render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
                     td(str(r["ilvl"] or "-"), "right", sort_val=r["ilvl"] or 0),
                     td(p_html, "right", sort_val=p_sort),
                     td(f"{r['best_dps']:.0f}" if r["best_dps"] is not None else "-", "right", sort_val=r["best_dps"] or 0),
@@ -2030,8 +2056,8 @@ def _render_boss_deep_dive_section(
                 p_html, p_sort = _parse_cell(r)
                 flags_html = stack_html([(esc(f), "") for f in r["flags"].split("; ") if f]) if r["flags"] else '<span class="muted">-</span>'
                 h_trs.append(tr_row([
-                    td(render_player_chip(pname, roster, icons, size=15, role_override="healer", cls_override=r["class"]), "left", "cell-player"),
-                    td(render_spec_cell(r["spec"], r["class"], icons), "left"),
+                    td(render_player_chip(pname, roster, icons, size=15, role_override="healer", cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
+                    td(render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
                     td(str(r["ilvl"] or "-"), "right", sort_val=r["ilvl"] or 0),
                     td(p_html, "right", sort_val=p_sort),
                     td(f"{r['best_hps']:.0f}" if r["best_hps"] is not None else "-", "right", sort_val=r["best_hps"] or 0),
@@ -2103,8 +2129,8 @@ def _render_boss_deep_dive_section(
             else:
                 fl_html = render_badge("OK", "pill-ok")
             ts_trs.append(tr_row([
-                td(render_player_chip(tname, roster, icons, size=15, role_override="tank", cls_override=t["class"]), "left", "cell-player"),
-                td(render_spec_cell(t["spec"], t["class"], icons), "left"),
+                td(render_player_chip(tname, roster, icons, size=15, role_override="tank", cls_override=t["class"], spec_override=t["spec"]), "left", "cell-player"),
+                td(render_spec_cell(t["spec"], t["class"], icons, show_icon=False), "left"),
                 td(fmt_num(t["dmg_taken"]), "right", sort_val=t["dmg_taken"] or 0),
                 td(fmt_num(t["heal_received"]), "right", sort_val=t["heal_received"] or 0),
                 td(f"{t['coverage_pct']:.1f}%" if t["coverage_pct"] is not None else "-", "right", sort_val=t["coverage_pct"] or 0),
@@ -2139,8 +2165,8 @@ def _render_boss_deep_dive_section(
             tri_s = f"{h['triage_attempts']}x ({fmt_num(h['triage_healing'])})" if h["triage_attempts"] else "0"
             mp_s = f"{h['mana_min_pct']:.0f}%/{h['mana_med_pct']:.0f}%" if h["mana_min_pct"] is not None else "-"
             hd_trs.append(tr_row([
-                td(render_player_chip(hname, roster, icons, size=15, role_override="healer", cls_override=h["class"]), "left", "cell-player"),
-                td(render_spec_cell(h["spec"], h["class"], icons), "left"),
+                td(render_player_chip(hname, roster, icons, size=15, role_override="healer", cls_override=h["class"], spec_override=h["spec"]), "left", "cell-player"),
+                td(render_spec_cell(h["spec"], h["class"], icons, show_icon=False), "left"),
                 td(f"{h['best_hps']:.0f}" if h["best_hps"] is not None else "-", "right", sort_val=h["best_hps"] or 0),
                 td(f"{h['overall_hps']:.0f}" if h["overall_hps"] is not None else "-", "right", sort_val=h["overall_hps"] or 0),
                 td(f"{h['overheal_pct']:.1f}%" if h["overheal_pct"] is not None else "-", "right", sort_val=h["overheal_pct"] or 0),
@@ -2219,12 +2245,12 @@ def _render_farm_summary_section(
             if r["rank_pct"] is not None:
                 rpct = int(r["rank_pct"])
                 suf += f' (<span class="parse-val {wcl_parse_class(rpct)}">{rpct}%</span>)'
-            dps_lines.append((render_player_chip(pname, roster, icons, size=14, role_override="dps", cls_override=r["class"], suffix=suf), ""))
+            dps_lines.append((render_player_chip(pname, roster, icons, size=14, role_override="dps", cls_override=r["class"], spec_override=r["spec"], suffix=suf), ""))
         hlr_lines = []
         for h in hlrs:
             hname = h["player_name"]
             rp.add(hname)
-            hlr_lines.append((render_player_chip(hname, roster, icons, size=14, role_override="healer", cls_override=h["class"], suffix=f" {h['best_hps']:.0f}"), ""))
+            hlr_lines.append((render_player_chip(hname, roster, icons, size=14, role_override="healer", cls_override=h["class"], spec_override=h["spec"], suffix=f" {h['best_hps']:.0f}"), ""))
 
         sec_players.update(rp)
         b_ic = icons.boss_icon_html(bname, 18, encounter_id=eid)
@@ -2424,8 +2450,8 @@ def _render_readiness_section(
         ed_cls = "cell-bad" if ed_val >= 5 else ("cell-warn" if ed_val >= 3 else "")
 
         cells = [
-            td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"]), "left", "cell-player"),
-            td(render_spec_cell(r["spec"], r["class"], icons), "left"),
+            td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
+            td(render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
             td(ilvl_cell, "right", "cell-warn" if weak_cnt > 0 else "", sort_val=r["ilvl"] or 0),
             td(ench_cell, "right", ench_cls, sort_val=ench_done),
             td(elix_html, "right", sort_val=elix or 0),
@@ -2548,8 +2574,8 @@ def _render_gear_exceptions_section(
             pb_s = f"{r['prebis_matches']}/{r['prebis_checked']} ({r['prebis_pct']:.0f}%)" if r["prebis_checked"] else "-"
             ilvl_s = f"{r['ilvl']}/{r['ref_median_ilvl']:.0f}" if r["ref_median_ilvl"] else str(r["ilvl"] or "-")
             tr_list.append(tr_row([
-                td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"]), "left", "cell-player"),
-                td(render_spec_cell(r["spec"], r["class"], icons), "left"),
+                td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
+                td(render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
                 td(ilvl_s, "right", sort_val=r["ilvl"] or 0),
                 td(ench_html, "right", sort_val=done),
                 td(esc(r["missing_rep_enchants"] or "-"), "left"),
@@ -2810,8 +2836,8 @@ def _render_player_actions_section(
             ic = icons.ability_icon_html(ab, 14) if ab else ""
             g_lines.append((f"{ic}<span>{esc(g.get('text') or '')}</span>" if ic else esc(g.get("text") or ""), ""))
         tr_list.append(tr_row([
-            td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"]), "left", "cell-player", label="Player"),
-            td(render_spec_cell(r["spec"], r["class"], icons), "left", label="Role"),
+            td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player", label="Player"),
+            td(render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left", label="Role"),
             td(stack_html(g_lines) if g_lines else '<span class="muted">-</span>', "left", label="Verified Gap"),
             td(esc(r["fix_text"] or "-"), "left", label="#1 Fix Next Raid"),
         ], players={pname}))
@@ -3273,6 +3299,7 @@ def _render_raid_debuffs_cards(
                 p_chip = render_player_chip(
                     pname, roster, icons, size=14,
                     role_override=c["role"], cls_override=c["class"],
+                    spec_override=c["spec"],
                 )
                 if pname == mt_name:
                     p_html = (
@@ -3654,8 +3681,12 @@ def render_audit_page(
     roster = (
         _build_roster_lookup(conn, rc, player_slugs=player_slugs, player_href_prefix="../players")
         if rc
-        else RosterLookup(player_slugs=player_slugs or {}, player_href_prefix="../players")
+        else build_global_roster(conn, player_slugs or {}, player_href_prefix="../players")
     )
+    if rc and audit["player_name"] and audit["player_name"] not in roster.by_name:
+        global_roster = build_global_roster(conn, player_slugs or {}, player_href_prefix="../players")
+        if audit["player_name"] in global_roster.by_name:
+            roster.by_name[audit["player_name"]] = global_roster.by_name[audit["player_name"]]
     kind_lbl = AUDIT_KIND_LABELS.get(audit["kind"], audit["kind"])
     boss_ic = icons.boss_icon_html(audit["boss_name"] or "", 26, encounter_id=audit["encounter_id"], eager=True)
 
@@ -4049,16 +4080,18 @@ def render_index_page(
             f"</article>"
         )
 
+    global_roster = build_global_roster(conn, {}, player_href_prefix="./players")
     audit_items: list[str] = []
     for a in audits:
         kind_lbl = AUDIT_KIND_LABELS.get(a["kind"], "Audit")
         b_ic = icons.boss_icon_html(a["boss_name"] or "", 18, encounter_id=a["encounter_id"])
         p_badge = ""
         if a["player_name"]:
-            p_ic = role_icon_html(a["player_role"], 14, asset_prefix="./assets")
-            cls_low = (a["player_class"] or "").lower()
-            cls_attr = f"player-name cls-{cls_low}" if cls_low in CLASS_NAMES else "player-name"
-            p_badge = f'<span class="icon-inline nowrap">{p_ic}<span class="{cls_attr}">{esc(a["player_name"])}</span></span>'
+            p_badge = render_player_chip(
+                a["player_name"], global_roster, icons, size=14,
+                role_override=a["player_role"], cls_override=a["player_class"],
+                asset_prefix="./assets", link=False,
+            )
         audit_title_html = re.sub(
             r"(\d{4}-\d{2}-\d{2})",
             r'<span class="nowrap">\1</span>',

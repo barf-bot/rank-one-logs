@@ -52,6 +52,7 @@ Canonical design guide for the static GitHub Pages site (`site/`, `scripts/build
 ## 4. Official WoW Icon-First Visual Language & Wowhead Links
 
 - **Official WoW icons everywhere** (`IconCatalog`, WCL `assets.rpglogs.com/img/warcraft/abilities/<icon>.jpg`) for items, consumes, specs, roles, classes, and spells so raiders scan instantly instead of reading walls of text.
+- **Spec icons on player chips:** Player chips default to official WoW **spec icons** (with `"<Spec> <Class>"` hover tooltips, falling back to class → role icon), omit the duplicate spec icon in an adjacent `Spec` column (`show_icon=False`), and reserve Tank/Healer/DPS role icons for abstract role indicators (Guild Roster role counts, role filter pills, and the Player Career hero Role chip).
 - **Wowhead Forever links:** Link items (`https://www.wowhead.com/forever/item=<id>`) and spells (`https://www.wowhead.com/forever/spell=<id>`) with `target="_blank" rel="noopener noreferrer"` and official Wowhead `power.js` hover tooltips.
 - **No competing `title=` on Wowhead links.** Omit native `title=` attributes on Wowhead `<a>` links and their child `<img>` tags so tooltips never overlap. Native `title=` is fine on non-Wowhead metric spans (e.g., uptime target, Sunder delta, `MT` tag).
 
