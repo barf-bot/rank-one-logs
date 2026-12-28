@@ -369,17 +369,11 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("death-cluster-row", hy)
             self.assertIn("routine cooldown(s) fully used", hy)
 
-            # Delta vs. Last Raid banner: omitted on first-run, rendered on repeat-zone runs
+            # Delta vs. Last Raid banner removed from raid report pages
             hy1 = (out_dir / "reports" / "2026-12-13-hyjal-summit-KLkwACdrxhWfGYZ1.html").read_text(encoding="utf-8")
             bd1 = (out_dir / "reports" / "2026-12-19-barrow-deeps-y8P2rhfAYznKqHMk.html").read_text(encoding="utf-8")
-            self.assertNotIn('class="delta-banner"', hy1)
-            self.assertNotIn('class="delta-banner"', bd1)
-            for repeat_html in (hy, bd):
-                self.assertIn('class="delta-banner"', repeat_html)
-                self.assertIn("Kill Time", repeat_html)
-                self.assertIn("Early Deaths", repeat_html)
-                self.assertIn("Enchant Gaps", repeat_html)
-                self.assertIn("Top Mechanic Shift", repeat_html)
+            for rep_html_chk in (hy1, bd1, hy, bd):
+                self.assertNotIn('class="delta-banner"', rep_html_chk)
 
             # Multi-spec player 3-card overview + collapsed-by-default sections on raid & player pages
             p_barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
@@ -482,11 +476,14 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Attendance &amp; Role Coverage Matrix", players_idx)
             self.assertIn("Role Coverage by Raid", players_idx)
 
-            # Phase 1B: Week-over-Week delta banner & Prev link on 2nd Barrow Deeps run (not 1st!)
+            # Phase 1B: Prev link preserved on 2nd Barrow Deeps run (not 1st!); delta banner removed
             bd_prev = (out_dir / "reports" / "2026-12-19-barrow-deeps-y8P2rhfAYznKqHMk.html").read_text(encoding="utf-8")
             self.assertNotIn("Prev: 2026-12-19", bd_prev)
             self.assertIn("Prev: 2026-12-19", bd)
-            self.assertIn("delta-banner", bd)
+            self.assertNotIn('class="delta-banner"', bd)
+            # Readiness tile flags <90% enchants (7/10 = 70% on ZwGK8Ba6CNmJxYWv) red
+            self.assertIn("summary-chip-bad", bd)
+            self.assertIn("summary-tile tone-bad", bd)
 
             # Phase 1C: Gear vs WoWSims diff + checklist on player page, Guild Upgrade Drops on boss page
             self.assertIn("Gear vs. WoWSims BiS / Pre-BiS", p_ill)
@@ -536,7 +533,6 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("pill-close", bd)
             self.assertIn("9 boss melee hits while armor shredded", bd)
             self.assertIn("Ench 7/10 raiders", bd)
-            self.assertIn("slots left", bd)
             self.assertIn("flask drop (best pull)", bd)
             self.assertIn("no oil/stone", bd)
             self.assertIn("bar-track-empty", bd)
@@ -632,7 +628,11 @@ class TestBuildSite(unittest.TestCase):
             hy2_path = out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html"
             self.assertTrue(hy2_path.exists(), f"Missing expected report {hy2_path}")
             hy2 = hy2_path.read_text(encoding="utf-8")
+            self.assertNotIn("Fastest Kill", hy2)
+            self.assertIn("raid-summary-strip tiles-3", hy2)
             panel = hy2.split('id="raid-debuffs-overview"', 1)[1].split("</section>", 1)[0]
+            self.assertNotIn("debuff-totals", panel)
+            self.assertNotIn("debuff-cast-sub", panel)
             for hidden in (
                 "Insect Swarm", "Judgement of Light", "Judgement of the Crusader",
                 "Gift of Arthas", "Hunter&#x27;s Mark", "Fire Vulnerability",

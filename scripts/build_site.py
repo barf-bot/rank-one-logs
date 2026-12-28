@@ -3230,21 +3230,6 @@ def _render_raid_debuffs_cards(
             f"</div>"
         )
 
-        b_tot = rd["boss_casts_total"]
-        b_pp = rd["boss_casts_per_pull"]
-        t_tot = rd["trash_casts_total"]
-        t_pp = rd["trash_casts_per_pull"]
-        if b_tot is not None:
-            b_pp_s = f" ({b_pp:.1f}/p)" if b_pp is not None else ""
-            tot_parts = [f'<span>Boss <strong>{int(b_tot)}</strong>{esc(b_pp_s)}</span>']
-            if has_trash and t_tot is not None:
-                t_pp_s = f" ({t_pp:.1f}/p)" if t_pp is not None else ""
-                tot_parts.append(f'<span>Trash <strong>{int(t_tot)}</strong>{esc(t_pp_s)}</span>')
-            totals_html = f'<div class="debuff-totals">{"".join(tot_parts)}</div>'
-        else:
-            uses = int(rd["uses"] or 0)
-            totals_html = f'<div class="debuff-totals"><span>Boss uses <strong>{uses}</strong></span></div>'
-
         casters = list(casters_by_debuff.get(dname) or [])
         if dname == "Faerie Fire" and casters:
             non_healer_druids = [
@@ -3288,8 +3273,7 @@ def _render_raid_debuffs_cards(
                 else:
                     b_cls = " flag-bad" if (bc == 0 and is_low) else (" muted" if bc == 0 else "")
                     b_title = ""
-                b_sub = f'<span class="debuff-cast-sub">{bpp:.1f}/p</span>' if (bpp is not None and bc > 0) else ""
-                b_cell = f'<span class="debuff-cast-num{b_cls}"{b_title}>{bc}{b_sub}</span>'
+                b_cell = f'<span class="debuff-cast-num{b_cls}"{b_title}>{bc}</span>'
                 p_chip = render_player_chip(
                     pname, roster, icons, size=14,
                     role_override=c["role"], cls_override=c["class"],
@@ -3312,8 +3296,7 @@ def _render_raid_debuffs_cards(
                         else:
                             t_cls = " muted" if tc_i == 0 else ""
                             t_title = ""
-                        t_sub = f'<span class="debuff-cast-sub">{tpp:.1f}/p</span>' if (tpp is not None and tc_i > 0) else ""
-                        t_cell = f'<span class="debuff-cast-num{t_cls}"{t_title}>{tc_i}{t_sub}</span>'
+                        t_cell = f'<span class="debuff-cast-num{t_cls}"{t_title}>{tc_i}</span>'
                     else:
                         t_cell = '<span class="debuff-cast-num muted">-</span>'
                     c_rows.append(f'<div class="debuff-caster-row has-trash">{p_html}{b_cell}{t_cell}</div>')
@@ -3331,7 +3314,6 @@ def _render_raid_debuffs_cards(
             f'<span class="debuff-uptime">{up:.0f}%<span class="debuff-target">/{tgt:.0f}%</span></span>'
             f"</div>"
             f"{bar_html}"
-            f"{totals_html}"
             f"{casters_html}"
             f"</article>"
         )
@@ -3513,14 +3495,6 @@ def render_raid_report_page(
             f"</span>"
             f"</div>"
         )
-    else:
-        fastest = min((int(e["best_duration_s"]) for e in encs if e["best_duration_s"]), default=None)
-        summary_tiles.append(
-            f'<div class="summary-tile tone-good">'
-            f'<span class="summary-label">Fastest Kill</span>'
-            f'<span class="summary-val">{fmt_dur_s(fastest) if fastest else "Clean"}</span>'
-            f"</div>"
-        )
 
     total_early_d = sum(int(e["early_deaths"] or 0) for e in encs)
     d_tone = "good" if total_early_d == 0 else ("warn" if total_early_d <= 10 else "bad")
@@ -3533,23 +3507,25 @@ def render_raid_report_page(
 
     if readiness_rows:
         full_ench = sum(1 for r in readiness_rows if int(r["missing_std_enchants_count"] or 0) == 0)
+        ench_pct = (full_ench / len(readiness_rows)) * 100.0
         avg_elix = sum(float(r["elixir_uptime_pct"] or 0) for r in readiness_rows) / len(readiness_rows)
-        r_tone = "good" if (full_ench == len(readiness_rows) and avg_elix >= 85) else "warn"
+        ench_bad = ench_pct < 90.0
+        cons_bad = avg_elix < 80.0
+        r_tone = "bad" if (ench_bad or cons_bad) else "good"
+        ench_cls = "summary-chip summary-chip-bad" if ench_bad else "summary-chip summary-chip-good"
+        cons_cls = "summary-chip summary-chip-bad" if cons_bad else "summary-chip summary-chip-good"
         fl_ic = icons.consumable_icon_html("flask", 14, eager=True)
         summary_tiles.append(
             f'<div class="summary-tile tone-{r_tone}">'
             f'<span class="summary-label">Readiness</span>'
             f'<span class="summary-val summary-inline-list">'
-            f'<span class="summary-chip" title="Raiders with 6/6 standard enchants">Ench {full_ench}/{len(readiness_rows)} raiders</span>'
-            f'<span class="summary-chip" title="Average Flask / Elixir uptime">{fl_ic}{avg_elix:.0f}% avg</span>'
+            f'<span class="{ench_cls}" title="Raiders with 6/6 standard enchants (target ≥90%)">Ench {full_ench}/{len(readiness_rows)} raiders</span>'
+            f'<span class="{cons_cls}" title="Average Flask / Elixir uptime (target ≥80%)">{fl_ic}{avg_elix:.0f}% avg</span>'
             f"</span>"
             f"</div>"
         )
 
-    kpi_strip_html = f'<section class="summary-strip raid-summary-strip" aria-label="Raid summary">{"".join(summary_tiles)}</section>'
-    delta_banner_html = _render_delta_vs_last_raid_banner(
-        conn, rep, encs, readiness_rows, prev_rep, prev_encs_by_eid, prev_early_d, prev_miss_ench, icons,
-    )
+    kpi_strip_html = f'<section class="summary-strip raid-summary-strip tiles-{len(summary_tiles)}" aria-label="Raid summary">{"".join(summary_tiles)}</section>'
     debuffs_panel_html, _ = _render_raid_debuffs_cards(conn, rep, roster, icons)
     if debuffs_panel_html:
         jump_items.insert(0, ("raid-debuffs-overview", "Debuffs"))
@@ -3645,7 +3621,6 @@ def render_raid_report_page(
 <main class="container report-main">
   <div class="player-focus-bar" id="player-focus-bar" hidden></div>
   {kpi_strip_html}
-  {delta_banner_html}
   {debuffs_panel_html}
   {"".join(sections_html)}
 </main>
