@@ -678,9 +678,12 @@ class TestBuildSite(unittest.TestCase):
                 self.assertIn("Dragonkin", b_ony)
                 self.assertIn("Parry Haste", b_ony)
 
-            # Top-of-report Raid Debuffs & Applicators cards (comp-aware + Wowhead spell links without title=)
+            # Top-of-report MVPs & Prep Summary before Raid Debuffs cards (comp-aware + Wowhead spell links without title=)
             self.assertIn("debuff-overview-panel", bd)
-            self.assertIn("Raid Debuffs &amp; Applicators", bd)
+            self.assertIn('<span class="debuff-panel-title">Raid Debuffs</span>', bd)
+            self.assertNotIn("Raid Debuffs &amp; Applicators", bd)
+            self.assertLess(bd.index('id="raid-mvps"'), bd.index('id="raid-debuffs-overview"'))
+            self.assertLess(bd.index('href="#raid-mvps"'), bd.index('href="#raid-debuffs-overview"'))
             self.assertIn("Sunder / Expose Armor", bd)
             self.assertIn("Firedust Asheborn", bd)
             self.assertNotIn("Curse of Recklessness", bd)  # ZwGK8Ba6CNmJxYWv has 0 Warlocks
@@ -775,6 +778,37 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("debuff-casters", cards["Curse of Recklessness"])
             self.assertIn("Sukuna Sama", cards["Curse of Recklessness"])
             self.assertIn("Qwerty Bane", cards["Curse of Recklessness"])
+
+    def test_wild_king_fault_attribution_rendered_on_site(self):
+        import re as _re
+        from analyzers import common as _common
+        if not os.path.isdir(os.path.join(_common.DATA_DIR, "zQW3hKHanc4m2vN6")):
+            self.skipTest("Wild King report zQW3hKHanc4m2vN6 not archived locally")
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "raids.sqlite"
+            site_dir = Path(tmp) / "_site"
+            raid_db.build_db(db_path=str(db_path))
+            build_site.build_site(db_path, site_dir, REPO_ROOT / "site")
+
+            rep_html = (site_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
+            self.assertIn("times hit by ghost", rep_html)
+            self.assertIn("times near tank", rep_html)
+            self.assertIn("Mechanic Fault Log", rep_html)
+            self.assertIn("Sampled 3/10 pulls", rep_html)
+
+            # Detonate priority card must blame Nyuki One / Sukuna Sama / Barf Yznarf, NOT Oldy Jr
+            det_match = _re.search(r'Detonate 2\.1x vs clean.*?</article>', rep_html, _re.S)
+            self.assertIsNotNone(det_match)
+            det_card = det_match.group(0)
+            self.assertIn("Nyuki One", det_card)
+            self.assertIn("3 times hit by ghost", det_card)
+            self.assertNotIn("Oldy Jr", det_card)
+
+            # Player career pages reflect fault attribution
+            nyuki_html = (site_dir / "players" / "nyuki-one.html").read_text(encoding="utf-8")
+            self.assertIn("times hit by ghost", nyuki_html)
+            oldy_html = (site_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
+            self.assertNotIn("times hit by ghost", oldy_html)
 
 
 if __name__ == "__main__":

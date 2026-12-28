@@ -375,6 +375,55 @@ class TestRaidDb(unittest.TestCase):
             self.assertIn("Trash Casts", util_out)
             self.assertIn("Faerie Fire", util_out)
 
+    def test_wild_king_fault_attribution_tables_and_cli(self):
+        from analyzers import common as _common
+        if not os.path.isdir(os.path.join(_common.DATA_DIR, "zQW3hKHanc4m2vN6")):
+            self.skipTest("Wild King report zQW3hKHanc4m2vN6 not archived locally")
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = os.path.join(tmp, "raids.sqlite")
+            raid_db.build_db(db_path=db_path)
+            conn = sqlite3.connect(db_path)
+            conn.row_factory = sqlite3.Row
+            det = conn.execute(
+                "SELECT * FROM mechanics WHERE report_code='zQW3hKHanc4m2vN6' AND encounter_id=3349 AND ability_name='Detonate'"
+            ).fetchone()
+            cl = conn.execute(
+                "SELECT * FROM mechanics WHERE report_code='zQW3hKHanc4m2vN6' AND encounter_id=3349 AND ability_name='Chain Lightning'"
+            ).fetchone()
+            self.assertEqual(det["attribution_mode"], "fault")
+            self.assertEqual(det["fault_count_total"], 17)
+            self.assertEqual(cl["attribution_mode"], "fault")
+            self.assertEqual(cl["fault_count_total"], 26)
+            self.assertEqual(
+                conn.execute("SELECT COUNT(*) FROM mechanic_faults WHERE report_code='zQW3hKHanc4m2vN6' AND encounter_id=3349").fetchone()[0],
+                43,
+            )
+            det_offs = {
+                r["player_name"]: r
+                for r in conn.execute(
+                    "SELECT * FROM mechanic_offenders WHERE report_code='zQW3hKHanc4m2vN6' AND encounter_id=3349 AND ability_name='Detonate'"
+                ).fetchall()
+            }
+            self.assertIn("times hit by ghost", det_offs["Nyuki One"]["metric_label"])
+            self.assertGreater(det_offs["Nyuki One"]["best_pull_faults"], 0)
+            self.assertNotIn("Oldy Jr", det_offs)
+            cl_offs = {
+                r["player_name"]: r
+                for r in conn.execute(
+                    "SELECT * FROM mechanic_offenders WHERE report_code='zQW3hKHanc4m2vN6' AND encounter_id=3349 AND ability_name='Chain Lightning'"
+                ).fetchall()
+            }
+            self.assertIn("times near tank", cl_offs["Nahato Zz"]["metric_label"])
+            self.assertGreater(cl_offs["Nahato Zz"]["best_pull_faults"], 0)
+            conn.close()
+
+            nyuki_out = raid_db.run_query(
+                {"action": "mechanics", "report": "zQW3hKHanc4m2vN6", "encounter": "3349", "player": "Nyuki"},
+                db_path=db_path,
+            )
+            self.assertIn("times hit by ghost", nyuki_out)
+            self.assertIn("time near tank", nyuki_out)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,12 @@
 
 ## Schema v2 fields (backward-compatible with v1)
 
+Optional `fault_rule` on any entry in `mechanics[]` switches attribution from raw `damage_taken` totals to **fault attribution** (stored in `mechanic_faults` and summarized on `mechanics` / `mechanic_offenders`). Supported `fault_rule.type` values:
+- `trigger_unit_melee`: credits the player hit by the triggering NPC's melee swing (including 0-damage dodges/parries/misses) just before the burst (with optional `fixate_spell_id` fallback). Useful for fixated/chasing adds like Wild Spirit **Detonate**.
+- `chain_jump`: credits the closest Jump-1 player to the cast's primary target by fresh `x/y` distance (including 0-damage resists), falling back to lowest positive `unmitigatedAmount` when the cast target is an external actor (totem/pet). Useful for tank-targeted chains like **Chain Lightning**.
+
+When `fault_rule` is omitted (or positioning telemetry is unavailable with unsampled pulls), attribution defaults to `damage_taken`.
+
 ```json
 {
   "schema_version": 2,

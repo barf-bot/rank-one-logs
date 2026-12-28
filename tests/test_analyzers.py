@@ -922,5 +922,139 @@ class TestV4NewFeatures(unittest.TestCase):
         self.assertNotIn("Judgement of Wisdom", names3)
 
 
+class TestMechanicFaultAttribution(unittest.TestCase):
+    def _base_bundle(self, dt_evs, ec_evs=None, debuffs=None, pos_fights=None, total_fights=None):
+        players = [
+            {"id": 1, "name": "TankA", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "subrole": "tank", "is_tank": True, "is_healer": False},
+            {"id": 2, "name": "TankB", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "subrole": "tank", "is_tank": True, "is_healer": False},
+            {"id": 3, "name": "MeleeVictim", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps", "is_tank": False, "is_healer": False},
+            {"id": 4, "name": "KiteFail", "class": "Paladin", "spec": "Paladin-Retribution", "role": "dps", "subrole": "melee_dps", "is_tank": False, "is_healer": False},
+            {"id": 5, "name": "RangedFar", "class": "Mage", "spec": "Mage-Frost", "role": "dps", "subrole": "caster_dps", "is_tank": False, "is_healer": False},
+        ]
+        fids = total_fights or [10]
+        boss_fights = [{"id": fid, "startTime": 1000, "endTime": 61000, "kill": fid == fids[-1]} for fid in fids]
+        return {
+            "manifest": {"code": "TEST", "zone": "Hyjal Summit", "kills": 1, "wipes": len(fids) - 1},
+            "encounter_id": 3349,
+            "encounter_name": "The Wild King",
+            "best_fight_id": fids[-1],
+            "boss_fights": boss_fights,
+            "boss_fights_by_id": {f["id"]: f for f in boss_fights},
+            "total_boss_ms": 60000 * len(fids),
+            "players": players,
+            "players_by_id": {p["id"]: p for p in players},
+            "abilities_by_id": {1: "Melee", 1269508: "Detonate", 1269904: "Chain Lightning"},
+            "encounter_cfg": None,
+            "encounter_baseline": None,
+            "tables": {
+                "damagetaken": [],
+                "damagedone_targets": [{"id": 153, "name": "Wild Spirit", "type": "NPC"}],
+                "interrupts": [],
+            },
+            "best_pull": {"damagetaken": []},
+            "events": {"debuffs": debuffs or [], "dispels": [], "deaths": []},
+            "positioning": {
+                "fights": pos_fights or [fids[-1]],
+                "damage_taken": dt_evs,
+                "enemy_casts": ec_evs or [],
+                "friendly_casts": [],
+            },
+        }
+
+    def test_trigger_unit_melee_and_fallback(self):
+        from analyzers import faults as faults_mod
+        from analyzers import positioning as pos_mod
+
+        rule = {
+            "name": "Detonate",
+            "ids": {1269508},
+            "fault_rule": {
+                "type": "trigger_unit_melee",
+                "trigger_npc_name": "Wild Spirit",
+                "fixate_spell_id": 1327369,
+                "window_ms": 500,
+                "include_tanks": True,
+                "metric_unit": "ghost_hits",
+                "label_singular": "time hit by ghost",
+                "label_plural": "times hit by ghost",
+            },
+        }
+        dt_evs = [
+            # Burst 1: KiteFail dodges Wild Spirit melee (amount=0) -> Detonate hits MeleeVictim + KiteFail
+            {"fight": 10, "timestamp": 10000, "sourceID": 153, "targetID": 4, "abilityGameID": 1, "amount": 0, "hitType": 7},
+            {"fight": 10, "timestamp": 10030, "sourceID": 153, "targetID": 3, "abilityGameID": 1269508, "amount": 3500},
+            {"fight": 10, "timestamp": 10030, "sourceID": 153, "targetID": 4, "abilityGameID": 1269508, "amount": 3500},
+            # Burst 2: no melee event, fallback to Fixate removedebuff on KiteFail
+            {"fight": 10, "timestamp": 20000, "sourceID": 153, "targetID": 3, "abilityGameID": 1269508, "amount": 3400},
+            # Unpaired lethal melee swing on TankA (no Detonate logged)
+            {"fight": 10, "timestamp": 30000, "sourceID": 153, "targetID": 1, "abilityGameID": 1, "amount": 2800},
+        ]
+        debuffs = [
+            {"fight": 10, "timestamp": 10030, "sourceID": 153, "sourceInstance": 1, "targetID": 4, "abilityGameID": 1327369, "type": "removedebuff"},
+            {"fight": 10, "timestamp": 20010, "sourceID": 153, "sourceInstance": 2, "targetID": 4, "abilityGameID": 1327369, "type": "removedebuff"},
+        ]
+        bundle = self._base_bundle(dt_evs, debuffs=debuffs)
+        pos_res = pos_mod.analyze(bundle)
+        res = faults_mod.attribute_mechanic_faults(bundle, pos_res, rule)
+        self.assertTrue(res["available"])
+        self.assertEqual(res["total_faults"], 3)
+        by_name = {r["name"]: r for r in res["by_player"]}
+        self.assertEqual(by_name["KiteFail"]["fault_count"], 2)
+        self.assertEqual(by_name["KiteFail"]["best_pull_faults"], 2)
+        self.assertEqual(by_name["KiteFail"]["metric_label"], "2 times hit by ghost")
+        self.assertEqual(by_name["TankA"]["fault_count"], 1)
+        self.assertEqual(by_name["TankA"]["metric_label"], "1 time hit by ghost")
+        self.assertNotIn("MeleeVictim", by_name)
+
+        # Missing positioning -> unavailable (graceful fallback)
+        bundle_no_pos = self._base_bundle([])
+        bundle_no_pos["positioning"] = {}
+        res_no_pos = faults_mod.attribute_mechanic_faults(bundle_no_pos, {"available": False}, rule)
+        self.assertFalse(res_no_pos["available"])
+
+    def test_chain_jump_attribution(self):
+        from analyzers import faults as faults_mod
+        from analyzers import positioning as pos_mod
+
+        rule = {
+            "name": "Chain Lightning",
+            "ids": {1269904},
+            "fault_rule": {
+                "type": "chain_jump",
+                "include_tanks": True,
+                "metric_unit": "near_tank",
+                "label_singular": "time near tank",
+                "label_plural": "times near tank",
+            },
+        }
+        ec_evs = [
+            # Cast 1 on TankA -> jumps to TankB (resisted 0 dmg, 3 yd away!) -> RangedFar (15 yd, huge dmg)
+            {"fight": 10, "timestamp": 10000, "type": "cast", "sourceID": 149, "targetID": 1, "abilityGameID": 1269904},
+            # Cast 2 on external totem (150) -> lowest positive unmitigated is KiteFail
+            {"fight": 10, "timestamp": 20000, "type": "cast", "sourceID": 149, "targetID": 150, "abilityGameID": 1269904},
+            # Cast 3 single-target hit on TankA -> 0 faults
+            {"fight": 10, "timestamp": 30000, "type": "cast", "sourceID": 149, "targetID": 1, "abilityGameID": 1269904},
+        ]
+        dt_evs = [
+            {"fight": 10, "timestamp": 10020, "sourceID": 149, "targetID": 1, "abilityGameID": 1269904, "amount": 2200, "unmitigatedAmount": 3400, "x": 0, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 10020, "sourceID": 149, "targetID": 2, "abilityGameID": 1269904, "amount": 0, "unmitigatedAmount": 0, "x": 300, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 10020, "sourceID": 149, "targetID": 5, "abilityGameID": 1269904, "amount": 9000, "unmitigatedAmount": 12000, "x": 1500, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 20020, "sourceID": 149, "targetID": 4, "abilityGameID": 1269904, "amount": 3200, "unmitigatedAmount": 4200, "x": 100, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 20020, "sourceID": 149, "targetID": 5, "abilityGameID": 1269904, "amount": 7500, "unmitigatedAmount": 9000, "x": 1200, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 30020, "sourceID": 149, "targetID": 1, "abilityGameID": 1269904, "amount": 2100, "unmitigatedAmount": 3300, "x": 0, "y": 0, "mapID": 0},
+        ]
+        bundle = self._base_bundle(dt_evs, ec_evs=ec_evs)
+        pos_res = pos_mod.analyze(bundle)
+        res = faults_mod.attribute_mechanic_faults(bundle, pos_res, rule)
+        self.assertTrue(res["available"])
+        self.assertEqual(res["total_faults"], 2)
+        by_name = {r["name"]: r for r in res["by_player"]}
+        self.assertEqual(by_name["TankB"]["fault_count"], 1)
+        self.assertEqual(by_name["TankB"]["avg_distance_yd"], 3.0)
+        self.assertEqual(by_name["KiteFail"]["fault_count"], 1)
+        self.assertNotIn("TankA", by_name)
+        self.assertNotIn("RangedFar", by_name)
+
+
 if __name__ == "__main__":
     unittest.main()

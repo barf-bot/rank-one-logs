@@ -1279,6 +1279,28 @@ def render_annotations_block(
 _HIGH_PRIORITY_IMPACTS = {"CLOSE", "CRITICAL", "CRIT", "HIGH"}
 
 
+def _format_fault_count(count: int, singular: str = "", plural: str = "") -> str:
+    n = int(count or 0)
+    s_lbl = (singular or "").strip() or "fault"
+    p_lbl = (plural or "").strip() or f"{s_lbl}s"
+    return f"{n} {s_lbl if n == 1 else p_lbl}"
+
+
+def _fault_tooltip(
+    victims_total: int,
+    raid_dmg_caused: int,
+    avg_distance_yd: Any = None,
+) -> str:
+    bits: list[str] = []
+    if avg_distance_yd is not None:
+        bits.append(f"Avg {float(avg_distance_yd):.1f} yd from tank")
+    if victims_total > 0:
+        bits.append(f"{int(victims_total)}p hit")
+    if raid_dmg_caused > 0:
+        bits.append(f"{fmt_num(raid_dmg_caused)} raid dmg caused")
+    return " · ".join(bits)
+
+
 def _render_priorities_section(
     conn: sqlite3.Connection,
     code: str,
@@ -1298,10 +1320,12 @@ def _render_priorities_section(
     # Pre-load mechanic offenders keyed by (encounter_id, ability_name_lower)
     off_map: dict[tuple[int, str], list[sqlite3.Row]] = {}
     for mo in conn.execute(
-        """SELECT encounter_id, ability_name, player_name, player_class, role, spec, total_dmg
+        """SELECT encounter_id, ability_name, player_name, player_class, role, spec,
+                  total_dmg, attribution_mode, fault_count, victims_total,
+                  avg_distance_yd, metric_label, raid_dmg_caused
            FROM mechanic_offenders
            WHERE report_code = ?
-           ORDER BY total_dmg DESC""",
+           ORDER BY fault_count DESC, total_dmg DESC""",
         (code,),
     ).fetchall():
         key = (int(mo["encounter_id"]), (mo["ability_name"] or "").strip().lower())
@@ -1370,9 +1394,18 @@ def _render_priorities_section(
                     role_override=mo["role"], cls_override=mo["player_class"],
                     spec_override=mo["spec"], eager=True,
                 )
+                if mo["attribution_mode"] == "fault" and mo["metric_label"]:
+                    tip = _fault_tooltip(
+                        int(mo["victims_total"] or 0),
+                        int(mo["raid_dmg_caused"] or 0),
+                        mo["avg_distance_yd"],
+                    )
+                    t_attr = f' title="{esc(tip)}"' if tip else ""
+                    val_html = f'<span class="prio-offender-val"{t_attr}>{esc(mo["metric_label"])}</span>'
+                else:
+                    val_html = f'<span class="prio-offender-val">{fmt_num(mo["total_dmg"])}</span>'
                 off_rows_html.append(
-                    f'<div class="prio-offender-row">{p_chip}'
-                    f'<span class="prio-offender-val">{fmt_num(mo["total_dmg"])}</span></div>'
+                    f'<div class="prio-offender-row">{p_chip}{val_html}</div>'
                 )
         else:
             owners_list = _loads(r["owners_json"], [])
@@ -1734,22 +1767,49 @@ def _render_boss_deep_dive_body(
                 ratio_txt, ratio_cls, ratio_sort = "-", "cell-muted", -1.0
 
             off_lines: list[tuple[str, str]] = []
-            if m["pos_note"]:
+            is_fault = (m["attribution_mode"] or "") == "fault"
+            if is_fault and m["attributed_pulls"] and m["total_pulls"] and int(m["attributed_pulls"]) < int(m["total_pulls"]):
+                scope_txt = f"Sampled {m['attributed_pulls']}/{m['total_pulls']} pulls"
+                if m["pos_note"]:
+                    off_lines.append((esc(f"{scope_txt} · {m['pos_note']}"), "cell-pos-note"))
+                else:
+                    off_lines.append((esc(scope_txt), "cell-pos-note"))
+            elif m["pos_note"]:
                 off_lines.append((esc(m["pos_note"]), "cell-pos-note"))
             for off in _loads(m["top_offenders_json"], [])[:3]:
                 oname = off.get("name") or ""
                 if oname:
                     rp.add(oname)
+                    if is_fault and off.get("metric_label"):
+                        suf = f" ({off['metric_label']})"
+                    else:
+                        suf = f" ({fmt_num(off.get('total'))})"
                     off_lines.append((
                         render_player_chip(
                             oname, roster, icons, size=14,
                             role_override=off.get("role"), cls_override=off.get("class"),
-                            suffix=f" ({fmt_num(off.get('total'))})",
+                            suffix=suf,
                         ),
                         "",
                     ))
             off_html = stack_html(off_lines) if off_lines else '<span class="muted">-</span>'
             mech_players.update(rp)
+
+            if is_fault:
+                fc_tot = int(m["fault_count_total"] or 0)
+                fc_lbl = _format_fault_count(
+                    fc_tot,
+                    m["fault_label_singular"] or "",
+                    m["fault_label_plural"] or "",
+                )
+                ap_s = int(m["attributed_pulls"] or 0)
+                tp_s = int(m["total_pulls"] or 0)
+                tot_tip = f"{fmt_num(m['total_raid_dmg'])} total raid dmg across {tp_s} pulls · {fc_tot} faults in {ap_s}/{tp_s} sampled pulls"
+                tot_html = f'<span title="{esc(tot_tip)}">{esc(fc_lbl)}</span>'
+                tot_sort = fc_tot
+            else:
+                tot_html = fmt_num(m["total_raid_dmg"])
+                tot_sort = m["total_raid_dmg"] or 0
 
             m_trs.append(tr_row([
                 td(ab_cell, "left"),
@@ -1757,13 +1817,13 @@ def _render_boss_deep_dive_body(
                 td(fmt_num(m["base_nt_dpm"]) if m["base_nt_dpm"] else '<span class="muted">-</span>', "right", sort_val=m["base_nt_dpm"] or 0),
                 td(fmt_num(m["our_nt_dpm"]), "right", sort_val=m["our_nt_dpm"] or 0),
                 td(esc(ratio_txt), "right", ratio_cls, sort_val=ratio_sort),
-                td(fmt_num(m["total_raid_dmg"]), "right", sort_val=m["total_raid_dmg"] or 0),
+                td(tot_html, "right", sort_val=tot_sort),
                 td(off_html, "left"),
             ], players=rp, roster=roster))
         mech_body.append(render_data_table(
             [
                 ("Mechanic", "left"), ("Type", "left"), ("Clean NT/m", "right"), ("Our NT/m", "right"),
-                ("Ratio", "right"), ("Total Dmg", "right"), ("Top Non-Tank Offenders / Pos", "left"),
+                ("Ratio", "right"), ("Total / Faults", "right"), ("Top Offenders / Pos", "left"),
             ],
             m_trs,
         ))
@@ -1854,6 +1914,46 @@ def _render_boss_deep_dive_body(
                         nt_bits.append(render_player_chip(nm, roster, icons, size=14, suffix=f" ({h.get('pulls', 1)} pulls)"))
                 if nt_bits:
                     mech_body.append('<p class="md-para"><strong>Non-tanks hit:</strong> ' + ", ".join(nt_bits) + "</p>")
+
+    # Mechanic Fault Log (per-event culprit log from mechanic_faults)
+    has_faults_tbl = bool(
+        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mechanic_faults'").fetchone()
+    )
+    if has_faults_tbl:
+        mf_rows = conn.execute(
+            """SELECT fight_id, offset_s, ability_name, player_name, player_class,
+                      role, spec, detail
+               FROM mechanic_faults
+               WHERE report_code = ? AND encounter_id = ?
+               ORDER BY ability_name ASC, fight_id ASC, offset_s ASC""",
+            (code, eid),
+        ).fetchall()
+        if mf_rows:
+            mf_trs: list[str] = []
+            for mf in mf_rows:
+                pname = mf["player_name"] or ""
+                rp_mf = {pname} if pname else set()
+                mech_players.update(rp_mf)
+                ab_nm = mf["ability_name"] or ""
+                ab_ic = icons.ability_icon_html(ab_nm, 14)
+                ab_cell = f'<span class="icon-inline">{ab_ic}<span>{esc(ab_nm)}</span></span>' if ab_ic else esc(ab_nm)
+                p_chip = render_player_chip(
+                    pname, roster, icons, size=14,
+                    role_override=mf["role"], cls_override=mf["player_class"],
+                    spec_override=mf["spec"],
+                ) if pname else '<span class="muted">-</span>'
+                mf_trs.append(tr_row([
+                    td(f"#{mf['fight_id']}", "right", sort_val=mf["fight_id"] or 0),
+                    td(fmt_dur_s(mf["offset_s"]), "right", sort_val=mf["offset_s"] or 0),
+                    td(ab_cell, "left"),
+                    td(p_chip, "left"),
+                    td(esc(mf["detail"] or "-"), "left"),
+                ], players=rp_mf, roster=roster))
+            mech_body.append('<h4 class="sub-banner">Mechanic Fault Log</h4>')
+            mech_body.append(render_data_table(
+                [("Pull", "right"), ("Time", "right"), ("Mechanic", "left"), ("Culprit", "left"), ("Details", "left")],
+                mf_trs,
+            ))
 
     # Visual Positioning / Clump Mini-Maps (Static SVG from clump_events.actors_json)
     clump_cols = {r[1] for r in conn.execute("PRAGMA table_info(clump_events)").fetchall()}
@@ -2255,13 +2355,15 @@ def _render_raid_bosses_panel(
 
     prev_map = prev_encs_by_eid or {}
 
-    # Pre-query flagged mechanic offenders per encounter (highest damage first)
+    # Pre-query flagged mechanic offenders per encounter (fault count first, then damage)
     off_by_eid: dict[int, list[sqlite3.Row]] = {}
     for mo in conn.execute(
-        """SELECT encounter_id, ability_name, player_name, player_class, role, spec, total_dmg
+        """SELECT encounter_id, ability_name, player_name, player_class, role, spec,
+                  total_dmg, attribution_mode, fault_count, victims_total,
+                  avg_distance_yd, metric_label, raid_dmg_caused
            FROM mechanic_offenders
            WHERE report_code = ? AND flagged = 1
-           ORDER BY total_dmg DESC""",
+           ORDER BY fault_count DESC, total_dmg DESC""",
         (code,),
     ).fetchall():
         off_by_eid.setdefault(int(mo["encounter_id"]), []).append(mo)
@@ -2423,9 +2525,18 @@ def _render_raid_bosses_panel(
                         role_override=mo["role"], cls_override=mo["player_class"],
                         spec_override=mo["spec"], eager=True,
                     )
+                    if mo["attribution_mode"] == "fault" and mo["metric_label"]:
+                        tip = _fault_tooltip(
+                            int(mo["victims_total"] or 0),
+                            int(mo["raid_dmg_caused"] or 0),
+                            mo["avg_distance_yd"],
+                        )
+                        t_attr = f' title="{esc(tip)}"' if tip else ""
+                        val_html = f'<span class="boss-offender-val"{t_attr}>{esc(mo["metric_label"])}</span>'
+                    else:
+                        val_html = f'<span class="boss-offender-val">{fmt_num(mo["total_dmg"])}</span>'
                     off_lines.append(
-                        f'<div class="boss-offender-row">{p_chip}'
-                        f'<span class="boss-offender-val">{fmt_num(mo["total_dmg"])}</span></div>'
+                        f'<div class="boss-offender-row">{p_chip}{val_html}</div>'
                     )
             else:
                 fd_seen: dict[str, int] = {}
@@ -3515,10 +3626,10 @@ def _render_raid_debuffs_cards(
         grids_html.append(f'<div class="debuff-card-grid debuff-grid-compact">{"".join(compact_cards)}</div>')
 
     panel_html = (
-        f'<section class="debuff-overview-panel" id="raid-debuffs-overview" aria-label="Raid debuffs and applicators">'
+        f'<section class="debuff-overview-panel" id="raid-debuffs-overview" aria-label="Raid debuffs">'
         f'<div class="debuff-panel-head">'
         f'<div class="debuff-panel-title-wrap">'
-        f'<span class="debuff-panel-title">Raid Debuffs &amp; Applicators</span>'
+        f'<span class="debuff-panel-title">Raid Debuffs</span>'
         f"</div>"
         f"{status_badge}"
         f"</div>"
@@ -3621,11 +3732,6 @@ def render_raid_report_page(
         sections_html.append(bosses_html)
         jump_items.append(("raid-bosses", "Bosses"))
 
-    mvp_html, _ = _render_mvps_tldr_section(conn, code, readiness_rows, roster, icons)
-    if mvp_html:
-        sections_html.append(mvp_html)
-        jump_items.append(("raid-mvps", "MVPs"))
-
     r_html, _ = _render_readiness_section(readiness_rows, roster, icons)
     if r_html:
         sections_html.append(r_html)
@@ -3705,9 +3811,12 @@ def render_raid_report_page(
         )
 
     kpi_strip_html = f'<section class="summary-strip raid-summary-strip tiles-{len(summary_tiles)}" aria-label="Raid summary">{"".join(summary_tiles)}</section>'
+    mvp_html, _ = _render_mvps_tldr_section(conn, code, readiness_rows, roster, icons)
     debuffs_panel_html, _ = _render_raid_debuffs_cards(conn, rep, roster, icons)
     if debuffs_panel_html:
         jump_items.insert(0, ("raid-debuffs-overview", "Debuffs"))
+    if mvp_html:
+        jump_items.insert(0, ("raid-mvps", "MVPs"))
 
     # Roster dropdown + Filter Only button
     roster_opts = ['<option value="">Highlight player…</option>']
@@ -3804,6 +3913,7 @@ def render_raid_report_page(
 <main class="container report-main">
   <div class="player-focus-bar" id="player-focus-bar" hidden></div>
   {kpi_strip_html}
+  {mvp_html}
   {debuffs_panel_html}
   {"".join(sections_html)}
 </main>

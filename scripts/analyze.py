@@ -29,6 +29,7 @@ from analyzers import (  # noqa: E402
     common,
     consumes,
     deaths,
+    faults,
     gear,
     healing,
     mechanics,
@@ -272,7 +273,18 @@ def build_priority_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]
             ratio_s = "NEW!" if u["ratio_is_inf"] else (f"{u['ratio']:.1f}x" if u["ratio"] is not None else u["label"])
             owners_list = [o["name"] for o in u["offenders"][:3]]
             owners = ", ".join(owners_list) or "Raid"
-            detail = u["pos_note"] or f"{common.fmt_num(u['total_raid_dmg'])} dmg ({ratio_s} vs clean)"
+            if u.get("attribution_mode") == "fault":
+                fc_lbl = faults.format_fault_count(
+                    int(u.get("fault_count_total") or 0),
+                    u.get("fault_label_singular") or "",
+                    u.get("fault_label_plural") or "",
+                )
+                ap = int(u.get("attributed_pulls") or 0)
+                tp = int(u.get("total_pulls") or 0)
+                sample_s = f" ({ap}/{tp} pulls)" if (ap and tp and ap < tp) else ""
+                detail = f"{fc_lbl}{sample_s}" + (f" · {u['pos_note']}" if u["pos_note"] else "")
+            else:
+                detail = u["pos_note"] or f"{common.fmt_num(u['total_raid_dmg'])} dmg ({ratio_s} vs clean)"
             fix = (u["how_to_fix"] or f"Bring {u['ability']} down toward {common.fmt_num(u['base_nt_dpm'])}/min").rstrip(".")
             high_cond = is_prog and (u["ratio_is_inf"] or (u["ratio"] or 0) >= 2.0 or ("AVOIDABLE" in u["label"] and u["nt_dmg"] >= 15_000))
             headline = f"{u['ability']} {ratio_s} vs clean" if has_num_ratio else f"{u['ability']} {ratio_s}"

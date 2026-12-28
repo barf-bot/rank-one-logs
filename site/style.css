@@ -2998,7 +2998,7 @@ tr.is-hidden,
 }
 .prio-card {
   display: grid;
-  grid-template-columns: minmax(250px, 1.15fr) minmax(210px, 0.85fr) minmax(260px, 1.25fr);
+  grid-template-columns: minmax(240px, 1.1fr) minmax(240px, 1fr) minmax(250px, 1.2fr);
   gap: 12px 16px;
   align-items: center;
   background: #171e2d;
@@ -3078,6 +3078,7 @@ a.prio-boss-link:hover {
 }
 .prio-offender-val {
   flex-shrink: 0;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: #ffb3b3;
@@ -3224,6 +3225,7 @@ a.boss-card-name:hover {
 }
 .boss-offender-val {
   flex-shrink: 0;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--text-dim);

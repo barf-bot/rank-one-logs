@@ -17,7 +17,16 @@
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
       "school": "Nature",
-      "how_to_fix": "Tank-targeted Nature chain that can jump to nearby players; keep ranged and healers away from the active tank and off-tank, and reposition during Savage Slam."
+      "how_to_fix": "Tank-targeted Nature chain that can jump to nearby players; keep ranged and healers away from the active tank and off-tank, and reposition during Savage Slam.",
+      "fault_rule": {
+        "type": "chain_jump",
+        "max_jump_yards": 10.0,
+        "include_tanks": true,
+        "metric_unit": "near_tank",
+        "label_singular": "time near tank",
+        "label_plural": "times near tank",
+        "column_label": "Times Near Tank"
+      }
     },
     {
       "name": "Cosmic Wrath",
@@ -37,7 +46,18 @@
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
       "school": "Nature",
-      "how_to_fix": "Wild Spirit detonation hits the fixated player and nearby players; kite the spirit into open space and kill it before it reaches the raid."
+      "how_to_fix": "Wild Spirit detonation hits the fixated player and nearby players; kite the spirit into open space and kill it before it reaches the raid.",
+      "fault_rule": {
+        "type": "trigger_unit_melee",
+        "trigger_npc_name": "Wild Spirit",
+        "fixate_spell_id": 1327369,
+        "window_ms": 500,
+        "include_tanks": true,
+        "metric_unit": "ghost_hits",
+        "label_singular": "time hit by ghost",
+        "label_plural": "times hit by ghost",
+        "column_label": "Times Hit by Ghost"
+      }
     },
     {
       "name": "Dire Laceration",

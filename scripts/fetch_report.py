@@ -46,6 +46,7 @@ COMPACT_EVENT_KEYS = (
     "fight",
     "type",
     "sourceID",
+    "sourceInstance",
     "targetID",
     "abilityGameID",
     "amount",

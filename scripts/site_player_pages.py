@@ -915,15 +915,26 @@ def render_player_career_page(
     ).fetchall()
 
     offender_rows = conn.execute(
-        """SELECT encounter_id, encounter_name, ability_name, classification,
-                  COUNT(DISTINCT report_code) AS raids,
-                  SUM(total_dmg) AS total_dmg,
-                  ROUND(AVG(per_pull_dmg)) AS avg_per_pull,
-                  MAX(best_pull_dmg) AS worst_pull
-           FROM mechanic_offenders
-           WHERE player_name = ? AND total_dmg > 0
-           GROUP BY encounter_id, ability_name
-           ORDER BY total_dmg DESC
+        """SELECT mo.encounter_id, mo.encounter_name, mo.ability_name, mo.classification,
+                  mo.attribution_mode,
+                  COUNT(DISTINCT mo.report_code) AS raids,
+                  SUM(mo.total_dmg) AS total_dmg,
+                  ROUND(AVG(mo.per_pull_dmg)) AS avg_per_pull,
+                  MAX(mo.best_pull_dmg) AS worst_pull,
+                  SUM(COALESCE(mo.fault_count, 0)) AS total_faults,
+                  ROUND(AVG(COALESCE(mo.per_pull_faults, 0.0)), 1) AS avg_faults_per_pull,
+                  MAX(COALESCE(mo.best_pull_faults, 0)) AS worst_pull_faults,
+                  SUM(COALESCE(mo.raid_dmg_caused, 0)) AS total_raid_dmg_caused,
+                  MAX(COALESCE(mo.metric_label, '')) AS metric_label,
+                  MAX(COALESCE(mr.fault_label_singular, '')) AS fault_label_singular,
+                  MAX(COALESCE(mr.fault_label_plural, '')) AS fault_label_plural
+           FROM mechanic_offenders mo
+           LEFT JOIN mechanic_rules mr
+             ON mr.encounter_id = mo.encounter_id AND mr.ability_name = mo.ability_name
+           WHERE mo.player_name = ? AND (COALESCE(mo.fault_count, 0) > 0 OR mo.total_dmg > 0)
+           GROUP BY mo.encounter_id, mo.ability_name, mo.attribution_mode
+           ORDER BY (CASE WHEN mo.attribution_mode = 'fault' THEN 0 ELSE 1 END) ASC,
+                    total_faults DESC, total_dmg DESC
            LIMIT 25""",
         (player_name,),
     ).fetchall()
@@ -2195,6 +2206,7 @@ def render_player_career_page(
     if offender_rows or death_rows:
         da_parts: list[str] = []
         if offender_rows:
+            has_fault_rows = any((o["attribution_mode"] or "") == "fault" for o in offender_rows)
             o_trs = []
             for o in offender_rows:
                 eid = int(o["encounter_id"])
@@ -2208,19 +2220,37 @@ def render_player_career_page(
                 )
                 ab_ic = icons.ability_icon_html(o["ability_name"] or "", 15)
                 ab_cell = f'<span class="icon-inline">{ab_ic}<span>{bs.esc(o["ability_name"])}</span></span>' if ab_ic else bs.esc(o["ability_name"])
+                if (o["attribution_mode"] or "") == "fault":
+                    ftot = int(o["total_faults"] or 0)
+                    flbl = bs._format_fault_count(
+                        ftot,
+                        o["fault_label_singular"] or "",
+                        o["fault_label_plural"] or "",
+                    )
+                    rc_dmg = int(o["total_raid_dmg_caused"] or 0)
+                    ftip = f"{bs.fmt_num(rc_dmg)} raid dmg caused" if rc_dmg > 0 else "0 raid dmg caused"
+                    tot_cell = bs.td(f'<span title="{bs.esc(ftip)}">{bs.esc(flbl)}</span>', "right", sort_val=ftot)
+                    avg_cell = bs.td(f"{float(o['avg_faults_per_pull'] or 0):.1f}/p", "right", sort_val=float(o["avg_faults_per_pull"] or 0))
+                    worst_cell = bs.td(f"{int(o['worst_pull_faults'] or 0)}x", "right", sort_val=int(o["worst_pull_faults"] or 0))
+                else:
+                    tot_cell = bs.td(bs.fmt_num(o["total_dmg"]), "right", sort_val=o["total_dmg"] or 0)
+                    avg_cell = bs.td(bs.fmt_num(o["avg_per_pull"]), "right", sort_val=o["avg_per_pull"] or 0)
+                    worst_cell = bs.td(bs.fmt_num(o["worst_pull"]), "right", sort_val=o["worst_pull"] or 0)
                 o_trs.append(bs.tr_row([
                     bs.td(b_cell, "left", "cell-boss", sort_val=bname.lower()),
                     bs.td(ab_cell, "left"),
                     bs.td(bs.mechanic_label_pill((o["classification"] or "").replace("_", " ").upper()), "left"),
                     bs.td(str(o["raids"]), "right", sort_val=o["raids"]),
-                    bs.td(bs.fmt_num(o["total_dmg"]), "right", sort_val=o["total_dmg"] or 0),
-                    bs.td(bs.fmt_num(o["avg_per_pull"]), "right", sort_val=o["avg_per_pull"] or 0),
-                    bs.td(bs.fmt_num(o["worst_pull"]), "right", sort_val=o["worst_pull"] or 0),
+                    tot_cell,
+                    avg_cell,
+                    worst_cell,
                 ]))
+            banner_lbl = "Mechanic Faults &amp; Damage Taken" if has_fault_rows else "Top Mechanic Damage Taken"
+            tot_hdr = "Total / Faults" if has_fault_rows else "Total Dmg"
             da_parts.append(
-                '<h4 class="sub-banner">Top Mechanic Damage Taken</h4>'
+                f'<h4 class="sub-banner">{banner_lbl}</h4>'
                 + bs.render_data_table(
-                    [("Boss", "left"), ("Mechanic", "left"), ("Class", "left"), ("Raids", "right"), ("Total Dmg", "right"), ("Avg/Pull", "right"), ("Worst Pull", "right")],
+                    [("Boss", "left"), ("Mechanic", "left"), ("Class", "left"), ("Raids", "right"), (tot_hdr, "right"), ("Avg/Pull", "right"), ("Worst Pull", "right")],
                     o_trs,
                 )
             )

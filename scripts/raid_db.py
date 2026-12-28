@@ -80,6 +80,7 @@ REPORT_SCOPED_TABLES = (
     "deaths",
     "mechanics",
     "mechanic_offenders",
+    "mechanic_faults",
     "clump_events",
     "tank_armor_shred",
     "add_switches",
@@ -154,6 +155,10 @@ CREATE TABLE mechanic_rules (
     base_hit_pct REAL,
     how_to_fix TEXT,
     source TEXT,
+    fault_type TEXT DEFAULT '',
+    fault_label_singular TEXT DEFAULT '',
+    fault_label_plural TEXT DEFAULT '',
+    fault_config_json TEXT DEFAULT '{}',
     PRIMARY KEY (encounter_id, ability_name)
 );
 
@@ -579,6 +584,14 @@ CREATE TABLE mechanics (
     pos_note TEXT,
     how_to_fix TEXT,
     top_offenders_json TEXT,
+    attribution_mode TEXT DEFAULT 'damage_taken',
+    fault_type TEXT DEFAULT '',
+    fault_unit TEXT DEFAULT '',
+    fault_label_singular TEXT DEFAULT '',
+    fault_label_plural TEXT DEFAULT '',
+    fault_count_total INTEGER DEFAULT 0,
+    attributed_pulls INTEGER DEFAULT 0,
+    total_pulls INTEGER DEFAULT 0,
     PRIMARY KEY (report_code, encounter_id, ability_name)
 );
 
@@ -597,7 +610,38 @@ CREATE TABLE mechanic_offenders (
     total_dmg INTEGER,
     per_pull_dmg INTEGER,
     best_pull_dmg INTEGER,
+    attribution_mode TEXT DEFAULT 'damage_taken',
+    fault_count INTEGER DEFAULT 0,
+    per_pull_faults REAL DEFAULT 0.0,
+    best_pull_faults INTEGER DEFAULT 0,
+    raid_dmg_caused INTEGER DEFAULT 0,
+    victims_total INTEGER DEFAULT 0,
+    avg_distance_yd REAL,
+    metric_label TEXT DEFAULT '',
     PRIMARY KEY (report_code, encounter_id, ability_name, player_name)
+);
+
+CREATE TABLE mechanic_faults (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    report_code TEXT NOT NULL,
+    raid_date TEXT,
+    encounter_id INTEGER NOT NULL,
+    encounter_name TEXT,
+    fight_id INTEGER,
+    offset_s REAL,
+    ability_name TEXT NOT NULL,
+    fault_type TEXT NOT NULL,
+    player_name TEXT NOT NULL,
+    player_class TEXT,
+    role TEXT,
+    spec TEXT,
+    evidence TEXT,
+    primary_target TEXT,
+    distance_yd REAL,
+    victims_count INTEGER,
+    raid_dmg_caused INTEGER,
+    victims_text TEXT,
+    detail TEXT
 );
 
 CREATE TABLE clump_events (
@@ -918,6 +962,8 @@ CREATE INDEX idx_perf_player_date ON player_performance(player_name, raid_date);
 CREATE INDEX idx_deaths_player_date ON deaths(player_name, raid_date);
 CREATE INDEX idx_deaths_enc_fight ON deaths(report_code, encounter_id, fight_id);
 CREATE INDEX idx_offenders_player_flag ON mechanic_offenders(player_name, flagged);
+CREATE INDEX idx_mech_faults_enc ON mechanic_faults(report_code, encounter_id, ability_name);
+CREATE INDEX idx_mech_faults_player ON mechanic_faults(player_name, encounter_id);
 CREATE INDEX idx_casts_player_ability ON ability_casts(player_name, ability_name);
 CREATE INDEX idx_debuff_casters_report ON raid_debuff_casters(report_code, debuff_name);
 CREATE INDEX idx_gear_player_report ON player_gear(player_name, report_code);
@@ -1254,6 +1300,7 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
         merged = mech_mod._merged_rules(cfg, bl)
         for r in merged:
             cm = curated_meta.get(r["name"].lower()) or {}
+            fr = r.get("fault_rule") if isinstance(r.get("fault_rule"), dict) else {}
             mech_rows.append((
                 eid,
                 r["name"],
@@ -1269,6 +1316,10 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 round(float(r.get("base_hit_pct") or 0.0), 1),
                 r.get("how_to_fix") or "",
                 r.get("source") or "",
+                str(fr.get("type") or ""),
+                str(fr.get("label_singular") or ""),
+                str(fr.get("label_plural") or ""),
+                json.dumps(fr, ensure_ascii=False) if fr else "{}",
             ))
     cur.executemany(
         """INSERT OR REPLACE INTO encounter_rules (
@@ -1282,8 +1333,9 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
         """INSERT OR REPLACE INTO mechanic_rules (
             encounter_id, ability_name, classification, applies_to, spread_yards,
             school, armor_shred_check, boss_distance_check, base_nt_dpm,
-            base_nt_pull, base_tank_dpm, base_hit_pct, how_to_fix, source
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            base_nt_pull, base_tank_dpm, base_hit_pct, how_to_fix, source,
+            fault_type, fault_label_singular, fault_label_plural, fault_config_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         mech_rows,
     )
 
@@ -2761,6 +2813,7 @@ def _ingest_report_conn(
         avoidable_by_player: collections.Counter = collections.Counter()
         mech_rows = []
         off_rows = []
+        fault_event_rows = []
         for m_idx, u in enumerate(mech_res.get("unified") or [], start=1):
             aname = u.get("ability") or ""
             cls = u.get("classification") or ""
@@ -2769,15 +2822,24 @@ def _ingest_report_conn(
             closest_yd = min((c.get("min_dist_yd") for c in clumps if c.get("min_dist_yd") is not None), default=None)
             clumps_cnt = max(len(clumps), full_clumps_count.get(aname, 0))
             ratio = u.get("ratio")
-            top_offs = [
-                {
-                    "name": o.get("name") or "",
-                    "class": (p_by_name.get(o.get("name") or "") or roster_map.get(o.get("name") or "") or {}).get("class") or "",
+            attr_mode = u.get("attribution_mode") or "damage_taken"
+            top_offs = []
+            for o in (u.get("offenders") or [])[:3]:
+                oname_t = o.get("name") or ""
+                ocls_t = (p_by_name.get(oname_t) or roster_map.get(oname_t) or {}).get("class") or ""
+                item: dict[str, Any] = {
+                    "name": oname_t,
+                    "class": ocls_t,
                     "role": o.get("role") or "",
                     "total": int(o.get("total") or 0),
                 }
-                for o in (u.get("offenders") or [])[:3]
-            ]
+                if attr_mode == "fault":
+                    item["attribution_mode"] = "fault"
+                    item["fault_count"] = int(o.get("fault_count") or 0)
+                    item["victims_total"] = int(o.get("victims_total") or 0)
+                    item["avg_distance_yd"] = o.get("avg_distance_yd")
+                    item["metric_label"] = o.get("metric_label") or ""
+                top_offs.append(item)
             mech_rows.append((
                 code,
                 rdate,
@@ -2802,6 +2864,14 @@ def _ingest_report_conn(
                 u.get("pos_note") or "",
                 u.get("how_to_fix") or "",
                 json.dumps(top_offs, ensure_ascii=False),
+                attr_mode,
+                u.get("fault_type") or "",
+                u.get("fault_unit") or "",
+                u.get("fault_label_singular") or "",
+                u.get("fault_label_plural") or "",
+                int(u.get("fault_count_total") or 0),
+                int(u.get("attributed_pulls") or 0),
+                int(u.get("total_pulls") or 0),
             ))
             for off in u.get("offenders") or []:
                 oname = off.get("name") or ""
@@ -2826,6 +2896,36 @@ def _ingest_report_conn(
                     otot,
                     int(off.get("per_pull") or 0),
                     int(off.get("best_pull") or 0),
+                    off.get("attribution_mode") or "damage_taken",
+                    int(off.get("fault_count") or 0),
+                    float(off.get("per_pull_faults") or 0.0),
+                    int(off.get("best_pull_faults") or 0),
+                    int(off.get("raid_dmg_caused") or 0),
+                    int(off.get("victims_total") or 0),
+                    off.get("avg_distance_yd"),
+                    off.get("metric_label") or "",
+                ))
+            for fev in u.get("fault_events") or []:
+                fault_event_rows.append((
+                    code,
+                    rdate,
+                    eid,
+                    ename,
+                    fev.get("fight_id"),
+                    fev.get("offset_s"),
+                    fev.get("ability_name") or aname,
+                    fev.get("fault_type") or "",
+                    fev.get("player_name") or "",
+                    fev.get("player_class") or "",
+                    fev.get("role") or "",
+                    fev.get("spec") or "",
+                    fev.get("evidence") or "",
+                    fev.get("primary_target") or "",
+                    fev.get("distance_yd"),
+                    int(fev.get("victims_count") or 0),
+                    int(fev.get("raid_dmg_caused") or 0),
+                    ", ".join(fev.get("victims") or []),
+                    fev.get("detail") or "",
                 ))
         cur.executemany(
             """INSERT OR REPLACE INTO mechanics (
@@ -2833,18 +2933,32 @@ def _ingest_report_conn(
                 classification, label, applies_to, flagged, is_unavoidable_normal,
                 sort_order, our_nt_dpm, base_nt_dpm, baseline_ratio, ratio_is_inf,
                 total_raid_dmg, nt_dmg, tank_dmg, clumps_count, closest_yd,
-                pos_note, how_to_fix, top_offenders_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                pos_note, how_to_fix, top_offenders_json,
+                attribution_mode, fault_type, fault_unit, fault_label_singular,
+                fault_label_plural, fault_count_total, attributed_pulls, total_pulls
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             mech_rows,
         )
         cur.executemany(
             """INSERT OR REPLACE INTO mechanic_offenders (
                 report_code, raid_date, encounter_id, encounter_name, ability_name,
                 classification, flagged, player_name, player_class, role, spec,
-                total_dmg, per_pull_dmg, best_pull_dmg
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                total_dmg, per_pull_dmg, best_pull_dmg,
+                attribution_mode, fault_count, per_pull_faults, best_pull_faults,
+                raid_dmg_caused, victims_total, avg_distance_yd, metric_label
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             off_rows,
         )
+        if fault_event_rows:
+            cur.executemany(
+                """INSERT INTO mechanic_faults (
+                    report_code, raid_date, encounter_id, encounter_name, fight_id,
+                    offset_s, ability_name, fault_type, player_name, player_class,
+                    role, spec, evidence, primary_target, distance_yd,
+                    victims_count, raid_dmg_caused, victims_text, detail
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                fault_event_rows,
+            )
 
         # Clump events (deduplicated)
         seen_clumps: set[tuple[Any, Any, Any]] = set()
@@ -3229,9 +3343,21 @@ def build_db(
                 clump_cols = {
                     r[1] for r in conn.execute("PRAGMA table_info(clump_events)").fetchall()
                 } if "clump_events" in tables_present else set()
+                mech_cols = {
+                    r[1] for r in conn.execute("PRAGMA table_info(mechanics)").fetchall()
+                } if "mechanics" in tables_present else set()
+                off_cols = {
+                    r[1] for r in conn.execute("PRAGMA table_info(mechanic_offenders)").fetchall()
+                } if "mechanic_offenders" in tables_present else set()
+                mrule_cols = {
+                    r[1] for r in conn.execute("PRAGMA table_info(mechanic_rules)").fetchall()
+                } if "mechanic_rules" in tables_present else set()
                 has_new_schema = (
-                    {"roster_members", "roster_aliases", "player_gear_diff"}.issubset(tables_present)
+                    {"roster_members", "roster_aliases", "player_gear_diff", "mechanic_faults"}.issubset(tables_present)
                     and "actors_json" in clump_cols
+                    and "attribution_mode" in mech_cols
+                    and "fault_count" in off_cols
+                    and "fault_type" in mrule_cols
                 )
                 if has_new_schema:
                     conn.execute("PRAGMA journal_mode = DELETE")
@@ -3834,14 +3960,21 @@ def query_mechanics(
         if classification:
             sql += " AND LOWER(classification) = LOWER(?)"
             params.append(classification.strip())
-        sql += " ORDER BY total_dmg DESC LIMIT ?"
+        sql += " ORDER BY fault_count DESC, total_dmg DESC LIMIT ?"
         params.append(lim)
         rows = conn.execute(sql, params).fetchall()
         return _clamp(f"### Mechanic Hits — Player `{player}` ({len(rows)} row(s))\n\n" + _md_table(
             ["Date", "Boss", "Ability", "Class", "Flag", "Player", "Total", "PerPull", "BestPull"],
-            [[r["raid_date"], r["encounter_name"], r["ability_name"], r["classification"],
-              "YES" if r["flagged"] else "no", r["player_name"], f"{r['total_dmg']:,}",
-              f"{r['per_pull_dmg']:,}", f"{r['best_pull_dmg']:,}"] for r in rows],
+            [
+                [
+                    r["raid_date"], r["encounter_name"], r["ability_name"], r["classification"],
+                    "YES" if r["flagged"] else "no", r["player_name"],
+                    (r["metric_label"] or f"{r['fault_count']} faults") if r["attribution_mode"] == "fault" else f"{r['total_dmg']:,}",
+                    f"{r['per_pull_faults']:.1f}/p" if r["attribution_mode"] == "fault" else f"{r['per_pull_dmg']:,}",
+                    f"{r['best_pull_faults']}x" if r["attribution_mode"] == "fault" else f"{r['best_pull_dmg']:,}",
+                ]
+                for r in rows
+            ],
         ))
 
     params = []
@@ -3860,12 +3993,26 @@ def query_mechanics(
     sql += " ORDER BY raid_date DESC, flagged DESC, COALESCE(baseline_ratio, 0) DESC, nt_dmg DESC LIMIT ?"
     params.append(lim)
     rows = conn.execute(sql, params).fetchall()
+    def _pos_or_fault(r: sqlite3.Row) -> str:
+        bits = []
+        if r["attribution_mode"] == "fault" and r["fault_count_total"]:
+            s_lbl = r["fault_label_singular"] or "fault"
+            p_lbl = r["fault_label_plural"] or f"{s_lbl}s"
+            n = int(r["fault_count_total"])
+            lbl = f"{n} {s_lbl if n == 1 else p_lbl}"
+            if r["attributed_pulls"] and r["total_pulls"] and r["attributed_pulls"] < r["total_pulls"]:
+                lbl = f"{lbl} ({r['attributed_pulls']}/{r['total_pulls']}p)"
+            bits.append(lbl)
+        if r["pos_note"]:
+            bits.append(r["pos_note"])
+        return " · ".join(bits)
+
     return _clamp(f"### Boss Mechanics ({len(rows)} row(s))\n\n" + _md_table(
         ["Date", "Boss", "Ability", "Label", "Ours/m", "Clean/m", "Ratio", "Clumps", "Positioning"],
         [[r["raid_date"], r["encounter_name"], r["ability_name"], r["label"],
           r["our_nt_dpm"], r["base_nt_dpm"],
           f"{r['baseline_ratio']:.1f}x" if r["baseline_ratio"] is not None else "-",
-          r["clumps_count"], r["pos_note"]] for r in rows],
+          r["clumps_count"], _pos_or_fault(r)] for r in rows],
     ))
 
 
@@ -4438,10 +4585,11 @@ def query_rules(conn: sqlite3.Connection, encounter: str | None = None) -> str:
     ).fetchall()
     if mechs:
         lines.append(_md_table(
-            ["Ability", "Class", "Applies", "Spread", "Clean NT/m", "How to Fix"],
+            ["Ability", "Class", "Applies", "Spread", "Fault", "Clean NT/m", "How to Fix"],
             [
                 [m["ability_name"], m["classification"], m["applies_to"],
                  f"{m['spread_yards']}yd" if m["spread_yards"] else "-",
+                 m["fault_type"] or "-",
                  m["base_nt_dpm"], m["how_to_fix"]]
                 for m in mechs
             ],
@@ -4621,8 +4769,7 @@ def query_schema(conn: sqlite3.Connection) -> str:
             if not toks:
                 continue
             cname = toks[0].strip('"`[]')
-            ctype = toks[1].upper() if len(toks) > 1 else ""
-            cols.append(f"{cname}:{ctype}" if ctype else cname)
+            cols.append(cname)
         lines.append(f"- **{name}** ({cnt} rows): {', '.join(cols)}")
     return _clamp("\n".join(lines))
 

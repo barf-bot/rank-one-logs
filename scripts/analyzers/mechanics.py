@@ -8,6 +8,7 @@ import statistics
 from typing import Any
 
 from .common import fmt_num
+from . import faults as faults_mod
 
 RANK_SUFFIX_RE = re.compile(r"\s*\(rank\s+\d+\)\s*$", re.IGNORECASE)
 
@@ -89,6 +90,7 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
             "applies_to": "non_tanks" if cls == "tank_only" else "all",
             "spread_yards": None,
             "how_to_fix": "",
+            "fault_rule": None,
             "source": "baseline",
             "base_nt_dpm": float(info.get("non_tank_dmg_per_min") or 0.0),
             "base_nt_pull": float(info.get("non_tank_dmg_per_pull") or 0.0),
@@ -109,6 +111,7 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
             "applies_to": m.get("applies_to", "all"),
             "spread_yards": None,
             "how_to_fix": "",
+            "fault_rule": None,
             "source": "curated",
             "base_nt_dpm": 0.0,
             "base_nt_pull": 0.0,
@@ -125,6 +128,8 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
             existing["spread_yards"] = float(m["spread_yards"])
         if m.get("how_to_fix"):
             existing["how_to_fix"] = m["how_to_fix"]
+        if isinstance(m.get("fault_rule"), dict) and m["fault_rule"].get("type"):
+            existing["fault_rule"] = dict(m["fault_rule"])
         existing["source"] = "curated+baseline" if existing["source"] == "baseline" else "curated"
         by_name[key] = existing
 
@@ -279,21 +284,73 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
                     label = "MITIGATABLE"
                     is_flag = False
 
-            # Build offender rows (non-tanks unless applies_to == "all" and strictly_avoidable)
-            off_list = []
-            for pid, amt in sorted(matched_data["offenders"].items(), key=lambda x: -x[1]):
-                p = players_by_id.get(pid)
-                if not p:
-                    continue
-                off_list.append({
-                    "id": pid,
-                    "name": p["name"],
-                    "role": p["role"],
-                    "spec": p["spec"],
-                    "total": amt,
-                    "per_pull": round(amt / total_pulls),
-                    "best_pull": matched_data["best_offenders"].get(pid, 0),
-                })
+            # Fault attribution (optional schema-driven rule, e.g. trigger_unit_melee / chain_jump)
+            attribution_mode = "damage_taken"
+            fault_type = ""
+            fault_unit = ""
+            fault_label_singular = ""
+            fault_label_plural = ""
+            fault_count_total = 0
+            attributed_pulls = total_pulls
+            fault_events: list[dict[str, Any]] = []
+            off_list: list[dict[str, Any]] = []
+
+            if r.get("fault_rule"):
+                fault_res = faults_mod.attribute_mechanic_faults(bundle, pos_res, r)
+                if fault_res.get("available") and (
+                    fault_res.get("total_faults", 0) > 0 or fault_res.get("sampled_pulls", 0) >= total_pulls
+                ):
+                    attribution_mode = "fault"
+                    fault_type = fault_res["fault_type"]
+                    fault_unit = fault_res["metric_unit"]
+                    fault_label_singular = fault_res["label_singular"]
+                    fault_label_plural = fault_res["label_plural"]
+                    fault_count_total = int(fault_res["total_faults"])
+                    attributed_pulls = int(fault_res["sampled_pulls"])
+                    fault_events = list(fault_res["events"])
+                    for bp in fault_res["by_player"]:
+                        off_list.append({
+                            "id": bp["id"],
+                            "name": bp["name"],
+                            "class": bp["class"],
+                            "role": bp["role"],
+                            "spec": bp["spec"],
+                            "total": int(bp["raid_dmg_caused"]),
+                            "per_pull": round(int(bp["raid_dmg_caused"]) / max(1, attributed_pulls)),
+                            "best_pull": int(bp["best_pull_faults"]),
+                            "attribution_mode": "fault",
+                            "fault_count": int(bp["fault_count"]),
+                            "per_pull_faults": float(bp["per_pull_faults"]),
+                            "best_pull_faults": int(bp["best_pull_faults"]),
+                            "raid_dmg_caused": int(bp["raid_dmg_caused"]),
+                            "victims_total": int(bp["victims_total"]),
+                            "avg_distance_yd": bp["avg_distance_yd"],
+                            "metric_label": bp["metric_label"],
+                        })
+
+            if attribution_mode != "fault":
+                # Build offender rows (non-tanks unless applies_to == "all" and strictly_avoidable)
+                for pid, amt in sorted(matched_data["offenders"].items(), key=lambda x: -x[1]):
+                    p = players_by_id.get(pid)
+                    if not p:
+                        continue
+                    off_list.append({
+                        "id": pid,
+                        "name": p["name"],
+                        "role": p["role"],
+                        "spec": p["spec"],
+                        "total": amt,
+                        "per_pull": round(amt / total_pulls),
+                        "best_pull": matched_data["best_offenders"].get(pid, 0),
+                        "attribution_mode": "damage_taken",
+                        "fault_count": 0,
+                        "per_pull_faults": 0.0,
+                        "best_pull_faults": 0,
+                        "raid_dmg_caused": 0,
+                        "victims_total": 0,
+                        "avg_distance_yd": None,
+                        "metric_label": "",
+                    })
 
             clumps = clumps_by_ab.get(rname) or []
             pos_note = ""
@@ -323,6 +380,15 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
                 "offenders": off_list,
                 "how_to_fix": r["how_to_fix"],
                 "source": r["source"],
+                "attribution_mode": attribution_mode,
+                "fault_type": fault_type,
+                "fault_unit": fault_unit,
+                "fault_label_singular": fault_label_singular,
+                "fault_label_plural": fault_label_plural,
+                "fault_count_total": fault_count_total,
+                "attributed_pulls": attributed_pulls,
+                "total_pulls": total_pulls,
+                "fault_events": fault_events,
             }
             unified_rows.append(urow)
             if is_flag:
@@ -635,11 +701,27 @@ def render_markdown(res: dict[str, Any]) -> str:
                 continue
             b_s = fmt_num(r["base_nt_dpm"]) if r["base_nt_dpm"] else "-"
             ratio_s = "NEW!" if r["ratio_is_inf"] else (f"{r['ratio']:.1f}x" if r["ratio"] is not None else "-")
-            top3 = ", ".join(f"{o['name']} ({fmt_num(o['total'])})" for o in r["offenders"][:3])
+            if r.get("attribution_mode") == "fault":
+                total_s = faults_mod.format_fault_count(
+                    int(r.get("fault_count_total") or 0),
+                    r.get("fault_label_singular") or "",
+                    r.get("fault_label_plural") or "",
+                )
+                ap = int(r.get("attributed_pulls") or 0)
+                tp = int(r.get("total_pulls") or 0)
+                if ap and tp and ap < tp:
+                    total_s = f"{total_s} ({ap}/{tp}p)"
+                top3 = ", ".join(
+                    f"{o['name']} ({o['metric_label']})" if o.get("metric_label") else f"{o['name']} ({fmt_num(o['total'])})"
+                    for o in r["offenders"][:3]
+                )
+            else:
+                total_s = fmt_num(r["total_raid_dmg"])
+                top3 = ", ".join(f"{o['name']} ({fmt_num(o['total'])})" for o in r["offenders"][:3])
             if r["pos_note"]:
                 top3 = f"{r['pos_note']}" + (f" · {top3}" if top3 else "")
             lines.append(
-                f"| {r['ability']} | {r['label']} | {b_s} | {fmt_num(r['our_nt_dpm'])} | {ratio_s} | {fmt_num(r['total_raid_dmg'])} | {top3 or '-'} |"
+                f"| {r['ability']} | {r['label']} | {b_s} | {fmt_num(r['our_nt_dpm'])} | {ratio_s} | {total_s} | {top3 or '-'} |"
             )
         if res["unavoidable_summary"]:
             un_bits = ", ".join(

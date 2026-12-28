@@ -991,6 +991,8 @@ def render_boss_progression_page(
                 checks.append(bs.render_badge("Armor Shred", "pill-high"))
             if mr["boss_distance_check"]:
                 checks.append(bs.render_badge("Boss Dist", "pill-blue"))
+            if "fault_type" in mr.keys() and mr["fault_type"]:
+                checks.append(bs.render_badge(f"Fault: {str(mr['fault_type']).replace('_', ' ')}", "pill-high"))
             if mr["applies_to"] and mr["applies_to"] != "all":
                 checks.append(bs.render_badge(mr["applies_to"].replace("_", " "), "pill-neutral"))
             checks_html = " ".join(checks) if checks else '<span class="muted">all</span>'
