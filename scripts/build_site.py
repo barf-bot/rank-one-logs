@@ -2955,7 +2955,17 @@ def _render_utility_section(
                         f'<span class="flag-bad buff-issue-tag">miss</span></div>'
                     )
                 for low_s in low_list[:5]:
-                    rows_html.append(f'<div class="buff-issue-row"><span class="flag-warn">{esc(low_s)}</span></div>')
+                    m_low = re.match(r"^(.+?)\s*\((\d+%)\)$", str(low_s).strip())
+                    if m_low:
+                        pname, pct_s = m_low.group(1).strip(), m_low.group(2)
+                        card_players.add(pname)
+                        sec_players.add(pname)
+                        rows_html.append(
+                            f'<div class="buff-issue-row">{render_player_chip(pname, roster, icons, size=14)}'
+                            f'<span class="flag-warn buff-issue-tag">{esc(pct_s)}</span></div>'
+                        )
+                    else:
+                        rows_html.append(f'<div class="buff-issue-row"><span class="flag-warn">{esc(low_s)}</span></div>')
                 issues_html = f'<div class="buff-issues">{"".join(rows_html)}</div>'
 
             dp_attr = f' data-players="|{"|".join(sorted(card_players))}|"' if card_players else ""

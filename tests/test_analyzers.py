@@ -22,6 +22,7 @@ from analyzers import healing as healing_mod  # noqa: E402
 from analyzers import mechanics as mechanics_mod  # noqa: E402
 from analyzers import performance as perf_mod  # noqa: E402
 from analyzers import positioning as pos_mod  # noqa: E402
+from analyzers import utility as utility_mod  # noqa: E402
 
 
 def _write(path: str, obj) -> None:
@@ -1533,6 +1534,179 @@ class TestMechanicFaultAttribution(unittest.TestCase):
             self.assertIn("times blew up raid", pa["Bauern Milch"]["gaps"][0]["text"])
             self.assertEqual(pa["Bauern Milch"]["fix"], "Move clear of raid before dispelling Lunar Expulsion")
             self.assertFalse(any("Lunar Venting" in g["text"] for g in pa["Iron Mîke"]["gaps"]))
+
+
+class UtilityRaidBuffsTests(unittest.TestCase):
+    def _ref_cd(self) -> dict:
+        with open(os.path.join(ROOT, "reference", "cooldowns.json"), encoding="utf-8") as fh:
+            return json.load(fh)
+
+    def _run(self, players: list[dict], pbuffs: dict, total_boss_ms: int = 100000, ci: list | None = None) -> dict[str, dict]:
+        bundle = {
+            "players": players,
+            "players_by_id": {p["id"]: p for p in players},
+            "total_boss_ms": total_boss_ms,
+            "boss_fights": [{"id": 1}],
+            "ref_cooldowns": self._ref_cd(),
+            "tables": {"player_buffs": pbuffs, "player_casts": {}, "casts": []},
+            "events": {"combatant_info": ci or []},
+        }
+        res = utility_mod.analyze(bundle)
+        return {rb["name"]: rb for rb in res["raid_buffs"]}
+
+    def test_ranked_matching_potion_exclusion_and_aspect_kind(self):
+        players = [
+            {"id": 1, "name": "Pri", "class": "Priest", "spec": "Priest-Holy", "role": "healer", "subrole": "healer"},
+            {"id": 2, "name": "Dru", "class": "Druid", "spec": "Druid-Restoration", "role": "healer", "subrole": "healer"},
+            {"id": 3, "name": "Mag", "class": "Mage", "spec": "Mage-Arcane", "role": "dps", "subrole": "caster_dps"},
+            {"id": 4, "name": "Pal", "class": "Paladin", "spec": "Paladin-Holy", "role": "healer", "subrole": "healer"},
+            {"id": 5, "name": "War", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps"},
+            {"id": 6, "name": "Hun", "class": "Hunter", "spec": "Hunter-BeastMastery", "role": "dps", "subrole": "ranged_physical"},
+        ]
+        def aura(name: str, gid: int, up: int = 90000, uses: int = 2) -> dict:
+            return {"name": name, "guid": gid, "totalUptime": up, "totalUses": uses}
+
+        pbuffs = {}
+        for p in players:
+            lst = [
+                aura("Prayer of Fortitude (Rank 2)", 21564),
+                aura("Gift of the Wild (Rank 2)", 21850),
+                aura("Aspect of the Wild (Rank 2)", 20190, up=30000, uses=5),
+                aura("Shadow Protection", 17548, up=15000, uses=1),  # Greater Shadow Protection Potion
+            ]
+            if p["class"] != "Warrior":
+                lst.append(aura("Arcane Intellect (Rank 5)", 10157))
+                lst.append(aura("Divine Spirit (Rank 4)", 27841))
+                lst.append(aura("Greater Blessing of Wisdom (Rank 1)", 25894))
+                if p["class"] == "Hunter":
+                    lst.append(aura("Battle Shout (Rank 6)", 11551, up=40000, uses=5))
+            else:
+                lst.append(aura("Greater Blessing of Might (Rank 1)", 25782))
+            pbuffs[str(p["id"])] = lst
+
+        out = self._run(players, pbuffs)
+        for nm in ("Power Word: Fortitude", "Mark of the Wild", "Arcane Intellect", "Divine Spirit", "Blessing of Wisdom", "Blessing of Might / Battle Shout"):
+            self.assertIn(nm, out)
+            self.assertEqual(out[nm]["coverage_pct"], 100.0, nm)
+            self.assertEqual(out[nm]["missing"], [], nm)
+            self.assertEqual(out[nm]["low"], [], nm)
+        self.assertNotIn("Shadow Protection", out)  # potion guid=17548 excluded
+        self.assertNotIn("Battle Shout", out)
+        self.assertNotIn("Blessing of Might", out)
+        self.assertEqual(out["Aspect of the Wild"]["kind"], "long_buff")
+        self.assertEqual(out["Aspect of the Wild"]["low"], [])
+
+        # Warrior with only Battle Shout (no Might) is still covered;
+        # Warrior with only Blessing of Might (no Battle Shout) is not flagged low/missing.
+        pbuffs["5"] = [
+            aura("Prayer of Fortitude (Rank 2)", 21564),
+            aura("Gift of the Wild (Rank 2)", 21850),
+            aura("Battle Shout (Rank 6)", 11551, up=40000, uses=5),
+        ]
+        out_bs = self._run(players, pbuffs)
+        self.assertEqual(out_bs["Blessing of Might / Battle Shout"]["coverage_pct"], 100.0)
+        self.assertEqual(out_bs["Blessing of Might / Battle Shout"]["missing"], [])
+        self.assertEqual(out_bs["Blessing of Might / Battle Shout"]["low"], [])
+
+        # Real Prayer of Shadow Protection IS counted
+        pbuffs["1"].append(aura("Prayer of Shadow Protection", 27683, up=50000, uses=1))
+        out2 = self._run(players, pbuffs)
+        self.assertIn("Shadow Protection", out2)
+        self.assertEqual(out2["Shadow Protection"]["covered"], 1)
+
+    def test_paladin_blessing_capacity_1_2_3_paladins(self):
+        def aura(name: str, gid: int) -> dict:
+            return {"name": name, "guid": gid, "totalUptime": 90000, "totalUses": 1}
+
+        # 1 Paladin (no Warriors): Rogue=Might, Tank=Kings, Priest=Wisdom -> 100% no false misses; Mage=none -> flagged missing
+        players_1 = [
+            {"id": 1, "name": "Pal1", "class": "Paladin", "spec": "Paladin-Protection", "role": "tank", "subrole": "tank"},
+            {"id": 2, "name": "Rog", "class": "Rogue", "spec": "Rogue-Combat", "role": "dps", "subrole": "melee_dps"},
+            {"id": 3, "name": "Pri", "class": "Priest", "spec": "Priest-Holy", "role": "healer", "subrole": "healer"},
+            {"id": 4, "name": "Mag", "class": "Mage", "spec": "Mage-Frost", "role": "dps", "subrole": "caster_dps"},
+        ]
+        pbuffs_1 = {
+            "1": [aura("Blessing of Kings", 20217)],
+            "2": [aura("Blessing of Might (Rank 6)", 19838)],
+            "3": [aura("Blessing of Wisdom (Rank 5)", 19854)],
+            "4": [],
+        }
+        out1 = self._run(players_1, pbuffs_1)
+        self.assertEqual(out1["Blessing of Kings"]["missing"], ["Mag"])
+        self.assertEqual(out1["Blessing of Wisdom"]["missing"], ["Mag"])
+        self.assertEqual(out1["Blessing of Might / Battle Shout"]["missing"], [])
+        self.assertEqual(out1["Blessing of Might / Battle Shout"]["coverage_pct"], 100.0)
+
+        # 2 Paladins (no Warriors): Hunter has Kings + Wisdom (full -> NOT missing Might/BS)
+        players_2_nowar = [
+            {"id": 1, "name": "Pal1", "class": "Paladin", "spec": "Paladin-Holy", "role": "healer", "subrole": "healer"},
+            {"id": 2, "name": "Pal2", "class": "Paladin", "spec": "Paladin-Retribution", "role": "dps", "subrole": "melee_dps"},
+            {"id": 3, "name": "Hun", "class": "Hunter", "spec": "Hunter-BeastMastery", "role": "dps", "subrole": "ranged_physical"},
+            {"id": 6, "name": "Rog", "class": "Rogue", "spec": "Rogue-Combat", "role": "dps", "subrole": "melee_dps"},
+        ]
+        pbuffs_2_nowar = {
+            "1": [aura("Greater Blessing of Kings", 25898), aura("Greater Blessing of Wisdom (Rank 1)", 25894)],
+            "2": [aura("Greater Blessing of Kings", 25898), aura("Greater Blessing of Wisdom (Rank 1)", 25894)],
+            "3": [aura("Greater Blessing of Kings", 25898), aura("Greater Blessing of Wisdom (Rank 1)", 25894)],
+            "6": [aura("Greater Blessing of Kings", 25898), aura("Greater Blessing of Might (Rank 1)", 25782)],
+        }
+        out2_nowar = self._run(players_2_nowar, pbuffs_2_nowar)
+        self.assertEqual(out2_nowar["Blessing of Might / Battle Shout"]["missing"], [])
+        self.assertEqual(out2_nowar["Blessing of Might / Battle Shout"]["coverage_pct"], 100.0)
+
+        # 2 Paladins + Warrior present: Battle Shout does not use a Paladin slot,
+        # so Hunter with Kings+Wisdom+BS is covered, while Warrior with neither Might nor BS IS missing.
+        players_2_war = players_2_nowar + [
+            {"id": 4, "name": "War", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps"},
+        ]
+        pbuffs_2_war = dict(pbuffs_2_nowar)
+        pbuffs_2_war["2"] = pbuffs_2_nowar["2"] + [aura("Battle Shout (Rank 6)", 11551)]
+        pbuffs_2_war["3"] = pbuffs_2_nowar["3"] + [aura("Battle Shout (Rank 6)", 11551)]
+        pbuffs_2_war["4"] = [aura("Greater Blessing of Kings", 25898)]
+        out2_war = self._run(players_2_war, pbuffs_2_war)
+        self.assertEqual(out2_war["Blessing of Might / Battle Shout"]["missing"], ["War"])
+
+        # 3 Paladins (no Warriors): Hunter with only Kings + Wisdom IS flagged missing Might/BS
+        players_3 = players_2_nowar + [
+            {"id": 5, "name": "Pal3", "class": "Paladin", "spec": "Paladin-Protection", "role": "tank", "subrole": "tank"},
+        ]
+        pbuffs_3 = dict(pbuffs_2_nowar)
+        pbuffs_3["5"] = [aura("Greater Blessing of Kings", 25898)]
+        out3 = self._run(players_3, pbuffs_3)
+        self.assertIn("Hun", out3["Blessing of Might / Battle Shout"]["missing"])
+
+    def test_real_archive_raid_buffs(self):
+        data_root = os.path.join(ROOT, "data")
+        if not os.path.isdir(data_root):
+            self.skipTest("data/ archive not present")
+        if os.path.isdir(os.path.join(data_root, "zQW3hKHanc4m2vN6")):
+            b = common_mod.load_report_bundle("zQW3hKHanc4m2vN6")
+            rbs = {rb["name"]: rb for rb in utility_mod.analyze(b)["raid_buffs"]}
+            for nm in (
+                "Power Word: Fortitude",
+                "Mark of the Wild",
+                "Arcane Intellect",
+                "Divine Spirit",
+                "Blessing of Kings",
+                "Blessing of Wisdom",
+                "Blessing of Might / Battle Shout",
+            ):
+                self.assertIn(nm, rbs)
+                self.assertEqual(rbs[nm]["coverage_pct"], 100.0, nm)
+                self.assertEqual(rbs[nm]["missing"], [], nm)
+                self.assertEqual(rbs[nm]["low"], [], nm)
+            self.assertNotIn("Battle Shout", rbs)
+            self.assertNotIn("Blessing of Might", rbs)
+        if os.path.isdir(os.path.join(data_root, "ZwGK8Ba6CNmJxYWv")):
+            b = common_mod.load_report_bundle("ZwGK8Ba6CNmJxYWv")
+            rbs = {rb["name"]: rb for rb in utility_mod.analyze(b)["raid_buffs"]}
+            for nm in ("Blessing of Kings", "Blessing of Wisdom", "Blessing of Might / Battle Shout"):
+                self.assertIn(nm, rbs)
+                self.assertEqual(rbs[nm]["coverage_pct"], 100.0, nm)
+                self.assertEqual(rbs[nm]["missing"], [], nm)
+                self.assertEqual(rbs[nm]["low"], [], nm)
+            self.assertNotIn("Battle Shout", rbs)
+            self.assertNotIn("Blessing of Might", rbs)
 
 
 if __name__ == "__main__":

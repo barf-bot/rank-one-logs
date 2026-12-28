@@ -631,10 +631,13 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn(">iLvl<", ce_slice)
             self.assertNotIn("Active (Alive)", ce_slice)
             self.assertNotIn(">Early D<", ce_slice)
-            self.assertIn("buff gap", bd)
             self.assertNotIn("Buffs · CD Exceptions", bd)
             bc_slice = bd.split('id="raid-buffs-cooldowns"', 1)[1].split("</details>", 1)[0]
             self.assertIn("buff-card", bc_slice)
+            self.assertIn("buff-grid-compact", bc_slice)
+            self.assertNotIn("buff-grid-detailed", bc_slice)
+            for bname in ("Power Word: Fortitude", "Mark of the Wild", "Blessing of Might / Battle Shout"):
+                self.assertIn(bname, bc_slice)
             self.assertIn("Innervate", bc_slice)
             self.assertIn("/pull", bc_slice)
             self.assertIn("cd-card tone-neutral", bc_slice)
@@ -748,6 +751,17 @@ class TestBuildSite(unittest.TestCase):
             hy2_bc = hy2.split('id="raid-buffs-cooldowns"', 1)[1].split("</details>", 1)[0]
             self.assertIn("Battle Rezzes", hy2_bc)
             self.assertIn("Soulstones", hy2_bc)
+            for bname in ("Power Word: Fortitude", "Mark of the Wild", "Blessing of Wisdom", "Blessing of Might / Battle Shout"):
+                self.assertIn(bname, hy2_bc)
+            for bicon in (
+                "spell_holy_wordfortitude.jpg",
+                "spell_nature_regeneration.jpg",
+                "spell_holy_sealofwisdom.jpg",
+                "spell_holy_fistofjustice.jpg",
+            ):
+                self.assertIn(bicon, hy2_bc)
+            self.assertNotIn("buff-grid-detailed", hy2_bc)
+            self.assertNotIn("buff-issue-row", hy2_bc)
             for hidden_cd in ("Lay on Hands", "Tranquility", "Blessing of Protection", "Ice Block"):
                 self.assertNotIn(hidden_cd, hy2_bc)
             hy2_pa = hy2.split('id="player-action-table"', 1)[1].split("</details>", 1)[0]

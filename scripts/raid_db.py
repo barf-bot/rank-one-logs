@@ -53,6 +53,7 @@ FALLBACK_ABILITY_ICONS: dict[str, str] = {
     "expose armor": "ability_warrior_riposte.jpg",
     "demo shout / roar": "ability_warrior_warcry.jpg",
     "thunder clap / thunderfury": "spell_nature_thunderclap.jpg",
+    "blessing of might / battle shout": "spell_holy_fistofjustice.jpg",
     "faerie fire": "spell_nature_faeriefire.jpg",
     "curse of recklessness": "spell_shadow_unholystrength.jpg",
     "curse of the elements": "warlock_curse_shadow.jpg",

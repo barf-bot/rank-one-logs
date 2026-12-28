@@ -2,7 +2,7 @@
   "_comment": "Boss-agnostic Classic / WoW: Forever raid buffs and major class cooldowns/utility tracked by utility.py.",
   "raid_buffs": [
     {
-      "name": "Fortitude",
+      "name": "Power Word: Fortitude",
       "kind": "long_buff",
       "required_classes": ["Priest"],
       "applies_to": "all",
@@ -34,6 +34,8 @@
       "kind": "long_buff",
       "required_classes": ["Paladin"],
       "applies_to": "all",
+      "slot_group": "paladin_blessing",
+      "slots_per_class": "Paladin",
       "match_names": ["Greater Blessing of Kings", "Blessing of Kings"]
     },
     {
@@ -41,25 +43,22 @@
       "kind": "long_buff",
       "required_classes": ["Paladin"],
       "applies_to": "mana_users",
+      "slot_group": "paladin_blessing",
+      "slots_per_class": "Paladin",
       "match_names": ["Greater Blessing of Wisdom", "Blessing of Wisdom"]
     },
     {
-      "name": "Blessing of Might",
+      "name": "Blessing of Might / Battle Shout",
       "kind": "long_buff",
-      "required_classes": ["Paladin"],
+      "required_classes": ["Paladin", "Warrior"],
       "applies_to": "physical",
-      "match_names": ["Greater Blessing of Might", "Blessing of Might"]
-    },
-    {
-      "name": "Battle Shout",
-      "kind": "combat_buff",
-      "required_classes": ["Warrior"],
-      "applies_to": "melee",
-      "match_names": ["Battle Shout"]
+      "slot_group": "paladin_blessing",
+      "slots_per_class": "Paladin",
+      "match_names": ["Greater Blessing of Might", "Blessing of Might", "Battle Shout"]
     },
     {
       "name": "Aspect of the Wild",
-      "kind": "combat_buff",
+      "kind": "long_buff",
       "required_classes": ["Hunter"],
       "applies_to": "all",
       "optional": true,
@@ -71,6 +70,7 @@
       "required_classes": ["Priest"],
       "applies_to": "all",
       "optional": true,
+      "exclude_guids": [7242, 17548],
       "match_names": ["Prayer of Shadow Protection", "Shadow Protection"]
     }
   ],

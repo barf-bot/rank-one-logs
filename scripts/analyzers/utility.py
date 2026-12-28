@@ -2,12 +2,29 @@
 from __future__ import annotations
 
 import collections
+import re
 from typing import Any
 
 from .common import fmt_num
 
 MANA_CLASSES = {"Priest", "Mage", "Warlock", "Paladin", "Shaman", "Druid", "Hunter"}
 PHYSICAL_SUBROLES = {"melee_dps", "ranged_physical", "tank"}
+
+_RANK_SUFFIX_RE = re.compile(r"\s*\(rank\s+\d+\)\s*$", re.IGNORECASE)
+
+_SLOT_GROUP_MEMBERS: dict[str, dict[str, set[str]]] = {
+    "paladin_blessing": {
+        "kings": {"blessing of kings", "greater blessing of kings"},
+        "wisdom": {"blessing of wisdom", "greater blessing of wisdom"},
+        "might": {"blessing of might", "greater blessing of might"},
+        "salvation": {"blessing of salvation", "greater blessing of salvation"},
+        "sanctuary": {"blessing of sanctuary", "greater blessing of sanctuary"},
+    }
+}
+
+
+def _strip_rank(name: str | None) -> str:
+    return _RANK_SUFFIX_RE.sub("", (name or "").strip()).strip().lower()
 
 
 def _applies_to_player(applies_to: str, p: dict[str, Any]) -> bool:
@@ -40,25 +57,79 @@ def analyze(
     casts_fallback = {e["id"]: e.get("abilities") or [] for e in bundle["tables"].get("casts") or [] if "id" in e}
 
     classes_present = {p["class"] for p in players if p.get("class")}
+    class_counts = collections.Counter(p.get("class") for p in players if p.get("class"))
+
+    # Collect per-player aura presence from combatant_info as a fallback for long buffs
+    ci_auras_by_pid: dict[int, set[tuple[str, int | None]]] = collections.defaultdict(set)
+    for ev in (bundle.get("events") or {}).get("combatant_info") or []:
+        if not isinstance(ev, dict):
+            continue
+        src = ev.get("sourceID")
+        if src is None:
+            continue
+        try:
+            pid_i = int(src)
+        except (TypeError, ValueError):
+            continue
+        for a in ev.get("auras") or []:
+            if not isinstance(a, dict):
+                continue
+            nm = _strip_rank(a.get("name"))
+            if not nm:
+                continue
+            raw_gid = a.get("ability") if a.get("ability") is not None else a.get("guid")
+            gid_i: int | None = None
+            if raw_gid is not None:
+                try:
+                    gid_i = int(raw_gid)
+                except (TypeError, ValueError):
+                    gid_i = None
+            ci_auras_by_pid[pid_i].add((nm, gid_i))
+
+    # Track distinct slot-group buffs held per player across player_buffs and combatant_info
+    slot_counts: dict[str, dict[int, int]] = {}
+    for gname, members in _SLOT_GROUP_MEMBERS.items():
+        name_to_key = {nm: key for key, names in members.items() for nm in names}
+        by_pid: dict[int, int] = {}
+        for p in players:
+            pid = p["id"]
+            seen_keys: set[str] = set()
+            for a in pbuffs.get(str(pid)) or []:
+                if int(a.get("totalUses") or 0) > 0 or int(a.get("totalUptime") or 0) > 0:
+                    key = name_to_key.get(_strip_rank(a.get("name")))
+                    if key:
+                        seen_keys.add(key)
+            for nm, _gid in ci_auras_by_pid.get(pid, ()):
+                key = name_to_key.get(nm)
+                if key:
+                    seen_keys.add(key)
+            by_pid[pid] = len(seen_keys)
+        slot_counts[gname] = by_pid
 
     # 1. Raid Buff Coverage Audit
     # Note: In Classic/Forever WCL logs, long pre-pull raid buffs (Fortitude, MotW, Kings, etc.)
     # often only emit buff events when a player dies or gets rebuffed, so raw totalUptime
     # under-counts survivors. Therefore:
     #   - kind == "long_buff": report roster coverage (how many eligible players had it logged) & flag missing (0 uses)
-    #   - kind == "combat_buff": report real uptime % (e.g. Battle Shout, Aspect of the Wild) & flag low (<65%)
+    #   - kind == "combat_buff": report real uptime % (e.g. Battle Shout) & flag low (<65%)
     raid_buffs_out = []
     for rb in ref_cd.get("raid_buffs", []):
         req = set(rb.get("required_classes", []))
         if req and not (req & classes_present):
             continue
         kind = rb.get("kind", "long_buff")
-        match_low = {m.lower() for m in rb.get("match_names", [])}
+        match_low = {_strip_rank(m) for m in rb.get("match_names", [])}
+        excl_guids = {int(g) for g in (rb.get("exclude_guids") or [])}
+        slot_group = rb.get("slot_group")
+        slots_cls = rb.get("slots_per_class")
+        alt_classes_present = bool((req - {slots_cls}) & classes_present) if slots_cls else False
+        slot_cap = class_counts.get(slots_cls, 0) if (slot_group and slots_cls and not alt_classes_present) else 0
         eligible = [p for p in players if _applies_to_player(rb.get("applies_to", "all"), p)]
         if not eligible:
             continue
         uptimes = []
         covered_cnt = 0
+        eff_eligible = 0
         missing_players = []
         low_players = []
         for p in eligible:
@@ -66,19 +137,44 @@ def analyze(
             up_ms = 0
             uses = 0
             for a in auras:
-                if (a.get("name") or "").lower() in match_low:
+                raw_gid = a.get("guid")
+                gid_i: int | None = None
+                if raw_gid is not None:
+                    try:
+                        gid_i = int(raw_gid)
+                    except (TypeError, ValueError):
+                        gid_i = None
+                if gid_i in excl_guids:
+                    continue
+                if _strip_rank(a.get("name")) in match_low:
                     up_ms += int(a.get("totalUptime") or 0)
                     uses += int(a.get("totalUses") or 0)
+            has_buff = uses > 0 or up_ms > 0
+            if not has_buff and kind == "long_buff":
+                for nm, gid_i in ci_auras_by_pid.get(p["id"], ()):
+                    if nm in match_low and gid_i not in excl_guids:
+                        has_buff = True
+                        break
+            if (
+                not has_buff
+                and slot_group
+                and slot_cap > 0
+                and slot_counts.get(slot_group, {}).get(p["id"], 0) >= slot_cap
+            ):
+                continue
+            eff_eligible += 1
             pct = min(100.0, up_ms / total_boss_ms * 100.0)
             uptimes.append(pct)
-            if uses > 0 or up_ms > 0:
+            if has_buff:
                 covered_cnt += 1
                 if kind == "combat_buff" and pct < 65.0:
                     low_players.append(f"{p['name']} ({pct:.0f}%)")
             else:
                 missing_players.append(p["name"])
+        if eff_eligible == 0:
+            continue
         avg_up = sum(uptimes) / len(uptimes) if uptimes else 0.0
-        cov_pct = covered_cnt / len(eligible) * 100.0
+        cov_pct = covered_cnt / eff_eligible * 100.0
         if rb.get("optional") and covered_cnt == 0:
             continue
         # Classic/Forever WCL often omits pre-pull long buffs entirely (0% across the entire raid)
@@ -88,7 +184,7 @@ def analyze(
             {
                 "name": rb["name"],
                 "kind": kind,
-                "eligible": len(eligible),
+                "eligible": eff_eligible,
                 "covered": covered_cnt,
                 "coverage_pct": round(cov_pct, 1),
                 "avg_uptime_pct": round(avg_up, 1),
@@ -156,7 +252,7 @@ def analyze(
             buff_hits = []
             for pid_s, auras in pbuffs.items():
                 for a in auras:
-                    if (a.get("name") or "").lower() == cd_low and int(a.get("totalUses") or 0) > 0:
+                    if _strip_rank(a.get("name")) == cd_low and int(a.get("totalUses") or 0) > 0:
                         tname = (players_by_id.get(int(pid_s)) or {}).get("name", pid_s)
                         u = int(a["totalUses"])
                         total_casts += u
