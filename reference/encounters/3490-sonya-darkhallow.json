@@ -61,11 +61,10 @@
     {
       "name": "Mark of the Raven",
       "ids": [1310753, 1308915, 1308908],
-      "classification": "spread_positioning",
+      "classification": "strictly_avoidable",
       "applies_to": "all",
-      "spread_yards": 8,
       "school": "Arcane",
-      "how_to_fix": "Do NOT clump with Mark of the Raven — top clean kills take ~7x less Mark damage."
+      "how_to_fix": "Ground zone applied by Ravens with a 1s grace window — step out immediately before it ticks."
     },
     {
       "name": "Deepening Shadows",

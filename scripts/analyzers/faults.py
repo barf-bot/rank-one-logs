@@ -288,13 +288,15 @@ def _attribute_chain_jump(
     fights_by_id = bundle["boss_fights_by_id"]
     idx = pos_res.get("index")
     rule_ids = {int(x) for x in (rule.get("ids") or [])}
-    window_ms = int(fault_rule.get("window_ms") or 500)
+    dmg_ids = {int(x) for x in (fault_rule.get("damage_ids") or [])} or rule_ids
+    burst_window_ms = int(fault_rule.get("burst_window_ms") or fault_rule.get("window_ms") or 500)
+    key_source = bool(fault_rule.get("key_source", False))
     include_tanks = bool(fault_rule.get("include_tanks", True))
 
     # Keep ALL damage_taken events (including 0-dmg resists/immunes!)
     cl_evs = [
         ev for ev in dt_evs
-        if ev.get("abilityGameID") in rule_ids
+        if ev.get("abilityGameID") in dmg_ids
         and ev.get("targetID") in players_by_id
         and isinstance(ev.get("fight"), int)
     ]
@@ -305,10 +307,10 @@ def _attribute_chain_jump(
         and isinstance(ev.get("fight"), int)
     ]
 
-    bursts = _group_bursts_by_fight(cl_evs, window_ms=window_ms, key_source=False)
+    bursts = _group_bursts_by_fight(cl_evs, window_ms=burst_window_ms, key_source=key_source)
     out_events: list[dict[str, Any]] = []
 
-    for fid, _src, burst_ts, b_evs in bursts:
+    for fid, src_id, burst_ts, b_evs in bursts:
         fstart = int((fights_by_id.get(fid) or {}).get("startTime") or 0)
         # Deduplicate by targetID (keep highest amount/unmitigated, preferring events with x/y)
         by_tid: dict[int, dict[str, Any]] = {}
@@ -327,15 +329,20 @@ def _attribute_chain_jump(
         if len(uniq) < 2:
             continue
 
-        # Nearest cast event in [burst_ts - 500, burst_ts + 100]
+        # Nearest cast event in [burst_ts - cast_win, burst_ts + 100]; prefer player targetIDs
+        # (handles multi-ID spells like Nythus 1270262/1296416 where one ID logs targetID=-1).
+        cast_win = max(500, burst_window_ms)
         cast_cands = [
             c for c in cl_casts
             if int(c.get("fight") or 0) == fid
-            and (burst_ts - 500) <= int(c.get("timestamp") or 0) <= (burst_ts + 100)
+            and (not key_source or src_id is None or c.get("sourceID") == src_id)
+            and (burst_ts - cast_win) <= int(c.get("timestamp") or 0) <= (burst_ts + 100)
         ]
         cast_tid = None
         if cast_cands:
-            best_cast = min(cast_cands, key=lambda c: abs(int(c.get("timestamp") or 0) - burst_ts))
+            player_cands = [c for c in cast_cands if c.get("targetID") in players_by_id]
+            pool = player_cands if player_cands else cast_cands
+            best_cast = min(pool, key=lambda c: abs(int(c.get("timestamp") or 0) - burst_ts))
             ct = best_cast.get("targetID")
             cast_tid = int(ct) if isinstance(ct, int) else None
 
@@ -416,6 +423,252 @@ def _attribute_chain_jump(
     return out_events
 
 
+def _min_ally_dist_yd(
+    carrier_tid: int,
+    carrier_ev: dict[str, Any],
+    ally_ids: set[int],
+    ev_by_tid: dict[int, dict[str, Any]],
+    idx: Any,
+    fid: int,
+    burst_ts: int,
+) -> float | None:
+    cxy = _resolve_xy(carrier_ev, idx, fid, carrier_tid, burst_ts)
+    if cxy is None:
+        return None
+    dists: list[float] = []
+    for aid in ally_ids:
+        axy = _resolve_xy(ev_by_tid.get(aid) or {}, idx, fid, aid, burst_ts)
+        d = _xy_dist_yd(cxy, axy)
+        if d is not None:
+            dists.append(d)
+    return min(dists) if dists else None
+
+
+def _attribute_debuff_splash(
+    bundle: dict[str, Any],
+    pos_res: dict[str, Any],
+    rule: dict[str, Any],
+    fault_rule: dict[str, Any],
+) -> list[dict[str, Any]]:
+    pos = bundle.get("positioning") or {}
+    dt_evs = pos.get("damage_taken") or []
+    players_by_id = bundle["players_by_id"]
+    fights_by_id = bundle["boss_fights_by_id"]
+    idx = pos_res.get("index")
+
+    rule_ids = {int(x) for x in (rule.get("ids") or [])}
+    dmg_ids = {int(x) for x in (fault_rule.get("damage_ids") or [])} or rule_ids
+    debuff_ids = {int(x) for x in (fault_rule.get("debuff_ids") or [])}
+    blame = (fault_rule.get("blame") or "carrier").strip()
+    carrier_from_source = bool(fault_rule.get("carrier_from_source", False))
+    match_source = bool(fault_rule.get("match_source", False))
+    window_ms = int(fault_rule.get("window_ms") or 500)
+    burst_ms = min(window_ms, 300)
+    include_tanks = bool(fault_rule.get("include_tanks", True))
+    debuff_lbl = (fault_rule.get("debuff_name") or rule["name"]).strip()
+
+    out_events: list[dict[str, Any]] = []
+
+    if carrier_from_source:
+        splash_evs = [
+            ev for ev in dt_evs
+            if ev.get("abilityGameID") in dmg_ids
+            and ev.get("targetID") in players_by_id
+            and ev.get("sourceID") in players_by_id
+            and isinstance(ev.get("fight"), int)
+        ]
+        bursts = _group_bursts_by_fight(splash_evs, window_ms=burst_ms, key_source=True)
+        for fid, carrier_tid, burst_ts, b_evs in bursts:
+            if not isinstance(carrier_tid, int) or carrier_tid not in players_by_id:
+                continue
+            victim_ids = {int(e["targetID"]) for e in b_evs}
+            ally_ids = victim_ids - {carrier_tid}
+            if not ally_ids:
+                continue
+            p = players_by_id[carrier_tid]
+            if not include_tanks and p.get("is_tank"):
+                continue
+            fstart = int((fights_by_id.get(fid) or {}).get("startTime") or 0)
+            ev_by_tid: dict[int, dict[str, Any]] = {}
+            for e in b_evs:
+                tid = int(e["targetID"])
+                if tid not in ev_by_tid or (ev_by_tid[tid].get("x") is None and e.get("x") is not None):
+                    ev_by_tid[tid] = e
+            ally_dmg = sum(int(e.get("amount") or 0) for e in b_evs if int(e["targetID"]) != carrier_tid)
+            dmg_txt = f"{fmt_num(ally_dmg)} dmg" if ally_dmg > 0 else "0 dmg (absorbed/resisted)"
+            dist_yd = _min_ally_dist_yd(carrier_tid, ev_by_tid.get(carrier_tid) or {}, ally_ids, ev_by_tid, idx, fid, burst_ts)
+            detail = f"{p['name']} splashed {len(ally_ids)}p ({dmg_txt})"
+            out_events.append({
+                "fight_id": fid,
+                "offset_s": round((burst_ts - fstart) / 1000.0, 1),
+                "ability_name": rule["name"],
+                "fault_type": "debuff_splash",
+                "player_id": carrier_tid,
+                "player_name": p["name"],
+                "player_class": p.get("class") or "",
+                "role": p.get("role") or "",
+                "spec": p.get("spec") or "",
+                "evidence": "carrier_source",
+                "primary_target": p["name"],
+                "distance_yd": dist_yd,
+                "victims_count": len(ally_ids),
+                "raid_dmg_caused": ally_dmg,
+                "victims": [players_by_id[v]["name"] for v in sorted(ally_ids)],
+                "detail": detail,
+            })
+        out_events.sort(key=lambda e: (e["fight_id"], e["offset_s"]))
+        return out_events
+
+    if not debuff_ids:
+        return []
+
+    splash_evs = [
+        ev for ev in dt_evs
+        if ev.get("abilityGameID") in dmg_ids
+        and ev.get("targetID") in players_by_id
+        and isinstance(ev.get("fight"), int)
+    ]
+
+    # Index debuff apply -> remove durations and removedebuff events by fight
+    deb_raw = [
+        ev for ev in (bundle.get("events") or {}).get("debuffs") or []
+        if ev.get("abilityGameID") in debuff_ids and isinstance(ev.get("fight"), int)
+    ]
+    deb_raw.sort(key=lambda e: (int(e["fight"]), int(e.get("timestamp") or 0)))
+    last_apply: dict[tuple[int, int, int], int] = {}
+    rem_by_fight: dict[int, list[tuple[dict[str, Any], float | None]]] = collections.defaultdict(list)
+    for ev in deb_raw:
+        fid = int(ev["fight"])
+        aid = int(ev["abilityGameID"])
+        tid = ev.get("targetID")
+        if not isinstance(tid, int):
+            continue
+        ts = int(ev.get("timestamp") or 0)
+        et = ev.get("type")
+        if et == "applydebuff":
+            last_apply[(fid, aid, tid)] = ts
+        elif et == "removedebuff":
+            t0 = last_apply.pop((fid, aid, tid), None)
+            dur_s = round((ts - t0) / 1000.0, 1) if (t0 is not None and ts >= t0) else None
+            rem_by_fight[fid].append((ev, dur_s))
+
+    dis_by_fight: dict[int, list[dict[str, Any]]] = collections.defaultdict(list)
+    for ev in (bundle.get("events") or {}).get("dispels") or []:
+        if ev.get("extraAbilityGameID") in debuff_ids and isinstance(ev.get("fight"), int):
+            dis_by_fight[int(ev["fight"])].append(ev)
+
+    bursts = _group_bursts_by_fight(splash_evs, window_ms=burst_ms, key_source=match_source)
+    for fid, src_id, burst_ts, b_evs in bursts:
+        victim_ids = {int(e["targetID"]) for e in b_evs}
+
+        rem_cands = [
+            pair for pair in (rem_by_fight.get(fid) or [])
+            if (burst_ts - window_ms) <= int(pair[0].get("timestamp") or 0) <= (burst_ts + 150)
+        ]
+        if match_source and src_id is not None:
+            src_rems = [pair for pair in rem_cands if pair[0].get("sourceID") == src_id]
+            if src_rems:
+                rem_cands = src_rems
+
+        matched_rem: tuple[dict[str, Any], float | None] | None = None
+        if rem_cands:
+            matched_rem = min(
+                rem_cands,
+                key=lambda pair: (
+                    0 if pair[0].get("targetID") in victim_ids else 1,
+                    abs(int(pair[0].get("timestamp") or 0) - burst_ts),
+                ),
+            )
+
+        dis_cands = [
+            d for d in (dis_by_fight.get(fid) or [])
+            if (burst_ts - window_ms) <= int(d.get("timestamp") or 0) <= (burst_ts + 150)
+        ]
+        matched_dis: dict[str, Any] | None = None
+        if dis_cands:
+            if matched_rem is not None:
+                rem_tid = matched_rem[0].get("targetID")
+                same_tgt = [d for d in dis_cands if d.get("targetID") == rem_tid]
+                if same_tgt:
+                    matched_dis = min(same_tgt, key=lambda d: abs(int(d.get("timestamp") or 0) - burst_ts))
+            else:
+                matched_dis = min(
+                    dis_cands,
+                    key=lambda d: (
+                        0 if d.get("targetID") in victim_ids else 1,
+                        abs(int(d.get("timestamp") or 0) - burst_ts),
+                    ),
+                )
+
+        carrier_tid: int | None = None
+        if matched_dis and matched_dis.get("targetID") in players_by_id:
+            carrier_tid = int(matched_dis["targetID"])
+        elif matched_rem and matched_rem[0].get("targetID") in players_by_id:
+            carrier_tid = int(matched_rem[0]["targetID"])
+        if carrier_tid is None:
+            continue
+
+        ally_ids = victim_ids - {carrier_tid}
+        if not ally_ids:
+            continue
+
+        ally_dmg = sum(int(e.get("amount") or 0) for e in b_evs if int(e["targetID"]) != carrier_tid)
+        dmg_txt = f"{fmt_num(ally_dmg)} dmg" if ally_dmg > 0 else "0 dmg (absorbed/resisted)"
+        carrier_name = players_by_id[carrier_tid]["name"]
+        dur_s = matched_rem[1] if matched_rem else None
+        dur_txt = f" ({dur_s:.1f}s)" if dur_s is not None else ""
+
+        if blame == "dispeller_or_carrier" and matched_dis and matched_dis.get("sourceID") in players_by_id:
+            culprit_tid = int(matched_dis["sourceID"])
+            evidence = "dispel_in_raid"
+            culprit_name = players_by_id[culprit_tid]["name"]
+            detail = f"{culprit_name} dispelled {debuff_lbl} on {carrier_name}{dur_txt} -> splashed {len(ally_ids)}p ({dmg_txt})"
+        else:
+            culprit_tid = carrier_tid
+            if blame == "dispeller_or_carrier":
+                evidence = "expired_in_raid"
+                detail = f"{debuff_lbl} expired on {carrier_name}{dur_txt} -> splashed {len(ally_ids)}p ({dmg_txt})"
+            else:
+                evidence = "debuff_splash"
+                detail = f"{carrier_name} splashed {len(ally_ids)}p ({dmg_txt})"
+
+        p = players_by_id.get(culprit_tid)
+        if not p:
+            continue
+        if not include_tanks and p.get("is_tank"):
+            continue
+
+        fstart = int((fights_by_id.get(fid) or {}).get("startTime") or 0)
+        ev_by_tid = {}
+        for e in b_evs:
+            tid = int(e["targetID"])
+            if tid not in ev_by_tid or (ev_by_tid[tid].get("x") is None and e.get("x") is not None):
+                ev_by_tid[tid] = e
+        dist_yd = _min_ally_dist_yd(carrier_tid, ev_by_tid.get(carrier_tid) or {}, ally_ids, ev_by_tid, idx, fid, burst_ts)
+
+        out_events.append({
+            "fight_id": fid,
+            "offset_s": round((burst_ts - fstart) / 1000.0, 1),
+            "ability_name": rule["name"],
+            "fault_type": "debuff_splash",
+            "player_id": culprit_tid,
+            "player_name": p["name"],
+            "player_class": p.get("class") or "",
+            "role": p.get("role") or "",
+            "spec": p.get("spec") or "",
+            "evidence": evidence,
+            "primary_target": carrier_name,
+            "distance_yd": dist_yd,
+            "victims_count": len(ally_ids),
+            "raid_dmg_caused": ally_dmg,
+            "victims": [players_by_id[v]["name"] for v in sorted(ally_ids)],
+            "detail": detail,
+        })
+
+    out_events.sort(key=lambda e: (e["fight_id"], e["offset_s"]))
+    return out_events
+
+
 def attribute_mechanic_faults(
     bundle: dict[str, Any],
     pos_res: dict[str, Any] | None,
@@ -434,6 +687,8 @@ def attribute_mechanic_faults(
         events = _attribute_trigger_unit_melee(bundle, rule, fault_rule)
     elif ftype == "chain_jump":
         events = _attribute_chain_jump(bundle, pos_res, rule, fault_rule)
+    elif ftype == "debuff_splash":
+        events = _attribute_debuff_splash(bundle, pos_res, rule, fault_rule)
     else:
         return {"available": False}
 

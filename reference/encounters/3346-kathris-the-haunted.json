@@ -33,7 +33,17 @@
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
       "school": "Shadow",
-      "how_to_fix": "Prioritize Fragmented Souls and use raid cooldowns when they are active; baseline damage shows this is mitigatable rather than a pure positioning check."
+      "how_to_fix": "When Soul Rip expires, each marked player explodes with Fractured Soul; spread away from allies before expiration so you do not splash the raid, then destroy Fragmented Souls.",
+      "fault_rule": {
+        "type": "debuff_splash",
+        "blame": "carrier",
+        "carrier_from_source": true,
+        "include_tanks": true,
+        "metric_unit": "raid_splashes",
+        "label_singular": "time splashed raid",
+        "label_plural": "times splashed raid",
+        "column_label": "Raid Splashes"
+      }
     },
     {
       "name": "Haunt",
@@ -62,9 +72,17 @@
         1269404
       ],
       "classification": "spread_or_mitigatable",
-      "applies_to": "all",
+      "applies_to": "non_tanks",
       "school": "Shadow",
-      "how_to_fix": "Tank-targeted hit and next-bolt vulnerability; taunt swap after every cast and heal the outgoing tank."
+      "how_to_fix": "Tank-targeted hit that chains with decaying damage (100% -> 40% -> 16%) to the two closest players within ~9 yd; taunt swap after every cast and keep non-tanks clear of the tanks.",
+      "fault_rule": {
+        "type": "chain_jump",
+        "include_tanks": false,
+        "metric_unit": "near_tank",
+        "label_singular": "time near tank",
+        "label_plural": "times near tank",
+        "column_label": "Near Tank"
+      }
     },
     {
       "name": "Tortured Mind",

@@ -39,14 +39,26 @@
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Nature",
-      "how_to_fix": "Marked players run at least 10 yards from allies immediately after the mark and wait for the explosion before returning; the mark itself is not dispellable."
+      "how_to_fix": "Marked players run at least 10 yards from allies immediately after the mark and wait for the explosion before returning; the mark itself is not dispellable.",
+      "fault_rule": {
+        "type": "debuff_splash",
+        "blame": "carrier",
+        "debuff_ids": [1250387],
+        "damage_ids": [1250396],
+        "debuff_name": "Heaven's Wrath",
+        "include_tanks": true,
+        "metric_unit": "raid_splashes",
+        "label_singular": "time splashed raid",
+        "label_plural": "times splashed raid",
+        "column_label": "Raid Splashes"
+      }
     },
     {
       "name": "Entangling Roots",
       "ids": [
         1250381
       ],
-      "classification": "strictly_avoidable",
+      "classification": "spread_or_mitigatable",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Dispel the rooted player carrying Heaven's Wrath first, immediately after the mark appears, so that player can run out before the explosion."

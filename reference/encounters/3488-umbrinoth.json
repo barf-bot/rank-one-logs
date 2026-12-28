@@ -33,7 +33,19 @@
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Fire",
-      "how_to_fix": "The random target runs at least 10 yards from the raid before the magic dispel; the tank keeps moving so Legion Flame puddles stay away. An Infernal still spawns after the dispel, so leave its 10-yard hazard."
+      "how_to_fix": "The random target runs at least 10 yards from the raid before the magic dispel; the tank keeps moving so Legion Flame puddles stay away. An Infernal still spawns after the dispel, so leave its 10-yard hazard.",
+      "fault_rule": {
+        "type": "debuff_splash",
+        "blame": "dispeller_or_carrier",
+        "debuff_ids": [1295767],
+        "damage_ids": [1295809],
+        "debuff_name": "Mark of Chaos",
+        "include_tanks": true,
+        "metric_unit": "raid_blasts",
+        "label_singular": "time blew up raid",
+        "label_plural": "times blew up raid",
+        "column_label": "Raid Blasts"
+      }
     },
     {
       "name": "Mark of Doom",
@@ -42,7 +54,19 @@
       "applies_to": "all",
       "spread_yards": 5,
       "school": "Shadow",
-      "how_to_fix": "The marked player stands at least 5 yards from allies before Remove Curse; the dispel burst hits within 3 yards, and an unremoved curse kills after 10 seconds."
+      "how_to_fix": "The marked player stands at least 5 yards from allies before Remove Curse; the dispel burst hits within 3 yards, and an unremoved curse kills after 10 seconds.",
+      "fault_rule": {
+        "type": "debuff_splash",
+        "blame": "dispeller_or_carrier",
+        "debuff_ids": [1295704],
+        "damage_ids": [1296053],
+        "debuff_name": "Mark of Doom",
+        "include_tanks": true,
+        "metric_unit": "raid_blasts",
+        "label_singular": "time blew up raid",
+        "label_plural": "times blew up raid",
+        "column_label": "Raid Blasts"
+      }
     },
     {
       "name": "Fel Blast",

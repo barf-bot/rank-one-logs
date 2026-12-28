@@ -34,7 +34,20 @@
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
       "school": "Shadow",
-      "how_to_fix": "Move away from allies / mitigate before detonation to minimize raid splash."
+      "how_to_fix": "Move away from allies / mitigate before detonation to minimize raid splash.",
+      "fault_rule": {
+        "type": "debuff_splash",
+        "blame": "carrier",
+        "debuff_ids": [1292397, 1292407],
+        "damage_ids": [1292406],
+        "match_source": true,
+        "debuff_name": "Out With a Bang",
+        "include_tanks": true,
+        "metric_unit": "raid_splashes",
+        "label_singular": "time splashed raid",
+        "label_plural": "times splashed raid",
+        "column_label": "Raid Splashes"
+      }
     },
     {
       "name": "Wicked Discharge",

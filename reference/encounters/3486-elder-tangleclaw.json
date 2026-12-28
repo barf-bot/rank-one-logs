@@ -14,7 +14,15 @@
       "applies_to": "non_tanks",
       "spread_yards": 5,
       "school": "Nature",
-      "how_to_fix": "Maintain >=5 yd spacing behind the boss so Chain Lightning does not jump across the raid."
+      "how_to_fix": "Maintain >=5 yd spacing behind the boss so Chain Lightning does not jump across the raid.",
+      "fault_rule": {
+        "type": "chain_jump",
+        "include_tanks": false,
+        "metric_unit": "chain_jumps",
+        "label_singular": "time chained lightning",
+        "label_plural": "times chained lightning",
+        "column_label": "Chains"
+      }
     },
     {
       "name": "Crushing Waters",

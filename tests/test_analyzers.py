@@ -923,7 +923,7 @@ class TestV4NewFeatures(unittest.TestCase):
 
 
 class TestMechanicFaultAttribution(unittest.TestCase):
-    def _base_bundle(self, dt_evs, ec_evs=None, debuffs=None, pos_fights=None, total_fights=None):
+    def _base_bundle(self, dt_evs, ec_evs=None, debuffs=None, dispels=None, pos_fights=None, total_fights=None):
         players = [
             {"id": 1, "name": "TankA", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "subrole": "tank", "is_tank": True, "is_healer": False},
             {"id": 2, "name": "TankB", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "subrole": "tank", "is_tank": True, "is_healer": False},
@@ -952,7 +952,7 @@ class TestMechanicFaultAttribution(unittest.TestCase):
                 "interrupts": [],
             },
             "best_pull": {"damagetaken": []},
-            "events": {"debuffs": debuffs or [], "dispels": [], "deaths": []},
+            "events": {"debuffs": debuffs or [], "dispels": dispels or [], "deaths": []},
             "positioning": {
                 "fights": pos_fights or [fids[-1]],
                 "damage_taken": dt_evs,
@@ -1054,6 +1054,239 @@ class TestMechanicFaultAttribution(unittest.TestCase):
         self.assertEqual(by_name["KiteFail"]["fault_count"], 1)
         self.assertNotIn("TankA", by_name)
         self.assertNotIn("RangedFar", by_name)
+
+    def test_chain_jump_multi_id_and_exclude_tanks(self):
+        from analyzers import faults as faults_mod
+        from analyzers import positioning as pos_mod
+
+        rule = {
+            "name": "Emerald Lightning",
+            "ids": {1270262, 1296416},
+            "fault_rule": {
+                "type": "chain_jump",
+                "include_tanks": False,
+                "metric_unit": "chain_jumps",
+                "label_singular": "time chained lightning",
+                "label_plural": "times chained lightning",
+            },
+        }
+        # Secondary spell ID logs targetID=-1 at 0ms while primary logs real player target at -1ms
+        ec_evs = [
+            {"fight": 10, "timestamp": 10000, "type": "cast", "sourceID": 146, "targetID": -1, "abilityGameID": 1296416},
+            {"fight": 10, "timestamp": 9999, "type": "cast", "sourceID": 146, "targetID": 5, "abilityGameID": 1270262},
+        ]
+        dt_evs = [
+            {"fight": 10, "timestamp": 10000, "sourceID": 146, "targetID": 5, "abilityGameID": 1270262, "amount": 1800, "unmitigatedAmount": 1800, "x": 0, "y": 0, "mapID": 0},
+            # TankA is closer (1 yd) but excluded via include_tanks=False
+            {"fight": 10, "timestamp": 10000, "sourceID": 146, "targetID": 1, "abilityGameID": 1270262, "amount": 2200, "unmitigatedAmount": 2200, "x": 100, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 10000, "sourceID": 146, "targetID": 4, "abilityGameID": 1270262, "amount": 2600, "unmitigatedAmount": 2600, "x": 300, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 10000, "sourceID": 146, "targetID": 3, "abilityGameID": 1270262, "amount": 3800, "unmitigatedAmount": 3800, "x": 900, "y": 0, "mapID": 0},
+        ]
+        bundle = self._base_bundle(dt_evs, ec_evs=ec_evs)
+        pos_res = pos_mod.analyze(bundle)
+        res = faults_mod.attribute_mechanic_faults(bundle, pos_res, rule)
+        self.assertTrue(res["available"])
+        self.assertEqual(res["total_faults"], 1)
+        ev = res["events"][0]
+        self.assertEqual(ev["player_name"], "KiteFail")
+        self.assertEqual(ev["primary_target"], "RangedFar")
+        self.assertEqual(ev["evidence"], "cast_target+distance")
+        self.assertEqual(ev["distance_yd"], 3.0)
+
+    def test_debuff_splash_carrier_and_source_modes(self):
+        from analyzers import faults as faults_mod
+        from analyzers import positioning as pos_mod
+
+        # Mode A: carrier_from_source=True (e.g. Kathris Fractured Soul)
+        rule_src = {
+            "name": "Fractured Soul",
+            "ids": {1269557},
+            "fault_rule": {
+                "type": "debuff_splash",
+                "blame": "carrier",
+                "carrier_from_source": True,
+                "include_tanks": True,
+                "metric_unit": "raid_splashes",
+                "label_singular": "time splashed raid",
+                "label_plural": "times splashed raid",
+            },
+        }
+        dt_src = [
+            # Clean solo self-hit by RangedFar -> 0 faults
+            {"fight": 10, "timestamp": 10000, "sourceID": 5, "targetID": 5, "abilityGameID": 1269557, "amount": 2000, "x": 5000, "y": 0, "mapID": 0},
+            # KiteFail splashes MeleeVictim + RangedFar -> 1 fault, ally-only dmg
+            {"fight": 10, "timestamp": 10000, "sourceID": 4, "targetID": 4, "abilityGameID": 1269557, "amount": 2000, "x": 0, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 10000, "sourceID": 4, "targetID": 3, "abilityGameID": 1269557, "amount": 2100, "x": 400, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 10000, "sourceID": 4, "targetID": 5, "abilityGameID": 1269557, "amount": 1900, "x": 700, "y": 0, "mapID": 0},
+        ]
+        b_src = self._base_bundle(dt_src)
+        res_src = faults_mod.attribute_mechanic_faults(b_src, pos_mod.analyze(b_src), rule_src)
+        self.assertTrue(res_src["available"])
+        self.assertEqual(res_src["total_faults"], 1)
+        by_name = {r["name"]: r for r in res_src["by_player"]}
+        self.assertEqual(by_name["KiteFail"]["fault_count"], 1)
+        self.assertEqual(by_name["KiteFail"]["raid_dmg_caused"], 4000)
+        self.assertEqual(by_name["KiteFail"]["victims_total"], 2)
+        self.assertEqual(by_name["KiteFail"]["avg_distance_yd"], 4.0)
+        self.assertNotIn("RangedFar", by_name)
+        self.assertNotIn("MeleeVictim", by_name)
+
+        # Mode B: debuff_ids + match_source=True (simultaneous dual-boss expirations)
+        rule_deb = {
+            "name": "Out With a Bang",
+            "ids": {1292406, 1292407, 1292397},
+            "fault_rule": {
+                "type": "debuff_splash",
+                "blame": "carrier",
+                "debuff_ids": [1292397, 1292407],
+                "damage_ids": [1292406],
+                "match_source": True,
+                "debuff_name": "Out With a Bang",
+                "include_tanks": True,
+                "metric_unit": "raid_splashes",
+                "label_singular": "time splashed raid",
+                "label_plural": "times splashed raid",
+            },
+        }
+        debuffs = [
+            {"fight": 10, "timestamp": 15000, "sourceID": 94, "targetID": 5, "abilityGameID": 1292407, "type": "applydebuff"},
+            {"fight": 10, "timestamp": 20000, "sourceID": 94, "targetID": 5, "abilityGameID": 1292407, "type": "removedebuff"},
+            {"fight": 10, "timestamp": 15000, "sourceID": 95, "targetID": 4, "abilityGameID": 1292397, "type": "applydebuff"},
+            {"fight": 10, "timestamp": 20000, "sourceID": 95, "targetID": 4, "abilityGameID": 1292397, "type": "removedebuff"},
+        ]
+        dt_deb = [
+            # Boss 94 solo hit on RangedFar -> clean (0 faults)
+            {"fight": 10, "timestamp": 20000, "sourceID": 94, "targetID": 5, "abilityGameID": 1292406, "amount": 1800, "x": 5000, "y": 0, "mapID": 0},
+            # Boss 95 hit on KiteFail + MeleeVictim -> 1 fault on KiteFail
+            {"fight": 10, "timestamp": 20000, "sourceID": 95, "targetID": 4, "abilityGameID": 1292406, "amount": 1800, "x": 0, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 20000, "sourceID": 95, "targetID": 3, "abilityGameID": 1292406, "amount": 1800, "x": 500, "y": 0, "mapID": 0},
+        ]
+        b_deb = self._base_bundle(dt_deb, debuffs=debuffs)
+        res_deb = faults_mod.attribute_mechanic_faults(b_deb, pos_mod.analyze(b_deb), rule_deb)
+        self.assertTrue(res_deb["available"])
+        self.assertEqual(res_deb["total_faults"], 1)
+        self.assertEqual(res_deb["events"][0]["player_name"], "KiteFail")
+        self.assertEqual(res_deb["events"][0]["raid_dmg_caused"], 1800)
+        self.assertEqual(res_deb["events"][0]["victims"], ["MeleeVictim"])
+
+    def test_debuff_splash_dispeller_or_carrier(self):
+        from analyzers import faults as faults_mod
+        from analyzers import positioning as pos_mod
+
+        rule = {
+            "name": "Lunar Expulsion",
+            "ids": {1270830},
+            "fault_rule": {
+                "type": "debuff_splash",
+                "blame": "dispeller_or_carrier",
+                "debuff_ids": [1270650],
+                "damage_ids": [1270830],
+                "debuff_name": "Lunar Fire",
+                "include_tanks": True,
+                "metric_unit": "raid_blasts",
+                "label_singular": "time blew up raid",
+                "label_plural": "times blew up raid",
+            },
+        }
+        debuffs = [
+            # 1) Clean solo dispel on TankA -> 0 faults
+            {"fight": 10, "timestamp": 10000, "sourceID": 39, "targetID": 1, "abilityGameID": 1270650, "type": "applydebuff"},
+            {"fight": 10, "timestamp": 14000, "sourceID": 39, "targetID": 1, "abilityGameID": 1270650, "type": "removedebuff"},
+            # 2) Dispel in raid on TankA by RangedFar -> blames RangedFar
+            {"fight": 10, "timestamp": 20000, "sourceID": 39, "targetID": 1, "abilityGameID": 1270650, "type": "applydebuff"},
+            {"fight": 10, "timestamp": 23500, "sourceID": 39, "targetID": 1, "abilityGameID": 1270650, "type": "removedebuff"},
+            # 3) Expired untouched on TankB inside raid -> blames TankB
+            {"fight": 10, "timestamp": 30000, "sourceID": 39, "targetID": 2, "abilityGameID": 1270650, "type": "applydebuff"},
+            {"fight": 10, "timestamp": 45000, "sourceID": 39, "targetID": 2, "abilityGameID": 1270650, "type": "removedebuff"},
+        ]
+        dispels = [
+            {"fight": 10, "timestamp": 14000, "sourceID": 3, "targetID": 1, "extraAbilityGameID": 1270650},
+            {"fight": 10, "timestamp": 23500, "sourceID": 5, "targetID": 1, "extraAbilityGameID": 1270650},
+        ]
+        dt_evs = [
+            # Clean solo
+            {"fight": 10, "timestamp": 14010, "sourceID": 39, "targetID": 1, "abilityGameID": 1270830, "amount": 2500, "x": 0, "y": 0, "mapID": 0},
+            # Dispel in raid
+            {"fight": 10, "timestamp": 23510, "sourceID": 39, "targetID": 1, "abilityGameID": 1270830, "amount": 2500, "x": 0, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 23510, "sourceID": 39, "targetID": 3, "abilityGameID": 1270830, "amount": 3000, "x": 200, "y": 0, "mapID": 0},
+            # Expired in raid
+            {"fight": 10, "timestamp": 45010, "sourceID": 39, "targetID": 2, "abilityGameID": 1270830, "amount": 2500, "x": 0, "y": 0, "mapID": 0},
+            {"fight": 10, "timestamp": 45010, "sourceID": 39, "targetID": 4, "abilityGameID": 1270830, "amount": 2800, "x": 600, "y": 0, "mapID": 0},
+        ]
+        b = self._base_bundle(dt_evs, debuffs=debuffs, dispels=dispels)
+        res = faults_mod.attribute_mechanic_faults(b, pos_mod.analyze(b), rule)
+        self.assertTrue(res["available"])
+        self.assertEqual(res["total_faults"], 2)
+        ev_dis, ev_exp = res["events"]
+        self.assertEqual(ev_dis["player_name"], "RangedFar")
+        self.assertEqual(ev_dis["evidence"], "dispel_in_raid")
+        self.assertEqual(ev_dis["primary_target"], "TankA")
+        self.assertIn("3.5s", ev_dis["detail"])
+        self.assertEqual(ev_exp["player_name"], "TankB")
+        self.assertEqual(ev_exp["evidence"], "expired_in_raid")
+        self.assertEqual(ev_exp["primary_target"], "TankB")
+        self.assertIn("15.0s", ev_exp["detail"])
+
+    def test_real_archive_fault_attribution(self):
+        data_root = os.path.join(ROOT, "data")
+        if not os.path.isdir(data_root):
+            self.skipTest("data/ archive not present")
+
+        # 1) 3341 Anara Chillwind (LaRBjCkPzcYJXM43): 4 faults (Bauern Milch x2 dispels, Green Ka x1, Arnok Uruk x1)
+        if os.path.isdir(os.path.join(data_root, "LaRBjCkPzcYJXM43", "encounters", "3341")):
+            b = common_mod.load_encounter_bundle("LaRBjCkPzcYJXM43", 3341)
+            mech = mechanics_mod.analyze(b, pos_mod.analyze(b))
+            le = next(r for r in mech["unified"] if r["ability"] == "Lunar Expulsion")
+            self.assertEqual(le["attribution_mode"], "fault")
+            self.assertEqual(le["fault_count_total"], 4)
+            by_name = {o["name"]: o["fault_count"] for o in le["offenders"]}
+            self.assertEqual(by_name.get("Bauern Milch"), 2)
+            self.assertEqual(by_name.get("Green Ka"), 1)
+            self.assertEqual(by_name.get("Arnok Uruk"), 1)
+            self.assertNotIn("Iron Mîke", by_name)
+
+        # 2) 3341 Anara Chillwind (zQW3hKHanc4m2vN6): 0 faults and NOT flagged
+        if os.path.isdir(os.path.join(data_root, "zQW3hKHanc4m2vN6", "encounters", "3341")):
+            b = common_mod.load_encounter_bundle("zQW3hKHanc4m2vN6", 3341)
+            mech = mechanics_mod.analyze(b, pos_mod.analyze(b))
+            le = next(r for r in mech["unified"] if r["ability"] == "Lunar Expulsion")
+            self.assertEqual(le["attribution_mode"], "fault")
+            self.assertEqual(le["fault_count_total"], 0)
+            self.assertFalse(le["flagged"])
+
+        # 3) 3348 Nythus (zQW3hKHanc4m2vN6): 5 Emerald Lightning chain faults; Qwerty Bane = 0
+        if os.path.isdir(os.path.join(data_root, "zQW3hKHanc4m2vN6", "encounters", "3348")):
+            b = common_mod.load_encounter_bundle("zQW3hKHanc4m2vN6", 3348)
+            mech = mechanics_mod.analyze(b, pos_mod.analyze(b))
+            el = next(r for r in mech["unified"] if r["ability"] == "Emerald Lightning")
+            self.assertEqual(el["attribution_mode"], "fault")
+            self.assertEqual(el["fault_count_total"], 5)
+            by_name = {o["name"]: o["fault_count"] for o in el["offenders"]}
+            self.assertNotIn("Qwerty Bane", by_name)
+
+        # 4) 3346 Kathris (zQW3hKHanc4m2vN6): Fractured Soul blames Evo/Qwerty/Kenpachi, not Mugisan/Arthas
+        if os.path.isdir(os.path.join(data_root, "zQW3hKHanc4m2vN6", "encounters", "3346")):
+            b = common_mod.load_encounter_bundle("zQW3hKHanc4m2vN6", 3346)
+            mech = mechanics_mod.analyze(b, pos_mod.analyze(b))
+            fs = next(r for r in mech["unified"] if r["ability"] == "Fractured Soul")
+            self.assertEqual(fs["attribution_mode"], "fault")
+            self.assertGreater(fs["fault_count_total"], 0)
+            by_name = {o["name"]: o["fault_count"] for o in fs["offenders"]}
+            self.assertIn("Evo Godslayer", by_name)
+            self.assertIn("Qwerty Bane", by_name)
+            self.assertIn("Kenpachi Zaaraki", by_name)
+            self.assertNotIn("Mugisan Xii", by_name)
+            self.assertNotIn("Arthas Lichtschwur", by_name)
+
+        # 5) 3485 Ravus and Darlissa (ZwGK8Ba6CNmJxYWv): Out With a Bang blames Bauern Milch x2
+        if os.path.isdir(os.path.join(data_root, "ZwGK8Ba6CNmJxYWv", "encounters", "3485")):
+            b = common_mod.load_encounter_bundle("ZwGK8Ba6CNmJxYWv", 3485)
+            mech = mechanics_mod.analyze(b, pos_mod.analyze(b))
+            owb = next(r for r in mech["unified"] if r["ability"] == "Out With a Bang")
+            self.assertEqual(owb["attribution_mode"], "fault")
+            self.assertEqual(owb["fault_count_total"], 2)
+            by_name = {o["name"]: o["fault_count"] for o in owb["offenders"]}
+            self.assertEqual(by_name, {"Bauern Milch": 2})
 
 
 if __name__ == "__main__":

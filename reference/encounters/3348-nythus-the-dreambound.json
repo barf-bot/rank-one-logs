@@ -40,7 +40,15 @@
       "applies_to": "all",
       "spread_yards": 12,
       "school": "Nature",
-      "how_to_fix": "The lightning chains between players within 12 yards; keep ranged players in a separated half-circle behind Nythus and use two ranged baits while other players stack."
+      "how_to_fix": "The lightning chains between players within 12 yards; keep ranged players in a separated half-circle behind Nythus and use two ranged baits while other players stack.",
+      "fault_rule": {
+        "type": "chain_jump",
+        "include_tanks": true,
+        "metric_unit": "chain_jumps",
+        "label_singular": "time chained lightning",
+        "label_plural": "times chained lightning",
+        "column_label": "Chains"
+      }
     },
     {
       "name": "Falling",

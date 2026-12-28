@@ -20,7 +20,19 @@
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Arcane",
-      "how_to_fix": "Run the marked player at least 10 yards away before dispelling Arcane Bloom; WCL shows dispels and the guide recommends running clear first or letting it explode outside the raid."
+      "how_to_fix": "Run the marked player at least 10 yards away before dispelling Arcane Bloom; WCL shows dispels and the guide recommends running clear first or letting it explode outside the raid.",
+      "fault_rule": {
+        "type": "debuff_splash",
+        "blame": "carrier",
+        "debuff_ids": [1313330],
+        "damage_ids": [1291143],
+        "debuff_name": "Arcane Bloom",
+        "include_tanks": true,
+        "metric_unit": "raid_splashes",
+        "label_singular": "time splashed raid",
+        "label_plural": "times splashed raid",
+        "column_label": "Raid Splashes"
+      }
     },
     {
       "name": "Avalanche Wave",
@@ -104,7 +116,16 @@
       "classification": "strictly_avoidable",
       "applies_to": "all",
       "school": "Physical",
-      "how_to_fix": "Low-sample add melee damage; keep non-tanks out of add melee range and cleave adds once the tank has them."
+      "how_to_fix": "Low-sample add Glaive bounce off the tank/target; spread away from the tank and cleave adds once the tank has them to prevent Glaive chains.",
+      "fault_rule": {
+        "type": "chain_jump",
+        "include_tanks": false,
+        "burst_window_ms": 800,
+        "metric_unit": "glaive_chains",
+        "label_singular": "time chained glaive",
+        "label_plural": "times chained glaive",
+        "column_label": "Glaive Chains"
+      }
     },
     {
       "name": "Phasic Rend",

@@ -5,7 +5,7 @@
   "zone": "Hyjal Summit",
   "raid_size": 20,
   "target_kill_duration_s": 86,
-  "summary": "Fast Lunar/Umbral encounter. In top 6 clean kills, Lunar Fire is 100% tank-only; Umbral Collapse and Umbral Mark are strictly avoidable for non-tanks; Lunar Cascade is unavoidable raid damage.",
+  "summary": "Fast Lunar/Umbral encounter. In top 6 clean kills, Lunar Fire and Umbral Fire are tank-only debuffs that detonate as Lunar/Umbral Expulsion on dispel or expiration (move clear before dispelling); Lunar/Umbral Mark are ticking Magic DoTs with no dispel splash; Lunar Cascade, Lunar Venting, and Umbral Venting are unavoidable raid-wide phase damage.",
   "mechanics": [
     {
       "name": "Lunar Fire",
@@ -13,7 +13,15 @@
       "classification": "tank_only",
       "applies_to": "non_tanks",
       "school": "Arcane",
-      "how_to_fix": "Tank-only mechanic; keep non-tanks out of tank target/frontal."
+      "how_to_fix": "Tank-only Lunar debuff that detonates as Lunar Expulsion on dispel/expiration; move clear of allies before dispelling."
+    },
+    {
+      "name": "Umbral Fire",
+      "ids": [1270651],
+      "classification": "tank_only",
+      "applies_to": "non_tanks",
+      "school": "Shadow",
+      "how_to_fix": "Tank-only Umbral debuff that detonates as Umbral Expulsion on dispel/expiration; move clear of allies before dispelling."
     },
     {
       "name": "Umbral Collapse",
@@ -26,11 +34,10 @@
     {
       "name": "Umbral Mark",
       "ids": [1271352],
-      "classification": "strictly_avoidable",
-      "applies_to": "non_tanks",
-      "spread_yards": 8,
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
       "school": "Shadow",
-      "how_to_fix": "Run out of the raid group (>=8 yd) before dispelling Umbral Mark."
+      "how_to_fix": "Ticking Magic DoT (no dispel splash); dispel promptly to curb raid damage."
     },
     {
       "name": "Starfall",
@@ -45,9 +52,8 @@
       "ids": [1271351],
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
-      "spread_yards": 8,
       "school": "Arcane",
-      "how_to_fix": "Run out of the raid group (>=8 yd) before dispelling Lunar Mark."
+      "how_to_fix": "Ticking Magic DoT (no dispel splash); dispel promptly to curb raid damage."
     },
     {
       "name": "Collapsing Star",
@@ -60,18 +66,18 @@
     {
       "name": "Lunar Venting",
       "ids": [1271100],
-      "classification": "spread_or_mitigatable",
+      "classification": "unavoidable_raid",
       "applies_to": "all",
       "school": "Arcane",
-      "how_to_fix": "Move away from allies / mitigate Lunar Venting discharge."
+      "how_to_fix": "Raid-wide phase AoE pulse; keep the raid topped and use raid mitigation."
     },
     {
       "name": "Umbral Venting",
       "ids": [1271047],
-      "classification": "spread_or_mitigatable",
+      "classification": "unavoidable_raid",
       "applies_to": "all",
       "school": "Shadow",
-      "how_to_fix": "Move away from allies / mitigate Umbral Venting discharge during Umbral phase."
+      "how_to_fix": "Raid-wide phase AoE pulse; keep the raid topped and use raid mitigation."
     },
     {
       "name": "Lunar Expulsion",
@@ -79,7 +85,39 @@
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
       "school": "Arcane",
-      "how_to_fix": "Spread/move cleanly during Lunar Expulsion."
+      "how_to_fix": "10-yard explosion triggered when Lunar Fire is dispelled or expires; move the tank/target clear of allies before dispelling.",
+      "fault_rule": {
+        "type": "debuff_splash",
+        "blame": "dispeller_or_carrier",
+        "debuff_ids": [1270650],
+        "damage_ids": [1270830],
+        "debuff_name": "Lunar Fire",
+        "include_tanks": true,
+        "metric_unit": "raid_blasts",
+        "label_singular": "time blew up raid",
+        "label_plural": "times blew up raid",
+        "column_label": "Raid Blasts"
+      }
+    },
+    {
+      "name": "Umbral Expulsion",
+      "ids": [1271008],
+      "classification": "spread_or_mitigatable",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "10-yard explosion triggered when Umbral Fire is dispelled or expires; move the tank/target clear of allies before dispelling.",
+      "fault_rule": {
+        "type": "debuff_splash",
+        "blame": "dispeller_or_carrier",
+        "debuff_ids": [1270651],
+        "damage_ids": [1271008],
+        "debuff_name": "Umbral Fire",
+        "include_tanks": true,
+        "metric_unit": "raid_blasts",
+        "label_singular": "time blew up raid",
+        "label_plural": "times blew up raid",
+        "column_label": "Raid Blasts"
+      }
     },
     {
       "name": "Lunar Cascade",
@@ -91,6 +129,8 @@
     }
   ],
   "analysis_notes": [
-    "Lunar Cascade hits 72% of non-tanks in top 0-death kills; only flag if >1.65x clean per-min damage."
+    "Lunar Cascade hits 72% of non-tanks in top 0-death kills; only flag if >1.65x clean per-min damage.",
+    "Archived WCL telemetry (LaRBjCkPzcYJXM43, zQW3hKHanc4m2vN6) confirmed Lunar Expulsion (1270830) and Umbral Expulsion (1271008) trigger 19/19 times when Lunar Fire (1270650) or Umbral Fire (1270651) is dispelled or expires, whereas 44/44 Lunar/Umbral Mark dispels produced zero splash damage.",
+    "Lunar Venting (1271100) and Umbral Venting (1271047) pulse on 14-19/20 players across both reports and are unavoidable raid-wide phase damage (lower baseline hit rate reflects fast speed kills skipping the phase)."
   ]
 }

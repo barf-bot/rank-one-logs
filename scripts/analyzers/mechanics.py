@@ -327,6 +327,12 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
                             "avg_distance_yd": bp["avg_distance_yd"],
                             "metric_label": bp["metric_label"],
                         })
+                    if fault_count_total > 0 and not is_flag:
+                        is_flag = True
+                        if label in ("MITIGATABLE", "UNAVOIDABLE"):
+                            label = "FAULT"
+                    elif fault_count_total == 0:
+                        is_flag = False
 
             if attribution_mode != "fault":
                 # Build offender rows (non-tanks unless applies_to == "all" and strictly_avoidable)
