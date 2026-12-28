@@ -735,9 +735,9 @@ class TestBuildSite(unittest.TestCase):
             self.assertGreater(cmp_pos, det_pos)
             det_slice = panel[det_pos:cmp_pos]
             cmp_slice = panel[cmp_pos:]
-            for nm in ("Sunder / Expose Armor", "Faerie Fire", "Curse of Recklessness"):
+            for nm in ("Sunder / Expose Armor", "Faerie Fire", "Curse of Recklessness", "Judgement of Wisdom"):
                 self.assertIn(nm, det_slice, f"{nm} should be in detailed grid")
-            for nm in ("Demo Shout / Roar", "Thunder Clap / Thunderfury", "Curse of the Elements", "Judgement of Wisdom"):
+            for nm in ("Demo Shout / Roar", "Thunder Clap / Thunderfury", "Curse of the Elements"):
                 self.assertIn(nm, cmp_slice, f"{nm} should be in compact grid")
             for hidden in (
                 "Insect Swarm", "Judgement of Light", "Judgement of the Crusader",
