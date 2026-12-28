@@ -935,6 +935,11 @@ def short_player_name(name: str) -> str:
     return clean.split(None, 1)[0]
 
 
+def compact_metric_label(label: str) -> str:
+    """Shorten '6 times near tank' / '1 time hit by ghost' -> '6x near tank' / '1x hit by ghost'."""
+    return re.sub(r"^(\d+)\s+times?\b", r"\1x", (label or "").strip())
+
+
 def render_player_chip(
     name: str,
     roster: RosterLookup,
@@ -1411,7 +1416,7 @@ def _render_priorities_section(
                         mo["avg_distance_yd"],
                     )
                     t_attr = f' title="{esc(tip)}"' if tip else ""
-                    val_html = f'<span class="prio-offender-val"{t_attr}>{esc(mo["metric_label"])}</span>'
+                    val_html = f'<span class="prio-offender-val"{t_attr}>{esc(compact_metric_label(mo["metric_label"]))}</span>'
                 else:
                     val_html = f'<span class="prio-offender-val">{fmt_num(mo["total_dmg"])}</span>'
                 off_rows_html.append(
@@ -1791,7 +1796,7 @@ def _render_boss_deep_dive_body(
                 if oname:
                     rp.add(oname)
                     if is_fault and off.get("metric_label"):
-                        suf = f" ({off['metric_label']})"
+                        suf = f" ({compact_metric_label(off['metric_label'])})"
                     else:
                         suf = f" ({fmt_num(off.get('total'))})"
                     off_lines.append((
@@ -2542,7 +2547,7 @@ def _render_raid_bosses_panel(
                             mo["avg_distance_yd"],
                         )
                         t_attr = f' title="{esc(tip)}"' if tip else ""
-                        val_html = f'<span class="boss-offender-val"{t_attr}>{esc(mo["metric_label"])}</span>'
+                        val_html = f'<span class="boss-offender-val"{t_attr}>{esc(compact_metric_label(mo["metric_label"]))}</span>'
                     else:
                         val_html = f'<span class="boss-offender-val">{fmt_num(mo["total_dmg"])}</span>'
                     off_lines.append(
