@@ -614,7 +614,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Sunder / Expose Armor", bd)
             self.assertIn("Firedust Asheborn", bd)
             self.assertNotIn("Curse of Recklessness", bd)  # ZwGK8Ba6CNmJxYWv has 0 Warlocks
-            self.assertNotIn("debuff-caster-head", bd)  # no trash archived yet on ZwGK8Ba6CNmJxYWv
+            self.assertIn("debuff-caster-head", bd)  # ZwGK8Ba6CNmJxYWv has backfilled trash casts
             spell_tags = _re.findall(r'<a\b[^>]*href="https://www\.wowhead\.com/forever/spell=[^"]*"[^>]*>', bd)
             self.assertTrue(spell_tags, "report should contain Wowhead Forever spell links")
             for tag in spell_tags:
@@ -627,6 +627,59 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Curse of Recklessness", hy)  # KLkwACdrxhWfGYZ1 has 1 Warlock
             self.assertIn("Curse of the Elements", hy)  # Sukuna Sama cast CoE 9x (23.9%, marked OK)
             self.assertNotIn("Curse of Shadow", hy)  # unused optional curse omitted
+
+            # Filtered debuff cards, Resto Druid exclusion, conditional casters & Sunder MT/peer discrepancy flags
+            hy2_path = out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html"
+            self.assertTrue(hy2_path.exists(), f"Missing expected report {hy2_path}")
+            hy2 = hy2_path.read_text(encoding="utf-8")
+            panel = hy2.split('id="raid-debuffs-overview"', 1)[1].split("</section>", 1)[0]
+            for hidden in (
+                "Insect Swarm", "Judgement of Light", "Judgement of the Crusader",
+                "Gift of Arthas", "Hunter&#x27;s Mark", "Fire Vulnerability",
+            ):
+                self.assertNotIn(hidden, panel, f"{hidden} should be hidden from debuff cards")
+            for kept in (
+                "Sunder / Expose Armor", "Faerie Fire", "Demo Shout / Roar",
+                "Thunder Clap / Thunderfury", "Curse of Recklessness", "Curse of the Elements",
+                "Judgement of Wisdom",
+            ):
+                self.assertIn(kept, panel, f"{kept} should remain on debuff cards")
+            cards = {}
+            for art in _re.findall(r'<article class="debuff-card[^>]*>.*?</article>', panel, _re.S):
+                nm_m = _re.search(r'class="debuff-name-text">([^<]+)</span>', art)
+                if nm_m:
+                    cards[nm_m.group(1)] = art
+
+            # Sunder: Nahato Zz tagged MT; Firedust & Arnok flagged bad on trash; Oldy Jr clean
+            sunder_card = cards["Sunder / Expose Armor"]
+            self.assertIn("debuff-mt-tag", sunder_card)
+            self.assertIn("Nahato Zz", sunder_card)
+            s_rows = {
+                _re.search(r'data-player="([^"]+)"', r).group(1): r
+                for r in _re.findall(r'<div class="debuff-caster-row[^"]*">.*?</div>', sunder_card, _re.S)
+            }
+            self.assertIn("debuff-mt-tag", s_rows["Nahato Zz"])
+            self.assertNotIn("debuff-cast-bad", s_rows["Nahato Zz"])
+            self.assertNotIn("debuff-cast-warn", s_rows["Nahato Zz"])
+            self.assertNotIn("debuff-cast-bad", s_rows["Oldy Jr"])
+            self.assertNotIn("debuff-cast-warn", s_rows["Oldy Jr"])
+            self.assertIn("debuff-cast-bad", s_rows["Firedust Asheborn"])
+            self.assertIn("debuff-cast-bad", s_rows["Arnok Uruk"])
+
+            # Faerie Fire: Guardian + Balance shown; Resto Druids excluded
+            ff_card = cards["Faerie Fire"]
+            self.assertIn("Green Ka", ff_card)
+            self.assertIn("Barf Yznarf", ff_card)
+            self.assertNotIn("Mr Loverlover", ff_card)
+            self.assertNotIn("Erzdruide Ranni", ff_card)
+
+            # Demo Shout (93%), Thunder Clap (84%), CoE (90%) hide casters when >= target
+            for met_name in ("Demo Shout / Roar", "Thunder Clap / Thunderfury", "Curse of the Elements"):
+                self.assertNotIn("debuff-casters", cards[met_name], f"{met_name} met target so casters should hide")
+            # CoR (45% < 80%) still shows casters
+            self.assertIn("debuff-casters", cards["Curse of Recklessness"])
+            self.assertIn("Sukuna Sama", cards["Curse of Recklessness"])
+            self.assertIn("Qwerty Bane", cards["Curse of Recklessness"])
 
 
 if __name__ == "__main__":

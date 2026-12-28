@@ -3072,6 +3072,86 @@ _DEBUFF_CAT_ORDER = {
     "dps": 4,
 }
 
+_HIDDEN_DEBUFF_CARDS = {
+    "Insect Swarm",
+    "Judgement of Light",
+    "Judgement of the Crusader",
+    "Gift of Arthas",
+    "Hunter's Mark",
+    "Fire Vulnerability",
+}
+
+_CASTERS_ONLY_WHEN_BELOW_TARGET = {
+    "Demo Shout / Roar",
+    "Thunder Clap / Thunderfury",
+    "Curse of Recklessness",
+    "Curse of the Elements",
+    "Curse of Shadow",
+}
+
+
+def _sunder_discrepancy_flags(
+    casters: list[sqlite3.Row],
+    has_trash: bool,
+) -> tuple[str | None, dict[str, tuple[str, str]], dict[str, tuple[str, str]]]:
+    """Flag DPS/off-tank Warriors trailing peer Sunder leader by >=22% (warn) or >=50%/0 (bad).
+
+    Excludes a clear Main Tank (top Warrior by boss sunders, role=tank, >=50 and >=1.8x #2).
+    """
+    warriors = [c for c in casters if (c["class"] or "").lower() == "warrior"]
+    mt_name: str | None = None
+    if len(warriors) >= 2:
+        by_boss = sorted(warriors, key=lambda c: int(c["boss_casts"] or 0), reverse=True)
+        top, second = by_boss[0], by_boss[1]
+        top_b = int(top["boss_casts"] or 0)
+        sec_b = int(second["boss_casts"] or 0)
+        if (top["role"] or "").lower() == "tank" and top_b >= max(50, int(round(1.8 * sec_b))):
+            mt_name = top["player_name"]
+
+    peers = [w for w in warriors if w["player_name"] != mt_name]
+    boss_flags: dict[str, tuple[str, str]] = {}
+    trash_flags: dict[str, tuple[str, str]] = {}
+
+    if len(peers) >= 2:
+        b_leader = max(peers, key=lambda c: int(c["boss_casts"] or 0))
+        b_ref = int(b_leader["boss_casts"] or 0)
+        if b_ref >= 5:
+            for p in peers:
+                val = int(p["boss_casts"] or 0)
+                drop = (b_ref - val) / b_ref
+                if val == 0 or drop >= 0.50:
+                    boss_flags[p["player_name"]] = (
+                        "bad",
+                        f"-{drop * 100:.0f}% boss sunders vs {b_leader['player_name']} ({b_ref})",
+                    )
+                elif drop >= 0.22:
+                    boss_flags[p["player_name"]] = (
+                        "warn",
+                        f"-{drop * 100:.0f}% boss sunders vs {b_leader['player_name']} ({b_ref})",
+                    )
+
+        if has_trash:
+            t_peers = [p for p in peers if p["trash_casts"] is not None]
+            if len(t_peers) >= 2:
+                t_leader = max(t_peers, key=lambda c: int(c["trash_casts"] or 0))
+                t_ref = int(t_leader["trash_casts"] or 0)
+                if t_ref >= 5:
+                    for p in t_peers:
+                        val = int(p["trash_casts"] or 0)
+                        drop = (t_ref - val) / t_ref
+                        if val == 0 or drop >= 0.50:
+                            trash_flags[p["player_name"]] = (
+                                "bad",
+                                f"-{drop * 100:.0f}% trash sunders vs {t_leader['player_name']} ({t_ref})",
+                            )
+                        elif drop >= 0.22:
+                            trash_flags[p["player_name"]] = (
+                                "warn",
+                                f"-{drop * 100:.0f}% trash sunders vs {t_leader['player_name']} ({t_ref})",
+                            )
+
+    return mt_name, boss_flags, trash_flags
+
 
 def _render_raid_debuffs_cards(
     conn: sqlite3.Connection,
@@ -3084,6 +3164,7 @@ def _render_raid_debuffs_cards(
         "SELECT * FROM raid_debuffs WHERE report_code = ? AND encounter_id = 0",
         (code,),
     ).fetchall()
+    debuffs = [r for r in debuffs if (r["debuff_name"] or "") not in _HIDDEN_DEBUFF_CARDS]
     if not debuffs:
         return "", set()
 
@@ -3164,7 +3245,24 @@ def _render_raid_debuffs_cards(
             uses = int(rd["uses"] or 0)
             totals_html = f'<div class="debuff-totals"><span>Boss uses <strong>{uses}</strong></span></div>'
 
-        casters = casters_by_debuff.get(dname) or []
+        casters = list(casters_by_debuff.get(dname) or [])
+        if dname == "Faerie Fire" and casters:
+            non_healer_druids = [
+                c for c in casters
+                if (c["role"] or "").lower() != "healer"
+                and (c["spec"] or "").lower() != "druid-restoration"
+            ]
+            if non_healer_druids:
+                casters = non_healer_druids
+        if dname in _CASTERS_ONLY_WHEN_BELOW_TARGET and up >= tgt:
+            casters = []
+
+        mt_name: str | None = None
+        boss_flags: dict[str, tuple[str, str]] = {}
+        trash_flags: dict[str, tuple[str, str]] = {}
+        if dname == "Sunder / Expose Armor" and casters:
+            mt_name, boss_flags, trash_flags = _sunder_discrepancy_flags(casters, has_trash)
+
         card_players: set[str] = set()
         casters_html = ""
         if casters:
@@ -3183,24 +3281,44 @@ def _render_raid_debuffs_cards(
                 bpp = c["boss_per_pull"]
                 tc = c["trash_casts"]
                 tpp = c["trash_per_pull"]
-                b_zero_cls = " flag-bad" if (bc == 0 and is_low) else (" muted" if bc == 0 else "")
+                bf = boss_flags.get(pname)
+                if bf:
+                    b_cls = f" debuff-cast-{bf[0]}"
+                    b_title = f' title="{esc(bf[1])}"'
+                else:
+                    b_cls = " flag-bad" if (bc == 0 and is_low) else (" muted" if bc == 0 else "")
+                    b_title = ""
                 b_sub = f'<span class="debuff-cast-sub">{bpp:.1f}/p</span>' if (bpp is not None and bc > 0) else ""
-                b_cell = f'<span class="debuff-cast-num{b_zero_cls}">{bc}{b_sub}</span>'
+                b_cell = f'<span class="debuff-cast-num{b_cls}"{b_title}>{bc}{b_sub}</span>'
                 p_chip = render_player_chip(
                     pname, roster, icons, size=14,
                     role_override=c["role"], cls_override=c["class"],
                 )
+                if pname == mt_name:
+                    p_html = (
+                        f'<span class="debuff-caster-player">{p_chip}'
+                        '<span class="debuff-mt-tag" title="Main Tank (excluded from DPS/off-tank peer check)">MT</span>'
+                        "</span>"
+                    )
+                else:
+                    p_html = f'<span class="debuff-caster-player">{p_chip}</span>'
                 if has_trash:
                     if tc is not None:
                         tc_i = int(tc)
-                        t_zero_cls = " muted" if tc_i == 0 else ""
+                        tf = trash_flags.get(pname)
+                        if tf:
+                            t_cls = f" debuff-cast-{tf[0]}"
+                            t_title = f' title="{esc(tf[1])}"'
+                        else:
+                            t_cls = " muted" if tc_i == 0 else ""
+                            t_title = ""
                         t_sub = f'<span class="debuff-cast-sub">{tpp:.1f}/p</span>' if (tpp is not None and tc_i > 0) else ""
-                        t_cell = f'<span class="debuff-cast-num{t_zero_cls}">{tc_i}{t_sub}</span>'
+                        t_cell = f'<span class="debuff-cast-num{t_cls}"{t_title}>{tc_i}{t_sub}</span>'
                     else:
                         t_cell = '<span class="debuff-cast-num muted">-</span>'
-                    c_rows.append(f'<div class="debuff-caster-row has-trash">{p_chip}{b_cell}{t_cell}</div>')
+                    c_rows.append(f'<div class="debuff-caster-row has-trash">{p_html}{b_cell}{t_cell}</div>')
                 else:
-                    c_rows.append(f'<div class="debuff-caster-row">{p_chip}{b_cell}</div>')
+                    c_rows.append(f'<div class="debuff-caster-row">{p_html}{b_cell}</div>')
             if len(casters) > 4:
                 c_rows.append(f'<div class="debuff-caster-more muted">+{len(casters) - 4} more</div>')
             casters_html = f'<div class="debuff-casters">{"".join(c_rows)}</div>'

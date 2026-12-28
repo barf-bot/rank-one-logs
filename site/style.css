@@ -2285,6 +2285,51 @@ a.debuff-name-link:hover {
   color: var(--text-muted);
   margin-left: 3px;
 }
+.debuff-caster-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+.debuff-caster-player > .player-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.debuff-mt-tag {
+  flex-shrink: 0;
+  font-size: 0.607rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  padding: 0 4px;
+  line-height: 1.45;
+}
+.debuff-cast-num.debuff-cast-warn {
+  color: #ffea9e;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.debuff-cast-num.debuff-cast-bad {
+  color: #ffb3b3;
+  background: rgba(248, 113, 113, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.40);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.debuff-cast-warn .debuff-cast-sub,
+.debuff-cast-bad .debuff-cast-sub {
+  color: inherit;
+  opacity: 0.85;
+}
 .debuff-caster-more {
   font-size: 0.714rem;
   padding-top: 1px;
