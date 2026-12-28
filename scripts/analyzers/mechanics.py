@@ -539,18 +539,20 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
     dispel_out = None
     if cfg and cfg.get("dispel_mechanic"):
         dm = cfg["dispel_mechanic"]
-        did = dm["id"]
+        dids = {int(x) for x in (dm.get("ids") or [])}
+        if dm.get("id") is not None:
+            dids.add(int(dm["id"]))
         too_fast = float(dm.get("too_fast_s", 2.0))
         too_slow = float(dm.get("too_slow_s", 8.0))
         apps_ev = [
             ev for ev in debuffs
-            if ev.get("abilityGameID") == did and ev.get("type") in ("applydebuff", "applydebuffstack")
+            if ev.get("abilityGameID") in dids and ev.get("type") in ("applydebuff", "applydebuffstack")
         ]
-        dis_ev = [ev for ev in dispels if ev.get("extraAbilityGameID") == did]
-        deaths_ev = [ev for ev in deaths if ev.get("killingAbilityGameID") == did]
-        app_times: dict[tuple[Any, Any], list[int]] = collections.defaultdict(list)
+        dis_ev = [ev for ev in dispels if ev.get("extraAbilityGameID") in dids]
+        deaths_ev = [ev for ev in deaths if ev.get("killingAbilityGameID") in dids]
+        app_times: dict[tuple[Any, Any, Any], list[int]] = collections.defaultdict(list)
         for ev in apps_ev:
-            app_times[(ev.get("fight"), ev.get("targetID"))].append(ev["timestamp"])
+            app_times[(ev.get("fight"), ev.get("abilityGameID"), ev.get("targetID"))].append(ev["timestamp"])
         for ts_list in app_times.values():
             ts_list.sort()
         delays: list[float] = []
@@ -564,7 +566,7 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
             all_dispellers[sname] += 1
             if sid == tid:
                 self_dispels += 1
-            stamps = app_times.get((ev.get("fight"), tid)) or []
+            stamps = app_times.get((ev.get("fight"), ev.get("extraAbilityGameID"), tid)) or []
             idx = bisect.bisect_right(stamps, ev["timestamp"]) - 1
             if idx >= 0:
                 delay_s = (ev["timestamp"] - stamps[idx]) / 1000.0

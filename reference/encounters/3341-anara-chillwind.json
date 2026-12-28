@@ -5,7 +5,7 @@
   "zone": "Hyjal Summit",
   "raid_size": 20,
   "target_kill_duration_s": 86,
-  "summary": "Fast Lunar/Umbral encounter. In top 6 clean kills, Lunar Fire and Umbral Fire are tank-only debuffs that detonate as Lunar/Umbral Expulsion on dispel or expiration (move clear before dispelling); Lunar/Umbral Mark are ticking Magic DoTs with no dispel splash; Lunar Cascade, Lunar Venting, and Umbral Venting are unavoidable raid-wide phase damage.",
+  "summary": "Fast Lunar/Umbral encounter. Lunar Mark and Umbral Mark tick until canceled and spawn Collapsing Star / Umbral Collapse black holes on removal (run clear >=8 yd before dispelling, and dispel promptly once clear to curb ticking damage). Lunar Fire and Umbral Fire are tank-only debuffs that detonate immediately as Lunar/Umbral Expulsion on dispel or expiration. Lunar Cascade, Lunar Venting, and Umbral Venting are unavoidable raid-wide phase damage.",
   "mechanics": [
     {
       "name": "Lunar Fire",
@@ -36,8 +36,9 @@
       "ids": [1271352],
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
+      "spread_yards": 8,
       "school": "Shadow",
-      "how_to_fix": "Ticking Magic DoT (no dispel splash); dispel promptly to curb raid damage."
+      "how_to_fix": "Ticking Shadow DoT until canceled; run clear of the raid (>=8 yd) and dispel promptly once clear, because removal spawns an Umbral Collapse black hole that pulls players in and ticks Shadow damage every 2s."
     },
     {
       "name": "Starfall",
@@ -52,8 +53,9 @@
       "ids": [1271351],
       "classification": "spread_or_mitigatable",
       "applies_to": "all",
+      "spread_yards": 8,
       "school": "Arcane",
-      "how_to_fix": "Ticking Magic DoT (no dispel splash); dispel promptly to curb raid damage."
+      "how_to_fix": "Ticking Arcane DoT until canceled; run clear of the raid (>=8 yd) and dispel promptly once clear, because removal spawns a Collapsing Star hazard zone."
     },
     {
       "name": "Collapsing Star",
@@ -128,9 +130,17 @@
       "how_to_fix": "Expected raid-wide damage (72% hit rate in clean kills)."
     }
   ],
+  "dispel_mechanic": {
+    "name": "Lunar / Umbral Mark",
+    "id": 1271351,
+    "ids": [1271351, 1271352],
+    "too_fast_s": 2.0,
+    "too_slow_s": 8.0,
+    "explanation": "Players with Lunar Mark or Umbral Mark must run clear of the raid (>=8 yd) before dispelling, because removal spawns a Collapsing Star or Umbral Collapse black hole; dispelling too fast (<2s) drops hazards in the raid, while slow dispels (>8s) cause heavy ticking DoT damage."
+  },
   "analysis_notes": [
     "Lunar Cascade hits 72% of non-tanks in top 0-death kills; only flag if >1.65x clean per-min damage.",
-    "Archived WCL telemetry (LaRBjCkPzcYJXM43, zQW3hKHanc4m2vN6) confirmed Lunar Expulsion (1270830) and Umbral Expulsion (1271008) trigger 19/19 times when Lunar Fire (1270650) or Umbral Fire (1270651) is dispelled or expires, whereas 44/44 Lunar/Umbral Mark dispels produced zero splash damage.",
+    "Archived WCL telemetry (LaRBjCkPzcYJXM43, zQW3hKHanc4m2vN6) confirmed Lunar Expulsion (1270830) and Umbral Expulsion (1271008) trigger immediately on 19/19 Lunar Fire (1270650) / Umbral Fire (1270651) dispels or expirations, while Lunar Mark (1271351) dispels spawn Collapsing Star in enemy_casts at +0ms (31/31) and Umbral Mark (1271352) dispels spawn Umbral Collapse black holes at +0ms (13/13) with damage ticking ~2s later.",
     "Lunar Venting (1271100) and Umbral Venting (1271047) pulse on 14-19/20 players across both reports and are unavoidable raid-wide phase damage (lower baseline hit rate reflects fast speed kills skipping the phase)."
   ]
 }

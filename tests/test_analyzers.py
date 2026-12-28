@@ -1244,6 +1244,10 @@ class TestMechanicFaultAttribution(unittest.TestCase):
             self.assertEqual(by_name.get("Green Ka"), 1)
             self.assertEqual(by_name.get("Arnok Uruk"), 1)
             self.assertNotIn("Iron Mîke", by_name)
+            self.assertIsNotNone(mech["dispel"])
+            self.assertEqual(mech["dispel"]["ability"], "Lunar / Umbral Mark")
+            self.assertGreaterEqual(mech["dispel"]["dispels"], 44)
+            self.assertGreater(mech["dispel"]["too_slow_count"], 0)
 
         # 2) 3341 Anara Chillwind (zQW3hKHanc4m2vN6): 0 faults and NOT flagged
         if os.path.isdir(os.path.join(data_root, "zQW3hKHanc4m2vN6", "encounters", "3341")):
