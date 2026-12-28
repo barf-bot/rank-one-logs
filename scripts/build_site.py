@@ -2620,18 +2620,17 @@ def _render_raid_bosses_panel(
 def _prep_exception_counts(rows: list[sqlite3.Row]) -> dict[str, int]:
     ench_gaps = sum(1 for r in rows if int(r["missing_std_enchants_count"] or 0) > 0)
     ench_slots = sum(int(r["missing_std_enchants_count"] or 0) for r in rows)
-    no_flask = sum(1 for r in rows if not bool(r["best_has_flask_or_elix"]))
-    no_food = sum(1 for r in rows if not bool(r["best_has_food"]))
-    no_oil = sum(1 for r in rows if float(r["weapon_enchant_pct"] or 0.0) <= 0.0)
-    weak_slots = sum(1 for r in rows if int(r["weak_items_count"] or 0) > 0)
-    players_any = sum(
+    no_flask = sum(
         1 for r in rows
-        if int(r["missing_std_enchants_count"] or 0) > 0
-        or not bool(r["best_has_flask_or_elix"])
-        or not bool(r["best_has_food"])
-        or float(r["weapon_enchant_pct"] or 0.0) <= 0.0
-        or int(r["weak_items_count"] or 0) > 0
+        if (not bool(r["best_has_flask_or_elix"])) or float(r["elixir_uptime_pct"] or 0.0) < 80.0
     )
+    no_food = sum(
+        1 for r in rows
+        if (not bool(r["best_has_food"])) or float(r["food_uptime_pct"] or 0.0) < 75.0
+    )
+    no_oil = sum(1 for r in rows if float(r["weapon_enchant_pct"] or 0.0) < 70.0)
+    weak_slots = sum(1 for r in rows if int(r["weak_items_count"] or 0) > 0)
+    players_any = sum(1 for r in rows if _is_prep_exception(r))
     return {
         "ench_gaps": ench_gaps,
         "ench_slots": ench_slots,
@@ -2882,8 +2881,6 @@ def _render_mvps_tldr_section(
                 p_bits.append(f"{prep['no_food']} food")
             if prep["no_oil"]:
                 p_bits.append(f"{prep['no_oil']} oil")
-            if prep["weak_slots"]:
-                p_bits.append(f"{prep['weak_slots']} weak")
             footer_right = (
                 f'<div class="tldr-prep-bar">'
                 f'<strong>Prep:</strong> {esc(" · ".join(p_bits))} '
@@ -2955,15 +2952,13 @@ def _render_utility_section(
             issues_html = ""
             if has_gap:
                 rows_html: list[str] = []
-                for nm in miss_list[:6]:
+                for nm in miss_list:
                     card_players.add(nm)
                     sec_players.add(nm)
                     rows_html.append(
                         f'<div class="buff-issue-row">{render_player_chip(nm, roster, icons, size=14)}'
                         f'<span class="flag-bad buff-issue-tag">miss</span></div>'
                     )
-                if len(miss_list) > 6:
-                    rows_html.append(f'<div class="debuff-caster-more muted">+{len(miss_list) - 6} more missing</div>')
                 for low_s in low_list[:5]:
                     rows_html.append(f'<div class="buff-issue-row"><span class="flag-warn">{esc(low_s)}</span></div>')
                 issues_html = f'<div class="buff-issues">{"".join(rows_html)}</div>'
@@ -3410,6 +3405,7 @@ _CASTERS_ONLY_WHEN_BELOW_TARGET = {
     "Curse of Recklessness",
     "Curse of the Elements",
     "Curse of Shadow",
+    "Judgement of Wisdom",
 }
 
 

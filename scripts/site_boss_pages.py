@@ -743,7 +743,13 @@ def render_boss_progression_page(
             )
         notes = _loads(rule["analysis_notes_json"], []) if rule else []
         if notes:
-            card_parts.append('<ul class="md-list boss-notes-list">' + "".join(f"<li>{bs.inject_ability_icons_html(n, icons, 13)}</li>" for n in notes) + "</ul>")
+            card_parts.append(
+                f'<details class="boss-tech-notes">'
+                f'<summary>Analysis &amp; Telemetry Notes ({len(notes)})</summary>'
+                f'<ul class="md-list boss-notes-list">'
+                + "".join(f"<li>{bs.inject_ability_icons_html(n, icons, 13)}</li>" for n in notes)
+                + "</ul></details>"
+            )
         sections.append(f'<section class="audit-summary-card boss-overview-card">{"".join(card_parts)}</section>')
 
     # 2. Linked Audits & Boss Coaching Annotations

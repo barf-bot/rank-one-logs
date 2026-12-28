@@ -445,7 +445,6 @@ class TestBuildSite(unittest.TestCase):
             p_barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
             for token in (
                 "player-overview-grid",
-                "player-overview-left",
                 "card-summary",
                 "card-gear",
                 "gear-icon-grid",
@@ -460,8 +459,8 @@ class TestBuildSite(unittest.TestCase):
             ):
                 self.assertIn(token, p_barf)
             self.assertNotIn("skip flask on farm", p_barf)
-            self.assertIn("All consumable categories ≥70% avg", p_barf)
-            self.assertNotIn("consume-mini-table", p_barf)
+            self.assertIn("consume-mini-table", p_barf)
+            self.assertIn("consume-row-met", p_barf)
             self.assertIn("wow-icon-item", p_ill)
             self.assertNotIn("wow-icon-item", bd)  # iLvl weak-slot gear popovers removed from Consumes & Enchants
             self.assertNotIn("kpi-bench", p_barf)
@@ -569,30 +568,30 @@ class TestBuildSite(unittest.TestCase):
             p_mugi = (out_dir / "players" / "mugisan-xii.html").read_text(encoding="utf-8")
             p_moon = (out_dir / "players" / "moon-magic.html").read_text(encoding="utf-8")
             c_mugi = _cons_card(p_mugi)
-            for tok in ("Flask of Supreme Power", "<td></td>", "Greater Arcane Elixir", "Arcane Elixir"):
+            for tok in ("Flask of Supreme Power", "<td></td>", "Greater Arcane Elixir", "Arcane Elixir", "Baked Salmon", "consume-row-met"):
                 self.assertIn(tok, c_mugi)
             self.assertRegex(c_mugi, r"\b\d+% avg\b")
-            for tok in ("skip flask on farm", "Baked Salmon", "Wizard Oil", "Major Mana Potion"):
-                self.assertNotIn(tok, c_mugi)
+            self.assertNotIn("skip flask on farm", c_mugi)
 
             c_ill = _cons_card(p_ill)
-            for tok in ("Flask of Natural Aggression", "<td></td>", "Weapon Oil", "Combat Potion"):
+            for tok in ("Flask of Natural Aggression", "<td></td>", "Weapon Oil", "Combat Potion", "Mightfish Steak", "consume-row-met"):
                 self.assertIn(tok, c_ill)
             self.assertRegex(c_ill, r"\b\d+% avg\b")
             self.assertRegex(c_ill, r"\b\d+% raids\b")
-            self.assertNotIn("Mightfish Steak", c_ill)
 
             c_bauern = _cons_card(p_bauern)
-            self.assertIn("Weapon Oil", c_bauern)
+            for tok in ("Weapon Oil", "Flask of Distilled Wisdom", "Major Mana Potion", "consume-row-met"):
+                self.assertIn(tok, c_bauern)
             self.assertRegex(c_bauern, r"\b\d+% avg\b")
-            for tok in ("Flask of Distilled Wisdom", "Sage&#x27;s Tea", "Sage's Tea", "Major Mana Potion"):
-                self.assertNotIn(tok, c_bauern)
+            # Support/Healer Top Upgrades parity with Gear Diff (P1 #5 & #6)
+            u_bauern = p_bauern.split("card-upgrades", 1)[1].split("card-gear", 1)[0]
+            self.assertIn("Mooncloth Circlet", u_bauern)
+            self.assertIn("role-gain-pill", u_bauern)
+            self.assertNotIn("Above Pre-BiS in tracked slots", u_bauern)
 
             c_moon = _cons_card(p_moon)
-            for tok in ("Combat Potion", "Survival", "0% raids"):
+            for tok in ("Combat Potion", "Survival", "0% raids", "Flask of Supreme Power", "consume-row-met"):
                 self.assertIn(tok, c_moon)
-            for tok in ("Flask of Supreme Power", "Baked Salmon", "Wizard Oil"):
-                self.assertNotIn(tok, c_moon)
             b_anara = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
             self.assertIn("Guild Upgrade Drops", b_anara)
             self.assertIn("wow-icon-item", b_anara)

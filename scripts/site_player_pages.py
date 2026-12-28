@@ -306,17 +306,23 @@ def _compute_top_upgrades(
             # Remove near-zero noise
             deltas = {k: v for k, v in deltas.items() if abs(v) >= 0.5}
             ep_delta = _score_vec(tgt_raw, ep_weights) - _score_vec(eq_raw, ep_weights)
-            if tier != "BiS" and eq_ilvl > tgt_ilvl and ep_delta <= 0:
+            is_upg_avail = d["status"] == "Upgrade Available"
+            if tier != "BiS" and eq_ilvl > tgt_ilvl and ep_delta <= 0 and not is_upg_avail:
                 continue
             if primary_role == "dps" and has_cal_weights and not is_phys_weapon:
                 est_pct = _score_vec(tgt_raw, sw_pct) - _score_vec(eq_raw, sw_pct)
-                if est_pct < 0.05:
+                if est_pct >= 0.05:
+                    dps_pct = est_pct
+                    sort_tier = 3
+                    sort_score = est_pct
+                elif is_upg_avail and ilvl_delta > 0:
+                    sort_tier = 1
+                    sort_score = float(ilvl_delta)
+                    chips.append((f"iLvl +{ilvl_delta}", "stat-meta", 100.0))
+                else:
                     continue
-                dps_pct = est_pct
-                sort_tier = 3
-                sort_score = est_pct
             elif is_phys_weapon:
-                if ep_delta <= 0 and ilvl_delta <= 0:
+                if ep_delta <= 0 and ilvl_delta <= 0 and not is_upg_avail:
                     continue
                 sort_tier = 2 if ilvl_delta >= 10 else 1
                 sort_score = max(ep_delta, 0.0) + max(ilvl_delta, 0) * 1.5
@@ -324,10 +330,10 @@ def _compute_top_upgrades(
                     chips.append((f"iLvl +{ilvl_delta}", "stat-meta", 100.0))
                 chips.append(("Wep", "stat-meta", 99.0))
             else:
-                if ep_delta <= 0:
+                if ep_delta <= 0 and not is_upg_avail:
                     continue
-                sort_tier = 2
-                sort_score = ep_delta
+                sort_tier = 2 if ep_delta > 0 else 1
+                sort_score = ep_delta if ep_delta > 0 else float(ilvl_delta)
 
             role_gain_lbl = ""
             if primary_role == "healer":
@@ -335,11 +341,19 @@ def _compute_top_upgrades(
                     role_gain_lbl = f"+{int(round(deltas['heal']))} Heal"
                 elif deltas.get("mp5", 0.0) >= 2.0:
                     role_gain_lbl = f"+{int(round(deltas['mp5']))} MP5"
+                elif deltas.get("int", 0.0) >= 3.0:
+                    role_gain_lbl = f"+{int(round(deltas['int']))} Int"
+                elif deltas.get("sp", 0.0) >= 5.0:
+                    role_gain_lbl = f"+{int(round(deltas['sp']))} SP"
                 elif ilvl_delta > 0:
                     role_gain_lbl = f"+{ilvl_delta} iLvl"
             elif primary_role == "tank":
                 if deltas.get("sta", 0.0) >= 3.0:
                     role_gain_lbl = f"+{int(round(deltas['sta']))} Sta"
+                elif deltas.get("def", 0.0) >= 2.0:
+                    role_gain_lbl = f"+{int(round(deltas['def']))} Def"
+                elif deltas.get("armor", 0.0) >= 50.0:
+                    role_gain_lbl = f"+{int(round(deltas['armor']))} Armor"
                 elif ilvl_delta > 0:
                     role_gain_lbl = f"+{ilvl_delta} iLvl"
 
@@ -1504,32 +1518,28 @@ def render_player_career_page(
     latest_r_row = readiness_rows[0] if readiness_rows else None
     latest_miss = str(latest_r_row["missing_consumes"] or "") if latest_r_row else ""
     base_cons_meta = bs.format_spec_name(p_spec) or p_sub.replace("_", " ").title()
-    visible_recs: list[tuple[dict[str, Any], float | None, str]] = []
+    all_recs: list[tuple[dict[str, Any], float | None, str, bool]] = []
+    gap_cnt = 0
     for cr in consume_recs:
         pct, unit = _slot_career_metric(cr["slot_key"])
-        if pct is None or pct < CONSUME_UPTIME_THRESHOLD:
-            visible_recs.append((cr, pct, unit))
+        is_miss = _slot_missing_last_raid(cr["slot_key"], latest_miss, latest_r_row)
+        is_gap = is_miss or (pct is not None and pct < CONSUME_UPTIME_THRESHOLD)
+        if is_gap:
+            gap_cnt += 1
+        all_recs.append((cr, pct, unit, is_miss))
 
     if readiness_rows and consume_recs:
-        prefix = "<70% avg" if visible_recs else "≥70% avg"
+        prefix = f"{gap_cnt} gap{'s' if gap_cnt != 1 else ''}" if gap_cnt else "All ≥70%"
         cons_meta = f"{prefix} · {base_cons_meta}" if base_cons_meta else prefix
     else:
         cons_meta = base_cons_meta
 
     if not consume_recs:
         cons_body = '<p class="overview-empty muted">No consumable recommendations configured for this spec yet.</p>'
-    elif not visible_recs:
-        n_raids = len(readiness_rows)
-        raid_lbl = "raid" if n_raids == 1 else "raids"
-        cons_body = (
-            f'<p class="overview-empty"><span class="text-kill">All consumable categories ≥70% avg</span> '
-            f'<span class="muted">across {n_raids} {raid_lbl}.</span></p>'
-        )
     else:
         c_rows_html = []
         any_miss_dot = False
-        for cr, pct, unit in visible_recs:
-            is_miss = _slot_missing_last_raid(cr["slot_key"], latest_miss, latest_r_row)
+        for cr, pct, unit, is_miss in all_recs:
             if is_miss:
                 any_miss_dot = True
             miss_dot = (
@@ -1537,14 +1547,21 @@ def render_player_career_page(
                 if is_miss
                 else ""
             )
+            is_met = (pct is not None and pct >= CONSUME_UPTIME_THRESHOLD) and not is_miss
             avg_html = ""
             if pct is not None:
-                avg_cls = "cell-bad" if pct < 50.0 else "cell-warn"
+                if pct < 50.0:
+                    avg_cls = "cell-bad"
+                elif pct < CONSUME_UPTIME_THRESHOLD:
+                    avg_cls = "cell-warn"
+                else:
+                    avg_cls = "text-kill"
                 avg_html = f'<span class="consume-slot-avg {avg_cls}">{pct:.0f}% {unit}</span>'
             bis_cell = _fmt_rec_item_mini(cr["bis_name"], cr.get("bis_detail") or "")
             chp_cell = _fmt_rec_item_mini(cr["cheap_name"], cr.get("cheap_detail") or "")
+            row_cls = ' class="consume-row-met"' if is_met else ""
             c_rows_html.append(
-                "<tr>"
+                f"<tr{row_cls}>"
                 f'<td class="consume-mini-slot">{bs.esc(cr["slot_label"])}{miss_dot}{avg_html}</td>'
                 f"<td>{bis_cell}</td>"
                 f"<td>{chp_cell}</td>"
@@ -1669,8 +1686,7 @@ def render_player_career_page(
 
     sections: list[str] = [
         f'<section class="player-overview-grid" aria-label="Player overview">'
-        f'<div class="player-overview-left">{card_summary}{card_gear}</div>'
-        f"{card_consumes}{card_upgrades}"
+        f"{card_summary}{card_consumes}{card_upgrades}{card_gear}"
         f"</section>"
     ]
 
