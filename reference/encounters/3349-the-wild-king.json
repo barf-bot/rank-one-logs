@@ -15,6 +15,7 @@
         1269904
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "chain",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "Tank-targeted Nature chain that can jump to nearby players; keep ranged and healers away from the active tank and off-tank, and reposition during Savage Slam.",
@@ -34,6 +35,7 @@
         1270178
       ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Nature",
       "how_to_fix": "Human-form targeted Nature hit; keep non-tanks off the tank target and use tank defensives."
@@ -44,6 +46,7 @@
         1269508
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "fixate_add",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "Wild Spirit detonation hits the fixated player and nearby players; kite the spirit into open space and kill it before it reaches the raid.",
@@ -65,6 +68,7 @@
         1269603
       ],
       "classification": "tank_only",
+      "mechanic_kind": "tank_swap",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Tank bleed and healing reduction; the off-tank taunts after the cast while avoiding a Chain Lightning cast on the incoming tank."
@@ -77,6 +81,7 @@
         1327341
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "Permanent raid-wide Nature ticks after the 85% HP trigger; maintain group healing and pace mana through Wild Form."
@@ -87,9 +92,19 @@
         1269624
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Nature",
-      "how_to_fix": "Raid-wide Poison/Nature ticks on multiple targets; cleanse Poison promptly and heal through remaining damage."
+      "how_to_fix": "Raid-wide Poison/Nature ticks on multiple targets; cleanse Poison promptly and heal through remaining damage.",
+      "dispel": {
+        "school": "Poison",
+        "ids": [
+          1269624
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Removes ticking Poison DoT promptly"
+      }
     },
     {
       "name": "Savage Slam",
@@ -97,6 +112,7 @@
         1269877
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Physical",
       "boss_distance_check": true,
@@ -108,9 +124,19 @@
         1269585
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Physical",
-      "how_to_fix": "Dispel Magic from feared players and use Tremor Totem; keep the raid loosely stacked so the fear can be cleansed quickly."
+      "how_to_fix": "Dispel Magic from feared players and use Tremor Totem; keep the raid loosely stacked so the fear can be cleansed quickly.",
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1269585
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 5.0,
+        "on_dispel": "Clears raid fear promptly alongside Tremor Totem"
+      }
     },
     {
       "name": "Assimilation",
@@ -119,10 +145,31 @@
         1269532
       ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Nature",
       "boss_distance_check": true,
       "how_to_fix": "Step out of the green pools; they deal Nature damage to players and heal the Wild King."
+    },
+    {
+      "name": "Fixate",
+      "ids": [
+        1327369
+      ],
+      "classification": "spread_positioning",
+      "mechanic_kind": "fixate_add",
+      "applies_to": "all",
+      "school": "Physical",
+      "how_to_fix": "Wild Spirit fixates a random player and chases them; kite it into open space and kill it before it reaches melee and casts Detonate.",
+      "triggers": [
+        {
+          "event": "on_melee",
+          "target": "Detonate",
+          "target_kind": "spell",
+          "delay_s": 0.0,
+          "notes": "Wild Spirit reaching its fixated target in melee triggers raid-wide Detonate explosion"
+        }
+      ]
     }
   ],
   "priority_adds": [

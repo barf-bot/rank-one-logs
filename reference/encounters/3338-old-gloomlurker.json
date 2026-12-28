@@ -15,6 +15,7 @@
         1271848
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Physical damage to players within 30 yards of the boss; keep the raid topped up and use armor, since the mist makes reliable outranging difficult."
@@ -26,6 +27,7 @@
         1271868
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "The Horror channels this raid-wide Nature damage while alive; switch to and kill the Mist-Forgotten Horror quickly, then heal through remaining ticks."
@@ -36,6 +38,7 @@
         1306438
       ],
       "classification": "tank_only",
+      "mechanic_kind": "tank_swap",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Tank-only hit with knockback and threat reset according to the guide; the off-tank stays close and taunts when the boss changes target."

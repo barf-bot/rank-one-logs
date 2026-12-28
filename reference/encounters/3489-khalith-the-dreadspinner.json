@@ -9,16 +9,22 @@
   "mechanics": [
     {
       "name": "Dreadful Pierce",
-      "ids": [1292327],
+      "ids": [
+        1292327
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Heavy tank-only piercing strike (100% tank share in clean kills); rotate tank defensives and keep non-tanks off threat."
     },
     {
       "name": "Ruinous Blight",
-      "ids": [1292328],
+      "ids": [
+        1292328
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "Heavy raid-wide Nature blight (100% hit rate in clean kills); prioritize cleanses/dispels and steady raid healing."

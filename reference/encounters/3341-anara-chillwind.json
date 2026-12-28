@@ -9,90 +9,212 @@
   "mechanics": [
     {
       "name": "Lunar Fire",
-      "ids": [1270650],
+      "ids": [
+        1270650
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "dispel_bomb",
       "applies_to": "non_tanks",
       "school": "Arcane",
-      "how_to_fix": "Tank-only Lunar debuff that detonates as Lunar Expulsion on dispel/expiration; move clear of allies before dispelling."
+      "how_to_fix": "Tank-only Lunar debuff that detonates as Lunar Expulsion on dispel/expiration; move clear of allies before dispelling.",
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1270650
+        ],
+        "too_fast_s": 1.5,
+        "too_slow_s": 8.0,
+        "on_dispel": "Triggers immediate 10 yd Lunar Expulsion blast"
+      },
+      "triggers": [
+        {
+          "event": "on_dispel",
+          "target": "Lunar Expulsion",
+          "target_kind": "spell",
+          "delay_s": 0.0,
+          "notes": "10 yd Arcane detonation around dispelled tank/target"
+        },
+        {
+          "event": "on_expire",
+          "target": "Lunar Expulsion",
+          "target_kind": "spell",
+          "delay_s": 0.0,
+          "notes": "Detonates for 10 yd Arcane blast if allowed to expire"
+        }
+      ]
     },
     {
       "name": "Umbral Fire",
-      "ids": [1270651],
+      "ids": [
+        1270651
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "dispel_bomb",
       "applies_to": "non_tanks",
       "school": "Shadow",
-      "how_to_fix": "Tank-only Umbral debuff that detonates as Umbral Expulsion on dispel/expiration; move clear of allies before dispelling."
+      "how_to_fix": "Tank-only Umbral debuff that detonates as Umbral Expulsion on dispel/expiration; move clear of allies before dispelling.",
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1270651
+        ],
+        "too_fast_s": 1.5,
+        "too_slow_s": 8.0,
+        "on_dispel": "Triggers immediate 10 yd Umbral Expulsion blast"
+      },
+      "triggers": [
+        {
+          "event": "on_dispel",
+          "target": "Umbral Expulsion",
+          "target_kind": "spell",
+          "delay_s": 0.0,
+          "notes": "10 yd Shadow detonation around dispelled tank/target"
+        },
+        {
+          "event": "on_expire",
+          "target": "Umbral Expulsion",
+          "target_kind": "spell",
+          "delay_s": 0.0,
+          "notes": "Detonates for 10 yd Shadow blast if allowed to expire"
+        }
+      ]
     },
     {
       "name": "Umbral Collapse",
-      "ids": [1294914],
+      "ids": [
+        1294914
+      ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Move clear of Umbral Collapse zone (near-zero hits in clean kills)."
     },
     {
       "name": "Umbral Mark",
-      "ids": [1271352],
+      "ids": [
+        1271352
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "dispel_drops_hazard",
       "applies_to": "all",
       "spread_yards": 8,
       "school": "Shadow",
-      "how_to_fix": "Ticking Shadow DoT until canceled; run clear of the raid (>=8 yd) and dispel promptly once clear, because removal spawns an Umbral Collapse black hole that pulls players in and ticks Shadow damage every 2s."
+      "how_to_fix": "Ticking Shadow DoT until canceled; run clear of the raid (>=8 yd) and dispel promptly once clear, because removal spawns an Umbral Collapse black hole that pulls players in and ticks Shadow damage every 2s.",
+      "description": "Anara Chillwind channels the rage of Elune infusing random enemies with the weight of a singularity inflicting 1066 to 1121 Shadow damage every 3 sec for until canceled. Upon removal, a black hole is formed. Enemies within the void suffer 445 to 492 Shadow damage every 2 sec and are slowly pulled toward the center.",
+      "description_source": "in-game",
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1271352
+        ],
+        "too_fast_s": 2.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Spawns Umbral Collapse black hole that pulls players in and ticks every 2s"
+      },
+      "triggers": [
+        {
+          "event": "on_dispel",
+          "target": "Umbral Collapse",
+          "target_kind": "hazard",
+          "delay_s": 2.0,
+          "notes": "Spawns black hole at +0ms in enemy_casts; ticks Shadow damage every 2s and pulls players in"
+        }
+      ]
     },
     {
       "name": "Starfall",
-      "ids": [1294728],
+      "ids": [
+        1294728
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Step out of Starfall and use personal defensives on overlap."
     },
     {
       "name": "Lunar Mark",
-      "ids": [1271351],
+      "ids": [
+        1271351
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "dispel_drops_hazard",
       "applies_to": "all",
       "spread_yards": 8,
       "school": "Arcane",
-      "how_to_fix": "Ticking Arcane DoT until canceled; run clear of the raid (>=8 yd) and dispel promptly once clear, because removal spawns a Collapsing Star hazard zone."
+      "how_to_fix": "Ticking Arcane DoT until canceled; run clear of the raid (>=8 yd) and dispel promptly once clear, because removal spawns a Collapsing Star hazard zone.",
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1271351
+        ],
+        "too_fast_s": 2.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Spawns Collapsing Star hazard at player location"
+      },
+      "triggers": [
+        {
+          "event": "on_dispel",
+          "target": "Collapsing Star",
+          "target_kind": "hazard",
+          "delay_s": 0.0,
+          "notes": "Spawns Collapsing Star at +0ms in enemy_casts on removal"
+        }
+      ]
     },
     {
       "name": "Collapsing Star",
-      "ids": [1271414],
+      "ids": [
+        1271414
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Move clear of Collapsing Star detonations and use personal defensives."
     },
     {
       "name": "Lunar Venting",
-      "ids": [1271100],
+      "ids": [
+        1271100
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Raid-wide phase AoE pulse; keep the raid topped and use raid mitigation."
     },
     {
       "name": "Umbral Venting",
-      "ids": [1271047],
+      "ids": [
+        1271047
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Raid-wide phase AoE pulse; keep the raid topped and use raid mitigation."
     },
     {
       "name": "Lunar Expulsion",
-      "ids": [1270830],
+      "ids": [
+        1270830
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "dispel_bomb",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "10-yard explosion triggered when Lunar Fire is dispelled or expires; move the tank/target clear of allies before dispelling.",
       "fault_rule": {
         "type": "debuff_splash",
         "blame": "dispeller_or_carrier",
-        "debuff_ids": [1270650],
-        "damage_ids": [1270830],
+        "debuff_ids": [
+          1270650
+        ],
+        "damage_ids": [
+          1270830
+        ],
         "debuff_name": "Lunar Fire",
         "include_tanks": true,
         "metric_unit": "raid_blasts",
@@ -103,16 +225,23 @@
     },
     {
       "name": "Umbral Expulsion",
-      "ids": [1271008],
+      "ids": [
+        1271008
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "dispel_bomb",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "10-yard explosion triggered when Umbral Fire is dispelled or expires; move the tank/target clear of allies before dispelling.",
       "fault_rule": {
         "type": "debuff_splash",
         "blame": "dispeller_or_carrier",
-        "debuff_ids": [1270651],
-        "damage_ids": [1271008],
+        "debuff_ids": [
+          1270651
+        ],
+        "damage_ids": [
+          1271008
+        ],
         "debuff_name": "Umbral Fire",
         "include_tanks": true,
         "metric_unit": "raid_blasts",
@@ -123,8 +252,11 @@
     },
     {
       "name": "Lunar Cascade",
-      "ids": [1294848],
+      "ids": [
+        1294848
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Expected raid-wide damage (72% hit rate in clean kills)."
@@ -133,7 +265,10 @@
   "dispel_mechanic": {
     "name": "Lunar / Umbral Mark",
     "id": 1271351,
-    "ids": [1271351, 1271352],
+    "ids": [
+      1271351,
+      1271352
+    ],
     "too_fast_s": 2.0,
     "too_slow_s": 8.0,
     "explanation": "Players with Lunar Mark or Umbral Mark must run clear of the raid (>=8 yd) before dispelling, because removal spawns a Collapsing Star or Umbral Collapse black hole; dispelling too fast (<2s) drops hazards in the raid, while slow dispels (>8s) cause heavy ticking DoT damage."

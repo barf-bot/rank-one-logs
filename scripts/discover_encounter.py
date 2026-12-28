@@ -9,6 +9,7 @@ interrupts — so reports never guess what "avoidable" means.
 Usage:
   python3 scripts/discover_encounter.py --report ZwGK8Ba6CNmJxYWv [--samples 6] [--write-stub]
   python3 scripts/discover_encounter.py --encounter 3490,3491 [--samples 6]
+  python3 scripts/discover_encounter.py --probe-links --report LaRBjCkPzcYJXM43 [--encounter 3341] [--window-ms 5000]
 """
 from __future__ import annotations
 
@@ -379,6 +380,183 @@ def _maybe_write_stub(baseline: dict[str, Any]) -> None:
     print(f"    -> wrote stub {path}")
 
 
+def probe_causal_links(
+    bundle: dict[str, Any],
+    window_ms: int = 5000,
+    min_samples: int = 2,
+    min_rate: float = 0.5,
+) -> list[dict[str, Any]]:
+    """Unfiltered offline 0..window_ms causal-link probe across enemy_casts + damage_taken.
+
+    NO hardcoded spell-ID whitelist: checks every enemy cast and every non-melee,
+    non-self-damage hit on a player within [-20, window_ms] of each dispel or
+    non-dispelled debuff expiration inside sampled positioning fights.
+    """
+    pos = bundle.get("positioning") or {}
+    ecasts = pos.get("enemy_casts") or []
+    dt_evs = pos.get("damage_taken") or []
+    ev_blk = bundle.get("events") or {}
+    dispels = ev_blk.get("dispels") or []
+    debuffs = ev_blk.get("debuffs") or []
+    players_by_id = bundle.get("players_by_id") or {}
+    pids = set(players_by_id.keys())
+
+    sampled_fights = {
+        ev.get("fight")
+        for ev in (ecasts + dt_evs)
+        if ev.get("fight") is not None
+    }
+    if not sampled_fights:
+        return []
+
+    cfg = bundle.get("encounter_cfg") or {}
+    bl = bundle.get("encounter_baseline") or {}
+    id_to_name: dict[int, str] = {}
+    for m in cfg.get("mechanics") or []:
+        mnm = m.get("name")
+        if mnm:
+            for sid in m.get("ids") or []:
+                id_to_name[int(sid)] = str(mnm)
+    for nm, info in (bl.get("abilities") or {}).items():
+        for sid in (info or {}).get("ids") or []:
+            id_to_name.setdefault(int(sid), str(nm))
+    tables = bundle.get("tables") or {}
+    for ent in tables.get("damagetaken") or []:
+        for ab in ent.get("abilities") or []:
+            if ab.get("guid") and ab.get("name"):
+                id_to_name.setdefault(int(ab["guid"]), str(ab["name"]))
+    for ent in tables.get("dispels") or []:
+        for ab in ent.get("abilities") or []:
+            if ab.get("guid") and ab.get("name"):
+                id_to_name.setdefault(int(ab["guid"]), str(ab["name"]))
+
+    # Declared causal links from encounter config (for [LINKED] vs [UNLINKED] check)
+    declared_links: set[tuple[str, str, str]] = set()
+    for m in cfg.get("mechanics") or []:
+        src_low = str(m.get("name") or "").strip().lower()
+        for tr in m.get("triggers") or []:
+            if not isinstance(tr, dict):
+                continue
+            tev = str(tr.get("event") or "").strip()
+            tgt_low = str(tr.get("target") or "").strip().lower()
+            if src_low and tev and tgt_low:
+                declared_links.add((src_low, tev, tgt_low))
+
+    ec_by_f: dict[Any, list[dict[str, Any]]] = collections.defaultdict(list)
+    for ev in ecasts:
+        if ev.get("type") in ("cast", "begincast") and ev.get("fight") in sampled_fights:
+            ec_by_f[ev["fight"]].append(ev)
+
+    dt_by_f: dict[Any, list[dict[str, Any]]] = collections.defaultdict(list)
+    for ev in dt_evs:
+        fid = ev.get("fight")
+        aid = ev.get("abilityGameID")
+        if fid not in sampled_fights or aid == 1 or ev.get("targetID") not in pids:
+            continue
+        aname = id_to_name.get(int(aid or 0), "")
+        if aname and _ignored(aname):
+            continue
+        dt_by_f[fid].append(ev)
+
+    # Collect dispel triggers + index them to separate pure expirations from dispels
+    triggers: dict[tuple[str, int], list[dict[str, Any]]] = collections.defaultdict(list)
+    disp_keys: dict[tuple[Any, int, Any], list[int]] = collections.defaultdict(list)
+    for ev in dispels:
+        fid = ev.get("fight")
+        tid = ev.get("targetID")
+        did = ev.get("extraAbilityGameID")
+        if fid not in sampled_fights or tid not in pids or not did:
+            continue
+        ts = int(ev.get("timestamp") or 0)
+        did_i = int(did)
+        dname = id_to_name.get(did_i, "")
+        if dname and _ignored(dname):
+            continue
+        triggers[("on_dispel", did_i)].append(ev)
+        disp_keys[(fid, did_i, tid)].append(ts)
+
+    for ev in debuffs:
+        if ev.get("type") != "removedebuff":
+            continue
+        fid = ev.get("fight")
+        tid = ev.get("targetID")
+        aid = ev.get("abilityGameID")
+        if fid not in sampled_fights or tid not in pids or not aid:
+            continue
+        ts = int(ev.get("timestamp") or 0)
+        aid_i = int(aid)
+        aname = id_to_name.get(aid_i, "")
+        if aname and _ignored(aname):
+            continue
+        if any(abs(ts - dts) <= 100 for dts in disp_keys.get((fid, aid_i, tid), ())):
+            continue
+        triggers[("on_expire", aid_i)].append(ev)
+
+    def _iqr(vals: list[int]) -> int:
+        if len(vals) < 2:
+            return 0
+        s = sorted(vals)
+        q1 = s[len(s) // 4]
+        q3 = s[(3 * len(s)) // 4]
+        return q3 - q1
+
+    findings: list[dict[str, Any]] = []
+    for (tev, src_id), tevs in sorted(triggers.items()):
+        total = len(tevs)
+        if total < min_samples:
+            continue
+        src_name = id_to_name.get(src_id, str(src_id))
+        src_low = src_name.strip().lower()
+
+        for channel, by_fight in (("enemy_cast", ec_by_f), ("damage_taken", dt_by_f)):
+            deltas_by_tgt: dict[int, list[int]] = collections.defaultdict(list)
+            for tev_row in tevs:
+                fid = tev_row.get("fight")
+                ts = int(tev_row.get("timestamp") or 0)
+                earliest: dict[int, int] = {}
+                for cand in by_fight.get(fid, ()):
+                    dt_ms = int(cand.get("timestamp") or 0) - ts
+                    if not (-20 <= dt_ms <= window_ms):
+                        continue
+                    cid = int(cand.get("abilityGameID") or 0)
+                    if not cid or cid == src_id:
+                        continue
+                    if cid not in earliest or dt_ms < earliest[cid]:
+                        earliest[cid] = dt_ms
+                for cid, dt_ms in earliest.items():
+                    deltas_by_tgt[cid].append(dt_ms)
+
+            for cid, deltas in deltas_by_tgt.items():
+                hits = len(deltas)
+                rate = hits / total
+                if rate < min_rate:
+                    continue
+                med_ms = int(statistics.median(deltas))
+                iqr_ms = _iqr(deltas)
+                # Catch both +0ms spawns/explosions AND tightly timed delayed ticks
+                if not (med_ms <= 300 or iqr_ms <= 600):
+                    continue
+                tgt_name = id_to_name.get(cid, str(cid))
+                tgt_low = tgt_name.strip().lower()
+                findings.append({
+                    "trigger_event": tev,
+                    "source_id": src_id,
+                    "source_name": src_name,
+                    "channel": channel,
+                    "target_id": cid,
+                    "target_name": tgt_name,
+                    "hits": hits,
+                    "total": total,
+                    "rate": round(rate, 3),
+                    "median_ms": med_ms,
+                    "iqr_ms": iqr_ms,
+                    "in_config": (src_low, tev, tgt_low) in declared_links,
+                })
+
+    findings.sort(key=lambda x: (-x["rate"], x["median_ms"], x["source_name"], x["target_name"]))
+    return findings
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Discover empirical clean-kill baselines for WCL encounters.")
     ap.add_argument("--report", help="Archived report code in data/<code>/ to discover all encounters from")
@@ -386,16 +564,38 @@ def main() -> None:
     ap.add_argument("--samples", type=int, default=6, help="Clean kills to sample per encounter (default 6)")
     ap.add_argument("--site", default="forever")
     ap.add_argument("--write-stub", action="store_true", help="Write curated v2 config stub if missing")
+    ap.add_argument("--probe-links", action="store_true", help="Offline unfiltered 0..5s causal-link probe on archived report")
+    ap.add_argument("--window-ms", type=int, default=5000, help="Causal probe lookahead window in ms (default 5000)")
     args = ap.parse_args()
 
     eids: list[int] = []
     if args.report:
         eids.extend(_encounters_from_report(wcl.report_code(args.report)))
     if args.encounter:
-        eids.extend(int(x.strip()) for x in args.encounter.split(",") if x.strip())
+        req_eids = {int(x.strip()) for x in args.encounter.split(",") if x.strip()}
+        eids = [e for e in eids if e in req_eids] if (args.probe_links and args.report) else (eids + list(req_eids))
     eids = sorted(set(eids))
     if not eids:
         raise SystemExit("Provide --report <code> or --encounter <id[,id...]>")
+
+    if args.probe_links:
+        if not args.report:
+            raise SystemExit("--probe-links requires --report <code>")
+        from analyzers import common as common_mod  # noqa: E402
+        rcode = wcl.report_code(args.report)
+        for eid in eids:
+            bundle = common_mod.load_encounter_bundle(rcode, eid)
+            links = probe_causal_links(bundle, window_ms=args.window_ms)
+            ename = bundle.get("encounter_name") or f"Encounter {eid}"
+            print(f"=== {rcode} [{eid}] {ename} ({len(links)} candidate link(s)) ===")
+            for lk in links:
+                tag = "[LINKED]" if lk["in_config"] else "[UNLINKED]"
+                print(
+                    f"  {tag:10s} {lk['trigger_event']:10s} {lk['source_name']} ({lk['source_id']}) "
+                    f"-> {lk['channel']:12s} {lk['target_name']} ({lk['target_id']}) "
+                    f"{lk['hits']}/{lk['total']} ({lk['rate']*100:.0f}%) med={lk['median_ms']}ms iqr={lk['iqr_ms']}ms"
+                )
+        return
 
     cli = wcl.client(args.site)
     base_dir = os.path.join(ROOT, "reference", "encounters", "baselines")

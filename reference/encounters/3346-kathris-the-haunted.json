@@ -21,6 +21,7 @@
         1294620
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "boss_aura",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Shadow aura pressure; use raid defensives and keep the raid topped up while preparing for the next intermission."
@@ -31,6 +32,7 @@
         1269557
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "expire_bomb",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "When Soul Rip expires, each marked player explodes with Fractured Soul; spread away from allies before expiration so you do not splash the raid, then destroy Fragmented Souls.",
@@ -52,6 +54,7 @@
         1269872
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Raid-wide Shadow pulse/channel; heal through the damage and do not treat the cast as an interrupt check."
@@ -62,6 +65,7 @@
         1289433
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Spread and mitigate Shadow Vent bursts; use personal and raid defensives when multiple players are hit."
@@ -72,6 +76,7 @@
         1269404
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "chain",
       "applies_to": "non_tanks",
       "school": "Shadow",
       "how_to_fix": "Tank-targeted hit that chains with decaying damage (100% -> 40% -> 16%) to the two closest players within ~9 yd; taunt swap after every cast and keep non-tanks clear of the tanks.",
@@ -90,9 +95,19 @@
         1289435
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Shadow",
-      "how_to_fix": "Remove the curse before its 12-second expiration; an unremoved curse can mind-control the player, so ranked charmed-player spells are ignored in analysis."
+      "how_to_fix": "Remove the curse before its 12-second expiration; an unremoved curse can mind-control the player, so ranked charmed-player spells are ignored in analysis.",
+      "dispel": {
+        "school": "Curse",
+        "ids": [
+          1289435
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 10.0,
+        "on_dispel": "Prevents mind control at 12s expiration"
+      }
     },
     {
       "name": "Shriek",
@@ -100,6 +115,7 @@
         1269546
       ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "interruptible",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Interrupt every two-second Shriek cast; a completed cast deals raid-wide Shadow damage and silences the raid."
@@ -111,10 +127,27 @@
         1269555
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "expire_bomb",
       "applies_to": "all",
       "school": "Shadow",
       "boss_distance_check": true,
-      "how_to_fix": "Run far from Kathris and loosely spread from other Soul Rip targets; when the debuff expires, destroy the spawned ghost before it reaches her."
+      "how_to_fix": "Run far from Kathris and loosely spread from other Soul Rip targets; when the debuff expires, destroy the spawned ghost before it reaches her.",
+      "triggers": [
+        {
+          "event": "on_expire",
+          "target": "Fractured Soul",
+          "target_kind": "spell",
+          "delay_s": 0.0,
+          "notes": "Marked player explodes on nearby allies"
+        },
+        {
+          "event": "on_expire",
+          "target": "Fragmented Soul",
+          "target_kind": "add",
+          "delay_s": 0.0,
+          "notes": "Spawns ghost that must be killed before reaching Kathris"
+        }
+      ]
     },
     {
       "name": "Soul Tether",
@@ -122,6 +155,7 @@
         1270498
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Shadow",
       "boss_distance_check": true,

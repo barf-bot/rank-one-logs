@@ -819,6 +819,34 @@ class TestBuildSite(unittest.TestCase):
             oldy_html = (site_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
             self.assertNotIn("times hit by ghost", oldy_html)
 
+    def test_boss_page_renders_structured_metadata_and_causal_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            test_analyzers._build_fixture(tmp)
+            db_path = tmp_path / "raids.sqlite"
+            out_dir = tmp_path / "_site"
+            raid_db.build_db(
+                data_dir=tmp,
+                ref_dir=str(REPO_ROOT / "reference"),
+                db_path=str(db_path),
+                editorial_dir=str(tmp_path / "editorial"),
+            )
+            build_site.build_site(db_path, out_dir, REPO_ROOT / "site")
+
+            anara_html = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
+            self.assertIn("Dispel Hazard", anara_html)
+            self.assertIn("Dispel: Magic (2-8s)", anara_html)
+            self.assertIn("https://www.wowhead.com/forever/spell=1271352", anara_html)
+            self.assertIn("On dispel", anara_html)
+            self.assertIn("Umbral Collapse", anara_html)
+            self.assertIn("In-game tooltip", anara_html)
+            self.assertIn("black hole is formed", anara_html)
+            # No competing native title= on Wowhead spell link
+            import re as _re
+            m_link = _re.search(r'<a[^>]*href="https://www\.wowhead\.com/forever/spell=1271352"[^>]*>', anara_html)
+            self.assertIsNotNone(m_link)
+            self.assertNotIn("title=", m_link.group(0))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,24 +9,33 @@
   "mechanics": [
     {
       "name": "Hydraulic Press",
-      "ids": [1293599],
+      "ids": [
+        1293599
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "frontal_cone",
       "applies_to": "non_tanks",
       "school": "Frost",
       "how_to_fix": "Tank-only heavy strike; keep melee on boss and non-tanks out of frontal/tank cleave."
     },
     {
       "name": "Merciless Flood",
-      "ids": [1293569],
+      "ids": [
+        1293569
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Unavoidable raid-wide Frost pressure (100% hit rate in clean kills); heal through and use Frost Protection if needed."
     },
     {
       "name": "Power Overwhelming",
-      "ids": [1293537],
+      "ids": [
+        1293537
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Stacking haste/damage DoT (91% hit rate in clean kills). Avoid clumping at high stacks and step into Corrupted Tear puddles to reset stacks before lethal tick damage."

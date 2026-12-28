@@ -3607,6 +3607,60 @@ a.boss-card-name:hover {
   color: #f8fafc;
 }
 
+/* Boss Rules Cheat-Sheet: mechanic_kind, causal links, verified spell tooltip */
+.mech-kind-wrap {
+  margin-top: 3px;
+}
+.mech-kind-pill {
+  font-size: 0.67rem;
+  padding: 1px 6px;
+}
+.mech-links-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 5px;
+  font-size: 0.786rem;
+  color: var(--text-dim);
+}
+.mech-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 1px 7px;
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.mech-link-ev {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.mech-link-arrow {
+  color: var(--gold);
+  font-weight: 700;
+}
+.mech-spell-desc {
+  margin-top: 5px;
+  padding: 4px 8px;
+  background: #141a27;
+  border-left: 2px solid var(--border-strong);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+.mech-spell-src {
+  display: inline-block;
+  margin-right: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
 @media (max-width: 1239px) {
   .player-overview-grid {
     grid-template-columns: minmax(260px, 0.9fr) minmax(340px, 1.3fr);

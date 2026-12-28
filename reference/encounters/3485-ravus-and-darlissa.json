@@ -14,32 +14,48 @@
   "mechanics": [
     {
       "name": "Ravish",
-      "ids": [1292465],
+      "ids": [
+        1292465
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Tank-only strike (100% tank share in clean kills); keep non-tanks off threat and separated."
     },
     {
       "name": "Passion Nova",
-      "ids": [1293180],
+      "ids": [
+        1293180
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Unavoidable raid-wide Shadow damage (94% hit rate in clean kills); heal through and keep Shadow Protection up."
     },
     {
       "name": "Out With a Bang",
-      "ids": [1292406, 1292407, 1292397],
+      "ids": [
+        1292406,
+        1292407,
+        1292397
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "expire_bomb",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Move away from allies / mitigate before detonation to minimize raid splash.",
       "fault_rule": {
         "type": "debuff_splash",
         "blame": "carrier",
-        "debuff_ids": [1292397, 1292407],
-        "damage_ids": [1292406],
+        "debuff_ids": [
+          1292397,
+          1292407
+        ],
+        "damage_ids": [
+          1292406
+        ],
         "match_source": true,
         "debuff_name": "Out With a Bang",
         "include_tanks": true,
@@ -51,16 +67,22 @@
     },
     {
       "name": "Wicked Discharge",
-      "ids": [1292412],
+      "ids": [
+        1292412
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Spread/move clear and dispel/heal affected players promptly."
     },
     {
       "name": "Wrack",
-      "ids": [1316697],
+      "ids": [
+        1316697
+      ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Avoid or promptly interrupt/dispel Wrack (near-zero non-tank damage in top clean kills)."

@@ -33,6 +33,36 @@ DISPEL_SCHOOLS = {
 ELEVATED_UNAVOIDABLE_RATIO = 1.65
 ELEVATED_SPREAD_RATIO = 1.75
 
+MECHANIC_CLASSIFICATIONS = (
+    "strictly_avoidable",
+    "tank_only",
+    "spread_positioning",
+    "spread_or_mitigatable",
+    "unavoidable_raid",
+)
+
+MECHANIC_KINDS = (
+    "frontal_cone",
+    "ground_zone",
+    "chain",
+    "dispel_bomb",
+    "dispel_drops_hazard",
+    "expire_bomb",
+    "fixate_add",
+    "shared_soak",
+    "tank_swap",
+    "interruptible",
+    "raid_aoe",
+    "raid_dot",
+    "boss_aura",
+    "targeted_hit",
+)
+
+DESCRIPTION_SOURCES = ("in-game", "guide", "inferred")
+TRIGGER_EVENTS = ("on_dispel", "on_expire", "on_melee", "on_cast", "on_kill", "on_stack", "on_hit")
+TRIGGER_TARGET_KINDS = ("spell", "hazard", "add", "debuff")
+DISPEL_SCHOOL_TOKENS = ("Magic", "Curse", "Poison", "Disease", "Enrage")
+
 
 def _is_self_dmg(name: str) -> bool:
     low = (name or "").strip().lower()
@@ -91,6 +121,11 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
             "spread_yards": None,
             "how_to_fix": "",
             "fault_rule": None,
+            "mechanic_kind": "",
+            "description": "",
+            "description_source": "",
+            "triggers": [],
+            "dispel": None,
             "source": "baseline",
             "base_nt_dpm": float(info.get("non_tank_dmg_per_min") or 0.0),
             "base_nt_pull": float(info.get("non_tank_dmg_per_pull") or 0.0),
@@ -112,6 +147,11 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
             "spread_yards": None,
             "how_to_fix": "",
             "fault_rule": None,
+            "mechanic_kind": "",
+            "description": "",
+            "description_source": "",
+            "triggers": [],
+            "dispel": None,
             "source": "curated",
             "base_nt_dpm": 0.0,
             "base_nt_pull": 0.0,
@@ -130,6 +170,16 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
             existing["how_to_fix"] = m["how_to_fix"]
         if isinstance(m.get("fault_rule"), dict) and m["fault_rule"].get("type"):
             existing["fault_rule"] = dict(m["fault_rule"])
+        if m.get("mechanic_kind"):
+            existing["mechanic_kind"] = str(m["mechanic_kind"])
+        if m.get("description"):
+            existing["description"] = str(m["description"])
+        if m.get("description_source"):
+            existing["description_source"] = str(m["description_source"])
+        if isinstance(m.get("triggers"), list):
+            existing["triggers"] = [dict(t) for t in m["triggers"] if isinstance(t, dict)]
+        if isinstance(m.get("dispel"), dict):
+            existing["dispel"] = dict(m["dispel"])
         existing["source"] = "curated+baseline" if existing["source"] == "baseline" else "curated"
         by_name[key] = existing
 
@@ -148,6 +198,12 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
             "applies_to": ab.get("applies_to", "all"),
             "spread_yards": None,
             "how_to_fix": ab.get("explanation", ""),
+            "fault_rule": None,
+            "mechanic_kind": "",
+            "description": "",
+            "description_source": "",
+            "triggers": [],
+            "dispel": None,
             "source": "curated",
             "base_nt_dpm": 0.0,
             "base_nt_pull": 0.0,
@@ -164,6 +220,69 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
         by_name[key] = existing
 
     return list(by_name.values())
+
+
+def _evaluate_dispel_rule(
+    name: str,
+    dids: set[int],
+    too_fast: float,
+    too_slow: float,
+    explanation: str,
+    school: str,
+    on_dispel: str,
+    debuffs: list[dict[str, Any]],
+    dispels: list[dict[str, Any]],
+    deaths: list[dict[str, Any]],
+    players_by_id: dict[int, dict[str, Any]],
+) -> dict[str, Any]:
+    apps_ev = [
+        ev for ev in debuffs
+        if ev.get("abilityGameID") in dids and ev.get("type") in ("applydebuff", "applydebuffstack")
+    ]
+    dis_ev = [ev for ev in dispels if ev.get("extraAbilityGameID") in dids]
+    deaths_ev = [ev for ev in deaths if ev.get("killingAbilityGameID") in dids]
+    app_times: dict[tuple[Any, Any, Any], list[int]] = collections.defaultdict(list)
+    for ev in apps_ev:
+        app_times[(ev.get("fight"), ev.get("abilityGameID"), ev.get("targetID"))].append(ev["timestamp"])
+    for ts_list in app_times.values():
+        ts_list.sort()
+    delays: list[float] = []
+    fast_dispellers: collections.Counter = collections.Counter()
+    all_dispellers: collections.Counter = collections.Counter()
+    self_dispels = 0
+    for ev in dis_ev:
+        sid = ev.get("sourceID")
+        tid = ev.get("targetID")
+        sname = players_by_id.get(sid, {}).get("name", str(sid))
+        all_dispellers[sname] += 1
+        if sid == tid:
+            self_dispels += 1
+        stamps = app_times.get((ev.get("fight"), ev.get("extraAbilityGameID"), tid)) or []
+        idx = bisect.bisect_right(stamps, ev["timestamp"]) - 1
+        if idx >= 0:
+            delay_s = (ev["timestamp"] - stamps[idx]) / 1000.0
+            delays.append(delay_s)
+            if delay_s < too_fast:
+                fast_dispellers[sname] += 1
+    return {
+        "ability": name,
+        "ids": sorted(dids),
+        "school": school,
+        "on_dispel": on_dispel,
+        "explanation": explanation,
+        "applications": len(apps_ev),
+        "dispels": len(dis_ev),
+        "self_dispels": self_dispels,
+        "deaths": len(deaths_ev),
+        "too_fast_s": too_fast,
+        "too_slow_s": too_slow,
+        "median_delay_s": round(statistics.median(delays), 1) if delays else None,
+        "too_fast_count": sum(1 for x in delays if x < too_fast),
+        "good_window_count": sum(1 for x in delays if too_fast <= x <= too_slow),
+        "too_slow_count": sum(1 for x in delays if x > too_slow),
+        "dispellers": all_dispellers.most_common(),
+        "fast_dispellers": fast_dispellers.most_common(),
+    }
 
 
 def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -535,60 +654,60 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
             "armor_shred": shred_flagged,
         }
 
-    # Dispel discipline check (curated timing window)
-    dispel_out = None
+    # Dispel discipline checks: per-mechanic dispel rules (lifts 1-per-boss cap) + legacy fallback
+    dispels_out: list[dict[str, Any]] = []
+    covered_dispel_ids: set[int] = set()
+    for m in ((cfg or {}).get("mechanics") or []):
+        dspec = m.get("dispel")
+        if not isinstance(dspec, dict):
+            continue
+        raw_ids = dspec.get("ids") if dspec.get("ids") is not None else (m.get("ids") or [])
+        dids = {int(x) for x in raw_ids}
+        if not dids:
+            continue
+        dispels_out.append(_evaluate_dispel_rule(
+            name=str(m.get("name") or ""),
+            dids=dids,
+            too_fast=float(dspec.get("too_fast_s", 0.0)),
+            too_slow=float(dspec.get("too_slow_s", 8.0)),
+            explanation=str(dspec.get("on_dispel") or m.get("how_to_fix") or ""),
+            school=str(dspec.get("school") or ""),
+            on_dispel=str(dspec.get("on_dispel") or ""),
+            debuffs=debuffs,
+            dispels=dispels,
+            deaths=deaths,
+            players_by_id=players_by_id,
+        ))
+        covered_dispel_ids.update(dids)
+
+    legacy_dispel = None
     if cfg and cfg.get("dispel_mechanic"):
         dm = cfg["dispel_mechanic"]
         dids = {int(x) for x in (dm.get("ids") or [])}
         if dm.get("id") is not None:
             dids.add(int(dm["id"]))
-        too_fast = float(dm.get("too_fast_s", 2.0))
-        too_slow = float(dm.get("too_slow_s", 8.0))
-        apps_ev = [
-            ev for ev in debuffs
-            if ev.get("abilityGameID") in dids and ev.get("type") in ("applydebuff", "applydebuffstack")
-        ]
-        dis_ev = [ev for ev in dispels if ev.get("extraAbilityGameID") in dids]
-        deaths_ev = [ev for ev in deaths if ev.get("killingAbilityGameID") in dids]
-        app_times: dict[tuple[Any, Any, Any], list[int]] = collections.defaultdict(list)
-        for ev in apps_ev:
-            app_times[(ev.get("fight"), ev.get("abilityGameID"), ev.get("targetID"))].append(ev["timestamp"])
-        for ts_list in app_times.values():
-            ts_list.sort()
-        delays: list[float] = []
-        fast_dispellers: collections.Counter = collections.Counter()
-        all_dispellers: collections.Counter = collections.Counter()
-        self_dispels = 0
-        for ev in dis_ev:
-            sid = ev.get("sourceID")
-            tid = ev.get("targetID")
-            sname = players_by_id.get(sid, {}).get("name", str(sid))
-            all_dispellers[sname] += 1
-            if sid == tid:
-                self_dispels += 1
-            stamps = app_times.get((ev.get("fight"), ev.get("extraAbilityGameID"), tid)) or []
-            idx = bisect.bisect_right(stamps, ev["timestamp"]) - 1
-            if idx >= 0:
-                delay_s = (ev["timestamp"] - stamps[idx]) / 1000.0
-                delays.append(delay_s)
-                if delay_s < too_fast:
-                    fast_dispellers[sname] += 1
-        dispel_out = {
-            "ability": dm["name"],
-            "explanation": dm.get("explanation", ""),
-            "applications": len(apps_ev),
-            "dispels": len(dis_ev),
-            "self_dispels": self_dispels,
-            "deaths": len(deaths_ev),
-            "too_fast_s": too_fast,
-            "too_slow_s": too_slow,
-            "median_delay_s": round(statistics.median(delays), 1) if delays else None,
-            "too_fast_count": sum(1 for x in delays if x < too_fast),
-            "good_window_count": sum(1 for x in delays if too_fast <= x <= too_slow),
-            "too_slow_count": sum(1 for x in delays if x > too_slow),
-            "dispellers": all_dispellers.most_common(),
-            "fast_dispellers": fast_dispellers.most_common(),
-        }
+        legacy_dispel = _evaluate_dispel_rule(
+            name=str(dm["name"]),
+            dids=dids,
+            too_fast=float(dm.get("too_fast_s", 2.0)),
+            too_slow=float(dm.get("too_slow_s", 8.0)),
+            explanation=str(dm.get("explanation", "")),
+            school=str(dm.get("school") or ""),
+            on_dispel=str(dm.get("on_dispel") or ""),
+            debuffs=debuffs,
+            dispels=dispels,
+            deaths=deaths,
+            players_by_id=players_by_id,
+        )
+        if dids - covered_dispel_ids:
+            dispels_out.append(legacy_dispel)
+
+    dispel_out = legacy_dispel
+    if dispel_out is None and dispels_out:
+        dispel_out = next(
+            (d for d in dispels_out if d["applications"] > 0 or d["dispels"] > 0),
+            dispels_out[0],
+        )
 
     # Stacking penalty debuff (with AoE burst grouping)
     penalty_out = None
@@ -684,6 +803,7 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
         "unavoidable_summary": unavoidable_summary,
         "tank_swap": tank_swap_out,
         "dispel": dispel_out,
+        "dispels": dispels_out,
         "penalty_debuff": penalty_out,
         "priority_adds": priority_adds_out,
         "interrupts": interrupts_out,
@@ -777,9 +897,17 @@ def render_markdown(res: dict[str, Any]) -> str:
             lines.append(f"- Clean tank swaps (0 over-stacks >{ts['max_safe_stacks']}).")
         lines.append("")
 
-    if res.get("dispel"):
-        dm = res["dispel"]
-        lines.append(f"#### Dispel Discipline: {dm['ability']}\n")
+    active_dispels = [
+        d for d in (res.get("dispels") or [])
+        if d.get("applications", 0) > 0 or d.get("dispels", 0) > 0
+    ]
+    if not active_dispels and res.get("dispel"):
+        active_dispels = [res["dispel"]]
+    for dm in active_dispels:
+        hdr_extra = f" [{dm['school']}]" if dm.get("school") else ""
+        lines.append(f"#### Dispel Discipline: {dm['ability']}{hdr_extra}\n")
+        if dm.get("on_dispel"):
+            lines.append(f"- On dispel: {dm['on_dispel']}")
         lines.append(f"- Apps: **{dm['applications']}** · Dispels: **{dm['dispels']}** (self: {dm['self_dispels']}) · Deaths: **{dm['deaths']}**")
         if dm["median_delay_s"] is not None:
             lines.append(

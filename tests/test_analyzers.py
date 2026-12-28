@@ -1292,6 +1292,146 @@ class TestMechanicFaultAttribution(unittest.TestCase):
             by_name = {o["name"]: o["fault_count"] for o in owb["offenders"]}
             self.assertEqual(by_name, {"Bauern Milch": 2})
 
+    def test_multi_dispel_per_mechanic_rules(self):
+        bundle = {
+            "encounter_id": 9999,
+            "encounter_name": "Dual Dispel Boss",
+            "encounter_cfg": {
+                "name": "Dual Dispel Boss",
+                "mechanics": [
+                    {
+                        "name": "Alpha Mark",
+                        "ids": [101],
+                        "classification": "spread_positioning",
+                        "mechanic_kind": "dispel_drops_hazard",
+                        "dispel": {
+                            "school": "Magic",
+                            "too_fast_s": 2.0,
+                            "too_slow_s": 8.0,
+                            "on_dispel": "Drops Alpha hazard",
+                        },
+                    },
+                    {
+                        "name": "Beta Curse",
+                        "ids": [202],
+                        "classification": "spread_or_mitigatable",
+                        "mechanic_kind": "raid_dot",
+                        "dispel": {
+                            "school": "Curse",
+                            "too_fast_s": 0.0,
+                            "too_slow_s": 10.0,
+                            "on_dispel": "Prevents MC",
+                        },
+                    },
+                ],
+            },
+            "encounter_baseline": None,
+            "players_by_id": {
+                1: {"id": 1, "name": "Healer", "role": "healer", "spec": "Priest-Holy", "is_tank": False},
+                2: {"id": 2, "name": "Mage", "role": "dps", "spec": "Mage-Frost", "is_tank": False},
+            },
+            "boss_fights": [{"id": 1}],
+            "boss_fights_by_id": {1: {"id": 1, "startTime": 0, "endTime": 60000}},
+            "total_boss_ms": 60000,
+            "tables": {"damagetaken": [], "interrupts": []},
+            "best_pull": {"damagetaken": []},
+            "add_switches": {},
+            "events": {
+                "debuffs": [
+                    {"fight": 1, "timestamp": 10000, "targetID": 2, "abilityGameID": 101, "type": "applydebuff"},
+                    {"fight": 1, "timestamp": 20000, "targetID": 2, "abilityGameID": 101, "type": "applydebuff"},
+                    {"fight": 1, "timestamp": 15000, "targetID": 1, "abilityGameID": 202, "type": "applydebuff"},
+                ],
+                "dispels": [
+                    {"fight": 1, "timestamp": 11000, "sourceID": 1, "targetID": 2, "extraAbilityGameID": 101},
+                    {"fight": 1, "timestamp": 24000, "sourceID": 1, "targetID": 2, "extraAbilityGameID": 101},
+                    {"fight": 1, "timestamp": 17000, "sourceID": 2, "targetID": 1, "extraAbilityGameID": 202},
+                ],
+                "deaths": [],
+            },
+        }
+        res = mechanics_mod.analyze(bundle)
+        self.assertEqual(len(res["dispels"]), 2)
+        by_ab = {d["ability"]: d for d in res["dispels"]}
+        self.assertEqual(by_ab["Alpha Mark"]["school"], "Magic")
+        self.assertEqual(by_ab["Alpha Mark"]["too_fast_count"], 1)
+        self.assertEqual(by_ab["Alpha Mark"]["good_window_count"], 1)
+        self.assertEqual(by_ab["Beta Curse"]["school"], "Curse")
+        self.assertEqual(by_ab["Beta Curse"]["dispels"], 1)
+        self.assertEqual(res["dispel"]["ability"], "Alpha Mark")
+        md = mechanics_mod.render_markdown(res)
+        self.assertIn("Dispel Discipline: Alpha Mark [Magic]", md)
+        self.assertIn("Dispel Discipline: Beta Curse [Curse]", md)
+
+        # Real archive: 3341 Anara exposes separate per-mechanic dispel entries + legacy fallback
+        data_root = os.path.join(ROOT, "data")
+        if os.path.isdir(os.path.join(data_root, "LaRBjCkPzcYJXM43", "encounters", "3341")):
+            b = common_mod.load_encounter_bundle("LaRBjCkPzcYJXM43", 3341)
+            mech = mechanics_mod.analyze(b, pos_mod.analyze(b))
+            names = {d["ability"] for d in mech["dispels"]}
+            self.assertTrue({"Lunar Mark", "Umbral Mark", "Lunar Fire", "Umbral Fire"}.issubset(names))
+            self.assertEqual(mech["dispel"]["ability"], "Lunar / Umbral Mark")
+
+    def test_probe_causal_links_unfiltered(self):
+        import discover_encounter as disc_mod
+
+        # Synthetic: +0ms enemy_cast spawn AND +2000ms delayed damage_taken tick, plus random noise
+        bundle = {
+            "encounter_cfg": {
+                "mechanics": [
+                    {
+                        "name": "Void Mark",
+                        "ids": [5001],
+                        "triggers": [{"event": "on_dispel", "target": "Void Hole", "target_kind": "hazard"}],
+                    },
+                    {"name": "Void Hole", "ids": [5002]},
+                ]
+            },
+            "encounter_baseline": None,
+            "players_by_id": {1: {"id": 1, "name": "A"}, 2: {"id": 2, "name": "B"}},
+            "tables": {"damagetaken": [], "dispels": []},
+            "positioning": {
+                "enemy_casts": [
+                    {"fight": 1, "timestamp": 10000, "abilityGameID": 5002, "type": "cast"},
+                    {"fight": 1, "timestamp": 20010, "abilityGameID": 5002, "type": "cast"},
+                    {"fight": 1, "timestamp": 30005, "abilityGameID": 5002, "type": "cast"},
+                    # Random noise with wildly varying deltas (IQR > 600)
+                    {"fight": 1, "timestamp": 10500, "abilityGameID": 9999, "type": "cast"},
+                    {"fight": 1, "timestamp": 24000, "abilityGameID": 9999, "type": "cast"},
+                ],
+                "damage_taken": [
+                    {"fight": 1, "timestamp": 12000, "abilityGameID": 5002, "targetID": 1},
+                    {"fight": 1, "timestamp": 22050, "abilityGameID": 5002, "targetID": 2},
+                    {"fight": 1, "timestamp": 32020, "abilityGameID": 5002, "targetID": 1},
+                ],
+            },
+            "events": {
+                "dispels": [
+                    {"fight": 1, "timestamp": 10000, "targetID": 1, "extraAbilityGameID": 5001},
+                    {"fight": 1, "timestamp": 20000, "targetID": 2, "extraAbilityGameID": 5001},
+                    {"fight": 1, "timestamp": 30000, "targetID": 1, "extraAbilityGameID": 5001},
+                ],
+                "debuffs": [],
+            },
+        }
+        links = disc_mod.probe_causal_links(bundle)
+        keys = {(lk["trigger_event"], lk["source_name"], lk["channel"], lk["target_name"]) for lk in links}
+        self.assertIn(("on_dispel", "Void Mark", "enemy_cast", "Void Hole"), keys)
+        self.assertIn(("on_dispel", "Void Mark", "damage_taken", "Void Hole"), keys)
+        self.assertFalse(any(lk["target_id"] == 9999 for lk in links))
+        cast_lk = next(lk for lk in links if lk["channel"] == "enemy_cast")
+        self.assertTrue(cast_lk["in_config"])
+
+        # Real archive check: LaRBjCkPzcYJXM43 3341 detects Anara Marks + Expulsions
+        if os.path.isdir(os.path.join(ROOT, "data", "LaRBjCkPzcYJXM43", "encounters", "3341")):
+            b = common_mod.load_encounter_bundle("LaRBjCkPzcYJXM43", 3341)
+            real_links = disc_mod.probe_causal_links(b)
+            pairs = {(lk["trigger_event"], lk["source_name"], lk["target_name"]) for lk in real_links}
+            self.assertIn(("on_dispel", "Lunar Mark", "Collapsing Star"), pairs)
+            self.assertIn(("on_dispel", "Umbral Mark", "Umbral Collapse"), pairs)
+            self.assertIn(("on_dispel", "Lunar Fire", "Lunar Expulsion"), pairs)
+            self.assertIn(("on_dispel", "Umbral Fire", "Umbral Expulsion"), pairs)
+
 
 if __name__ == "__main__":
     unittest.main()

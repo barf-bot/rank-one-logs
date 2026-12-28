@@ -15,6 +15,7 @@
         1263086
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Raid-wide Physical damage followed by a non-dispellable ticking debuff; keep the raid topped up and heal through the ticks."
@@ -26,6 +27,7 @@
         1298630
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "Leave the raid group and briefly enter the surrounding water to remove the Nature debuff and its slow, then return to the platform."
@@ -38,6 +40,7 @@
         1263738
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Shadow",
       "how_to_fix": "Dodge the targeted Shadow impacts and move out of the acid pools; spread around the platform without treating the ground pools as a player-to-player spread rule."
@@ -48,6 +51,7 @@
         1263129
       ],
       "classification": "tank_only",
+      "mechanic_kind": "tank_swap",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Tank-targeted Physical hit and bleed; the off-tank taunts after every cast and healers cover the outgoing tank."
