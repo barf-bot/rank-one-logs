@@ -454,6 +454,48 @@ def _render_encounter_deep_dive(eout: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+_NON_PERSONAL_MECHANIC_KINDS = {
+    "raid_aoe",
+    "raid_dot",
+    "boss_aura",
+    "dispel_drops_hazard",
+    "dispel_bomb",
+}
+
+
+def _player_mechanic_fix(u: dict[str, Any]) -> str:
+    ab = u["ability"]
+    mkind = (u.get("mechanic_kind") or "").lower()
+    ftype = (u.get("fault_type") or "").lower()
+    cls = (u.get("classification") or "").lower()
+    spread = u.get("spread_yards")
+    if ftype == "trigger_unit_melee" or mkind == "fixate_add":
+        return f"Kite chasing add to prevent {ab}"
+    if ftype == "chain_jump" or mkind == "chain":
+        if spread:
+            return f"Stay >={spread:g} yd from allies/tank for {ab}"
+        return f"Stay clear of tank/allies to prevent {ab} jumps"
+    if ftype == "debuff_splash" and mkind == "dispel_bomb":
+        return f"Move clear of raid before dispelling {ab}"
+    if ftype == "debuff_splash" or mkind == "expire_bomb":
+        if spread:
+            return f"Move >={spread:g} yd from allies before {ab} expires"
+        return f"Move clear of allies before {ab} explodes"
+    if cls == "tank_only" or mkind == "frontal_cone":
+        return f"Stay behind boss / out of {ab}"
+    if mkind == "ground_zone":
+        return f"Move out of {ab} ground zone immediately"
+    if mkind == "interruptible":
+        return f"Interrupt {ab} casts"
+    if mkind == "shared_soak":
+        return f"Stack in front to soak {ab}"
+    if spread:
+        return f"Spread >={spread:g} yd for {ab}"
+    if cls == "strictly_avoidable":
+        return f"Avoid {ab}"
+    return f"Mitigate/position cleanly for {ab}"
+
+
 def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Build structured per-player verified gaps & #1 fixes for the Player Action Table."""
     cons_map = {r["name"]: r for r in root_out["consumes"]["players"]}
@@ -463,7 +505,8 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
     prog_outs = [eo for eo in enc_outs if eo["bundle"]["manifest"].get("wipes", 0) > 0] or enc_outs[:1]
     prog_deaths: dict[str, int] = {}
     prog_shred: dict[str, int] = {}
-    prog_avoid: dict[str, tuple[str, int]] = {}
+    prog_avoid: dict[str, tuple[int, str, str, str]] = {}
+    prog_fast_dispel: dict[str, tuple[int, str, float]] = {}
     for eo in prog_outs:
         for nm, cnt in eo["wipes"]["early_by_player"]:
             prog_deaths[nm] = prog_deaths.get(nm, 0) + cnt
@@ -472,11 +515,44 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
         for u in eo["mechanics"]["unified"]:
             if not u["flagged"]:
                 continue
+            is_fault = u.get("attribution_mode") == "fault"
+            if not is_fault:
+                if u.get("classification") == "unavoidable_raid":
+                    continue
+                if (u.get("mechanic_kind") or "").lower() in _NON_PERSONAL_MECHANIC_KINDS:
+                    continue
+            fix_txt = _player_mechanic_fix(u)
             for o in u["offenders"][:3]:
-                if o["total"] >= 5000:
-                    prev = prog_avoid.get(o["name"])
-                    if prev is None or o["total"] > prev[1]:
-                        prog_avoid[o["name"]] = (u["ability"], o["total"])
+                if is_fault:
+                    fc = int(o.get("fault_count") or 0)
+                    if fc < 1:
+                        continue
+                    lbl = (o.get("metric_label") or "").strip() or f"{fc}x fault"
+                    gap_text = f"{u['ability']} ({lbl})"
+                    score = 1_000_000 + fc * 100_000 + int(o.get("raid_dmg_caused") or o.get("total") or 0)
+                else:
+                    amt = int(o.get("total") or 0)
+                    if amt < 5000:
+                        continue
+                    gap_text = f"{u['ability']} ({common.fmt_num(amt)} dmg)"
+                    score = amt
+                prev = prog_avoid.get(o["name"])
+                if prev is None or score > prev[0]:
+                    prog_avoid[o["name"]] = (score, u["ability"], gap_text, fix_txt)
+
+        disp_list = eo["mechanics"].get("dispels") or (
+            [eo["mechanics"]["dispel"]] if eo["mechanics"].get("dispel") else []
+        )
+        for d in disp_list:
+            too_fast = float(d.get("too_fast_s") or 0.0)
+            if too_fast <= 0:
+                continue
+            for pname, cnt in d.get("fast_dispellers") or []:
+                cnt_i = int(cnt)
+                if cnt_i >= 2:
+                    prev_d = prog_fast_dispel.get(pname)
+                    if prev_d is None or cnt_i > prev_d[0]:
+                        prog_fast_dispel[pname] = (cnt_i, str(d["ability"]), too_fast)
 
     out: list[dict[str, Any]] = []
     for p in root_out["bundle"]["players"]:
@@ -487,9 +563,14 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             gaps.append({"kind": "shred", "text": f"{prog_shred[nm]} shredded tank melee hits", "ability_name": ""})
             fixes.append("Taunt-swap immediately on shred")
         if prog_avoid.get(nm):
-            ab, amt = prog_avoid[nm]
-            gaps.append({"kind": "mechanic", "text": f"{ab} ({common.fmt_num(amt)} dmg)", "ability_name": ab})
-            fixes.append(f"Avoid/spread for {ab}")
+            _score, ab, gap_text, fix_text = prog_avoid[nm]
+            gaps.append({"kind": "mechanic", "text": gap_text, "ability_name": ab})
+            fixes.append(fix_text)
+        if prog_fast_dispel.get(nm):
+            cnt, d_ab, tf = prog_fast_dispel[nm]
+            gaps.append({"kind": "dispel", "text": f"Fast dispel on {d_ab} ({cnt}x <{tf:g}s)", "ability_name": d_ab})
+            if not fixes:
+                fixes.append(f"Wait >={tf:g}s before dispelling {d_ab}")
         if prog_deaths.get(nm, 0) >= 2:
             gaps.append({"kind": "deaths", "text": f"{prog_deaths[nm]} early deaths", "ability_name": ""})
             if not fixes:

@@ -1432,6 +1432,108 @@ class TestMechanicFaultAttribution(unittest.TestCase):
             self.assertIn(("on_dispel", "Lunar Fire", "Lunar Expulsion"), pairs)
             self.assertIn(("on_dispel", "Umbral Fire", "Umbral Expulsion"), pairs)
 
+    def test_player_action_table_fault_labels_kinds_and_fast_dispels(self):
+        import analyze as analyze_mod
+
+        root_out = {
+            "bundle": {
+                "players": [
+                    {"name": "Kiter", "class": "Mage", "spec": "Mage-Frost", "role": "dps"},
+                    {"name": "Raider", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps"},
+                    {"name": "Dispeller", "class": "Priest", "spec": "Priest-Holy", "role": "healer"},
+                ],
+                "ref_consumes": {},
+            },
+            "consumes": {"players": []},
+            "gear": {"players": []},
+            "performance": {"dps": [], "tanks": [], "healers": []},
+        }
+        enc_out = {
+            "bundle": {"manifest": {"wipes": 2}},
+            "wipes": {"early_by_player": []},
+            "mechanics": {
+                "tank_swap": {},
+                "unified": [
+                    {
+                        "ability": "Detonate",
+                        "flagged": True,
+                        "attribution_mode": "fault",
+                        "fault_type": "trigger_unit_melee",
+                        "mechanic_kind": "fixate_add",
+                        "classification": "spread_or_mitigatable",
+                        "spread_yards": None,
+                        "offenders": [
+                            {
+                                "name": "Kiter",
+                                "fault_count": 3,
+                                "raid_dmg_caused": 28000,
+                                "total": 28000,
+                                "metric_label": "3 times hit by ghost",
+                            }
+                        ],
+                    },
+                    {
+                        "ability": "Lunar Venting",
+                        "flagged": True,
+                        "attribution_mode": "damage_taken",
+                        "fault_type": "",
+                        "mechanic_kind": "raid_aoe",
+                        "classification": "unavoidable_raid",
+                        "offenders": [{"name": "Raider", "total": 25000}],
+                    },
+                    {
+                        "ability": "Lunar Rage",
+                        "flagged": True,
+                        "attribution_mode": "damage_taken",
+                        "fault_type": "",
+                        "mechanic_kind": "boss_aura",
+                        "classification": "spread_or_mitigatable",
+                        "offenders": [{"name": "Raider", "total": 20000}],
+                    },
+                    {
+                        "ability": "Umbral Mark",
+                        "flagged": True,
+                        "attribution_mode": "damage_taken",
+                        "fault_type": "",
+                        "mechanic_kind": "dispel_drops_hazard",
+                        "classification": "spread_or_mitigatable",
+                        "offenders": [{"name": "Raider", "total": 15000}],
+                    },
+                ],
+                "dispels": [
+                    {
+                        "ability": "Umbral Mark",
+                        "too_fast_s": 2.0,
+                        "fast_dispellers": [("Dispeller", 2), ("Raider", 1)],
+                    }
+                ],
+                "dispel": None,
+            },
+        }
+        rows = {r["player_name"]: r for r in analyze_mod.build_player_action_rows(root_out, [enc_out])}
+        self.assertEqual(rows["Kiter"]["gaps"][0]["text"], "Detonate (3 times hit by ghost)")
+        self.assertEqual(rows["Kiter"]["fix"], "Kite chasing add to prevent Detonate")
+        self.assertEqual(rows["Raider"]["gaps"][0]["kind"], "clean")
+        self.assertEqual(rows["Dispeller"]["gaps"][0]["kind"], "dispel")
+        self.assertEqual(rows["Dispeller"]["gaps"][0]["text"], "Fast dispel on Umbral Mark (2x <2s)")
+        self.assertEqual(rows["Dispeller"]["fix"], "Wait >=2s before dispelling Umbral Mark")
+
+        # Real archive verification
+        data_root = os.path.join(ROOT, "data")
+        if os.path.isdir(os.path.join(data_root, "zQW3hKHanc4m2vN6")):
+            r_out, e_outs = analyze_mod.run_multi("zQW3hKHanc4m2vN6")
+            pa = {r["player_name"]: r for r in analyze_mod.build_player_action_rows(r_out, e_outs)}
+            self.assertIn("times hit by ghost", pa["Nyuki One"]["gaps"][0]["text"])
+            self.assertIn("times near tank", pa["Nahato Zz"]["gaps"][0]["text"])
+            self.assertFalse(any("Umbral Mark (" in g["text"] for g in pa["Arthas Lichtschwur"]["gaps"]))
+            self.assertFalse(any("Lunar Rage" in g["text"] for g in pa["Agnes Sunflame"]["gaps"]))
+        if os.path.isdir(os.path.join(data_root, "LaRBjCkPzcYJXM43")):
+            r_out, e_outs = analyze_mod.run_multi("LaRBjCkPzcYJXM43")
+            pa = {r["player_name"]: r for r in analyze_mod.build_player_action_rows(r_out, e_outs)}
+            self.assertIn("times blew up raid", pa["Bauern Milch"]["gaps"][0]["text"])
+            self.assertEqual(pa["Bauern Milch"]["fix"], "Move clear of raid before dispelling Lunar Expulsion")
+            self.assertFalse(any("Lunar Venting" in g["text"] for g in pa["Iron Mîke"]["gaps"]))
+
 
 if __name__ == "__main__":
     unittest.main()
