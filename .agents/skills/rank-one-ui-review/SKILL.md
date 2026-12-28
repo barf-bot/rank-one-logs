@@ -13,15 +13,11 @@ description: >-
 Visually audit the rendered `barf-bot/rank-one-logs` static site from three
 independent perspectives using real browser screenshots and DOM telemetry.
 
-> **Design guardrails (encoded in [personas.md](./references/personas.md)):**
-> - **Anti-slop / signal over noise:** Flag AI filler prose, redundant restated
->   metrics, unnecessary notes in empty cells, and format sprawl (inventing 5
->   different card/badge widgets for tiny bits of information). Surface the most
->   important facts first; hide deep detail behind collapsed `<details>`.
-> - **Official WoW icon-first language:** Prefer recognizable official WoW icons
->   (WCL `assets.rpglogs.com/img/warcraft/abilities/<icon>.jpg`, `IconCatalog`,
->   class/spec/role/gear/consume/spell icons) so raiders feel at home and scan
->   fast. Flag raw-text items, consumes, spells, or specs where icons belong.
+> **Design source of truth:** All anti-slop, card geometry, exception-only
+> breakdown, icon-first, Wowhead tooltip, and intentional-convention rules live
+> in [`docs/DESIGN.md`](../../../docs/DESIGN.md). `review_workflow.py` loads
+> `docs/DESIGN.md` directly into every reviewer's prompt alongside
+> [personas.md](./references/personas.md).
 
 ## Steps
 

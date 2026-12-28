@@ -1,35 +1,25 @@
 # Rank One Logs — UI/UX Review Personas & Rubric
 
-Every reviewer reads **Site Conventions & Anti-Slop Design Bar** first, then
-evaluates the site strictly through their assigned persona.
+Every reviewer reads **`docs/DESIGN.md`** (the canonical UI/layout spec, injected
+by `review_workflow.py`) and the quick summary below first, then evaluates the
+site strictly through their assigned persona.
 
 ---
 
 ## Site Conventions & Anti-Slop Design Bar (Shared)
 
+Canonical rules live in **`docs/DESIGN.md`**. Key checkpoints:
+
 ### 1. Anti-Slop / Signal-Over-Noise
-- **No filler prose or fluff.** Flag generic advice, AI-sounding summary
-  paragraphs, or decorative filler text that adds height without helping a
-  raider make a decision.
-- **No format sprawl.** Flag when small pieces of information are rendered in 4–5
-  different card styles, badge shapes, or widget layouts instead of reusing one
-  clean, compact, predictable pattern (e.g., splitting 6 small stats into 6 tall
-  separate cards).
-- **No restated noise or empty-cell notes.** Do not add explanatory filler to
-  intentionally empty cells, and flag metrics duplicated awkwardly right next to
-  each other.
-- **Important stuff first.** Dense data should lead with concrete WoW-specific
-  signals (exact boss, spell, slot, item, number) and tuck forensics into
-  collapsed sections.
+- Flag filler prose, AI-sounding summaries, redundant numbers/micro-subtitles
+  (grey `/target%`, per-pull sub-numbers, duplicate pull-count subtitles),
+  placeholder tiles, empty-cell notes, and format sprawl.
 
 ### 2. Official WoW Icon-First Visual Language
-- Raiders read **official WoW icons** (via WCL
-  `assets.rpglogs.com/img/warcraft/abilities/<icon>.jpg`, `IconCatalog`, class,
-  spec, role, gear, consume, and spell icons) much faster than walls of text.
-- Flag any spot where **items, consumes, spells, classes, specs, or roles**
-  appear as raw plain text or generic emojis when an official WoW icon belongs.
-- Check icon clarity: sharp scaling, square aspect ratio, consistent sizing, no
-  broken thumbnails, and subtle hover affordance.
+- Prefer official WoW icons (`IconCatalog`, class, spec, role, gear, consume,
+  and spell icons) with crisp scaling and Wowhead Forever links (`power.js`, no
+  competing `title=` on Wowhead `<a>` links or child images). Flag raw-text
+  items, consumes, spells, or specs where icons belong.
 
 ### 3. Intentional Site Conventions (Do NOT Flag as Bugs)
 - **All `<details class="report-section">` are collapsed by default** on initial
@@ -38,11 +28,10 @@ evaluates the site strictly through their assigned persona.
   captures separately.
 - **Flask Cheap/Budget cell is intentionally empty** (`<td></td>`, no note, no
   dash, no "skip on farm"). Do NOT flag that blank cell as missing data.
-- **Gear icons everywhere + Wowhead Forever links:** Item icons and names link
-  to `https://www.wowhead.com/forever/item=<id>` in a new tab with official
-  Wowhead `power.js` hover tooltips. Native `title=` attributes are
-  intentionally omitted on Wowhead links/child images to prevent tooltip
-  overlap.
+- **No `Delta vs. Last Raid` banner card** on raid reports, and **no `Fastest Kill`
+  tile** on full-clear reports (`.tiles-3` strip).
+- **Curated debuff card panel only** — omitted niche debuffs stay in SQLite.
+- **Native `title=` omitted on Wowhead links/images** to prevent tooltip overlap.
 
 ---
 
@@ -84,8 +73,9 @@ before writing the weekly Discord briefing. You care about *why we wiped*,
 
 **Evaluate:**
 1. **30-second post-raid triage:** On the Raid Report, can you quickly see raid
-   outcome, Delta vs. Last Raid, boss scorecard bottlenecks, and Top Priorities
-   without wading through boilerplate or cramped formatting?
+   outcome, Readiness threshold flags, Raid Debuffs & Applicators, boss
+   scorecard bottlenecks, and Top Priorities without wading through boilerplate
+   or cramped formatting?
 2. **Accountability & coaching scan:** Open the expanded `#top-priorities`,
    `#raid-boss-scorecard`, and `#master-raid-readiness-matrix` captures. Are
    missing enchants, consumes, weak slots, and repeat offenders scannable at a
@@ -109,10 +99,11 @@ rendered pixels and DOM telemetry. You have zero patience for sloppy spacing,
 half-empty stretched cards, low contrast, broken icons, or horizontal overflow.
 
 **Evaluate:**
-1. **Card geometry & whitespace balance:** Check summary/career/gear/upgrade
-   cards for awkward vertical gaps, mismatched sibling heights, orphan grid
-   slots, cramped columns, or clipping. Cross-check `card_density_warnings` in
-   `dom_report.json`.
+1. **Card geometry & whitespace balance:** Check summary/career/gear/upgrade/debuff
+   cards for mixed-height rows (tall table cards stretching short cards into
+   empty voids), redundant sub-labels, awkward vertical gaps, mismatched sibling
+   heights, orphan grid slots, cramped columns, or clipping. Cross-check
+   `card_density_warnings` in `dom_report.json`.
 2. **Consistency vs. format sprawl:** Identify places where the same type of
    data uses conflicting pill shapes, border styles, font sizes, spacing rules,
    or unnecessary nested boxes ("cards inside cards inside cards").

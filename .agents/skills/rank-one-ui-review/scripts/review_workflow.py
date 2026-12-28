@@ -23,6 +23,8 @@ dom_report = json.loads((capture_dir / "dom_report.json").read_text(encoding="ut
 personas_md = (
     repo_dir / ".agents/skills/rank-one-ui-review/references/personas.md"
 ).read_text(encoding="utf-8")
+design_path = repo_dir / "docs" / "DESIGN.md"
+design_md = design_path.read_text(encoding="utf-8").strip() if design_path.is_file() else ""
 
 
 def _extract_section(doc: str, heading: str) -> str:
@@ -125,6 +127,8 @@ First, call `read_file` in parallel with `ImageOptions={{"MediaResolution": "hig
 {shots_list}
 
 {shared_bar}
+
+{design_md}
 
 {rubric}
 

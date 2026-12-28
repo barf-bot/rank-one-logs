@@ -53,6 +53,28 @@ class TestUiReviewSkill(unittest.TestCase):
         agents = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("/rank-one-ui-review", agents)
         self.assertIn("soft rule", agents.lower())
+        self.assertIn("docs/DESIGN.md", agents)
+
+    def test_design_doc_exists_and_is_wired(self) -> None:
+        design_path = REPO_ROOT / "docs" / "DESIGN.md"
+        self.assertTrue(design_path.is_file(), "docs/DESIGN.md missing")
+        design = design_path.read_text(encoding="utf-8")
+        for marker in (
+            "Signal Over Noise",
+            "Card Geometry & Row Separation",
+            "Exception-only breakdowns",
+            "Peer-fair discrepancy flagging",
+            "Intentional Site Conventions",
+            "Delta vs. Last Raid",
+            "Fastest Kill",
+        ):
+            self.assertIn(marker, design)
+        wf_src = (SKILL_DIR / "scripts" / "review_workflow.py").read_text(encoding="utf-8")
+        self.assertIn("DESIGN.md", wf_src)
+        personas = (SKILL_DIR / "references" / "personas.md").read_text(encoding="utf-8")
+        self.assertIn("docs/DESIGN.md", personas)
+        skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("docs/DESIGN.md", skill_md)
 
     def test_scripts_parse_cleanly(self) -> None:
         capture_src = (SKILL_DIR / "scripts" / "capture_ui.py").read_text(encoding="utf-8")
