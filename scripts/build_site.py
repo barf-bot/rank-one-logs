@@ -319,7 +319,11 @@ def inject_ability_icons_html(
             if len(k) >= 6 and re.match(r"^[a-z0-9][a-z0-9 '\-:]+\Z", k)
         ]
         # Skip overly generic words
-        skip = {"attack", "charge", "cleave", "enrage", "strike", "shield", "damage", "healing", "shadow", "frost", "arcane", "nature", "execute"}
+        skip = {
+            "attack", "charge", "cleave", "enrage", "strike", "shield", "damage",
+            "healing", "shadow", "frost", "arcane", "nature", "execute",
+            "dispel", "cleanse", "abolish",
+        }
         names = sorted((n for n in names if n not in skip), key=len, reverse=True)
         if names:
             pat = r"(?<![A-Za-z0-9])(" + "|".join(re.escape(n) for n in names) + r")(?![A-Za-z0-9])"
@@ -329,31 +333,53 @@ def inject_ability_icons_html(
         setattr(icons, "_prose_ability_re", matcher)
     if not matcher:
         return esc(raw)
+    boss_re = getattr(icons, "_prose_boss_re", None)
+    if boss_re is None:
+        bnames = sorted(
+            (k for k in icons.boss_ids.keys() if " " in k and len(k) >= 6),
+            key=len,
+            reverse=True,
+        )
+        if bnames:
+            boss_re = re.compile(
+                r"(?<![A-Za-z0-9])(?:" + "|".join(re.escape(n) for n in bnames) + r")(?![A-Za-z0-9])",
+                re.IGNORECASE,
+            )
+        else:
+            boss_re = False
+        setattr(icons, "_prose_boss_re", boss_re)
+    protected_spans = [bm.span() for bm in boss_re.finditer(raw)] if boss_re else []
     seen: set[str] = set()
     out: list[str] = []
     pos = 0
     for m in matcher.finditer(raw):
-        key = m.group(1).lower()
+        matched = m.group(1)
+        if not matched or not matched[0].isupper():
+            continue
+        ms, me = m.span(1)
+        if any(ms < pe and me > ps for ps, pe in protected_spans):
+            continue
+        key = matched.lower()
         if key in seen:
             continue
-        if " " not in key and m.group(1).islower():
+        if " " not in key and raw[:ms].lower().endswith("of "):
             continue
         ic = icons.ability_icon_html(key, size, title=None)
         if not ic:
             continue
         seen.add(key)
-        out.append(esc(raw[pos:m.start()]))
+        out.append(esc(raw[pos:ms]))
         sid = icons.lookup_spell_id(key, encounter_id=encounter_id)
         out.append(
             render_wowhead_spell_link(
-                f"{ic}{esc(m.group(1))}",
+                f"{ic}{esc(matched)}",
                 sid,
                 cls="icon-inline prose-ability-ref spell-link",
-                aria_label=m.group(1),
+                aria_label=matched,
                 fallback_tag="span",
             )
         )
-        pos = m.end()
+        pos = me
         if len(seen) >= 4:
             break
     out.append(esc(raw[pos:]))
@@ -3887,15 +3913,15 @@ def _render_action_gap_row(gap: dict[str, Any], icons: IconCatalog) -> str:
             if re.match(r"^\d+\s+bosses?$", left_s, re.IGNORECASE):
                 return _pair_row(
                     ic,
-                    f"0 dispels · {esc(detail_s)}",
-                    f'<span class="action-gap-val flag-bad">{esc(left_s)}</span>',
+                    esc(detail_s),
+                    f'<span class="action-gap-val flag-bad">0 dispels ({esc(left_s)})</span>',
                 )
             l_sid = icons.lookup_spell_id(left_s) or ab_sid
             l_lbl = render_wowhead_spell_link(esc(left_s), l_sid, cls="spell-link", fallback_tag="") if l_sid else esc(left_s)
             return _pair_row(
                 ic,
-                f"0 dispels · {l_lbl}",
-                f'<span class="action-gap-val flag-bad">0 ({esc(detail_s)})</span>',
+                l_lbl,
+                f'<span class="action-gap-val flag-bad">0 dispels ({esc(detail_s)})</span>',
             )
         ml = re.match(r"^Low dispels on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
         if ml:

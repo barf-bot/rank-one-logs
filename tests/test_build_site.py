@@ -469,7 +469,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("Keep current routine", cards_slice)
             # Barf Yznarf is now flagged on Player Actions for 0 dispels on all-capable bosses
             self.assertIn('data-player="Barf Yznarf"', cards_slice)
-            self.assertIn("0 dispels ·", cards_slice)
+            self.assertIn("0 dispels (", cards_slice)
 
             # Delta vs. Last Raid banner removed from raid report pages
             hy1 = (out_dir / "reports" / "2026-12-13-hyjal-summit-KLkwACdrxhWfGYZ1.html").read_text(encoding="utf-8")
@@ -1127,6 +1127,39 @@ class TestBuildSite(unittest.TestCase):
             hy2 = (out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
             self.assertIn("Rep ench:", hy2)
             self.assertNotIn("INT by Arcane Intellect", hy2)
+
+    def test_inline_icon_auto_linker_and_dispel_labels_issue_16(self) -> None:
+        icons = build_site.IconCatalog(
+            boss_ids={"council of thorns": 3347},
+            ability_icons={
+                "thorns": "spell_nature_thorns.jpg",
+                "dispel magic": "spell_holy_dispelmagic.jpg",
+                "mass insect swarm": "spell_nature_insectswarm.jpg",
+            },
+            spell_ids_by_name={
+                "mass insect swarm": 1289133,
+            },
+        )
+        linked = build_site.inject_ability_icons_html(
+            "Help dispel Magic on Council of Thorns (Mass Insect Swarm)",
+            icons,
+            size=14,
+        )
+        self.assertNotIn("spell_nature_thorns.jpg", linked)
+        self.assertNotIn("spell_holy_dispelmagic.jpg", linked)
+        self.assertIn("spell_nature_insectswarm.jpg", linked)
+
+        row_html = build_site._render_action_gap_row(
+            {
+                "kind": "dispel",
+                "ability_name": "Mass Insect Swarm",
+                "text": "0 dispels on Mass Insect Swarm (Council of Thorns)",
+            },
+            icons,
+        )
+        self.assertNotIn("0 dispels ·", row_html)
+        self.assertIn("Mass Insect Swarm", row_html)
+        self.assertIn("0 dispels (Council of Thorns)", row_html)
 
 
 if __name__ == "__main__":
