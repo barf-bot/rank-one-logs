@@ -1588,15 +1588,11 @@ tr.boss-focus-row {
   padding: 14px 16px;
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--border-strong);
   border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
-.audit-kpi-card.tone-good { border-top-color: var(--kill); }
-.audit-kpi-card.tone-warn { border-top-color: var(--warn); }
-.audit-kpi-card.tone-bad  { border-top-color: var(--wipe); }
 .kpi-group {
   font-size: 0.714rem;
   font-weight: 700;
@@ -1654,7 +1650,6 @@ tr.boss-focus-row {
   padding: 10px 14px;
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--border-strong);
   border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
@@ -1662,9 +1657,6 @@ tr.boss-focus-row {
   gap: 4px;
   min-width: 0;
 }
-.summary-tile.tone-good { border-top-color: var(--kill); }
-.summary-tile.tone-warn { border-top-color: var(--warn); }
-.summary-tile.tone-bad  { border-top-color: var(--wipe); }
 .summary-label {
   font-size: 0.714rem;
   font-weight: 700;
@@ -1730,7 +1722,6 @@ tr.boss-focus-row {
 .player-overview-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
   display: flex;
@@ -1738,10 +1729,7 @@ tr.boss-focus-row {
   gap: 8px;
   min-width: 0;
 }
-.player-overview-card.card-summary  { border-top-color: var(--gold); flex: 0 0 auto; }
-.player-overview-card.card-gear     { border-top-color: var(--spread); }
-.player-overview-card.card-consumes { border-top-color: var(--blue); }
-.player-overview-card.card-upgrades { border-top-color: var(--kill); }
+.player-overview-card.card-summary { flex: 0 0 auto; }
 .summary-jump {
   color: var(--text-muted);
   text-decoration: none;
@@ -2255,7 +2243,6 @@ tr.death-cluster-row > td {
 .debuff-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 9px 11px;
   display: flex;
@@ -2264,9 +2251,6 @@ tr.death-cluster-row > td {
   min-width: 0;
   transition: border-color 120ms ease, background 120ms ease, opacity 120ms ease;
 }
-.debuff-card.tone-good { border-top-color: var(--kill); }
-.debuff-card.tone-warn { border-top-color: var(--warn); }
-.debuff-card.tone-bad  { border-top-color: var(--wipe); }
 .debuff-card.player-highlight {
   background: rgba(212, 168, 83, 0.12);
   border-color: rgba(212, 168, 83, 0.55);
@@ -3172,7 +3156,6 @@ a.prio-boss-link:hover {
 .boss-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 9px 11px;
   cursor: pointer;
@@ -3187,9 +3170,6 @@ a.prio-boss-link:hover {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-.boss-card.tone-good { border-top-color: var(--kill); }
-.boss-card.tone-warn { border-top-color: var(--warn); }
-.boss-card.tone-bad  { border-top-color: var(--wipe); }
 .boss-card.is-expanded {
   border-color: rgba(212, 168, 83, 0.65);
   background: rgba(212, 168, 83, 0.08);
@@ -3340,7 +3320,6 @@ a.boss-card-name:hover {
 .mvp-award-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--gold);
   border-radius: var(--radius-sm);
   padding: 9px 11px;
   display: flex;
@@ -3418,7 +3397,6 @@ a.boss-card-name:hover {
 .prep-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--warn);
   border-radius: var(--radius-sm);
   padding: 9px 11px;
   display: flex;
@@ -3426,7 +3404,6 @@ a.boss-card-name:hover {
   gap: 7px;
   min-width: 0;
 }
-.prep-card.tone-bad { border-top-color: var(--wipe); }
 .prep-card-head {
   display: flex;
   align-items: center;
@@ -3538,7 +3515,6 @@ a.boss-card-name:hover {
 .action-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--warn);
   border-radius: var(--radius-sm);
   padding: 9px 11px;
   display: flex;
@@ -3546,7 +3522,6 @@ a.boss-card-name:hover {
   gap: 7px;
   min-width: 0;
 }
-.action-card.tone-bad { border-top-color: var(--wipe); }
 .action-card-head {
   display: flex;
   align-items: center;
@@ -3639,7 +3614,6 @@ a.boss-card-name:hover {
 .cd-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 9px 11px;
   display: flex;
@@ -3647,9 +3621,6 @@ a.boss-card-name:hover {
   gap: 6px;
   min-width: 0;
 }
-.buff-card.tone-good { border-top-color: var(--kill); }
-.buff-card.tone-warn, .cd-card.tone-warn { border-top-color: var(--warn); }
-.buff-card.tone-bad  { border-top-color: var(--wipe); }
 .buff-card.tone-good .debuff-uptime { color: #79f2be; }
 .buff-card.tone-warn .debuff-uptime { color: #ffea9e; }
 .buff-card.tone-bad  .debuff-uptime { color: #ffb3b3; }

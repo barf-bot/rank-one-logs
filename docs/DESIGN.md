@@ -54,7 +54,7 @@ Canonical design guide for the static GitHub Pages site (`site/`, `scripts/build
 - **Independent Readiness thresholds:** On the Raid Summary **Readiness** chip strip, color `Ench` and consumes avg independently:
   - `Ench`: red (`.summary-chip-bad`) if `< 90%` of raiders have full standard enchants, green otherwise.
   - Consumes avg: red (`.summary-chip-bad`) if `< 80%`, green otherwise.
-  - Tile top border turns red (`.tone-bad`) whenever either check fails.
+  - `.tone-bad` remains on the tile as a semantic tone class whenever either check fails; the individual chips carry red/green status.
 
 ---
 
@@ -70,7 +70,7 @@ Canonical design guide for the static GitHub Pages site (`site/`, `scripts/build
 
 ## 5. Visual System & Desktop-First Layout
 
-- **Palette & surfaces:** Dark panel `#141a27`, dark card `#171e2d`, thin top accent borders for tone (`--kill` / `--warn` / `--wipe`).
+- **Palette & surfaces:** Dark panel `#141a27`, dark card `#171e2d`, uniform `1px` `var(--border)` card borders (with tone conveyed by internal metrics, pills, and progress bars).
 - **Numbers:** Right-aligned with `font-variant-numeric: tabular-nums` for vertical comparison.
 - **Icon craft:** Square aspect ratio, crisp scaling, consistent inline alignment, zero broken thumbnails.
 - **Desktop-first target:** Primary target is desktop (`1280px–1440px+`), staying clean down to narrow/half-screen desktop windows (`~980px`, e.g. side-by-side with WoW or Discord) via `<=1239px` / `<=980px` / `<=820px` breakpoints. Zero horizontal overflow at desktop (`1440px`).
