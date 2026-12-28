@@ -3846,26 +3846,13 @@ def render_raid_report_page(
         else ""
     )
 
-    stats_pills = [
-        f'<span class="meta-chip"><strong class="text-kill">{kills} {k_word}</strong> / <strong class="text-wipe">{wipes} {w_word}</strong></span>',
-        f'<span class="meta-chip">{len(encs)} {"boss" if len(encs) == 1 else "bosses"}</span>',
-    ]
-    if rep["start_ms"] and rep["end_ms"]:
-        stats_pills.append(
-            f'<span class="meta-chip">'
-            f'<time data-epoch-ms="{rep["start_ms"]}">{esc(fmt_hhmm_berlin(rep["start_ms"]))}</time> – '
-            f'<time data-epoch-ms="{rep["end_ms"]}">{esc(fmt_hhmm_berlin(rep["end_ms"]))}</time>'
-            f"</span>"
-        )
-    if rep["owner"]:
-        stats_pills.append(f'<span class="meta-chip">Uploader: {esc(rep["owner"])}</span>')
-    if prev_rep is not None:
-        stats_pills.append(
-            f'<a class="meta-chip meta-chip-link" href="./{esc(prev_rep["slug"])}.html">'
-            f'Prev: {esc(prev_rep["raid_date"] or "")} ←</a>'
-        )
-    if not rep["source_url"]:
-        stats_pills.append(f'<span class="meta-chip muted">WCL: {esc(code)}</span>')
+    hero_eyebrow_html = (
+        f'<div class="hero-eyebrow">'
+        f'<strong class="text-kill">{kills} {k_word}</strong>'
+        f'<span class="hero-eyebrow-sep">/</span>'
+        f'<strong class="text-wipe">{wipes} {w_word}</strong>'
+        f"</div>"
+    )
 
     wcl_btn = (
         f'<a class="btn btn-gold" href="{esc(rep["source_url"])}" target="_blank" rel="noopener" '
@@ -3886,9 +3873,9 @@ def render_raid_report_page(
   <div class="container">
     {nav_html}
     <div class="hero-row">
-      <div>
+      <div class="hero-heading">
+        {hero_eyebrow_html}
         <h1 class="hero-title hero-title-flex">{hero_icon}<span>{esc(hero_title)}</span></h1>
-        <div class="hero-meta">{"".join(stats_pills)}</div>
       </div>
       <div class="hero-actions">{wcl_btn}</div>
     </div>
@@ -3897,11 +3884,6 @@ def render_raid_report_page(
 
 <div class="toolbar-sticky">
   <div class="container toolbar-inner">
-    <div class="toolbar-group">
-      <button type="button" class="btn btn-sm" id="btn-expand-all">Expand All</button>
-      <button type="button" class="btn btn-sm" id="btn-collapse-all">Collapse All</button>
-      <button type="button" class="btn btn-sm" id="btn-reset-default">Reset Default</button>
-    </div>
     {jumps_html}
     <div class="toolbar-group toolbar-player">
       {player_select_html}

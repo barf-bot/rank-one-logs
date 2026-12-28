@@ -411,6 +411,30 @@ td.align-right .cell-line {
   gap: 16px;
   flex-wrap: wrap;
 }
+.page-report .hero-row {
+  align-items: flex-end;
+}
+.hero-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.857rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+.hero-eyebrow-sep {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
 
 .hero-meta,
 .index-metrics {
@@ -1403,6 +1427,9 @@ a.player-name:hover {
   flex: 1;
   min-width: 0;
   justify-content: center;
+}
+.page-report .toolbar-jumps {
+  justify-content: flex-start;
 }
 .toolbar-jumps::-webkit-scrollbar { display: none; }
 .jump-pill {

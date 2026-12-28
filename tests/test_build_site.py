@@ -542,10 +542,15 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Attendance &amp; Role Coverage Matrix", players_idx)
             self.assertIn("Role Coverage by Raid", players_idx)
 
-            # Phase 1B: Prev link preserved on 2nd Barrow Deeps run (not 1st!); delta banner removed
-            bd_prev = (out_dir / "reports" / "2026-12-19-barrow-deeps-y8P2rhfAYznKqHMk.html").read_text(encoding="utf-8")
-            self.assertNotIn("Prev: 2026-12-19", bd_prev)
-            self.assertIn("Prev: 2026-12-19", bd)
+            # Report hero header: kills/wipes eyebrow above title, no header pills, no expand/collapse/reset buttons
+            self.assertIn('class="hero-eyebrow"', bd)
+            self.assertLess(bd.index('class="hero-eyebrow"'), bd.index('<h1 class="hero-title'))
+            self.assertNotIn('class="hero-meta"', bd)
+            self.assertNotIn("Uploader:", bd)
+            self.assertNotIn("Prev: 2026-12-19", bd)
+            self.assertNotIn('id="btn-expand-all"', bd)
+            self.assertNotIn('id="btn-collapse-all"', bd)
+            self.assertNotIn('id="btn-reset-default"', bd)
             self.assertNotIn('class="delta-banner"', bd)
             # Readiness tile flags <90% enchants (7/10 = 70% on ZwGK8Ba6CNmJxYWv) red
             self.assertIn("summary-chip-bad", bd)
