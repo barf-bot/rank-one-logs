@@ -19,6 +19,7 @@
       "how_to_fix": "Tank-only Lunar debuff that detonates as Lunar Expulsion on dispel/expiration; move clear of allies before dispelling.",
       "dispel": {
         "school": "Magic",
+        "mode": "controlled",
         "ids": [
           1270650
         ],
@@ -55,6 +56,7 @@
       "how_to_fix": "Tank-only Umbral debuff that detonates as Umbral Expulsion on dispel/expiration; move clear of allies before dispelling.",
       "dispel": {
         "school": "Magic",
+        "mode": "controlled",
         "ids": [
           1270651
         ],
@@ -105,6 +107,7 @@
       "description_source": "in-game",
       "dispel": {
         "school": "Magic",
+        "mode": "controlled",
         "ids": [
           1271352
         ],
@@ -146,6 +149,7 @@
       "how_to_fix": "Ticking Arcane DoT until canceled; run clear of the raid (>=8 yd) and dispel promptly once clear, because removal spawns a Collapsing Star hazard zone.",
       "dispel": {
         "school": "Magic",
+        "mode": "controlled",
         "ids": [
           1271351
         ],

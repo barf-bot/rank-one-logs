@@ -52,7 +52,17 @@
       "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Nature",
-      "how_to_fix": "Use raid cooldowns/dispels/Nature resistance to curb sustained DoT pressure."
+      "how_to_fix": "Use raid cooldowns/dispels/Nature resistance to curb sustained DoT pressure.",
+      "dispel": {
+        "school": "Poison",
+        "mode": "all_capable",
+        "ids": [
+          1289133
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Removes raid-wide Nature swarm Poison DoT"
+      }
     },
     {
       "name": "Moonfire",
@@ -63,7 +73,17 @@
       "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Arcane",
-      "how_to_fix": "78% tank share in clean kills — interrupt/tank-bait properly so non-tanks aren't taking heavy Moonfire."
+      "how_to_fix": "78% tank share in clean kills — interrupt/tank-bait properly so non-tanks aren't taking heavy Moonfire.",
+      "dispel": {
+        "school": "Magic",
+        "mode": "controlled",
+        "ids": [
+          1280468
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Clears Moonfire Magic DoT off tank/targets"
+      }
     },
     {
       "name": "Arcane Wrath",

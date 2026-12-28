@@ -16,7 +16,59 @@
       "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Nature",
-      "how_to_fix": "Move out of Bloom ground/burst effects."
+      "how_to_fix": "Move out of Bloom ground/burst effects.",
+      "dispel": {
+        "school": "Poison",
+        "mode": "all_capable",
+        "ids": [
+          1288559
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Removes Bloom Poison DoT"
+      }
+    },
+    {
+      "name": "Enfeeble",
+      "ids": [
+        1288558
+      ],
+      "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_dot",
+      "applies_to": "all",
+      "school": "Shadow",
+      "how_to_fix": "Decurse Enfeeble promptly.",
+      "dispel": {
+        "school": "Curse",
+        "mode": "all_capable",
+        "ids": [
+          1288558
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Removes Enfeeble Curse"
+      }
+    },
+    {
+      "name": "Wither",
+      "ids": [
+        1288560
+      ],
+      "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_dot",
+      "applies_to": "all",
+      "school": "Nature",
+      "how_to_fix": "Cure Wither disease promptly.",
+      "dispel": {
+        "school": "Disease",
+        "mode": "all_capable",
+        "ids": [
+          1288560
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Removes Wither Disease"
+      }
     },
     {
       "name": "Thorns Aura",

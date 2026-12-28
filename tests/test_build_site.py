@@ -462,10 +462,13 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("data-table", hy20_pa)
             self.assertIn("action-ok-strip", hy20_pa)
             ok_slice = hy20_pa.split("action-ok-strip", 1)[1]
-            for clean_p in ("Barf Yznarf", "Diggo Joysauce", "Joga Bonito"):
+            for clean_p in ("Diggo Joysauce", "Joga Bonito"):
                 self.assertIn(f'data-player="{clean_p}"', ok_slice)
             cards_slice = hy20_pa.split("action-ok-strip", 1)[0]
             self.assertNotIn("Keep current routine", cards_slice)
+            # Barf Yznarf is now flagged on Player Actions for 0 dispels on all-capable bosses
+            self.assertIn('data-player="Barf Yznarf"', cards_slice)
+            self.assertIn("0 dispels ·", cards_slice)
 
             # Delta vs. Last Raid banner removed from raid report pages
             hy1 = (out_dir / "reports" / "2026-12-13-hyjal-summit-KLkwACdrxhWfGYZ1.html").read_text(encoding="utf-8")
@@ -925,6 +928,7 @@ class TestBuildSite(unittest.TestCase):
             anara_html = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
             self.assertIn("Dispel Hazard", anara_html)
             self.assertIn("Dispel: Magic (2-8s)", anara_html)
+            self.assertIn("Controlled", anara_html)
             self.assertIn("https://www.wowhead.com/forever/spell=1271352", anara_html)
             self.assertIn("On dispel", anara_html)
             self.assertIn("Umbral Collapse", anara_html)
@@ -935,6 +939,56 @@ class TestBuildSite(unittest.TestCase):
             m_link = _re.search(r'<a[^>]*href="https://www\.wowhead\.com/forever/spell=1271352"[^>]*>', anara_html)
             self.assertIsNotNone(m_link)
             self.assertNotIn("title=", m_link.group(0))
+
+    def test_dispel_discipline_section_and_boss_cards_on_real_db(self):
+        real_db = REPO_ROOT / "data" / "raids.sqlite"
+        if not real_db.exists():
+            self.skipTest("data/raids.sqlite not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "_site"
+            build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
+            hy2 = (out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
+
+            # Section order: #raid-bosses < #player-action-table < #dispel-discipline < #consumes-and-enchants < #raid-buffs-cooldowns
+            self.assertLess(hy2.index('id="raid-bosses"'), hy2.index('id="player-action-table"'))
+            self.assertLess(hy2.index('id="player-action-table"'), hy2.index('id="dispel-discipline"'))
+            self.assertLess(hy2.index('id="dispel-discipline"'), hy2.index('id="consumes-and-enchants"'))
+            self.assertLess(hy2.index('id="consumes-and-enchants"'), hy2.index('id="raid-buffs-cooldowns"'))
+            self.assertLess(hy2.index('href="#player-action-table"'), hy2.index('href="#dispel-discipline"'))
+            self.assertLess(hy2.index('href="#dispel-discipline"'), hy2.index('href="#consumes-and-enchants"'))
+            self.assertNotIn("data-table", hy2)
+
+            # Dispel Discipline panel content
+            dd = hy2.split('id="dispel-discipline"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("Dispel Discipline", dd)
+            self.assertIn("Naughty List", dd)
+            self.assertIn("Dispel Shoutouts", dd)
+            self.assertIn("dispel-overview-grid", dd)
+            self.assertIn("dispel-boss-grid", dd)
+            self.assertIn("All Capable", dd)
+            self.assertIn("Controlled", dd)
+            self.assertIn("Agnes Sunflame", dd)
+            self.assertIn("Mr Loverlover", dd)
+            self.assertIn("Nyuki One", dd)
+
+            # Boss drawer dispel cards on both farm (Sylvestris) and prog (Wild King, Anara) bosses
+            sylv_drawer = hy2.split('data-boss-drawer="boss-sylvestris-dusksong"', 1)[1].split('data-boss-drawer="', 1)[0]
+            sylv_disp = sylv_drawer.split('class="boss-dispel-grid"', 1)[1].split('class="boss-block-label">Performance', 1)[0]
+            self.assertIn("boss-dispel-card", sylv_disp)
+            self.assertIn("All Capable", sylv_disp)
+            self.assertIn("Naughty (0)", sylv_disp)
+            self.assertIn("Agnes Sunflame", sylv_disp)
+            self.assertNotIn("Mugisan Xii", sylv_disp)  # died early (<35% alive)
+
+            anara_drawer = hy2.split('data-boss-drawer="boss-anara-chillwind"', 1)[1].split('data-boss-drawer="', 1)[0]
+            anara_disp = anara_drawer.split('class="boss-dispel-grid"', 1)[1].split('class="boss-block-label">Performance', 1)[0]
+            self.assertIn("boss-dispel-card", anara_disp)
+            self.assertIn("Controlled", anara_disp)
+            self.assertNotIn("Naughty (0)", anara_disp)
+
+            # Boss Rules page shows mode pill alongside dispel window
+            sylv_page = (out_dir / "bosses" / "3340-sylvestris-dusksong.html").read_text(encoding="utf-8")
+            self.assertIn("All Capable", sylv_page)
 
 
 if __name__ == "__main__":

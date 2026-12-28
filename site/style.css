@@ -4247,6 +4247,164 @@ a.boss-card-name:hover {
   line-height: 1.35;
 }
 
+/* --- Dispel Discipline (raid section & boss drawer cards) --- */
+.dispel-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dispel-board-card {
+  background: var(--bg-card, #171e2d);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.dispel-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dispel-board-title {
+  font-size: 0.786rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.dispel-board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dispel-board-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.dispel-board-player {
+  flex: 0 0 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+.dispel-board-empty {
+  padding: 6px 0;
+  font-size: 0.8125rem;
+}
+.dispel-grid-label {
+  margin: 4px 0 8px;
+}
+.dispel-boss-grid,
+.boss-dispel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.boss-dispel-card {
+  background: var(--bg-card, #171e2d);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.dispel-card-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.dispel-ab-sub {
+  font-size: 0.786rem;
+  color: var(--text-muted, #9aa4b2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.boss-dispel-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.boss-dispel-bar {
+  padding: 3px 8px;
+}
+.boss-dispel-naughty {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px 8px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.75rem;
+}
+.dispel-flag-lbl {
+  flex: 0 0 auto;
+  font-size: 0.688rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 20px;
+}
+.dispel-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+.boss-dispel-naughty .dispel-chip-list {
+  justify-content: flex-start;
+}
+.dispel-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.714rem;
+  line-height: 1.4;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dispel-tag-chip.is-bad {
+  border-color: rgba(240, 86, 86, 0.35);
+  background: rgba(240, 86, 86, 0.12);
+  color: #ffb4b4;
+}
+.dispel-tag-chip.is-warn {
+  border-color: rgba(242, 184, 75, 0.35);
+  background: rgba(242, 184, 75, 0.10);
+  color: #ffd88d;
+}
+.dispel-tag-chip.is-good {
+  border-color: rgba(63, 200, 128, 0.35);
+  background: rgba(63, 200, 128, 0.10);
+  color: #9be8be;
+}
+.dispel-tag-chip.boss-jump:hover {
+  filter: brightness(1.15);
+}
+.dispel-chip-val {
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1239px) {
   .player-overview-grid {
     grid-template-columns: minmax(260px, 0.9fr) minmax(340px, 1.3fr);
@@ -4269,6 +4427,9 @@ a.boss-card-name:hover {
   .boss-grid-detailed,
   .boss-grid-compact,
   .boss-mech-grid,
+  .boss-dispel-grid,
+  .dispel-overview-grid,
+  .dispel-boss-grid,
   .boss-tank-grid,
   .boss-healer-grid,
   .mvp-awards-grid,

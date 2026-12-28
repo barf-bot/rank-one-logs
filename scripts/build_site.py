@@ -1832,6 +1832,224 @@ def _render_boss_mechanics_cards(
     )
 
 
+_DISPEL_SCHOOL_PILL = {
+    "Magic": "pill-blue",
+    "Curse": "pill-spread",
+    "Poison": "pill-kill",
+    "Disease": "pill-med",
+}
+
+
+def _has_dispel_tables(conn: sqlite3.Connection) -> bool:
+    rows = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('dispel_summary', 'dispel_participants')"
+    ).fetchall()
+    return len(rows) == 2
+
+
+def _dispel_school_pill(school: str) -> str:
+    sch = (school or "").strip()
+    if not sch:
+        return ""
+    tok = sch.split("/")[0].strip()
+    cls = _DISPEL_SCHOOL_PILL.get(tok, "pill-neutral")
+    return render_badge(sch, cls)
+
+
+def _dispel_mode_pill(mode: str) -> str:
+    if mode == "controlled":
+        return (
+            '<span class="pill pill-spread" '
+            'title="Assigned/timed dispel — non-dispellers are not flagged">'
+            "Controlled</span>"
+        )
+    return (
+        '<span class="pill pill-blue" '
+        'title="All capable non-tank classes expected to help">'
+        "All Capable</span>"
+    )
+
+
+def _render_dispel_card_html(
+    ds_row: sqlite3.Row,
+    participants: list[sqlite3.Row],
+    roster: RosterLookup,
+    icons: IconCatalog,
+    *,
+    boss_header_html: str = "",
+    compact: bool = False,
+) -> tuple[str, set[str]]:
+    ab_nm = ds_row["ability_name"] or ""
+    sch = ds_row["school"] or ""
+    mode = ds_row["mode"] or "all_capable"
+    apps = int(ds_row["applications"] or 0)
+    disp = int(ds_row["dispels"] or 0)
+    med = ds_row["median_delay_s"]
+    fast_cnt = int(ds_row["too_fast_count"] or 0)
+    slow_cnt = int(ds_row["too_slow_count"] or 0)
+    tf = float(ds_row["too_fast_s"] or 0.0)
+    ts = float(ds_row["too_slow_s"] or 0.0)
+
+    ab_ic = icons.ability_icon_html(ab_nm, 16)
+    head_left = boss_header_html if boss_header_html else f'<span class="boss-mech-title">{ab_ic}<span class="boss-mech-name">{esc(ab_nm)}</span></span>'
+    head_right = f'<span class="dispel-card-pills">{_dispel_school_pill(sch)}{_dispel_mode_pill(mode)}</span>'
+
+    stats_bits = [f"<span><strong>{apps}</strong> apps</span>", f"<span><strong>{disp}</strong> disp</span>"]
+    if med is not None:
+        stats_bits.append(f"<span><strong>{float(med):.1f}s</strong> med</span>")
+    if fast_cnt > 0 and tf > 0:
+        stats_bits.append(f'<span class="flag-bad"><strong>{fast_cnt}</strong> fast &lt;{tf:g}s</span>')
+    if slow_cnt > 0 and ts > 0:
+        stats_bits.append(f'<span class="flag-warn"><strong>{slow_cnt}</strong> slow &gt;{ts:g}s</span>')
+
+    active_disp = [p for p in participants if int(p["dispels"] or 0) > 0]
+    naughty = [p for p in participants if (p["status"] or "") == "naughty"]
+    low = [p for p in participants if (p["status"] or "") == "low"]
+    card_players: set[str] = set()
+
+    bars_html = ""
+    if active_disp:
+        shown_disp = active_disp[:4] if compact else active_disp[:8]
+        max_d = max(int(p["dispels"] or 0) for p in active_disp) or 1
+        bar_rows: list[str] = []
+        for p in shown_disp:
+            pnm = p["player_name"]
+            card_players.add(pnm)
+            cnt = int(p["dispels"] or 0)
+            fcnt = int(p["fast_dispels"] or 0)
+            st = p["status"] or "ok"
+            cls_low = (p["class"] or roster.cls(pnm) or "").lower()
+            cls_mod = f"cls-bar-{cls_low}" if cls_low in CLASS_NAMES else "cls-bar-default"
+            pw = max(0.0, min(100.0, cnt / max_d * 100.0))
+            p_chip = render_player_chip(
+                pnm, roster, icons, size=13,
+                role_override=p["role"], cls_override=p["class"], spec_override=p["spec"],
+            )
+            tag_html = ""
+            if st == "praise":
+                tag_html = '<span class="pill pill-ok pill-mini" title="Standout dispeller">★</span>'
+            elif st == "naughty" and fcnt > 0:
+                tag_html = f'<span class="pill pill-high pill-mini">{fcnt}x &lt;{tf:g}s</span>'
+            elif fcnt > 0 and tf > 0:
+                tag_html = f'<span class="pill pill-med pill-mini">{fcnt}x fast</span>'
+            elif st == "low":
+                tag_html = '<span class="pill pill-med pill-mini">low</span>'
+            dp_row = f' data-players="|{esc(pnm)}|"'
+            ds_row_attr = _specs_attr(players={pnm}, roster=roster)
+            bar_rows.append(
+                f'<div class="boss-meter-row boss-dispel-bar {cls_mod} filterable-card"{dp_row}{ds_row_attr}>'
+                f'<span class="boss-meter-fill" style="width:{pw:.1f}%"></span>'
+                f'<div class="boss-meter-inner">'
+                f'<span class="boss-meter-left">{p_chip}{tag_html}</span>'
+                f'<span class="boss-meter-right"><span class="boss-meter-val">{cnt}</span></span>'
+                f"</div></div>"
+            )
+        bars_html = f'<div class="boss-dispel-bar-list">{"".join(bar_rows)}</div>'
+
+    flags_rows: list[str] = []
+    if mode == "all_capable":
+        zero_naughty = [p for p in naughty if int(p["dispels"] or 0) == 0]
+        if zero_naughty:
+            z_chips: list[str] = []
+            for p in zero_naughty:
+                pnm = p["player_name"]
+                card_players.add(pnm)
+                chip = render_player_chip(
+                    pnm, roster, icons, size=13,
+                    role_override=p["role"], cls_override=p["class"], spec_override=p["spec"],
+                )
+                z_chips.append(f'<span class="dispel-tag-chip is-bad">{chip}</span>')
+            flags_rows.append(
+                f'<div class="boss-dispel-naughty"><span class="dispel-flag-lbl flag-bad">Naughty (0)</span>'
+                f'<div class="dispel-chip-list">{"".join(z_chips)}</div></div>'
+            )
+        if low:
+            l_chips: list[str] = []
+            for p in low:
+                pnm = p["player_name"]
+                card_players.add(pnm)
+                det = p["detail"] or f"{p['dispels']} low"
+                chip = render_player_chip(
+                    pnm, roster, icons, size=13,
+                    role_override=p["role"], cls_override=p["class"], spec_override=p["spec"],
+                )
+                l_chips.append(f'<span class="dispel-tag-chip is-warn" title="{esc(det)}">{chip}<span class="dispel-chip-val">{esc(det)}</span></span>')
+            flags_rows.append(
+                f'<div class="boss-dispel-naughty"><span class="dispel-flag-lbl flag-warn">Low</span>'
+                f'<div class="dispel-chip-list">{"".join(l_chips)}</div></div>'
+            )
+    elif naughty:
+        f_chips: list[str] = []
+        for p in naughty:
+            pnm = p["player_name"]
+            card_players.add(pnm)
+            det = p["detail"] or "fast"
+            chip = render_player_chip(
+                pnm, roster, icons, size=13,
+                role_override=p["role"], cls_override=p["class"], spec_override=p["spec"],
+            )
+            f_chips.append(f'<span class="dispel-tag-chip is-bad" title="Dispelled too fast">{chip}<span class="dispel-chip-val">{esc(det)}</span></span>')
+        flags_rows.append(
+            f'<div class="boss-dispel-naughty"><span class="dispel-flag-lbl flag-bad">Too Fast</span>'
+            f'<div class="dispel-chip-list">{"".join(f_chips)}</div></div>'
+        )
+
+    dp = f' data-players="|{"|".join(sorted(card_players))}|"' if card_players else ""
+    ds = _specs_attr(players=card_players, roster=roster)
+    card_html = (
+        f'<article class="boss-dispel-card filterable-card"{dp}{ds}>'
+        f'<div class="boss-mech-head">{head_left}{head_right}</div>'
+        f'<div class="boss-mech-meta">{" · ".join(stats_bits)}</div>'
+        f"{bars_html}"
+        f'{"".join(flags_rows)}'
+        f"</article>"
+    )
+    return card_html, card_players
+
+
+def _render_boss_dispels_block(
+    conn: sqlite3.Connection,
+    code: str,
+    eid: int,
+    roster: RosterLookup,
+    icons: IconCatalog,
+) -> tuple[str, set[str]]:
+    if not _has_dispel_tables(conn):
+        return "", set()
+    sum_rows = conn.execute(
+        """SELECT * FROM dispel_summary
+           WHERE report_code = ? AND encounter_id = ?
+           ORDER BY naughty_count DESC, applications DESC, ability_name ASC""",
+        (code, eid),
+    ).fetchall()
+    if not sum_rows:
+        return "", set()
+    parts_by_ab: dict[str, list[sqlite3.Row]] = {}
+    for pr in conn.execute(
+        """SELECT * FROM dispel_participants
+           WHERE report_code = ? AND encounter_id = ?
+           ORDER BY dispels DESC, LOWER(player_name) ASC""",
+        (code, eid),
+    ).fetchall():
+        parts_by_ab.setdefault(pr["ability_name"], []).append(pr)
+
+    cards: list[str] = []
+    players: set[str] = set()
+    for sr in sum_rows:
+        chtml, cp = _render_dispel_card_html(
+            sr, parts_by_ab.get(sr["ability_name"], []), roster, icons,
+        )
+        cards.append(chtml)
+        players.update(cp)
+    return (
+        f'<div class="boss-block">'
+        f'<div class="boss-block-label">Dispels</div>'
+        f'<div class="boss-dispel-grid">{"".join(cards)}</div>'
+        f"</div>",
+        players,
+    )
+
+
 def _render_boss_performance_block(
     conn: sqlite3.Connection,
     code: str,
@@ -2252,6 +2470,12 @@ def _render_boss_deep_dive_body(
         blocks.append(mechs_html)
         sec_players.update(mechs_p)
 
+    # Dispel discipline cards (all-capable vs controlled)
+    disp_html, disp_p = _render_boss_dispels_block(conn, code, eid, roster, icons)
+    if disp_html:
+        blocks.append(disp_html)
+        sec_players.update(disp_p)
+
     # Unified Performance (DPS meters + Tank & Healer cards)
     perf_html, perf_p = _render_boss_performance_block(conn, code, enc, roster, icons)
     if perf_html:
@@ -2455,6 +2679,11 @@ def _render_farm_boss_drawer_body(
         ann_html, ann_p = render_annotations_block(boss_annotations, roster, icons)
         parts.append(ann_html)
         sec_players.update(ann_p)
+
+    disp_html, disp_p = _render_boss_dispels_block(conn, code, enc["encounter_id"], roster, icons)
+    if disp_html:
+        parts.append(disp_html)
+        sec_players.update(disp_p)
 
     perf_html, perf_p = _render_boss_performance_block(conn, code, enc, roster, icons)
     if perf_html:
@@ -3330,6 +3559,28 @@ def _render_action_gap_row(gap: dict[str, Any], icons: IconCatalog) -> str:
                 f"Fast dispel · {esc(d_ab)}",
                 f'<span class="action-gap-val flag-bad">{esc(detail_s)}</span>',
             )
+        m0 = re.match(r"^0 dispels on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
+        if m0:
+            left_s, detail_s = m0.group(1).strip(), m0.group(2).strip()
+            if re.match(r"^\d+\s+bosses?$", left_s, re.IGNORECASE):
+                return _pair_row(
+                    ic,
+                    f"0 dispels · {esc(detail_s)}",
+                    f'<span class="action-gap-val flag-bad">{esc(left_s)}</span>',
+                )
+            return _pair_row(
+                ic,
+                f"0 dispels · {esc(left_s)}",
+                f'<span class="action-gap-val flag-bad">0 ({esc(detail_s)})</span>',
+            )
+        ml = re.match(r"^Low dispels on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
+        if ml:
+            d_ab, detail_s = ml.group(1).strip(), ml.group(2).strip()
+            return _pair_row(
+                ic,
+                f"Low dispels · {esc(d_ab)}",
+                f'<span class="action-gap-val flag-warn">{esc(detail_s)}</span>',
+            )
         return _full_row(ic, esc(text))
 
     if kind == "deaths":
@@ -3459,6 +3710,214 @@ def _render_player_actions_section(
         f'<span class="badge-group">{"".join(badge_bits)}</span>'
         f"</summary>"
         f'<div class="section-body">{"".join(body_parts)}</div>'
+        f"</details>"
+    )
+    return sec_html, sec_players
+
+
+def _render_dispel_discipline_section(
+    conn: sqlite3.Connection,
+    code: str,
+    boss_targets: dict[int, str],
+    roster: RosterLookup,
+    icons: IconCatalog,
+) -> tuple[str, set[str]]:
+    if not _has_dispel_tables(conn):
+        return "", set()
+    sum_rows = conn.execute(
+        """SELECT * FROM dispel_summary
+           WHERE report_code = ?
+           ORDER BY naughty_count DESC, applications DESC, encounter_name ASC, ability_name ASC""",
+        (code,),
+    ).fetchall()
+    if not sum_rows:
+        return "", set()
+
+    part_rows = conn.execute(
+        """SELECT * FROM dispel_participants
+           WHERE report_code = ?
+           ORDER BY dispels DESC, LOWER(player_name) ASC""",
+        (code,),
+    ).fetchall()
+    parts_by_key: dict[tuple[int, str], list[sqlite3.Row]] = {}
+    naughty_by_player: dict[str, dict[str, Any]] = {}
+    praise_by_player: dict[str, dict[str, Any]] = {}
+    low_players_set: set[str] = set()
+    sec_players: set[str] = set()
+
+    for pr in part_rows:
+        eid = int(pr["encounter_id"])
+        ab = pr["ability_name"] or ""
+        parts_by_key.setdefault((eid, ab), []).append(pr)
+        pnm = pr["player_name"] or ""
+        if not pnm:
+            continue
+        sec_players.add(pnm)
+        st = pr["status"] or "ok"
+        bname = (pr["encounter_name"] or f"Encounter {eid}").split(",")[0].strip()
+        target_id = boss_targets.get(eid) or ""
+        if st in ("naughty", "low"):
+            if st == "low":
+                low_players_set.add(pnm)
+            entry = naughty_by_player.setdefault(pnm, {
+                "name": pnm, "class": pr["class"], "spec": pr["spec"], "role": pr["role"],
+                "naughty_cnt": 0, "low_cnt": 0, "items": [],
+            })
+            if st == "naughty":
+                entry["naughty_cnt"] += 1
+            else:
+                entry["low_cnt"] += 1
+            dcnt = int(pr["dispels"] or 0)
+            det = pr["detail"] or ("0" if dcnt == 0 else str(dcnt))
+            if det == "0 dispels":
+                det = "0"
+            elif " vs " in det and det.endswith(" avg"):
+                det = det.replace(" vs ", "/").replace(" avg", "")
+            entry["items"].append((st, eid, target_id, bname, ab, det))
+        elif st == "praise":
+            entry = praise_by_player.setdefault(pnm, {
+                "name": pnm, "class": pr["class"], "spec": pr["spec"], "role": pr["role"],
+                "total": 0, "items": [],
+            })
+            dcnt = int(pr["dispels"] or 0)
+            entry["total"] += dcnt
+            det = f"{dcnt} clean" if (pr["mode"] == "controlled" and int(pr["fast_dispels"] or 0) == 0) else str(dcnt)
+            entry["items"].append((eid, target_id, bname, ab, det))
+
+    def _jump_chip(target_id: str, bname: str, ab: str, det: str, tone_cls: str) -> str:
+        inner = f"{esc(bname)} · {esc(ab)} <strong>{esc(det)}</strong>"
+        if target_id:
+            return f'<a class="dispel-tag-chip {tone_cls} boss-jump" href="#{esc(target_id)}" data-jump-target="{esc(target_id)}">{inner}</a>'
+        return f'<span class="dispel-tag-chip {tone_cls}">{inner}</span>'
+
+    # 1. Naughty List card
+    naughty_sorted = sorted(
+        naughty_by_player.values(),
+        key=lambda e: (-e["naughty_cnt"], -e["low_cnt"], e["name"].lower()),
+    )
+    if naughty_sorted:
+        n_rows: list[str] = []
+        for e in naughty_sorted:
+            pnm = e["name"]
+            p_chip = render_player_chip(
+                pnm, roster, icons, size=14,
+                role_override=e["role"], cls_override=e["class"], spec_override=e["spec"],
+            )
+            tag_chips = [
+                _jump_chip(tid, bn, ab, det, "is-bad" if st == "naughty" else "is-warn")
+                for st, _eid, tid, bn, ab, det in e["items"]
+            ]
+            dp_r = f' data-players="|{esc(pnm)}|"'
+            ds_r = _specs_attr(players={pnm}, roster=roster)
+            n_rows.append(
+                f'<div class="dispel-board-row filterable-card"{dp_r}{ds_r}>'
+                f'<span class="dispel-board-player">{p_chip}</span>'
+                f'<div class="dispel-chip-list">{"".join(tag_chips)}</div>'
+                f"</div>"
+            )
+        naughty_body = f'<div class="dispel-board-list">{"".join(n_rows)}</div>'
+    else:
+        naughty_body = f'<div class="dispel-board-empty">{render_badge("All clear — nobody on the naughty list", "pill-ok")}</div>'
+
+    naughty_card = (
+        '<article class="dispel-board-card">'
+        f'<div class="dispel-board-head"><span class="dispel-board-title">Naughty List</span>'
+        f'{render_badge(str(len([e for e in naughty_sorted if e["naughty_cnt"] > 0])), "pill-high" if any(e["naughty_cnt"] > 0 for e in naughty_sorted) else "pill-ok")}</div>'
+        f"{naughty_body}"
+        "</article>"
+    )
+
+    # 2. Dispel Shoutouts card
+    praise_sorted = sorted(
+        praise_by_player.values(),
+        key=lambda e: (-e["total"], e["name"].lower()),
+    )
+    if praise_sorted:
+        p_rows: list[str] = []
+        for e in praise_sorted:
+            pnm = e["name"]
+            p_chip = render_player_chip(
+                pnm, roster, icons, size=14,
+                role_override=e["role"], cls_override=e["class"], spec_override=e["spec"],
+            )
+            tag_chips = [
+                _jump_chip(tid, bn, ab, det, "is-good")
+                for _eid, tid, bn, ab, det in e["items"]
+            ]
+            dp_r = f' data-players="|{esc(pnm)}|"'
+            ds_r = _specs_attr(players={pnm}, roster=roster)
+            p_rows.append(
+                f'<div class="dispel-board-row filterable-card"{dp_r}{ds_r}>'
+                f'<span class="dispel-board-player">{p_chip}</span>'
+                f'<div class="dispel-chip-list">{"".join(tag_chips)}</div>'
+                f"</div>"
+            )
+        praise_body = f'<div class="dispel-board-list">{"".join(p_rows)}</div>'
+    else:
+        praise_body = '<div class="dispel-board-empty muted">No standout dispel totals logged.</div>'
+
+    praise_card = (
+        '<article class="dispel-board-card">'
+        f'<div class="dispel-board-head"><span class="dispel-board-title">Dispel Shoutouts</span>'
+        f'{render_badge(str(len(praise_sorted)), "pill-ok" if praise_sorted else "pill-neutral")}</div>'
+        f"{praise_body}"
+        "</article>"
+    )
+
+    # 3. Per-boss dispel breakdown cards
+    boss_cards: list[str] = []
+    for sr in sum_rows:
+        eid = int(sr["encounter_id"])
+        ab_nm = sr["ability_name"] or ""
+        bname = sr["encounter_name"] or f"Encounter {eid}"
+        b_short = bname.split(",")[0].strip()
+        b_ic = icons.boss_icon_html(bname, 16, encounter_id=eid)
+        ab_ic = icons.ability_icon_html(ab_nm, 14)
+        tid = boss_targets.get(eid) or ""
+        b_lbl = (
+            f'<a class="boss-jump boss-mech-name" href="#{esc(tid)}" data-jump-target="{esc(tid)}">{esc(b_short)}</a>'
+            if tid
+            else f'<span class="boss-mech-name">{esc(b_short)}</span>'
+        )
+        boss_hdr = (
+            f'<span class="boss-mech-title">{b_ic}{b_lbl}'
+            f'<span class="muted">·</span>{ab_ic}<span class="dispel-ab-sub">{esc(ab_nm)}</span></span>'
+        )
+        chtml, cp = _render_dispel_card_html(
+            sr, parts_by_key.get((eid, ab_nm), []), roster, icons,
+            boss_header_html=boss_hdr, compact=True,
+        )
+        boss_cards.append(chtml)
+        sec_players.update(cp)
+
+    n_naughty_players = sum(1 for e in naughty_sorted if e["naughty_cnt"] > 0)
+    n_low_only = sum(1 for e in naughty_sorted if e["naughty_cnt"] == 0 and e["low_cnt"] > 0)
+    badges: list[str] = []
+    if n_naughty_players:
+        badges.append(render_badge(f"{n_naughty_players} naughty", "pill-high"))
+    if n_low_only:
+        badges.append(render_badge(f"{n_low_only} low", "pill-med"))
+    if praise_sorted:
+        badges.append(render_badge(f"{len(praise_sorted)} praised", "pill-ok"))
+    if not badges:
+        badges.append(render_badge("All clean", "pill-ok"))
+
+    body_html = (
+        f'<div class="dispel-overview-grid">{naughty_card}{praise_card}</div>'
+        f'<div class="boss-sub-label dispel-grid-label">By Boss</div>'
+        f'<div class="dispel-boss-grid">{"".join(boss_cards)}</div>'
+    )
+    dp = f' data-players="|{"|".join(sorted(sec_players))}|"' if sec_players else ""
+    ds = _specs_attr(players=sec_players, roster=roster)
+    sec_html = (
+        f'<details class="report-section kind-dispels" id="dispel-discipline" data-default-open="false"{dp}{ds}>'
+        f'<summary class="section-summary">'
+        f'<span class="chev" aria-hidden="true"></span>'
+        f'<span class="section-title-wrap"><span class="section-title">Dispel Discipline</span></span>'
+        f'<span class="player-dot" title="Contains highlighted player" aria-hidden="true"></span>'
+        f'<span class="badge-group">{"".join(badges)}</span>'
+        f"</summary>"
+        f'<div class="section-body">{body_html}</div>'
         f"</details>"
     )
     return sec_html, sec_players
@@ -4070,6 +4529,11 @@ def render_raid_report_page(
     if pa_html:
         sections_html.append(pa_html)
         jump_items.append(("player-action-table", "Actions"))
+
+    disp_html, _ = _render_dispel_discipline_section(conn, code, boss_targets, roster, icons)
+    if disp_html:
+        sections_html.append(disp_html)
+        jump_items.append(("dispel-discipline", "Dispels"))
 
     r_html, _ = _render_readiness_section(readiness_rows, roster, icons)
     if r_html:

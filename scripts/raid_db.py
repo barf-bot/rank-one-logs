@@ -87,6 +87,8 @@ REPORT_SCOPED_TABLES = (
     "mechanics",
     "mechanic_offenders",
     "mechanic_faults",
+    "dispel_summary",
+    "dispel_participants",
     "clump_events",
     "tank_armor_shred",
     "add_switches",
@@ -170,6 +172,7 @@ CREATE TABLE mechanic_rules (
     fault_label_plural TEXT DEFAULT '',
     fault_config_json TEXT DEFAULT '{}',
     dispel_school TEXT DEFAULT '',
+    dispel_mode TEXT DEFAULT '',
     dispel_too_fast_s REAL,
     dispel_too_slow_s REAL,
     dispel_on_dispel TEXT DEFAULT '',
@@ -1024,12 +1027,65 @@ CREATE TABLE report_annotations (
     PRIMARY KEY (report_code, id)
 );
 
+CREATE TABLE dispel_summary (
+    report_code TEXT NOT NULL,
+    raid_date TEXT,
+    encounter_id INTEGER NOT NULL,
+    encounter_name TEXT,
+    ability_name TEXT NOT NULL,
+    school TEXT DEFAULT '',
+    mode TEXT DEFAULT 'all_capable',
+    applications INTEGER DEFAULT 0,
+    dispels INTEGER DEFAULT 0,
+    self_dispels INTEGER DEFAULT 0,
+    deaths INTEGER DEFAULT 0,
+    too_fast_s REAL,
+    too_slow_s REAL,
+    median_delay_s REAL,
+    too_fast_count INTEGER DEFAULT 0,
+    good_window_count INTEGER DEFAULT 0,
+    too_slow_count INTEGER DEFAULT 0,
+    eligible_count INTEGER DEFAULT 0,
+    fair_share REAL DEFAULT 0.0,
+    on_dispel TEXT DEFAULT '',
+    explanation TEXT DEFAULT '',
+    naughty_count INTEGER DEFAULT 0,
+    low_count INTEGER DEFAULT 0,
+    praise_count INTEGER DEFAULT 0,
+    PRIMARY KEY (report_code, encounter_id, ability_name)
+);
+
+CREATE TABLE dispel_participants (
+    report_code TEXT NOT NULL,
+    raid_date TEXT,
+    encounter_id INTEGER NOT NULL,
+    encounter_name TEXT,
+    ability_name TEXT NOT NULL,
+    school TEXT DEFAULT '',
+    mode TEXT DEFAULT 'all_capable',
+    player_name TEXT NOT NULL,
+    class TEXT DEFAULT '',
+    spec TEXT DEFAULT '',
+    role TEXT DEFAULT '',
+    dispels INTEGER DEFAULT 0,
+    fast_dispels INTEGER DEFAULT 0,
+    self_dispels INTEGER DEFAULT 0,
+    eligible INTEGER DEFAULT 0,
+    alive_pct REAL,
+    status TEXT DEFAULT 'ok',
+    detail TEXT DEFAULT '',
+    PRIMARY KEY (report_code, encounter_id, ability_name, player_name)
+);
+
 CREATE INDEX idx_perf_player_date ON player_performance(player_name, raid_date);
 CREATE INDEX idx_deaths_player_date ON deaths(player_name, raid_date);
 CREATE INDEX idx_deaths_enc_fight ON deaths(report_code, encounter_id, fight_id);
 CREATE INDEX idx_offenders_player_flag ON mechanic_offenders(player_name, flagged);
 CREATE INDEX idx_mech_faults_enc ON mechanic_faults(report_code, encounter_id, ability_name);
 CREATE INDEX idx_mech_faults_player ON mechanic_faults(player_name, encounter_id);
+CREATE INDEX idx_dispel_sum_enc ON dispel_summary(report_code, encounter_id);
+CREATE INDEX idx_dispel_part_enc ON dispel_participants(report_code, encounter_id);
+CREATE INDEX idx_dispel_part_player_status ON dispel_participants(player_name, status);
 CREATE INDEX idx_casts_player_ability ON ability_casts(player_name, ability_name);
 CREATE INDEX idx_debuff_casters_report ON raid_debuff_casters(report_code, debuff_name);
 CREATE INDEX idx_gear_player_report ON player_gear(player_name, report_code);
@@ -1395,6 +1451,7 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 str(fr.get("label_plural") or ""),
                 json.dumps(fr, ensure_ascii=False) if fr else "{}",
                 str(ds.get("school") or ""),
+                str(ds.get("mode") or ""),
                 float(ds["too_fast_s"]) if ds.get("too_fast_s") is not None else None,
                 float(ds["too_slow_s"]) if ds.get("too_slow_s") is not None else None,
                 str(ds.get("on_dispel") or ""),
@@ -1431,8 +1488,8 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
             base_nt_dpm, base_nt_pull, base_tank_dpm, base_hit_pct, how_to_fix,
             description, description_source, source,
             fault_type, fault_label_singular, fault_label_plural, fault_config_json,
-            dispel_school, dispel_too_fast_s, dispel_too_slow_s, dispel_on_dispel, dispel_config_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            dispel_school, dispel_mode, dispel_too_fast_s, dispel_too_slow_s, dispel_on_dispel, dispel_config_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         mech_rows,
     )
     if link_rows:
@@ -1564,6 +1621,15 @@ def validate_encounter_rules(ref_dir: str = common.REF_DIR) -> list[str]:
                         for tok in school_str.split("/"):
                             if tok.strip() not in valid_dispel_tokens:
                                 errors.append(f"{ctx}: invalid dispel.school token {tok.strip()!r}")
+                    dmode = dspec.get("mode")
+                    if dmode is not None and str(dmode).strip().lower() not in mech_mod.DISPEL_MODES:
+                        errors.append(f"{ctx}: invalid dispel.mode {dmode!r} (expected one of {mech_mod.DISPEL_MODES})")
+                    dexcl = dspec.get("exclude_roles")
+                    if dexcl is not None and (not isinstance(dexcl, list) or not all(isinstance(x, str) for x in dexcl)):
+                        errors.append(f"{ctx}: dispel.exclude_roles must be a list of strings")
+                    dmin = dspec.get("min_apps_to_flag")
+                    if dmin is not None and (not isinstance(dmin, int) or isinstance(dmin, bool) or dmin < 1):
+                        errors.append(f"{ctx}: dispel.min_apps_to_flag must be an integer >= 1")
                     tf = dspec.get("too_fast_s", 0.0)
                     ts = dspec.get("too_slow_s")
                     if not isinstance(tf, (int, float)) or isinstance(tf, bool) or tf < 0:
@@ -3408,6 +3474,90 @@ def _ingest_report_conn(
             clump_rows,
         )
 
+        # Dispel discipline summary & participants (fight-aware all_capable vs controlled)
+        disp_sum_rows = []
+        disp_part_rows = []
+        for dm in (mech_res.get("dispels") or []):
+            if int(dm.get("applications") or 0) == 0 and int(dm.get("dispels") or 0) == 0:
+                continue
+            ab_nm = str(dm.get("ability") or "")
+            sch = str(dm.get("school") or "")
+            dmode = str(dm.get("mode") or "all_capable")
+            naughty_l = dm.get("naughty_list") or []
+            low_l = dm.get("low_list") or []
+            praise_l = dm.get("praise_list") or []
+            disp_sum_rows.append((
+                code,
+                rdate,
+                eid,
+                ename,
+                ab_nm,
+                sch,
+                dmode,
+                int(dm.get("applications") or 0),
+                int(dm.get("dispels") or 0),
+                int(dm.get("self_dispels") or 0),
+                int(dm.get("deaths") or 0),
+                float(dm["too_fast_s"]) if dm.get("too_fast_s") is not None else None,
+                float(dm["too_slow_s"]) if dm.get("too_slow_s") is not None else None,
+                float(dm["median_delay_s"]) if dm.get("median_delay_s") is not None else None,
+                int(dm.get("too_fast_count") or 0),
+                int(dm.get("good_window_count") or 0),
+                int(dm.get("too_slow_count") or 0),
+                int(dm.get("eligible_count") or 0),
+                float(dm.get("fair_share") or 0.0),
+                str(dm.get("on_dispel") or ""),
+                str(dm.get("explanation") or ""),
+                len(naughty_l),
+                len(low_l),
+                len(praise_l),
+            ))
+            for pt in (dm.get("participants") or []):
+                pnm = str(pt.get("player_name") or "")
+                if not pnm:
+                    continue
+                disp_part_rows.append((
+                    code,
+                    rdate,
+                    eid,
+                    ename,
+                    ab_nm,
+                    sch,
+                    dmode,
+                    pnm,
+                    str(pt.get("class") or ""),
+                    str(pt.get("spec") or ""),
+                    str(pt.get("role") or ""),
+                    int(pt.get("dispels") or 0),
+                    int(pt.get("fast_dispels") or 0),
+                    int(pt.get("self_dispels") or 0),
+                    1 if pt.get("eligible") else 0,
+                    float(pt["alive_pct"]) if pt.get("alive_pct") is not None else None,
+                    str(pt.get("status") or "ok"),
+                    str(pt.get("detail") or ""),
+                ))
+        if disp_sum_rows:
+            cur.executemany(
+                """INSERT OR REPLACE INTO dispel_summary (
+                    report_code, raid_date, encounter_id, encounter_name, ability_name,
+                    school, mode, applications, dispels, self_dispels, deaths,
+                    too_fast_s, too_slow_s, median_delay_s,
+                    too_fast_count, good_window_count, too_slow_count,
+                    eligible_count, fair_share, on_dispel, explanation,
+                    naughty_count, low_count, praise_count
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                disp_sum_rows,
+            )
+        if disp_part_rows:
+            cur.executemany(
+                """INSERT OR REPLACE INTO dispel_participants (
+                    report_code, raid_date, encounter_id, encounter_name, ability_name,
+                    school, mode, player_name, class, spec, role,
+                    dispels, fast_dispels, self_dispels, eligible, alive_pct, status, detail
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                disp_part_rows,
+            )
+
         # Tank armor shred (per fight + non-tank swap hits)
         ts_obj = mech_res.get("tank_swap") or {}
         nt_hits_json = json.dumps(ts_obj.get("non_tank_hits") or [], ensure_ascii=False)
@@ -3760,11 +3910,11 @@ def build_db(
                     r[1] for r in conn.execute("PRAGMA table_info(mechanic_rules)").fetchall()
                 } if "mechanic_rules" in tables_present else set()
                 has_new_schema = (
-                    {"roster_members", "roster_aliases", "player_gear_diff", "mechanic_faults", "mechanic_links"}.issubset(tables_present)
+                    {"roster_members", "roster_aliases", "player_gear_diff", "mechanic_faults", "mechanic_links", "dispel_summary", "dispel_participants"}.issubset(tables_present)
                     and "actors_json" in clump_cols
                     and "attribution_mode" in mech_cols
                     and "fault_count" in off_cols
-                    and {"fault_type", "mechanic_kind", "spell_ids_json", "dispel_school"}.issubset(mrule_cols)
+                    and {"fault_type", "mechanic_kind", "spell_ids_json", "dispel_school", "dispel_mode"}.issubset(mrule_cols)
                 )
                 if has_new_schema:
                     conn.execute("PRAGMA journal_mode = DELETE")
@@ -5000,6 +5150,7 @@ def query_rules(conn: sqlite3.Connection, encounter: str | None = None) -> str:
         for m in mechs:
             mkind = (m["mechanic_kind"] if "mechanic_kind" in mcols else "") or "-"
             dsch = (m["dispel_school"] if "dispel_school" in mcols else "") or ""
+            dmode = (m["dispel_mode"] if "dispel_mode" in mcols else "") or ""
             if dsch:
                 tf = m["dispel_too_fast_s"] if "dispel_too_fast_s" in mcols else None
                 ts = m["dispel_too_slow_s"] if "dispel_too_slow_s" in mcols else None
@@ -5009,7 +5160,8 @@ def query_rules(conn: sqlite3.Connection, encounter: str | None = None) -> str:
                     win = f"<={ts:g}s"
                 else:
                     win = ""
-                disp_s = f"{dsch} ({win})" if win else dsch
+                mode_tag = " [ctrl]" if dmode == "controlled" else (" [all]" if dmode == "all_capable" else "")
+                disp_s = (f"{dsch} ({win})" if win else dsch) + mode_tag
             else:
                 disp_s = "-"
             table_rows.append([

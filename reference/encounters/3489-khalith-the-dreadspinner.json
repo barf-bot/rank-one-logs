@@ -27,7 +27,17 @@
       "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Nature",
-      "how_to_fix": "Heavy raid-wide Nature blight (100% hit rate in clean kills); prioritize cleanses/dispels and steady raid healing."
+      "how_to_fix": "Heavy raid-wide Nature blight (100% hit rate in clean kills); prioritize cleanses/dispels and steady raid healing.",
+      "dispel": {
+        "school": "Poison",
+        "mode": "all_capable",
+        "ids": [
+          1292328
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Removes raid-wide Nature blight Poison DoT"
+      }
     }
   ],
   "priority_adds": [

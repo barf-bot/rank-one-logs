@@ -1815,6 +1815,99 @@ class UtilityRaidBuffsTests(unittest.TestCase):
         self.assertFalse(any("overwritten" in m or "Non-stacking" in m for m in by_n["Mag"]["missing"]))
         self.assertFalse(any("overwritten" in m or "Non-stacking" in m for m in by_n["Rog"]["missing"]))
 
+    def test_dispel_modes_all_capable_vs_controlled(self):
+        from analyzers import mechanics as mech_mod
+        players = [
+            {"id": 1, "name": "MageA", "class": "Mage", "spec": "Mage-Fire", "role": "dps"},
+            {"id": 2, "name": "MageDead", "class": "Mage", "spec": "Mage-Arcane", "role": "dps"},
+            {"id": 3, "name": "DruidResto", "class": "Druid", "spec": "Druid-Restoration", "role": "healer"},
+            {"id": 4, "name": "DruidTank", "class": "Druid", "spec": "Druid-Guardian", "role": "tank"},
+            {"id": 5, "name": "DruidSlacker", "class": "Druid", "spec": "Druid-Balance", "role": "dps"},
+            {"id": 6, "name": "WarriorDps", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps"},
+        ]
+        by_id = {p["id"]: p for p in players}
+        alive = {1: 100.0, 2: 15.0, 3: 100.0, 4: 100.0, 5: 100.0, 6: 100.0}
+        debuffs = [{"fight": 1, "abilityGameID": 9001, "targetID": 6, "type": "applydebuff", "timestamp": i * 10000} for i in range(1, 21)]
+        dispels = [
+            {"fight": 1, "sourceID": 3, "targetID": 6, "extraAbilityGameID": 9001, "timestamp": i * 10000 + 3000}
+            for i in range(1, 15)
+        ] + [
+            {"fight": 1, "sourceID": 5, "targetID": 6, "extraAbilityGameID": 9001, "timestamp": 163000},
+        ]
+        # 1) all_capable: flags MageA (0 dispels) as naughty, DruidSlacker (1 vs 5 avg) NOT low since fs<10,
+        # excludes MageDead (15% alive) & DruidTank (tank), praises DruidResto (14 dispels).
+        res_all = mech_mod._evaluate_dispel_rule(
+            "Test Curse", {9001}, 0.0, 10.0, "", "Curse", "",
+            debuffs, dispels, [], by_id,
+            mode="all_capable", players=players, alive_pct_by_pid=alive,
+        )
+        self.assertEqual(res_all["mode"], "all_capable")
+        naughty_names = [e["player_name"] for e in res_all["naughty_list"]]
+        praise_names = [e["player_name"] for e in res_all["praise_list"]]
+        self.assertEqual(naughty_names, ["MageA"])
+        self.assertEqual(praise_names, ["DruidResto"])
+        part_names = {e["player_name"] for e in res_all["participants"]}
+        self.assertNotIn("MageDead", part_names)
+        self.assertNotIn("DruidTank", part_names)
+
+        # 2) controlled: never flags 0-dispellers; flags fast dispellers & praises clean dispellers
+        dispels_ctrl = [
+            {"fight": 1, "sourceID": 3, "targetID": 6, "extraAbilityGameID": 9001, "timestamp": 10000 + 500},   # 0.5s fast
+            {"fight": 1, "sourceID": 3, "targetID": 6, "extraAbilityGameID": 9001, "timestamp": 20000 + 500},   # 0.5s fast
+        ] + [
+            {"fight": 1, "sourceID": 5, "targetID": 6, "extraAbilityGameID": 9001, "timestamp": i * 10000 + 3000}
+            for i in range(3, 8)  # 5 clean dispels
+        ]
+        res_ctrl = mech_mod._evaluate_dispel_rule(
+            "Controlled Bomb", {9001}, 2.0, 8.0, "", "Curse", "",
+            debuffs, dispels_ctrl, [], by_id,
+            mode="controlled", players=players, alive_pct_by_pid=alive,
+        )
+        self.assertEqual(res_ctrl["mode"], "controlled")
+        self.assertEqual([e["player_name"] for e in res_ctrl["naughty_list"]], ["DruidResto"])
+        self.assertEqual([e["player_name"] for e in res_ctrl["praise_list"]], ["DruidSlacker"])
+        self.assertNotIn("MageA", {e["player_name"] for e in res_ctrl["participants"]})
+
+        # 3) Real archive sanity: Mycosis is Disease (Druids never flagged)
+        aod_cfg = common_mod.load_encounter_config(3344)
+        myco = next(m for m in aod_cfg["mechanics"] if m["name"] == "Mycosis")
+        self.assertEqual(myco["dispel"]["school"], "Disease")
+        self.assertEqual(myco["dispel"]["mode"], "controlled")
+
+    def test_player_action_table_all_capable_dispel_gaps(self):
+        root_out = {
+            "bundle": {"players": [{"name": "Slacker", "class": "Mage", "spec": "Mage-Fire", "role": "dps"}]},
+            "consumes": {"players": []},
+            "gear": {"players": []},
+            "performance": {"dps": [], "tanks": [], "healers": []},
+        }
+        enc_outs = [
+            {
+                "bundle": {"encounter_name": "Sylvestris Dusksong", "manifest": {"wipes": 0}},
+                "wipes": {"early_by_player": []},
+                "mechanics": {
+                    "tank_swap": None,
+                    "unified": [],
+                    "dispels": [{
+                        "ability": "Ruination",
+                        "school": "Curse",
+                        "mode": "all_capable",
+                        "applications": 30,
+                        "fair_share": 7.0,
+                        "too_fast_s": 0.0,
+                        "fast_dispellers": [],
+                        "naughty_list": [{"player_name": "Slacker", "dispels": 0, "status": "naughty"}],
+                        "low_list": [],
+                    }],
+                    "dispel": None,
+                },
+            }
+        ]
+        rows = {r["player_name"]: r for r in analyze.build_player_action_rows(root_out, enc_outs)}
+        self.assertEqual(rows["Slacker"]["gaps"][0]["kind"], "dispel")
+        self.assertEqual(rows["Slacker"]["gaps"][0]["text"], "0 dispels on Ruination (Sylvestris Dusksong)")
+        self.assertEqual(rows["Slacker"]["fix"], "Help decurse (Ruination) on Sylvestris Dusksong")
+
 
 if __name__ == "__main__":
     unittest.main()

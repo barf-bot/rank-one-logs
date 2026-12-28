@@ -496,6 +496,21 @@ def _player_mechanic_fix(u: dict[str, Any]) -> str:
     return f"Mitigate/position cleanly for {ab}"
 
 
+_DISPEL_SCHOOL_VERB = {
+    "Curse": "decurse",
+    "Poison": "cleanse Poison",
+    "Disease": "cure Disease",
+    "Magic": "dispel Magic",
+}
+
+
+def _dispel_school_verb(school: str) -> str:
+    toks = [t.strip() for t in str(school or "").split("/") if t.strip()]
+    if toks and toks[0] in _DISPEL_SCHOOL_VERB:
+        return _DISPEL_SCHOOL_VERB[toks[0]]
+    return f"dispel {school}".strip() if school else "dispel"
+
+
 def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Build structured per-player verified gaps & #1 fixes for the Player Action Table."""
     cons_map = {r["name"]: r for r in root_out["consumes"]["players"]}
@@ -554,6 +569,32 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
                     if prev_d is None or cnt_i > prev_d[0]:
                         prog_fast_dispel[pname] = (cnt_i, str(d["ability"]), too_fast)
 
+    # Across ALL encounters (including 1-shot kills), collect all-capable dispel participation gaps.
+    zero_dispels: dict[str, list[tuple[int, str, str, str]]] = {}
+    low_dispels: dict[str, list[tuple[float, str, str, str, int, float]]] = {}
+    for eo in enc_outs:
+        bname = str(eo["bundle"].get("encounter_name") or (eo["bundle"].get("manifest", {}).get("best_pull") or {}).get("encounter_name") or "Boss")
+        boss_short = bname.split(",")[0].strip()
+        disp_list = eo["mechanics"].get("dispels") or (
+            [eo["mechanics"]["dispel"]] if eo["mechanics"]["dispel"] else []
+        )
+        for d in disp_list:
+            if d.get("mode") != "all_capable":
+                continue
+            d_ab = str(d.get("ability") or "")
+            d_sch = str(d.get("school") or "")
+            apps = int(d.get("applications") or 0)
+            fs = float(d.get("fair_share") or 0.0)
+            for part in d.get("naughty_list") or []:
+                pnm = part.get("player_name")
+                if pnm:
+                    zero_dispels.setdefault(pnm, []).append((apps, boss_short, d_ab, d_sch))
+            for part in d.get("low_list") or []:
+                pnm = part.get("player_name")
+                if pnm:
+                    dcnt = int(part.get("dispels") or 0)
+                    low_dispels.setdefault(pnm, []).append((fs - dcnt, boss_short, d_ab, d_sch, dcnt, fs))
+
     out: list[dict[str, Any]] = []
     for p in root_out["bundle"]["players"]:
         nm = p["name"]
@@ -571,6 +612,31 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             gaps.append({"kind": "dispel", "text": f"Fast dispel on {d_ab} ({cnt}x <{tf:g}s)", "ability_name": d_ab})
             if not fixes:
                 fixes.append(f"Wait >={tf:g}s before dispelling {d_ab}")
+        elif zero_dispels.get(nm):
+            items = sorted(zero_dispels[nm], key=lambda x: -x[0])
+            _apps, top_boss, top_ab, top_sch = items[0]
+            verb = _dispel_school_verb(top_sch)
+            if len(items) == 1:
+                gaps.append({"kind": "dispel", "text": f"0 dispels on {top_ab} ({top_boss})", "ability_name": top_ab})
+                if not fixes:
+                    fixes.append(f"Help {verb} ({top_ab}) on {top_boss}")
+            else:
+                distinct_bosses = list(dict.fromkeys(it[1] for it in items))
+                top2_abs = list(dict.fromkeys(it[2] for it in items))[:2]
+                gaps.append({
+                    "kind": "dispel",
+                    "text": f"0 dispels on {len(distinct_bosses)} bosses ({', '.join(top2_abs)})",
+                    "ability_name": top_ab,
+                })
+                if not fixes:
+                    fixes.append(f"Help {verb} ({top_ab}) on {top_boss}")
+        elif low_dispels.get(nm):
+            items_l = sorted(low_dispels[nm], key=lambda x: -x[0])
+            _sf, boss_short, d_ab, d_sch, dcnt, fs = items_l[0]
+            verb = _dispel_school_verb(d_sch)
+            gaps.append({"kind": "dispel", "text": f"Low dispels on {d_ab} ({dcnt} vs {fs:.0f} avg)", "ability_name": d_ab})
+            if not fixes:
+                fixes.append(f"Help {verb} ({d_ab}) on {boss_short}")
         if prog_deaths.get(nm, 0) >= 2:
             gaps.append({"kind": "deaths", "text": f"{prog_deaths[nm]} early deaths", "ability_name": ""})
             if not fixes:
@@ -755,6 +821,28 @@ def render_discord_summary(root_out: dict[str, Any], enc_outs: list[dict[str, An
         lines.append("\n**Top Fixes:**")
         for pr in prows:
             lines.append(f"• **[{pr['impact']}] {pr['boss']}** — {pr['finding']} (*{pr['owners']}*) -> {pr['fix']}")
+
+    praise_cnt: dict[str, int] = {}
+    naughty_cnt: dict[str, int] = {}
+    for eo in enc_outs:
+        for d in (eo["mechanics"].get("dispels") or []):
+            for e in (d.get("praise_list") or []):
+                pn = e.get("player_name")
+                if pn:
+                    praise_cnt[pn] = praise_cnt.get(pn, 0) + int(e.get("dispels") or 0)
+            for e in (d.get("naughty_list") or []):
+                pn = e.get("player_name")
+                if pn:
+                    naughty_cnt[pn] = naughty_cnt.get(pn, 0) + 1
+    if praise_cnt or naughty_cnt:
+        d_bits: list[str] = []
+        if praise_cnt:
+            top_p = sorted(praise_cnt.items(), key=lambda kv: (-kv[1], kv[0].lower()))[:3]
+            d_bits.append("Top: " + ", ".join(f"**{n}** ({c})" for n, c in top_p))
+        if naughty_cnt:
+            top_n = sorted(naughty_cnt.items(), key=lambda kv: (-kv[1], kv[0].lower()))[:5]
+            d_bits.append("Naughty: " + ", ".join(f"{n} ({c})" if c > 1 else n for n, c in top_n))
+        lines.append("\n**Dispels:** " + " · ".join(d_bits))
 
     if root_out["utility"]["awards"]:
         lines.append("\n**MVPs:** " + " · ".join(f"{a['award']}: **{a['player']}**" for a in root_out["utility"]["awards"][:3]))

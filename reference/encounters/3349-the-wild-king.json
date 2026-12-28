@@ -98,6 +98,7 @@
       "how_to_fix": "Raid-wide Poison/Nature ticks on multiple targets; cleanse Poison promptly and heal through remaining damage.",
       "dispel": {
         "school": "Poison",
+        "mode": "all_capable",
         "ids": [
           1269624
         ],
@@ -130,6 +131,7 @@
       "how_to_fix": "Dispel Magic from feared players and use Tremor Totem; keep the raid loosely stacked so the fear can be cleansed quickly.",
       "dispel": {
         "school": "Magic",
+        "mode": "all_capable",
         "ids": [
           1269585
         ],

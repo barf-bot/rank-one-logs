@@ -522,7 +522,49 @@ class TestRaidDb(unittest.TestCase):
         mrule_schema = raid_db.run_query({"action": "schema", "table": "mechanic_rules"}, db_path=self.db_path)
         self.assertIn("mechanic_kind", mrule_schema)
         self.assertIn("dispel_school", mrule_schema)
+        self.assertIn("dispel_mode", mrule_schema)
         self.assertIn("description_source", mrule_schema)
+
+    def test_dispel_tables_and_mode_validation(self):
+        # 1. Invalid dispel.mode caught by validate_encounter_rules
+        bad_ref = os.path.join(self._tmp.name, "bad_dispel_ref")
+        os.makedirs(os.path.join(bad_ref, "encounters"), exist_ok=True)
+        with open(os.path.join(bad_ref, "encounters", "9998-bad-dispel.json"), "w", encoding="utf-8") as fh:
+            json.dump({
+                "schema_version": 2,
+                "encounter_id": 9998,
+                "name": "Bad Dispel Boss",
+                "mechanics": [{
+                    "name": "Bad Dot",
+                    "ids": [1],
+                    "classification": "spread_or_mitigatable",
+                    "dispel": {"school": "Curse", "mode": "yolo_mode", "too_fast_s": 0.0, "too_slow_s": 8.0},
+                }],
+            }, fh)
+        errs = raid_db.validate_encounter_rules(bad_ref)
+        self.assertTrue(any("invalid dispel.mode" in e for e in errs), errs)
+
+        # 2. Real DB check for dispel_summary / dispel_participants & Mycosis school fix
+        real_db = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "raids.sqlite")
+        if not os.path.exists(real_db):
+            self.skipTest("data/raids.sqlite not present")
+        conn = sqlite3.connect(real_db)
+        conn.row_factory = sqlite3.Row
+        myco = conn.execute(
+            "SELECT dispel_school, dispel_mode FROM mechanic_rules WHERE encounter_id = 3344 AND ability_name = 'Mycosis'"
+        ).fetchone()
+        self.assertEqual(myco["dispel_school"], "Disease")
+        self.assertEqual(myco["dispel_mode"], "controlled")
+
+        sylv = conn.execute(
+            "SELECT school, mode, naughty_count, praise_count FROM dispel_summary WHERE report_code = 'zQW3hKHanc4m2vN6' AND encounter_id = 3340 AND ability_name = 'Ruination'"
+        ).fetchone()
+        self.assertIsNotNone(sylv)
+        self.assertEqual(sylv["school"], "Curse")
+        self.assertEqual(sylv["mode"], "all_capable")
+        self.assertGreaterEqual(sylv["naughty_count"], 1)
+        self.assertGreaterEqual(sylv["praise_count"], 1)
+        conn.close()
 
 
 if __name__ == "__main__":

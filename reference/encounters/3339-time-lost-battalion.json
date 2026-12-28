@@ -40,6 +40,7 @@
       },
       "dispel": {
         "school": "Magic",
+        "mode": "controlled",
         "ids": [
           1313330
         ],
@@ -103,6 +104,7 @@
       "how_to_fix": "Remove the curse within about 5 seconds, including rooted players; otherwise players within 10 yards of Basaltus are rooted and boulder hits become harder to avoid.",
       "dispel": {
         "school": "Curse",
+        "mode": "all_capable",
         "ids": [
           1313152,
           1313153
@@ -148,6 +150,7 @@
       "how_to_fix": "Dispel all Fire/Magic debuffs quickly and keep affected players at least 10 yards apart to reduce overlapping burns.",
       "dispel": {
         "school": "Magic",
+        "mode": "all_capable",
         "ids": [
           1290729
         ],
@@ -232,6 +235,7 @@
       "how_to_fix": "Dispel poison from Dryad hits; this is a low-sample dispel-discipline mechanic rather than a major damage flag.",
       "dispel": {
         "school": "Poison",
+        "mode": "all_capable",
         "ids": [
           1294208
         ],

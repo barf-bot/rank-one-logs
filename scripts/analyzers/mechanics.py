@@ -30,6 +30,15 @@ DISPEL_SCHOOLS = {
     "Mage": "Curse",
 }
 
+DISPEL_MODES = ("all_capable", "controlled")
+
+DISPEL_SCHOOL_CLASSES = {
+    "Magic": {"Priest", "Paladin"},
+    "Curse": {"Mage", "Druid"},
+    "Poison": {"Druid", "Paladin", "Shaman"},
+    "Disease": {"Priest", "Paladin", "Shaman"},
+}
+
 ELEVATED_UNAVOIDABLE_RATIO = 1.65
 ELEVATED_SPREAD_RATIO = 1.75
 
@@ -222,6 +231,49 @@ def _merged_rules(cfg: dict[str, Any] | None, baseline: dict[str, Any] | None) -
     return list(by_name.values())
 
 
+def _compute_encounter_alive_pct(bundle: dict[str, Any]) -> dict[int, float]:
+    """Compute alive percentage (0-100) per player ID across boss_fights using death events."""
+    players = bundle.get("players") or []
+    players_by_id = bundle.get("players_by_id") or {}
+    boss_fights = bundle.get("boss_fights") or []
+    if not boss_fights:
+        return {int(p["id"]): 100.0 for p in players if p.get("id") is not None}
+    boss_fights_by_id = {int(f["id"]): f for f in boss_fights if f.get("id") is not None}
+    first_death: dict[tuple[int, int], int] = {}
+    for ev in (bundle.get("events") or {}).get("deaths") or []:
+        fid = ev.get("fight")
+        tid = ev.get("targetID")
+        if fid is None or tid is None:
+            continue
+        fid_i, tid_i = int(fid), int(tid)
+        if fid_i in boss_fights_by_id and tid_i in players_by_id:
+            ts = int(ev.get("timestamp") or 0)
+            k = (fid_i, tid_i)
+            if k not in first_death or ts < first_death[k]:
+                first_death[k] = ts
+    total_ms = sum(max(0, int(f.get("endTime") or 0) - int(f.get("startTime") or 0)) for f in boss_fights)
+    if total_ms <= 0:
+        return {int(p["id"]): 100.0 for p in players if p.get("id") is not None}
+    out: dict[int, float] = {}
+    for p in players:
+        if p.get("id") is None:
+            continue
+        pid = int(p["id"])
+        alive_ms = 0
+        for f in boss_fights:
+            fid_i = int(f["id"])
+            fs = int(f.get("startTime") or 0)
+            fe = int(f.get("endTime") or 0)
+            fdur = max(0, fe - fs)
+            dts = first_death.get((fid_i, pid))
+            if dts is not None and fs <= dts <= fe:
+                alive_ms += max(0, dts - fs)
+            else:
+                alive_ms += fdur
+        out[pid] = round(min(100.0, max(0.0, (alive_ms / total_ms) * 100.0)), 1)
+    return out
+
+
 def _evaluate_dispel_rule(
     name: str,
     dids: set[int],
@@ -234,6 +286,13 @@ def _evaluate_dispel_rule(
     dispels: list[dict[str, Any]],
     deaths: list[dict[str, Any]],
     players_by_id: dict[int, dict[str, Any]],
+    *,
+    mode: str = "",
+    mechanic_kind: str = "",
+    exclude_roles: list[str] | set[str] | None = None,
+    min_apps_to_flag: int = 8,
+    players: list[dict[str, Any]] | None = None,
+    alive_pct_by_pid: dict[int, float] | None = None,
 ) -> dict[str, Any]:
     apps_ev = [
         ev for ev in debuffs
@@ -249,6 +308,7 @@ def _evaluate_dispel_rule(
     delays: list[float] = []
     fast_dispellers: collections.Counter = collections.Counter()
     all_dispellers: collections.Counter = collections.Counter()
+    self_dispellers: collections.Counter = collections.Counter()
     self_dispels = 0
     for ev in dis_ev:
         sid = ev.get("sourceID")
@@ -257,6 +317,7 @@ def _evaluate_dispel_rule(
         all_dispellers[sname] += 1
         if sid == tid:
             self_dispels += 1
+            self_dispellers[sname] += 1
         stamps = app_times.get((ev.get("fight"), ev.get("extraAbilityGameID"), tid)) or []
         idx = bisect.bisect_right(stamps, ev["timestamp"]) - 1
         if idx >= 0:
@@ -264,24 +325,192 @@ def _evaluate_dispel_rule(
             delays.append(delay_s)
             if delay_s < too_fast:
                 fast_dispellers[sname] += 1
+
+    # Resolve fight-aware dispel mode
+    resolved_mode = str(mode or "").strip().lower()
+    if resolved_mode not in DISPEL_MODES:
+        if too_fast > 0 or str(mechanic_kind or "").strip().lower() in ("dispel_drops_hazard", "dispel_bomb"):
+            resolved_mode = "controlled"
+        else:
+            resolved_mode = "all_capable"
+
+    excl_roles_set = {"tank"} if exclude_roles is None else {str(r).strip().lower() for r in exclude_roles if r}
+    elig_classes: set[str] = set()
+    for tok in str(school or "").split("/"):
+        elig_classes |= DISPEL_SCHOOL_CLASSES.get(tok.strip(), set())
+
+    roster_list = players if players is not None else list(players_by_id.values())
+    player_by_name: dict[str, dict[str, Any]] = {
+        str(p["name"]): p for p in roster_list if p.get("name")
+    }
+    alive_map = alive_pct_by_pid or {}
+
+    active_eligible: list[dict[str, Any]] = []
+    active_eligible_names: set[str] = set()
+    for p in roster_list:
+        pname = p.get("name")
+        if not pname or not p.get("class"):
+            continue
+        pid = p.get("id")
+        alive_pct = float(alive_map.get(int(pid), 100.0)) if pid is not None else 100.0
+        role_low = str(p.get("role") or "").strip().lower()
+        if p["class"] in elig_classes and role_low not in excl_roles_set and alive_pct >= 35.0:
+            active_eligible.append(p)
+            active_eligible_names.add(pname)
+
+    tot_elig_disp = sum(all_dispellers.get(p["name"], 0) for p in active_eligible)
+    fair_share = round(tot_elig_disp / max(1, len(active_eligible)), 1) if active_eligible else 0.0
+    median_delay_s = round(statistics.median(delays), 1) if delays else None
+    too_fast_count = sum(1 for x in delays if x < too_fast)
+    good_window_count = sum(1 for x in delays if too_fast <= x <= too_slow)
+    too_slow_count = sum(1 for x in delays if x > too_slow)
+    total_apps = len(apps_ev)
+    total_disp = len(dis_ev)
+
+    participants: list[dict[str, Any]] = []
+    naughty_list: list[dict[str, Any]] = []
+    low_list: list[dict[str, Any]] = []
+    praise_list: list[dict[str, Any]] = []
+
+    if resolved_mode == "all_capable":
+        min_apps = max(int(min_apps_to_flag), len(active_eligible) * 2)
+        instant_clean = (
+            bool(active_eligible)
+            and total_apps < len(active_eligible) * 3
+            and total_disp >= total_apps * 0.90
+            and too_slow_count == 0
+            and (median_delay_s if median_delay_s is not None else 99.0) <= 2.0
+        )
+        evaluate_naughty = bool(active_eligible) and total_apps >= min_apps and not instant_clean
+
+        seen_names: list[str] = []
+        for p in active_eligible:
+            if p["name"] not in seen_names:
+                seen_names.append(p["name"])
+        for nm, _c in all_dispellers.most_common():
+            if nm not in seen_names:
+                seen_names.append(nm)
+
+        for nm in seen_names:
+            p = player_by_name.get(nm) or {}
+            pid = p.get("id")
+            alive_pct = float(alive_map.get(int(pid), 100.0)) if pid is not None else None
+            cnt = int(all_dispellers.get(nm, 0))
+            fcnt = int(fast_dispellers.get(nm, 0))
+            scnt = int(self_dispellers.get(nm, 0))
+            is_elig = nm in active_eligible_names
+
+            status = "ok"
+            detail = f"{cnt} dispels" if cnt > 0 else "0 dispels"
+            if is_elig and evaluate_naughty and cnt == 0:
+                status = "naughty"
+                detail = "0 dispels"
+            elif is_elig and evaluate_naughty and cnt > 0 and fair_share >= 10.0 and cnt < fair_share * 0.20:
+                status = "low"
+                detail = f"{cnt} vs {fair_share:.0f} avg"
+            elif cnt >= max(5, fair_share * 1.25) or (total_disp >= 8 and cnt >= 5 and (cnt / total_disp) >= 0.35):
+                status = "praise"
+                if total_disp >= 8 and (cnt / total_disp) >= 0.35:
+                    detail = f"{cnt}/{total_disp} ({round(cnt / total_disp * 100)}%)"
+                else:
+                    detail = f"{cnt} dispels"
+
+            entry = {
+                "player_name": nm,
+                "class": p.get("class") or "",
+                "spec": p.get("spec") or "",
+                "role": p.get("role") or "",
+                "dispels": cnt,
+                "fast_dispels": fcnt,
+                "self_dispels": scnt,
+                "eligible": is_elig,
+                "alive_pct": alive_pct,
+                "status": status,
+                "detail": detail,
+            }
+            participants.append(entry)
+            if status == "naughty":
+                naughty_list.append(entry)
+            elif status == "low":
+                low_list.append(entry)
+            elif status == "praise":
+                praise_list.append(entry)
+    else:
+        # Controlled mode: never flag 0-dispellers; only inspect players who dispelled.
+        for nm, cnt_raw in all_dispellers.most_common():
+            cnt = int(cnt_raw)
+            if cnt <= 0:
+                continue
+            p = player_by_name.get(nm) or {}
+            pid = p.get("id")
+            alive_pct = float(alive_map.get(int(pid), 100.0)) if pid is not None else None
+            fcnt = int(fast_dispellers.get(nm, 0))
+            scnt = int(self_dispellers.get(nm, 0))
+            is_elig = nm in active_eligible_names
+
+            status = "ok"
+            detail = f"{cnt} dispels"
+            if fcnt >= 2 or (fcnt >= 1 and (fcnt / max(1, cnt)) >= 0.20):
+                status = "naughty"
+                detail = f"{fcnt}x <{too_fast:g}s"
+            elif cnt >= 5 and (fcnt == 0 or (cnt >= 15 and (fcnt / cnt) <= 0.05)):
+                status = "praise"
+                if fcnt == 0:
+                    detail = f"{cnt} clean"
+                else:
+                    detail = f"{cnt} ({round((1.0 - fcnt / cnt) * 100)}% clean)"
+
+            entry = {
+                "player_name": nm,
+                "class": p.get("class") or "",
+                "spec": p.get("spec") or "",
+                "role": p.get("role") or "",
+                "dispels": cnt,
+                "fast_dispels": fcnt,
+                "self_dispels": scnt,
+                "eligible": is_elig,
+                "alive_pct": alive_pct,
+                "status": status,
+                "detail": detail,
+            }
+            participants.append(entry)
+            if status == "naughty":
+                naughty_list.append(entry)
+            elif status == "praise":
+                praise_list.append(entry)
+
+    # Sort participants: dispels desc, then naughty/low/ok, then name
+    status_ord = {"naughty": 0, "low": 1, "praise": 2, "ok": 3}
+    participants.sort(key=lambda e: (-e["dispels"], status_ord.get(e["status"], 9), e["player_name"].lower()))
+    praise_list.sort(key=lambda e: (-e["dispels"], e["player_name"].lower()))
+    naughty_list.sort(key=lambda e: (-e["fast_dispels"], e["player_name"].lower()))
+    low_list.sort(key=lambda e: (e["dispels"], e["player_name"].lower()))
+
     return {
         "ability": name,
         "ids": sorted(dids),
         "school": school,
+        "mode": resolved_mode,
         "on_dispel": on_dispel,
         "explanation": explanation,
-        "applications": len(apps_ev),
-        "dispels": len(dis_ev),
+        "applications": total_apps,
+        "dispels": total_disp,
         "self_dispels": self_dispels,
         "deaths": len(deaths_ev),
         "too_fast_s": too_fast,
         "too_slow_s": too_slow,
-        "median_delay_s": round(statistics.median(delays), 1) if delays else None,
-        "too_fast_count": sum(1 for x in delays if x < too_fast),
-        "good_window_count": sum(1 for x in delays if too_fast <= x <= too_slow),
-        "too_slow_count": sum(1 for x in delays if x > too_slow),
+        "median_delay_s": median_delay_s,
+        "too_fast_count": too_fast_count,
+        "good_window_count": good_window_count,
+        "too_slow_count": too_slow_count,
+        "eligible_count": len(active_eligible),
+        "fair_share": fair_share,
         "dispellers": all_dispellers.most_common(),
         "fast_dispellers": fast_dispellers.most_common(),
+        "participants": participants,
+        "naughty_list": naughty_list,
+        "low_list": low_list,
+        "praise_list": praise_list,
     }
 
 
@@ -661,6 +890,8 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
         }
 
     # Dispel discipline checks: per-mechanic dispel rules (lifts 1-per-boss cap) + legacy fallback
+    alive_pct_by_pid = _compute_encounter_alive_pct(bundle)
+    enc_players = bundle.get("players") or list(players_by_id.values())
     dispels_out: list[dict[str, Any]] = []
     covered_dispel_ids: set[int] = set()
     for m in ((cfg or {}).get("mechanics") or []):
@@ -683,6 +914,12 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
             dispels=dispels,
             deaths=deaths,
             players_by_id=players_by_id,
+            mode=str(dspec.get("mode") or ""),
+            mechanic_kind=str(m.get("mechanic_kind") or ""),
+            exclude_roles=dspec.get("exclude_roles"),
+            min_apps_to_flag=int(dspec.get("min_apps_to_flag", 8)),
+            players=enc_players,
+            alive_pct_by_pid=alive_pct_by_pid,
         ))
         covered_dispel_ids.update(dids)
 
@@ -704,6 +941,11 @@ def analyze(bundle: dict[str, Any], pos_res: dict[str, Any] | None = None) -> di
             dispels=dispels,
             deaths=deaths,
             players_by_id=players_by_id,
+            mode=str(dm.get("mode") or ""),
+            exclude_roles=dm.get("exclude_roles"),
+            min_apps_to_flag=int(dm.get("min_apps_to_flag", 8)),
+            players=enc_players,
+            alive_pct_by_pid=alive_pct_by_pid,
         )
         if dids - covered_dispel_ids:
             dispels_out.append(legacy_dispel)
@@ -911,7 +1153,8 @@ def render_markdown(res: dict[str, Any]) -> str:
         active_dispels = [res["dispel"]]
     for dm in active_dispels:
         hdr_extra = f" [{dm['school']}]" if dm.get("school") else ""
-        lines.append(f"#### Dispel Discipline: {dm['ability']}{hdr_extra}\n")
+        mode_lbl = "Controlled" if dm.get("mode") == "controlled" else "All Capable"
+        lines.append(f"#### Dispel Discipline: {dm['ability']}{hdr_extra} ({mode_lbl})\n")
         if dm.get("on_dispel"):
             lines.append(f"- On dispel: {dm['on_dispel']}")
         lines.append(f"- Apps: **{dm['applications']}** · Dispels: **{dm['dispels']}** (self: {dm['self_dispels']}) · Deaths: **{dm['deaths']}**")
@@ -920,7 +1163,13 @@ def render_markdown(res: dict[str, Any]) -> str:
                 f"- Timing: median **{dm['median_delay_s']}s** · too fast (<{dm['too_fast_s']}s): **{dm['too_fast_count']}** · "
                 f"ideal: **{dm['good_window_count']}** · slow (>{dm['too_slow_s']}s): **{dm['too_slow_count']}**"
             )
-        if dm["fast_dispellers"]:
+        if dm.get("praise_list"):
+            lines.append("- Standout dispellers: " + ", ".join(f"{e['player_name']} ({e['detail']})" for e in dm["praise_list"][:6]))
+        if dm.get("naughty_list"):
+            lines.append("- Naughty list: " + ", ".join(f"{e['player_name']} ({e['detail']})" for e in dm["naughty_list"][:8]))
+        if dm.get("low_list"):
+            lines.append("- Low participation: " + ", ".join(f"{e['player_name']} ({e['detail']})" for e in dm["low_list"][:6]))
+        if dm["fast_dispellers"] and not dm.get("naughty_list"):
             lines.append("- Instant dispellers: " + ", ".join(f"{n} ({c})" for n, c in dm["fast_dispellers"][:6]))
         lines.append("")
 

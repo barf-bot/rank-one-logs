@@ -1061,6 +1061,7 @@ def render_boss_progression_page(
             if mr["spread_yards"]:
                 checks.append(bs.render_badge(f">= {mr['spread_yards']:g} yd", "pill-spread"))
             dsch = (mr["dispel_school"] if "dispel_school" in mr_keys else "") or ""
+            dmode = (mr["dispel_mode"] if "dispel_mode" in mr_keys else "") or ""
             if dsch:
                 tf = mr["dispel_too_fast_s"] if "dispel_too_fast_s" in mr_keys else None
                 ts = mr["dispel_too_slow_s"] if "dispel_too_slow_s" in mr_keys else None
@@ -1077,6 +1078,10 @@ def render_boss_progression_page(
                 d_lbl = f"Dispel: {dsch} ({win_s})" if win_s else f"Dispel: {dsch}"
                 t_attr = f' title="{bs.esc(d_tip)}"' if d_tip else ""
                 checks.append(f'<span class="pill {d_css}"{t_attr}>{bs.esc(d_lbl)}</span>')
+                if dmode == "controlled":
+                    checks.append(bs.render_badge("Controlled", "pill-spread"))
+                elif dmode == "all_capable":
+                    checks.append(bs.render_badge("All Capable", "pill-blue"))
             if mr["armor_shred_check"]:
                 checks.append(bs.render_badge("Armor Shred", "pill-high"))
             if mr["boss_distance_check"]:

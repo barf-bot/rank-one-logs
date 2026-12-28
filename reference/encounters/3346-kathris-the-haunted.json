@@ -101,6 +101,7 @@
       "how_to_fix": "Remove the curse before its 12-second expiration; an unremoved curse can mind-control the player, so ranked charmed-player spells are ignored in analysis.",
       "dispel": {
         "school": "Curse",
+        "mode": "all_capable",
         "ids": [
           1289435
         ],
