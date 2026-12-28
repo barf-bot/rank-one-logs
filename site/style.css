@@ -3773,15 +3773,13 @@ a.boss-card-name:hover {
   border-radius: var(--radius-sm);
   background: #171e2d;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--border-strong);
   font-size: 0.786rem;
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;
 }
 .boss-fact-chip strong { color: var(--text); }
-.boss-fact-chip.tone-good { border-left-color: var(--kill); }
-.boss-fact-chip.tone-warn { border-left-color: var(--warn); background: rgba(251, 191, 36, 0.06); }
-.boss-fact-chip.tone-bad  { border-left-color: var(--wipe); background: rgba(248, 113, 113, 0.07); }
+.boss-fact-chip.tone-warn { background: rgba(251, 191, 36, 0.06); }
+.boss-fact-chip.tone-bad  { background: rgba(248, 113, 113, 0.07); }
 
 .boss-block {
   display: flex;
@@ -3814,7 +3812,6 @@ a.boss-card-name:hover {
 .boss-pull-chip {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--wipe);
   border-radius: var(--radius-sm);
   padding: 7px 9px;
   display: flex;
@@ -3822,8 +3819,6 @@ a.boss-card-name:hover {
   gap: 5px;
   min-width: 0;
 }
-.boss-pull-chip.tone-good { border-top-color: var(--kill); }
-.boss-pull-chip.tone-gold { border-top-color: var(--gold); }
 .boss-pull-head {
   display: flex;
   align-items: center;
@@ -3892,7 +3887,6 @@ a.boss-card-name:hover {
 .boss-mech-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--warn);
   border-radius: var(--radius-sm);
   padding: 9px 11px;
   display: flex;
@@ -3900,7 +3894,6 @@ a.boss-card-name:hover {
   gap: 5px;
   min-width: 0;
 }
-.boss-mech-card.tone-bad { border-top-color: var(--wipe); }
 .boss-mech-head {
   display: flex;
   align-items: center;
@@ -4062,7 +4055,6 @@ a.boss-card-name:hover {
 .boss-role-card {
   background: #171e2d;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--kill);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
   display: flex;
@@ -4070,7 +4062,6 @@ a.boss-card-name:hover {
   gap: 5px;
   min-width: 0;
 }
-.boss-role-card.tone-bad { border-top-color: var(--wipe); }
 .boss-role-head {
   display: flex;
   align-items: center;
@@ -4144,7 +4135,6 @@ a.boss-card-name:hover {
 .death-card {
   background: #141a27;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 7px 10px;
   display: flex;
@@ -4153,7 +4143,6 @@ a.boss-card-name:hover {
   font-size: 0.786rem;
 }
 .death-card.death-cluster-row {
-  border-left-color: var(--wipe);
   background: rgba(248, 113, 113, 0.05);
 }
 .death-card-head {
