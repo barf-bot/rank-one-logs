@@ -1716,15 +1716,49 @@ tr.boss-focus-row {
   color: var(--text-dim);
 }
 
-/* Player Career overview grid (Top row: Summary · Consumes · Top Upgrades; Bottom full-width: Gear & Enchants) */
+/* Player Career overview grid (3-col bento with Upgrades; 2-col compact bento without Upgrades) */
 .player-overview-grid {
   display: grid;
-  grid-template-columns: minmax(260px, 0.85fr) minmax(350px, 1.15fr) minmax(350px, 1.15fr);
+  grid-template-columns: minmax(300px, 0.95fr) minmax(350px, 1.15fr) minmax(350px, 1.15fr);
+  grid-template-rows: auto 1fr;
   gap: 10px;
   align-items: start;
 }
-.player-overview-card.card-gear {
-  grid-column: 1 / -1;
+.player-overview-grid > .card-summary {
+  grid-column: 1;
+  grid-row: 1;
+}
+.player-overview-grid > .card-gear {
+  grid-column: 1;
+  grid-row: 2;
+}
+.player-overview-grid > .card-consumes {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.player-overview-grid > .card-upgrades {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+.player-overview-grid.no-upgrades {
+  grid-template-columns: minmax(330px, 0.95fr) minmax(420px, 1.35fr);
+  grid-template-rows: auto auto 1fr;
+}
+.player-overview-grid.no-upgrades > .card-summary {
+  grid-column: 1;
+  grid-row: 1;
+}
+.player-overview-grid.no-upgrades > .card-gear {
+  grid-column: 1;
+  grid-row: 2;
+}
+.player-overview-grid.no-upgrades > .card-upgrades {
+  grid-column: 1;
+  grid-row: 3;
+}
+.player-overview-grid.no-upgrades > .card-consumes {
+  grid-column: 2;
+  grid-row: 1 / span 3;
 }
 .player-overview-card {
   background: #171e2d;
@@ -1805,11 +1839,15 @@ tr.boss-focus-row {
   color: var(--gold-bright);
   background: rgba(212, 168, 83, 0.14);
 }
+.consume-rec-detail {
+  color: #a7b6cb;
+  font-size: 0.75rem;
+}
 .consume-rec-secondary {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 4px;
-  margin-left: 2px;
+  margin: 2px 0 0 0;
   font-size: 0.75rem;
   color: var(--text-dim);
   white-space: nowrap;
@@ -1822,10 +1860,10 @@ tr.boss-focus-row {
   padding-top: 2px;
 }
 .consume-mini-table tr.consume-row-met td {
-  opacity: 0.62;
+  opacity: 0.84;
 }
 .consume-mini-table tr.consume-row-met:hover td {
-  opacity: 0.95;
+  opacity: 1;
 }
 .upgrade-meta-pair {
   display: inline-flex;
@@ -1851,16 +1889,43 @@ tr.boss-focus-row {
 .gear-icon-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px 5px;
   align-items: center;
+}
+.gear-group-sep {
+  width: 1px;
+  height: 24px;
+  background: rgba(148, 163, 184, 0.24);
+  margin: 0 2px;
+  flex-shrink: 0;
 }
 .gear-slot-tile {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding-bottom: 4px;
   border-radius: 4px;
   transition: transform 110ms ease;
+}
+.gear-slot-tile::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: transparent;
+}
+.gear-slot-tile.is-bis::after {
+  background: var(--kill);
+}
+.gear-slot-tile.is-prebis::after {
+  background: #60a5fa;
+}
+.gear-slot-tile.is-upgrade::after {
+  background: var(--gold-bright);
 }
 .gear-slot-tile:hover {
   transform: translateY(-1px);
@@ -1871,13 +1936,13 @@ tr.boss-focus-row {
 }
 .gear-miss-ench-dot {
   position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 7px;
-  height: 7px;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--warn);
-  border: 1px solid #0f1522;
+  border: 1.5px solid #0f1522;
 }
 .gear-ench-summary {
   font-size: 0.786rem;
@@ -1887,14 +1952,24 @@ tr.boss-focus-row {
 }
 .gear-strip-body {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 .card-gear .gear-ench-summary {
   margin-top: 0;
-  text-align: right;
+  text-align: left;
+}
+.gear-diff-item {
+  display: inline;
+  line-height: 1.45;
+}
+.gear-diff-link {
+  display: inline;
+}
+.gear-diff-link .wow-icon {
+  margin-right: 5px;
+  vertical-align: -3px;
 }
 .summary-kv-item {
   display: flex;
@@ -1934,14 +2009,18 @@ tr.boss-focus-row {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
-  padding: 0 6px 4px 0;
+  padding: 0 10px 4px 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
 .consume-mini-table td {
-  padding: 4px 6px 4px 0;
+  padding: 4px 10px 4px 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.10);
   vertical-align: top;
   color: var(--text);
+}
+.consume-mini-table th:last-child,
+.consume-mini-table td:last-child {
+  padding-right: 0;
 }
 .consume-mini-table tr:last-child td {
   border-bottom: none;
@@ -2375,7 +2454,9 @@ a.debuff-name-link:hover {
   padding-bottom: 1px;
 }
 .debuff-caster-head .num {
-  min-width: 48px;
+  min-width: 52px;
+  padding: 0 6px;
+  box-sizing: border-box;
   text-align: right;
 }
 .debuff-caster-row {
@@ -2395,7 +2476,8 @@ a.debuff-name-link:hover {
   white-space: nowrap;
 }
 .debuff-cast-num {
-  min-width: 48px;
+  min-width: 52px;
+  box-sizing: border-box;
   text-align: right;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
@@ -3129,10 +3211,20 @@ a.prio-boss-link:hover {
 .prio-offender-row {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 8px;
   font-size: 0.786rem;
   min-width: 0;
+}
+.prio-offender-row.is-full {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+}
+.prio-offender-row > .player-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .prio-offender-val {
   flex-shrink: 0;
@@ -3169,6 +3261,7 @@ a.prio-boss-link:hover {
 }
 .boss-grid-detailed {
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  align-items: start;
 }
 .boss-grid-compact {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -3501,9 +3594,8 @@ a.boss-card-name:hover {
   margin-top: 4px;
   font-size: 0.714rem;
   color: var(--text-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.35;
 }
 .prep-ok-strip,
 .action-ok-strip {
@@ -3603,6 +3695,22 @@ a.boss-card-name:hover {
   font-weight: 600;
   color: #ffb3b3;
   text-align: right;
+}
+.action-gap-more {
+  font-size: 0.714rem;
+  padding-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.boss-pull-death-more {
+  font-size: 0.679rem;
+  padding-top: 1px;
+}
+.raider-absent {
+  opacity: 0.55;
+  display: inline-flex;
+  align-items: center;
 }
 .action-fix {
   margin-top: auto;
@@ -3764,8 +3872,34 @@ a.boss-card-name:hover {
   color: var(--gold);
   font-weight: 700;
 }
-.mech-spell-desc {
+.mech-spell-details {
   margin-top: 5px;
+  font-size: 0.75rem;
+}
+.mech-spell-details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 0.714rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  list-style: none;
+}
+.mech-spell-details > summary::-webkit-details-marker {
+  display: none;
+}
+.mech-spell-details > summary::before {
+  content: "▸";
+  font-size: 0.72rem;
+}
+.mech-spell-details[open] > summary::before {
+  content: "▾";
+}
+.mech-spell-desc {
+  margin-top: 4px;
   padding: 4px 8px;
   background: #141a27;
   border-left: 2px solid var(--border-strong);
@@ -4471,12 +4605,42 @@ a.dispel-ab-link:hover .dispel-ab-sub {
   font-variant-numeric: tabular-nums;
 }
 
+.boss-meter-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 9px 3px;
+  font-size: 0.679rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
 @media (max-width: 1239px) {
   .player-overview-grid {
     grid-template-columns: minmax(260px, 0.9fr) minmax(340px, 1.3fr);
+    grid-template-rows: auto;
   }
-  .player-overview-card.card-upgrades {
+  .player-overview-grid > .card-summary {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .player-overview-grid > .card-gear {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .player-overview-grid > .card-consumes {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .player-overview-grid > .card-upgrades {
     grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .player-overview-grid.no-upgrades > .card-upgrades {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 }
 
@@ -4533,25 +4697,24 @@ a.dispel-ab-link:hover .dispel-ab-sub {
 }
 
 @media (max-width: 820px) {
-  .boss-meter-col-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 9px 3px;
-  font-size: 0.679rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-.boss-meter-grid {
+  .boss-meter-grid {
     grid-template-columns: 1fr;
   }
-  .player-overview-grid {
+  .player-overview-grid,
+  .player-overview-grid.no-upgrades {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
   }
-  .player-overview-card.card-upgrades {
-    grid-column: auto;
+  .player-overview-grid > .card-summary,
+  .player-overview-grid > .card-gear,
+  .player-overview-grid > .card-consumes,
+  .player-overview-grid > .card-upgrades,
+  .player-overview-grid.no-upgrades > .card-summary,
+  .player-overview-grid.no-upgrades > .card-gear,
+  .player-overview-grid.no-upgrades > .card-consumes,
+  .player-overview-grid.no-upgrades > .card-upgrades {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 

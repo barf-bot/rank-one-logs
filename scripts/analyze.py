@@ -498,15 +498,20 @@ _NON_PERSONAL_MECHANIC_KINDS = {
 }
 
 
-def _player_mechanic_fix(u: dict[str, Any]) -> str:
+def _player_mechanic_fix(u: dict[str, Any], player_role: str = "") -> str:
     ab = u["ability"]
     mkind = (u.get("mechanic_kind") or "").lower()
     ftype = (u.get("fault_type") or "").lower()
     cls = (u.get("classification") or "").lower()
     spread = u.get("spread_yards")
+    is_tank = (player_role or "").lower() == "tank"
     if ftype == "trigger_unit_melee" or mkind == "fixate_add":
         return f"Kite chasing add to prevent {ab}"
     if ftype == "chain_jump" or mkind == "chain":
+        if is_tank:
+            if spread:
+                return f"Keep co-tank/melee >={spread:g} yd apart for {ab}"
+            return f"Separate tanks / keep melee clear to prevent {ab} jumps"
         if spread:
             return f"Stay >={spread:g} yd from allies/tank for {ab}"
         return f"Stay clear of tank/allies to prevent {ab} jumps"
@@ -517,6 +522,8 @@ def _player_mechanic_fix(u: dict[str, Any]) -> str:
             return f"Move >={spread:g} yd from allies before {ab} expires"
         return f"Move clear of allies before {ab} explodes"
     if cls == "tank_only" or mkind == "frontal_cone":
+        if is_tank:
+            return f"Face boss away from raid for {ab}"
         return f"Stay behind boss / out of {ab}"
     if mkind == "ground_zone":
         return f"Move out of {ab} ground zone immediately"
@@ -552,6 +559,7 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
     gear_map = {r["name"]: r for r in root_out["gear"]["players"]}
     perf_map = {r["name"]: r for grp in ("dps", "tanks", "healers") for r in root_out["performance"][grp]}
 
+    role_by_name = {p["name"]: (p.get("role") or "").lower() for p in root_out["bundle"]["players"]}
     prog_outs = [eo for eo in enc_outs if eo["bundle"]["manifest"].get("wipes", 0) > 0] or enc_outs[:1]
     prog_deaths: dict[str, int] = {}
     prog_shred: dict[str, int] = {}
@@ -566,8 +574,8 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             if not mechanics.is_personal_avoidable_mechanic(u):
                 continue
             is_fault = u.get("attribution_mode") == "fault"
-            fix_txt = _player_mechanic_fix(u)
             for o in u["offenders"][:3]:
+                fix_txt = _player_mechanic_fix(u, player_role=role_by_name.get(o["name"], ""))
                 if is_fault:
                     fc = int(o.get("fault_count") or 0)
                     if fc < 1:
@@ -667,18 +675,15 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             gaps.append({"kind": "dispel", "text": f"Low dispels on {d_ab} ({dcnt} vs {fs:.0f} avg)", "ability_name": d_ab})
             if not fixes:
                 fixes.append(f"Help {verb} ({d_ab}) on {boss_short}")
-        if prog_deaths.get(nm, 0) >= 2:
-            gaps.append({"kind": "deaths", "text": f"{prog_deaths[nm]} early deaths", "ability_name": ""})
-            if not fixes:
-                fixes.append("Use defensive/Healthstone earlier")
         gr = gear_map.get(nm) or {}
         if len(gr.get("missing_standard") or []) >= 2:
             gaps.append({"kind": "enchants", "text": f"{6-len(gr['missing_standard'])}/6 std enchants", "ability_name": "Enchanting"})
             if not fixes:
                 fixes.append("Enchant " + ", ".join(gr["missing_standard"][:3]))
         cr = cons_map.get(nm) or {}
-        if cr.get("missing"):
-            miss_s = cr["missing"][0]
+        core_missing = [m for m in (cr.get("missing") or []) if "combat pots" not in m.lower()]
+        if core_missing:
+            miss_s = core_missing[0]
             rec_txt, rec_icon = consumes.format_consume_recommendation(
                 miss_s,
                 cr.get("subrole") or "",
@@ -688,6 +693,10 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             gaps.append({"kind": "consumes", "text": miss_s, "ability_name": rec_icon})
             if not fixes:
                 fixes.append(rec_txt)
+        if prog_deaths.get(nm, 0) >= 2:
+            gaps.append({"kind": "deaths", "text": f"{prog_deaths[nm]} early deaths", "ability_name": ""})
+            if not fixes:
+                fixes.append("Use defensive/Healthstone earlier")
         pr = perf_map.get(nm) or {}
         if not gaps and pr.get("flags"):
             gaps.append({"kind": "perf", "text": pr["flags"][0], "ability_name": ""})
@@ -700,7 +709,7 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             "class": p.get("class") or "",
             "spec": p.get("spec") or "",
             "role": p.get("role") or "",
-            "gaps": gaps[:2],
+            "gaps": gaps[:5],
             "fix": fixes[0],
         })
     return out

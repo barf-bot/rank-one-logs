@@ -1050,9 +1050,9 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Top 5 of 16", oj_upg)
             oj_diff = oj.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
             self.assertIn("16 Upgrades", oj_diff.split("</thead>", 1)[0])
-            self.assertIn("Drop: Molten Core Bosses (Molten Core)", oj_diff)
-            self.assertIn("Quest: Umbrinoth (The Barrow Deeps)", oj_diff)
-            self.assertIn("Drop: Council of Thorns (Hyjal Summit)", oj_diff)
+            self.assertIn("Drop: Molten Core Bosses (MC)", oj_diff)
+            self.assertIn("Quest: Umbrinoth (Barrow Deeps)", oj_diff)
+            self.assertIn("Drop: Council of Thorns (Hyjal)", oj_diff)
             # Full stat chips preserved in Gear Diff (Legs Mortal King Legguards has 4 chips)
             legs_row = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", oj_diff, re.S) if "Mortal King Legguards" in tr][0]
             self.assertIn("+1.3% Exp", legs_row)
@@ -1121,7 +1121,8 @@ class TestBuildSite(unittest.TestCase):
             oj_shop = oj.split('class="checklist-pre"', 1)[1].split("</pre>", 1)[0]
             self.assertIn("Survival", oj_shop)
             oj_hist = oj.split('id="readiness-history"', 1)[1].split("</details>", 1)[0]
-            self.assertIn("+1 opt", oj_hist)
+            self.assertIn("6/6 std", oj_hist)
+            self.assertIn("miss Neck", oj_hist)
 
             # Raid report Rep ench: label & Elixir of the Owl typo fix
             hy2 = (out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
@@ -1196,6 +1197,65 @@ class TestBuildSite(unittest.TestCase):
                 ]
                 if new_rows:
                     self.assertFalse(all("→ steady" in tr for tr in new_rows), new_rows[:2])
+
+    def test_ui_review_v2_fixes(self) -> None:
+        real_db = Path(__file__).resolve().parent.parent / "data" / "raids.sqlite"
+        if not real_db.is_file():
+            self.skipTest("data/raids.sqlite not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "_site"
+            build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
+
+            # Player Career: no-upgrades bento class, unified gap label, pooled Flask uptime, Sidegrade chips
+            bm = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
+            self.assertIn("player-overview-grid no-upgrades", bm)
+            bm_cons = bm.split('class="player-overview-card card-consumes"', 1)[1].split('class="player-overview-card card-upgrades"', 1)[0]
+            self.assertIn("1 latest · 1 avg gap · Holy", bm_cons)
+            self.assertEqual(bm_cons.count("pooled ↑"), 2)
+            bm_diff = bm.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
+            self.assertTrue("stat-pos" in bm_diff or "stat-neg" in bm_diff)
+
+            oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
+            self.assertIn('class="player-overview-grid"', oj)
+            self.assertIn("Weapon / Proc", oj)
+            self.assertIn("MISSING (opt)", oj)
+
+            # Raid Report: accurate consumes pills, tank-aware action coaching, no Oldy combat-pot contradiction
+            hy2 = (out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
+            ce_head = hy2.split('id="consumes-and-enchants"', 1)[1].split("</summary>", 1)[0]
+            self.assertIn("5 flask gaps (1 best drop)", ce_head)
+            self.assertIn("3 food gaps", ce_head)
+            self.assertIn("2 oil gaps (1 none)", ce_head)
+
+            pa = hy2.split('id="player-action-table"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("near co-tank", pa)
+            self.assertIn("Separate tanks / keep melee clear", pa)
+            self.assertNotIn("0 combat pots", pa)
+            self.assertIn("action-gap-more", pa)
+
+            # Anara drawer: +N more early, Tank pill, no slow >8s on Lunar/Umbral Fire, Sukuna died early
+            anara_drw = hy2.split('id="boss-anara-chillwind"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("more early", anara_drw)
+            self.assertIn(">Tank<", anara_drw)
+            for ab_nm in ("Lunar Fire", "Umbral Fire"):
+                card = [c for c in anara_drw.split('<article class="boss-dispel-card') if ab_nm in c][0]
+                self.assertNotIn("slow &gt;8s", card)
+            dps_grid = anara_drw.split('class="boss-meter-grid"', 1)[1].split('<div class="boss-sub-label">', 1)[0]
+            suk_row = [r for r in dps_grid.split("boss-meter-row") if "Sukuna" in r][0]
+            self.assertIn("died early", suk_row)
+
+            # Dispel Discipline: LOW Barf included in Malignancy proportional bar list
+            dd = hy2.split('id="dispel-discipline"', 1)[1].split("</details>", 1)[0]
+            boss_grid = dd.split("dispel-boss-grid", 1)[1]
+            malign = [c for c in boss_grid.split('<article class="boss-dispel-card') if "Malignancy" in c][0]
+            bars = malign.split("boss-dispel-bar-list", 1)[1].split('<div class="boss-dispel-bozo"', 1)[0]
+            self.assertIn("Barf", bars)
+
+            # Boss Detail: collapsed tooltip details + items/needs badge
+            b_an = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
+            self.assertIn("mech-spell-details", b_an)
+            self.assertIn("5 items · 22 needs", b_an)
+            self.assertIn("raider-absent", b_an)
 
 
 if __name__ == "__main__":

@@ -1682,9 +1682,9 @@ def validate_encounter_rules(ref_dir: str = common.REF_DIR) -> list[str]:
                         errors.append(f"{ctx}: dispel.too_fast_s must be a number >= 0")
                     else:
                         dispel_fast = float(tf)
-                    if not isinstance(ts, (int, float)) or isinstance(ts, bool) or ts <= 0:
-                        errors.append(f"{ctx}: dispel.too_slow_s must be a number > 0")
-                    elif isinstance(tf, (int, float)) and not isinstance(tf, bool) and ts < tf:
+                    if not isinstance(ts, (int, float)) or isinstance(ts, bool) or ts < 0:
+                        errors.append(f"{ctx}: dispel.too_slow_s must be a number >= 0 (0 disables slow warnings)")
+                    elif ts > 0 and isinstance(tf, (int, float)) and not isinstance(tf, bool) and ts < tf:
                         errors.append(f"{ctx}: dispel.too_slow_s ({ts}) must be >= too_fast_s ({tf})")
                     dids = dspec.get("ids")
                     if dids is not None:

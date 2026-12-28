@@ -259,11 +259,10 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             r["flags"].append(f"{r['bench_pct']:.0f}% of Top-50")
         elif median_best_dps > 0 and r["best_dps"] < median_best_dps * 0.72:
             r["flags"].append(f"<{median_best_dps*0.72:.0f} (72% med)")
-        if r["active_pct"] < 75.0:
-            if r["alive_pct"] < 78.0 and r["active_while_alive_pct"] >= 82.0:
-                r["flags"].append(f"died early ({r['alive_pct']:.0f}% alive)")
-            else:
-                r["flags"].append(f"idle while alive ({r['active_while_alive_pct']:.0f}%)")
+        if r["alive_pct"] < 78.0 and r["active_while_alive_pct"] >= 82.0 and r["active_pct"] <= 78.0:
+            r["flags"].append(f"died early ({r['alive_pct']:.0f}% alive)")
+        elif r["active_pct"] < 75.0:
+            r["flags"].append(f"idle while alive ({r['active_while_alive_pct']:.0f}%)")
         if r["ilvl"] and r["ilvl"] < 55:
             r["flags"].append(f"i{r['ilvl']}")
 

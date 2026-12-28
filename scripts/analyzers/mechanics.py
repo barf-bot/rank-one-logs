@@ -399,8 +399,8 @@ def _evaluate_dispel_rule(
     fair_share = round(tot_elig_disp / max(1, len(active_eligible)), 1) if active_eligible else 0.0
     median_delay_s = round(statistics.median(delays), 1) if delays else None
     too_fast_count = sum(1 for x in delays if x < too_fast)
-    good_window_count = sum(1 for x in delays if too_fast <= x <= too_slow)
-    too_slow_count = sum(1 for x in delays if x > too_slow)
+    good_window_count = sum(1 for x in delays if x >= too_fast and (too_slow <= 0 or x <= too_slow))
+    too_slow_count = sum(1 for x in delays if too_slow > 0 and x > too_slow)
     total_apps = len(apps_ev)
     total_disp = len(dis_ev)
 

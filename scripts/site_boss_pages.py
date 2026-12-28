@@ -1171,9 +1171,13 @@ def render_boss_progression_page(
             desc_txt = ((mr["description"] if "description" in mr_keys else "") or "").strip()
             if desc_txt:
                 dsrc = ((mr["description_source"] if "description_source" in mr_keys else "") or "").strip().lower()
-                src_lbl = {"in-game": "In-game tooltip", "guide": "Guide", "inferred": "Inferred"}.get(dsrc, dsrc.title())
-                src_html = f'<span class="mech-spell-src">{bs.esc(src_lbl)}</span> ' if src_lbl else ""
-                tactics_parts.append(f'<div class="mech-spell-desc">{src_html}{bs.esc(desc_txt)}</div>')
+                src_lbl = {"in-game": "In-game tooltip", "guide": "Guide", "inferred": "Inferred"}.get(dsrc, dsrc.title()) or "Spell tooltip"
+                tactics_parts.append(
+                    f'<details class="mech-spell-details">'
+                    f'<summary>{bs.esc(src_lbl)}</summary>'
+                    f'<div class="mech-spell-desc">{bs.esc(desc_txt)}</div>'
+                    f'</details>'
+                )
 
             src_cls = "pill-gold" if "curated" in (mr["source"] or "") else "pill-neutral"
             mr_trs.append(bs.tr_row([
@@ -1259,7 +1263,16 @@ def render_boss_progression_page(
                 """SELECT player_name, spec, wcl_slot, equipped_item_id, status
                    FROM player_gear_diff"""
             ).fetchall()
-            needs_entries: list[tuple[tuple[int, int, int, str], str]] = []
+            latest_raid_players = {
+                str(r["player_name"])
+                for r in conn.execute(
+                    """SELECT DISTINCT player_name FROM report_players
+                       WHERE report_code = (
+                         SELECT code FROM reports ORDER BY raid_date DESC, COALESCE(start_ms, 0) DESC LIMIT 1
+                       )"""
+                ).fetchall()
+            }
+            needs_entries: list[tuple[tuple[int, int, int, str], int, str]] = []
             for iid, dr in drop_map.items():
                 st_map = spec_tier_by_item.get(iid) or {}
                 if not st_map:
@@ -1288,14 +1301,20 @@ def render_boss_progression_page(
                         continue
                     seen_p.add(pn)
                     (needers_bis if tier_want == "bis" else needers_pre).append(pn)
-                all_needers = sorted(needers_bis) + sorted(needers_pre)
+                all_needers = (
+                    sorted(needers_bis, key=lambda n: (0 if (not latest_raid_players or n in latest_raid_players) else 1, n.lower()))
+                    + sorted(needers_pre, key=lambda n: (0 if (not latest_raid_players or n in latest_raid_players) else 1, n.lower()))
+                )
                 if not all_needers:
                     continue
                 tier_pill = bs.render_badge("BiS", "pill-kill") if needers_bis else bs.render_badge("Pre-BiS", "pill-ok")
-                chips = " ".join(
-                    bs.render_player_chip(pn, global_roster, icons, size=15, asset_prefix="../assets", prefer_spec_icon=True)
-                    for pn in all_needers[:10]
-                )
+                chip_bits: list[str] = []
+                for pn in all_needers[:10]:
+                    chip = bs.render_player_chip(pn, global_roster, icons, size=15, asset_prefix="../assets", prefer_spec_icon=True)
+                    if latest_raid_players and pn not in latest_raid_players:
+                        chip = f'<span class="raider-absent" title="Not in latest raid">{chip}</span>'
+                    chip_bits.append(chip)
+                chips = " ".join(chip_bits)
                 if len(all_needers) > 10:
                     chips += f' <span class="muted">+{len(all_needers) - 10}</span>'
                 d_nm = str(dr["name"] or "")
@@ -1324,15 +1343,16 @@ def render_boss_progression_page(
                     bs.td(f"<strong>{len(all_needers)}</strong>", "right", sort_val=len(all_needers)),
                     bs.td(chips, "left", sort_val=len(all_needers)),
                 ])
-                needs_entries.append((sort_key, row_html))
+                needs_entries.append((sort_key, len(all_needers), row_html))
             needs_entries.sort(key=lambda x: x[0])
-            needs_trs = [row_html for _, row_html in needs_entries]
+            total_needs = sum(n for _, n, _ in needs_entries)
+            needs_trs = [row_html for _, _, row_html in needs_entries]
             if needs_trs:
                 sections.append(
                     f'<details class="report-section kind-gear" id="guild-upgrade-drops" data-default-open="false">'
                     f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
                     f'<span class="section-title-wrap"><span class="section-title">Guild Upgrade Drops (WoWSims BiS / Pre-BiS)</span></span>'
-                    f'<span class="badge-group">{bs.render_badge(f"{len(needs_trs)} drops needed", "pill-gold")}</span></summary>'
+                    f'<span class="badge-group">{bs.render_badge(f"{len(needs_trs)} items · {total_needs} needs", "pill-gold")}</span></summary>'
                     f'<div class="section-body">'
                     f'{bs.render_data_table([("Item", "left"), ("Slot", "left"), ("iLvl", "right"), ("Tier", "left"), ("Need", "right"), ("Raiders Who Need", "left")], needs_trs)}'
                     f'</div></details>'

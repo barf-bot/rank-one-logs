@@ -227,10 +227,30 @@ def _fmt_stat_val(stat_key: str, val: float) -> str:
     return f"{sign}{num_s} {lbl}"
 
 
+_ZONE_SHORT_MAP: tuple[tuple[str, str], ...] = (
+    ("(Hyjal Summit)", "(Hyjal)"),
+    ("(The Barrow Deeps)", "(Barrow Deeps)"),
+    ("(Onyxia's Lair)", "(Onyxia)"),
+    ("(Molten Core)", "(MC)"),
+    ("(Blackwing Lair)", "(BWL)"),
+    ("(Temple of Ahn'Qiraj)", "(AQ40)"),
+    ("(Ruins of Ahn'Qiraj)", "(AQ20)"),
+    ("(Zul'Gurub)", "(ZG)"),
+)
+
+_STD_ENCHANT_SLOTS = {"Back", "Chest", "Wrist", "Hands", "Feet", "Main Hand"}
+_GEAR_ARMOR_SLOTS = {"Head", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet"}
+_GEAR_JEWELRY_SLOTS = {"Neck", "Finger 1", "Finger 2", "Trinket 1", "Trinket 2"}
+_POOLED_ELIX_SLOTS = {"flask", "elixir_primary", "elixir_secondary"}
+
+
 def _short_drop_source(src: str) -> str:
     s = (src or "").strip()
     while s.startswith("Drop: Drop: "):
         s = s[6:].strip()
+    for long_z, short_z in _ZONE_SHORT_MAP:
+        if long_z in s:
+            s = s.replace(long_z, short_z)
     return s
 
 
@@ -253,22 +273,22 @@ def _dedupe_role_gain_chips(
     return out
 
 
-def _analyze_gear_upgrades(
+def _analyze_gear_upgrades_detailed(
     conn: sqlite3.Connection,
     diff_rows: list[sqlite3.Row],
     primary_role: str,
     p_sub: str,
     p_spec: str,
-) -> tuple[list[dict[str, Any]], set[str]]:
-    """Return (ranked actionable upgrades, Pre-BiS sidegrade slot names)."""
+) -> tuple[list[dict[str, Any]], set[str], dict[str, dict[str, Any]]]:
+    """Return (ranked actionable upgrades, Pre-BiS sidegrade slot names, sidegrade stat-delta map)."""
     if not diff_rows:
-        return [], set()
+        return [], set(), {}
     candidates = [
         d for d in diff_rows
         if d["target_item_id"] is not None and d["status"] in ("Upgrade Available", "Pre-BiS")
     ]
     if not candidates:
-        return [], set()
+        return [], set(), {}
 
     item_ids: set[int] = set()
     for d in candidates:
@@ -312,6 +332,7 @@ def _analyze_gear_upgrades(
 
     results: list[dict[str, Any]] = []
     sidegrade_slots: set[str] = set()
+    sidegrade_info: dict[str, dict[str, Any]] = {}
     for d in candidates:
         slot = str(d["slot"] or "")
         eq_id = int(d["equipped_item_id"] or 0)
@@ -362,6 +383,25 @@ def _analyze_gear_upgrades(
             if tier != "BiS" and ep_delta <= 0:
                 if is_upg_avail:
                     sidegrade_slots.add(slot)
+                    sg_chips: list[tuple[str, str, float]] = []
+                    sg_title: list[str] = []
+                    if ilvl_delta != 0:
+                        sg_sign = "+" if ilvl_delta > 0 else ""
+                        sg_chips.append((f"{sg_sign}{ilvl_delta} iLvl", "stat-meta", 100.0))
+                        sg_title.append(f"iLvl {eq_ilvl} → {tgt_ilvl} ({sg_sign}{ilvl_delta})")
+                    ranked_sg = sorted(
+                        deltas.items(),
+                        key=lambda kv: (-abs(kv[1]) * max(ep_weights.get(kv[0], 0.05), 0.05), -abs(kv[1])),
+                    )
+                    for k, dv in ranked_sg:
+                        txt = _fmt_stat_val(k, dv)
+                        sg_title.append(txt)
+                        sg_chips.append((txt, "stat-pos" if dv > 0 else "stat-neg", abs(dv) * max(ep_weights.get(k, 0.05), 0.05)))
+                    sidegrade_info[slot] = {
+                        "chips": sg_chips[:5],
+                        "ilvl_delta": ilvl_delta,
+                        "title": " · ".join(sg_title),
+                    }
                 continue
             if primary_role == "dps" and has_cal_weights and not is_phys_weapon:
                 est_pct = _score_vec(tgt_raw, sw_pct) - _score_vec(eq_raw, sw_pct)
@@ -389,7 +429,7 @@ def _analyze_gear_upgrades(
                     sort_score = max(ep_delta, 0.0) + max(ilvl_delta, 0) * 1.5
                 if ilvl_delta > 0:
                     chips.append((f"iLvl +{ilvl_delta}", "stat-meta", 100.0))
-                chips.append(("Wep", "stat-meta", 99.0))
+                chips.append(("Weapon / Proc", "stat-meta", 99.0))
             else:
                 if ep_delta <= 0 and not is_upg_avail:
                     continue
@@ -511,6 +551,20 @@ def _analyze_gear_upgrades(
 
     # Blend huge iLvl jumps (tier 2) cleanly alongside quantified DPS gains (tier 3)
     results.sort(key=lambda x: (-(x["sort_key"][0] >= 2), -x["sort_key"][0], -x["sort_key"][1], -x["sort_key"][2], x["sort_key"][3]))
+    return results, sidegrade_slots, sidegrade_info
+
+
+def _analyze_gear_upgrades(
+    conn: sqlite3.Connection,
+    diff_rows: list[sqlite3.Row],
+    primary_role: str,
+    p_sub: str,
+    p_spec: str,
+) -> tuple[list[dict[str, Any]], set[str]]:
+    """Return (ranked actionable upgrades, Pre-BiS sidegrade slot names)."""
+    results, sidegrade_slots, _sidegrade_info = _analyze_gear_upgrades_detailed(
+        conn, diff_rows, primary_role, p_sub, p_spec
+    )
     return results, sidegrade_slots
 
 
@@ -693,7 +747,7 @@ def render_players_index_page(
                 ench_cls = ""
                 miss_txt = ", ".join(miss_slots)
                 ench_html = bs.stack_html([
-                    ('<span class="text-kill">6/6</span>', ""),
+                    ('<span class="text-kill">6/6 std</span>', ""),
                     (f'<span class="cell-warn" title="Missing optional/non-std enchant: {bs.esc(miss_txt)}">miss {bs.esc(miss_txt)}</span>', "cell-sub"),
                 ])
             elif latest_ench == 6:
@@ -1500,29 +1554,54 @@ def render_player_career_page(
                 meta_bits.append(f"{bis_c} BiS")
             if pre_c:
                 meta_bits.append(f"{pre_c} Pre-BiS")
-        miss_ench_count_diff = sum(1 for d in diff_rows if not d["enchant_ok"])
+        miss_ench_slots_diff = [str(d["slot"]) for d in diff_rows if not d["enchant_ok"]]
         if std_ench_done is not None:
-            if std_ench_done == 6 and miss_ench_count_diff > 0:
-                meta_bits.append(f"6/6 Std · {miss_ench_count_diff} missing")
+            if std_ench_done == 6 and miss_ench_slots_diff:
+                if len(miss_ench_slots_diff) <= 2:
+                    meta_bits.append(f"6/6 Std · miss {', '.join(miss_ench_slots_diff)}")
+                else:
+                    meta_bits.append(f"6/6 Std · {len(miss_ench_slots_diff)} opt miss")
             else:
                 meta_bits.append(f"{std_ench_done}/6 Std")
         gear_meta_txt = " · ".join(meta_bits)
+
+        def _gear_group_of(sl_name: str) -> int:
+            if sl_name in _GEAR_ARMOR_SLOTS:
+                return 0
+            if sl_name in _GEAR_JEWELRY_SLOTS:
+                return 1
+            return 2
+
+        prev_group: int | None = None
         for d in diff_rows:
             eq_id = int(d["equipped_item_id"] or 0)
             eq_nm = str(d["equipped_item_name"] or "")
             sl = str(d["slot"] or "")
             if not eq_id and not eq_nm:
                 continue
+            grp = _gear_group_of(sl)
+            if prev_group is not None and grp != prev_group:
+                gear_tiles.append('<span class="gear-group-sep" aria-hidden="true"></span>')
+            prev_group = grp
             eq_e = str(d["equipped_enchant"] or "")
             rec_e = str(d["recommended_enchant"] or "")
             st = str(d["status"] or "")
+            st_cls_map = {
+                "BiS": "is-bis",
+                "Above Pre-BiS": "is-bis",
+                "Pre-BiS": "is-prebis",
+                "Upgrade Available": "is-upgrade",
+            }
+            tile_cls_extra = st_cls_map.get(st, "")
+            if not d["enchant_ok"]:
+                tile_cls_extra = f"{tile_cls_extra} is-miss-ench".strip()
             tip = f"{sl}: {eq_nm or 'Empty'} (iLvl {d['equipped_ilvl'] or '?'}) · {eq_e or 'No enchant'}" + (f" [{st}]" if st and st != "No Preset" else "")
             iid = icons.lookup_item_id(eq_id, eq_nm)
             ic = icons.item_icon_html(
                 item_id=iid,
                 name=eq_nm,
                 slot=sl,
-                size=24,
+                size=30,
                 quality=item_quality.get(eq_id),
                 eager=True,
                 title=None if iid else tip,
@@ -1534,7 +1613,7 @@ def render_player_career_page(
                 bs.render_wowhead_item_link(
                     f"{ic}{miss_dot}",
                     iid,
-                    cls="gear-slot-tile",
+                    cls=f"gear-slot-tile {tile_cls_extra}".strip(),
                     aria_label=tip,
                     fallback_tag="span",
                     fallback_title=tip,
@@ -1555,7 +1634,7 @@ def render_player_career_page(
                 item_id=iid,
                 name=eq_nm,
                 slot=sl,
-                size=24,
+                size=30,
                 quality=gr["quality"],
                 eager=True,
                 title=None if iid else tip,
@@ -1567,7 +1646,7 @@ def render_player_career_page(
                 bs.render_wowhead_item_link(
                     f"{ic}{miss_dot}",
                     iid,
-                    cls="gear-slot-tile",
+                    cls="gear-slot-tile is-miss-ench" if miss else "gear-slot-tile",
                     aria_label=tip,
                     fallback_tag="span",
                     fallback_title=tip,
@@ -1626,18 +1705,39 @@ def render_player_career_page(
     latest_miss = str(latest_r_row["missing_consumes"] or "") if latest_r_row else ""
     base_cons_meta = bs.format_spec_name(p_spec) or p_sub.replace("_", " ").title()
     all_recs: list[tuple[dict[str, Any], float | None, str, bool]] = []
-    gap_cnt = 0
+    latest_gap_cnt = 0
+    avg_only_gap_cnt = 0
+    pooled_counted = False
+    first_elix_slot = next((cr["slot_key"] for cr in consume_recs if cr["slot_key"] in _POOLED_ELIX_SLOTS), "")
     for cr in consume_recs:
-        pct, unit = _slot_career_metric(cr["slot_key"])
-        target_pct, _bad_pct = _slot_thresholds(cr["slot_key"])
-        is_miss = _slot_missing_last_raid(cr["slot_key"], latest_miss, latest_r_row)
-        is_gap = is_miss or (pct is not None and pct < target_pct)
-        if is_gap:
-            gap_cnt += 1
+        skey = cr["slot_key"]
+        pct, unit = _slot_career_metric(skey)
+        target_pct, _bad_pct = _slot_thresholds(skey)
+        is_miss = _slot_missing_last_raid(skey, latest_miss, latest_r_row)
+        is_avg_gap = pct is not None and pct < target_pct
+        if skey in _POOLED_ELIX_SLOTS:
+            if not pooled_counted:
+                pooled_counted = True
+                if is_miss:
+                    latest_gap_cnt += 1
+                elif is_avg_gap:
+                    avg_only_gap_cnt += 1
+        else:
+            if is_miss:
+                latest_gap_cnt += 1
+            elif is_avg_gap:
+                avg_only_gap_cnt += 1
         all_recs.append((cr, pct, unit, is_miss))
 
     if readiness_rows and consume_recs:
-        prefix = f"{gap_cnt} gap{'s' if gap_cnt != 1 else ''}" if gap_cnt else "All on target"
+        if latest_gap_cnt > 0 and avg_only_gap_cnt > 0:
+            prefix = f"{latest_gap_cnt} latest · {avg_only_gap_cnt} avg gap{'s' if avg_only_gap_cnt != 1 else ''}"
+        elif latest_gap_cnt > 0:
+            prefix = f"{latest_gap_cnt} gap{'s' if latest_gap_cnt != 1 else ''}"
+        elif avg_only_gap_cnt > 0:
+            prefix = f"{avg_only_gap_cnt} avg gap{'s' if avg_only_gap_cnt != 1 else ''}"
+        else:
+            prefix = "All on target"
         cons_meta = f"{prefix} · {base_cons_meta}" if base_cons_meta else prefix
     else:
         cons_meta = base_cons_meta
@@ -1648,24 +1748,30 @@ def render_player_career_page(
         c_rows_html = []
         any_miss_dot = False
         for cr, pct, unit, is_miss in all_recs:
-            target_pct, bad_pct = _slot_thresholds(cr["slot_key"])
-            if is_miss:
+            skey = cr["slot_key"]
+            target_pct, bad_pct = _slot_thresholds(skey)
+            is_pooled_child = skey in _POOLED_ELIX_SLOTS and skey != first_elix_slot
+            show_dot = is_miss and not is_pooled_child
+            if show_dot:
                 any_miss_dot = True
             miss_dot = (
                 ' <span class="consume-miss-dot" title="Missing or low uptime in latest raid" aria-label="Missing or low uptime in latest raid"></span>'
-                if is_miss
+                if show_dot
                 else ""
             )
             is_met = (pct is not None and pct >= target_pct) and not is_miss
             avg_html = ""
-            if pct is not None:
+            if is_pooled_child:
+                avg_html = '<span class="consume-slot-avg muted" title="Pooled with Flask / Elixir uptime above">pooled ↑</span>'
+            elif pct is not None:
                 if pct < bad_pct:
                     avg_cls = "cell-bad"
                 elif pct < target_pct:
                     avg_cls = "cell-warn"
                 else:
                     avg_cls = "text-kill"
-                avg_html = f'<span class="consume-slot-avg {avg_cls}">{pct:.0f}% {unit}</span>'
+                avg_tip = ' title="Combined Flask / Elixir uptime"' if skey == first_elix_slot else ""
+                avg_html = f'<span class="consume-slot-avg {avg_cls}"{avg_tip}>{pct:.0f}% {unit}</span>'
             bis_cell = _fmt_rec_item_mini(cr["bis_name"], cr.get("bis_detail") or "")
             chp_cell = _fmt_rec_item_mini(cr["cheap_name"], cr.get("cheap_detail") or "")
             row_cls = ' class="consume-row-met"' if is_met else ""
@@ -1704,8 +1810,9 @@ def render_player_career_page(
     if no_preset_all:
         all_ranked_upgrades: list[dict[str, Any]] = []
         sidegrade_slots: set[str] = set()
+        sidegrade_info: dict[str, dict[str, Any]] = {}
     else:
-        all_ranked_upgrades, sidegrade_slots = _analyze_gear_upgrades(conn, diff_rows, primary_role, p_sub, p_spec)
+        all_ranked_upgrades, sidegrade_slots, sidegrade_info = _analyze_gear_upgrades_detailed(conn, diff_rows, primary_role, p_sub, p_spec)
     all_upg_by_slot = {u["slot"]: u for u in all_ranked_upgrades}
     actionable_upg_cnt = len(all_ranked_upgrades)
     top_upgrades = all_ranked_upgrades[:5]
@@ -1814,8 +1921,9 @@ def render_player_career_page(
         "</div>"
     )
 
+    grid_cls = "player-overview-grid" if top_upgrades else "player-overview-grid no-upgrades"
     sections: list[str] = [
-        f'<section class="player-overview-grid" aria-label="Player overview">'
+        f'<section class="{grid_cls}" aria-label="Player overview">'
         f"{card_summary}{card_consumes}{card_upgrades}{card_gear}"
         f"</section>"
     ]
@@ -2039,9 +2147,10 @@ def render_player_career_page(
                 ench_html = bs.stack_html([(f'<span class="{e_cls}">{done}/6</span>', ""), (bs.esc(r["missing_std_enchants"] or ""), "cell-sub")])
             elif r_idx == 0 and latest_missing_ench_slots:
                 opt_txt = ", ".join(latest_missing_ench_slots)
+                short_opt = ", ".join(latest_missing_ench_slots[:2]) + (f" +{len(latest_missing_ench_slots) - 2}" if len(latest_missing_ench_slots) > 2 else "")
                 ench_html = bs.stack_html([
-                    ('<span class="text-kill">6/6</span>', ""),
-                    (f'<span class="cell-warn" title="Missing optional/non-std enchant: {bs.esc(opt_txt)}">+{len(latest_missing_ench_slots)} opt</span>', "cell-sub"),
+                    ('<span class="text-kill">6/6 std</span>', ""),
+                    (f'<span class="cell-warn" title="Missing optional/non-std enchant: {bs.esc(opt_txt)}">miss {bs.esc(short_opt)}</span>', "cell-sub"),
                 ])
             else:
                 ench_html = '<span class="text-kill">6/6</span>'
@@ -2109,7 +2218,12 @@ def render_player_career_page(
                 )
             weak_html = bs.stack_html(w_lines) if w_lines else '<span class="muted">Clean</span>'
 
-            ilvl_s = f"{r['ilvl']}/{r['ref_median_ilvl']:.0f}" if r["ref_median_ilvl"] else str(r["ilvl"] or "-")
+            ilvl_s = (
+                f'<span title="Equipped iLvl {r["ilvl"]} vs. spec Top-50 median iLvl {r["ref_median_ilvl"]:.0f}">'
+                f'{r["ilvl"]}<span class="muted">/{r["ref_median_ilvl"]:.0f}</span></span>'
+                if r["ref_median_ilvl"]
+                else str(r["ilvl"] or "-")
+            )
             r_trs.append(bs.tr_row([
                 bs.td(raid_cell, "left", sort_val=r["raid_date"] or ""),
                 bs.td(bs.render_spec_cell(r["spec"], r["class"], icons), "left"),
@@ -2126,7 +2240,7 @@ def render_player_career_page(
 
         r_tbl = bs.render_data_table(
             [
-                ("Raid", "left"), ("Spec", "left"), ("iLvl", "right"), ("Std Ench", "right"),
+                ("Raid", "left"), ("Spec", "left"), ("iLvl / Ref", "right"), ("Std Ench", "right"),
                 ("Flask/Elix", "right"), ("Food", "right"), ("Oil/Stone", "right"),
                 ("Pots/HS", "right"), ("Active%", "right"), ("Early D", "right"), ("Gear Notes", "left"),
             ],
@@ -2185,10 +2299,10 @@ def render_player_career_page(
                     eq_link = bs.render_wowhead_item_link(
                         f"{eq_ic}<span>{bs.esc(eq_nm_d)}</span>",
                         eq_iid,
-                        cls="item-link icon-inline",
+                        cls="item-link gear-diff-link",
                         aria_label=eq_nm_d,
                     )
-                    eq_html = f'<span class="icon-inline">{eq_link}<span class="muted">({d["equipped_ilvl"]})</span></span>'
+                    eq_html = f'<span class="gear-diff-item">{eq_link} <span class="muted nowrap">({d["equipped_ilvl"]})</span></span>'
                 else:
                     eq_html = "-"
                 if d["target_item_name"]:
@@ -2205,20 +2319,19 @@ def render_player_career_page(
                     tgt_link = bs.render_wowhead_item_link(
                         f"{tgt_ic}<strong>{bs.esc(tgt_nm_d)}</strong>",
                         tgt_iid,
-                        cls="item-link icon-inline",
+                        cls="item-link gear-diff-link",
                         aria_label=tgt_nm_d,
                     )
-                    tgt_lines = [(f'<span class="icon-inline">{tgt_link}<span class="muted">({d["target_ilvl"]})</span></span>', "")]
+                    tgt_lines = [(f'<span class="gear-diff-item">{tgt_link} <span class="muted nowrap">({d["target_ilvl"]})</span></span>', "")]
                     if d["target_source"]:
-                        src_norm = str(d["target_source"]).strip()
-                        if src_norm.startswith("Drop: Drop: "):
-                            src_norm = src_norm[6:]
+                        src_norm = _short_drop_source(str(d["target_source"]))
                         tgt_lines.append((bs.esc(src_norm), "cell-sub"))
                     tgt_html = bs.stack_html(tgt_lines)
                 else:
                     tgt_html = '<span class="muted">-</span>'
 
                 u_info = all_upg_by_slot.get(slot_s)
+                sg_info = sidegrade_info.get(slot_s) if (not u_info and slot_s in sidegrade_slots) else None
                 if u_info:
                     g_bits: list[str] = []
                     raw_chips = list(u_info.get("chips") or [])
@@ -2234,6 +2347,10 @@ def render_player_career_page(
                     for clbl, ccls, _imp in raw_chips:
                         g_bits.append(f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>')
                     gain_html = f'<div class="upgrade-stats">{"".join(g_bits)}</div>'
+                elif sg_info and sg_info.get("chips"):
+                    sg_bits = [f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>' for clbl, ccls, _imp in sg_info["chips"]]
+                    gain_html = f'<div class="upgrade-stats" title="{bs.esc(sg_info.get("title") or "")}">{"".join(sg_bits)}</div>'
+                    g_sort = float(sg_info.get("ilvl_delta") or 0) - 50.0
                 else:
                     gain_html = '<span class="muted">-</span>'
                     g_sort = -99.0
@@ -2241,7 +2358,8 @@ def render_player_career_page(
                 eq_e = d["equipped_enchant"] or ""
                 rec_e = d["recommended_enchant"] or ""
                 if not d["enchant_ok"]:
-                    ench_lines = [(f'<span class="cell-warn">{bs.esc(eq_e or "MISSING")}</span>', "")]
+                    miss_lbl = "MISSING" if slot_s in _STD_ENCHANT_SLOTS else "MISSING (opt)"
+                    ench_lines = [(f'<span class="cell-warn">{bs.esc(eq_e or miss_lbl)}</span>', "")]
                     if rec_e:
                         ench_lines.append((f"Rec: {bs.esc(rec_e)}", "cell-sub"))
                         missing_ench_lines.append(f"- [ ] {d['slot']}: {rec_e}")
