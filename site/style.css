@@ -3067,14 +3067,13 @@ tr.is-hidden,
 .prio-card.tone-warn { border-left-color: var(--warn); }
 .prio-lead {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   min-width: 0;
 }
 .prio-icon {
   flex-shrink: 0;
   display: inline-flex;
-  padding-top: 1px;
 }
 .prio-icon .wow-icon {
   border-radius: 5px;
@@ -3109,11 +3108,6 @@ a.prio-boss-link:hover {
   font-weight: 700;
   line-height: 1.25;
   color: #f8fafc;
-}
-.prio-sub {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
 }
 .prio-offenders {
   display: grid;

@@ -1390,10 +1390,6 @@ def _render_priorities_section(
 
         hl_clean = str(r["headline"] or "").replace(">=", "≥").replace("<=", "≤")
         hl_html = _link_pull_refs(esc(hl_clean), source_url)
-        sub_html = ""
-        if r["subdetail"]:
-            sub_clean = str(r["subdetail"]).replace(">=", "≥").replace("<=", "≤")
-            sub_html = f'<div class="prio-sub">{_link_pull_refs(esc(sub_clean), source_url)}</div>'
 
         meta_line = f'<div class="prio-meta">{boss_tag_html}{pill_html}</div>' if (boss_tag_html or pill_html) else ""
         lead_html = (
@@ -1402,7 +1398,6 @@ def _render_priorities_section(
             f'<div class="prio-lead-body">'
             f"{meta_line}"
             f'<div class="prio-title">{hl_html}</div>'
-            f"{sub_html}"
             f"</div></div>"
         )
 

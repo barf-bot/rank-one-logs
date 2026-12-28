@@ -386,6 +386,7 @@ class TestBuildSite(unittest.TestCase):
             # Reworked Raid Report card panels & no redundant Spec column
             self.assertIn('id="top-priorities"', bd)
             self.assertIn("prio-card", bd)
+            self.assertNotIn("prio-sub", bd)
             self.assertIn("prio-offenders", bd)
             self.assertIn("prio-fix", bd)
             self.assertIn('id="raid-bosses"', bd)
