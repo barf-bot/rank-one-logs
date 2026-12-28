@@ -536,33 +536,6 @@
     });
   }
 
-  // Mark overflowing horizontal table wrappers so mobile shows a Swipe → hint
-  function initScrollableTables() {
-    const wraps = Array.from(document.querySelectorAll(".table-wrap"));
-    if (!wraps.length) return;
-    function updateOne(wrap) {
-      const scrollable = wrap.scrollWidth > wrap.clientWidth + 4;
-      wrap.dataset.scrollable = scrollable ? "true" : "false";
-      if (scrollable) {
-        const atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 8;
-        wrap.dataset.scrolledEnd = atEnd ? "true" : "false";
-      } else {
-        wrap.dataset.scrolledEnd = "true";
-      }
-    }
-    function updateAll() {
-      wraps.forEach(updateOne);
-    }
-    wraps.forEach((wrap) => {
-      wrap.addEventListener("scroll", () => updateOne(wrap), { passive: true });
-    });
-    window.addEventListener("resize", updateAll, { passive: true });
-    document.querySelectorAll("details").forEach((det) => {
-      det.addEventListener("toggle", () => window.requestAnimationFrame(updateAll));
-    });
-    updateAll();
-  }
-
   function init() {
     initLocalTimes();
     initReportControls();
@@ -572,7 +545,6 @@
     initRosterFilters();
     initSvgTooltips();
     initCopyChecklists();
-    initScrollableTables();
   }
 
   initIconFallback();

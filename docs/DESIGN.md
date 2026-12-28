@@ -58,12 +58,13 @@ Canonical design guide for the static GitHub Pages site (`site/`, `scripts/build
 
 ---
 
-## 5. Visual System & Responsive Hygiene
+## 5. Visual System & Desktop-First Layout
 
 - **Palette & surfaces:** Dark panel `#141a27`, dark card `#171e2d`, thin top accent borders for tone (`--kill` / `--warn` / `--wipe`).
 - **Numbers:** Right-aligned with `font-variant-numeric: tabular-nums` for vertical comparison.
 - **Icon craft:** Square aspect ratio, crisp scaling, consistent inline alignment, zero broken thumbnails.
-- **Responsive integrity:** Zero horizontal overflow at desktop (`1440px`) and mobile (`390×844`). Stack multi-column grids down cleanly (`2 cols` at `<=980px`, `1 col` at `<=720px`).
+- **Desktop-first target:** Primary target is desktop (`1280px–1440px+`), staying clean down to narrow/half-screen desktop windows (`~980px`, e.g. side-by-side with WoW or Discord) via `<=1239px` / `<=980px` / `<=820px` breakpoints. Zero horizontal overflow at desktop (`1440px`).
+- **Mobile out of scope:** Phone viewports (`390×844` / `<=720px`) are intentionally not a target — do not add `<=720px` media queries, `mobile-cards` table transforms, `data-label` cell attributes, or touch swipe badges, and never trade away desktop density/columns for phones.
 
 ---
 
@@ -75,3 +76,4 @@ Canonical design guide for the static GitHub Pages site (`site/`, `scripts/build
 - **No `Fastest Kill` tile** on full-clear raid reports (the summary strip collapses cleanly to `.tiles-3`).
 - **Curated debuff card panel only** — omitted niche debuffs intentionally remain in `data/raids.sqlite` for `barf-bot`.
 - **Native `title=` intentionally omitted** on Wowhead Forever `<a>` links and their child icons.
+- **Desktop-first / no phone layout target** — mobile (`390×844` / `<=720px`) layout, phone wrapping, and touch tap targets are intentionally out of scope.

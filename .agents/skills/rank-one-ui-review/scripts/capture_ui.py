@@ -381,6 +381,7 @@ def capture_site(
     only_pages: list[str] | None = None,
     quick: bool = False,
     no_hover: bool = False,
+    include_mobile: bool = False,
 ) -> dict[str, Any]:
     """Launch headless Chromium, capture screenshots & DOM telemetry, write manifest."""
     from playwright.sync_api import sync_playwright
@@ -492,8 +493,8 @@ def capture_site(
                         d_page.remove_listener("requestfailed", on_req_fail)
                 d_ctx.close()
 
-                # Mobile captures
-                if not quick:
+                # Mobile captures (opt-in only; site is desktop-first)
+                if include_mobile:
                     m_ctx = browser.new_context(
                         viewport=MOBILE_VIEWPORT,
                         is_mobile=True,
@@ -564,19 +565,30 @@ def capture_site(
                 out.extend(screenshots.get(k, {}).get(b, []))
         return out
 
-    vc_buckets: tuple[str, ...] = (
-        ("desktop_top", "desktop_default", "desktop_expanded", "mobile_top", "mobile_default")
+    base_vc_buckets: tuple[str, ...] = (
+        ("desktop_top", "desktop_default", "desktop_expanded")
         if only_pages
-        else ("desktop_top", "desktop_default", "mobile_top", "mobile_default")
+        else ("desktop_top", "desktop_default")
+    )
+    vc_buckets = (
+        base_vc_buckets + ("mobile_top", "mobile_default")
+        if include_mobile
+        else base_vc_buckets
+    )
+    player_buckets = ("desktop_top", "desktop_expanded", "desktop_tooltip") + (
+        ("mobile_top",) if include_mobile else ()
+    )
+    rl_buckets = ("desktop_top", "desktop_expanded") + (
+        ("mobile_top",) if include_mobile else ()
     )
     persona_screenshots = {
         "player": collect(
             ("home", "players_index", "player_dps", "player_support"),
-            ("desktop_top", "desktop_expanded", "desktop_tooltip", "mobile_top"),
+            player_buckets,
         ),
         "raid_leader": collect(
             ("home", "raid_report", "bosses_index", "boss_detail"),
-            ("desktop_top", "desktop_expanded", "mobile_top"),
+            rl_buckets,
         ),
         "visual_critic": collect(
             ("home", "raid_report", "player_dps", "player_support", "boss_detail"),
@@ -584,7 +596,10 @@ def capture_site(
         ),
     }
     captured_keys = tuple(screenshots.keys())
-    fallback_shots = collect(captured_keys, ("desktop_top", "desktop_expanded", "mobile_top"))
+    fallback_buckets = ("desktop_top", "desktop_expanded") + (
+        ("mobile_top",) if include_mobile else ()
+    )
+    fallback_shots = collect(captured_keys, fallback_buckets)
     for p_key, p_shots in persona_screenshots.items():
         if not p_shots:
             persona_screenshots[p_key] = list(fallback_shots)
@@ -601,6 +616,7 @@ def capture_site(
         "site_dir": str(site_dir),
         "out_dir": str(out_dir),
         "quick": quick,
+        "include_mobile": include_mobile,
         "pages": pages,
         "screenshots": screenshots,
         "persona_screenshots": persona_screenshots,
@@ -621,8 +637,9 @@ def main() -> int:
     parser.add_argument("--db", type=Path, default=None, help="Optional path to data/raids.sqlite")
     parser.add_argument("--out", required=True, type=Path, help="Output directory for PNGs & JSON")
     parser.add_argument("--pages", type=str, default="", help="Comma-separated page keys to capture")
-    parser.add_argument("--quick", action="store_true", help="Desktop only on core 4 pages")
+    parser.add_argument("--quick", action="store_true", help="Capture core 4 pages only (home, raid_report, player_dps, boss_detail)")
     parser.add_argument("--no-hover", action="store_true", help="Skip Wowhead hover tooltip capture")
+    parser.add_argument("--mobile", action="store_true", help="Also capture 390x844 mobile screenshots (off by default; site is desktop-first)")
     args = parser.parse_args()
 
     only = [p.strip() for p in args.pages.split(",") if p.strip()] or None
@@ -633,6 +650,7 @@ def main() -> int:
         only_pages=only,
         quick=args.quick,
         no_hover=args.no_hover,
+        include_mobile=args.mobile,
     )
     total_shots = sum(
         len(paths)

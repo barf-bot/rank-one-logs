@@ -141,7 +141,7 @@ Full DOM telemetry details (JSON):
 Output discipline:
 - Be brutally concrete and specific (cite exact labels, columns, screenshots, and pixel issues you actually saw).
 - Cap at your top 8 highest-signal findings. Zero padding, zero generic UX clichés, zero AI fluff.
-- Do NOT flag intentional conventions (all `<details.report-section>` collapsed on initial load, empty Flask cheap/budget cell, omitted `title=` on Wowhead links).
+- Do NOT flag intentional conventions (all `<details.report-section>` collapsed on initial load, empty Flask cheap/budget cell, omitted `title=` on Wowhead links, mobile/phone layout issues).
 - Use the exact basename or full path of the screenshot in `evidence_screenshot`.
 - Return the JSON via `finish` matching the schema (`persona` = `{spec["id"]}`)."""
 

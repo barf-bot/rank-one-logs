@@ -1535,8 +1535,8 @@ def render_player_career_page(
             c_rows_html.append(
                 "<tr>"
                 f'<td class="consume-mini-slot">{bs.esc(cr["slot_label"])}{miss_dot}{avg_html}</td>'
-                f'<td data-label="BiS">{bis_cell}</td>'
-                f'{"<td data-label=\"Budget\">" + chp_cell + "</td>" if chp_cell else "<td></td>"}'
+                f"<td>{bis_cell}</td>"
+                f"<td>{chp_cell}</td>"
                 "</tr>"
             )
         legend_html = (

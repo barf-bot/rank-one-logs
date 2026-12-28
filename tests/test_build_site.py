@@ -280,8 +280,8 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("raid-summary-strip", rep_html)
             self.assertNotIn("kpi-bench", rep_html)
             self.assertNotIn('class="delta-banner"', rep_html)  # first run in zone omits banner
-            self.assertIn("mobile-cards", rep_html)
-            self.assertIn('data-label="Problem"', rep_html)
+            self.assertNotIn("mobile-cards", rep_html)
+            self.assertNotIn("data-label=", rep_html)
             self.assertIn("toolbar-jumps", rep_html)
             self.assertIn('id="btn-filter-player"', rep_html)
             self.assertIn('id="player-focus-bar"', rep_html)
@@ -410,7 +410,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("raid-summary-strip", bd)
             self.assertNotIn("kpi-bench", bd)
             self.assertNotIn('id="gear-enchant-exceptions"', bd)
-            self.assertIn("mobile-cards", bd)
+            self.assertNotIn("mobile-cards", bd)
             # Check death clustering on Hyjal (LaRBjCkPzcYJXM43) and condensed cooldowns
             hy = (out_dir / "reports" / "2026-12-20-hyjal-summit-LaRBjCkPzcYJXM43.html").read_text(encoding="utf-8")
             self.assertIn("death-cluster-row", hy)

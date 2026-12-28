@@ -32,13 +32,16 @@ Canonical rules live in **`docs/DESIGN.md`**. Key checkpoints:
   tile** on full-clear reports (`.tiles-3` strip).
 - **Curated debuff card panel only** — omitted niche debuffs stay in SQLite.
 - **Native `title=` omitted on Wowhead links/images** to prevent tooltip overlap.
+- **Desktop-first (no mobile target)** — phone viewports (`390×844` / `<=720px`),
+  phone wrapping, and touch tap targets are intentionally out of scope. Do NOT
+  flag mobile layout issues.
 
 ---
 
 ## Persona: Raiding Player
 
 **Mindset:** You raid with Rank One in WoW: Forever. You just opened the site
-after raid night (or 15 minutes before pull) on your phone or second monitor.
+after raid night (or 15 minutes before pull) on your second monitor.
 You want to know *how you did* and *exactly what to fix, buy, or farm next*.
 
 **Evaluate:**
@@ -113,8 +116,8 @@ half-empty stretched cards, low contrast, broken icons, or horizontal overflow.
 4. **Official WoW icon craft:** Verify icon sizing, crisp borders, aspect ratio,
    alignment with text baselines, and flag any broken images (`broken_images` in
    `dom_report.json`) or raw-text substitutes where WoW icons belong.
-5. **Responsive mobile (`390×844`) & DOM integrity:** Inspect every mobile
-   screenshot and cross-check `dom_report.json` (`horizontal_overflow_px`,
+5. **Desktop viewport & DOM integrity:** Inspect desktop (`1440×900`)
+   screenshots and cross-check `dom_report.json` (`horizontal_overflow_px`,
    `console_errors`, `failed_requests`, `default_open_sections`,
-   `wowhead_title_collisions`). Flag cut-off tables, missing horizontal scroll
-   affordances, squished grids, or tiny tap targets.
+   `wowhead_title_collisions`). Flag desktop overflow, cut-off tables, or
+   squished grids; ignore phone/mobile viewports.

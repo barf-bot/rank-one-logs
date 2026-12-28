@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import inspect
 import sys
 import tempfile
 import unittest
@@ -67,12 +68,14 @@ class TestUiReviewSkill(unittest.TestCase):
             "Intentional Site Conventions",
             "Delta vs. Last Raid",
             "Fastest Kill",
+            "Desktop-first",
         ):
             self.assertIn(marker, design)
         wf_src = (SKILL_DIR / "scripts" / "review_workflow.py").read_text(encoding="utf-8")
         self.assertIn("DESIGN.md", wf_src)
         personas = (SKILL_DIR / "references" / "personas.md").read_text(encoding="utf-8")
         self.assertIn("docs/DESIGN.md", personas)
+        self.assertIn("Desktop-first", personas)
         skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("docs/DESIGN.md", skill_md)
 
@@ -85,6 +88,9 @@ class TestUiReviewSkill(unittest.TestCase):
 
     def test_capture_helpers_without_playwright(self) -> None:
         mod = _load_capture_module()
+        sig = inspect.signature(mod.capture_site)
+        self.assertIn("include_mobile", sig.parameters)
+        self.assertIs(sig.parameters["include_mobile"].default, False)
         self.assertEqual(mod.ascii_slugify("Iron Mîke"), "iron-mike")
         self.assertEqual(mod.ascii_slugify("Del'lynar Songwood"), "dellynar-songwood")
 

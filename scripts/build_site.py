@@ -1063,28 +1063,24 @@ def td(
     align: str = "left",
     extra_cls: str = "",
     sort_val: Any = None,
-    label: str | None = None,
 ) -> str:
     cls_attr = f"align-{align} {extra_cls}".strip()
     ds = f' data-sort="{esc(sort_val)}"' if sort_val is not None else ""
-    dl = f' data-label="{esc(label)}"' if label is not None else ""
-    return f'<td class="{cls_attr}"{ds}{dl}>{content}</td>'
+    return f'<td class="{cls_attr}"{ds}>{content}</td>'
 
 
 def render_data_table(
     headers: list[tuple[str, str]],
     rows_html: list[str],
-    mobile_cards: bool = False,
 ) -> str:
     ths = [
         f'<th class="align-{al}" scope="col" data-col="{idx}" title="Click to sort">'
         f'<span class="th-label">{esc(lbl)}</span><span class="sort-ind" aria-hidden="true"></span></th>'
         for idx, (lbl, al) in enumerate(headers)
     ]
-    tbl_cls = "data-table mobile-cards" if mobile_cards else "data-table"
     return (
         '<div class="table-wrap">'
-        f'<table class="{tbl_cls}">'
+        '<table class="data-table">'
         f"<thead><tr>{''.join(ths)}</tr></thead>"
         f"<tbody>{''.join(rows_html)}</tbody>"
         "</table></div>"
@@ -1279,18 +1275,17 @@ def _render_priorities_section(
 
         sec_players.update(row_p)
         tr_list.append(tr_row([
-            td(str(r["priority_rank"]), "right", sort_val=r["priority_rank"], label="#"),
-            td(impact_pill(r["impact"]), "left", label="Impact"),
-            td(boss_cell, "left", boss_td_cls, sort_val=boss_name.lower(), label="Boss"),
-            td(owners_html, "left", label="Owner(s)"),
-            td(finding_html, "left", label="Problem"),
-            td(fix_html, "left", label="Fix"),
+            td(str(r["priority_rank"]), "right", sort_val=r["priority_rank"]),
+            td(impact_pill(r["impact"]), "left"),
+            td(boss_cell, "left", boss_td_cls, sort_val=boss_name.lower()),
+            td(owners_html, "left"),
+            td(finding_html, "left"),
+            td(fix_html, "left"),
         ], players=row_p, row_cls=f"impact-row-{imp_low}"))
 
     tbl = render_data_table(
         [("#", "right"), ("Impact", "left"), ("Boss", "left"), ("Owner(s)", "left"), ("Problem", "left"), ("Fix", "left")],
         tr_list,
-        mobile_cards=True,
     )
     badges = render_badge(f"{len(rows)} items", "pill-gold")
     dp = f' data-players="|{"|".join(sorted(sec_players))}|"' if sec_players else ""
@@ -2836,16 +2831,15 @@ def _render_player_actions_section(
             ic = icons.ability_icon_html(ab, 14) if ab else ""
             g_lines.append((f"{ic}<span>{esc(g.get('text') or '')}</span>" if ic else esc(g.get("text") or ""), ""))
         tr_list.append(tr_row([
-            td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player", label="Player"),
-            td(render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left", label="Role"),
-            td(stack_html(g_lines) if g_lines else '<span class="muted">-</span>', "left", label="Verified Gap"),
-            td(esc(r["fix_text"] or "-"), "left", label="#1 Fix Next Raid"),
+            td(render_player_chip(pname, roster, icons, size=15, role_override=r["role"], cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
+            td(render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
+            td(stack_html(g_lines) if g_lines else '<span class="muted">-</span>', "left"),
+            td(esc(r["fix_text"] or "-"), "left"),
         ], players={pname}))
 
     tbl = render_data_table(
         [("Player", "left"), ("Role", "left"), ("Verified Gap", "left"), ("#1 Fix Next Raid", "left")],
         tr_list,
-        mobile_cards=True,
     )
     dp = f' data-players="|{"|".join(sorted(sec_players))}|"' if sec_players else ""
     sec_html = (

@@ -37,9 +37,12 @@ uv run --with playwright python3 .agents/skills/rank-one-ui-review/scripts/captu
   --site _site --db data/raids.sqlite --out <scratch_dir>/ui-review
 ```
 
+Captures are **desktop-only by default** per `docs/DESIGN.md`.
+
 Optional flags:
 - `--pages home,raid_report,player_dps,player_support,boss_detail,players_index,bosses_index` — review a subset of pages.
-- `--quick` — desktop only on the core 4 pages (`home`, `raid_report`, `player_dps`, `boss_detail`).
+- `--quick` — capture core 4 pages only (`home`, `raid_report`, `player_dps`, `boss_detail`).
+- `--mobile` — opt-in flag to also capture `390×844` mobile screenshots (off by default).
 - `--no-hover` — skip the Wowhead `power.js` hover tooltip capture.
 
 Verify `<scratch_dir>/ui-review/manifest.json`, `dom_report.json`, and PNGs were created.
