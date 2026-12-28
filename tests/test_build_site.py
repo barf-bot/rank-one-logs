@@ -635,8 +635,8 @@ class TestBuildSite(unittest.TestCase):
             bc_slice = bd.split('id="raid-buffs-cooldowns"', 1)[1].split("</details>", 1)[0]
             self.assertIn("buff-card", bc_slice)
             self.assertIn("buff-grid-compact", bc_slice)
-            self.assertNotIn("buff-grid-detailed", bc_slice)
-            for bname in ("Power Word: Fortitude", "Mark of the Wild", "Blessing of Might / Battle Shout"):
+            self.assertIn("buff-grid-detailed", bc_slice)  # ZwGK8Ba6CNmJxYWv has low Battle Shout (61%)
+            for bname in ("Power Word: Fortitude", "Mark of the Wild", "Blessing of Might", "Battle Shout"):
                 self.assertIn(bname, bc_slice)
             self.assertIn("Innervate", bc_slice)
             self.assertIn("/pull", bc_slice)
@@ -720,7 +720,8 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Sunder / Expose Armor", bd)
             self.assertIn('data-player="Firedust Asheborn"', bd)
             self.assertIn('title="Firedust Asheborn">Firedust</a>', bd)
-            self.assertNotIn("Curse of Recklessness", bd)  # ZwGK8Ba6CNmJxYWv has 0 Warlocks
+            self.assertNotIn("Curse of the Elements", bd)  # ZwGK8Ba6CNmJxYWv has 0 Warlocks
+            self.assertNotIn('class="debuff-name-text">Curse of Recklessness<', bd)  # no standalone CoR card
             self.assertIn("debuff-caster-head", bd)  # ZwGK8Ba6CNmJxYWv has backfilled trash casts
             spell_tags = _re.findall(r'<a\b[^>]*href="https://www\.wowhead\.com/forever/spell=[^"]*"[^>]*>', bd)
             self.assertTrue(spell_tags, "report should contain Wowhead Forever spell links")
@@ -731,8 +732,8 @@ class TestBuildSite(unittest.TestCase):
             self.assertTrue(hy_path.exists(), f"Missing expected report {hy_path}")
             hy = hy_path.read_text(encoding="utf-8")
             self.assertIn("debuff-overview-panel", hy)
-            self.assertIn("Curse of Recklessness", hy)  # KLkwACdrxhWfGYZ1 has 1 Warlock
-            self.assertIn("Curse of the Elements", hy)  # Sukuna Sama cast CoE 9x (23.9%, marked OK)
+            self.assertIn("Faerie Fire / CoR", hy)  # KLkwACdrxhWfGYZ1 merges Faerie Fire + CoR (EV-0256)
+            self.assertIn("Curse of the Elements", hy)  # Sukuna Sama cast CoE 9x (23.9%)
             self.assertNotIn("Curse of Shadow", hy)  # unused optional curse omitted
 
             # Filtered debuff cards, Resto Druid exclusion, conditional casters & Sunder MT/peer discrepancy flags
@@ -751,13 +752,14 @@ class TestBuildSite(unittest.TestCase):
             hy2_bc = hy2.split('id="raid-buffs-cooldowns"', 1)[1].split("</details>", 1)[0]
             self.assertIn("Battle Rezzes", hy2_bc)
             self.assertIn("Soulstones", hy2_bc)
-            for bname in ("Power Word: Fortitude", "Mark of the Wild", "Blessing of Wisdom", "Blessing of Might / Battle Shout"):
+            for bname in ("Power Word: Fortitude", "Mark of the Wild", "Blessing of Wisdom", "Blessing of Might", "Battle Shout"):
                 self.assertIn(bname, hy2_bc)
             for bicon in (
                 "spell_holy_wordfortitude.jpg",
                 "spell_nature_regeneration.jpg",
                 "spell_holy_sealofwisdom.jpg",
                 "spell_holy_fistofjustice.jpg",
+                "ability_warrior_battleshout.jpg",
             ):
                 self.assertIn(bicon, hy2_bc)
             self.assertNotIn("buff-grid-detailed", hy2_bc)
@@ -793,7 +795,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertGreater(cmp_pos, det_pos)
             det_slice = panel[det_pos:cmp_pos]
             cmp_slice = panel[cmp_pos:]
-            for nm in ("Sunder / Expose Armor", "Faerie Fire", "Curse of Recklessness", "Judgement of Wisdom"):
+            for nm in ("Sunder / Expose Armor", "Faerie Fire / CoR", "Judgement of Wisdom"):
                 self.assertIn(nm, det_slice, f"{nm} should be in detailed grid")
             for nm in ("Demo Shout / Roar", "Thunder Clap / Thunderfury", "Curse of the Elements"):
                 self.assertIn(nm, cmp_slice, f"{nm} should be in compact grid")
@@ -803,8 +805,8 @@ class TestBuildSite(unittest.TestCase):
             ):
                 self.assertNotIn(hidden, panel, f"{hidden} should be hidden from debuff cards")
             for kept in (
-                "Sunder / Expose Armor", "Faerie Fire", "Demo Shout / Roar",
-                "Thunder Clap / Thunderfury", "Curse of Recklessness", "Curse of the Elements",
+                "Sunder / Expose Armor", "Faerie Fire / CoR", "Demo Shout / Roar",
+                "Thunder Clap / Thunderfury", "Curse of the Elements",
                 "Judgement of Wisdom",
             ):
                 self.assertIn(kept, panel, f"{kept} should remain on debuff cards")
@@ -830,9 +832,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("debuff-cast-bad", s_rows["Firedust Asheborn"])
             self.assertIn("debuff-cast-bad", s_rows["Arnok Uruk"])
 
-            # Faerie Fire: Guardian + Balance shown; Resto Druids excluded
-            ff_card = cards["Faerie Fire"]
+            # Faerie Fire / CoR: Guardian + Warlock + Balance shown; Resto Druids excluded
+            ff_card = cards["Faerie Fire / CoR"]
             self.assertIn("Green Ka", ff_card)
+            self.assertIn("Sukuna Sama", ff_card)
             self.assertIn("Barf Yznarf", ff_card)
             self.assertNotIn("Mr Loverlover", ff_card)
             self.assertNotIn("Erzdruide Ranni", ff_card)
@@ -840,10 +843,6 @@ class TestBuildSite(unittest.TestCase):
             # Demo Shout (93%), Thunder Clap (84%), CoE (90%) hide casters when >= target
             for met_name in ("Demo Shout / Roar", "Thunder Clap / Thunderfury", "Curse of the Elements"):
                 self.assertNotIn("debuff-casters", cards[met_name], f"{met_name} met target so casters should hide")
-            # CoR (45% < 80%) still shows casters
-            self.assertIn("debuff-casters", cards["Curse of Recklessness"])
-            self.assertIn("Sukuna Sama", cards["Curse of Recklessness"])
-            self.assertIn("Qwerty Bane", cards["Curse of Recklessness"])
 
     def test_wild_king_fault_attribution_rendered_on_site(self):
         import re as _re

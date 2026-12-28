@@ -54,7 +54,10 @@ FALLBACK_ABILITY_ICONS: dict[str, str] = {
     "demo shout / roar": "ability_warrior_warcry.jpg",
     "thunder clap / thunderfury": "spell_nature_thunderclap.jpg",
     "blessing of might / battle shout": "spell_holy_fistofjustice.jpg",
+    "blessing of might": "spell_holy_fistofjustice.jpg",
+    "battle shout": "ability_warrior_battleshout.jpg",
     "faerie fire": "spell_nature_faeriefire.jpg",
+    "faerie fire / cor": "spell_nature_faeriefire.jpg",
     "curse of recklessness": "spell_shadow_unholystrength.jpg",
     "curse of the elements": "warlock_curse_shadow.jpg",
     "curse of shadow": "spell_shadow_curseofachimonde.jpg",
@@ -63,6 +66,7 @@ FALLBACK_ABILITY_ICONS: dict[str, str] = {
     "judgement of light": "spell_holy_healingaura.jpg",
     "hunter's mark": "ability_hunter_snipershot.jpg",
     "insect swarm": "spell_nature_insectswarm.jpg",
+    "insect swarm / scorpid sting": "spell_nature_insectswarm.jpg",
     "shadow weaving": "spell_shadow_blackplague.jpg",
     "winter's chill": "spell_frost_chillingblast.jpg",
     "fire vulnerability": "spell_fire_soulburn.jpg",
@@ -225,7 +229,42 @@ CREATE TABLE sim_consumables (
     temp_enchant_id INTEGER,
     stats_json TEXT,
     zone_stats_json TEXT DEFAULT '[]',
-    mob_type_stats_json TEXT DEFAULT '[]'
+    mob_type_stats_json TEXT DEFAULT '[]',
+    group_key TEXT DEFAULT '',
+    group_name TEXT DEFAULT '',
+    counts_with_elixirs INTEGER DEFAULT 0,
+    stacks_with_elixirs INTEGER DEFAULT 0
+);
+
+CREATE TABLE sim_buffs (
+    field TEXT PRIMARY KEY,
+    scope TEXT,
+    label TEXT,
+    spell_id INTEGER,
+    cast_id INTEGER,
+    rank_spell_ids_json TEXT DEFAULT '[]',
+    owner_class TEXT DEFAULT '',
+    kind TEXT DEFAULT 'plain',
+    deprecated INTEGER DEFAULT 0,
+    category TEXT DEFAULT '',
+    shared_category TEXT DEFAULT '',
+    elixir_category TEXT DEFAULT '',
+    single_aura INTEGER DEFAULT 0,
+    stats_json TEXT DEFAULT '[]',
+    resistance_schools_json TEXT DEFAULT '[]',
+    overwrites_stats_json TEXT DEFAULT '{}'
+);
+
+CREATE TABLE sim_debuffs (
+    field TEXT PRIMARY KEY,
+    label TEXT,
+    spell_id INTEGER,
+    cast_id INTEGER,
+    owner_class TEXT DEFAULT '',
+    kind TEXT DEFAULT 'plain',
+    category TEXT DEFAULT '',
+    single_aura INTEGER DEFAULT 0,
+    stats_json TEXT DEFAULT '[]'
 );
 
 CREATE TABLE sim_zones (
@@ -298,6 +337,8 @@ CREATE INDEX idx_sim_items_slot_ilvl ON sim_items (slot, ilvl);
 CREATE INDEX idx_sim_enchants_slot ON sim_enchants (slot);
 CREATE INDEX idx_sim_consumables_cat ON sim_consumables (category);
 CREATE INDEX idx_sim_consumables_buff ON sim_consumables (buff_id);
+CREATE INDEX idx_sim_buffs_cat ON sim_buffs (category);
+CREATE INDEX idx_sim_debuffs_cat ON sim_debuffs (category);
 CREATE INDEX idx_sim_zones_name ON sim_zones (name COLLATE NOCASE);
 CREATE INDEX idx_sim_encounters_name ON sim_encounters (name COLLATE NOCASE);
 CREATE INDEX idx_sim_presets_spec ON sim_presets (wcl_spec);
@@ -519,6 +560,7 @@ CREATE TABLE player_readiness (
     combat_consumes_total INTEGER,
     combat_consumes TEXT,
     missing_consumes TEXT,
+    consume_notes TEXT DEFAULT '',
     active_pct REAL,
     alive_pct REAL,
     early_deaths INTEGER,
@@ -1581,6 +1623,35 @@ def validate_encounter_rules(ref_dir: str = common.REF_DIR) -> list[str]:
                 if "on_expire" not in trigger_events and fr_type != "debuff_splash":
                     errors.append(f"{ctx}: mechanic_kind 'expire_bomb' requires an on_expire trigger or fault_rule.type='debuff_splash'")
 
+    errors.extend(_validate_wowsims_buff_rules(ref_dir))
+    return errors
+
+
+def _validate_wowsims_buff_rules(ref_dir: str) -> list[str]:
+    """Cross-check cooldowns.json and raid_debuffs.json links against reference/wowsims/{buffs,debuffs}.json."""
+    errors: list[str] = []
+    ws_buffs = common.load_json(os.path.join(ref_dir, "wowsims", "buffs.json"))
+    ws_debuffs = common.load_json(os.path.join(ref_dir, "wowsims", "debuffs.json"))
+    if isinstance(ws_buffs, dict) and ws_buffs:
+        b_groups = ws_buffs.get("exclusivity_groups") or {}
+        r_groups = ws_buffs.get("resistance_groups") or {}
+        cooldowns = common.load_json(os.path.join(ref_dir, "cooldowns.json"), {}) or {}
+        for rb in cooldowns.get("raid_buffs") or []:
+            nm = rb.get("name") or "?"
+            wcat = rb.get("wowsims_category")
+            if wcat and wcat not in b_groups:
+                errors.append(f"cooldowns.json raid_buff {nm!r}: wowsims_category {wcat!r} not in wowsims/buffs.json exclusivity_groups")
+            rsch = rb.get("wowsims_resistance_school")
+            if rsch and rsch not in r_groups:
+                errors.append(f"cooldowns.json raid_buff {nm!r}: wowsims_resistance_school {rsch!r} not in wowsims/buffs.json resistance_groups")
+    if isinstance(ws_debuffs, dict) and ws_debuffs:
+        d_groups = ws_debuffs.get("exclusivity_groups") or {}
+        rdeb = common.load_json(os.path.join(ref_dir, "raid_debuffs.json"), {}) or {}
+        for rd in rdeb.get("debuffs") or []:
+            nm = rd.get("name") or "?"
+            wcat = rd.get("wowsims_category")
+            if wcat and wcat not in d_groups:
+                errors.append(f"raid_debuffs.json debuff {nm!r}: wowsims_category {wcat!r} not in wowsims/debuffs.json exclusivity_groups")
     return errors
 
 
@@ -1635,7 +1706,21 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
         CREATE TABLE IF NOT EXISTS sim_consumables (
             item_id INTEGER PRIMARY KEY, name TEXT, category TEXT, lvl INTEGER,
             buff_id INTEGER, temp_enchant_id INTEGER, stats_json TEXT,
-            zone_stats_json TEXT DEFAULT '[]', mob_type_stats_json TEXT DEFAULT '[]'
+            zone_stats_json TEXT DEFAULT '[]', mob_type_stats_json TEXT DEFAULT '[]',
+            group_key TEXT DEFAULT '', group_name TEXT DEFAULT '',
+            counts_with_elixirs INTEGER DEFAULT 0, stacks_with_elixirs INTEGER DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS sim_buffs (
+            field TEXT PRIMARY KEY, scope TEXT, label TEXT, spell_id INTEGER, cast_id INTEGER,
+            rank_spell_ids_json TEXT DEFAULT '[]', owner_class TEXT DEFAULT '', kind TEXT DEFAULT 'plain',
+            deprecated INTEGER DEFAULT 0, category TEXT DEFAULT '', shared_category TEXT DEFAULT '',
+            elixir_category TEXT DEFAULT '', single_aura INTEGER DEFAULT 0, stats_json TEXT DEFAULT '[]',
+            resistance_schools_json TEXT DEFAULT '[]', overwrites_stats_json TEXT DEFAULT '{}'
+        );
+        CREATE TABLE IF NOT EXISTS sim_debuffs (
+            field TEXT PRIMARY KEY, label TEXT, spell_id INTEGER, cast_id INTEGER,
+            owner_class TEXT DEFAULT '', kind TEXT DEFAULT 'plain', category TEXT DEFAULT '',
+            single_aura INTEGER DEFAULT 0, stats_json TEXT DEFAULT '[]'
         );
         CREATE TABLE IF NOT EXISTS sim_zones (
             zone_id INTEGER PRIMARY KEY, name TEXT NOT NULL, instance_type INTEGER DEFAULT 0,
@@ -1666,6 +1751,8 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
         );
         CREATE INDEX IF NOT EXISTS idx_sim_zones_name ON sim_zones (name COLLATE NOCASE);
         CREATE INDEX IF NOT EXISTS idx_sim_encounters_name ON sim_encounters (name COLLATE NOCASE);
+        CREATE INDEX IF NOT EXISTS idx_sim_buffs_cat ON sim_buffs (category);
+        CREATE INDEX IF NOT EXISTS idx_sim_debuffs_cat ON sim_debuffs (category);
         """
     )
     # In-place migrations for pre-existing DBs
@@ -1679,8 +1766,19 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
         cur.execute("ALTER TABLE sim_consumables ADD COLUMN zone_stats_json TEXT DEFAULT '[]'")
     if "mob_type_stats_json" not in cons_cols:
         cur.execute("ALTER TABLE sim_consumables ADD COLUMN mob_type_stats_json TEXT DEFAULT '[]'")
+    if "group_key" not in cons_cols:
+        cur.execute("ALTER TABLE sim_consumables ADD COLUMN group_key TEXT DEFAULT ''")
+    if "group_name" not in cons_cols:
+        cur.execute("ALTER TABLE sim_consumables ADD COLUMN group_name TEXT DEFAULT ''")
+    if "counts_with_elixirs" not in cons_cols:
+        cur.execute("ALTER TABLE sim_consumables ADD COLUMN counts_with_elixirs INTEGER DEFAULT 0")
+    if "stacks_with_elixirs" not in cons_cols:
+        cur.execute("ALTER TABLE sim_consumables ADD COLUMN stacks_with_elixirs INTEGER DEFAULT 0")
+    pr_cols = _table_cols(cur, "player_readiness")
+    if pr_cols and "consume_notes" not in pr_cols:
+        cur.execute("ALTER TABLE player_readiness ADD COLUMN consume_notes TEXT DEFAULT ''")
 
-    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_zones", "sim_encounters", "sim_presets", "sim_stat_weights"):
+    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_buffs", "sim_debuffs", "sim_zones", "sim_encounters", "sim_presets", "sim_stat_weights"):
         cur.execute(f"DELETE FROM {tbl}")
 
     ws_dir = os.path.join(ref_dir, "wowsims")
@@ -1756,8 +1854,9 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
     cur.executemany(
         """INSERT OR REPLACE INTO sim_consumables (
             item_id, name, category, lvl, buff_id, temp_enchant_id, stats_json,
-            zone_stats_json, mob_type_stats_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            zone_stats_json, mob_type_stats_json, group_key, group_name,
+            counts_with_elixirs, stacks_with_elixirs
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         [
             (
                 int(c["item_id"]),
@@ -1769,11 +1868,74 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 json.dumps(c.get("stats") or {}, sort_keys=True),
                 json.dumps(c.get("zone_stats") or [], sort_keys=True),
                 json.dumps(c.get("mob_type_stats") or [], sort_keys=True),
+                c.get("group_key") or "",
+                c.get("group_name") or "",
+                1 if c.get("counts_with_elixirs") else 0,
+                1 if c.get("stacks_with_elixirs") else 0,
             )
             for c in consumables
             if c.get("item_id")
         ],
     )
+
+    ws_buffs = common.load_json(os.path.join(ws_dir, "buffs.json"), {}) or {}
+    buff_entries = ws_buffs.get("entries") or [] if isinstance(ws_buffs, dict) else []
+    if buff_entries:
+        cur.executemany(
+            """INSERT OR REPLACE INTO sim_buffs (
+                field, scope, label, spell_id, cast_id, rank_spell_ids_json,
+                owner_class, kind, deprecated, category, shared_category,
+                elixir_category, single_aura, stats_json, resistance_schools_json,
+                overwrites_stats_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            [
+                (
+                    str(b["field"]),
+                    b.get("scope") or "",
+                    b.get("label") or "",
+                    b.get("spell_id"),
+                    b.get("cast_id"),
+                    json.dumps(b.get("rank_spell_ids") or []),
+                    b.get("owner_class") or "",
+                    b.get("kind") or "plain",
+                    1 if b.get("deprecated") else 0,
+                    b.get("category") or "",
+                    b.get("shared_category") or "",
+                    b.get("elixir_category") or "",
+                    1 if b.get("single_aura") else 0,
+                    json.dumps(b.get("stats") or []),
+                    json.dumps(b.get("resistance_schools") or []),
+                    json.dumps(b.get("overwrites_stats") or {}, sort_keys=True),
+                )
+                for b in buff_entries
+                if b.get("field")
+            ],
+        )
+
+    ws_debuffs = common.load_json(os.path.join(ws_dir, "debuffs.json"), {}) or {}
+    debuff_entries = ws_debuffs.get("entries") or [] if isinstance(ws_debuffs, dict) else []
+    if debuff_entries:
+        cur.executemany(
+            """INSERT OR REPLACE INTO sim_debuffs (
+                field, label, spell_id, cast_id, owner_class, kind,
+                category, single_aura, stats_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            [
+                (
+                    str(d["field"]),
+                    d.get("label") or "",
+                    d.get("spell_id"),
+                    d.get("cast_id"),
+                    d.get("owner_class") or "",
+                    d.get("kind") or "plain",
+                    d.get("category") or "",
+                    1 if d.get("single_aura") else 0,
+                    json.dumps(d.get("stats") or []),
+                )
+                for d in debuff_entries
+                if d.get("field")
+            ],
+        )
 
     zones = common.load_json(os.path.join(ws_dir, "zones.json"), []) or []
     cur.executemany(
@@ -2543,6 +2705,7 @@ def _ingest_report_conn(
             int(cp.get("total_combat_uses") or 0),
             cc_str,
             "; ".join(cp.get("missing") or []),
+            "; ".join(cp.get("stacking_notes") or []),
             pr.get("active_pct"),
             pr.get("alive_pct"),
             int(root_early_map.get(pname, 0)),
@@ -2556,9 +2719,9 @@ def _ingest_report_conn(
             prebis_matches, prebis_checked, prebis_pct, prebis_source,
             consume_score, flasks, elixirs, elixir_uptime_pct, food_uptime_pct,
             best_has_flask_or_elix, best_has_food, weapon_enchants, weapon_enchant_pct,
-            combat_consumes_total, combat_consumes, missing_consumes,
+            combat_consumes_total, combat_consumes, missing_consumes, consume_notes,
             active_pct, alive_pct, early_deaths, avoidable_per_pull
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         readiness_rows,
     )
 
@@ -4779,6 +4942,10 @@ def query_sim(
         summary_rows.append(["sim_zones", conn.execute("SELECT COUNT(*) FROM sim_zones").fetchone()[0]])
     if _has_table(conn, "sim_encounters"):
         summary_rows.append(["sim_encounters", conn.execute("SELECT COUNT(*) FROM sim_encounters").fetchone()[0]])
+    if _has_table(conn, "sim_buffs"):
+        summary_rows.append(["sim_buffs", conn.execute("SELECT COUNT(*) FROM sim_buffs").fetchone()[0]])
+    if _has_table(conn, "sim_debuffs"):
+        summary_rows.append(["sim_debuffs", conn.execute("SELECT COUNT(*) FROM sim_debuffs").fetchone()[0]])
     summary_rows.extend([["sim_presets (sets)", n_pres], ["specs", len(specs)]])
     tag_s = meta_rows.get("wowsims_tag") or "-"
     sha_s = meta_rows.get("wowsims_commit") or "-"

@@ -5,6 +5,7 @@
       "name": "Sunder / Expose Armor",
       "category": "armor",
       "icon_spell_id": 11597,
+      "wowsims_category": "MajorArmorReduction",
       "ids": [11597, 7386, 8380, 11596, 11198, 8647, 8649, 8650, 11197],
       "match_names": ["Sunder Armor", "Expose Armor"],
       "cast_match_names": ["Sunder Armor", "Expose Armor"],
@@ -14,21 +15,23 @@
       "impact": "Major armor shred (~2250 armor) for all physical DPS"
     },
     {
-      "name": "Faerie Fire",
+      "name": "Faerie Fire / CoR",
       "category": "armor",
       "icon_spell_id": 9907,
-      "ids": [9907, 17392, 770, 16857],
-      "match_names": ["Faerie Fire", "Faerie Fire (Feral)"],
-      "cast_match_names": ["Faerie Fire", "Faerie Fire (Feral)"],
-      "required_classes": ["Druid"],
+      "wowsims_category": "MinorArmorReduction",
+      "ids": [9907, 17392, 770, 16857, 11717, 704, 7658, 7659, 1265904, 16928, 17315, 1293005],
+      "match_names": ["Faerie Fire", "Faerie Fire (Feral)", "Curse of Recklessness", "Dust Cloud", "Armor Shatter", "Puncture Armor"],
+      "cast_match_names": ["Faerie Fire", "Faerie Fire (Feral)", "Curse of Recklessness"],
+      "required_classes": ["Druid", "Warlock"],
       "show_zero_for_classes": ["Druid"],
       "target_uptime_pct": 85,
-      "impact": "Armor shred (-505 armor) for all physical DPS"
+      "impact": "Minor armor shred (-505 armor, single slot: Faerie Fire / Curse of Recklessness)"
     },
     {
       "name": "Demo Shout / Roar",
       "category": "mitigation",
       "icon_spell_id": 11556,
+      "wowsims_category": "Demoralizing",
       "ids": [11556, 6190, 11554, 11555, 9898, 99, 1735, 9490, 9747],
       "match_names": ["Demoralizing Shout", "Demoralizing Roar"],
       "cast_match_names": ["Demoralizing Shout", "Demoralizing Roar"],
@@ -41,6 +44,7 @@
       "name": "Thunder Clap / Thunderfury",
       "category": "mitigation",
       "icon_spell_id": 11581,
+      "wowsims_category": "AtkSpdReduction",
       "ids": [11581, 11580, 8205, 8204, 8198, 6343, 21992],
       "match_names": ["Thunder Clap", "Thunderfury"],
       "cast_match_names": ["Thunder Clap"],
@@ -50,20 +54,6 @@
       "show_zero_for_tank_classes": ["Warrior"],
       "target_uptime_pct": 70,
       "impact": "Slows boss melee attack speed on tanks"
-    },
-    {
-      "name": "Curse of Recklessness",
-      "category": "curse",
-      "icon_spell_id": 11717,
-      "ids": [11717, 704, 7658, 7659],
-      "match_names": ["Curse of Recklessness"],
-      "cast_match_names": ["Curse of Recklessness"],
-      "required_classes": ["Warlock"],
-      "show_zero_for_classes": ["Warlock"],
-      "exclusive_group": "warlock_curse",
-      "group_class": "Warlock",
-      "target_uptime_pct": 80,
-      "impact": "Armor shred (-640 armor) for physical DPS (or CoE depending on comp)"
     },
     {
       "name": "Curse of the Elements",
@@ -76,9 +66,9 @@
       "show_zero_for_classes": ["Warlock"],
       "exclusive_group": "warlock_curse",
       "group_class": "Warlock",
-      "optional_if_other_curse": true,
+      "optional_if_other_curse": false,
       "target_uptime_pct": 80,
-      "impact": "Boosts Fire/Frost/Nature/Arcane caster DPS"
+      "impact": "Boosts all magic school DPS (Arcane/Fire/Frost/Holy/Nature/Shadow)"
     },
     {
       "name": "Curse of Shadow",
@@ -150,17 +140,18 @@
       "impact": "Boosts ranged attack power for all Hunters"
     },
     {
-      "name": "Insect Swarm",
+      "name": "Insect Swarm / Scorpid Sting",
       "category": "mitigation",
       "icon_spell_id": 24977,
-      "ids": [24977, 24976, 24975, 24974, 5570],
-      "match_names": ["Insect Swarm"],
+      "wowsims_category": "HitChanceReduction",
+      "ids": [24977, 24976, 24975, 24974, 5570, 3043],
+      "match_names": ["Insect Swarm", "Scorpid Sting"],
       "cast_match_names": ["Insect Swarm"],
       "required_classes": ["Druid"],
       "required_specs": ["Druid-Balance"],
       "optional_if_absent_spec": true,
       "target_uptime_pct": 75,
-      "impact": "-2% boss hit chance on tanks"
+      "impact": "-2% boss hit chance on tanks (shared slot with Scorpid Sting)"
     },
     {
       "name": "Shadow Weaving",

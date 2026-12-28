@@ -283,11 +283,11 @@ class TestAnalyzers(unittest.TestCase):
             # 1. Wipes: Slacker died first in both pulls
             self.assertEqual(out["wipes"]["first_by_player"], [("Slacker", 2)])
 
-            # 2. Performance: Slacker flagged, Faerie Fire flagged LOW (40% < 85%)
+            # 2. Performance: Slacker flagged, Faerie Fire / CoR flagged LOW (40% < 85%)
             dps_by_name = {r["name"]: r for r in out["performance"]["dps"]}
             self.assertTrue(len(dps_by_name["Slacker"]["flags"]) >= 1)
             self.assertEqual(dps_by_name["Pumper"]["flags"], [])
-            ff = next(x for x in out["performance"]["raid_debuffs"] if x["name"] == "Faerie Fire")
+            ff = next(x for x in out["performance"]["raid_debuffs"] if x["name"] == "Faerie Fire / CoR")
             self.assertTrue(ff["low"])
             self.assertAlmostEqual(ff["uptime_pct"], 40.0)
 
@@ -1541,15 +1541,25 @@ class UtilityRaidBuffsTests(unittest.TestCase):
         with open(os.path.join(ROOT, "reference", "cooldowns.json"), encoding="utf-8") as fh:
             return json.load(fh)
 
-    def _run(self, players: list[dict], pbuffs: dict, total_boss_ms: int = 100000, ci: list | None = None) -> dict[str, dict]:
+    def _run(
+        self,
+        players: list[dict],
+        pbuffs: dict,
+        total_boss_ms: int = 100000,
+        ci: list | None = None,
+        deaths: list | None = None,
+        ws_buffs: dict | None = None,
+    ) -> dict[str, dict]:
         bundle = {
             "players": players,
             "players_by_id": {p["id"]: p for p in players},
             "total_boss_ms": total_boss_ms,
-            "boss_fights": [{"id": 1}],
+            "boss_fights": [{"id": 1, "startTime": 0, "endTime": total_boss_ms}],
+            "boss_fights_by_id": {1: {"id": 1, "startTime": 0, "endTime": total_boss_ms}},
             "ref_cooldowns": self._ref_cd(),
+            "ref_wowsims_buffs": ws_buffs if ws_buffs is not None else common_mod.load_wowsims_buffs(),
             "tables": {"player_buffs": pbuffs, "player_casts": {}, "casts": []},
-            "events": {"combatant_info": ci or []},
+            "events": {"combatant_info": ci or [], "deaths": deaths or []},
         }
         res = utility_mod.analyze(bundle)
         return {rb["name"]: rb for rb in res["raid_buffs"]}
@@ -1562,6 +1572,7 @@ class UtilityRaidBuffsTests(unittest.TestCase):
             {"id": 4, "name": "Pal", "class": "Paladin", "spec": "Paladin-Holy", "role": "healer", "subrole": "healer"},
             {"id": 5, "name": "War", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps"},
             {"id": 6, "name": "Hun", "class": "Hunter", "spec": "Hunter-BeastMastery", "role": "dps", "subrole": "ranged_physical"},
+            {"id": 7, "name": "Rog", "class": "Rogue", "spec": "Rogue-Combat", "role": "dps", "subrole": "melee_dps"},
         ]
         def aura(name: str, gid: int, up: int = 90000, uses: int = 2) -> dict:
             return {"name": name, "guid": gid, "totalUptime": up, "totalUses": uses}
@@ -1574,51 +1585,64 @@ class UtilityRaidBuffsTests(unittest.TestCase):
                 aura("Aspect of the Wild (Rank 2)", 20190, up=30000, uses=5),
                 aura("Shadow Protection", 17548, up=15000, uses=1),  # Greater Shadow Protection Potion
             ]
-            if p["class"] != "Warrior":
+            if p["class"] not in ("Warrior", "Rogue"):
                 lst.append(aura("Arcane Intellect (Rank 5)", 10157))
                 lst.append(aura("Divine Spirit (Rank 4)", 27841))
                 lst.append(aura("Greater Blessing of Wisdom (Rank 1)", 25894))
-                if p["class"] == "Hunter":
-                    lst.append(aura("Battle Shout (Rank 6)", 11551, up=40000, uses=5))
             else:
                 lst.append(aura("Greater Blessing of Might (Rank 1)", 25782))
+            if p["class"] == "Hunter":
+                lst.append(aura("Greater Blessing of Might (Rank 1)", 25782))
+            if p["class"] == "Warrior":
+                lst.append(aura("Battle Shout (Rank 6)", 11551, up=85000, uses=6))
             pbuffs[str(p["id"])] = lst
 
         out = self._run(players, pbuffs)
-        for nm in ("Power Word: Fortitude", "Mark of the Wild", "Arcane Intellect", "Divine Spirit", "Blessing of Wisdom", "Blessing of Might / Battle Shout"):
+        for nm in ("Power Word: Fortitude", "Mark of the Wild", "Arcane Intellect", "Divine Spirit", "Blessing of Wisdom", "Blessing of Might"):
             self.assertIn(nm, out)
             self.assertEqual(out[nm]["coverage_pct"], 100.0, nm)
             self.assertEqual(out[nm]["missing"], [], nm)
             self.assertEqual(out[nm]["low"], [], nm)
         self.assertNotIn("Shadow Protection", out)  # potion guid=17548 excluded
-        self.assertNotIn("Battle Shout", out)
-        self.assertNotIn("Blessing of Might", out)
+        self.assertNotIn("Blessing of Might / Battle Shout", out)
+        # Rogue has 0 Battle Shout uses -> inferred NOT in Warrior's party -> only Warrior checked!
+        self.assertEqual(out["Battle Shout"]["eligible"], 1)
+        self.assertEqual(out["Battle Shout"]["missing"], [])
+        self.assertEqual(out["Battle Shout"]["low"], [])
         self.assertEqual(out["Aspect of the Wild"]["kind"], "long_buff")
         self.assertEqual(out["Aspect of the Wild"]["low"], [])
 
-        # Warrior with only Battle Shout (no Might) is still covered;
-        # Warrior with only Blessing of Might (no Battle Shout) is not flagged low/missing.
+        # Rogue with only 1 stray Battle Shout when Warrior has 6 uses -> still excluded from Warrior group
+        pbuffs["7"].append(aura("Battle Shout (Rank 6)", 11551, up=5000, uses=1))
+        out_stray = self._run(players, pbuffs)
+        self.assertEqual(out_stray["Battle Shout"]["eligible"], 1)
+
+        # Alive-time denominator: Warrior dies at 50s with 40s Battle Shout -> 80% alive uptime (NOT 40%)
         pbuffs["5"] = [
             aura("Prayer of Fortitude (Rank 2)", 21564),
             aura("Gift of the Wild (Rank 2)", 21850),
-            aura("Battle Shout (Rank 6)", 11551, up=40000, uses=5),
+            aura("Greater Blessing of Might (Rank 1)", 25782),
+            aura("Battle Shout (Rank 6)", 11551, up=40000, uses=6),
         ]
-        out_bs = self._run(players, pbuffs)
-        self.assertEqual(out_bs["Blessing of Might / Battle Shout"]["coverage_pct"], 100.0)
-        self.assertEqual(out_bs["Blessing of Might / Battle Shout"]["missing"], [])
-        self.assertEqual(out_bs["Blessing of Might / Battle Shout"]["low"], [])
+        out_alive = self._run(players, pbuffs, deaths=[{"fight": 1, "targetID": 5, "timestamp": 50000}])
+        self.assertEqual(out_alive["Battle Shout"]["low"], [])
+        self.assertAlmostEqual(out_alive["Battle Shout"]["avg_uptime_pct"], 80.0)
 
-        # Real Prayer of Shadow Protection IS counted
-        pbuffs["1"].append(aura("Prayer of Shadow Protection", 27683, up=50000, uses=1))
+        # Shadow Resistance Aura (from wowsims resistance_groups) counts as Shadow Protection
+        pbuffs["1"].append(aura("Shadow Resistance Aura (Rank 3)", 19896, up=50000, uses=1))
+        # Camp First Aid Kit counts as Fortitude (NOT Arcane Intellect!)
+        pbuffs["3"] = [a for a in pbuffs["3"] if "Fortitude" not in a["name"]] + [aura("First Aid Kit", 1230124, up=50000, uses=1)]
         out2 = self._run(players, pbuffs)
         self.assertIn("Shadow Protection", out2)
         self.assertEqual(out2["Shadow Protection"]["covered"], 1)
+        self.assertEqual(out2["Power Word: Fortitude"]["missing"], [])
+        self.assertEqual(out2["Arcane Intellect"]["coverage_pct"], 100.0)
 
     def test_paladin_blessing_capacity_1_2_3_paladins(self):
         def aura(name: str, gid: int) -> dict:
             return {"name": name, "guid": gid, "totalUptime": 90000, "totalUses": 1}
 
-        # 1 Paladin (no Warriors): Rogue=Might, Tank=Kings, Priest=Wisdom -> 100% no false misses; Mage=none -> flagged missing
+        # 1 Paladin: Rogue=Might, Tank=Kings, Priest=Wisdom -> 100% no false misses; Mage=none -> flagged missing
         players_1 = [
             {"id": 1, "name": "Pal1", "class": "Paladin", "spec": "Paladin-Protection", "role": "tank", "subrole": "tank"},
             {"id": 2, "name": "Rog", "class": "Rogue", "spec": "Rogue-Combat", "role": "dps", "subrole": "melee_dps"},
@@ -1634,46 +1658,35 @@ class UtilityRaidBuffsTests(unittest.TestCase):
         out1 = self._run(players_1, pbuffs_1)
         self.assertEqual(out1["Blessing of Kings"]["missing"], ["Mag"])
         self.assertEqual(out1["Blessing of Wisdom"]["missing"], ["Mag"])
-        self.assertEqual(out1["Blessing of Might / Battle Shout"]["missing"], [])
-        self.assertEqual(out1["Blessing of Might / Battle Shout"]["coverage_pct"], 100.0)
+        self.assertEqual(out1["Blessing of Might"]["missing"], [])
+        self.assertEqual(out1["Blessing of Might"]["coverage_pct"], 100.0)
 
-        # 2 Paladins (no Warriors): Hunter has Kings + Wisdom (full -> NOT missing Might/BS)
-        players_2_nowar = [
+        # 2 Paladins: Hunter has Kings + Wisdom (full -> NOT missing Might even if Warrior is present, because they stack!)
+        players_2 = [
             {"id": 1, "name": "Pal1", "class": "Paladin", "spec": "Paladin-Holy", "role": "healer", "subrole": "healer"},
             {"id": 2, "name": "Pal2", "class": "Paladin", "spec": "Paladin-Retribution", "role": "dps", "subrole": "melee_dps"},
             {"id": 3, "name": "Hun", "class": "Hunter", "spec": "Hunter-BeastMastery", "role": "dps", "subrole": "ranged_physical"},
             {"id": 6, "name": "Rog", "class": "Rogue", "spec": "Rogue-Combat", "role": "dps", "subrole": "melee_dps"},
+            {"id": 4, "name": "War", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps"},
         ]
-        pbuffs_2_nowar = {
+        pbuffs_2 = {
             "1": [aura("Greater Blessing of Kings", 25898), aura("Greater Blessing of Wisdom (Rank 1)", 25894)],
             "2": [aura("Greater Blessing of Kings", 25898), aura("Greater Blessing of Wisdom (Rank 1)", 25894)],
             "3": [aura("Greater Blessing of Kings", 25898), aura("Greater Blessing of Wisdom (Rank 1)", 25894)],
             "6": [aura("Greater Blessing of Kings", 25898), aura("Greater Blessing of Might (Rank 1)", 25782)],
+            "4": [aura("Greater Blessing of Kings", 25898), aura("Battle Shout (Rank 6)", 11551)],
         }
-        out2_nowar = self._run(players_2_nowar, pbuffs_2_nowar)
-        self.assertEqual(out2_nowar["Blessing of Might / Battle Shout"]["missing"], [])
-        self.assertEqual(out2_nowar["Blessing of Might / Battle Shout"]["coverage_pct"], 100.0)
+        out2 = self._run(players_2, pbuffs_2)
+        self.assertEqual(out2["Blessing of Might"]["missing"], ["War"])
 
-        # 2 Paladins + Warrior present: Battle Shout does not use a Paladin slot,
-        # so Hunter with Kings+Wisdom+BS is covered, while Warrior with neither Might nor BS IS missing.
-        players_2_war = players_2_nowar + [
-            {"id": 4, "name": "War", "class": "Warrior", "spec": "Warrior-Fury", "role": "dps", "subrole": "melee_dps"},
-        ]
-        pbuffs_2_war = dict(pbuffs_2_nowar)
-        pbuffs_2_war["2"] = pbuffs_2_nowar["2"] + [aura("Battle Shout (Rank 6)", 11551)]
-        pbuffs_2_war["3"] = pbuffs_2_nowar["3"] + [aura("Battle Shout (Rank 6)", 11551)]
-        pbuffs_2_war["4"] = [aura("Greater Blessing of Kings", 25898)]
-        out2_war = self._run(players_2_war, pbuffs_2_war)
-        self.assertEqual(out2_war["Blessing of Might / Battle Shout"]["missing"], ["War"])
-
-        # 3 Paladins (no Warriors): Hunter with only Kings + Wisdom IS flagged missing Might/BS
-        players_3 = players_2_nowar + [
+        # 3 Paladins: Hunter with only Kings + Wisdom IS flagged missing Might
+        players_3 = players_2 + [
             {"id": 5, "name": "Pal3", "class": "Paladin", "spec": "Paladin-Protection", "role": "tank", "subrole": "tank"},
         ]
-        pbuffs_3 = dict(pbuffs_2_nowar)
+        pbuffs_3 = dict(pbuffs_2)
         pbuffs_3["5"] = [aura("Greater Blessing of Kings", 25898)]
         out3 = self._run(players_3, pbuffs_3)
-        self.assertIn("Hun", out3["Blessing of Might / Battle Shout"]["missing"])
+        self.assertIn("Hun", out3["Blessing of Might"]["missing"])
 
     def test_real_archive_raid_buffs(self):
         data_root = os.path.join(ROOT, "data")
@@ -1689,24 +1702,118 @@ class UtilityRaidBuffsTests(unittest.TestCase):
                 "Divine Spirit",
                 "Blessing of Kings",
                 "Blessing of Wisdom",
-                "Blessing of Might / Battle Shout",
+                "Blessing of Might",
+                "Battle Shout",
             ):
                 self.assertIn(nm, rbs)
                 self.assertEqual(rbs[nm]["coverage_pct"], 100.0, nm)
                 self.assertEqual(rbs[nm]["missing"], [], nm)
                 self.assertEqual(rbs[nm]["low"], [], nm)
-            self.assertNotIn("Battle Shout", rbs)
-            self.assertNotIn("Blessing of Might", rbs)
+            self.assertNotIn("Blessing of Might / Battle Shout", rbs)
         if os.path.isdir(os.path.join(data_root, "ZwGK8Ba6CNmJxYWv")):
             b = common_mod.load_report_bundle("ZwGK8Ba6CNmJxYWv")
             rbs = {rb["name"]: rb for rb in utility_mod.analyze(b)["raid_buffs"]}
-            for nm in ("Blessing of Kings", "Blessing of Wisdom", "Blessing of Might / Battle Shout"):
+            for nm in ("Blessing of Kings", "Blessing of Wisdom", "Blessing of Might"):
                 self.assertIn(nm, rbs)
                 self.assertEqual(rbs[nm]["coverage_pct"], 100.0, nm)
                 self.assertEqual(rbs[nm]["missing"], [], nm)
                 self.assertEqual(rbs[nm]["low"], [], nm)
-            self.assertNotIn("Battle Shout", rbs)
-            self.assertNotIn("Blessing of Might", rbs)
+            self.assertIn("Battle Shout", rbs)
+            self.assertNotIn("Blessing of Might / Battle Shout", rbs)
+
+    def test_debuff_wowsims_category_merging(self):
+        from analyzers import performance as perf_mod
+        players = [
+            {"id": 1, "name": "War", "class": "Warrior", "spec": "Warrior-Protection", "role": "tank", "subrole": "tank", "is_tank": True, "is_healer": False},
+            {"id": 2, "name": "Dru", "class": "Druid", "spec": "Druid-Balance", "role": "dps", "subrole": "caster_dps", "is_tank": False, "is_healer": False},
+            {"id": 3, "name": "Pal", "class": "Paladin", "spec": "Paladin-Retribution", "role": "dps", "subrole": "melee_dps", "is_tank": False, "is_healer": False},
+        ]
+        bundle = {
+            "players": players,
+            "players_by_id": {p["id"]: p for p in players},
+            "total_boss_ms": 100000,
+            "boss_fights": [{"id": 1, "startTime": 0, "endTime": 100000}],
+            "boss_fights_by_id": {1: {"id": 1, "startTime": 0, "endTime": 100000}},
+            "manifest": {"best_pull": {"fight": 1}},
+            "ref_raid_debuffs": common_mod.load_json(os.path.join(ROOT, "reference", "raid_debuffs.json")),
+            "ref_wowsims_debuffs": common_mod.load_wowsims_debuffs(),
+            "tables": {
+                "damagedone": [],
+                "healing": [],
+                "enemy_debuffs": [
+                    {"guid": 9907, "name": "Faerie Fire (Rank 4)", "totalUses": 5, "bands": [{"startTime": 0, "endTime": 50000}]},
+                    {"guid": 11717, "name": "Curse of Recklessness (Rank 4)", "totalUses": 3, "bands": [{"startTime": 40000, "endTime": 90000}]},
+                    {"guid": 440667, "name": "Vindication", "totalUses": 10, "bands": [{"startTime": 0, "endTime": 80000}]},
+                    {"guid": 3043, "name": "Scorpid Sting", "totalUses": 4, "bands": [{"startTime": 10000, "endTime": 90000}]},
+                ],
+                "player_casts": {},
+                "casts": [],
+            },
+            "best_pull": {"damagedone": [], "healing": []},
+            "events": {"deaths": [], "dispels": []},
+            "rankings": {},
+            "benchmark": {},
+        }
+        rds = {r["name"]: r for r in perf_mod.analyze(bundle)["raid_debuffs"]}
+        self.assertAlmostEqual(rds["Faerie Fire / CoR"]["uptime_pct"], 90.0)
+        self.assertAlmostEqual(rds["Demo Shout / Roar"]["uptime_pct"], 80.0)
+        self.assertAlmostEqual(rds["Insect Swarm / Scorpid Sting"]["uptime_pct"], 80.0)
+
+    def test_consumes_score_neutral_stacking_notes(self):
+        from analyzers import consumes as cons_mod
+        players = [
+            {"id": 1, "name": "Mag", "class": "Mage", "spec": "Mage-Arcane", "role": "dps", "subrole": "caster_dps", "gear": []},
+            {"id": 2, "name": "Rog", "class": "Rogue", "spec": "Rogue-Combat", "role": "dps", "subrole": "melee_dps", "gear": []},
+        ]
+        ws_cons = [
+            {"item_id": 277493, "name": "Scroll of Cat Familiar", "category": "scroll", "buff_id": 1302303, "stats": {"int": 12}, "group_key": "Familiar", "group_name": "Familiar", "stacks_with_elixirs": True},
+            {"item_id": 10309, "name": "Scroll of Intellect IV", "category": "scroll", "buff_id": 12176, "stats": {"int": 16}, "group_key": "scroll 29/3", "group_name": "Intellect"},
+            {"item_id": 250354, "name": "Elixir of the Owl", "category": "elixir", "buff_id": 1250940, "stats": {"int": 25}, "group_key": "290/0", "group_name": "Critical Strike"},
+            {"item_id": 13452, "name": "Elixir of the Mongoose", "category": "elixir", "buff_id": 17538, "stats": {"agi": 25}, "group_key": "290/0", "group_name": "Critical Strike"},
+            {"item_id": 250351, "name": "Elixir of the Grizzly", "category": "elixir", "buff_id": 1250986, "stats": {"str": 25}, "group_key": "290/0", "group_name": "Critical Strike"},
+        ]
+        ws_buffs = {
+            "elixir_overwrites": {"int": {"field": "arcane_intellect", "label": "Arcane Intellect", "value": 31}},
+        }
+        auras_mag = [
+            {"guid": 10157, "name": "Arcane Intellect (Rank 5)", "totalUptime": 100000, "totalUses": 1},
+            {"guid": 12176, "name": "Scroll of Intellect IV", "totalUptime": 90000, "totalUses": 1},
+            {"guid": 1302303, "name": "Scroll of Cat Familiar", "totalUptime": 90000, "totalUses": 1},
+            {"guid": 1250940, "name": "Elixir of the Owl", "totalUptime": 90000, "totalUses": 1},
+            {"guid": 19710, "name": "Well Fed", "totalUptime": 90000, "totalUses": 1},
+        ]
+        auras_rog = [
+            {"guid": 17538, "name": "Elixir of the Mongoose", "totalUptime": 90000, "totalUses": 1},
+            {"guid": 1250986, "name": "Elixir of the Grizzly", "totalUptime": 90000, "totalUses": 1},
+            {"guid": 19710, "name": "Well Fed", "totalUptime": 90000, "totalUses": 1},
+        ]
+        bundle = {
+            "players": players,
+            "total_boss_ms": 100000,
+            "boss_fights": [{"id": 1, "startTime": 0, "endTime": 100000}],
+            "boss_fights_by_id": {1: {"id": 1, "startTime": 0, "endTime": 100000}},
+            "manifest": {"best_pull": {"fight": 1}},
+            "ref_consumes": common_mod.load_consumes_reference(),
+            "ref_wowsims_consumables": ws_cons,
+            "ref_wowsims_buffs": ws_buffs,
+            "tables": {"player_buffs": {"1": auras_mag, "2": auras_rog}, "healing": []},
+            "best_pull": {"player_buffs": {"1": auras_mag, "2": auras_rog}},
+            "events": {"combatant_info": [], "consumable_casts": []},
+            "abilities_by_id": {},
+        }
+        res = cons_mod.analyze(bundle)
+        by_n = {r["name"]: r for r in res["players"]}
+        # Scroll of Intellect IV flagged; Scroll of Cat Familiar exempted; Owl keeps crit note!
+        mag_notes = "; ".join(by_n["Mag"]["stacking_notes"])
+        self.assertIn("Scroll of Intellect IV overwritten by Arcane Intellect", mag_notes)
+        self.assertNotIn("Cat Familiar", mag_notes)
+        self.assertIn("Elixir of the Owl (INT by Arcane Intellect; keeps crit)", mag_notes)
+        # Non-stacking crit elixirs flagged on Rogue
+        rog_notes = "; ".join(by_n["Rog"]["stacking_notes"])
+        self.assertIn("Non-stacking Critical Strike: Elixir of the Grizzly + Elixir of the Mongoose", rog_notes)
+        # Score-neutral: missing lists contain no stacking notes
+        self.assertFalse(any("overwritten" in m or "Non-stacking" in m for m in by_n["Mag"]["missing"]))
+        self.assertFalse(any("overwritten" in m or "Non-stacking" in m for m in by_n["Rog"]["missing"]))
 
 
 if __name__ == "__main__":

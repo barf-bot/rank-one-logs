@@ -330,6 +330,7 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         uptime_ms = _merge_bands_ms(bands) if bands else fallback_ms
         return uptime_ms, uses, bool(bands)
 
+    ws_debuff_groups = ((bundle.get("ref_wowsims_debuffs") or {}).get("exclusivity_groups") or {})
     rd_candidates: list[tuple[dict[str, Any], dict[str, Any]]] = []
     for rd in (bundle.get("ref_raid_debuffs") or {}).get("debuffs", []):
         req = set(rd.get("required_classes", []))
@@ -337,6 +338,16 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             continue
         ids = set(rd.get("ids", []))
         match_low = {_strip_rank(n) for n in (rd.get("match_names") or [rd["name"]])}
+        ws_cat = rd.get("wowsims_category") or ""
+        if ws_cat and ws_cat in ws_debuff_groups:
+            wg = ws_debuff_groups[ws_cat]
+            for sid in wg.get("spell_ids") or []:
+                if isinstance(sid, int) and sid > 0:
+                    ids.add(sid)
+            for lbl in wg.get("labels") or []:
+                nm = _strip_rank(lbl)
+                if nm:
+                    match_low.add(nm)
         cast_names = rd.get("cast_match_names") or []
         cast_match_low = {_strip_rank(n) for n in cast_names}
         uptime_ms, uses, merged_bands = _sum_band_uptime(enemy_auras, fight_intervals, ids, match_low)
@@ -460,6 +471,13 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
             for cfg, item in grp:
                 if cfg.get("optional_if_other_curse"):
                     item["low"] = False
+        elif eg == "warlock_curse" and g_cnt == 1 and "Druid" not in classes_present:
+            # Single Warlock forced onto CoR for MinorArmorReduction when no Druid is present
+            ff_cor = next((it for _, it in rd_candidates if it["name"] == "Faerie Fire / CoR"), None)
+            if ff_cor and ff_cor["uptime_pct"] >= 50.0:
+                for cfg, item in grp:
+                    if cfg.get("name") == "Curse of the Elements":
+                        item["low"] = False
 
     raid_debuffs_out = [item for _, item in rd_candidates if id(item) not in dropped_ids]
 

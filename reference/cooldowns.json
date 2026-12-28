@@ -6,6 +6,8 @@
       "kind": "long_buff",
       "required_classes": ["Priest"],
       "applies_to": "all",
+      "wowsims_category": "StatBuff",
+      "wowsims_stat": "sta",
       "match_names": ["Prayer of Fortitude", "Power Word: Fortitude"]
     },
     {
@@ -13,6 +15,7 @@
       "kind": "long_buff",
       "required_classes": ["Druid"],
       "applies_to": "all",
+      "wowsims_category": "MarkOfTheWild",
       "match_names": ["Gift of the Wild", "Mark of the Wild"]
     },
     {
@@ -20,6 +23,8 @@
       "kind": "long_buff",
       "required_classes": ["Mage"],
       "applies_to": "mana_users",
+      "wowsims_category": "StatBuff",
+      "wowsims_stat": "int",
       "match_names": ["Arcane Brilliance", "Arcane Intellect"]
     },
     {
@@ -27,6 +32,8 @@
       "kind": "long_buff",
       "required_classes": ["Priest"],
       "applies_to": "mana_users",
+      "wowsims_category": "StatBuff",
+      "wowsims_stat": "spi",
       "match_names": ["Prayer of Spirit", "Divine Spirit"]
     },
     {
@@ -36,6 +43,7 @@
       "applies_to": "all",
       "slot_group": "paladin_blessing",
       "slots_per_class": "Paladin",
+      "wowsims_category": "BlessingOfKings",
       "match_names": ["Greater Blessing of Kings", "Blessing of Kings"]
     },
     {
@@ -45,16 +53,27 @@
       "applies_to": "mana_users",
       "slot_group": "paladin_blessing",
       "slots_per_class": "Paladin",
+      "wowsims_category": "BlessingOfWisdom",
       "match_names": ["Greater Blessing of Wisdom", "Blessing of Wisdom"]
     },
     {
-      "name": "Blessing of Might / Battle Shout",
+      "name": "Blessing of Might",
       "kind": "long_buff",
-      "required_classes": ["Paladin", "Warrior"],
+      "required_classes": ["Paladin"],
       "applies_to": "physical",
       "slot_group": "paladin_blessing",
       "slots_per_class": "Paladin",
-      "match_names": ["Greater Blessing of Might", "Blessing of Might", "Battle Shout"]
+      "wowsims_category": "BlessingOfMight",
+      "match_names": ["Greater Blessing of Might", "Blessing of Might"]
+    },
+    {
+      "name": "Battle Shout",
+      "kind": "combat_buff",
+      "required_classes": ["Warrior"],
+      "applies_to": "melee",
+      "party_scoped": true,
+      "wowsims_category": "BattleShout",
+      "match_names": ["Battle Shout"]
     },
     {
       "name": "Aspect of the Wild",
@@ -62,6 +81,7 @@
       "required_classes": ["Hunter"],
       "applies_to": "all",
       "optional": true,
+      "wowsims_resistance_school": "nature",
       "match_names": ["Aspect of the Wild"]
     },
     {
@@ -71,6 +91,7 @@
       "applies_to": "all",
       "optional": true,
       "exclude_guids": [7242, 17548],
+      "wowsims_resistance_school": "shadow",
       "match_names": ["Prayer of Shadow Protection", "Shadow Protection"]
     }
   ],

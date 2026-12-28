@@ -3486,6 +3486,14 @@ a.boss-card-name:hover {
   text-overflow: ellipsis;
   max-width: 165px;
 }
+.prep-note {
+  margin-top: 4px;
+  font-size: 0.714rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .prep-ok-strip,
 .action-ok-strip {
   margin-top: 10px;

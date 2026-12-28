@@ -346,19 +346,24 @@ class TestRaidDb(unittest.TestCase):
             self.assertEqual(rep_row["trash_pulls"], 1)
             self.assertEqual(rep_row["has_trash_casts"], 1)
             ff_row = conn.execute(
-                "SELECT * FROM raid_debuffs WHERE report_code = ? AND encounter_id = 0 AND debuff_name = 'Faerie Fire'",
+                "SELECT * FROM raid_debuffs WHERE report_code = ? AND encounter_id = 0 AND debuff_name = 'Faerie Fire / CoR'",
                 (code,),
             ).fetchone()
             self.assertIsNotNone(ff_row)
             self.assertEqual(ff_row["boss_casts_total"], 12)
             self.assertEqual(ff_row["trash_casts_total"], 7)
             caster_row = conn.execute(
-                "SELECT * FROM raid_debuff_casters WHERE report_code = ? AND debuff_name = 'Faerie Fire' AND player_name = ?",
+                "SELECT * FROM raid_debuff_casters WHERE report_code = ? AND debuff_name = 'Faerie Fire / CoR' AND player_name = ?",
                 (code, druid["name"]),
             ).fetchone()
             self.assertIsNotNone(caster_row)
             self.assertEqual(caster_row["boss_casts"], 12)
             self.assertEqual(caster_row["trash_casts"], 7)
+            # Verify sim_buffs, sim_debuffs, sim_consumables exclusivity cols, and player_readiness.consume_notes exist
+            self.assertGreater(conn.execute("SELECT COUNT(*) FROM sim_buffs").fetchone()[0], 0)
+            self.assertGreater(conn.execute("SELECT COUNT(*) FROM sim_debuffs").fetchone()[0], 0)
+            self.assertGreater(conn.execute("SELECT COUNT(*) FROM sim_consumables WHERE group_key != ''").fetchone()[0], 0)
+            self.assertIn("consume_notes", raid_db._table_cols(conn, "player_readiness"))
             trash_ac = conn.execute(
                 "SELECT casts FROM ability_casts WHERE report_code = ? AND encounter_id = -1 AND player_name = ?",
                 (code, druid["name"]),
@@ -374,6 +379,21 @@ class TestRaidDb(unittest.TestCase):
             self.assertIn("#### Raid Debuffs & Applicators", util_out)
             self.assertIn("Trash Casts", util_out)
             self.assertIn("Faerie Fire", util_out)
+
+    def test_validate_rules_catches_bad_wowsims_category(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            ref_copy = os.path.join(tmp, "reference")
+            shutil.copytree(os.path.join(ROOT, "reference"), ref_copy)
+            self.assertEqual(raid_db.validate_encounter_rules(ref_dir=ref_copy), [])
+            cd_path = os.path.join(ref_copy, "cooldowns.json")
+            with open(cd_path, encoding="utf-8") as fh:
+                cd = json.load(fh)
+            cd["raid_buffs"][0]["wowsims_category"] = "NonExistentCategory"
+            with open(cd_path, "w", encoding="utf-8") as fh:
+                json.dump(cd, fh)
+            errs = raid_db.validate_encounter_rules(ref_dir=ref_copy)
+            self.assertTrue(any("NonExistentCategory" in e for e in errs))
 
     def test_wild_king_fault_attribution_tables_and_cli(self):
         from analyzers import common as _common

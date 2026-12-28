@@ -375,7 +375,7 @@ def _load_spec_sim_settings(cli_bin: str, wowsims_repo: str, spec: str) -> dict[
             }
             party_buffs = {}
             debuffs = {
-                "curseOfRecklessness": True,
+                # Faerie Fire shares MinorArmorReduction with Curse of Recklessness (EV-0256)
                 "faerieFire": True,
                 "sunderArmor": True,
             }
