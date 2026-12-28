@@ -3183,8 +3183,6 @@ def _render_raid_debuffs_cards(
         casters_by_debuff.setdefault(c["debuff_name"], []).append(c)
 
     has_trash = bool(rep["has_trash_casts"]) if "has_trash_casts" in rep.keys() else False
-    boss_pulls = int(rep["pulls"] or 0)
-    trash_pulls = int(rep["trash_pulls"] or 0) if "trash_pulls" in rep.keys() else 0
 
     low_count = sum(1 for r in debuffs if r["is_low"])
     status_badge = (
@@ -3192,11 +3190,9 @@ def _render_raid_debuffs_cards(
         if low_count
         else render_badge("All targets met", "pill-ok")
     )
-    meta_parts = [f"{boss_pulls} boss pull{'s' if boss_pulls != 1 else ''}"]
-    if has_trash and trash_pulls > 0:
-        meta_parts.append(f"{trash_pulls} trash pull{'s' if trash_pulls != 1 else ''}")
 
-    cards_html: list[str] = []
+    detailed_cards: list[str] = []
+    compact_cards: list[str] = []
     panel_players: set[str] = set()
     for rd in debuffs:
         dname = rd["debuff_name"] or ""
@@ -3307,27 +3303,36 @@ def _render_raid_debuffs_cards(
             casters_html = f'<div class="debuff-casters">{"".join(c_rows)}</div>'
 
         dp = f' data-players="|{"|".join(sorted(card_players))}|"' if card_players else ""
-        cards_html.append(
+        card_html = (
             f'<article class="debuff-card tone-{tone}"{dp}>'
             f'<div class="debuff-card-head">'
             f"{d_link}"
-            f'<span class="debuff-uptime">{up:.0f}%<span class="debuff-target">/{tgt:.0f}%</span></span>'
+            f'<span class="debuff-uptime" title="Target: {tgt:.0f}%">{up:.0f}%</span>'
             f"</div>"
             f"{bar_html}"
             f"{casters_html}"
             f"</article>"
         )
+        if casters_html:
+            detailed_cards.append(card_html)
+        else:
+            compact_cards.append(card_html)
+
+    grids_html: list[str] = []
+    if detailed_cards:
+        grids_html.append(f'<div class="debuff-card-grid debuff-grid-detailed">{"".join(detailed_cards)}</div>')
+    if compact_cards:
+        grids_html.append(f'<div class="debuff-card-grid debuff-grid-compact">{"".join(compact_cards)}</div>')
 
     panel_html = (
         f'<section class="debuff-overview-panel" id="raid-debuffs-overview" aria-label="Raid debuffs and applicators">'
         f'<div class="debuff-panel-head">'
         f'<div class="debuff-panel-title-wrap">'
         f'<span class="debuff-panel-title">Raid Debuffs &amp; Applicators</span>'
-        f'<span class="debuff-panel-meta">{esc(" · ".join(meta_parts))}</span>'
         f"</div>"
         f"{status_badge}"
         f"</div>"
-        f'<div class="debuff-card-grid">{"".join(cards_html)}</div>'
+        f'{"".join(grids_html)}'
         f"</section>"
     )
     return panel_html, panel_players

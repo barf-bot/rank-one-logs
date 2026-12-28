@@ -633,6 +633,18 @@ class TestBuildSite(unittest.TestCase):
             panel = hy2.split('id="raid-debuffs-overview"', 1)[1].split("</section>", 1)[0]
             self.assertNotIn("debuff-totals", panel)
             self.assertNotIn("debuff-cast-sub", panel)
+            self.assertNotIn("debuff-panel-meta", panel)
+            self.assertNotIn("debuff-target", panel)
+            det_pos = panel.find("debuff-grid-detailed")
+            cmp_pos = panel.find("debuff-grid-compact")
+            self.assertGreater(det_pos, -1)
+            self.assertGreater(cmp_pos, det_pos)
+            det_slice = panel[det_pos:cmp_pos]
+            cmp_slice = panel[cmp_pos:]
+            for nm in ("Sunder / Expose Armor", "Faerie Fire", "Curse of Recklessness"):
+                self.assertIn(nm, det_slice, f"{nm} should be in detailed grid")
+            for nm in ("Demo Shout / Roar", "Thunder Clap / Thunderfury", "Curse of the Elements", "Judgement of Wisdom"):
+                self.assertIn(nm, cmp_slice, f"{nm} should be in compact grid")
             for hidden in (
                 "Insect Swarm", "Judgement of Light", "Judgement of the Crusader",
                 "Gift of Arthas", "Hunter&#x27;s Mark", "Fire Vulnerability",
