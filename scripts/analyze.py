@@ -585,7 +585,7 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             d_sch = str(d.get("school") or "")
             apps = int(d.get("applications") or 0)
             fs = float(d.get("fair_share") or 0.0)
-            for part in d.get("naughty_list") or []:
+            for part in d.get("bozo_list") or []:
                 pnm = part.get("player_name")
                 if pnm:
                     zero_dispels.setdefault(pnm, []).append((apps, boss_short, d_ab, d_sch))
@@ -823,25 +823,25 @@ def render_discord_summary(root_out: dict[str, Any], enc_outs: list[dict[str, An
             lines.append(f"• **[{pr['impact']}] {pr['boss']}** — {pr['finding']} (*{pr['owners']}*) -> {pr['fix']}")
 
     praise_cnt: dict[str, int] = {}
-    naughty_cnt: dict[str, int] = {}
+    bozo_cnt: dict[str, int] = {}
     for eo in enc_outs:
         for d in (eo["mechanics"].get("dispels") or []):
             for e in (d.get("praise_list") or []):
                 pn = e.get("player_name")
                 if pn:
                     praise_cnt[pn] = praise_cnt.get(pn, 0) + int(e.get("dispels") or 0)
-            for e in (d.get("naughty_list") or []):
+            for e in (d.get("bozo_list") or []):
                 pn = e.get("player_name")
                 if pn:
-                    naughty_cnt[pn] = naughty_cnt.get(pn, 0) + 1
-    if praise_cnt or naughty_cnt:
+                    bozo_cnt[pn] = bozo_cnt.get(pn, 0) + 1
+    if praise_cnt or bozo_cnt:
         d_bits: list[str] = []
         if praise_cnt:
             top_p = sorted(praise_cnt.items(), key=lambda kv: (-kv[1], kv[0].lower()))[:3]
             d_bits.append("Top: " + ", ".join(f"**{n}** ({c})" for n, c in top_p))
-        if naughty_cnt:
-            top_n = sorted(naughty_cnt.items(), key=lambda kv: (-kv[1], kv[0].lower()))[:5]
-            d_bits.append("Naughty: " + ", ".join(f"{n} ({c})" if c > 1 else n for n, c in top_n))
+        if bozo_cnt:
+            top_n = sorted(bozo_cnt.items(), key=lambda kv: (-kv[1], kv[0].lower()))[:5]
+            d_bits.append("Bozo: " + ", ".join(f"{n} ({c})" if c > 1 else n for n, c in top_n))
         lines.append("\n**Dispels:** " + " · ".join(d_bits))
 
     if root_out["utility"]["awards"]:

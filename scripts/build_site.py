@@ -270,8 +270,44 @@ ZONE_ID_FALLBACKS: dict[str, int] = {
 }
 
 
-def inject_ability_icons_html(text: str, icons: "IconCatalog", size: int = 14) -> str:
-    """Escape plain prose and attach inline WoW icons to known ability names (>=6 chars)."""
+_NON_LINKABLE_SPELL_NAMES = frozenset({"melee", "attack", "falling", "environment", "unknown"})
+
+
+def render_ability_link(
+    name: str,
+    icons: "IconCatalog",
+    *,
+    encounter_id: int | None = None,
+    spell_id: int | None = None,
+    icon_size: int = 16,
+    label_html: str | None = None,
+    cls: str = "spell-link icon-inline",
+    eager: bool = False,
+    fallback_tag: str = "span",
+    fallback_title: str = "",
+) -> str:
+    """Render an ability icon + label wrapped in a Wowhead Forever spell link when resolved."""
+    sid = icons.lookup_spell_id(name, encounter_id=encounter_id, spell_id=spell_id)
+    ic = icons.ability_icon_html(name, icon_size, eager=eager, title=None) if icon_size > 0 else ""
+    inner = f"{ic}{label_html if label_html is not None else esc(name)}"
+    return render_wowhead_spell_link(
+        inner,
+        sid,
+        cls=cls,
+        aria_label=name,
+        fallback_tag=fallback_tag,
+        fallback_title=fallback_title,
+    )
+
+
+def inject_ability_icons_html(
+    text: str,
+    icons: "IconCatalog",
+    size: int = 14,
+    *,
+    encounter_id: int | None = None,
+) -> str:
+    """Escape plain prose and attach inline WoW icons (+ Wowhead spell links) to known ability names (>=6 chars)."""
     raw = str(text or "")
     if not raw or not icons.ability_icons:
         return esc(raw)
@@ -302,12 +338,21 @@ def inject_ability_icons_html(text: str, icons: "IconCatalog", size: int = 14) -
             continue
         if " " not in key and m.group(1).islower():
             continue
-        ic = icons.ability_icon_html(key, size)
+        ic = icons.ability_icon_html(key, size, title=None)
         if not ic:
             continue
         seen.add(key)
         out.append(esc(raw[pos:m.start()]))
-        out.append(f'<span class="icon-inline prose-ability-ref">{ic}{esc(m.group(1))}</span>')
+        sid = icons.lookup_spell_id(key, encounter_id=encounter_id)
+        out.append(
+            render_wowhead_spell_link(
+                f"{ic}{esc(m.group(1))}",
+                sid,
+                cls="icon-inline prose-ability-ref spell-link",
+                aria_label=m.group(1),
+                fallback_tag="span",
+            )
+        )
         pos = m.end()
         if len(seen) >= 4:
             break
@@ -643,6 +688,8 @@ class IconCatalog:
     item_icons_by_id: dict[int, str] = field(default_factory=dict)
     item_icons_by_name: dict[str, str] = field(default_factory=dict)
     item_ids_by_name: dict[str, int] = field(default_factory=dict)
+    spell_ids_by_name: dict[str, int] = field(default_factory=dict)
+    encounter_spell_ids: dict[tuple[int, str], int] = field(default_factory=dict)
 
     @classmethod
     def from_db(cls, conn: sqlite3.Connection) -> IconCatalog:
@@ -659,6 +706,8 @@ class IconCatalog:
                 cat.item_icons_by_id[int(key)] = str(val)
             elif kind == "item_name":
                 cat.item_icons_by_name[key] = str(val)
+            elif kind == "spell_id" and str(val).isdigit() and int(val) >= 10:
+                cat.spell_ids_by_name[key] = int(val)
         tables = {
             r[0]
             for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
@@ -689,7 +738,83 @@ class IconCatalog:
                 nm = str(r[1]).strip().lower()
                 if nm and int(r[0]) > 0:
                     cat.item_ids_by_name[nm] = int(r[0])
+        # Authoritative player buff/debuff overrides (e.g. Shadow Protection -> 10958, not potion 17548)
+        if "sim_buffs" in tables:
+            for r in conn.execute("SELECT label, spell_id, cast_id FROM sim_buffs").fetchall():
+                sid = r[1] or r[2]
+                nm = str(r[0] or "").strip().lower()
+                if nm and sid and int(sid) >= 10:
+                    cat.spell_ids_by_name[nm] = int(sid)
+                    if nm == "innervates":
+                        cat.spell_ids_by_name["innervate"] = int(sid)
+        if "sim_debuffs" in tables:
+            for r in conn.execute("SELECT label, spell_id, cast_id FROM sim_debuffs").fetchall():
+                sid = r[1] or r[2]
+                nm = str(r[0] or "").strip().lower()
+                if nm and sid and int(sid) >= 10:
+                    cat.spell_ids_by_name[nm] = int(sid)
+        if "raid_debuffs" in tables:
+            for r in conn.execute(
+                "SELECT DISTINCT debuff_name, icon_spell_id FROM raid_debuffs "
+                "WHERE icon_spell_id IS NOT NULL"
+            ).fetchall():
+                nm = str(r[0] or "").strip().lower()
+                if nm and int(r[1]) >= 10:
+                    cat.spell_ids_by_name[nm] = int(r[1])
+        # Authoritative encounter-scoped boss spells (resolves boss vs player name collisions)
+        if "mechanic_rules" in tables:
+            for r in conn.execute(
+                "SELECT encounter_id, ability_name, spell_ids_json FROM mechanic_rules "
+                "WHERE spell_ids_json IS NOT NULL AND spell_ids_json != '[]'"
+            ).fetchall():
+                eid_val = r[0]
+                ab_low = str(r[1] or "").strip().lower()
+                if eid_val is None or not ab_low or ab_low in _NON_LINKABLE_SPELL_NAMES:
+                    continue
+                sids = _loads(r[2], [])
+                first_sid = next(
+                    (int(x) for x in sids if isinstance(x, (int, float)) and not isinstance(x, bool) and int(x) >= 10),
+                    None,
+                )
+                if first_sid is not None:
+                    cat.encounter_spell_ids[(int(eid_val), ab_low)] = first_sid
+                    cat.spell_ids_by_name.setdefault(ab_low, first_sid)
         return cat
+
+    def lookup_spell_id(
+        self,
+        name: str = "",
+        *,
+        encounter_id: int | None = None,
+        spell_id: int | None = None,
+    ) -> int | None:
+        if spell_id is not None:
+            try:
+                sid = int(spell_id)
+                if sid >= 10:
+                    return sid
+            except (TypeError, ValueError):
+                pass
+        raw = (name or "").strip().lower()
+        if not raw or raw in _NON_LINKABLE_SPELL_NAMES:
+            return None
+        candidates = [raw]
+        base = RANK_SUFFIX_RE.sub("", raw).strip()
+        if base and base != raw and base not in _NON_LINKABLE_SPELL_NAMES:
+            candidates.append(base)
+        if " (" in raw:
+            prefix = raw.split(" (", 1)[0].strip()
+            if prefix and prefix not in candidates and prefix not in _NON_LINKABLE_SPELL_NAMES:
+                candidates.append(prefix)
+        if encounter_id is not None:
+            eid_i = int(encounter_id)
+            for key in candidates:
+                if (eid_i, key) in self.encounter_spell_ids:
+                    return self.encounter_spell_ids[(eid_i, key)]
+        for key in candidates:
+            if key in self.spell_ids_by_name:
+                return self.spell_ids_by_name[key]
+        return None
 
     def lookup_item_id(self, item_id: int | None = None, name: str = "") -> int | None:
         if item_id is not None:
@@ -1385,8 +1510,14 @@ def _render_priorities_section(
         tone = "bad" if imp_up in {"CLOSE", "CRITICAL", "CRIT", "HIGH"} else "warn"
 
         # Lead icon (28px ability icon, falling back to boss icon)
+        prio_eid = int(eid) if eid is not None else None
+        ab_sid = icons.lookup_spell_id(ab_name, encounter_id=prio_eid) if ab_name else None
         if ab_name:
-            lead_ic = icons.ability_icon_html(ab_name, 28, eager=True)
+            lead_ic = icons.ability_icon_html(ab_name, 28, eager=True, title=None if ab_sid else ab_name)
+            if lead_ic and ab_sid:
+                lead_ic = render_wowhead_spell_link(
+                    lead_ic, ab_sid, cls="spell-link-icon", aria_label=ab_name, fallback_tag="",
+                )
         elif boss_name and boss_name != "All":
             lead_ic = icons.boss_icon_html(boss_name, 28, encounter_id=eid, eager=True)
         else:
@@ -1406,7 +1537,21 @@ def _render_priorities_section(
         pill_html = impact_pill(imp_up) if imp_up in {"CLOSE", "CRITICAL", "CRIT"} else ""
 
         hl_clean = str(r["headline"] or "").replace(">=", "≥").replace("<=", "≤")
-        hl_html = _link_pull_refs(esc(hl_clean), source_url)
+        if ab_name and ab_sid:
+            m_ab = re.search(re.escape(ab_name), hl_clean, re.IGNORECASE)
+            if m_ab:
+                hl_linked = (
+                    esc(hl_clean[:m_ab.start()])
+                    + render_wowhead_spell_link(
+                        esc(m_ab.group(0)), ab_sid, cls="spell-link", fallback_tag="",
+                    )
+                    + esc(hl_clean[m_ab.end():])
+                )
+                hl_html = _link_pull_refs(hl_linked, source_url)
+            else:
+                hl_html = _link_pull_refs(esc(hl_clean), source_url)
+        else:
+            hl_html = _link_pull_refs(esc(hl_clean), source_url)
 
         meta_line = f'<div class="prio-meta">{boss_tag_html}{pill_html}</div>' if (boss_tag_html or pill_html) else ""
         lead_html = (
@@ -1457,7 +1602,7 @@ def _render_priorities_section(
         # Right: concise fix text
         fix_lines = _loads(r["fix_lines_json"], []) or ([r["fix_text"]] if r["fix_text"] else [])
         fix_bits = [
-            f'<div class="prio-fix-line">{_link_pull_refs(inject_ability_icons_html(str(fl).rstrip("."), icons, size=14), source_url)}</div>'
+            f'<div class="prio-fix-line">{_link_pull_refs(inject_ability_icons_html(str(fl).rstrip("."), icons, size=14, encounter_id=prio_eid), source_url)}</div>'
             for fl in fix_lines
             if str(fl).strip()
         ]
@@ -1618,14 +1763,20 @@ def _render_boss_pulls_strip(
                 continue
             rp.add(pname)
             ab_nm = str(fd.get("ability") or "Unknown")
+            ab_sid = icons.lookup_spell_id(ab_nm, encounter_id=enc["encounter_id"])
             ab_ic = icons.ability_icon_html(ab_nm, 13, title=None)
+            if ab_ic and ab_sid:
+                ab_ic = render_wowhead_spell_link(
+                    ab_ic, ab_sid, cls="spell-link-icon", aria_label=ab_nm, fallback_tag="",
+                )
             off_s = fmt_dur_s(fd.get("offset_s"))
             p_chip = render_player_chip(
                 pname, roster, icons, size=13,
                 role_override=fd.get("role"), cls_override=fd.get("class"),
             )
+            row_title = f' title="{esc(ab_nm)} @{esc(off_s)}"' if not ab_sid else ""
             d_rows.append(
-                f'<div class="boss-pull-death-row" title="{esc(ab_nm)} @{esc(off_s)}">'
+                f'<div class="boss-pull-death-row"{row_title}>'
                 f'{p_chip}<span class="boss-pull-death-ab">{ab_ic}@{esc(off_s)}</span></div>'
             )
         deaths_html = (
@@ -1712,7 +1863,11 @@ def _render_boss_mechanics_cards(
         )
         tone = "bad" if is_bad else "warn"
 
-        ab_ic = icons.ability_icon_html(ab_nm, 18)
+        ab_title_html = render_ability_link(
+            ab_nm, icons, encounter_id=eid, icon_size=18,
+            label_html=f'<span class="boss-mech-name">{esc(ab_nm)}</span>',
+            cls="boss-mech-title spell-link",
+        )
         nt_tip = ""
         if m["base_nt_dpm"] or m["our_nt_dpm"]:
             nt_tip = f'Our {fmt_num(m["our_nt_dpm"])} NT/m vs Clean {fmt_num(m["base_nt_dpm"])} NT/m'
@@ -1771,7 +1926,7 @@ def _render_boss_mechanics_cards(
         cards.append(
             f'<article class="boss-mech-card tone-{tone} filterable-card"{dp}{ds}>'
             f'<div class="boss-mech-head">'
-            f'<span class="boss-mech-title">{ab_ic}<span class="boss-mech-name">{esc(ab_nm)}</span></span>'
+            f"{ab_title_html}"
             f"{badge_html}"
             f"</div>"
             f'<div class="boss-mech-meta">{" · ".join(meta_bits)}</div>'
@@ -1782,7 +1937,11 @@ def _render_boss_mechanics_cards(
 
     if shred_with_hits:
         ts_ab = (rule_row["tank_swap_ability"] if rule_row else "") or "Armor Shred"
-        ts_ic = icons.ability_icon_html(ts_ab, 18)
+        ts_title_html = render_ability_link(
+            ts_ab, icons, encounter_id=eid, icon_size=18,
+            label_html=f'<span class="boss-mech-name">Tank Swap · {esc(ts_ab)}</span>',
+            cls="boss-mech-title spell-link",
+        )
         total_shred = sum(int(v["hits"]) for v in shred_with_hits)
         sh_players: set[str] = set()
         sh_rows: list[str] = []
@@ -1815,7 +1974,7 @@ def _render_boss_mechanics_cards(
         cards.append(
             f'<article class="boss-mech-card tone-bad filterable-card"{dp}{ds}>'
             f'<div class="boss-mech-head">'
-            f'<span class="boss-mech-title">{ts_ic}<span class="boss-mech-name">Tank Swap · {esc(ts_ab)}</span></span>'
+            f"{ts_title_html}"
             f'{render_badge(f"{total_shred} shredded", "pill-high")}'
             f"</div>"
             f"{nt_html}"
@@ -1880,6 +2039,7 @@ def _render_dispel_card_html(
     compact: bool = False,
 ) -> tuple[str, set[str]]:
     ab_nm = ds_row["ability_name"] or ""
+    eid = int(ds_row["encounter_id"])
     sch = ds_row["school"] or ""
     mode = ds_row["mode"] or "all_capable"
     apps = int(ds_row["applications"] or 0)
@@ -1890,8 +2050,11 @@ def _render_dispel_card_html(
     tf = float(ds_row["too_fast_s"] or 0.0)
     ts = float(ds_row["too_slow_s"] or 0.0)
 
-    ab_ic = icons.ability_icon_html(ab_nm, 16)
-    head_left = boss_header_html if boss_header_html else f'<span class="boss-mech-title">{ab_ic}<span class="boss-mech-name">{esc(ab_nm)}</span></span>'
+    head_left = boss_header_html if boss_header_html else render_ability_link(
+        ab_nm, icons, encounter_id=eid, icon_size=16,
+        label_html=f'<span class="boss-mech-name">{esc(ab_nm)}</span>',
+        cls="boss-mech-title spell-link",
+    )
     head_right = f'<span class="dispel-card-pills">{_dispel_school_pill(sch)}{_dispel_mode_pill(mode)}</span>'
 
     stats_bits = [f"<span><strong>{apps}</strong> apps</span>", f"<span><strong>{disp}</strong> disp</span>"]
@@ -1903,7 +2066,7 @@ def _render_dispel_card_html(
         stats_bits.append(f'<span class="flag-warn"><strong>{slow_cnt}</strong> slow &gt;{ts:g}s</span>')
 
     active_disp = [p for p in participants if int(p["dispels"] or 0) > 0]
-    naughty = [p for p in participants if (p["status"] or "") == "naughty"]
+    bozo = [p for p in participants if (p["status"] or "") == "bozo"]
     low = [p for p in participants if (p["status"] or "") == "low"]
     card_players: set[str] = set()
 
@@ -1928,7 +2091,7 @@ def _render_dispel_card_html(
             tag_html = ""
             if st == "praise":
                 tag_html = '<span class="pill pill-ok pill-mini" title="Standout dispeller">★</span>'
-            elif st == "naughty" and fcnt > 0:
+            elif st == "bozo" and fcnt > 0:
                 tag_html = f'<span class="pill pill-high pill-mini">{fcnt}x &lt;{tf:g}s</span>'
             elif fcnt > 0 and tf > 0:
                 tag_html = f'<span class="pill pill-med pill-mini">{fcnt}x fast</span>'
@@ -1948,10 +2111,10 @@ def _render_dispel_card_html(
 
     flags_rows: list[str] = []
     if mode == "all_capable":
-        zero_naughty = [p for p in naughty if int(p["dispels"] or 0) == 0]
-        if zero_naughty:
+        zero_bozo = [p for p in bozo if int(p["dispels"] or 0) == 0]
+        if zero_bozo:
             z_chips: list[str] = []
-            for p in zero_naughty:
+            for p in zero_bozo:
                 pnm = p["player_name"]
                 card_players.add(pnm)
                 chip = render_player_chip(
@@ -1960,7 +2123,7 @@ def _render_dispel_card_html(
                 )
                 z_chips.append(f'<span class="dispel-tag-chip is-bad">{chip}</span>')
             flags_rows.append(
-                f'<div class="boss-dispel-naughty"><span class="dispel-flag-lbl flag-bad">Naughty (0)</span>'
+                f'<div class="boss-dispel-bozo"><span class="dispel-flag-lbl flag-bad">Bozo (0)</span>'
                 f'<div class="dispel-chip-list">{"".join(z_chips)}</div></div>'
             )
         if low:
@@ -1975,12 +2138,12 @@ def _render_dispel_card_html(
                 )
                 l_chips.append(f'<span class="dispel-tag-chip is-warn" title="{esc(det)}">{chip}<span class="dispel-chip-val">{esc(det)}</span></span>')
             flags_rows.append(
-                f'<div class="boss-dispel-naughty"><span class="dispel-flag-lbl flag-warn">Low</span>'
+                f'<div class="boss-dispel-bozo"><span class="dispel-flag-lbl flag-warn">Low</span>'
                 f'<div class="dispel-chip-list">{"".join(l_chips)}</div></div>'
             )
-    elif naughty:
+    elif bozo:
         f_chips: list[str] = []
-        for p in naughty:
+        for p in bozo:
             pnm = p["player_name"]
             card_players.add(pnm)
             det = p["detail"] or "fast"
@@ -1990,7 +2153,7 @@ def _render_dispel_card_html(
             )
             f_chips.append(f'<span class="dispel-tag-chip is-bad" title="Dispelled too fast">{chip}<span class="dispel-chip-val">{esc(det)}</span></span>')
         flags_rows.append(
-            f'<div class="boss-dispel-naughty"><span class="dispel-flag-lbl flag-bad">Too Fast</span>'
+            f'<div class="boss-dispel-bozo"><span class="dispel-flag-lbl flag-bad">Too Fast</span>'
             f'<div class="dispel-chip-list">{"".join(f_chips)}</div></div>'
         )
 
@@ -2019,7 +2182,7 @@ def _render_boss_dispels_block(
     sum_rows = conn.execute(
         """SELECT * FROM dispel_summary
            WHERE report_code = ? AND encounter_id = ?
-           ORDER BY naughty_count DESC, applications DESC, ability_name ASC""",
+           ORDER BY bozo_count DESC, applications DESC, ability_name ASC""",
         (code, eid),
     ).fetchall()
     if not sum_rows:
@@ -2303,11 +2466,24 @@ def _render_death_cards(
             tags = [t for t in _loads(d["tags_json"], []) if t]
             has_hs_tag = any("hs/pot" in str(t).lower() for t in tags)
             tag_bits = [f'<span class="death-tag-item">{highlight_tag(t)}</span>' for t in tags[:3]]
+            d_eid = int(d["encounter_id"]) if "encounter_id" in d.keys() and d["encounter_id"] is not None else None
             if d["survival_consume"]:
                 sc_list = [s.strip() for s in str(d["survival_consume"]).split(",") if s.strip()]
                 if sc_list:
-                    sc_ic = icons.ability_icon_html(sc_list[0], 13, title=d["survival_consume"])
-                    tag_bits.append(f'<span class="boss-stat-chip">{sc_ic}{esc(sc_list[0])}</span>')
+                    sc_nm = sc_list[0]
+                    sc_cid = icons.lookup_item_id(None, sc_nm)
+                    sc_sid = None if sc_cid else icons.lookup_spell_id(sc_nm)
+                    sc_ic = icons.ability_icon_html(sc_nm, 13, title=None if (sc_cid or sc_sid) else d["survival_consume"])
+                    if sc_cid:
+                        tag_bits.append(render_wowhead_item_link(
+                            f"{sc_ic}{esc(sc_nm)}", sc_cid, cls="boss-stat-chip item-link", aria_label=sc_nm, fallback_tag="",
+                        ))
+                    elif sc_sid:
+                        tag_bits.append(render_wowhead_spell_link(
+                            f"{sc_ic}{esc(sc_nm)}", sc_sid, cls="boss-stat-chip spell-link", aria_label=sc_nm, fallback_tag="",
+                        ))
+                    else:
+                        tag_bits.append(f'<span class="boss-stat-chip">{sc_ic}{esc(sc_nm)}</span>')
             elif (d["danger_s"] or 0) >= 3.0 and not has_hs_tag:
                 tag_bits.append('<span class="boss-stat-chip is-warn">no HS/pot</span>')
 
@@ -2316,10 +2492,14 @@ def _render_death_cards(
                 f_bits = []
                 for a in dmg_abs[:3]:
                     anm = a.get("name") or ""
-                    ab_ic = icons.ability_icon_html(anm, 13)
+                    ab_link = render_ability_link(
+                        anm, icons, encounter_id=d_eid, icon_size=13,
+                        label_html=f"<span>{esc(anm)}</span>",
+                        cls="spell-link icon-inline",
+                    )
                     f_bits.append(
-                        f'<span class="icon-inline nowrap">{ab_ic}<span>{esc(anm)} '
-                        f'<strong>{esc(_fmt_compact_num(a.get("total")))}</strong></span></span>'
+                        f'<span class="icon-inline nowrap">{ab_link}'
+                        f'<strong>{esc(_fmt_compact_num(a.get("total")))}</strong></span>'
                     )
                 fatal_html = '<span class="death-fatal">' + " + ".join(f_bits) + "</span>"
             else:
@@ -2389,12 +2569,17 @@ def _render_death_cards(
                 if t and t not in tags_seen:
                     tags_seen.append(t)
 
+        c_eid = int(cluster[0]["encounter_id"]) if "encounter_id" in cluster[0].keys() and cluster[0]["encounter_id"] is not None else None
         f_bits = []
         for anm, atot in sorted(ab_totals.items(), key=lambda kv: -kv[1])[:3]:
-            ab_ic = icons.ability_icon_html(anm, 13)
+            ab_link = render_ability_link(
+                anm, icons, encounter_id=c_eid, icon_size=13,
+                label_html=f"<span>{esc(anm)}</span>",
+                cls="spell-link icon-inline",
+            )
             f_bits.append(
-                f'<span class="icon-inline nowrap">{ab_ic}<span>{esc(anm)} '
-                f'<strong>{esc(_fmt_compact_num(atot))}</strong></span></span>'
+                f'<span class="icon-inline nowrap">{ab_link}'
+                f'<strong>{esc(_fmt_compact_num(atot))}</strong></span>'
             )
         fatal_html = (
             '<span class="death-fatal">' + " + ".join(f_bits) + "</span>"
@@ -2624,7 +2809,7 @@ def _render_boss_deep_dive_body(
                 rp_mf = {pname} if pname else set()
                 mf_players.update(rp_mf)
                 ab_nm = mf["ability_name"] or ""
-                ab_ic = icons.ability_icon_html(ab_nm, 14)
+                ab_html = render_ability_link(ab_nm, icons, encounter_id=eid, icon_size=14, cls="spell-link icon-inline")
                 p_chip = (
                     render_player_chip(
                         pname, roster, icons, size=14,
@@ -2639,7 +2824,7 @@ def _render_boss_deep_dive_body(
                 mf_items.append(
                     f'<div class="fault-log-row filterable-card"{dp}{ds}>'
                     f'<span class="fault-log-ref">#{mf["fight_id"]} @{esc(fmt_dur_s(mf["offset_s"]))}</span>'
-                    f'<span class="fault-log-ab icon-inline">{ab_ic}<span>{esc(ab_nm)}</span></span>'
+                    f'<span class="fault-log-ab">{ab_html}</span>'
                     f'<span class="fault-log-player">{p_chip}</span>'
                     f'<span class="fault-log-detail muted">{esc(mf["detail"] or "-")}</span>'
                     f"</div>"
@@ -2861,8 +3046,24 @@ def _render_raid_bosses_panel(
         card_players: set[str] = set()
         bn_html = ""
         if bn and bn.lower() != "clean kill":
-            bn_ic = icons.ability_icon_html(bn_ab, 15, eager=True) if bn_ab else ""
-            bn_head = f'<div class="boss-bn-head">{bn_ic}<span>{esc(bn)}</span></div>'
+            if bn_ab:
+                m_bn = re.search(re.escape(bn_ab), bn, re.IGNORECASE)
+                if m_bn:
+                    bn_lbl_html = (
+                        esc(bn[:m_bn.start()])
+                        + render_ability_link(
+                            bn_ab, icons, encounter_id=eid, icon_size=15, eager=True,
+                            label_html=f"<span>{esc(m_bn.group(0))}</span>",
+                            cls="spell-link icon-inline",
+                        )
+                        + esc(bn[m_bn.end():])
+                    )
+                    bn_head = f'<div class="boss-bn-head">{bn_lbl_html}</div>'
+                else:
+                    bn_ic = icons.ability_icon_html(bn_ab, 15, eager=True)
+                    bn_head = f'<div class="boss-bn-head">{bn_ic}<span>{esc(bn)}</span></div>'
+            else:
+                bn_head = f'<div class="boss-bn-head"><span>{esc(bn)}</span></div>'
             enc_offs = off_by_eid.get(eid, [])
             matched_offs = (
                 [mo for mo in enc_offs if (mo["ability_name"] or "").strip().lower() == bn_ab.lower()]
@@ -3310,10 +3511,15 @@ def _render_utility_section(
 
             dp_attr = f' data-players="|{"|".join(sorted(card_players))}|"' if card_players else ""
             ds_attr = _specs_attr(players=card_players, roster=roster)
+            b_link_html = render_ability_link(
+                bname, icons, icon_size=18,
+                label_html=f'<span class="debuff-name-text">{esc(bname)}</span>',
+                cls="debuff-name-link",
+            )
             card = (
                 f'<article class="buff-card tone-{tone} filterable-card"{dp_attr}{ds_attr}>'
                 f'<div class="debuff-card-head">'
-                f'<span class="debuff-name-link">{b_ic}<span class="debuff-name-text">{esc(bname)}</span></span>'
+                f"{b_link_html}"
                 f'<span class="debuff-uptime">{pct:.0f}%</span>'
                 f"</div>"
                 f"{bar_html}"
@@ -3342,23 +3548,35 @@ def _render_utility_section(
         # Battle Rezzes & Soulstones (number only)
         if "Rebirth" in by_name:
             br = by_name["Rebirth"]
-            br_ic = icons.ability_icon_html("Rebirth", 18)
+            br_link = render_ability_link(
+                "Rebirth", icons, icon_size=18,
+                label_html='<span class="cd-stat-label">Battle Rezzes</span>',
+                cls="spell-link icon-inline",
+            )
             stat_pills.append(
-                f'<div class="cd-stat-pill">{br_ic}<span class="cd-stat-label">Battle Rezzes</span>'
+                f'<div class="cd-stat-pill">{br_link}'
                 f'<span class="cd-stat-val">{int(br["total_casts"] or 0)}</span></div>'
             )
         if "Soulstone Resurrection" in by_name:
             ss = by_name["Soulstone Resurrection"]
-            ss_ic = icons.ability_icon_html("Soulstone Resurrection", 18)
+            ss_link = render_ability_link(
+                "Soulstone Resurrection", icons, icon_size=18,
+                label_html='<span class="cd-stat-label">Soulstones</span>',
+                cls="spell-link icon-inline",
+            )
             stat_pills.append(
-                f'<div class="cd-stat-pill">{ss_ic}<span class="cd-stat-label">Soulstones</span>'
+                f'<div class="cd-stat-pill">{ss_link}'
                 f'<span class="cd-stat-val">{int(ss["total_casts"] or 0)}</span></div>'
             )
 
         # Innervate (neutral avg casts / boss pull — no pass/fail judgment)
         if "Innervate" in by_name:
             inn = by_name["Innervate"]
-            inn_ic = icons.ability_icon_html("Innervate", 18)
+            inn_link = render_ability_link(
+                "Innervate", icons, icon_size=18,
+                label_html='<span class="debuff-name-text">Innervate</span>',
+                cls="debuff-name-link",
+            )
             used_list = _loads(inn["used_by_json"], [])
             i_players: set[str] = set()
             i_rows: list[str] = []
@@ -3380,7 +3598,7 @@ def _render_utility_section(
                 cd_cards.append(
                     f'<article class="cd-card tone-neutral filterable-card"{dp_attr}{ds_attr}>'
                     f'<div class="debuff-card-head">'
-                    f'<span class="debuff-name-link">{inn_ic}<span class="debuff-name-text">Innervate</span></span>'
+                    f"{inn_link}"
                     f'<span class="cd-meta muted">avg / pull</span>'
                     f"</div>"
                     f'<div class="cd-rows">{"".join(i_rows)}</div>'
@@ -3397,7 +3615,11 @@ def _render_utility_section(
             if not unused_list:
                 continue
             cd_exceptions += 1
-            c_ic = icons.ability_icon_html(cname, 18)
+            c_link = render_ability_link(
+                cname, icons, icon_size=18,
+                label_html=f'<span class="debuff-name-text">{esc(cname)}</span>',
+                cls="debuff-name-link",
+            )
             u_players: set[str] = set()
             u_rows: list[str] = []
             for nm in unused_list[:6]:
@@ -3414,7 +3636,7 @@ def _render_utility_section(
             cd_cards.append(
                 f'<article class="cd-card tone-warn filterable-card"{dp_attr}{ds_attr}>'
                 f'<div class="debuff-card-head">'
-                f'<span class="debuff-name-link">{c_ic}<span class="debuff-name-text">{esc(cname)}</span></span>'
+                f"{c_link}"
                 f'<span class="cd-meta flag-warn">{len(unused_list)} unused</span>'
                 f"</div>"
                 f'<div class="cd-rows">{"".join(u_rows)}</div>'
@@ -3538,25 +3760,38 @@ def _render_action_gap_row(gap: dict[str, Any], icons: IconCatalog) -> str:
         return _full_row(ic, esc(text))
 
     if kind == "mechanic":
-        ic = icons.ability_icon_html(ab, 14) if ab else ""
+        ab_sid = icons.lookup_spell_id(ab) if ab else None
+        ic = icons.ability_icon_html(ab, 14, title=None) if ab else ""
+        if ic and ab_sid:
+            ic = render_wowhead_spell_link(ic, ab_sid, cls="spell-link-icon", aria_label=ab, fallback_tag="")
         m = re.match(r"^(.+?)\s*\(([^()]+)\)$", text)
         if m:
             left_s, detail_s = m.group(1).strip(), m.group(2).strip()
+            lbl_html = (
+                render_wowhead_spell_link(esc(left_s), ab_sid, cls="spell-link", fallback_tag="")
+                if ab_sid and left_s.lower() == ab.lower()
+                else esc(left_s)
+            )
             return _pair_row(
                 ic,
-                esc(left_s),
+                lbl_html,
                 f'<span class="action-gap-val">{render_metric_label_html(detail_s)}</span>',
             )
         return _full_row(ic, esc(text))
 
     if kind == "dispel":
-        ic = icons.ability_icon_html(ab, 14) if ab else ""
+        ab_sid = icons.lookup_spell_id(ab) if ab else None
+        ic = icons.ability_icon_html(ab, 14, title=None) if ab else ""
+        if ic and ab_sid:
+            ic = render_wowhead_spell_link(ic, ab_sid, cls="spell-link-icon", aria_label=ab, fallback_tag="")
         m = re.match(r"^Fast dispel on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
         if m:
             d_ab, detail_s = m.group(1).strip(), m.group(2).strip()
+            d_sid = icons.lookup_spell_id(d_ab) or ab_sid
+            d_lbl = render_wowhead_spell_link(esc(d_ab), d_sid, cls="spell-link", fallback_tag="") if d_sid else esc(d_ab)
             return _pair_row(
                 ic,
-                f"Fast dispel · {esc(d_ab)}",
+                f"Fast dispel · {d_lbl}",
                 f'<span class="action-gap-val flag-bad">{esc(detail_s)}</span>',
             )
         m0 = re.match(r"^0 dispels on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
@@ -3568,17 +3803,21 @@ def _render_action_gap_row(gap: dict[str, Any], icons: IconCatalog) -> str:
                     f"0 dispels · {esc(detail_s)}",
                     f'<span class="action-gap-val flag-bad">{esc(left_s)}</span>',
                 )
+            l_sid = icons.lookup_spell_id(left_s) or ab_sid
+            l_lbl = render_wowhead_spell_link(esc(left_s), l_sid, cls="spell-link", fallback_tag="") if l_sid else esc(left_s)
             return _pair_row(
                 ic,
-                f"0 dispels · {esc(left_s)}",
+                f"0 dispels · {l_lbl}",
                 f'<span class="action-gap-val flag-bad">0 ({esc(detail_s)})</span>',
             )
         ml = re.match(r"^Low dispels on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
         if ml:
             d_ab, detail_s = ml.group(1).strip(), ml.group(2).strip()
+            d_sid = icons.lookup_spell_id(d_ab) or ab_sid
+            d_lbl = render_wowhead_spell_link(esc(d_ab), d_sid, cls="spell-link", fallback_tag="") if d_sid else esc(d_ab)
             return _pair_row(
                 ic,
-                f"Low dispels · {esc(d_ab)}",
+                f"Low dispels · {d_lbl}",
                 f'<span class="action-gap-val flag-warn">{esc(detail_s)}</span>',
             )
         return _full_row(ic, esc(text))
@@ -3727,7 +3966,7 @@ def _render_dispel_discipline_section(
     sum_rows = conn.execute(
         """SELECT * FROM dispel_summary
            WHERE report_code = ?
-           ORDER BY naughty_count DESC, applications DESC, encounter_name ASC, ability_name ASC""",
+           ORDER BY bozo_count DESC, applications DESC, encounter_name ASC, ability_name ASC""",
         (code,),
     ).fetchall()
     if not sum_rows:
@@ -3740,7 +3979,7 @@ def _render_dispel_discipline_section(
         (code,),
     ).fetchall()
     parts_by_key: dict[tuple[int, str], list[sqlite3.Row]] = {}
-    naughty_by_player: dict[str, dict[str, Any]] = {}
+    bozo_by_player: dict[str, dict[str, Any]] = {}
     praise_by_player: dict[str, dict[str, Any]] = {}
     low_players_set: set[str] = set()
     sec_players: set[str] = set()
@@ -3756,15 +3995,15 @@ def _render_dispel_discipline_section(
         st = pr["status"] or "ok"
         bname = (pr["encounter_name"] or f"Encounter {eid}").split(",")[0].strip()
         target_id = boss_targets.get(eid) or ""
-        if st in ("naughty", "low"):
+        if st in ("bozo", "low"):
             if st == "low":
                 low_players_set.add(pnm)
-            entry = naughty_by_player.setdefault(pnm, {
+            entry = bozo_by_player.setdefault(pnm, {
                 "name": pnm, "class": pr["class"], "spec": pr["spec"], "role": pr["role"],
-                "naughty_cnt": 0, "low_cnt": 0, "items": [],
+                "bozo_cnt": 0, "low_cnt": 0, "items": [],
             })
-            if st == "naughty":
-                entry["naughty_cnt"] += 1
+            if st == "bozo":
+                entry["bozo_cnt"] += 1
             else:
                 entry["low_cnt"] += 1
             dcnt = int(pr["dispels"] or 0)
@@ -3784,28 +4023,33 @@ def _render_dispel_discipline_section(
             det = f"{dcnt} clean" if (pr["mode"] == "controlled" and int(pr["fast_dispels"] or 0) == 0) else str(dcnt)
             entry["items"].append((eid, target_id, bname, ab, det))
 
-    def _jump_chip(target_id: str, bname: str, ab: str, det: str, tone_cls: str) -> str:
-        inner = f"{esc(bname)} · {esc(ab)} <strong>{esc(det)}</strong>"
-        if target_id:
-            return f'<a class="dispel-tag-chip {tone_cls} boss-jump" href="#{esc(target_id)}" data-jump-target="{esc(target_id)}">{inner}</a>'
-        return f'<span class="dispel-tag-chip {tone_cls}">{inner}</span>'
+    def _jump_chip(eid: int, target_id: str, bname: str, ab: str, det: str, tone_cls: str) -> str:
+        boss_part = (
+            f'<a class="boss-jump" href="#{esc(target_id)}" data-jump-target="{esc(target_id)}">{esc(bname)}</a>'
+            if target_id
+            else esc(bname)
+        )
+        ab_part = render_ability_link(
+            ab, icons, encounter_id=eid, icon_size=0, label_html=esc(ab), cls="spell-link", fallback_tag="",
+        )
+        return f'<span class="dispel-tag-chip {tone_cls}">{boss_part} · {ab_part} <strong>{esc(det)}</strong></span>'
 
-    # 1. Naughty List card
-    naughty_sorted = sorted(
-        naughty_by_player.values(),
-        key=lambda e: (-e["naughty_cnt"], -e["low_cnt"], e["name"].lower()),
+    # 1. Bozo List card
+    bozo_sorted = sorted(
+        bozo_by_player.values(),
+        key=lambda e: (-e["bozo_cnt"], -e["low_cnt"], e["name"].lower()),
     )
-    if naughty_sorted:
+    if bozo_sorted:
         n_rows: list[str] = []
-        for e in naughty_sorted:
+        for e in bozo_sorted:
             pnm = e["name"]
             p_chip = render_player_chip(
                 pnm, roster, icons, size=14,
                 role_override=e["role"], cls_override=e["class"], spec_override=e["spec"],
             )
             tag_chips = [
-                _jump_chip(tid, bn, ab, det, "is-bad" if st == "naughty" else "is-warn")
-                for st, _eid, tid, bn, ab, det in e["items"]
+                _jump_chip(it_eid, tid, bn, ab, det, "is-bad" if st == "bozo" else "is-warn")
+                for st, it_eid, tid, bn, ab, det in e["items"]
             ]
             dp_r = f' data-players="|{esc(pnm)}|"'
             ds_r = _specs_attr(players={pnm}, roster=roster)
@@ -3815,15 +4059,15 @@ def _render_dispel_discipline_section(
                 f'<div class="dispel-chip-list">{"".join(tag_chips)}</div>'
                 f"</div>"
             )
-        naughty_body = f'<div class="dispel-board-list">{"".join(n_rows)}</div>'
+        bozo_body = f'<div class="dispel-board-list">{"".join(n_rows)}</div>'
     else:
-        naughty_body = f'<div class="dispel-board-empty">{render_badge("All clear — nobody on the naughty list", "pill-ok")}</div>'
+        bozo_body = f'<div class="dispel-board-empty">{render_badge("All clear — nobody on the bozo list", "pill-ok")}</div>'
 
-    naughty_card = (
+    bozo_card = (
         '<article class="dispel-board-card">'
-        f'<div class="dispel-board-head"><span class="dispel-board-title">Naughty List</span>'
-        f'{render_badge(str(len([e for e in naughty_sorted if e["naughty_cnt"] > 0])), "pill-high" if any(e["naughty_cnt"] > 0 for e in naughty_sorted) else "pill-ok")}</div>'
-        f"{naughty_body}"
+        f'<div class="dispel-board-head"><span class="dispel-board-title">Bozo List</span>'
+        f'{render_badge(str(len([e for e in bozo_sorted if e["bozo_cnt"] > 0])), "pill-high" if any(e["bozo_cnt"] > 0 for e in bozo_sorted) else "pill-ok")}</div>'
+        f"{bozo_body}"
         "</article>"
     )
 
@@ -3841,8 +4085,8 @@ def _render_dispel_discipline_section(
                 role_override=e["role"], cls_override=e["class"], spec_override=e["spec"],
             )
             tag_chips = [
-                _jump_chip(tid, bn, ab, det, "is-good")
-                for _eid, tid, bn, ab, det in e["items"]
+                _jump_chip(it_eid, tid, bn, ab, det, "is-good")
+                for it_eid, tid, bn, ab, det in e["items"]
             ]
             dp_r = f' data-players="|{esc(pnm)}|"'
             ds_r = _specs_attr(players={pnm}, roster=roster)
@@ -3872,7 +4116,11 @@ def _render_dispel_discipline_section(
         bname = sr["encounter_name"] or f"Encounter {eid}"
         b_short = bname.split(",")[0].strip()
         b_ic = icons.boss_icon_html(bname, 16, encounter_id=eid)
-        ab_ic = icons.ability_icon_html(ab_nm, 14)
+        ab_link = render_ability_link(
+            ab_nm, icons, encounter_id=eid, icon_size=14,
+            label_html=f'<span class="dispel-ab-sub">{esc(ab_nm)}</span>',
+            cls="spell-link icon-inline dispel-ab-link",
+        )
         tid = boss_targets.get(eid) or ""
         b_lbl = (
             f'<a class="boss-jump boss-mech-name" href="#{esc(tid)}" data-jump-target="{esc(tid)}">{esc(b_short)}</a>'
@@ -3881,7 +4129,7 @@ def _render_dispel_discipline_section(
         )
         boss_hdr = (
             f'<span class="boss-mech-title">{b_ic}{b_lbl}'
-            f'<span class="muted">·</span>{ab_ic}<span class="dispel-ab-sub">{esc(ab_nm)}</span></span>'
+            f'<span class="muted">·</span>{ab_link}</span>'
         )
         chtml, cp = _render_dispel_card_html(
             sr, parts_by_key.get((eid, ab_nm), []), roster, icons,
@@ -3890,11 +4138,11 @@ def _render_dispel_discipline_section(
         boss_cards.append(chtml)
         sec_players.update(cp)
 
-    n_naughty_players = sum(1 for e in naughty_sorted if e["naughty_cnt"] > 0)
-    n_low_only = sum(1 for e in naughty_sorted if e["naughty_cnt"] == 0 and e["low_cnt"] > 0)
+    n_bozo_players = sum(1 for e in bozo_sorted if e["bozo_cnt"] > 0)
+    n_low_only = sum(1 for e in bozo_sorted if e["bozo_cnt"] == 0 and e["low_cnt"] > 0)
     badges: list[str] = []
-    if n_naughty_players:
-        badges.append(render_badge(f"{n_naughty_players} naughty", "pill-high"))
+    if n_bozo_players:
+        badges.append(render_badge(f"{n_bozo_players} {'bozo' if n_bozo_players == 1 else 'bozos'}", "pill-high"))
     if n_low_only:
         badges.append(render_badge(f"{n_low_only} low", "pill-med"))
     if praise_sorted:
@@ -3903,7 +4151,7 @@ def _render_dispel_discipline_section(
         badges.append(render_badge("All clean", "pill-ok"))
 
     body_html = (
-        f'<div class="dispel-overview-grid">{naughty_card}{praise_card}</div>'
+        f'<div class="dispel-overview-grid">{bozo_card}{praise_card}</div>'
         f'<div class="boss-sub-label dispel-grid-label">By Boss</div>'
         f'<div class="dispel-boss-grid">{"".join(boss_cards)}</div>'
     )
@@ -4126,9 +4374,13 @@ def _render_delta_vs_last_raid_banner(
         m_val_html, m_tone = "No major shift", "flat"
     else:
         _, _, m_pct, m_name = best_mech
-        m_ic = icons.ability_icon_html(m_name, 14, eager=True)
+        m_link = render_ability_link(
+            m_name, icons, icon_size=14, eager=True,
+            label_html=f"<span>{esc(m_name)}</span>",
+            cls="spell-link icon-inline",
+        )
         m_tone = "good" if m_pct < 0 else "bad"
-        m_val_html = f'<span class="icon-inline nowrap">{m_ic}<span>{esc(m_name)} {m_pct:+.0f}%</span></span>'
+        m_val_html = f'<span class="icon-inline nowrap">{m_link} {m_pct:+.0f}%</span>'
 
     return (
         f'<section class="delta-banner" aria-label="Delta vs last raid">'
@@ -4292,11 +4544,15 @@ def _render_raid_debuffs_cards(
         else:
             tone = "neutral"
 
-        d_ic = icons.ability_icon_html(dname, 18, eager=True)
+        d_ic = icons.ability_icon_html(dname, 18, eager=True, title=None)
         d_inner = f'{d_ic}<span class="debuff-name-text">{esc(dname)}</span>'
+        d_sid = icons.lookup_spell_id(
+            dname,
+            spell_id=rd["icon_spell_id"] if "icon_spell_id" in rd.keys() else None,
+        )
         d_link = render_wowhead_spell_link(
             d_inner,
-            rd["icon_spell_id"] if "icon_spell_id" in rd.keys() else None,
+            d_sid,
             cls="debuff-name-link",
             fallback_tag="span",
         )
@@ -4857,9 +5113,10 @@ def render_audit_page(
     if findings:
         fcards = []
         for f in findings:
-            ab_ic = icons.ability_icon_html(f["ability_name"] or "", 16) if f["ability_name"] else ""
             ab_pill = (
-                f'<span class="meta-chip">{ab_ic}{esc(f["ability_name"])}</span>'
+                render_ability_link(
+                    f["ability_name"], icons, icon_size=16, cls="meta-chip spell-link icon-inline",
+                )
                 if f["ability_name"]
                 else ""
             )

@@ -1049,7 +1049,7 @@ CREATE TABLE dispel_summary (
     fair_share REAL DEFAULT 0.0,
     on_dispel TEXT DEFAULT '',
     explanation TEXT DEFAULT '',
-    naughty_count INTEGER DEFAULT 0,
+    bozo_count INTEGER DEFAULT 0,
     low_count INTEGER DEFAULT 0,
     praise_count INTEGER DEFAULT 0,
     PRIMARY KEY (report_code, encounter_id, ability_name)
@@ -1148,7 +1148,24 @@ def _fmt_healer_mana(hm: list[dict[str, Any]]) -> str:
     )
 
 
-def _walk_collect_ability_icons(obj: Any, out: dict[str, tuple[str, str]]) -> None:
+_NON_LINKABLE_SPELL_NAMES = frozenset({"melee", "attack", "falling", "environment", "unknown"})
+_SPELL_SIGNAL_KEYS = (
+    "abilityIcon",
+    "abilityGameID",
+    "totalUptime",
+    "totalUses",
+    "hitCount",
+    "tickCount",
+    "type",
+)
+
+
+def _walk_collect_ability_icons(
+    obj: Any,
+    out: dict[str, tuple[str, str]],
+    spell_counts: dict[str, collections.Counter[int]] | None = None,
+    spell_disp: dict[str, str] | None = None,
+) -> None:
     if isinstance(obj, dict):
         name = obj.get("name")
         ic = obj.get("abilityIcon") or obj.get("icon")
@@ -1167,11 +1184,32 @@ def _walk_collect_ability_icons(obj: Any, out: dict[str, tuple[str, str]]) -> No
             base = RANK_SUFFIX_RE.sub("", low).strip()
             if base:
                 out.setdefault(base, (RANK_SUFFIX_RE.sub("", clean_name).strip(), ic))
+        if spell_counts is not None and "slot" not in obj and "itemLevel" not in obj:
+            gid = obj.get("guid") or obj.get("gameID")
+            if (
+                isinstance(name, str)
+                and name.strip()
+                and isinstance(gid, int)
+                and not isinstance(gid, bool)
+                and gid >= 10
+                and any(k in obj for k in _SPELL_SIGNAL_KEYS)
+            ):
+                clean_name = name.strip()
+                low = clean_name.lower()
+                if low not in _NON_LINKABLE_SPELL_NAMES:
+                    spell_counts[low][gid] += 1
+                    if spell_disp is not None:
+                        spell_disp.setdefault(low, clean_name)
+                base = RANK_SUFFIX_RE.sub("", low).strip()
+                if base and base != low and base not in _NON_LINKABLE_SPELL_NAMES:
+                    spell_counts[base][gid] += 1
+                    if spell_disp is not None:
+                        spell_disp.setdefault(base, RANK_SUFFIX_RE.sub("", clean_name).strip())
         for v in obj.values():
-            _walk_collect_ability_icons(v, out)
+            _walk_collect_ability_icons(v, out, spell_counts, spell_disp)
     elif isinstance(obj, list):
         for v in obj:
-            _walk_collect_ability_icons(v, out)
+            _walk_collect_ability_icons(v, out, spell_counts, spell_disp)
 
 
 def _ingest_icons_for_report(cur: sqlite3.Cursor, report_dir: str) -> None:
@@ -1194,6 +1232,8 @@ def _ingest_icons_for_report(cur: sqlite3.Cursor, report_dir: str) -> None:
                     rows.append(("boss", bname.lower(), bname, str(int(f["encounterID"]))))
 
     ability_map: dict[str, tuple[str, str]] = {}
+    spell_counts: dict[str, collections.Counter[int]] = collections.defaultdict(collections.Counter)
+    spell_disp: dict[str, str] = {}
     for root_dir, dirnames, filenames in os.walk(report_dir):
         if "events" in dirnames:
             dirnames.remove("events")
@@ -1206,10 +1246,16 @@ def _ingest_icons_for_report(cur: sqlite3.Cursor, report_dir: str) -> None:
                     payload = json.load(fh)
             except (OSError, json.JSONDecodeError):
                 continue
-            _walk_collect_ability_icons(payload, ability_map)
+            _walk_collect_ability_icons(payload, ability_map, spell_counts, spell_disp)
 
     for low, (disp, ic) in ability_map.items():
         rows.append(("ability", low, disp, ic))
+
+    for low, counts in spell_counts.items():
+        if not counts:
+            continue
+        best_id = max(counts.items(), key=lambda kv: (kv[1], kv[0]))[0]
+        rows.append(("spell_id", low, spell_disp.get(low, low), str(best_id)))
 
     if rows:
         cur.executemany(
@@ -1866,7 +1912,7 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 int(it.get("ilvl") or 0),
                 int(it.get("phase") or 0),
                 it.get("set_name") or "",
-                it.get("source") or "",
+                _normalize_item_source(int(it["id"]), str(it.get("source") or "")),
                 it.get("icon") or "",
                 json.dumps(it.get("stats") or {}, sort_keys=True),
                 json.dumps(it.get("area_stats") or [], sort_keys=True),
@@ -2331,6 +2377,31 @@ _PAIRED_SLOT_NAME: dict[str, str] = {
 _STD_ENCHANT_SLOTS = {"Chest", "Wrist", "Hands", "Feet", "Back", "Main Hand"}
 
 
+_ITEM_SOURCE_BACKFILL: dict[int, str] = {
+    18821: "Drop: Molten Core Bosses (Molten Core)",
+    276786: "Quest: Umbrinoth (The Barrow Deeps)",
+    272591: "PvP: Rank 14 (High Warlord)",
+}
+
+_SOURCE_NAME_NORMALIZATION: dict[str, str] = {
+    "Council of Thorns": "Drop: Council of Thorns (Hyjal Summit)",
+    "Cache of the Warden": "Drop: Sonya Darkhallow (The Barrow Deeps)",
+    "Del'lynar's Effects": "Drop: Del'lynar Songwood (The Barrow Deeps)",
+}
+
+
+def _normalize_item_source(item_id: int, raw_source: str) -> str:
+    """Normalize and backfill missing or bare boss/container item source strings."""
+    s = (raw_source or "").strip()
+    while s.startswith("Drop: Drop: "):
+        s = s[6:].strip()
+    if not s:
+        return _ITEM_SOURCE_BACKFILL.get(int(item_id), "")
+    if s in _SOURCE_NAME_NORMALIZATION:
+        return _SOURCE_NAME_NORMALIZATION[s]
+    return s
+
+
 def _build_player_gear_diff(cur: sqlite3.Connection, ref_dir: str) -> None:
     """Populate player_gear_diff by joining each player's latest raid gear with sim_presets/sim_items."""
     cur.execute("DELETE FROM player_gear_diff")
@@ -2340,7 +2411,8 @@ def _build_player_gear_diff(cur: sqlite3.Connection, ref_dir: str) -> None:
     # Load sim_items lookup
     items_info: dict[int, tuple[str, int, str]] = {}
     for r in cur.execute("SELECT item_id, name, ilvl, source FROM sim_items").fetchall():
-        items_info[int(r[0])] = (str(r[1] or ""), int(r[2] or 0), str(r[3] or ""))
+        iid = int(r[0])
+        items_info[iid] = (str(r[1] or ""), int(r[2] or 0), _normalize_item_source(iid, str(r[3] or "")))
 
     # Load sim_presets grouped by (wcl_spec, tier, wcl_slot)
     presets_by_spec: dict[str, dict[str, dict[int, list[tuple[int, str, int, str]]]]] = collections.defaultdict(
@@ -2358,8 +2430,9 @@ def _build_player_gear_diff(cur: sqlite3.Connection, ref_dir: str) -> None:
         wspec, tier, wslot, iid, iname, ilvl, ename, src = row
         tier_k = "bis" if str(tier).lower() == "bis" else "prebis"
         if iid:
+            iid_i = int(iid)
             presets_by_spec[wspec][tier_k][int(wslot)].append(
-                (int(iid), str(iname or ""), int(ilvl or 0), str(src or ""))
+                (iid_i, str(iname or ""), int(ilvl or 0), _normalize_item_source(iid_i, str(src or "")))
             )
             if int(wslot) == 16:
                 spec_uses_oh[wspec] = True
@@ -3483,7 +3556,7 @@ def _ingest_report_conn(
             ab_nm = str(dm.get("ability") or "")
             sch = str(dm.get("school") or "")
             dmode = str(dm.get("mode") or "all_capable")
-            naughty_l = dm.get("naughty_list") or []
+            bozo_l = dm.get("bozo_list") or []
             low_l = dm.get("low_list") or []
             praise_l = dm.get("praise_list") or []
             disp_sum_rows.append((
@@ -3508,7 +3581,7 @@ def _ingest_report_conn(
                 float(dm.get("fair_share") or 0.0),
                 str(dm.get("on_dispel") or ""),
                 str(dm.get("explanation") or ""),
-                len(naughty_l),
+                len(bozo_l),
                 len(low_l),
                 len(praise_l),
             ))
@@ -3544,7 +3617,7 @@ def _ingest_report_conn(
                     too_fast_s, too_slow_s, median_delay_s,
                     too_fast_count, good_window_count, too_slow_count,
                     eligible_count, fair_share, on_dispel, explanation,
-                    naughty_count, low_count, praise_count
+                    bozo_count, low_count, praise_count
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 disp_sum_rows,
             )
@@ -3909,12 +3982,21 @@ def build_db(
                 mrule_cols = {
                     r[1] for r in conn.execute("PRAGMA table_info(mechanic_rules)").fetchall()
                 } if "mechanic_rules" in tables_present else set()
+                disp_cols = {
+                    r[1] for r in conn.execute("PRAGMA table_info(dispel_summary)").fetchall()
+                } if "dispel_summary" in tables_present else set()
+                has_spell_ids = (
+                    "icons" in tables_present
+                    and conn.execute("SELECT 1 FROM icons WHERE kind = 'spell_id' LIMIT 1").fetchone() is not None
+                )
                 has_new_schema = (
                     {"roster_members", "roster_aliases", "player_gear_diff", "mechanic_faults", "mechanic_links", "dispel_summary", "dispel_participants"}.issubset(tables_present)
                     and "actors_json" in clump_cols
                     and "attribution_mode" in mech_cols
                     and "fault_count" in off_cols
                     and {"fault_type", "mechanic_kind", "spell_ids_json", "dispel_school", "dispel_mode"}.issubset(mrule_cols)
+                    and "bozo_count" in disp_cols
+                    and has_spell_ids
                 )
                 if has_new_schema:
                     conn.execute("PRAGMA journal_mode = DELETE")

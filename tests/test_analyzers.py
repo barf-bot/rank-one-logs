@@ -1834,7 +1834,7 @@ class UtilityRaidBuffsTests(unittest.TestCase):
         ] + [
             {"fight": 1, "sourceID": 5, "targetID": 6, "extraAbilityGameID": 9001, "timestamp": 163000},
         ]
-        # 1) all_capable: flags MageA (0 dispels) as naughty, DruidSlacker (1 vs 5 avg) NOT low since fs<10,
+        # 1) all_capable: flags MageA (0 dispels) as bozo, DruidSlacker (1 vs 5 avg) NOT low since fs<10,
         # excludes MageDead (15% alive) & DruidTank (tank), praises DruidResto (14 dispels).
         res_all = mech_mod._evaluate_dispel_rule(
             "Test Curse", {9001}, 0.0, 10.0, "", "Curse", "",
@@ -1842,9 +1842,9 @@ class UtilityRaidBuffsTests(unittest.TestCase):
             mode="all_capable", players=players, alive_pct_by_pid=alive,
         )
         self.assertEqual(res_all["mode"], "all_capable")
-        naughty_names = [e["player_name"] for e in res_all["naughty_list"]]
+        bozo_names = [e["player_name"] for e in res_all["bozo_list"]]
         praise_names = [e["player_name"] for e in res_all["praise_list"]]
-        self.assertEqual(naughty_names, ["MageA"])
+        self.assertEqual(bozo_names, ["MageA"])
         self.assertEqual(praise_names, ["DruidResto"])
         part_names = {e["player_name"] for e in res_all["participants"]}
         self.assertNotIn("MageDead", part_names)
@@ -1864,7 +1864,7 @@ class UtilityRaidBuffsTests(unittest.TestCase):
             mode="controlled", players=players, alive_pct_by_pid=alive,
         )
         self.assertEqual(res_ctrl["mode"], "controlled")
-        self.assertEqual([e["player_name"] for e in res_ctrl["naughty_list"]], ["DruidResto"])
+        self.assertEqual([e["player_name"] for e in res_ctrl["bozo_list"]], ["DruidResto"])
         self.assertEqual([e["player_name"] for e in res_ctrl["praise_list"]], ["DruidSlacker"])
         self.assertNotIn("MageA", {e["player_name"] for e in res_ctrl["participants"]})
 
@@ -1896,7 +1896,7 @@ class UtilityRaidBuffsTests(unittest.TestCase):
                         "fair_share": 7.0,
                         "too_fast_s": 0.0,
                         "fast_dispellers": [],
-                        "naughty_list": [{"player_name": "Slacker", "dispels": 0, "status": "naughty"}],
+                        "bozo_list": [{"player_name": "Slacker", "dispels": 0, "status": "bozo"}],
                         "low_list": [],
                     }],
                     "dispel": None,

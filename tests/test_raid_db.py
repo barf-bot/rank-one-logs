@@ -557,14 +557,44 @@ class TestRaidDb(unittest.TestCase):
         self.assertEqual(myco["dispel_mode"], "controlled")
 
         sylv = conn.execute(
-            "SELECT school, mode, naughty_count, praise_count FROM dispel_summary WHERE report_code = 'zQW3hKHanc4m2vN6' AND encounter_id = 3340 AND ability_name = 'Ruination'"
+            "SELECT school, mode, bozo_count, praise_count FROM dispel_summary WHERE report_code = 'zQW3hKHanc4m2vN6' AND encounter_id = 3340 AND ability_name = 'Ruination'"
         ).fetchone()
         self.assertIsNotNone(sylv)
         self.assertEqual(sylv["school"], "Curse")
         self.assertEqual(sylv["mode"], "all_capable")
-        self.assertGreaterEqual(sylv["naughty_count"], 1)
+        self.assertGreaterEqual(sylv["bozo_count"], 1)
         self.assertGreaterEqual(sylv["praise_count"], 1)
         conn.close()
+
+    def test_item_source_normalization_issue_19(self) -> None:
+        self.assertEqual(
+            raid_db._normalize_item_source(18821, ""),
+            "Drop: Molten Core Bosses (Molten Core)",
+        )
+        self.assertEqual(
+            raid_db._normalize_item_source(276786, ""),
+            "Quest: Umbrinoth (The Barrow Deeps)",
+        )
+        self.assertEqual(
+            raid_db._normalize_item_source(272591, ""),
+            "PvP: Rank 14 (High Warlord)",
+        )
+        self.assertEqual(
+            raid_db._normalize_item_source(278459, "Council of Thorns"),
+            "Drop: Council of Thorns (Hyjal Summit)",
+        )
+        self.assertEqual(
+            raid_db._normalize_item_source(280872, "Cache of the Warden"),
+            "Drop: Sonya Darkhallow (The Barrow Deeps)",
+        )
+        self.assertEqual(
+            raid_db._normalize_item_source(278971, "Del'lynar's Effects"),
+            "Drop: Del'lynar Songwood (The Barrow Deeps)",
+        )
+        self.assertEqual(
+            raid_db._normalize_item_source(12345, "Drop: Drop: Boss (Zone)"),
+            "Drop: Boss (Zone)",
+        )
 
 
 if __name__ == "__main__":

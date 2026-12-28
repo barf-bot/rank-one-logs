@@ -618,11 +618,12 @@ class TestBuildSite(unittest.TestCase):
             for tok in ("Weapon Oil", "Flask of Distilled Wisdom", "Major Mana Potion", "consume-row-met"):
                 self.assertIn(tok, c_bauern)
             self.assertRegex(c_bauern, r"\b\d+% avg\b")
-            # Support/Healer Top Upgrades parity with Gear Diff (P1 #5 & #6)
+            # Support/Healer Top Upgrades parity with Gear Diff (Issue #19: net-negative Pre-BiS marked Sidegrade)
             u_bauern = p_bauern.split("card-upgrades", 1)[1].split("card-gear", 1)[0]
-            self.assertIn("Mooncloth Circlet", u_bauern)
-            self.assertIn("role-gain-pill", u_bauern)
-            self.assertNotIn("Above Pre-BiS in tracked slots", u_bauern)
+            self.assertIn("Sidegrade in Gear Diff", u_bauern)
+            bm_diff_sec = p_bauern.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("Sidegrade", bm_diff_sec)
+            self.assertIn("Mooncloth Circlet", bm_diff_sec)
 
             c_moon = _cons_card(p_moon)
             for tok in ("Combat Potion", "Survival", "0% raids", "Flask of Supreme Power", "consume-row-met"):
@@ -898,7 +899,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Sampled 3/10 pulls", rep_html)
 
             # Detonate priority card must blame Nyuki One / Sukuna Sama / Barf Yznarf, NOT Oldy Jr
-            det_match = _re.search(r'Detonate 2\.1x vs clean.*?</article>', rep_html, _re.S)
+            det_match = _re.search(r'Detonate(?:</a>)? 2\.1x vs clean.*?</article>', rep_html, _re.S)
             self.assertIsNotNone(det_match)
             det_card = det_match.group(0)
             self.assertIn("Nyuki One", det_card)
@@ -961,7 +962,8 @@ class TestBuildSite(unittest.TestCase):
             # Dispel Discipline panel content
             dd = hy2.split('id="dispel-discipline"', 1)[1].split("</details>", 1)[0]
             self.assertIn("Dispel Discipline", dd)
-            self.assertIn("Naughty List", dd)
+            self.assertIn("Bozo List", dd)
+            self.assertNotIn("naughty", dd.lower())
             self.assertIn("Dispel Shoutouts", dd)
             self.assertIn("dispel-overview-grid", dd)
             self.assertIn("dispel-boss-grid", dd)
@@ -970,13 +972,20 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Agnes Sunflame", dd)
             self.assertIn("Mr Loverlover", dd)
             self.assertIn("Nyuki One", dd)
+            # Dispel spell links (Wowhead Forever, zero nested <a> in .dispel-tag-chip)
+            self.assertIn("https://www.wowhead.com/forever/spell=1272973", dd)  # Ruination
+            self.assertIn("https://www.wowhead.com/forever/spell=1271352", dd)  # Umbral Mark
+            import re as _re
+            for chip in _re.findall(r'<span class="dispel-tag-chip[^"]*">.*?</span>', dd, _re.S):
+                self.assertEqual(len(_re.findall(r"<a\b", chip)), chip.count("</a>"), f"Unbalanced links in {chip}")
 
             # Boss drawer dispel cards on both farm (Sylvestris) and prog (Wild King, Anara) bosses
             sylv_drawer = hy2.split('data-boss-drawer="boss-sylvestris-dusksong"', 1)[1].split('data-boss-drawer="', 1)[0]
             sylv_disp = sylv_drawer.split('class="boss-dispel-grid"', 1)[1].split('class="boss-block-label">Performance', 1)[0]
             self.assertIn("boss-dispel-card", sylv_disp)
             self.assertIn("All Capable", sylv_disp)
-            self.assertIn("Naughty (0)", sylv_disp)
+            self.assertIn("Bozo (0)", sylv_disp)
+            self.assertIn("https://www.wowhead.com/forever/spell=1272973", sylv_disp)
             self.assertIn("Agnes Sunflame", sylv_disp)
             self.assertNotIn("Mugisan Xii", sylv_disp)  # died early (<35% alive)
 
@@ -984,11 +993,69 @@ class TestBuildSite(unittest.TestCase):
             anara_disp = anara_drawer.split('class="boss-dispel-grid"', 1)[1].split('class="boss-block-label">Performance', 1)[0]
             self.assertIn("boss-dispel-card", anara_disp)
             self.assertIn("Controlled", anara_disp)
-            self.assertNotIn("Naughty (0)", anara_disp)
+            self.assertNotIn("Bozo (0)", anara_disp)
+            self.assertIn("https://www.wowhead.com/forever/spell=1271352", anara_disp)
 
-            # Boss Rules page shows mode pill alongside dispel window
+            # Buffs & cooldowns spell links + player/boss pages check
+            self.assertIn("https://www.wowhead.com/forever/spell=10958", hy2)  # Shadow Protection (Priest, not potion 17548)
+            self.assertIn("https://www.wowhead.com/forever/spell=10157", hy2)  # Arcane Intellect
+            self.assertIn("https://www.wowhead.com/forever/spell=29166", hy2)  # Innervate
+
+            # Zero naughty + zero competing title= on Wowhead spell links or nested <img>
             sylv_page = (out_dir / "bosses" / "3340-sylvestris-dusksong.html").read_text(encoding="utf-8")
             self.assertIn("All Capable", sylv_page)
+            player_pages = sorted((out_dir / "players").glob("*.html"))
+            sample_player = next(p.read_text(encoding="utf-8") for p in player_pages if p.name != "index.html")
+            for label, html_txt in (("report", hy2), ("boss", sylv_page), ("player", sample_player)):
+                self.assertNotIn("naughty", html_txt.lower(), f"{label} still contains 'naughty'")
+                for m_wh in _re.finditer(r'(<a\b[^>]*href="https://www\.wowhead\.com/forever/spell=[^"]*"[^>]*>)(.*?)</a>', html_txt, _re.S):
+                    open_tag, inner = m_wh.group(1), m_wh.group(2)
+                    self.assertNotIn(" title=", open_tag, f"{label} spell link has competing title=: {open_tag}")
+                    for img_tag in _re.findall(r"<img\b[^>]*>", inner):
+                        self.assertNotIn(" title=", img_tag, f"{label} img inside spell link has competing title=: {img_tag}")
+
+    def test_gear_upgrades_accuracy_issue_19(self) -> None:
+        import re
+        real_db = Path(__file__).resolve().parent.parent / "data" / "raids.sqlite"
+        if not real_db.is_file():
+            self.skipTest("data/raids.sqlite not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "_site"
+            build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
+
+            # No non-DPS player has a duplicate role-gain-pill stat chip
+            for p_html_path in sorted((out_dir / "players").glob("*.html")):
+                if p_html_path.name == "index.html":
+                    continue
+                p_html = p_html_path.read_text(encoding="utf-8")
+                for m in re.finditer(r'<span class="role-gain-pill">([^<]+)</span>(.*?)</div>', p_html, re.S):
+                    pill = m.group(1).strip()
+                    chips = [c.strip() for c in re.findall(r'<span class="stat-chip [^"]+">([^<]+)</span>', m.group(2))]
+                    self.assertNotIn(pill, chips, f"Duplicate pill '{pill}' in {p_html_path.name}: {chips}")
+
+            # Bauern Milch: net-negative Pre-BiS items are Sidegrades, not Top Upgrades
+            bm = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
+            bm_upg = bm.split('class="player-overview-card card-upgrades"', 1)[1].split('class="player-overview-card card-gear"', 1)[0]
+            self.assertNotIn("Brilliant Wand", bm_upg)
+            self.assertNotIn("Beads of Ogre Mojo", bm_upg)
+            bm_diff = bm.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("0 Upgrades", bm_diff.split("</thead>", 1)[0])
+            self.assertIn("Sidegrade", bm_diff)
+
+            # Oldy Jr: Deathbringer in Top Upgrades, no [:2] truncation, normalized sources, matching counts
+            oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
+            oj_upg = oj.split('class="player-overview-card card-upgrades"', 1)[1].split('class="player-overview-card card-gear"', 1)[0]
+            self.assertIn("Deathbringer", oj_upg)
+            self.assertIn("Top 5 of 16", oj_upg)
+            oj_diff = oj.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("16 Upgrades", oj_diff.split("</thead>", 1)[0])
+            self.assertIn("Drop: Molten Core Bosses (Molten Core)", oj_diff)
+            self.assertIn("Quest: Umbrinoth (The Barrow Deeps)", oj_diff)
+            self.assertIn("Drop: Council of Thorns (Hyjal Summit)", oj_diff)
+            # Full stat chips preserved in Gear Diff (Legs Mortal King Legguards has 4 chips)
+            legs_row = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", oj_diff, re.S) if "Mortal King Legguards" in tr][0]
+            self.assertIn("+1.3% Exp", legs_row)
+            self.assertIn("+16 Agi", legs_row)
 
 
 if __name__ == "__main__":

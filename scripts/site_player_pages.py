@@ -8,6 +8,7 @@ Renders:
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from typing import Any
 
@@ -187,38 +188,46 @@ def _fmt_stat_val(stat_key: str, val: float) -> str:
 
 def _short_drop_source(src: str) -> str:
     s = (src or "").strip()
-    if not s:
-        return ""
-    if s.startswith("Drop: "):
-        s = s[6:]
-    s = (
-        s.replace(" (Hyjal Summit)", " · Hyjal")
-        .replace(" (The Barrow Deeps)", " · Barrow Deeps")
-        .replace(" (Onyxia's Lair)", " · Onyxia")
-        .replace(" (Blackrock Spire)", " · BRS")
-        .replace(" (Stratholme)", " · Strat")
-        .replace(" (Scholomance)", " · Scholo")
-        .replace(" (Molten Core)", " · MC")
-    )
+    while s.startswith("Drop: Drop: "):
+        s = s[6:].strip()
     return s
 
 
-def _compute_top_upgrades(
+def _dedupe_role_gain_chips(
+    role_gain_lbl: str,
+    chips: list[tuple[str, str, float]],
+) -> list[tuple[str, str, float]]:
+    """Drop stat chips redundant with the promoted role-gain pill."""
+    if not role_gain_lbl:
+        return list(chips)
+    norm_lbl = re.sub(r"\s+", " ", role_gain_lbl.strip()).lower()
+    ilvl_m = re.match(r"^\+(\d+)\s+ilvl$", norm_lbl)
+    alt_ilvl = f"ilvl +{ilvl_m.group(1)}" if ilvl_m else ""
+    out: list[tuple[str, str, float]] = []
+    for clbl, ccls, cimp in chips:
+        nc = re.sub(r"\s+", " ", clbl.strip()).lower()
+        if nc == norm_lbl or (alt_ilvl and nc == alt_ilvl):
+            continue
+        out.append((clbl, ccls, cimp))
+    return out
+
+
+def _analyze_gear_upgrades(
     conn: sqlite3.Connection,
     diff_rows: list[sqlite3.Row],
     primary_role: str,
     p_sub: str,
     p_spec: str,
-    limit: int = 5,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], set[str]]:
+    """Return (ranked actionable upgrades, Pre-BiS sidegrade slot names)."""
     if not diff_rows:
-        return []
+        return [], set()
     candidates = [
         d for d in diff_rows
         if d["target_item_id"] is not None and d["status"] in ("Upgrade Available", "Pre-BiS")
     ]
     if not candidates:
-        return []
+        return [], set()
 
     item_ids: set[int] = set()
     for d in candidates:
@@ -261,6 +270,7 @@ def _compute_top_upgrades(
     ep_weights = sw_dps if has_cal_weights else _FALLBACK_ROLE_WEIGHTS[role_key]
 
     results: list[dict[str, Any]] = []
+    sidegrade_slots: set[str] = set()
     for d in candidates:
         slot = str(d["slot"] or "")
         eq_id = int(d["equipped_item_id"] or 0)
@@ -307,7 +317,10 @@ def _compute_top_upgrades(
             deltas = {k: v for k, v in deltas.items() if abs(v) >= 0.5}
             ep_delta = _score_vec(tgt_raw, ep_weights) - _score_vec(eq_raw, ep_weights)
             is_upg_avail = d["status"] == "Upgrade Available"
-            if tier != "BiS" and eq_ilvl > tgt_ilvl and ep_delta <= 0 and not is_upg_avail:
+            # Treat Pre-BiS-only comparisons with non-positive stat weight delta as sidegrades
+            if tier != "BiS" and ep_delta <= 0:
+                if is_upg_avail:
+                    sidegrade_slots.add(slot)
                 continue
             if primary_role == "dps" and has_cal_weights and not is_phys_weapon:
                 est_pct = _score_vec(tgt_raw, sw_pct) - _score_vec(eq_raw, sw_pct)
@@ -322,10 +335,17 @@ def _compute_top_upgrades(
                 else:
                     continue
             elif is_phys_weapon:
-                if ep_delta <= 0 and ilvl_delta <= 0 and not is_upg_avail:
+                if tier == "BiS" and (ilvl_delta >= 0 or ep_delta >= 0):
+                    sort_tier = 3
+                    sort_score = max(
+                        2.5 if slot == "Main Hand" else 1.8,
+                        max(ilvl_delta, 0) * 0.45 + max(ep_delta, 0.0) * 0.03,
+                    )
+                elif ep_delta <= 0 and ilvl_delta <= 0 and not is_upg_avail:
                     continue
-                sort_tier = 2 if ilvl_delta >= 10 else 1
-                sort_score = max(ep_delta, 0.0) + max(ilvl_delta, 0) * 1.5
+                else:
+                    sort_tier = 2 if ilvl_delta >= 10 else 1
+                    sort_score = max(ep_delta, 0.0) + max(ilvl_delta, 0) * 1.5
                 if ilvl_delta > 0:
                     chips.append((f"iLvl +{ilvl_delta}", "stat-meta", 100.0))
                 chips.append(("Wep", "stat-meta", 99.0))
@@ -407,15 +427,26 @@ def _compute_top_upgrades(
                 })
                 continue
         else:
-            # Target lacks flat stats (proc trinket, relic, weapon) — include only if strictly higher iLvl
-            if tgt_ilvl <= eq_ilvl:
+            # Target lacks flat stats (proc trinket, relic, weapon) — include if higher iLvl or BiS physical weapon
+            is_upg_avail = d["status"] == "Upgrade Available"
+            if is_phys_weapon and tier == "BiS" and (ilvl_delta > 0 or is_upg_avail):
+                sort_tier = 3
+                sort_score = max(3.0 if slot == "Main Hand" else 2.0, max(ilvl_delta, 0) * 0.6)
+                chips = []
+                if ilvl_delta > 0:
+                    chips.append((f"iLvl +{ilvl_delta}", "stat-meta", float(ilvl_delta)))
+                chips.append(("Weapon / Proc", "stat-meta", 0.0))
+                all_delta_title = [f"iLvl {eq_ilvl} → {tgt_ilvl} (+{ilvl_delta})", "Weapon / Proc"]
+                role_gain_lbl = ""
+            elif tgt_ilvl <= eq_ilvl:
                 continue
-            tag = "Relic / Proc" if slot == "Ranged" else ("Weapon / Proc" if slot in ("Main Hand", "Off Hand") else "Proc / Use")
-            chips = [(f"iLvl +{ilvl_delta}", "stat-meta", float(ilvl_delta)), (tag, "stat-meta", 0.0)]
-            sort_tier = 2 if ilvl_delta >= 10 else 0
-            sort_score = float(ilvl_delta) * 2.0
-            all_delta_title = [f"iLvl {eq_ilvl} → {tgt_ilvl} (+{ilvl_delta})", tag]
-            role_gain_lbl = f"+{ilvl_delta} iLvl" if (primary_role != "dps" and ilvl_delta > 0) else ""
+            else:
+                tag = "Relic / Proc" if slot == "Ranged" else ("Weapon / Proc" if slot in ("Main Hand", "Off Hand") else "Proc / Use")
+                chips = [(f"iLvl +{ilvl_delta}", "stat-meta", float(ilvl_delta)), (tag, "stat-meta", 0.0)]
+                sort_tier = 2 if ilvl_delta >= 10 else 0
+                sort_score = float(ilvl_delta) * 2.0
+                all_delta_title = [f"iLvl {eq_ilvl} → {tgt_ilvl} (+{ilvl_delta})", tag]
+                role_gain_lbl = f"+{ilvl_delta} iLvl" if (primary_role != "dps" and ilvl_delta > 0) else ""
 
         results.append({
             "slot": slot,
@@ -439,6 +470,18 @@ def _compute_top_upgrades(
 
     # Blend huge iLvl jumps (tier 2) cleanly alongside quantified DPS gains (tier 3)
     results.sort(key=lambda x: (-(x["sort_key"][0] >= 2), -x["sort_key"][0], -x["sort_key"][1], -x["sort_key"][2], x["sort_key"][3]))
+    return results, sidegrade_slots
+
+
+def _compute_top_upgrades(
+    conn: sqlite3.Connection,
+    diff_rows: list[sqlite3.Row],
+    primary_role: str,
+    p_sub: str,
+    p_spec: str,
+    limit: int = 5,
+) -> list[dict[str, Any]]:
+    results, _sidegrades = _analyze_gear_upgrades(conn, diff_rows, primary_role, p_sub, p_spec)
     return results[:limit]
 
 
@@ -1592,7 +1635,14 @@ def render_player_career_page(
 
     # Card 3: Top 5 Upgrades (stat gains + honest DPS % for calibrated DPS specs)
     no_preset_all = bool(diff_rows) and all(d["status"] == "No Preset" for d in diff_rows)
-    top_upgrades = _compute_top_upgrades(conn, diff_rows, primary_role, p_sub, p_spec, limit=5) if not no_preset_all else []
+    if no_preset_all:
+        all_ranked_upgrades: list[dict[str, Any]] = []
+        sidegrade_slots: set[str] = set()
+    else:
+        all_ranked_upgrades, sidegrade_slots = _analyze_gear_upgrades(conn, diff_rows, primary_role, p_sub, p_spec)
+    all_upg_by_slot = {u["slot"]: u for u in all_ranked_upgrades}
+    actionable_upg_cnt = len(all_ranked_upgrades)
+    top_upgrades = all_ranked_upgrades[:5]
     upg_link = (
         '<a class="overview-card-link boss-jump" href="#gear-bis-diff" data-jump-target="gear-bis-diff">Full Gear Diff →</a>'
         if diff_rows
@@ -1606,7 +1656,9 @@ def render_player_career_page(
     elif not top_upgrades:
         has_above_pre = any(d["status"] == "Above Pre-BiS" for d in diff_rows)
         has_bis_target = any(d["bis_item_id"] is not None for d in diff_rows)
-        if has_above_pre and not has_bis_target:
+        if sidegrade_slots and not has_bis_target:
+            upg_body = '<p class="overview-empty muted">No clear stat upgrades over current gear (Pre-BiS alternates marked as Sidegrade in Gear Diff).</p>'
+        elif has_above_pre and not has_bis_target:
             upg_body = '<p class="overview-empty muted">Above Pre-BiS in tracked slots (no Phase BiS preset yet).</p>'
         else:
             upg_body = '<p class="overview-empty muted">All tracked slots are BiS!</p>'
@@ -1615,6 +1667,7 @@ def render_player_career_page(
         for u in top_upgrades:
             tier_cls = "pill-kill" if u["tier"] == "BiS" else "pill-ok"
             dps_html = ""
+            shown_chips = list(u["chips"])
             if primary_role == "dps" and u["dps_pct"] is not None:
                 dps_html = (
                     f'<span class="dps-gain-pill" title="Estimated via WoWSims Forever {bs.esc(p_spec)} stat weights">'
@@ -1622,10 +1675,11 @@ def render_player_career_page(
                 )
             elif u.get("role_gain_lbl"):
                 dps_html = f'<span class="role-gain-pill">{bs.esc(u["role_gain_lbl"])}</span>'
+                shown_chips = _dedupe_role_gain_chips(u["role_gain_lbl"], shown_chips)
             chip_bits = []
             if u["prefix_lbl"]:
                 chip_bits.append(f'<span class="muted upgrade-prefix">{bs.esc(u["prefix_lbl"])}</span>')
-            for lbl, cls, _imp in u["chips"]:
+            for lbl, cls, _imp in shown_chips:
                 chip_bits.append(f'<span class="stat-chip {cls}">{bs.esc(lbl)}</span>')
             src_html = (
                 f'<span class="upgrade-source" title="{bs.esc(u["source"])}">{bs.esc(u["short_source"])}</span>'
@@ -1674,11 +1728,21 @@ def render_player_career_page(
             )
         upg_body = f'<div class="upgrade-list">{"".join(u_rows_html)}</div>'
 
+    upg_meta_txt = (
+        f"Top {len(top_upgrades)} of {actionable_upg_cnt}"
+        if actionable_upg_cnt > len(top_upgrades)
+        else (f"{actionable_upg_cnt} Upgrade{'s' if actionable_upg_cnt != 1 else ''}" if actionable_upg_cnt else "")
+    )
+    upg_head_right = (
+        f'<span class="overview-card-meta muted">{bs.esc(upg_meta_txt)} · {upg_link}</span>'
+        if upg_meta_txt and upg_link
+        else (upg_link or (f'<span class="overview-card-meta muted">{bs.esc(upg_meta_txt)}</span>' if upg_meta_txt else ""))
+    )
     card_upgrades = (
         '<div class="player-overview-card card-upgrades">'
         '<div class="overview-card-head">'
         '<span class="overview-card-title">Top Upgrades</span>'
-        f"{upg_link}"
+        f"{upg_head_right}"
         "</div>"
         f"{upg_body}"
         "</div>"
@@ -2014,26 +2078,25 @@ def render_player_career_page(
             bis_cnt = sum(1 for d in diff_rows if d["status"] == "BiS")
             pre_cnt = sum(1 for d in diff_rows if d["status"] == "Pre-BiS")
             above_pre_cnt = sum(1 for d in diff_rows if d["status"] == "Above Pre-BiS")
-            upg_cnt = sum(1 for d in diff_rows if d["status"] == "Upgrade Available")
             no_preset = all(d["status"] == "No Preset" for d in diff_rows)
-            all_upg_by_slot = {
-                u["slot"]: u
-                for u in _compute_top_upgrades(conn, diff_rows, primary_role, p_sub, p_spec, limit=99)
-            }
 
             d_trs: list[str] = []
             missing_ench_lines: list[str] = []
             for d in diff_rows:
+                slot_s = str(d["slot"] or "")
                 st = d["status"] or "-"
+                if slot_s in sidegrade_slots and st == "Upgrade Available":
+                    st = "Sidegrade"
                 st_cls = {
                     "BiS": "pill-kill",
                     "Pre-BiS": "pill-ok",
                     "Above Pre-BiS": "pill-ok",
                     "Upgrade Available": "pill-med",
+                    "Sidegrade": "pill-neutral",
                     "2H Equipped": "pill-neutral",
                     "2H / Optional": "pill-neutral",
                 }.get(st, "pill-neutral")
-                st_sort = {"Upgrade Available": 0, "Pre-BiS": 1, "Above Pre-BiS": 2, "BiS": 2}.get(st, 3)
+                st_sort = {"Upgrade Available": 0, "Pre-BiS": 1, "Sidegrade": 2, "Above Pre-BiS": 3, "BiS": 3}.get(st, 4)
 
                 eq_id_d = int(d["equipped_item_id"] or 0)
                 if d["equipped_item_name"]:
@@ -2082,18 +2145,20 @@ def render_player_career_page(
                 else:
                     tgt_html = '<span class="muted">-</span>'
 
-                u_info = all_upg_by_slot.get(str(d["slot"] or ""))
+                u_info = all_upg_by_slot.get(slot_s)
                 if u_info:
                     g_bits: list[str] = []
+                    raw_chips = list(u_info.get("chips") or [])
                     if primary_role == "dps" and u_info.get("dps_pct") is not None:
                         g_bits.append(f'<span class="dps-gain-pill">~+{u_info["dps_pct"]:.1f}% DPS</span>')
                         g_sort = float(u_info["dps_pct"])
                     elif u_info.get("role_gain_lbl"):
                         g_bits.append(f'<span class="role-gain-pill">{bs.esc(u_info["role_gain_lbl"])}</span>')
+                        raw_chips = _dedupe_role_gain_chips(u_info["role_gain_lbl"], raw_chips)
                         g_sort = float(u_info.get("ilvl_delta") or 0)
                     else:
                         g_sort = float(u_info.get("ilvl_delta") or 0)
-                    for clbl, ccls, _imp in (u_info.get("chips") or [])[:2]:
+                    for clbl, ccls, _imp in raw_chips:
                         g_bits.append(f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>')
                     gain_html = f'<div class="upgrade-stats">{"".join(g_bits)}</div>'
                 else:
@@ -2207,7 +2272,8 @@ def render_player_career_page(
                     bs.render_badge(f"{bis_cnt} BiS", "pill-kill")
                     + bs.render_badge(f"{pre_cnt} Pre-BiS", "pill-ok")
                     + (bs.render_badge(f"{above_pre_cnt} Above Pre-BiS", "pill-ok") if above_pre_cnt else "")
-                    + bs.render_badge(f"{upg_cnt} Upgrades", "pill-med" if upg_cnt else "pill-neutral")
+                    + bs.render_badge(f"{actionable_upg_cnt} Upgrades", "pill-med" if actionable_upg_cnt else "pill-neutral")
+                    + (bs.render_badge(f"{len(sidegrade_slots)} Sidegrade{'s' if len(sidegrade_slots) != 1 else ''}", "pill-neutral") if sidegrade_slots else "")
                 )
             sections.append(
                 f'<details class="report-section kind-gear" id="gear-bis-diff" data-default-open="false">'
@@ -2234,8 +2300,9 @@ def render_player_career_page(
                     if bslug
                     else f'<span class="icon-inline">{b_ic}<span>{bs.esc(bname)}</span></span>'
                 )
-                ab_ic = icons.ability_icon_html(o["ability_name"] or "", 15)
-                ab_cell = f'<span class="icon-inline">{ab_ic}<span>{bs.esc(o["ability_name"])}</span></span>' if ab_ic else bs.esc(o["ability_name"])
+                ab_cell = bs.render_ability_link(
+                    o["ability_name"] or "", icons, encounter_id=eid, icon_size=15, cls="spell-link icon-inline",
+                )
                 if (o["attribution_mode"] or "") == "fault":
                     ftot = int(o["total_faults"] or 0)
                     flbl = bs._format_fault_count(
@@ -2287,9 +2354,14 @@ def render_player_career_page(
                 dmg_abs = _loads(d["damage_abilities_json"], [])
                 fc_lines = []
                 for a in dmg_abs[:3]:
-                    ab_ic = icons.ability_icon_html(a.get("name") or "", 14)
+                    anm = a.get("name") or ""
+                    ab_link = bs.render_ability_link(
+                        anm, icons, encounter_id=eid, icon_size=14,
+                        label_html=f"<span>{bs.esc(anm)}</span>",
+                        cls="spell-link icon-inline",
+                    )
                     fc_lines.append((
-                        f'<span class="icon-inline nowrap">{ab_ic}<span>{bs.esc(a.get("name"))} <strong>{bs.fmt_num(a.get("total"))}</strong></span></span>',
+                        f'<span class="icon-inline nowrap">{ab_link}<strong>{bs.fmt_num(a.get("total"))}</strong></span>',
                         "",
                     ))
                 fc_html = bs.stack_html(fc_lines) if fc_lines else bs.esc(d["fatal_chain"] or "-")
@@ -2359,13 +2431,27 @@ def render_player_career_page(
                 g_lines = []
                 for g in gaps:
                     ab = g.get("ability_name") or ""
-                    ic = icons.ability_icon_html(ab, 14) if ab else ""
-                    g_lines.append((f"{ic}<span>{bs.esc(g.get('text') or '')}</span>" if ic else bs.esc(g.get("text") or ""), ""))
+                    g_txt = g.get("text") or ""
+                    ab_sid = icons.lookup_spell_id(ab) if ab else None
+                    ic = icons.ability_icon_html(ab, 14, title=None) if ab else ""
+                    if ic and ab_sid:
+                        ic = bs.render_wowhead_spell_link(ic, ab_sid, cls="spell-link-icon", aria_label=ab, fallback_tag="")
+                    if ab and ab_sid and ab.lower() in g_txt.lower():
+                        m_g = re.search(re.escape(ab), g_txt, re.IGNORECASE)
+                        txt_html = (
+                            bs.esc(g_txt[:m_g.start()])
+                            + bs.render_wowhead_spell_link(bs.esc(m_g.group(0)), ab_sid, cls="spell-link", fallback_tag="")
+                            + bs.esc(g_txt[m_g.end():])
+                        )
+                    else:
+                        txt_html = bs.esc(g_txt)
+                    g_lines.append((f"{ic}<span>{txt_html}</span>" if ic else txt_html, ""))
+                fix_html = bs.inject_ability_icons_html(a["fix_text"], icons, 13) if a["fix_text"] else "-"
                 a_trs.append(bs.tr_row([
                     bs.td(f'<a href="../reports/{bs.esc(a["report_slug"])}.html">{bs.esc(a["raid_date"])}</a>', "left", sort_val=a["raid_date"] or ""),
                     bs.td(bs.esc(a["zone"] or ""), "left"),
                     bs.td(bs.stack_html(g_lines) if g_lines else '<span class="muted">-</span>', "left"),
-                    bs.td(bs.esc(a["fix_text"] or "-"), "left"),
+                    bs.td(fix_html, "left"),
                 ]))
             misc_parts.append(
                 '<h4 class="sub-banner">Historical Action Items</h4>'

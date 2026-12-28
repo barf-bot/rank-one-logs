@@ -727,18 +727,22 @@ def render_boss_progression_page(
     if rule_has_body or sim_html:
         card_parts: list[str] = []
         if rule and rule["summary"]:
-            card_parts.append(f'<p class="audit-summary-text">{bs.inject_ability_icons_html(rule["summary"], icons, 14)}</p>')
+            card_parts.append(f'<p class="audit-summary-text">{bs.inject_ability_icons_html(rule["summary"], icons, 14, encounter_id=encounter_id)}</p>')
         if sim_html:
             card_parts.append(sim_html)
         if rule and rule["tank_swap_ability"]:
             ts_ab = rule["tank_swap_ability"]
-            ts_ic = icons.ability_icon_html(ts_ab, 16)
+            ts_link = bs.render_ability_link(
+                ts_ab, icons, encounter_id=encounter_id, icon_size=16,
+                label_html=f"<strong>{bs.esc(ts_ab)}</strong>",
+                cls="spell-link icon-inline",
+            )
             stacks_s = f" (max {rule['tank_swap_max_stacks']} stack)" if rule["tank_swap_max_stacks"] else ""
             card_parts.append(
                 f'<div class="tank-swap-callout">'
                 f'<span class="pill pill-high">TANK SWAP</span>'
-                f'<span class="icon-inline">{ts_ic}<strong>{bs.esc(ts_ab)}{bs.esc(stacks_s)}</strong></span>'
-                f'<span class="tank-swap-desc">{bs.inject_ability_icons_html(rule["tank_swap_explanation"] or "", icons, 13)}</span>'
+                f'<span class="icon-inline">{ts_link}{bs.esc(stacks_s)}</span>'
+                f'<span class="tank-swap-desc">{bs.inject_ability_icons_html(rule["tank_swap_explanation"] or "", icons, 13, encounter_id=encounter_id)}</span>'
                 f"</div>"
             )
         notes = _loads(rule["analysis_notes_json"], []) if rule else []
@@ -747,7 +751,7 @@ def render_boss_progression_page(
                 f'<details class="boss-tech-notes">'
                 f'<summary>Analysis &amp; Telemetry Notes ({len(notes)})</summary>'
                 f'<ul class="md-list boss-notes-list">'
-                + "".join(f"<li>{bs.inject_ability_icons_html(n, icons, 13)}</li>" for n in notes)
+                + "".join(f"<li>{bs.inject_ability_icons_html(n, icons, 13, encounter_id=encounter_id)}</li>" for n in notes)
                 + "</ul></details>"
             )
         sections.append(f'<section class="audit-summary-card boss-overview-card">{"".join(card_parts)}</section>')
@@ -855,17 +859,44 @@ def render_boss_progression_page(
             if bn.lower() == "clean kill":
                 bn_html = bs.render_badge("Clean kill", "pill-ok")
             else:
-                bn_ic = icons.ability_icon_html(bn_ab, 15) if bn_ab else ""
                 m_nested = re.match(r"^(.+?)\s*\(\s*ELEVATED\s*\(([^)]+)\)\s*\)\s*$", bn, re.IGNORECASE)
                 if m_nested:
                     bn_name, bn_sub = m_nested.group(1).strip(), m_nested.group(2).strip()
                     bn_sub_cls = "pill-high" if bn_sub.upper() == "NEW" else "pill-med"
+                    if bn_ab and bn_ab.lower() in bn_name.lower():
+                        m_ab = re.search(re.escape(bn_ab), bn_name, re.IGNORECASE)
+                        bn_lbl = (
+                            bs.esc(bn_name[:m_ab.start()])
+                            + bs.render_ability_link(
+                                bn_ab, icons, encounter_id=encounter_id, icon_size=15,
+                                label_html=f"<span>{bs.esc(m_ab.group(0))}</span>",
+                                cls="spell-link icon-inline",
+                            )
+                            + bs.esc(bn_name[m_ab.end():])
+                        )
+                    else:
+                        bn_ic = icons.ability_icon_html(bn_ab, 15) if bn_ab else ""
+                        bn_lbl = f'{bn_ic}<span>{bs.esc(bn_name)}</span>'
                     bn_html = (
-                        f'<span class="icon-inline">{bn_ic}<span>{bs.esc(bn_name)}</span> '
+                        f'<span class="icon-inline">{bn_lbl} '
                         f'{bs.render_badge("ELEVATED", "pill-med")} '
                         f'{bs.render_badge(bn_sub, bn_sub_cls)}</span>'
                     )
+                elif bn_ab and bn_ab.lower() in bn.lower():
+                    m_ab = re.search(re.escape(bn_ab), bn, re.IGNORECASE)
+                    bn_html = (
+                        '<span class="icon-inline">'
+                        + bs.esc(bn[:m_ab.start()])
+                        + bs.render_ability_link(
+                            bn_ab, icons, encounter_id=encounter_id, icon_size=15,
+                            label_html=f"<span>{bs.esc(m_ab.group(0))}</span>",
+                            cls="spell-link icon-inline",
+                        )
+                        + bs.esc(bn[m_ab.end():])
+                        + "</span>"
+                    )
                 else:
+                    bn_ic = icons.ability_icon_html(bn_ab, 15) if bn_ab else ""
                     bn_html = f'<span class="icon-inline">{bn_ic}<span>{bs.esc(bn)}</span></span>' if bn_ic else bs.esc(bn)
 
             p_trs.append(bs.tr_row([
@@ -938,8 +969,9 @@ def render_boss_progression_page(
 
         m_trs: list[str] = []
         for item in sorted_abs:
-            ab_ic = icons.ability_icon_html(item["ability"], 16)
-            ab_cell = f'<span class="icon-inline">{ab_ic}<span>{bs.esc(item["ability"])}</span></span>' if ab_ic else bs.esc(item["ability"])
+            ab_cell = bs.render_ability_link(
+                item["ability"], icons, encounter_id=encounter_id, icon_size=16, cls="spell-link icon-inline",
+            )
             cells = [
                 bs.td(ab_cell, "left", sort_val=item["ability"].lower()),
                 bs.td(_classification_pill(item["classification"]), "left"),
@@ -1042,6 +1074,7 @@ def render_boss_progression_page(
                 (int(x) for x in raw_ids if isinstance(x, (int, float)) and int(x) > 0),
                 None,
             )
+            primary_sid = icons.lookup_spell_id(ab, encounter_id=encounter_id, spell_id=primary_sid)
             ab_ic = icons.ability_icon_html(ab, 16, title=None if primary_sid else ab)
             ab_inner = f"{ab_ic}<strong>{bs.esc(ab)}</strong>" if ab_ic else f"<strong>{bs.esc(ab)}</strong>"
             ab_cell = bs.render_wowhead_spell_link(
@@ -1114,11 +1147,10 @@ def render_boss_progression_page(
                         if lk["delay_s"] is not None and lk["delay_s"] > 0
                         else ""
                     )
-                    t_ic = icons.ability_icon_html(tgt, 13)
-                    t_html = (
-                        f'<span class="icon-inline">{t_ic}<strong>{bs.esc(tgt)}</strong></span>'
-                        if t_ic
-                        else f"<strong>{bs.esc(tgt)}</strong>"
+                    t_html = bs.render_ability_link(
+                        tgt, icons, encounter_id=encounter_id, icon_size=13,
+                        label_html=f"<strong>{bs.esc(tgt)}</strong>",
+                        cls="spell-link icon-inline",
                     )
                     n_attr = f' title="{bs.esc(lk["notes"])}"' if lk["notes"] else ""
                     lk_items.append(

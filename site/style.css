@@ -156,11 +156,13 @@ code {
 .wow-icon-item.item-q4 { border-color: #a335ee; }
 .wow-icon-item.item-q5 { border-color: #ff8000; }
 
-.item-link {
+.item-link,
+.spell-link {
   color: inherit;
   text-decoration: none;
 }
-.item-link:hover {
+.item-link:hover,
+.spell-link:hover {
   color: var(--gold-bright);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -169,19 +171,23 @@ code {
   color: var(--gold-bright);
 }
 .item-link:hover .wow-icon-item,
+.spell-link:hover .wow-icon-ability,
 .gear-slot-tile:hover .wow-icon-item,
 .consume-icon-link:hover .wow-icon,
-.item-link-icon:hover .wow-icon {
+.item-link-icon:hover .wow-icon,
+.spell-link-icon:hover .wow-icon {
   filter: brightness(1.15);
 }
 .consume-icon-link,
-.item-link-icon {
+.item-link-icon,
+.spell-link-icon {
   display: inline-flex;
   align-items: center;
   line-height: 0;
   flex-shrink: 0;
 }
-.meta-chip.item-link:hover {
+.meta-chip.item-link:hover,
+.meta-chip.spell-link:hover {
   text-decoration: none;
   border-color: rgba(212, 168, 83, 0.55);
 }
@@ -3907,6 +3913,13 @@ a.boss-card-name:hover {
   gap: 6px;
   min-width: 0;
 }
+a.boss-mech-title.spell-link:hover {
+  text-decoration: none;
+}
+a.boss-mech-title.spell-link:hover .boss-mech-name,
+a.dispel-ab-link:hover .dispel-ab-sub {
+  color: var(--gold-bright);
+}
 .boss-mech-name {
   font-size: 0.857rem;
   font-weight: 700;
@@ -4326,6 +4339,9 @@ a.boss-card-name:hover {
   gap: 4px;
   flex-shrink: 0;
 }
+.dispel-ab-link {
+  min-width: 0;
+}
 .dispel-ab-sub {
   font-size: 0.786rem;
   color: var(--text-muted, #9aa4b2);
@@ -4341,7 +4357,7 @@ a.boss-card-name:hover {
 .boss-dispel-bar {
   padding: 3px 8px;
 }
-.boss-dispel-naughty {
+.boss-dispel-bozo {
   display: flex;
   align-items: flex-start;
   gap: 6px 8px;
@@ -4364,7 +4380,7 @@ a.boss-card-name:hover {
   gap: 4px;
   min-width: 0;
 }
-.boss-dispel-naughty .dispel-chip-list {
+.boss-dispel-bozo .dispel-chip-list {
   justify-content: flex-start;
 }
 .dispel-tag-chip {
@@ -4397,8 +4413,15 @@ a.boss-card-name:hover {
   background: rgba(63, 200, 128, 0.10);
   color: #9be8be;
 }
-.dispel-tag-chip.boss-jump:hover {
-  filter: brightness(1.15);
+.dispel-tag-chip .boss-jump,
+.dispel-tag-chip .spell-link {
+  color: inherit;
+  text-decoration: none;
+}
+.dispel-tag-chip .boss-jump:hover,
+.dispel-tag-chip .spell-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .dispel-chip-val {
   opacity: 0.85;

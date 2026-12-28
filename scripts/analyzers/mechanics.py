@@ -368,7 +368,7 @@ def _evaluate_dispel_rule(
     total_disp = len(dis_ev)
 
     participants: list[dict[str, Any]] = []
-    naughty_list: list[dict[str, Any]] = []
+    bozo_list: list[dict[str, Any]] = []
     low_list: list[dict[str, Any]] = []
     praise_list: list[dict[str, Any]] = []
 
@@ -381,7 +381,7 @@ def _evaluate_dispel_rule(
             and too_slow_count == 0
             and (median_delay_s if median_delay_s is not None else 99.0) <= 2.0
         )
-        evaluate_naughty = bool(active_eligible) and total_apps >= min_apps and not instant_clean
+        evaluate_bozo = bool(active_eligible) and total_apps >= min_apps and not instant_clean
 
         seen_names: list[str] = []
         for p in active_eligible:
@@ -402,10 +402,10 @@ def _evaluate_dispel_rule(
 
             status = "ok"
             detail = f"{cnt} dispels" if cnt > 0 else "0 dispels"
-            if is_elig and evaluate_naughty and cnt == 0:
-                status = "naughty"
+            if is_elig and evaluate_bozo and cnt == 0:
+                status = "bozo"
                 detail = "0 dispels"
-            elif is_elig and evaluate_naughty and cnt > 0 and fair_share >= 10.0 and cnt < fair_share * 0.20:
+            elif is_elig and evaluate_bozo and cnt > 0 and fair_share >= 10.0 and cnt < fair_share * 0.20:
                 status = "low"
                 detail = f"{cnt} vs {fair_share:.0f} avg"
             elif cnt >= max(5, fair_share * 1.25) or (total_disp >= 8 and cnt >= 5 and (cnt / total_disp) >= 0.35):
@@ -429,8 +429,8 @@ def _evaluate_dispel_rule(
                 "detail": detail,
             }
             participants.append(entry)
-            if status == "naughty":
-                naughty_list.append(entry)
+            if status == "bozo":
+                bozo_list.append(entry)
             elif status == "low":
                 low_list.append(entry)
             elif status == "praise":
@@ -451,7 +451,7 @@ def _evaluate_dispel_rule(
             status = "ok"
             detail = f"{cnt} dispels"
             if fcnt >= 2 or (fcnt >= 1 and (fcnt / max(1, cnt)) >= 0.20):
-                status = "naughty"
+                status = "bozo"
                 detail = f"{fcnt}x <{too_fast:g}s"
             elif cnt >= 5 and (fcnt == 0 or (cnt >= 15 and (fcnt / cnt) <= 0.05)):
                 status = "praise"
@@ -474,16 +474,16 @@ def _evaluate_dispel_rule(
                 "detail": detail,
             }
             participants.append(entry)
-            if status == "naughty":
-                naughty_list.append(entry)
+            if status == "bozo":
+                bozo_list.append(entry)
             elif status == "praise":
                 praise_list.append(entry)
 
-    # Sort participants: dispels desc, then naughty/low/ok, then name
-    status_ord = {"naughty": 0, "low": 1, "praise": 2, "ok": 3}
+    # Sort participants: dispels desc, then bozo/low/ok, then name
+    status_ord = {"bozo": 0, "low": 1, "praise": 2, "ok": 3}
     participants.sort(key=lambda e: (-e["dispels"], status_ord.get(e["status"], 9), e["player_name"].lower()))
     praise_list.sort(key=lambda e: (-e["dispels"], e["player_name"].lower()))
-    naughty_list.sort(key=lambda e: (-e["fast_dispels"], e["player_name"].lower()))
+    bozo_list.sort(key=lambda e: (-e["fast_dispels"], e["player_name"].lower()))
     low_list.sort(key=lambda e: (e["dispels"], e["player_name"].lower()))
 
     return {
@@ -508,7 +508,7 @@ def _evaluate_dispel_rule(
         "dispellers": all_dispellers.most_common(),
         "fast_dispellers": fast_dispellers.most_common(),
         "participants": participants,
-        "naughty_list": naughty_list,
+        "bozo_list": bozo_list,
         "low_list": low_list,
         "praise_list": praise_list,
     }
@@ -1165,11 +1165,11 @@ def render_markdown(res: dict[str, Any]) -> str:
             )
         if dm.get("praise_list"):
             lines.append("- Standout dispellers: " + ", ".join(f"{e['player_name']} ({e['detail']})" for e in dm["praise_list"][:6]))
-        if dm.get("naughty_list"):
-            lines.append("- Naughty list: " + ", ".join(f"{e['player_name']} ({e['detail']})" for e in dm["naughty_list"][:8]))
+        if dm.get("bozo_list"):
+            lines.append("- Bozo list: " + ", ".join(f"{e['player_name']} ({e['detail']})" for e in dm["bozo_list"][:8]))
         if dm.get("low_list"):
             lines.append("- Low participation: " + ", ".join(f"{e['player_name']} ({e['detail']})" for e in dm["low_list"][:6]))
-        if dm["fast_dispellers"] and not dm.get("naughty_list"):
+        if dm["fast_dispellers"] and not dm.get("bozo_list"):
             lines.append("- Instant dispellers: " + ", ".join(f"{n} ({c})" for n, c in dm["fast_dispellers"][:6]))
         lines.append("")
 
