@@ -15,6 +15,7 @@
         18392
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "spread_yards": 8,
       "school": "Fire",
@@ -26,6 +27,7 @@
         18435
       ],
       "classification": "tank_only",
+      "mechanic_kind": "frontal_cone",
       "applies_to": "non_tanks",
       "school": "Fire",
       "how_to_fix": "The tank stands with their back to the wall and Onyxia's head toward it; non-tanks stay at the flanks so the frontal cone cannot hit them."
@@ -36,6 +38,7 @@
         19983
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "frontal_cone",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "This is a frontal boss cleave, not a player-to-player spread; keep non-tanks at the flanks and correct Onyxia's facing if a non-tank is hit."
@@ -46,6 +49,7 @@
         15847
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "frontal_cone",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Stay out of the 30-yard rear cone and avoid the egg nests, because Tail Sweep knockbacks can hatch Onyxian Whelps."
@@ -56,6 +60,7 @@
         18500
       ],
       "classification": "tank_only",
+      "mechanic_kind": "frontal_cone",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "The tank stands with their back to the wall so knockback cannot carry them into the raid; non-tanks stay out of the frontal cone."
@@ -66,6 +71,7 @@
         1297431
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Fire",
       "how_to_fix": "Move off glowing floor cracks before Bellowing Roar ends; feared players can be carried back onto them, so heal through the eruption."
@@ -76,6 +82,7 @@
         1298428
       ],
       "classification": "spread_positioning",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "spread_yards": 12,
       "school": "Fire",
@@ -88,6 +95,7 @@
         1298437
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "spread_yards": 5,
       "school": "Fire",
@@ -99,6 +107,7 @@
         22686
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Use Fear Ward, Tremor Totem, Berserker Rage, or Will of the Forsaken; keep an off-tank ready to restore Onyxia's facing after the fear and before Lava Eruption."

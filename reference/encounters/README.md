@@ -11,6 +11,12 @@
 
 ## Schema v2 fields (backward-compatible with v1)
 
+Optional structured metadata on any entry in `mechanics[]`:
+- `mechanic_kind`: separates spell behavior from severity (`classification`). Valid values: `frontal_cone`, `ground_zone`, `chain`, `dispel_bomb`, `dispel_drops_hazard`, `expire_bomb`, `fixate_add`, `shared_soak`, `tank_swap`, `interruptible`, `raid_aoe`, `raid_dot`, `boss_aura`, `targeted_hit`.
+- `description` + `description_source`: verified spell tooltip text (`"in-game"`, `"guide"`, or `"inferred"`). Never fabricate tooltips — only record verified spell text.
+- `triggers`: causal graph links compiled into `mechanic_links (encounter_id, source_ability, trigger_event, target_ability, target_kind, delay_s, notes)`. Valid `event` values: `on_dispel`, `on_expire`, `on_melee`, `on_cast`, `on_kill`, `on_stack`, `on_hit`. Valid `target_kind` values: `spell`, `hazard`, `add`, `debuff`.
+- `dispel`: per-mechanic dispel discipline rule `{school, ids?, too_fast_s, too_slow_s, on_dispel}` — lifts the legacy 1-per-boss `dispel_mechanic` cap (legacy top-level `dispel_mechanic` continues to work as a fallback).
+
 Optional `fault_rule` on any entry in `mechanics[]` switches attribution from raw `damage_taken` totals to **fault attribution** (stored in `mechanic_faults` and summarized on `mechanics` / `mechanic_offenders`). Supported `fault_rule.type` values:
 - `trigger_unit_melee`: credits the player hit by the triggering NPC's melee swing (including 0-damage dodges/parries/misses) just before the burst (with optional `fixate_spell_id` fallback). Useful for fixated/chasing adds like Wild Spirit **Detonate**.
 - `chain_jump`: credits the closest Jump-1 player to the cast's primary target by fresh `x/y` distance (including 0-damage resists), preferring casts with a player `targetID` when multiple spell IDs fire together, and falling back to lowest positive `unmitigatedAmount` when the cast target is an external actor (totem/pet). Supports `include_tanks`, `burst_window_ms`, `key_source`, and `damage_ids`. Useful for tank- or bait-targeted chains like **Chain Lightning**, **Emerald Lightning**, **Shrouding Bolt**, and **Glaive**.
@@ -58,4 +64,10 @@ When `fault_rule` is omitted (or positioning telemetry is unavailable with unsam
 python3 scripts/discover_encounter.py --report <code> --write-stub
 ```
 
-Then refine the generated `<encounter_id>-<slug>.json` with verified WoW: Forever guide details (spread yards, dispel timing, tank swaps, priority adds) and re-run `python3 scripts/analyze.py <code>`.
+Then refine the generated `<encounter_id>-<slug>.json` with verified WoW: Forever guide details (spread yards, dispel timing, tank swaps, priority adds, `mechanic_kind`, `triggers`, per-mechanic `dispel`), verify causal links offline without hardcoded whitelists, and validate:
+
+```bash
+python3 scripts/discover_encounter.py --probe-links --report <code>
+python3 scripts/raid_db.py validate-rules
+python3 scripts/analyze.py <code>
+```

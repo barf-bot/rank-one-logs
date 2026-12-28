@@ -11,16 +11,24 @@
   "mechanics": [
     {
       "name": "Rain of Chaos",
-      "ids": [1295722, 1295719],
+      "ids": [
+        1295722,
+        1295719
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Fire",
       "how_to_fix": "Raid-wide Fire ticks for six seconds; there is no positional spread. Top everyone up before each cast and heal through the rain."
     },
     {
       "name": "Infernal Slash",
-      "ids": [1295687, 1295903],
+      "ids": [
+        1295687,
+        1295903
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "shared_soak",
       "applies_to": "all",
       "boss_distance_check": true,
       "school": "Fire",
@@ -28,8 +36,12 @@
     },
     {
       "name": "Mark of Chaos",
-      "ids": [1295767, 1295809],
+      "ids": [
+        1295767,
+        1295809
+      ],
       "classification": "spread_positioning",
+      "mechanic_kind": "dispel_bomb",
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Fire",
@@ -37,20 +49,46 @@
       "fault_rule": {
         "type": "debuff_splash",
         "blame": "dispeller_or_carrier",
-        "debuff_ids": [1295767],
-        "damage_ids": [1295809],
+        "debuff_ids": [
+          1295767
+        ],
+        "damage_ids": [
+          1295809
+        ],
         "debuff_name": "Mark of Chaos",
         "include_tanks": true,
         "metric_unit": "raid_blasts",
         "label_singular": "time blew up raid",
         "label_plural": "times blew up raid",
         "column_label": "Raid Blasts"
-      }
+      },
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1295767
+        ],
+        "too_fast_s": 2.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "10 yd Fire blast + spawns Infernal add at player location"
+      },
+      "triggers": [
+        {
+          "event": "on_dispel",
+          "target": "Infernal",
+          "target_kind": "add",
+          "delay_s": 0.0,
+          "notes": "Spawns Infernal with 10 yd Hellfire hazard at dispelled player's location"
+        }
+      ]
     },
     {
       "name": "Mark of Doom",
-      "ids": [1295704, 1296053],
+      "ids": [
+        1295704,
+        1296053
+      ],
       "classification": "spread_positioning",
+      "mechanic_kind": "dispel_bomb",
       "applies_to": "all",
       "spread_yards": 5,
       "school": "Shadow",
@@ -58,28 +96,56 @@
       "fault_rule": {
         "type": "debuff_splash",
         "blame": "dispeller_or_carrier",
-        "debuff_ids": [1295704],
-        "damage_ids": [1296053],
+        "debuff_ids": [
+          1295704
+        ],
+        "damage_ids": [
+          1296053
+        ],
         "debuff_name": "Mark of Doom",
         "include_tanks": true,
         "metric_unit": "raid_blasts",
         "label_singular": "time blew up raid",
         "label_plural": "times blew up raid",
         "column_label": "Raid Blasts"
-      }
+      },
+      "dispel": {
+        "school": "Curse",
+        "ids": [
+          1295704
+        ],
+        "too_fast_s": 2.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "3 yd Shadow burst; unremoved curse kills after 10s"
+      },
+      "triggers": [
+        {
+          "event": "on_expire",
+          "target": "Mark of Doom",
+          "target_kind": "spell",
+          "delay_s": 10.0,
+          "notes": "Kills marked player if Curse is not removed within 10s"
+        }
+      ]
     },
     {
       "name": "Fel Blast",
-      "ids": [1296422],
+      "ids": [
+        1296422
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Fire",
       "how_to_fix": "Kill the 80% Fel Imp wave with raid AoE; during the final 20% leave the imps alive if needed and heal through their targeted Fire bolts."
     },
     {
       "name": "Phase Explosion",
-      "ids": [1296425],
+      "ids": [
+        1296425
+      ],
       "classification": "spread_positioning",
+      "mechanic_kind": "interruptible",
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Fire",
@@ -87,8 +153,11 @@
     },
     {
       "name": "Cave In",
-      "ids": [1295983],
+      "ids": [
+        1295983
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Keep everyone topped up and use personal defensives before the four-second cast; the two-second stun leaves adds free to hit the raid."
@@ -114,11 +183,17 @@
     "explanation": "After the random target has moved at least 10 yards away, dispel Mark of Chaos; dispelling too early leaves the Infernal near the raid. Remove Mark of Doom separately after its target steps 5 yards away."
   },
   "expected_dispels": [
-    {"name": "Mark of Chaos"},
-    {"name": "Mark of Doom"}
+    {
+      "name": "Mark of Chaos"
+    },
+    {
+      "name": "Mark of Doom"
+    }
   ],
   "expected_interrupts": [
-    {"name": "Phase Explosion"}
+    {
+      "name": "Phase Explosion"
+    }
   ],
   "analysis_notes": [
     "Baseline: 6 top 0-death kills with a 448.0s median; target duration is rounded to 448s. Live WCL report W6ALyvFPqn8MhTmG fight 95 confirmed encounter 3488, a 10-player kill, and cast/debuff/dispel/interrupt telemetry.",

@@ -9,6 +9,7 @@ on-demand exports, and the `raid_logs` Hermes plugin.
 Usage:
   python3 scripts/raid_db.py build [--report CODE] [--editorial-only] [--db PATH]
   python3 scripts/raid_db.py validate-editorial [--db PATH]
+  python3 scripts/raid_db.py validate-rules [--ref-dir PATH]
   python3 scripts/raid_db.py write-audit --file PATH|'-' [--db PATH]
   python3 scripts/raid_db.py delete-audit SLUG [--db PATH]
   python3 scripts/raid_db.py add-annotation --report CODE --tag TAG --title T --body B [...]
@@ -144,6 +145,8 @@ CREATE TABLE mechanic_rules (
     encounter_id INTEGER NOT NULL,
     ability_name TEXT NOT NULL,
     classification TEXT,
+    mechanic_kind TEXT DEFAULT '',
+    spell_ids_json TEXT DEFAULT '[]',
     applies_to TEXT,
     spread_yards REAL,
     school TEXT,
@@ -154,13 +157,33 @@ CREATE TABLE mechanic_rules (
     base_tank_dpm REAL,
     base_hit_pct REAL,
     how_to_fix TEXT,
+    description TEXT DEFAULT '',
+    description_source TEXT DEFAULT '',
     source TEXT,
     fault_type TEXT DEFAULT '',
     fault_label_singular TEXT DEFAULT '',
     fault_label_plural TEXT DEFAULT '',
     fault_config_json TEXT DEFAULT '{}',
+    dispel_school TEXT DEFAULT '',
+    dispel_too_fast_s REAL,
+    dispel_too_slow_s REAL,
+    dispel_on_dispel TEXT DEFAULT '',
+    dispel_config_json TEXT DEFAULT '{}',
     PRIMARY KEY (encounter_id, ability_name)
 );
+
+CREATE TABLE mechanic_links (
+    encounter_id INTEGER NOT NULL,
+    source_ability TEXT NOT NULL,
+    trigger_event TEXT NOT NULL,
+    target_ability TEXT NOT NULL,
+    target_kind TEXT NOT NULL DEFAULT 'spell',
+    delay_s REAL,
+    notes TEXT DEFAULT '',
+    PRIMARY KEY (encounter_id, source_ability, trigger_event, target_ability)
+);
+
+CREATE INDEX idx_mechanic_links_enc ON mechanic_links(encounter_id);
 
 CREATE TABLE sim_items (
     item_id INTEGER PRIMARY KEY,
@@ -1242,7 +1265,8 @@ def get_consume_recommendations(
 
 
 def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
-    """Populate encounter_rules and mechanic_rules from reference/encounters/."""
+    """Populate encounter_rules, mechanic_rules, and mechanic_links from reference/encounters/."""
+    cur.execute("DELETE FROM mechanic_links")
     cur.execute("DELETE FROM mechanic_rules")
     cur.execute("DELETE FROM encounter_rules")
     enc_dir = os.path.join(ref_dir, "encounters")
@@ -1271,6 +1295,7 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
     all_eids = sorted(set(curated_by_eid.keys()) | set(baseline_by_eid.keys()))
     enc_rows = []
     mech_rows = []
+    link_rows = []
     for eid in all_eids:
         cfg = curated_by_eid.get(eid)
         bl = baseline_by_eid.get(eid)
@@ -1301,10 +1326,14 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
         for r in merged:
             cm = curated_meta.get(r["name"].lower()) or {}
             fr = r.get("fault_rule") if isinstance(r.get("fault_rule"), dict) else {}
+            ds = r.get("dispel") if isinstance(r.get("dispel"), dict) else {}
+            spell_ids = sorted(int(x) for x in (r.get("ids") or []))
             mech_rows.append((
                 eid,
                 r["name"],
                 r.get("classification") or "",
+                str(r.get("mechanic_kind") or cm.get("mechanic_kind") or ""),
+                json.dumps(spell_ids),
                 r.get("applies_to") or "",
                 r.get("spread_yards"),
                 cm.get("school") or "",
@@ -1315,12 +1344,35 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 round(float(r.get("base_tank_dpm") or 0.0), 1),
                 round(float(r.get("base_hit_pct") or 0.0), 1),
                 r.get("how_to_fix") or "",
+                str(r.get("description") or cm.get("description") or ""),
+                str(r.get("description_source") or cm.get("description_source") or ""),
                 r.get("source") or "",
                 str(fr.get("type") or ""),
                 str(fr.get("label_singular") or ""),
                 str(fr.get("label_plural") or ""),
                 json.dumps(fr, ensure_ascii=False) if fr else "{}",
+                str(ds.get("school") or ""),
+                float(ds["too_fast_s"]) if ds.get("too_fast_s") is not None else None,
+                float(ds["too_slow_s"]) if ds.get("too_slow_s") is not None else None,
+                str(ds.get("on_dispel") or ""),
+                json.dumps(ds, ensure_ascii=False) if ds else "{}",
             ))
+            for tr in r.get("triggers") or []:
+                if not isinstance(tr, dict):
+                    continue
+                ev_name = str(tr.get("event") or "").strip()
+                tgt = str(tr.get("target") or "").strip()
+                if not (ev_name and tgt):
+                    continue
+                link_rows.append((
+                    eid,
+                    r["name"],
+                    ev_name,
+                    tgt,
+                    str(tr.get("target_kind") or "spell").strip() or "spell",
+                    float(tr["delay_s"]) if tr.get("delay_s") is not None else None,
+                    str(tr.get("notes") or ""),
+                ))
     cur.executemany(
         """INSERT OR REPLACE INTO encounter_rules (
             encounter_id, name, zone, raid_size, target_kill_duration_s, summary,
@@ -1331,13 +1383,204 @@ def _ingest_reference_rules(cur: sqlite3.Cursor, ref_dir: str) -> None:
     )
     cur.executemany(
         """INSERT OR REPLACE INTO mechanic_rules (
-            encounter_id, ability_name, classification, applies_to, spread_yards,
-            school, armor_shred_check, boss_distance_check, base_nt_dpm,
-            base_nt_pull, base_tank_dpm, base_hit_pct, how_to_fix, source,
-            fault_type, fault_label_singular, fault_label_plural, fault_config_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            encounter_id, ability_name, classification, mechanic_kind, spell_ids_json,
+            applies_to, spread_yards, school, armor_shred_check, boss_distance_check,
+            base_nt_dpm, base_nt_pull, base_tank_dpm, base_hit_pct, how_to_fix,
+            description, description_source, source,
+            fault_type, fault_label_singular, fault_label_plural, fault_config_json,
+            dispel_school, dispel_too_fast_s, dispel_too_slow_s, dispel_on_dispel, dispel_config_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         mech_rows,
     )
+    if link_rows:
+        cur.executemany(
+            """INSERT OR REPLACE INTO mechanic_links (
+                encounter_id, source_ability, trigger_event, target_ability,
+                target_kind, delay_s, notes
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            link_rows,
+        )
+
+
+def validate_encounter_rules(ref_dir: str = common.REF_DIR) -> list[str]:
+    """Validate all curated encounter rule JSON files under reference/encounters/."""
+    enc_dir = os.path.join(ref_dir, "encounters")
+    if not os.path.isdir(enc_dir):
+        return [f"Missing directory: {enc_dir}"]
+    bl_dir = os.path.join(enc_dir, "baselines")
+    valid_cls = set(mech_mod.MECHANIC_CLASSIFICATIONS)
+    valid_kinds = set(mech_mod.MECHANIC_KINDS)
+    valid_desc_src = set(mech_mod.DESCRIPTION_SOURCES)
+    valid_events = set(mech_mod.TRIGGER_EVENTS)
+    valid_target_kinds = set(mech_mod.TRIGGER_TARGET_KINDS)
+    valid_dispel_tokens = set(mech_mod.DISPEL_SCHOOL_TOKENS)
+    valid_fault_types = {"trigger_unit_melee", "chain_jump", "debuff_splash"}
+    valid_applies = {"all", "non_tanks", "tanks"}
+
+    errors: list[str] = []
+    for path in sorted(glob.glob(os.path.join(enc_dir, "*.json"))):
+        fname = os.path.basename(path)
+        try:
+            with open(path, encoding="utf-8") as fh:
+                cfg = json.load(fh)
+        except (OSError, json.JSONDecodeError) as e:
+            errors.append(f"{fname}: invalid JSON: {e}")
+            continue
+        if not isinstance(cfg, dict):
+            errors.append(f"{fname}: root must be a JSON object")
+            continue
+        eid = cfg.get("encounter_id")
+        if not isinstance(eid, int) or isinstance(eid, bool) or eid <= 0:
+            errors.append(f"{fname}: invalid or missing integer encounter_id")
+            continue
+        if not str(cfg.get("name") or "").strip():
+            errors.append(f"{fname}: missing non-empty name")
+
+        bl = common.load_json(os.path.join(bl_dir, f"{eid}.json"), {}) or {}
+        known_targets: set[str] = set()
+        for nm in (bl.get("abilities") or {}):
+            if nm:
+                known_targets.add(str(nm).strip().lower())
+        for key in ("tank_swap_debuff", "stacking_penalty_debuff"):
+            obj = cfg.get(key)
+            if isinstance(obj, dict) and obj.get("name"):
+                known_targets.add(str(obj["name"]).strip().lower())
+
+        mechs = cfg.get("mechanics")
+        if mechs is None:
+            mechs = []
+        if not isinstance(mechs, list):
+            errors.append(f"{fname}: mechanics must be a list")
+            continue
+
+        seen_names: set[str] = set()
+        for idx, m in enumerate(mechs):
+            if not isinstance(m, dict):
+                errors.append(f"{fname}: mechanics[{idx}] must be an object")
+                continue
+            mname = str(m.get("name") or "").strip()
+            if not mname:
+                errors.append(f"{fname}: mechanics[{idx}] missing name")
+                continue
+            mlow = mname.lower()
+            if mlow in seen_names:
+                errors.append(f"{fname}: duplicate mechanic name {mname!r}")
+            seen_names.add(mlow)
+            known_targets.add(mlow)
+
+        for idx, m in enumerate(mechs):
+            if not isinstance(m, dict):
+                continue
+            mname = str(m.get("name") or f"mechanics[{idx}]").strip()
+            ctx = f"{fname} [{mname}]"
+
+            cls = m.get("classification")
+            if cls is not None and cls not in valid_cls:
+                errors.append(f"{ctx}: invalid classification {cls!r}")
+
+            app = m.get("applies_to")
+            if app is not None and app not in valid_applies:
+                errors.append(f"{ctx}: invalid applies_to {app!r}")
+
+            mids = m.get("ids")
+            if mids is not None:
+                if not isinstance(mids, list) or not all(isinstance(x, int) and not isinstance(x, bool) for x in mids):
+                    errors.append(f"{ctx}: ids must be a list of integers")
+
+            mkind = m.get("mechanic_kind")
+            if mkind is not None and mkind != "" and mkind not in valid_kinds:
+                errors.append(f"{ctx}: invalid mechanic_kind {mkind!r}")
+
+            desc = str(m.get("description") or "").strip()
+            dsrc = str(m.get("description_source") or "").strip()
+            if desc and not dsrc:
+                errors.append(f"{ctx}: description requires description_source")
+            if dsrc and dsrc not in valid_desc_src:
+                errors.append(f"{ctx}: invalid description_source {dsrc!r}")
+
+            fr = m.get("fault_rule")
+            fr_type = ""
+            if fr is not None:
+                if not isinstance(fr, dict) or fr.get("type") not in valid_fault_types:
+                    errors.append(f"{ctx}: invalid fault_rule.type {(fr or {}).get('type') if isinstance(fr, dict) else fr!r}")
+                else:
+                    fr_type = str(fr["type"])
+
+            dspec = m.get("dispel")
+            has_dispel = False
+            dispel_fast = 0.0
+            if dspec is not None:
+                if not isinstance(dspec, dict):
+                    errors.append(f"{ctx}: dispel must be an object")
+                else:
+                    has_dispel = True
+                    school_str = str(dspec.get("school") or "").strip()
+                    if not school_str:
+                        errors.append(f"{ctx}: dispel.school is required")
+                    else:
+                        for tok in school_str.split("/"):
+                            if tok.strip() not in valid_dispel_tokens:
+                                errors.append(f"{ctx}: invalid dispel.school token {tok.strip()!r}")
+                    tf = dspec.get("too_fast_s", 0.0)
+                    ts = dspec.get("too_slow_s")
+                    if not isinstance(tf, (int, float)) or isinstance(tf, bool) or tf < 0:
+                        errors.append(f"{ctx}: dispel.too_fast_s must be a number >= 0")
+                    else:
+                        dispel_fast = float(tf)
+                    if not isinstance(ts, (int, float)) or isinstance(ts, bool) or ts <= 0:
+                        errors.append(f"{ctx}: dispel.too_slow_s must be a number > 0")
+                    elif isinstance(tf, (int, float)) and not isinstance(tf, bool) and ts < tf:
+                        errors.append(f"{ctx}: dispel.too_slow_s ({ts}) must be >= too_fast_s ({tf})")
+                    dids = dspec.get("ids")
+                    if dids is not None:
+                        if not isinstance(dids, list) or not dids or not all(isinstance(x, int) and not isinstance(x, bool) for x in dids):
+                            errors.append(f"{ctx}: dispel.ids must be a non-empty list of integers")
+                    elif not (isinstance(mids, list) and mids):
+                        errors.append(f"{ctx}: dispel requires dispel.ids or mechanic ids")
+
+            triggers = m.get("triggers")
+            trigger_events: set[str] = set()
+            if triggers is not None:
+                if not isinstance(triggers, list):
+                    errors.append(f"{ctx}: triggers must be a list")
+                else:
+                    for tidx, tr in enumerate(triggers):
+                        if not isinstance(tr, dict):
+                            errors.append(f"{ctx}: triggers[{tidx}] must be an object")
+                            continue
+                        tev = str(tr.get("event") or "").strip()
+                        ttgt = str(tr.get("target") or "").strip()
+                        tkind = str(tr.get("target_kind") or "spell").strip()
+                        if tev not in valid_events:
+                            errors.append(f"{ctx}: triggers[{tidx}] invalid event {tev!r}")
+                        else:
+                            trigger_events.add(tev)
+                        if not ttgt:
+                            errors.append(f"{ctx}: triggers[{tidx}] missing target")
+                        if tkind not in valid_target_kinds:
+                            errors.append(f"{ctx}: triggers[{tidx}] invalid target_kind {tkind!r}")
+                        if ttgt and tkind in ("spell", "hazard") and ttgt.lower() not in known_targets:
+                            errors.append(f"{ctx}: triggers[{tidx}] target {ttgt!r} ({tkind}) not found in encounter mechanics/baseline/debuffs")
+                        delay_s = tr.get("delay_s")
+                        if delay_s is not None and (not isinstance(delay_s, (int, float)) or isinstance(delay_s, bool) or delay_s < 0):
+                            errors.append(f"{ctx}: triggers[{tidx}] delay_s must be a number >= 0")
+
+            # Cross-field behavioral invariants
+            if mkind == "dispel_drops_hazard":
+                if "on_dispel" not in trigger_events:
+                    errors.append(f"{ctx}: mechanic_kind 'dispel_drops_hazard' requires an on_dispel trigger")
+                if not has_dispel or dispel_fast <= 0:
+                    errors.append(f"{ctx}: mechanic_kind 'dispel_drops_hazard' requires dispel with too_fast_s > 0")
+            elif mkind == "dispel_bomb":
+                if not has_dispel and fr_type != "debuff_splash":
+                    errors.append(f"{ctx}: mechanic_kind 'dispel_bomb' requires dispel or fault_rule.type='debuff_splash'")
+                if has_dispel and fr_type != "debuff_splash" and "on_dispel" not in trigger_events:
+                    errors.append(f"{ctx}: mechanic_kind 'dispel_bomb' with dispel requires an on_dispel trigger")
+            elif mkind == "expire_bomb":
+                if "on_expire" not in trigger_events and fr_type != "debuff_splash":
+                    errors.append(f"{ctx}: mechanic_kind 'expire_bomb' requires an on_expire trigger or fault_rule.type='debuff_splash'")
+
+    return errors
 
 
 def _normalize_zone_key(name: str) -> str:
@@ -3353,11 +3596,11 @@ def build_db(
                     r[1] for r in conn.execute("PRAGMA table_info(mechanic_rules)").fetchall()
                 } if "mechanic_rules" in tables_present else set()
                 has_new_schema = (
-                    {"roster_members", "roster_aliases", "player_gear_diff", "mechanic_faults"}.issubset(tables_present)
+                    {"roster_members", "roster_aliases", "player_gear_diff", "mechanic_faults", "mechanic_links"}.issubset(tables_present)
                     and "actors_json" in clump_cols
                     and "attribution_mode" in mech_cols
                     and "fault_count" in off_cols
-                    and "fault_type" in mrule_cols
+                    and {"fault_type", "mechanic_kind", "spell_ids_json", "dispel_school"}.issubset(mrule_cols)
                 )
                 if has_new_schema:
                     conn.execute("PRAGMA journal_mode = DELETE")
@@ -4584,16 +4827,59 @@ def query_rules(conn: sqlite3.Connection, encounter: str | None = None) -> str:
         (eid,),
     ).fetchall()
     if mechs:
+        mcols = set(mechs[0].keys())
+        table_rows = []
+        for m in mechs:
+            mkind = (m["mechanic_kind"] if "mechanic_kind" in mcols else "") or "-"
+            dsch = (m["dispel_school"] if "dispel_school" in mcols else "") or ""
+            if dsch:
+                tf = m["dispel_too_fast_s"] if "dispel_too_fast_s" in mcols else None
+                ts = m["dispel_too_slow_s"] if "dispel_too_slow_s" in mcols else None
+                if tf is not None and tf > 0 and ts is not None:
+                    win = f"{tf:g}-{ts:g}s"
+                elif ts is not None:
+                    win = f"<={ts:g}s"
+                else:
+                    win = ""
+                disp_s = f"{dsch} ({win})" if win else dsch
+            else:
+                disp_s = "-"
+            table_rows.append([
+                m["ability_name"], m["classification"], mkind,
+                f"{m['spread_yards']}yd" if m["spread_yards"] else "-",
+                disp_s,
+                m["fault_type"] or "-",
+                m["base_nt_dpm"], m["how_to_fix"],
+            ])
         lines.append(_md_table(
-            ["Ability", "Class", "Applies", "Spread", "Fault", "Clean NT/m", "How to Fix"],
-            [
-                [m["ability_name"], m["classification"], m["applies_to"],
-                 f"{m['spread_yards']}yd" if m["spread_yards"] else "-",
-                 m["fault_type"] or "-",
-                 m["base_nt_dpm"], m["how_to_fix"]]
-                for m in mechs
-            ],
+            ["Ability", "Class", "Kind", "Spread", "Dispel", "Fault", "Clean NT/m", "How to Fix"],
+            table_rows,
         ))
+        if "description" in mcols:
+            descs = [m for m in mechs if (m["description"] or "").strip()]
+            if descs:
+                lines.append("\n#### Verified Spell Descriptions")
+                for m in descs:
+                    dsrc = (m["description_source"] if "description_source" in mcols else "") or "verified"
+                    lines.append(f"- **{m['ability_name']}** (_{dsrc}_): {m['description']}")
+    if _has_table(conn, "mechanic_links"):
+        links = conn.execute(
+            """SELECT source_ability, trigger_event, target_ability, target_kind, delay_s, notes
+               FROM mechanic_links WHERE encounter_id = ?
+               ORDER BY source_ability, trigger_event, target_ability""",
+            (eid,),
+        ).fetchall()
+        if links:
+            lines.append("\n#### Causal Links")
+            for lk in links:
+                tkind = lk["target_kind"] or "spell"
+                verb = "spawns " if tkind in ("hazard", "add") else ""
+                suf = " (add)" if tkind == "add" else ""
+                d_s = f" ({lk['delay_s']:g}s)" if lk["delay_s"] is not None and lk["delay_s"] > 0 else ""
+                note_s = f": {lk['notes']}" if lk["notes"] else ""
+                lines.append(
+                    f"- **{lk['source_ability']}** — _{lk['trigger_event']}_ → {verb}**{lk['target_ability']}**{d_s}{suf}{note_s}"
+                )
     sim_prof = get_boss_sim_profile(conn, enc["name"] or "", enc["zone"] or "")
     if sim_prof:
         lines.extend(_format_boss_sim_profile_md(sim_prof))
@@ -4752,26 +5038,53 @@ def query_compare(
     ))
 
 
-def query_schema(conn: sqlite3.Connection) -> str:
+def query_schema(conn: sqlite3.Connection, table: str | None = None) -> str:
     tables = conn.execute(
         "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
     ).fetchall()
-    lines = ["### SQLite Schema (`data/raids.sqlite`)\n"]
+    filt = (table or "").strip().lower()
+    if filt:
+        tables = [t for t in tables if filt in t["name"].lower()]
+        if not tables:
+            return f"No tables matching `{table}`."
+
+    header = "### SQLite Schema (`data/raids.sqlite`)\n"
+    entries: list[tuple[str, int, list[str]]] = []
     for t in tables:
         name = t["name"]
         cnt = conn.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0]
         raw_sql = t["sql"] or ""
         inner = raw_sql[raw_sql.find("(") + 1 : raw_sql.rfind(")")] if "(" in raw_sql and ")" in raw_sql else ""
         inner = re.split(r",\s*(?:PRIMARY|UNIQUE|FOREIGN|CHECK|CONSTRAINT)\b", inner, maxsplit=1, flags=re.I)[0]
-        cols = []
-        for part in inner.split(","):
-            toks = part.strip().split()
-            if not toks:
-                continue
-            cname = toks[0].strip('"`[]')
-            cols.append(cname)
-        lines.append(f"- **{name}** ({cnt} rows): {', '.join(cols)}")
-    return _clamp("\n".join(lines))
+        cols = [
+            part.strip().split()[0].strip('"`[]')
+            for part in inner.split(",")
+            if part.strip()
+        ]
+        entries.append((name, cnt, cols))
+
+    def _fmt(col_cap: int | None) -> str:
+        out = [header]
+        abbreviated = False
+        for name, cnt, cols in entries:
+            if col_cap is not None and len(cols) > col_cap:
+                abbreviated = True
+                shown = f"{', '.join(cols[:col_cap])}, ... (+{len(cols) - col_cap})"
+            else:
+                shown = ", ".join(cols)
+            out.append(f"- **{name}** ({cnt}): {shown}")
+        if abbreviated:
+            out.append("\n_Use `schema --table <name>` for full columns on wide tables._")
+        return "\n".join(out)
+
+    text = _fmt(None)
+    if not filt and len(text) > MAX_RESULT_CHARS - 200:
+        for cap in (12, 10, 8, 6):
+            cand = _fmt(cap)
+            if len(cand) <= MAX_RESULT_CHARS - 20:
+                text = cand
+                break
+    return _clamp(text)
 
 
 def query_sql(conn: sqlite3.Connection, sql: str, limit: int = DEFAULT_SQL_LIMIT) -> str:
@@ -4870,7 +5183,7 @@ def run_query(args: dict[str, Any], db_path: str = DEFAULT_DB_PATH) -> str:
         if action == "compare":
             return query_compare(conn, args.get("encounter"), args.get("player"))
         if action == "schema":
-            return query_schema(conn)
+            return query_schema(conn, args.get("table"))
         if action == "sql":
             return query_sql(conn, str(args.get("query") or ""), int(args.get("limit") or DEFAULT_SQL_LIMIT))
         return f"ERROR: unknown action {action!r}."
@@ -4979,6 +5292,9 @@ def main() -> None:
 
     sub.add_parser("validate-editorial", help="Validate all editorial JSON files against schema and DB FKs")
 
+    pvr = sub.add_parser("validate-rules", help="Validate all curated encounter rules JSON files under reference/encounters/")
+    pvr.add_argument("--ref-dir", default=common.REF_DIR, help="Path to reference/ directory")
+
     pwa = sub.add_parser("write-audit", help="Validate and save a structured audit JSON (file path or '-' for stdin)")
     pwa.add_argument("--file", required=True, help="JSON file path or '-' for stdin")
 
@@ -5077,7 +5393,8 @@ def main() -> None:
     pco.add_argument("--encounter")
     pco.add_argument("--player")
 
-    sub.add_parser("schema", help="Show SQLite schema and row counts")
+    psc = sub.add_parser("schema", help="Show SQLite schema and row counts")
+    psc.add_argument("--table", help="Filter schema output by table name substring (shows all columns)")
 
     psq = sub.add_parser("sql", help="Run a read-only SELECT query")
     psq.add_argument("query")
@@ -5092,6 +5409,15 @@ def main() -> None:
             editorial_only=ns.editorial_only,
         )
         print(json.dumps(info, indent=2))
+        return
+
+    if ns.cmd == "validate-rules":
+        errs = validate_encounter_rules(ref_dir=ns.ref_dir)
+        if errs:
+            for e in errs:
+                print(f"ERROR: {e}", file=sys.stderr)
+            raise SystemExit(1)
+        print("Encounter rules validation passed (0 errors).")
         return
 
     if ns.cmd == "validate-editorial":
@@ -5187,6 +5513,8 @@ def main() -> None:
         req.update({"report": ns.report, "encounter": ns.encounter, "player": ns.player})
     elif ns.cmd == "compare":
         req.update({"encounter": ns.encounter, "player": ns.player})
+    elif ns.cmd == "schema":
+        req.update({"table": ns.table})
     elif ns.cmd == "sql":
         req.update({"query": ns.query, "limit": ns.limit})
 

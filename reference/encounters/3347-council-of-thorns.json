@@ -16,6 +16,7 @@
         1289144
       ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Keep non-tanks off threat / out of bear target."
@@ -26,6 +27,7 @@
         1289142
       ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Keep non-tanks off threat / out of cat target."
@@ -36,6 +38,7 @@
         1289130
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "non_tanks",
       "school": "Nature",
       "how_to_fix": "Move out of Hurricane AoE channel promptly (top clean kills average ~23k total NT dmg)."
@@ -46,6 +49,7 @@
         1289133
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "Use raid cooldowns/dispels/Nature resistance to curb sustained DoT pressure."
@@ -56,6 +60,7 @@
         1280468
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Arcane",
       "how_to_fix": "78% tank share in clean kills — interrupt/tank-bait properly so non-tanks aren't taking heavy Moonfire."
@@ -66,6 +71,7 @@
         1280471
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Arcane",
       "how_to_fix": "72% tank share in clean kills — ensure active tank holds aggro / interrupts."
@@ -76,6 +82,7 @@
         1280472
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Arcane",
       "how_to_fix": "73% tank share in clean kills — maintain caster tank aggro and interrupt/mitigate cleanly."
@@ -86,6 +93,7 @@
         1280669
       ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Fire",
       "how_to_fix": "96% tank share in clean kills — keep non-tanks off threat and dispel/heal tanks."
@@ -96,6 +104,7 @@
         1289140
       ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Cat-form tank bleed (100% tank share); keep non-tanks off threat."
@@ -106,6 +115,7 @@
         1289141
       ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Cat-form heavy tank bleed (100% tank share); keep non-tanks off threat and heal active cat tank."

@@ -17,6 +17,7 @@
         1313330
       ],
       "classification": "spread_positioning",
+      "mechanic_kind": "dispel_bomb",
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Arcane",
@@ -24,14 +25,27 @@
       "fault_rule": {
         "type": "debuff_splash",
         "blame": "carrier",
-        "debuff_ids": [1313330],
-        "damage_ids": [1291143],
+        "debuff_ids": [
+          1313330
+        ],
+        "damage_ids": [
+          1291143
+        ],
         "debuff_name": "Arcane Bloom",
         "include_tanks": true,
         "metric_unit": "raid_splashes",
         "label_singular": "time splashed raid",
         "label_plural": "times splashed raid",
         "column_label": "Raid Splashes"
+      },
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1313330
+        ],
+        "too_fast_s": 2.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "10 yd Arcane explosion; move clear before dispelling"
       }
     },
     {
@@ -41,6 +55,7 @@
         1291138
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Raid-wide physical stomp; heal before the cast completes and use raid cooldowns for a possible second wave."
@@ -51,6 +66,7 @@
         1291088
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Step sideways out of Basaltus's boulder line, watch for a double hit, and rebuild spacing after the knockback."
@@ -61,9 +77,18 @@
         1290793
       ],
       "classification": "tank_only",
+      "mechanic_kind": "ground_zone",
       "applies_to": "non_tanks",
       "school": "Fire",
-      "how_to_fix": "The tank moves backward in one direction for the brand duration, leading Fel Fire away from the raid; non-tanks avoid remaining puddles."
+      "how_to_fix": "The tank moves backward in one direction for the brand duration, leading Fel Fire away from the raid; non-tanks avoid remaining puddles.",
+      "triggers": [
+        {
+          "event": "on_cast",
+          "target": "Fel Fire",
+          "target_kind": "hazard",
+          "notes": "Drops Fel Fire puddles behind the moving tank"
+        }
+      ]
     },
     {
       "name": "Curse of the Mountain",
@@ -72,9 +97,20 @@
         1313153
       ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Shadow",
-      "how_to_fix": "Remove the curse within about 5 seconds, including rooted players; otherwise players within 10 yards of Basaltus are rooted and boulder hits become harder to avoid."
+      "how_to_fix": "Remove the curse within about 5 seconds, including rooted players; otherwise players within 10 yards of Basaltus are rooted and boulder hits become harder to avoid.",
+      "dispel": {
+        "school": "Curse",
+        "ids": [
+          1313152,
+          1313153
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 5.0,
+        "on_dispel": "Prevents 10 yd root near Basaltus"
+      }
     },
     {
       "name": "Falling",
@@ -82,6 +118,7 @@
         3
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Low-sample environmental damage; move clear after knockbacks and Arcane Bloom explosions rather than treating Falling as a separate boss cast."
@@ -92,6 +129,7 @@
         1313148
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Fire",
       "how_to_fix": "Ground fire left by Chaos Brand; move out immediately and keep the tank moving so puddles do not remain under the raid."
@@ -103,10 +141,20 @@
         1313151
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Fire",
-      "how_to_fix": "Dispel all Fire/Magic debuffs quickly and keep affected players at least 10 yards apart to reduce overlapping burns."
+      "how_to_fix": "Dispel all Fire/Magic debuffs quickly and keep affected players at least 10 yards apart to reduce overlapping burns.",
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1290729
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 6.0,
+        "on_dispel": "Removes burning Magic DoT promptly"
+      }
     },
     {
       "name": "Glaive",
@@ -114,6 +162,7 @@
         1289449
       ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "chain",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Low-sample add Glaive bounce off the tank/target; spread away from the tank and cleave adds once the tank has them to prevent Glaive chains.",
@@ -135,6 +184,7 @@
         1294938
       ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "tank_swap",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "The stacking tank debuff expires into a raid-wide hit; taunt at two stacks and heal before expiration, expecting raid-wide damage even with good swaps."
@@ -145,9 +195,18 @@
         1294189
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Nature",
-      "how_to_fix": "The Dryad spear and poison affect the target and nearby players; dispel Slow Poison and spread the target from allies while killing the Dryad."
+      "how_to_fix": "The Dryad spear and poison affect the target and nearby players; dispel Slow Poison and spread the target from allies while killing the Dryad.",
+      "triggers": [
+        {
+          "event": "on_hit",
+          "target": "Slow Poison",
+          "target_kind": "debuff",
+          "notes": "Applies Slow Poison to target and nearby allies"
+        }
+      ]
     },
     {
       "name": "Prismatic Aegis",
@@ -156,6 +215,7 @@
         1291148
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "boss_aura",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Burn the shield quickly with all DPS, heal through pulses, and move out of arcane missiles and orbs; Shield Slam or Dispel Magic can stop missiles but does not remove all shield damage."
@@ -166,9 +226,19 @@
         1294208
       ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Nature",
-      "how_to_fix": "Dispel poison from Dryad hits; this is a low-sample dispel-discipline mechanic rather than a major damage flag."
+      "how_to_fix": "Dispel poison from Dryad hits; this is a low-sample dispel-discipline mechanic rather than a major damage flag.",
+      "dispel": {
+        "school": "Poison",
+        "ids": [
+          1294208
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Removes Dryad poison DoT"
+      }
     },
     {
       "name": "Time-Lost Arrow",
@@ -176,6 +246,7 @@
         1294122
       ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Archer targeted arrows; keep moving and avoid standing in add fire while switching between commanders."

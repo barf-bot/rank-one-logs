@@ -9,40 +9,58 @@
   "mechanics": [
     {
       "name": "Inexorable Advance",
-      "ids": [1297898],
+      "ids": [
+        1297898
+      ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Move clear of the advancing wave (near-zero hits in top 0-death kills)."
     },
     {
       "name": "Arcane Cascade",
-      "ids": [1295641],
+      "ids": [
+        1295641
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Mitigate/avoid cascading strikes and use personal defensives."
     },
     {
       "name": "Overflowing Mana",
-      "ids": [1297905, 1297904],
+      "ids": [
+        1297905,
+        1297904
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Move away from overflowing mana detonations."
     },
     {
       "name": "Runic Tempest",
-      "ids": [1295651, 1295659],
+      "ids": [
+        1295651,
+        1295659
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Watch floor runes and keep health topped."
     },
     {
       "name": "Arcane Orb",
-      "ids": [1295764, 1297881],
+      "ids": [
+        1295764,
+        1297881
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Arcane",
       "how_to_fix": "Unavoidable raid-wide Arcane damage (100% hit rate in top clean kills)."

@@ -16,6 +16,7 @@
         1272959
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Nature",
@@ -27,6 +28,7 @@
         1272758
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "chain",
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Physical",
@@ -39,6 +41,7 @@
         1307007
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "boss_aura",
       "applies_to": "all",
       "school": "Nature",
       "boss_distance_check": true,
@@ -50,6 +53,7 @@
         1272941
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Normal targeted shots, especially after Storm Leap; keep the tank on target and heal players near the landing."
@@ -60,6 +64,7 @@
         1272982
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "tank_swap",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Tank bleed and cleave; heal the tank and nearby players and use the documented optional swap at 2-3 stacks rather than assuming armor shred."
@@ -70,6 +75,7 @@
         1272606
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Step out of the ground arrow field on the first impact and avoid re-entering; tanks move Stormwraith out of the puddle."
@@ -80,6 +86,7 @@
         1272771
       ],
       "classification": "tank_only",
+      "mechanic_kind": "tank_swap",
       "applies_to": "non_tanks",
       "school": "Physical",
       "how_to_fix": "Heavy targeted hit with knockback and threat reset; the other tank taunts as soon as it lands."
@@ -90,9 +97,28 @@
         1272973
       ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "expire_bomb",
       "applies_to": "all",
       "school": "Shadow",
-      "how_to_fix": "The curse hits multiple players and bursts after 15 seconds; mages and druids remove every curse promptly using assigned groups."
+      "how_to_fix": "The curse hits multiple players and bursts after 15 seconds; mages and druids remove every curse promptly using assigned groups.",
+      "dispel": {
+        "school": "Curse",
+        "ids": [
+          1272973
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 10.0,
+        "on_dispel": "Prevents 15s curse burst"
+      },
+      "triggers": [
+        {
+          "event": "on_expire",
+          "target": "Ruination",
+          "target_kind": "spell",
+          "delay_s": 15.0,
+          "notes": "Detonates on target if curse is not removed within 15s"
+        }
+      ]
     }
   ],
   "priority_adds": [],

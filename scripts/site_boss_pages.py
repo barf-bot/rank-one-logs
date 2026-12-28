@@ -58,6 +58,42 @@ def _classification_pill(classification: str | None) -> str:
     return bs.render_badge(lbl, css)
 
 
+def _mechanic_kind_pill(kind: str | None) -> str:
+    k = (kind or "").strip().lower()
+    if not k:
+        return ""
+    mapping = {
+        "dispel_drops_hazard": ("Dispel Hazard", "pill-high"),
+        "dispel_bomb": ("Dispel Bomb", "pill-high"),
+        "expire_bomb": ("Expire Bomb", "pill-high"),
+        "fixate_add": ("Fixate Add", "pill-high"),
+        "interruptible": ("Interrupt", "pill-high"),
+        "chain": ("Chain", "pill-spread"),
+        "ground_zone": ("Ground Zone", "pill-spread"),
+        "shared_soak": ("Shared Soak", "pill-spread"),
+        "frontal_cone": ("Frontal Cone", "pill-blue"),
+        "tank_swap": ("Tank Swap", "pill-blue"),
+        "raid_aoe": ("Raid AoE", "pill-neutral"),
+        "raid_dot": ("Raid DoT", "pill-neutral"),
+        "boss_aura": ("Boss Aura", "pill-neutral"),
+        "targeted_hit": ("Targeted", "pill-neutral"),
+    }
+    lbl, css = mapping.get(k, (k.replace("_", " ").title(), "pill-neutral"))
+    return bs.render_badge(lbl, f"{css} mech-kind-pill")
+
+
+def _format_trigger_event(ev: str) -> str:
+    return {
+        "on_dispel": "On dispel",
+        "on_expire": "On expire",
+        "on_melee": "On melee",
+        "on_cast": "On cast",
+        "on_kill": "On kill",
+        "on_stack": "On stack",
+        "on_hit": "On hit",
+    }.get((ev or "").strip().lower(), (ev or "").replace("_", " ").capitalize())
+
+
 def _render_boss_sim_profile_html(profile: dict[str, Any], icons: bs.IconCatalog | None = None) -> str:
     if not profile:
         return ""
@@ -976,22 +1012,70 @@ def render_boss_progression_page(
             f"</details>"
         )
 
-    # 5. Boss Rules & Mechanic Cheat-Sheet (from mechanic_rules)
+    # 5. Boss Rules & Mechanic Cheat-Sheet (from mechanic_rules + mechanic_links)
     if mech_rules:
+        links_by_src: dict[str, list[sqlite3.Row]] = {}
+        has_links_tbl = bool(
+            conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mechanic_links'").fetchone()
+        )
+        if has_links_tbl:
+            for lk in conn.execute(
+                """SELECT source_ability, trigger_event, target_ability, target_kind, delay_s, notes
+                   FROM mechanic_links WHERE encounter_id = ?
+                   ORDER BY source_ability, trigger_event, target_ability""",
+                (encounter_id,),
+            ).fetchall():
+                links_by_src.setdefault(str(lk["source_ability"]).lower(), []).append(lk)
+
         mr_trs: list[str] = []
         for mr in mech_rules:
+            mr_keys = set(mr.keys())
             ab = mr["ability_name"]
-            ab_ic = icons.ability_icon_html(ab, 16)
-            ab_cell = f'<span class="icon-inline">{ab_ic}<strong>{bs.esc(ab)}</strong></span>' if ab_ic else f"<strong>{bs.esc(ab)}</strong>"
+            raw_ids = _loads(mr["spell_ids_json"], []) if "spell_ids_json" in mr_keys else []
+            primary_sid = next(
+                (int(x) for x in raw_ids if isinstance(x, (int, float)) and int(x) > 0),
+                None,
+            )
+            ab_ic = icons.ability_icon_html(ab, 16, title=None if primary_sid else ab)
+            ab_inner = f"{ab_ic}<strong>{bs.esc(ab)}</strong>" if ab_ic else f"<strong>{bs.esc(ab)}</strong>"
+            ab_cell = bs.render_wowhead_spell_link(
+                ab_inner,
+                primary_sid,
+                cls="spell-link icon-inline",
+                aria_label=ab,
+                fallback_tag="span",
+            )
+
+            cls_cell = _classification_pill(mr["classification"])
+            mkind = mr["mechanic_kind"] if "mechanic_kind" in mr_keys else ""
+            if mkind:
+                cls_cell += f'<div class="mech-kind-wrap">{_mechanic_kind_pill(mkind)}</div>'
 
             checks: list[str] = []
             if mr["spread_yards"]:
                 checks.append(bs.render_badge(f">= {mr['spread_yards']:g} yd", "pill-spread"))
+            dsch = (mr["dispel_school"] if "dispel_school" in mr_keys else "") or ""
+            if dsch:
+                tf = mr["dispel_too_fast_s"] if "dispel_too_fast_s" in mr_keys else None
+                ts = mr["dispel_too_slow_s"] if "dispel_too_slow_s" in mr_keys else None
+                d_tip = (mr["dispel_on_dispel"] if "dispel_on_dispel" in mr_keys else "") or ""
+                if tf is not None and tf > 0 and ts is not None:
+                    win_s = f"{tf:g}-{ts:g}s"
+                    d_css = "pill-spread"
+                elif ts is not None:
+                    win_s = f"\u2264{ts:g}s"
+                    d_css = "pill-gold"
+                else:
+                    win_s = ""
+                    d_css = "pill-gold"
+                d_lbl = f"Dispel: {dsch} ({win_s})" if win_s else f"Dispel: {dsch}"
+                t_attr = f' title="{bs.esc(d_tip)}"' if d_tip else ""
+                checks.append(f'<span class="pill {d_css}"{t_attr}>{bs.esc(d_lbl)}</span>')
             if mr["armor_shred_check"]:
                 checks.append(bs.render_badge("Armor Shred", "pill-high"))
             if mr["boss_distance_check"]:
                 checks.append(bs.render_badge("Boss Dist", "pill-blue"))
-            if "fault_type" in mr.keys() and mr["fault_type"]:
+            if "fault_type" in mr_keys and mr["fault_type"]:
                 checks.append(bs.render_badge(f"Fault: {str(mr['fault_type']).replace('_', ' ')}", "pill-high"))
             if mr["applies_to"] and mr["applies_to"] != "all":
                 checks.append(bs.render_badge(mr["applies_to"].replace("_", " "), "pill-neutral"))
@@ -1004,14 +1088,51 @@ def render_boss_progression_page(
                 base_lines.append((f"{mr['base_hit_pct']:.0f}% hit rate", "cell-sub"))
             base_html = bs.stack_html(base_lines) if base_lines else '<span class="muted">-</span>'
 
+            tactics_parts = [bs.esc(mr["how_to_fix"] or "-")]
+            out_links = links_by_src.get(ab.lower()) or []
+            if out_links:
+                lk_items: list[str] = []
+                for lk in out_links:
+                    ev_lbl = _format_trigger_event(lk["trigger_event"])
+                    tgt = str(lk["target_ability"])
+                    tkind = str(lk["target_kind"] or "spell")
+                    verb = "spawns " if tkind in ("hazard", "add") else ""
+                    add_suf = ' <span class="muted">(add)</span>' if tkind == "add" else ""
+                    d_suf = (
+                        f' <span class="muted">({lk["delay_s"]:g}s)</span>'
+                        if lk["delay_s"] is not None and lk["delay_s"] > 0
+                        else ""
+                    )
+                    t_ic = icons.ability_icon_html(tgt, 13)
+                    t_html = (
+                        f'<span class="icon-inline">{t_ic}<strong>{bs.esc(tgt)}</strong></span>'
+                        if t_ic
+                        else f"<strong>{bs.esc(tgt)}</strong>"
+                    )
+                    n_attr = f' title="{bs.esc(lk["notes"])}"' if lk["notes"] else ""
+                    lk_items.append(
+                        f'<span class="mech-link-item"{n_attr}>'
+                        f'<span class="mech-link-ev">{bs.esc(ev_lbl)}</span> '
+                        f'<span class="mech-link-arrow" aria-hidden="true">\u2192</span> '
+                        f'{verb}{t_html}{d_suf}{add_suf}</span>'
+                    )
+                tactics_parts.append(f'<div class="mech-links-line">{" ".join(lk_items)}</div>')
+
+            desc_txt = ((mr["description"] if "description" in mr_keys else "") or "").strip()
+            if desc_txt:
+                dsrc = ((mr["description_source"] if "description_source" in mr_keys else "") or "").strip().lower()
+                src_lbl = {"in-game": "In-game tooltip", "guide": "Guide", "inferred": "Inferred"}.get(dsrc, dsrc.title())
+                src_html = f'<span class="mech-spell-src">{bs.esc(src_lbl)}</span> ' if src_lbl else ""
+                tactics_parts.append(f'<div class="mech-spell-desc">{src_html}{bs.esc(desc_txt)}</div>')
+
             src_cls = "pill-gold" if "curated" in (mr["source"] or "") else "pill-neutral"
             mr_trs.append(bs.tr_row([
                 bs.td(ab_cell, "left", sort_val=ab.lower()),
-                bs.td(_classification_pill(mr["classification"]), "left"),
+                bs.td(cls_cell, "left"),
                 bs.td(checks_html, "left"),
                 bs.td(bs.esc(mr["school"] or "-"), "left"),
                 bs.td(base_html, "right", sort_val=mr["base_nt_dpm"] or 0),
-                bs.td(bs.esc(mr["how_to_fix"] or "-"), "left"),
+                bs.td("".join(tactics_parts), "left"),
                 bs.td(bs.render_badge(mr["source"] or "rule", src_cls), "left"),
             ]))
 

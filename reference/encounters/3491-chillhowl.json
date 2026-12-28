@@ -9,16 +9,22 @@
   "mechanics": [
     {
       "name": "Rime Slam",
-      "ids": [1302623],
+      "ids": [
+        1302623
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "frontal_cone",
       "applies_to": "non_tanks",
       "school": "Frost",
       "how_to_fix": "Tank-only frontal/slam; keep non-tanks behind the boss."
     },
     {
       "name": "Snowlder Toss",
-      "ids": [1302846],
+      "ids": [
+        1302846
+      ],
       "classification": "spread_positioning",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "spread_yards": 5,
       "school": "Frost",
@@ -26,32 +32,45 @@
     },
     {
       "name": "Furious Smash",
-      "ids": [1304936],
+      "ids": [
+        1304936
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Move boss and raid out of ground puddles."
     },
     {
       "name": "Snowdrift",
-      "ids": [1305338],
+      "ids": [
+        1305338
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Avoid standing in snowdrifts."
     },
     {
       "name": "Stalagmite Upheaval",
-      "ids": [1302989, 1305105],
+      "ids": [
+        1302989,
+        1305105
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Expected raid damage; stay spread >=5 yd."
     },
     {
       "name": "Blizzard",
-      "ids": [1311628],
+      "ids": [
+        1311628
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Expected Frost AoE; mitigate/heal through or step out of edges."

@@ -9,24 +9,33 @@
   "mechanics": [
     {
       "name": "Chilling Blade",
-      "ids": [1294273],
+      "ids": [
+        1294273
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "tank_swap",
       "applies_to": "non_tanks",
       "school": "Frost",
       "how_to_fix": "Frosted Armaments tank-only strike (100% tank share in clean kills); keep non-tanks out of tank cleave and rotate tank mitigation."
     },
     {
       "name": "Burning Blade",
-      "ids": [1294269],
+      "ids": [
+        1294269
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Fire",
       "how_to_fix": "Fiery Armaments melee/splash damage; tighten melee positioning and use defensives/Fire mitigation."
     },
     {
       "name": "Multi-Shot",
-      "ids": [1289053],
+      "ids": [
+        1289053
+      ],
       "classification": "spread_positioning",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "spread_yards": 8,
       "school": "Physical",
@@ -34,24 +43,34 @@
     },
     {
       "name": "Serrated Barb",
-      "ids": [1287976],
+      "ids": [
+        1287976
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "raid_dot",
       "applies_to": "all",
       "school": "Physical",
       "how_to_fix": "Heavy stacking physical bleed; keep affected players topped and use BoP/defensives when targeted."
     },
     {
       "name": "Freezing Arrow",
-      "ids": [1288847],
+      "ids": [
+        1288847
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Move promptly out of targeted Freezing Arrow impact zones."
     },
     {
       "name": "Freezing Trap",
-      "ids": [1294353, 1294444],
+      "ids": [
+        1294353,
+        1294444
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Expected Frost trap pressure (83% hit rate in clean kills); watch trap placement and recover cleanly."

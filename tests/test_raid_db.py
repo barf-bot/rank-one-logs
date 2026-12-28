@@ -424,6 +424,86 @@ class TestRaidDb(unittest.TestCase):
             self.assertIn("times hit by ghost", nyuki_out)
             self.assertIn("time near tank", nyuki_out)
 
+    def test_structured_rules_links_validation_and_schema(self) -> None:
+        # 1. Real reference/encounters/ passes validate_encounter_rules cleanly
+        self.assertEqual(raid_db.validate_encounter_rules(self.ref_dir), [])
+
+        # 2. Validation catches bad enum, missing description_source, broken target, and dispel_drops_hazard invariants
+        bad_ref = os.path.join(self.tmpdir, "bad_ref")
+        bad_enc_dir = os.path.join(bad_ref, "encounters")
+        os.makedirs(bad_enc_dir, exist_ok=True)
+        with open(os.path.join(bad_enc_dir, "9999-bad.json"), "w", encoding="utf-8") as fh:
+            json.dump({
+                "encounter_id": 9999,
+                "name": "Bad Boss",
+                "mechanics": [
+                    {
+                        "name": "Bad Kind",
+                        "ids": [1],
+                        "classification": "strictly_avoidable",
+                        "mechanic_kind": "not_a_real_kind",
+                    },
+                    {
+                        "name": "No Desc Source",
+                        "ids": [2],
+                        "classification": "unavoidable_raid",
+                        "description": "Verified text without source",
+                    },
+                    {
+                        "name": "Broken Link",
+                        "ids": [3],
+                        "classification": "spread_or_mitigatable",
+                        "mechanic_kind": "dispel_drops_hazard",
+                        "triggers": [{"event": "on_expire", "target": "Nonexistent Spell", "target_kind": "spell"}],
+                    },
+                ],
+            }, fh)
+        errs = raid_db.validate_encounter_rules(bad_ref)
+        joined = "\n".join(errs)
+        self.assertIn("not_a_real_kind", joined)
+        self.assertIn("description requires description_source", joined)
+        self.assertIn("Nonexistent Spell", joined)
+        self.assertIn("dispel_drops_hazard", joined)
+        self.assertIn("too_fast_s > 0", joined)
+
+        # 3. DB compiles mechanic_links + new mechanic_rules columns; query_rules & query_schema behave cleanly
+        self._build()
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        um = conn.execute(
+            "SELECT * FROM mechanic_rules WHERE encounter_id = 3341 AND ability_name = 'Umbral Mark'"
+        ).fetchone()
+        self.assertEqual(um["mechanic_kind"], "dispel_drops_hazard")
+        self.assertEqual(json.loads(um["spell_ids_json"]), [1271352])
+        self.assertEqual(um["description_source"], "in-game")
+        self.assertIn("black hole is formed", um["description"])
+        self.assertEqual(um["dispel_school"], "Magic")
+        self.assertEqual(um["dispel_too_fast_s"], 2.0)
+        self.assertEqual(um["dispel_too_slow_s"], 8.0)
+
+        link_cnt = conn.execute("SELECT COUNT(*) FROM mechanic_links").fetchone()[0]
+        self.assertGreaterEqual(link_cnt, 15)
+        conn.close()
+
+        anara_rules = raid_db.run_query({"action": "rules", "encounter": "Anara"}, db_path=self.db_path)
+        self.assertIn("dispel_drops_hazard", anara_rules)
+        self.assertIn("Magic (2-8s)", anara_rules)
+        self.assertIn("Verified Spell Descriptions", anara_rules)
+        self.assertIn("Causal Links", anara_rules)
+        self.assertIn("Umbral Collapse", anara_rules)
+        self.assertIn("Collapsing Star", anara_rules)
+        self.assertIn("Lunar Expulsion", anara_rules)
+
+        schema_out = raid_db.run_query({"action": "schema"}, db_path=self.db_path)
+        self.assertLessEqual(len(schema_out), raid_db.MAX_RESULT_CHARS)
+        self.assertNotIn("truncated", schema_out)
+        self.assertIn("mechanic_links", schema_out)
+
+        mrule_schema = raid_db.run_query({"action": "schema", "table": "mechanic_rules"}, db_path=self.db_path)
+        self.assertIn("mechanic_kind", mrule_schema)
+        self.assertIn("dispel_school", mrule_schema)
+        self.assertIn("description_source", mrule_schema)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,8 +9,11 @@
   "mechanics": [
     {
       "name": "Chain Lightning",
-      "ids": [1302131],
+      "ids": [
+        1302131
+      ],
       "classification": "spread_positioning",
+      "mechanic_kind": "chain",
       "applies_to": "non_tanks",
       "spread_yards": 5,
       "school": "Nature",
@@ -26,16 +29,22 @@
     },
     {
       "name": "Crushing Waters",
-      "ids": [1301177],
+      "ids": [
+        1301177
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Frost",
       "how_to_fix": "Move out of Crushing Waters impacts and keep Water Totem controlled."
     },
     {
       "name": "Flame Nova",
-      "ids": [1298920],
+      "ids": [
+        1298920
+      ],
       "classification": "unavoidable_raid",
+      "mechanic_kind": "raid_aoe",
       "applies_to": "all",
       "school": "Fire",
       "how_to_fix": "Raid-wide Fire AoE from Fire Totem (100% hit rate in clean kills); burn Fire Totem #1 immediately to limit ticks."

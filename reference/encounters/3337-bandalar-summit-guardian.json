@@ -15,6 +15,7 @@
         1330887
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "boss_aura",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "Melee-only reflected Nature damage on every boss melee swing; use group heals and heals over time, and switch low melee to the gathered Treants."
@@ -25,6 +26,7 @@
         1250494
       ],
       "classification": "tank_only",
+      "mechanic_kind": "frontal_cone",
       "applies_to": "non_tanks",
       "school": "Nature",
       "how_to_fix": "Frontal cone; the main tank turns Bandalar away from the raid and uses defensives, while non-tanks stay behind him."
@@ -36,6 +38,7 @@
         1250387
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "expire_bomb",
       "applies_to": "all",
       "spread_yards": 10,
       "school": "Nature",
@@ -43,8 +46,12 @@
       "fault_rule": {
         "type": "debuff_splash",
         "blame": "carrier",
-        "debuff_ids": [1250387],
-        "damage_ids": [1250396],
+        "debuff_ids": [
+          1250387
+        ],
+        "damage_ids": [
+          1250396
+        ],
         "debuff_name": "Heaven's Wrath",
         "include_tanks": true,
         "metric_unit": "raid_splashes",
@@ -59,9 +66,19 @@
         1250381
       ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "all",
       "school": "Physical",
-      "how_to_fix": "Dispel the rooted player carrying Heaven's Wrath first, immediately after the mark appears, so that player can run out before the explosion."
+      "how_to_fix": "Dispel the rooted player carrying Heaven's Wrath first, immediately after the mark appears, so that player can run out before the explosion.",
+      "dispel": {
+        "school": "Magic",
+        "ids": [
+          1250381
+        ],
+        "too_fast_s": 0.0,
+        "too_slow_s": 5.0,
+        "on_dispel": "Frees rooted player so Heaven's Wrath carrier can run out"
+      }
     }
   ],
   "priority_adds": [

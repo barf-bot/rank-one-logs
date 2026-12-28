@@ -10,43 +10,78 @@
   "mechanics": [
     {
       "name": "Spore Explosion",
-      "ids": [1315458],
+      "ids": [
+        1315458
+      ],
       "classification": "strictly_avoidable",
+      "mechanic_kind": "ground_zone",
       "applies_to": "all",
       "school": "Nature",
       "how_to_fix": "Move out of floor mushrooms during the 5s Putrefaction detonation cast."
     },
     {
       "name": "Rotting Breath",
-      "ids": [1258572],
+      "ids": [
+        1258572
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "frontal_cone",
       "applies_to": "non_tanks",
       "school": "Nature",
       "how_to_fix": "Face boss away from raid; tanks swap at 1-2 stacks (-25% healing received per stack)."
     },
     {
       "name": "Putrid Strike",
-      "ids": [1258277],
+      "ids": [
+        1258277
+      ],
       "classification": "tank_only",
+      "mechanic_kind": "targeted_hit",
       "applies_to": "non_tanks",
       "school": "Nature",
       "how_to_fix": "Tank-only strike; keep non-tanks off the boss target."
     },
     {
       "name": "Mycosis",
-      "ids": [1258971],
+      "ids": [
+        1258971
+      ],
       "classification": "spread_or_mitigatable",
+      "mechanic_kind": "dispel_drops_hazard",
       "applies_to": "all",
       "school": "Nature",
-      "dispel_school": "Poison",
-      "dispel_window_s": [2.0, 8.0],
-      "how_to_fix": "Run to outer edge FIRST (wait >=2s before dispelling), dispel before 8s so ticks don't kill."
+      "how_to_fix": "Run to outer edge FIRST (wait >=2s before dispelling), dispel before 8s so ticks don't kill.",
+      "dispel": {
+        "school": "Poison",
+        "ids": [
+          1258971
+        ],
+        "too_fast_s": 2.0,
+        "too_slow_s": 8.0,
+        "on_dispel": "Drops permanent mushroom patch at player's feet"
+      },
+      "triggers": [
+        {
+          "event": "on_dispel",
+          "target": "Spore Explosion",
+          "target_kind": "hazard",
+          "notes": "Drops permanent floor mushroom that detonates as Spore Explosion during Putrefaction"
+        },
+        {
+          "event": "on_dispel",
+          "target": "Spore-Scarred",
+          "target_kind": "debuff",
+          "notes": "Dropped mushroom patch applies stacking Spore-Scarred when stepped on"
+        }
+      ]
     }
   ],
   "avoidable_abilities": [
     {
       "name": "Spore Explosion",
-      "ids": [1315458],
+      "ids": [
+        1315458
+      ],
       "applies_to": "all",
       "severity": "high",
       "threshold_dmg_per_pull": 500,
@@ -54,7 +89,9 @@
     },
     {
       "name": "Rotting Breath",
-      "ids": [1258572],
+      "ids": [
+        1258572
+      ],
       "applies_to": "non_tanks",
       "severity": "high",
       "threshold_dmg_per_pull": 1,
