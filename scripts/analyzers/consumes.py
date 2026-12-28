@@ -10,7 +10,48 @@ Combines three WCL data sources so nothing is missed or falsely flagged:
 from __future__ import annotations
 
 import collections
+import re
 from typing import Any
+
+_RANK_SUFFIX_RE = re.compile(r"\s*\(rank\s+\d+\)\s*$", re.IGNORECASE)
+
+_OVERWRITE_BUFF_ALIASES: dict[str, set[str]] = {
+    "int": {"arcane intellect", "arcane brilliance"},
+    "spi": {"prayer of spirit", "divine spirit"},
+    "sta": {"power word: fortitude", "prayer of fortitude"},
+}
+
+
+def _strip_rank(name: str | None) -> str:
+    return _RANK_SUFFIX_RE.sub("", (name or "").strip()).strip().lower()
+
+
+def _index_wowsims_stacking(
+    ws_cons: list[dict[str, Any]],
+) -> tuple[dict[int, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Index all wowsims consumables by buff_id and lowercase name for stacking checks."""
+    by_id: dict[int, dict[str, Any]] = {}
+    by_name: dict[str, dict[str, Any]] = {}
+    for item in ws_cons or []:
+        if not isinstance(item, dict):
+            continue
+        nm = str(item.get("name") or "").strip()
+        if not nm:
+            continue
+        rec = {
+            "name": nm,
+            "category": str(item.get("category") or ""),
+            "stats": item.get("stats") or {},
+            "group_key": str(item.get("group_key") or ""),
+            "group_name": str(item.get("group_name") or ""),
+            "counts_with_elixirs": bool(item.get("counts_with_elixirs")),
+            "stacks_with_elixirs": bool(item.get("stacks_with_elixirs")),
+        }
+        by_name[_strip_rank(nm)] = rec
+        bid = item.get("buff_id")
+        if isinstance(bid, int) and bid > 0:
+            by_id[bid] = rec
+    return by_id, by_name
 
 
 def _match_category(
@@ -157,6 +198,19 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     zone_by_id, zone_by_name, slay_by_id, slay_by_name = _index_wowsims_conditional_consumables(
         bundle.get("ref_wowsims_consumables") or []
     )
+    cons_meta_by_id, cons_meta_by_name = _index_wowsims_stacking(
+        bundle.get("ref_wowsims_consumables") or []
+    )
+    elixir_overwrites: dict[str, dict[str, Any]] = (
+        (bundle.get("ref_wowsims_buffs") or {}).get("elixir_overwrites") or {}
+    )
+    overwrite_names: dict[str, set[str]] = {}
+    for sk, ow_info in elixir_overwrites.items():
+        nms = set(_OVERWRITE_BUFF_ALIASES.get(sk, set()))
+        lbl = _strip_rank(ow_info.get("label"))
+        if lbl:
+            nms.add(lbl)
+        overwrite_names[sk] = nms
     sim_zone = bundle.get("sim_zone") or {}
     sim_enc = bundle.get("sim_encounter") or {}
     active_zone_id = sim_zone.get("id") or sim_enc.get("zone_id") or None
@@ -187,6 +241,7 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
     ci_weap_names: dict[int, set[str]] = collections.defaultdict(set)
     ci_food_pulls: dict[int, set[int]] = collections.defaultdict(set)
     ci_flask_pulls: dict[int, set[int]] = collections.defaultdict(set)
+    ci_aura_names: dict[int, set[str]] = collections.defaultdict(set)
     ci_zone_flask_hits: dict[int, set[str]] = collections.defaultdict(set)
     ci_wrong_zone_flask_hits: dict[int, set[str]] = collections.defaultdict(set)
     ci_slay_hits: dict[int, set[str]] = collections.defaultdict(set)
@@ -209,6 +264,9 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         for a in ev.get("auras") or []:
             aid = a.get("ability")
             aname = a.get("name") or ""
+            aname_low = _strip_rank(aname)
+            if aname_low:
+                ci_aura_names[sid].add(aname_low)
             if _match_category(aid, aname, cats.get("food", {}), excluded):
                 ci_food_pulls[sid].add(fid)
             zf = _lookup_conditional(aid, aname, zone_by_id, zone_by_name)
@@ -411,6 +469,91 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         if total_combat_uses == 0:
             score -= 15
 
+        # Score-neutral non-stacking / overwritten consumable notes (R-0054 / wowsims group_key)
+        stacking_notes: list[str] = []
+        if elixir_overwrites or cons_meta_by_id or cons_meta_by_name:
+            seen_aura_names_low = {
+                _strip_rank(a.get("name")) for a in all_auras if a.get("name")
+            } | ci_aura_names.get(pid, set())
+            active_ow_stats: dict[str, dict[str, Any]] = {}
+            for sk, ow_info in elixir_overwrites.items():
+                if seen_aura_names_low & overwrite_names.get(sk, set()):
+                    active_ow_stats[sk] = ow_info
+
+            def _lookup_cons_meta(aura: dict[str, Any]) -> dict[str, Any] | None:
+                gid = aura.get("guid")
+                if isinstance(gid, int) and gid in cons_meta_by_id:
+                    return cons_meta_by_id[gid]
+                nm_low = _strip_rank(aura.get("name"))
+                if nm_low and nm_low in cons_meta_by_name:
+                    return cons_meta_by_name[nm_low]
+                return None
+
+            # 1. Raid-buff overwrite check (best pull or >=25% overall uptime)
+            ow_seen_names: set[str] = set()
+            for src_auras, denom_ms, min_up in ((best_auras, best_ms, 1.0), (all_auras, total_boss_ms, 25.0)):
+                for a in src_auras:
+                    up_pct = min(100.0, (a.get("totalUptime") or 0) / max(1, denom_ms) * 100.0)
+                    if up_pct < min_up:
+                        continue
+                    cm = _lookup_cons_meta(a)
+                    if not cm or cm["name"] in ow_seen_names:
+                        continue
+                    if cm["stacks_with_elixirs"]:
+                        continue
+                    counts_w = (
+                        cm["category"] in ("elixir", "scroll")
+                        or cm["counts_with_elixirs"]
+                    )
+                    if not counts_w:
+                        continue
+                    cstats = cm.get("stats") or {}
+                    if not cstats:
+                        continue
+                    ow_hit: list[tuple[str, str]] = []
+                    for sk, sv in sorted(cstats.items()):
+                        ow_info = active_ow_stats.get(sk)
+                        if ow_info and isinstance(sv, (int, float)) and sv <= float(ow_info.get("value") or 0):
+                            ow_hit.append((sk, str(ow_info.get("label") or sk)))
+                    if ow_hit:
+                        ow_seen_names.add(cm["name"])
+                        has_crit_bonus = cm.get("group_key") == "290/0"
+                        if len(ow_hit) == len(cstats) and not has_crit_bonus:
+                            labels = "/".join(sorted({lbl for _, lbl in ow_hit}))
+                            stacking_notes.append(f"{cm['name']} overwritten by {labels}")
+                        else:
+                            parts = ", ".join(f"{sk.upper()} by {lbl}" for sk, lbl in ow_hit)
+                            suffix = "; keeps crit" if has_crit_bonus else ""
+                            stacking_notes.append(f"{cm['name']} ({parts}{suffix})")
+
+            # 2. Same-group conflict check (only simultaneous in best pull OR both >=50% overall)
+            def _group_conflicts(aura_list: list[dict[str, Any]], denom_ms: float, min_up: float) -> list[tuple[str, list[str]]]:
+                by_gk: dict[str, tuple[str, list[str]]] = {}
+                for a in aura_list:
+                    up_pct = min(100.0, (a.get("totalUptime") or 0) / max(1, denom_ms) * 100.0)
+                    if up_pct < min_up:
+                        continue
+                    cm = _lookup_cons_meta(a)
+                    if not cm or not cm["group_key"] or cm["stacks_with_elixirs"]:
+                        continue
+                    gk = cm["group_key"]
+                    gname = cm["group_name"] or gk
+                    _, names = by_gk.setdefault(gk, (gname, []))
+                    if cm["name"] not in names:
+                        names.append(cm["name"])
+                return [
+                    (gname, sorted(names))
+                    for gname, names in sorted(by_gk.values())
+                    if len(names) >= 2
+                ]
+
+            seen_conflicts: set[tuple[str, tuple[str, ...]]] = set()
+            for gname, names in _group_conflicts(best_auras, best_ms, 1.0) + _group_conflicts(all_auras, total_boss_ms, 50.0):
+                ckey = (gname, tuple(names))
+                if ckey not in seen_conflicts:
+                    seen_conflicts.add(ckey)
+                    stacking_notes.append(f"Non-stacking {gname}: {' + '.join(names)}")
+
         rows.append(
             {
                 "id": pid,
@@ -434,6 +577,7 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                 "slaying_potions_active": slaying_active,
                 "wrong_mob_slaying_potions": wrong_mob_slaying,
                 "missing": missing,
+                "stacking_notes": stacking_notes,
                 "score": max(0, score),
             }
         )
@@ -497,4 +641,9 @@ def render_markdown(res: dict[str, Any]) -> str:
         lines.append("\n**Players missing major consumables:**")
         for r in worst:
             lines.append(f"- **{r['name']}** ({r['spec']}): {', '.join(r['missing'])}")
+    noted = [r for r in res["players"] if r.get("stacking_notes")]
+    if noted:
+        lines.append("\n**Non-stacking consume notes (informational):**")
+        for r in noted:
+            lines.append(f"- **{r['name']}**: {'; '.join(r['stacking_notes'])}")
     return "\n".join(lines)

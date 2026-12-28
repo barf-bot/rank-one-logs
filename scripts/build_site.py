@@ -2737,6 +2737,8 @@ def _render_readiness_section(
 
             dp_attr = f' data-players="|{esc(pname)}|"'
             ds_attr = _specs_attr(players={pname}, roster=roster)
+            c_notes = str(r["consume_notes"] or "").strip() if "consume_notes" in r.keys() else ""
+            note_html = f'<div class="prep-note" title="{esc(c_notes)}">Note: {esc(c_notes)}</div>' if c_notes else ""
             cards_html.append(
                 f'<article class="prep-card tone-{tone} filterable-card"{dp_attr}{ds_attr}>'
                 f"{head_html}"
@@ -2745,7 +2747,7 @@ def _render_readiness_section(
                 f'<div class="{elix_row_cls}"><span class="prep-label">Flask/Elix</span><span class="prep-val">{elix_html}</span></div>'
                 f'<div class="{food_row_cls}"><span class="prep-label">Food</span><span class="prep-val">{food_html}</span></div>'
                 f'<div class="{oil_row_cls}"><span class="prep-label">Oil/Stone</span><span class="prep-val">{oil_html}</span></div>'
-                f"</div></article>"
+                f"</div>{note_html}</article>"
             )
         body_parts.append(f'<div class="prep-grid-exceptions">{"".join(cards_html)}</div>')
 
@@ -2754,11 +2756,13 @@ def _render_readiness_section(
         for r in ok_rows:
             pname = r["player_name"]
             sec_players.add(pname)
+            c_notes = str(r["consume_notes"] or "").strip() if "consume_notes" in r.keys() else ""
             tip = (
                 f"Ench 6/6 · Flask/Elix {float(r['elixir_uptime_pct'] or 0):.0f}% · "
                 f"Food {float(r['food_uptime_pct'] or 0):.0f}% · "
                 f"Oil {float(r['weapon_enchant_pct'] or 0):.0f}% · "
                 f"Pots/HS {int(r['combat_consumes_total'] or 0)}"
+                + (f" · Note: {c_notes}" if c_notes else "")
             )
             p_chip = render_player_chip(
                 pname, roster, icons, size=14,
@@ -3586,6 +3590,7 @@ _DEBUFF_CAT_ORDER = {
 
 _HIDDEN_DEBUFF_CARDS = {
     "Insect Swarm",
+    "Insect Swarm / Scorpid Sting",
     "Judgement of Light",
     "Judgement of the Crusader",
     "Gift of Arthas",
@@ -3740,14 +3745,22 @@ def _render_raid_debuffs_cards(
         )
 
         casters = list(casters_by_debuff.get(dname) or [])
-        if dname == "Faerie Fire" and casters:
+        if dname in ("Faerie Fire", "Faerie Fire / CoR") and casters:
             non_healer_druids = [
                 c for c in casters
-                if (c["role"] or "").lower() != "healer"
+                if (c["class"] or "").lower() == "druid"
+                and (c["role"] or "").lower() != "healer"
                 and (c["spec"] or "").lower() != "druid-restoration"
             ]
             if non_healer_druids:
-                casters = non_healer_druids
+                casters = [
+                    c for c in casters
+                    if (c["class"] or "").lower() != "druid"
+                    or (
+                        (c["role"] or "").lower() != "healer"
+                        and (c["spec"] or "").lower() != "druid-restoration"
+                    )
+                ]
         if dname in _CASTERS_ONLY_WHEN_BELOW_TARGET and up >= tgt:
             casters = []
 

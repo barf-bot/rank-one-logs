@@ -323,6 +323,151 @@ class TestImportWowsims(unittest.TestCase):
         self.assertEqual(import_wowsims.WOWSIMS_SLOT_TO_WCL_SLOT[16], 17)  # Ranged
         self.assertEqual(import_wowsims.siml_slug("Del'lynar's Horn of Veho"), "dellynars_horn_of_veho")
 
+    def test_extract_buffs_debuffs_and_consumable_groups(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = _make_fake_wowsims(Path(tmp) / "ws")
+            # Add consumable stacking fields to db.json
+            db_path = ws / "assets" / "database" / "db.json"
+            db = json.loads(db_path.read_text(encoding="utf-8"))
+            db["consumables"].append({
+                "id": 12451,
+                "name": "Juju Power",
+                "lvl": 60,
+                "itemEffects": [{"buffId": 16323}],
+                "unitStats": {"stats": [30] + [0] * 39},
+                "countsWithElixirs": True,
+            })
+            db["consumables"].append({
+                "id": 13452,
+                "type": 11,
+                "name": "Elixir of the Mongoose",
+                "lvl": 46,
+                "itemEffects": [{"buffId": 17538}],
+                "unitStats": {"stats": [0, 25] + [0] * 38},
+                "groupKey": "290/0",
+                "groupName": "Critical Strike",
+            })
+            db_path.write_text(json.dumps(db), encoding="utf-8")
+
+            # Add minimal Go/TS buff manifest files
+            bm_dir = ws / "tools" / "database" / "buffmanifest"
+            bm_dir.mkdir(parents=True)
+            (bm_dir / "buffs.go").write_text(
+                """package buffmanifest
+var Raid = []BuffSpec{
+    {
+        Field: "power_word_fortitude",
+        SpellID: 10938,
+        Category: "StatBuff",
+        ElixirCategory: "ElixirStat",
+        Stats: []proto.Stat{proto.Stat_StatStamina},
+    },
+    {
+        Field: "battle_shout",
+        SpellID: 11551,
+        Category: "BattleShout",
+        SingleAura: true,
+        Stats: []proto.Stat{proto.Stat_StatAttackPower},
+    },
+    {
+        Field: "camp_lodestone",
+        SpellID: 1230164,
+        Label: "Lodestone",
+        Category: "BlessingOfMight",
+        Stats: []proto.Stat{proto.Stat_StatAttackPower},
+    },
+}
+var Party = []BuffSpec{}
+var Individual = []BuffSpec{
+    {
+        Field: "greater_blessing_of_might",
+        SpellID: 25782,
+        Category: "BlessingOfMight",
+        Stats: []proto.Stat{proto.Stat_StatAttackPower},
+    },
+    {
+        Field: "greater_blessing_of_salvation",
+        Kind: KindFlag,
+        Reason: "removed",
+    },
+}
+var Debuffs = []BuffSpec{
+    {
+        Field: "faerie_fire",
+        SpellID: 9907,
+        Category: "MinorArmorReduction",
+        Stats: []proto.Stat{proto.Stat_StatAttackPower},
+    },
+    {
+        Field: "curse_of_recklessness",
+        SpellID: 11717,
+        Category: "MinorArmorReduction",
+        Stats: []proto.Stat{proto.Stat_StatAttackPower},
+    },
+}
+""",
+                encoding="utf-8",
+            )
+            bg_dir = ws / "sim" / "core" / "buffs"
+            bg_dir.mkdir(parents=True)
+            (bg_dir / "buffs_auto_gen.go").write_text(
+                'var powerWordFortitudeMeta = &Meta{\n\tLabel: "Power Word: Fortitude",\n}\n'
+                'var greaterBlessingOfMightMeta = &Meta{\n\tLabel: "Greater Blessing of Might",\n}\n',
+                encoding="utf-8",
+            )
+            (bg_dir / "debuffs_auto_gen.go").write_text(
+                'var faerieFireMeta = &Meta{\n\tLabel: "Faerie Fire",\n}\n'
+                'var curseOfRecklessnessMeta = &Meta{\n\tLabel: "Curse of Recklessness",\n}\n',
+                encoding="utf-8",
+            )
+            ts_dir = ws / "ui" / "features" / "settings" / "model"
+            ts_dir.mkdir(parents=True)
+            (ts_dir / "buffs_debuffs_auto_gen.ts").write_text(
+                "export const GENERATED_OVERWRITING_BUFFS: OverwritingBuff[] = [\n"
+                "\t{ config: PowerWordFortitude, stats: { [Stat.StatStamina]: 70 }, },\n"
+                "];\n",
+                encoding="utf-8",
+            )
+
+            ref = Path(tmp) / "ref"
+            r1 = import_wowsims.extract_wowsims(ws, ref)
+            self.assertEqual(r1["meta"]["counts"]["buffs"], 5)
+            self.assertEqual(r1["meta"]["counts"]["debuffs"], 2)
+
+            buffs = json.loads((ref / "wowsims" / "buffs.json").read_text(encoding="utf-8"))
+            self.assertIn("BlessingOfMight", buffs["exclusivity_groups"])
+            self.assertEqual(
+                buffs["exclusivity_groups"]["BlessingOfMight"]["fields"],
+                ["camp_lodestone", "greater_blessing_of_might"],
+            )
+            self.assertIn("BattleShout", buffs["exclusivity_groups"])
+            self.assertTrue(buffs["exclusivity_groups"]["BattleShout"]["single_aura"])
+            self.assertTrue(buffs["exclusivity_groups"]["StatBuff"]["per_stat"])
+            self.assertEqual(buffs["elixir_overwrites"]["sta"]["value"], 70)
+
+            debuffs = json.loads((ref / "wowsims" / "debuffs.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                debuffs["exclusivity_groups"]["MinorArmorReduction"]["fields"],
+                ["curse_of_recklessness", "faerie_fire"],
+            )
+
+            cons = json.loads((ref / "wowsims" / "consumables.json").read_text(encoding="utf-8"))
+            juju = next(c for c in cons if c["item_id"] == 12451)
+            self.assertTrue(juju["counts_with_elixirs"])
+            mong = next(c for c in cons if c["item_id"] == 13452)
+            self.assertEqual(mong["group_key"], "290/0")
+            self.assertEqual(mong["group_name"], "Critical Strike")
+
+            # Real repo wowsims JSON sanity invariants
+            real_ws = REPO_ROOT / "reference" / "wowsims"
+            if (real_ws / "buffs.json").is_file() and (real_ws / "debuffs.json").is_file():
+                rb = json.loads((real_ws / "buffs.json").read_text(encoding="utf-8"))
+                rd = json.loads((real_ws / "debuffs.json").read_text(encoding="utf-8"))
+                self.assertIn("faerie_fire", rd["exclusivity_groups"]["MinorArmorReduction"]["fields"])
+                self.assertIn("curse_of_recklessness", rd["exclusivity_groups"]["MinorArmorReduction"]["fields"])
+                self.assertNotIn("battle_shout", rb["exclusivity_groups"]["BlessingOfMight"]["fields"])
+                self.assertEqual(set(rb["elixir_overwrites"].keys()), {"int", "spi", "sta"})
+
 
 if __name__ == "__main__":
     unittest.main()

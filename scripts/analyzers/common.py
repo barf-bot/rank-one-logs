@@ -126,6 +126,16 @@ def load_wowsims_consumables(ref_dir: str = REF_DIR) -> list[dict[str, Any]]:
     return data if isinstance(data, list) else []
 
 
+def load_wowsims_buffs(ref_dir: str = REF_DIR) -> dict[str, Any]:
+    data = load_json(os.path.join(ref_dir, "wowsims", "buffs.json"), {})
+    return data if isinstance(data, dict) else {}
+
+
+def load_wowsims_debuffs(ref_dir: str = REF_DIR) -> dict[str, Any]:
+    data = load_json(os.path.join(ref_dir, "wowsims", "debuffs.json"), {})
+    return data if isinstance(data, dict) else {}
+
+
 def load_wowsims_zones(ref_dir: str = REF_DIR) -> list[dict[str, Any]]:
     data = load_json(os.path.join(ref_dir, "wowsims", "zones.json"), [])
     return data if isinstance(data, list) else []
@@ -196,7 +206,7 @@ def load_consumes_reference(ref_dir: str = REF_DIR) -> dict[str, Any]:
             target_key = "flask"
         elif cat == "food":
             target_key = "food"
-        elif cat == "elixir":
+        elif cat == "elixir" or bool(item.get("counts_with_elixirs")):
             stats = item.get("stats") or {}
             if any(sk in stats for sk in caster_keys):
                 target_key = "elixir_caster"
@@ -376,6 +386,8 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
     encounter_baseline = load_encounter_baseline(primary_eid, ref_dir=ref_dir)
     benchmark = load_benchmark(primary_eid, ref_dir=ref_dir)
     ref_ws_cons = load_wowsims_consumables(ref_dir)
+    ref_ws_buffs = load_wowsims_buffs(ref_dir)
+    ref_ws_debuffs = load_wowsims_debuffs(ref_dir)
     sim_zone = resolve_sim_zone(manifest.get("zone") or (report.get("zone") or {}).get("name"), ref_dir=ref_dir)
     sim_encounter = resolve_sim_encounter(encs[0].get("name") if len(encs) == 1 else None, ref_dir=ref_dir)
 
@@ -410,6 +422,8 @@ def load_report_bundle(code: str, data_dir: str = DATA_DIR, ref_dir: str = REF_D
         "add_switches": {},
         "ref_consumes": load_consumes_reference(ref_dir),
         "ref_wowsims_consumables": ref_ws_cons,
+        "ref_wowsims_buffs": ref_ws_buffs,
+        "ref_wowsims_debuffs": ref_ws_debuffs,
         "sim_zone": sim_zone,
         "sim_encounter": sim_encounter,
         "ref_enchants": load_json(os.path.join(ref_dir, "enchants.json"), {}),

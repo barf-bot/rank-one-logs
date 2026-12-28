@@ -1,0 +1,537 @@
+{
+  "entries": [
+    {
+      "cast_id": null,
+      "category": "MinorArmorReduction",
+      "deprecated": false,
+      "field": "armor_shatter",
+      "kind": "plain",
+      "label": "Armor Shatter",
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 16928,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "CurseOfElements",
+      "deprecated": false,
+      "field": "curse_of_elements",
+      "kind": "plain",
+      "label": "Curse of the Elements",
+      "owner_class": "Warlock",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 1311680,
+      "stats": [
+        "sp"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "MinorArmorReduction",
+      "deprecated": false,
+      "field": "curse_of_recklessness",
+      "kind": "plain",
+      "label": "Curse of Recklessness",
+      "owner_class": "Warlock",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 11717,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "CurseOfWeakness",
+      "deprecated": false,
+      "field": "curse_of_weakness",
+      "kind": "plain",
+      "label": "Curse of Weakness",
+      "owner_class": "Warlock",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 11708,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "Demoralizing",
+      "deprecated": false,
+      "field": "demoralizing_roar",
+      "kind": "plain",
+      "label": "Demoralizing Roar",
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 9898,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "Demoralizing",
+      "deprecated": false,
+      "field": "demoralizing_screech",
+      "kind": "plain",
+      "label": "Demoralizing Screech",
+      "owner_class": "Hunter",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 24579,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "Demoralizing",
+      "deprecated": false,
+      "field": "demoralizing_shout",
+      "kind": "plain",
+      "label": "Demoralizing Shout",
+      "owner_class": "Warrior",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 11556,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1265911,
+      "category": "MinorArmorReduction",
+      "deprecated": false,
+      "field": "dust_cloud",
+      "kind": "plain",
+      "label": "Dust Cloud",
+      "owner_class": "Hunter",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 1265904,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "MajorArmorReduction",
+      "deprecated": false,
+      "field": "expose_armor",
+      "kind": "plain",
+      "label": "Expose Armor",
+      "owner_class": "Rogue",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 11198,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "MinorArmorReduction",
+      "deprecated": false,
+      "field": "faerie_fire",
+      "kind": "plain",
+      "label": "Faerie Fire",
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 9907,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "GiftOfArthasAura",
+      "deprecated": false,
+      "field": "gift_of_arthas",
+      "kind": "plain",
+      "label": "Gift of Arthas",
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 11374,
+      "stats": [
+        "ap",
+        "def"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "Demoralizing",
+      "deprecated": false,
+      "field": "hex_of_weakness",
+      "kind": "plain",
+      "label": "Hex of Weakness",
+      "owner_class": "Priest",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 19285,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "HuntersMark",
+      "deprecated": false,
+      "field": "hunters_mark",
+      "kind": "plain",
+      "label": "Hunter's Mark",
+      "owner_class": "Hunter",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 14325,
+      "stats": [
+        "rap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "HitChanceReduction",
+      "deprecated": false,
+      "field": "insect_swarm",
+      "kind": "plain",
+      "label": "Insect Swarm",
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 24977,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "field": "judgement_of_light",
+      "kind": "proc",
+      "label": "Judgement of Light",
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 20346,
+      "stats": [
+        "def"
+      ],
+      "tooltip_id": 20349
+    },
+    {
+      "cast_id": null,
+      "category": "Judgement of the Crusader",
+      "deprecated": false,
+      "field": "judgement_of_the_crusader",
+      "kind": "plain",
+      "label": "Judgement of the Crusader",
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 20303,
+      "stats": [
+        "holy_sp",
+        "sp"
+      ],
+      "tooltip_id": 20308
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "field": "judgement_of_wisdom",
+      "kind": "proc",
+      "label": "Judgement of Wisdom",
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 20355,
+      "stats": [
+        "mp5"
+      ],
+      "tooltip_id": 20357
+    },
+    {
+      "cast_id": null,
+      "category": "MinorArmorReduction",
+      "deprecated": false,
+      "field": "puncture_armor",
+      "kind": "plain",
+      "label": "Puncture Armor",
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 17315,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "HitChanceReduction",
+      "deprecated": false,
+      "field": "scorpid_sting",
+      "kind": "plain",
+      "label": "Scorpid Sting",
+      "owner_class": "Hunter",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 3043,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "MajorArmorReduction",
+      "deprecated": false,
+      "field": "sunder_armor",
+      "kind": "plain",
+      "label": "Sunder Armor",
+      "owner_class": "Warrior",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 11597,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "AtkSpdReduction",
+      "deprecated": false,
+      "field": "thunder_clap",
+      "kind": "plain",
+      "label": "Thunder Clap",
+      "owner_class": "Warrior",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 11581,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "field": "thunderfury",
+      "kind": "plain",
+      "label": "Thunderfury",
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 21992,
+      "stats": [
+        "def",
+        "nat_sp",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "Demoralizing",
+      "deprecated": false,
+      "field": "vindication",
+      "kind": "plain",
+      "label": "Vindication",
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "single_aura": false,
+      "spell_id": 440667,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": 9452
+    }
+  ],
+  "exclusivity_groups": {
+    "AtkSpdReduction": {
+      "fields": [
+        "thunder_clap"
+      ],
+      "labels": [
+        "Thunder Clap"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        11581
+      ]
+    },
+    "CurseOfElements": {
+      "fields": [
+        "curse_of_elements"
+      ],
+      "labels": [
+        "Curse of the Elements"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        1311680
+      ]
+    },
+    "CurseOfWeakness": {
+      "fields": [
+        "curse_of_weakness"
+      ],
+      "labels": [
+        "Curse of Weakness"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        11708
+      ]
+    },
+    "Demoralizing": {
+      "fields": [
+        "demoralizing_roar",
+        "demoralizing_screech",
+        "demoralizing_shout",
+        "hex_of_weakness",
+        "vindication"
+      ],
+      "labels": [
+        "Demoralizing Roar",
+        "Demoralizing Screech",
+        "Demoralizing Shout",
+        "Hex of Weakness",
+        "Vindication"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        9898,
+        11556,
+        19285,
+        24579,
+        440667
+      ]
+    },
+    "GiftOfArthasAura": {
+      "fields": [
+        "gift_of_arthas"
+      ],
+      "labels": [
+        "Gift of Arthas"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        11374
+      ]
+    },
+    "HitChanceReduction": {
+      "fields": [
+        "insect_swarm",
+        "scorpid_sting"
+      ],
+      "labels": [
+        "Insect Swarm",
+        "Scorpid Sting"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        3043,
+        24977
+      ]
+    },
+    "HuntersMark": {
+      "fields": [
+        "hunters_mark"
+      ],
+      "labels": [
+        "Hunter's Mark"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        14325
+      ]
+    },
+    "Judgement of the Crusader": {
+      "fields": [
+        "judgement_of_the_crusader"
+      ],
+      "labels": [
+        "Judgement of the Crusader"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        20303
+      ]
+    },
+    "MajorArmorReduction": {
+      "fields": [
+        "expose_armor",
+        "sunder_armor"
+      ],
+      "labels": [
+        "Expose Armor",
+        "Sunder Armor"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        11198,
+        11597
+      ]
+    },
+    "MinorArmorReduction": {
+      "fields": [
+        "armor_shatter",
+        "curse_of_recklessness",
+        "dust_cloud",
+        "faerie_fire",
+        "puncture_armor"
+      ],
+      "labels": [
+        "Armor Shatter",
+        "Curse of Recklessness",
+        "Dust Cloud",
+        "Faerie Fire",
+        "Puncture Armor"
+      ],
+      "single_aura": false,
+      "spell_ids": [
+        9907,
+        11717,
+        16928,
+        17315,
+        1265904
+      ]
+    }
+  }
+}

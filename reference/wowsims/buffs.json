@@ -1,0 +1,1798 @@
+{
+  "elixir_overwrites": {
+    "int": {
+      "field": "arcane_intellect",
+      "label": "Arcane Intellect",
+      "spell_ids": [
+        10157
+      ],
+      "value": 31
+    },
+    "spi": {
+      "field": "prayer_of_spirit",
+      "label": "Prayer of Spirit",
+      "spell_ids": [
+        27681
+      ],
+      "value": 40
+    },
+    "sta": {
+      "field": "power_word_fortitude",
+      "label": "Power Word: Fortitude",
+      "spell_ids": [
+        10938,
+        21564
+      ],
+      "value": 70
+    }
+  },
+  "entries": [
+    {
+      "cast_id": null,
+      "category": "BlessingOfKings",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "greater_blessing_of_kings",
+      "kind": "plain",
+      "label": "Greater Blessing of Kings",
+      "overwrites_stats": {},
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 25898,
+      "stats": [
+        "agi",
+        "int",
+        "spi",
+        "sta",
+        "str"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": true,
+      "elixir_category": "",
+      "field": "greater_blessing_of_light",
+      "kind": "flag",
+      "label": "Greater Blessing Of Light",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "reason": "Greater Blessing of Light 25890 is gone from the game files; the field stays for saved settings and applies nothing.",
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": null,
+      "stats": [],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "BlessingOfMight",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "greater_blessing_of_might",
+      "kind": "plain",
+      "label": "Greater Blessing of Might",
+      "overwrites_stats": {},
+      "owner_class": "Paladin",
+      "rank_spell_ids": [
+        25782,
+        25916
+      ],
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 25782,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": true,
+      "elixir_category": "",
+      "field": "greater_blessing_of_salvation",
+      "kind": "flag",
+      "label": "Greater Blessing Of Salvation",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "reason": "Greater Blessing of Salvation 25895 is gone from the game files; the field stays for saved settings and applies nothing.",
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": null,
+      "stats": [],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "BlessingOfWisdom",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "greater_blessing_of_wisdom",
+      "kind": "plain",
+      "label": "Greater Blessing of Wisdom",
+      "overwrites_stats": {},
+      "owner_class": "Paladin",
+      "rank_spell_ids": [
+        25894,
+        25918
+      ],
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 25894,
+      "stats": [
+        "mp5"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "Innervate",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "innervates",
+      "kind": "external_cd",
+      "label": "Innervates",
+      "overwrites_stats": {},
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 29166,
+      "stats": [
+        "mp5"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "PowerInfusion",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "power_infusions",
+      "kind": "external_cd",
+      "label": "Power Infusions",
+      "overwrites_stats": {},
+      "owner_class": "Priest",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10060,
+      "stats": [
+        "heal",
+        "sp"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "Thorns",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "thorns",
+      "kind": "plain",
+      "label": "Thorns",
+      "overwrites_stats": {},
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 9910,
+      "stats": [
+        "def",
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": true,
+      "elixir_category": "",
+      "field": "thorns_spell_power",
+      "kind": "flag",
+      "label": "Thorns Spell Power",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "reason": "the Nature spell power of the druid providing Thorns, which driveThorns scales the damage with; a sim input with no spell source, rendered under its own buff.",
+      "resistance_schools": [],
+      "scope": "individual",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": null,
+      "stats": [],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "AdmiralsHat",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "admirals_hat",
+      "kind": "plain",
+      "label": "Admiral's Hat",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 12022,
+      "stats": [
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "atiesh_druid",
+      "kind": "item_count",
+      "label": "Atiesh - Druid",
+      "overwrites_stats": {},
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 28145,
+      "stats": [
+        "mp5"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "atiesh_mage",
+      "kind": "item_count",
+      "label": "Atiesh - Mage",
+      "overwrites_stats": {},
+      "owner_class": "Mage",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 28142,
+      "stats": [
+        "crit"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "atiesh_priest",
+      "kind": "item_count",
+      "label": "Atiesh - Priest",
+      "overwrites_stats": {},
+      "owner_class": "Priest",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 28144,
+      "stats": [
+        "heal"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "atiesh_warlock",
+      "kind": "item_count",
+      "label": "Atiesh - Warlock",
+      "overwrites_stats": {},
+      "owner_class": "Warlock",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 28143,
+      "stats": [
+        "heal",
+        "sp"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "BloodPact",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "blood_pact",
+      "kind": "plain",
+      "label": "Blood Pact",
+      "overwrites_stats": {},
+      "owner_class": "Warlock",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 11767,
+      "stats": [
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "ConcentrationAura",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "concentration_aura",
+      "kind": "plain",
+      "label": "Concentration Aura",
+      "overwrites_stats": {},
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "PaladinAura",
+      "single_aura": true,
+      "spell_id": 19746,
+      "stats": [
+        "heal",
+        "sp"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "DarkInspiration",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "dark_inspiration",
+      "kind": "plain",
+      "label": "Dark Inspiration",
+      "overwrites_stats": {},
+      "owner_class": "Priest",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1326168,
+      "stats": [
+        "spi"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "Darkspear",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "darkspear",
+      "kind": "plain",
+      "label": "Darkspear",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 16939,
+      "stats": [
+        "crit"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "DevotionAura",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "devotion_aura",
+      "kind": "plain",
+      "label": "Devotion Aura",
+      "overwrites_stats": {},
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "PaladinAura",
+      "single_aura": true,
+      "spell_id": 10293,
+      "stats": [
+        "armor"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "HeadmastersCharge",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "headmasters_charge",
+      "kind": "plain",
+      "label": "Headmaster's Charge",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 18264,
+      "stats": [
+        "int"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 10497,
+      "category": "ManaSpringTotem",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "mana_spring_totem",
+      "kind": "plain",
+      "label": "Mana Spring Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10494,
+      "stats": [
+        "mp5"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1325256,
+      "category": "ManaTideTotem",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "mana_tide_totems",
+      "kind": "external_cd",
+      "label": "Mana Tide Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1325257,
+      "stats": [
+        "mp5"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "RetributionAura",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "retribution_aura",
+      "kind": "plain",
+      "label": "Retribution Aura",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "PaladinAura",
+      "single_aura": true,
+      "spell_id": 10301,
+      "stats": [
+        "def"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": true,
+      "elixir_category": "",
+      "field": "retribution_aura_spell_power",
+      "kind": "flag",
+      "label": "Retribution Aura Spell Power",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "reason": "the Holy spell power of the paladin providing Retribution Aura, which driveRetributionAura scales the damage with; a sim input with no spell source, rendered under its own buff.",
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": null,
+      "stats": [],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 10408,
+      "category": "StoneskinTotem",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "stoneskin_totem",
+      "kind": "plain",
+      "label": "Stoneskin Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "party",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10405,
+      "stats": [
+        "def"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "StatBuff",
+      "deprecated": false,
+      "elixir_category": "ElixirStat",
+      "field": "arcane_intellect",
+      "kind": "plain",
+      "label": "Arcane Intellect",
+      "overwrites_stats": {
+        "int": 31
+      },
+      "owner_class": "Mage",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10157,
+      "stats": [
+        "int"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "aspect_of_the_wild",
+      "kind": "plain",
+      "label": "Aspect of the Wild",
+      "overwrites_stats": {},
+      "owner_class": "Hunter",
+      "rank_spell_ids": [],
+      "resistance_schools": [
+        "nature"
+      ],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 20190,
+      "stats": [
+        "nat_res"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "BattleShout",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "battle_shout",
+      "kind": "plain",
+      "label": "Battle Shout",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [
+        25289
+      ],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 11551,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307229,
+      "category": "RaidCrit",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_chair",
+      "kind": "plain",
+      "label": "Camp Chair",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 1229519,
+      "stats": [
+        "ap",
+        "sp"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307234,
+      "category": "MarkOfTheWild",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_enchanted_lute",
+      "kind": "plain",
+      "label": "Enchanted Lute",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1230653,
+      "stats": [
+        "agi",
+        "armor",
+        "int",
+        "spi",
+        "sta",
+        "str"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307239,
+      "category": "StatBuff",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_faction_banner",
+      "kind": "plain",
+      "label": "Faction Banner",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1229718,
+      "stats": [
+        "spi"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307244,
+      "category": "StatBuff",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_first_aid_kit",
+      "kind": "plain",
+      "label": "First Aid Kit",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1230124,
+      "stats": [
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307245,
+      "category": "BlessingOfKings",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_fish_bowl",
+      "kind": "plain",
+      "label": "Fish Bowl",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1230098,
+      "stats": [
+        "agi",
+        "int",
+        "spi",
+        "sta",
+        "str"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307251,
+      "category": "StatBuff",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_incense_candle",
+      "kind": "plain",
+      "label": "Incense Candle",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1229513,
+      "stats": [
+        "int"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307254,
+      "category": "BlessingOfMight",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_lodestone",
+      "kind": "plain",
+      "label": "Lodestone",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1230164,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307259,
+      "category": "BlessingOfWisdom",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_mana_well",
+      "kind": "plain",
+      "label": "Mana Well",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1230587,
+      "stats": [
+        "mp5"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 1307392,
+      "category": "StrengthOfEarthTotem",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "camp_sharpening_wheel",
+      "kind": "plain",
+      "label": "Sharpening Wheel",
+      "overwrites_stats": {},
+      "owner_class": "",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 1230172,
+      "stats": [
+        "str"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "FireResistanceAura",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "fire_resistance_aura",
+      "kind": "plain",
+      "label": "Fire Resistance Aura",
+      "overwrites_stats": {},
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "resistance_schools": [
+        "fire"
+      ],
+      "scope": "raid",
+      "shared_category": "PaladinAura",
+      "single_aura": true,
+      "spell_id": 19900,
+      "stats": [
+        "fire_res"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 10538,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "fire_resistance_totem",
+      "kind": "plain",
+      "label": "Fire Resistance Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [],
+      "resistance_schools": [
+        "fire"
+      ],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10535,
+      "stats": [
+        "fire_res"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 16387,
+      "category": "FlametongueTotem",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "flametongue_totem",
+      "kind": "proc",
+      "label": "Flametongue Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 15036,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "FrostResistanceAura",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "frost_resistance_aura",
+      "kind": "plain",
+      "label": "Frost Resistance Aura",
+      "overwrites_stats": {},
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "resistance_schools": [
+        "frost"
+      ],
+      "scope": "raid",
+      "shared_category": "PaladinAura",
+      "single_aura": true,
+      "spell_id": 19898,
+      "stats": [
+        "frost_res"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 10479,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "frost_resistance_totem",
+      "kind": "plain",
+      "label": "Frost Resistance Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [],
+      "resistance_schools": [
+        "frost"
+      ],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10477,
+      "stats": [
+        "frost_res"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "BattleShout",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "furious_howl",
+      "kind": "plain",
+      "label": "Furious Howl",
+      "overwrites_stats": {},
+      "owner_class": "Hunter",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 24597,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 10627,
+      "category": "GraceOfAirTotem",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "grace_of_air_totem",
+      "kind": "plain",
+      "label": "Grace of Air Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [
+        10626,
+        10627,
+        25359,
+        25360
+      ],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10626,
+      "stats": [
+        "agi"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 17007,
+      "category": "RaidCrit",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "leader_of_the_pack",
+      "kind": "plain",
+      "label": "Leader of the Pack",
+      "overwrites_stats": {},
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 24932,
+      "stats": [
+        "ap",
+        "sp"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "MarkOfTheWild",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "mark_of_the_wild",
+      "kind": "plain",
+      "label": "Mark of the Wild",
+      "overwrites_stats": {},
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "resistance_schools": [
+        "arcane",
+        "fire",
+        "frost",
+        "nature",
+        "shadow"
+      ],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 9885,
+      "stats": [
+        "agi",
+        "armor",
+        "int",
+        "spi",
+        "sta",
+        "str"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "RaidCrit",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "moonkin_aura",
+      "kind": "plain",
+      "label": "Moonkin Aura",
+      "overwrites_stats": {},
+      "owner_class": "Druid",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": true,
+      "spell_id": 24907,
+      "stats": [
+        "ap",
+        "sp"
+      ],
+      "tooltip_id": 24858
+    },
+    {
+      "cast_id": 10601,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "nature_resistance_totem",
+      "kind": "plain",
+      "label": "Nature Resistance Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [],
+      "resistance_schools": [
+        "nature"
+      ],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10599,
+      "stats": [
+        "nat_res"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "StatBuff",
+      "deprecated": false,
+      "elixir_category": "ElixirStat",
+      "field": "power_word_fortitude",
+      "kind": "plain",
+      "label": "Power Word: Fortitude",
+      "overwrites_stats": {
+        "sta": 70
+      },
+      "owner_class": "Priest",
+      "rank_spell_ids": [
+        21564
+      ],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10938,
+      "stats": [
+        "sta"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "StatBuff",
+      "deprecated": false,
+      "elixir_category": "ElixirStat",
+      "field": "prayer_of_spirit",
+      "kind": "plain",
+      "label": "Prayer of Spirit",
+      "overwrites_stats": {
+        "spi": 40
+      },
+      "owner_class": "Priest",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 27681,
+      "stats": [
+        "spi"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "shadow_protection",
+      "kind": "plain",
+      "label": "Shadow Protection",
+      "overwrites_stats": {},
+      "owner_class": "Priest",
+      "rank_spell_ids": [
+        27683
+      ],
+      "resistance_schools": [
+        "shadow"
+      ],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10958,
+      "stats": [
+        "shad_res"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "ShadowResistanceAura",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "shadow_resistance_aura",
+      "kind": "plain",
+      "label": "Shadow Resistance Aura",
+      "overwrites_stats": {},
+      "owner_class": "Paladin",
+      "rank_spell_ids": [],
+      "resistance_schools": [
+        "shadow"
+      ],
+      "scope": "raid",
+      "shared_category": "PaladinAura",
+      "single_aura": true,
+      "spell_id": 19896,
+      "stats": [
+        "shad_res"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 10442,
+      "category": "StrengthOfEarthTotem",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "strength_of_earth_totem",
+      "kind": "plain",
+      "label": "Strength of Earth Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [
+        10441,
+        10442,
+        25361,
+        25362
+      ],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10441,
+      "stats": [
+        "str"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": null,
+      "category": "",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "trueshot_aura",
+      "kind": "plain",
+      "label": "Trueshot Aura",
+      "overwrites_stats": {},
+      "owner_class": "Hunter",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 20906,
+      "stats": [
+        "rap"
+      ],
+      "tooltip_id": null
+    },
+    {
+      "cast_id": 10614,
+      "category": "WindfuryTotem",
+      "deprecated": false,
+      "elixir_category": "",
+      "field": "windfury_totem",
+      "kind": "proc",
+      "label": "Windfury Totem",
+      "overwrites_stats": {},
+      "owner_class": "Shaman",
+      "rank_spell_ids": [],
+      "resistance_schools": [],
+      "scope": "raid",
+      "shared_category": "",
+      "single_aura": false,
+      "spell_id": 10612,
+      "stats": [
+        "ap"
+      ],
+      "tooltip_id": null
+    }
+  ],
+  "exclusivity_groups": {
+    "AdmiralsHat": {
+      "fields": [
+        "admirals_hat"
+      ],
+      "labels": [
+        "Admiral's Hat"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        12022
+      ]
+    },
+    "BattleShout": {
+      "fields": [
+        "battle_shout",
+        "furious_howl"
+      ],
+      "labels": [
+        "Battle Shout",
+        "Furious Howl"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        11551,
+        24597,
+        25289
+      ]
+    },
+    "BlessingOfKings": {
+      "fields": [
+        "camp_fish_bowl",
+        "greater_blessing_of_kings"
+      ],
+      "labels": [
+        "Fish Bowl",
+        "Greater Blessing of Kings"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        25898,
+        1230098
+      ]
+    },
+    "BlessingOfMight": {
+      "fields": [
+        "camp_lodestone",
+        "greater_blessing_of_might"
+      ],
+      "labels": [
+        "Greater Blessing of Might",
+        "Lodestone"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        25782,
+        25916,
+        1230164
+      ]
+    },
+    "BlessingOfWisdom": {
+      "fields": [
+        "camp_mana_well",
+        "greater_blessing_of_wisdom"
+      ],
+      "labels": [
+        "Greater Blessing of Wisdom",
+        "Mana Well"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        25894,
+        25918,
+        1230587
+      ]
+    },
+    "BloodPact": {
+      "fields": [
+        "blood_pact"
+      ],
+      "labels": [
+        "Blood Pact"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        11767
+      ]
+    },
+    "ConcentrationAura": {
+      "fields": [
+        "concentration_aura"
+      ],
+      "labels": [
+        "Concentration Aura"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        19746
+      ]
+    },
+    "DarkInspiration": {
+      "fields": [
+        "dark_inspiration"
+      ],
+      "labels": [
+        "Dark Inspiration"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        1326168
+      ]
+    },
+    "Darkspear": {
+      "fields": [
+        "darkspear"
+      ],
+      "labels": [
+        "Darkspear"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        16939
+      ]
+    },
+    "DevotionAura": {
+      "fields": [
+        "devotion_aura"
+      ],
+      "labels": [
+        "Devotion Aura"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        10293
+      ]
+    },
+    "FireResistanceAura": {
+      "fields": [
+        "fire_resistance_aura"
+      ],
+      "labels": [
+        "Fire Resistance Aura"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        19900
+      ]
+    },
+    "FlametongueTotem": {
+      "fields": [
+        "flametongue_totem"
+      ],
+      "labels": [
+        "Flametongue Totem"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        15036
+      ]
+    },
+    "FrostResistanceAura": {
+      "fields": [
+        "frost_resistance_aura"
+      ],
+      "labels": [
+        "Frost Resistance Aura"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        19898
+      ]
+    },
+    "GraceOfAirTotem": {
+      "fields": [
+        "grace_of_air_totem"
+      ],
+      "labels": [
+        "Grace of Air Totem"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        10626,
+        10627,
+        25359,
+        25360
+      ]
+    },
+    "HeadmastersCharge": {
+      "fields": [
+        "headmasters_charge"
+      ],
+      "labels": [
+        "Headmaster's Charge"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        18264
+      ]
+    },
+    "Innervate": {
+      "fields": [
+        "innervates"
+      ],
+      "labels": [
+        "Innervates"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        29166
+      ]
+    },
+    "ManaSpringTotem": {
+      "fields": [
+        "mana_spring_totem"
+      ],
+      "labels": [
+        "Mana Spring Totem"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        10494
+      ]
+    },
+    "ManaTideTotem": {
+      "fields": [
+        "mana_tide_totems"
+      ],
+      "labels": [
+        "Mana Tide Totem"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        1325257
+      ]
+    },
+    "MarkOfTheWild": {
+      "fields": [
+        "camp_enchanted_lute",
+        "mark_of_the_wild"
+      ],
+      "labels": [
+        "Enchanted Lute",
+        "Mark of the Wild"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        9885,
+        1230653
+      ]
+    },
+    "PaladinAura": {
+      "fields": [
+        "concentration_aura",
+        "devotion_aura",
+        "fire_resistance_aura",
+        "frost_resistance_aura",
+        "retribution_aura",
+        "shadow_resistance_aura"
+      ],
+      "labels": [
+        "Concentration Aura",
+        "Devotion Aura",
+        "Fire Resistance Aura",
+        "Frost Resistance Aura",
+        "Retribution Aura",
+        "Shadow Resistance Aura"
+      ],
+      "per_stat": false,
+      "shared_player_only": true,
+      "single_aura": false,
+      "spell_ids": [
+        10293,
+        10301,
+        19746,
+        19896,
+        19898,
+        19900
+      ]
+    },
+    "PowerInfusion": {
+      "fields": [
+        "power_infusions"
+      ],
+      "labels": [
+        "Power Infusions"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        10060
+      ]
+    },
+    "RaidCrit": {
+      "fields": [
+        "camp_chair",
+        "leader_of_the_pack",
+        "moonkin_aura"
+      ],
+      "labels": [
+        "Camp Chair",
+        "Leader of the Pack",
+        "Moonkin Aura"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        24907,
+        24932,
+        1229519
+      ]
+    },
+    "RetributionAura": {
+      "fields": [
+        "retribution_aura"
+      ],
+      "labels": [
+        "Retribution Aura"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        10301
+      ]
+    },
+    "ShadowResistanceAura": {
+      "fields": [
+        "shadow_resistance_aura"
+      ],
+      "labels": [
+        "Shadow Resistance Aura"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        19896
+      ]
+    },
+    "StatBuff": {
+      "fields": [
+        "arcane_intellect",
+        "camp_faction_banner",
+        "camp_first_aid_kit",
+        "camp_incense_candle",
+        "power_word_fortitude",
+        "prayer_of_spirit"
+      ],
+      "labels": [
+        "Arcane Intellect",
+        "Faction Banner",
+        "First Aid Kit",
+        "Incense Candle",
+        "Power Word: Fortitude",
+        "Prayer of Spirit"
+      ],
+      "per_stat": true,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        10157,
+        10938,
+        21564,
+        27681,
+        1229513,
+        1229718,
+        1230124
+      ]
+    },
+    "StoneskinTotem": {
+      "fields": [
+        "stoneskin_totem"
+      ],
+      "labels": [
+        "Stoneskin Totem"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        10405
+      ]
+    },
+    "StrengthOfEarthTotem": {
+      "fields": [
+        "camp_sharpening_wheel",
+        "strength_of_earth_totem"
+      ],
+      "labels": [
+        "Sharpening Wheel",
+        "Strength of Earth Totem"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        10441,
+        10442,
+        25361,
+        25362,
+        1230172
+      ]
+    },
+    "Thorns": {
+      "fields": [
+        "thorns"
+      ],
+      "labels": [
+        "Thorns"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": true,
+      "spell_ids": [
+        9910
+      ]
+    },
+    "WindfuryTotem": {
+      "fields": [
+        "windfury_totem"
+      ],
+      "labels": [
+        "Windfury Totem"
+      ],
+      "per_stat": false,
+      "shared_player_only": false,
+      "single_aura": false,
+      "spell_ids": [
+        10612
+      ]
+    }
+  },
+  "resistance_groups": {
+    "arcane": {
+      "all_fields": [
+        "mark_of_the_wild"
+      ],
+      "dedicated_fields": [],
+      "dedicated_labels": []
+    },
+    "fire": {
+      "all_fields": [
+        "fire_resistance_aura",
+        "fire_resistance_totem",
+        "mark_of_the_wild"
+      ],
+      "dedicated_fields": [
+        "fire_resistance_aura",
+        "fire_resistance_totem"
+      ],
+      "dedicated_labels": [
+        "Fire Resistance Aura",
+        "Fire Resistance Totem"
+      ]
+    },
+    "frost": {
+      "all_fields": [
+        "frost_resistance_aura",
+        "frost_resistance_totem",
+        "mark_of_the_wild"
+      ],
+      "dedicated_fields": [
+        "frost_resistance_aura",
+        "frost_resistance_totem"
+      ],
+      "dedicated_labels": [
+        "Frost Resistance Aura",
+        "Frost Resistance Totem"
+      ]
+    },
+    "nature": {
+      "all_fields": [
+        "aspect_of_the_wild",
+        "mark_of_the_wild",
+        "nature_resistance_totem"
+      ],
+      "dedicated_fields": [
+        "aspect_of_the_wild",
+        "nature_resistance_totem"
+      ],
+      "dedicated_labels": [
+        "Aspect of the Wild",
+        "Nature Resistance Totem"
+      ]
+    },
+    "shadow": {
+      "all_fields": [
+        "mark_of_the_wild",
+        "shadow_protection",
+        "shadow_resistance_aura"
+      ],
+      "dedicated_fields": [
+        "shadow_protection",
+        "shadow_resistance_aura"
+      ],
+      "dedicated_labels": [
+        "Shadow Protection",
+        "Shadow Resistance Aura"
+      ]
+    }
+  }
+}

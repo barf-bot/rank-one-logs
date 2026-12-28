@@ -3,7 +3,7 @@
 
 Pure Python 3.10+ stdlib (zero third-party deps, zero Go/Node required).
 Writes deterministic, diff-friendly JSON files under:
-  - reference/wowsims/{items,enchants,consumables,presets,meta}.json
+  - reference/wowsims/{items,enchants,consumables,presets,zones,encounters,buffs,debuffs,meta}.json
   - reference/prebis/<Class>-<Spec>.json  (respects hand-curated overrides)
 
 Usage:
@@ -169,6 +169,545 @@ CONSUMABLE_TYPES: dict[int, str] = {
     12: "conjured",
     13: "weapon_imbue",
 }
+
+# proto/common.proto enum Stat -> normalized stat key for buffmanifest/buffs.go & buffs_debuffs_auto_gen.ts
+PROTO_STAT_TO_KEY: dict[str, str] = {
+    "StatStrength": "str",
+    "StatAgility": "agi",
+    "StatStamina": "sta",
+    "StatIntellect": "int",
+    "StatHealingPower": "heal",
+    "StatSpellDamage": "sp",
+    "StatArcaneDamage": "arc_sp",
+    "StatFireDamage": "fire_sp",
+    "StatFrostDamage": "frost_sp",
+    "StatHolyDamage": "holy_sp",
+    "StatNatureDamage": "nat_sp",
+    "StatShadowDamage": "shad_sp",
+    "StatSpellPenetration": "spell_pen",
+    "StatSpirit": "spi",
+    "StatAttackPower": "ap",
+    "StatRangedAttackPower": "rap",
+    "StatFeralAttackPower": "fap",
+    "StatHitRating": "hit",
+    "StatCritRating": "crit",
+    "StatHasteRating": "haste",
+    "StatArmorPenetration": "arp",
+    "StatExpertiseRating": "exp",
+    "StatDefenseRating": "def",
+    "StatBlockRating": "block",
+    "StatBlockValue": "bv",
+    "StatDodgeRating": "dodge",
+    "StatParryRating": "parry",
+    "StatArmor": "armor",
+    "StatBonusArmor": "bonus_armor",
+    "StatHealth": "health",
+    "StatMana": "mana",
+    "StatMP5": "mp5",
+    "StatArcaneResistance": "arc_res",
+    "StatFireResistance": "fire_res",
+    "StatFrostResistance": "frost_res",
+    "StatNatureResistance": "nat_res",
+    "StatShadowResistance": "shad_res",
+    "StatPhysicalDamage": "phys_dmg",
+    "StatArmorNoMods": "armor_no_mods",
+    "StatHP5": "hp5",
+}
+
+RES_STAT_TO_SCHOOL: dict[str, str] = {
+    "arc_res": "arcane",
+    "fire_res": "fire",
+    "frost_res": "frost",
+    "nat_res": "nature",
+    "shad_res": "shadow",
+}
+
+BUFF_KIND_MAP: dict[str, str] = {
+    "KindPlain": "plain",
+    "KindDamageShield": "damage_shield",
+    "KindExternalCD": "external_cd",
+    "KindProc": "proc",
+    "KindItemCount": "item_count",
+    "KindManual": "manual",
+    "KindFlag": "flag",
+}
+
+
+def _snake_to_camel(snake: str) -> str:
+    parts = [p for p in (snake or "").split("_") if p]
+    if not parts:
+        return ""
+    return parts[0] + "".join(p[:1].upper() + p[1:] for p in parts[1:])
+
+
+def _snake_to_pascal(snake: str) -> str:
+    return "".join(p[:1].upper() + p[1:] for p in (snake or "").split("_") if p)
+
+
+def _snake_to_title(snake: str) -> str:
+    return " ".join(p.capitalize() for p in (snake or "").split("_") if p)
+
+
+def _strip_go_comments(text: str) -> str:
+    """Strip // line comments outside string literals."""
+    out_lines: list[str] = []
+    for line in text.splitlines():
+        in_str = False
+        esc = False
+        cut = len(line)
+        for i, ch in enumerate(line):
+            if esc:
+                esc = False
+                continue
+            if ch == "\\" and in_str:
+                esc = True
+                continue
+            if ch == '"':
+                in_str = not in_str
+                continue
+            if not in_str and ch == "/" and i + 1 < len(line) and line[i + 1] == "/":
+                cut = i
+                break
+        out_lines.append(line[:cut])
+    return "\n".join(out_lines)
+
+
+def _extract_brace_block(text: str, start_brace: int) -> tuple[str, int]:
+    """Return (contents inside { ... }, index after matching '}') handling strings."""
+    depth = 0
+    in_str = False
+    esc = False
+    for i in range(start_brace, len(text)):
+        ch = text[i]
+        if esc:
+            esc = False
+            continue
+        if ch == "\\" and in_str:
+            esc = True
+            continue
+        if ch == '"':
+            in_str = not in_str
+            continue
+        if in_str:
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start_brace + 1 : i], i + 1
+    raise ValueError(f"Unmatched brace starting at offset {start_brace}")
+
+
+def _split_top_level_structs(body: str) -> list[str]:
+    """Split a Go slice literal body into top-level { ... } struct literals."""
+    structs: list[str] = []
+    i = 0
+    in_str = False
+    esc = False
+    while i < len(body):
+        ch = body[i]
+        if esc:
+            esc = False
+            i += 1
+            continue
+        if ch == "\\" and in_str:
+            esc = True
+            i += 1
+            continue
+        if ch == '"':
+            in_str = not in_str
+            i += 1
+            continue
+        if not in_str and ch == "{":
+            inner, end_idx = _extract_brace_block(body, i)
+            structs.append(inner)
+            i = end_idx
+            continue
+        i += 1
+    return structs
+
+
+def _parse_go_str_field(block: str, name: str) -> str:
+    m = re.search(rf'\b{re.escape(name)}\s*:\s*"((?:\\.|[^"\\])*)"', block)
+    if not m:
+        return ""
+    return m.group(1).replace('\\"', '"').replace("\\\\", "\\")
+
+
+def _parse_go_int_field(block: str, name: str) -> int | None:
+    m = re.search(rf"\b{re.escape(name)}\s*:\s*(\d+)\b", block)
+    return int(m.group(1)) if m else None
+
+
+def _parse_go_bool_field(block: str, name: str) -> bool:
+    m = re.search(rf"\b{re.escape(name)}\s*:\s*(true|false)\b", block)
+    return m.group(1) == "true" if m else False
+
+
+def _parse_auto_gen_labels(go_text: str) -> dict[str, str]:
+    """Map camelCase field prefix or spell_id string -> resolved UI label from *_auto_gen.go."""
+    by_key: dict[str, str] = {}
+    # Match optional // <Comment>\n...var <name>Meta = &Meta{ ... Label: "<label>" ... }
+    for m in re.finditer(
+        r"var\s+(\w+)Meta\s*=\s*&Meta\s*\{",
+        go_text,
+    ):
+        var_prefix = m.group(1)
+        brace_idx = go_text.find("{", m.start())
+        if brace_idx < 0:
+            continue
+        inner, _ = _extract_brace_block(go_text, brace_idx)
+        lbl = _parse_go_str_field(inner, "Label")
+        if lbl:
+            by_key[var_prefix] = lbl
+    # Also capture standalone comment + spell var for rows without Meta (e.g. Judgement of the Crusader)
+    for m in re.finditer(r"^//\s+([^\n]+)\n//\s+func NewSpellData(\w+)Aura", go_text, re.M):
+        comment_lbl = m.group(1).strip()
+        pascal = m.group(2)
+        if comment_lbl and not comment_lbl.startswith("Left out:"):
+            camel = pascal[:1].lower() + pascal[1:]
+            by_key.setdefault(camel, comment_lbl)
+    return by_key
+
+
+def _parse_ts_buff_metadata(ts_text: str) -> tuple[dict[str, str], dict[str, str], dict[str, dict[str, int]]]:
+    """Parse buffs_debuffs_auto_gen.ts for:
+      - field_labels: camelCase fieldName -> label
+      - field_owners: PascalCase config var -> owner class (e.g. 'Priest')
+      - overwrites:   PascalCase config var -> {stat_key: value}
+    """
+    field_labels: dict[str, str] = {}
+    for m in re.finditer(r"make\w+Input\s*\(\s*\{", ts_text):
+        brace_idx = ts_text.find("{", m.start())
+        if brace_idx < 0:
+            continue
+        inner, _ = _extract_brace_block(ts_text, brace_idx)
+        fn_m = re.search(r"fieldName\s*:\s*'([^']+)'", inner)
+        lb_m = re.search(r"label\s*:\s*'((?:\\.|[^'\\])*)'", inner)
+        if fn_m and lb_m:
+            field_labels[fn_m.group(1)] = lb_m.group(1).replace("\\'", "'")
+
+    field_owners: dict[str, str] = {}
+    for m in re.finditer(
+        r"config\s*:\s*(\w+)\s*,[^}]*?ownerClass\s*:\s*Class\.Class(\w+)",
+        ts_text,
+        re.S,
+    ):
+        field_owners[m.group(1)] = m.group(2)
+
+    overwrites: dict[str, dict[str, int]] = {}
+    ow_m = re.search(r"export const GENERATED_OVERWRITING_BUFFS[^=]*=\s*\[(.*?)\];", ts_text, re.S)
+    if ow_m:
+        arr_body = ow_m.group(1)
+        for obj_inner in _split_top_level_structs(arr_body):
+            cfg_m = re.search(r"config\s*:\s*(\w+)", obj_inner)
+            stats_m = re.search(r"stats\s*:\s*\{([^}]*)\}", obj_inner)
+            if not cfg_m or not stats_m:
+                continue
+            cfg_var = cfg_m.group(1)
+            s_map: dict[str, int] = {}
+            for sm in re.finditer(r"\[Stat\.(Stat\w+)\]\s*:\s*(\d+)", stats_m.group(1)):
+                sk = PROTO_STAT_TO_KEY.get(sm.group(1))
+                if sk:
+                    s_map[sk] = int(sm.group(2))
+            if s_map:
+                overwrites[cfg_var] = dict(sorted(s_map.items()))
+    return field_labels, field_owners, overwrites
+
+
+def _parse_extra_alt_spells(wowsims_dir: Path) -> dict[str, list[int]]:
+    """Parse hand-written rank/group spell IDs from sim/core/buffs/{priest,battle_shout}.go."""
+    extras: dict[str, set[int]] = {}
+    priest_path = wowsims_dir / "sim" / "core" / "buffs" / "priest.go"
+    if priest_path.is_file():
+        pt = priest_path.read_text(encoding="utf-8")
+        m_fort = re.search(r"prayerOfFortitudeRow\s*=\s*spelldata\.MustFind\((\d+)\)", pt)
+        if m_fort:
+            extras.setdefault("power_word_fortitude", set()).add(int(m_fort.group(1)))
+        m_sp = re.search(r"prayerOfShadowProtectionRow\s*=\s*spelldata\.MustFind\((\d+)\)", pt)
+        if m_sp:
+            extras.setdefault("shadow_protection", set()).add(int(m_sp.group(1)))
+    bs_path = wowsims_dir / "sim" / "core" / "buffs" / "battle_shout.go"
+    if bs_path.is_file():
+        bt = bs_path.read_text(encoding="utf-8")
+        m_bs = re.search(r"battleShoutBookRank\s*=\s*spelldata\.MustFind\((\d+)\)", bt)
+        if m_bs:
+            extras.setdefault("battle_shout", set()).add(int(m_bs.group(1)))
+    return {k: sorted(v) for k, v in extras.items()}
+
+
+def _extract_buffs_and_debuffs(wowsims_dir: Path) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """Extract structured buff and debuff exclusivity rules from wowsims/forever Go/TS sources."""
+    manifest_path = wowsims_dir / "tools" / "database" / "buffmanifest" / "buffs.go"
+    if not manifest_path.is_file():
+        return None, None
+
+    raw_manifest = _strip_go_comments(manifest_path.read_text(encoding="utf-8"))
+
+    go_labels: dict[str, str] = {}
+    for rel in ("sim/core/buffs/buffs_auto_gen.go", "sim/core/buffs/debuffs_auto_gen.go"):
+        p = wowsims_dir / rel
+        if p.is_file():
+            go_labels.update(_parse_auto_gen_labels(p.read_text(encoding="utf-8")))
+
+    ts_labels: dict[str, str] = {}
+    ts_owners: dict[str, str] = {}
+    ts_overwrites: dict[str, dict[str, int]] = {}
+    ts_path = wowsims_dir / "ui" / "features" / "settings" / "model" / "buffs_debuffs_auto_gen.ts"
+    if ts_path.is_file():
+        ts_labels, ts_owners, ts_overwrites = _parse_ts_buff_metadata(ts_path.read_text(encoding="utf-8"))
+
+    extra_alt_spells = _parse_extra_alt_spells(wowsims_dir)
+
+    scope_map = (
+        ("Raid", "raid"),
+        ("Party", "party"),
+        ("Individual", "individual"),
+        ("Debuffs", "debuff"),
+    )
+
+    buff_entries: list[dict[str, Any]] = []
+    debuff_entries: list[dict[str, Any]] = []
+
+    for var_name, scope in scope_map:
+        sm = re.search(rf"var\s+{var_name}\s*=\s*\[\]BuffSpec\s*\{{", raw_manifest)
+        if not sm:
+            continue
+        brace_idx = raw_manifest.find("{", sm.start())
+        slice_body, _ = _extract_brace_block(raw_manifest, brace_idx)
+        for struct_body in _split_top_level_structs(slice_body):
+            field = _parse_go_str_field(struct_body, "Field")
+            if not field:
+                continue
+            spell_id = _parse_go_int_field(struct_body, "SpellID")
+            cast_id = _parse_go_int_field(struct_body, "CastID")
+            tooltip_id = _parse_go_int_field(struct_body, "TooltipID")
+            label_override = _parse_go_str_field(struct_body, "Label")
+            category = _parse_go_str_field(struct_body, "Category")
+            shared_cat = _parse_go_str_field(struct_body, "SharedCategory")
+            elixir_cat = _parse_go_str_field(struct_body, "ElixirCategory")
+            single_aura = _parse_go_bool_field(struct_body, "SingleAura")
+            reason = _parse_go_str_field(struct_body, "Reason")
+
+            owner_m = re.search(r"Owner\s*:\s*proto\.Class_Class(\w+)", struct_body)
+            camel = _snake_to_camel(field)
+            pascal = _snake_to_pascal(field)
+            owner_cls = owner_m.group(1) if owner_m else ts_owners.get(pascal, "")
+
+            kind_m = re.search(r"Kind\s*:\s*(Kind\w+)", struct_body)
+            kind = BUFF_KIND_MAP.get(kind_m.group(1), "plain") if kind_m else "plain"
+            deprecated = kind == "flag"
+
+            # Ranks slice
+            rank_spell_ids: list[int] = []
+            ranks_m = re.search(r"Ranks\s*:\s*\[\]BuffRank\s*\{", struct_body)
+            if ranks_m:
+                rb_idx = struct_body.find("{", ranks_m.start())
+                rb_body, _ = _extract_brace_block(struct_body, rb_idx)
+                for r_struct in _split_top_level_structs(rb_body):
+                    r_sid = _parse_go_int_field(r_struct, "SpellID")
+                    r_cid = _parse_go_int_field(r_struct, "CastID")
+                    if r_sid and r_sid not in rank_spell_ids:
+                        rank_spell_ids.append(r_sid)
+                    if r_cid and r_cid not in rank_spell_ids:
+                        rank_spell_ids.append(r_cid)
+            for aid in extra_alt_spells.get(field, []):
+                if aid != spell_id and aid not in rank_spell_ids:
+                    rank_spell_ids.append(aid)
+
+            # Stats slice
+            stats_list: list[str] = []
+            stats_m = re.search(r"Stats\s*:\s*\[\]proto\.Stat\s*\{([^}]*)\}", struct_body)
+            if stats_m:
+                for st_tok in re.findall(r"proto\.Stat_(Stat\w+)", stats_m.group(1)):
+                    sk = PROTO_STAT_TO_KEY.get(st_tok)
+                    if sk and sk not in stats_list:
+                        stats_list.append(sk)
+
+            label = (
+                label_override
+                or go_labels.get(camel)
+                or ts_labels.get(camel)
+                or _snake_to_title(field)
+            )
+            # Mark of the Wild carries all school resistances in wowsims/forever at runtime
+            res_schools = sorted({RES_STAT_TO_SCHOOL[s] for s in stats_list if s in RES_STAT_TO_SCHOOL})
+            if field == "mark_of_the_wild":
+                res_schools = ["arcane", "fire", "frost", "nature", "shadow"]
+
+            if scope == "debuff":
+                debuff_entries.append({
+                    "field": field,
+                    "label": label,
+                    "spell_id": spell_id,
+                    "cast_id": cast_id,
+                    "tooltip_id": tooltip_id,
+                    "rank_spell_ids": sorted(rank_spell_ids),
+                    "owner_class": owner_cls,
+                    "kind": kind,
+                    "deprecated": deprecated,
+                    "category": category,
+                    "single_aura": single_aura,
+                    "stats": sorted(stats_list),
+                })
+            else:
+                ow_stats = ts_overwrites.get(pascal, {})
+                rec: dict[str, Any] = {
+                    "field": field,
+                    "scope": scope,
+                    "label": label,
+                    "spell_id": spell_id,
+                    "cast_id": cast_id,
+                    "tooltip_id": tooltip_id,
+                    "rank_spell_ids": sorted(rank_spell_ids),
+                    "owner_class": owner_cls,
+                    "kind": kind,
+                    "deprecated": deprecated,
+                    "category": category,
+                    "shared_category": shared_cat,
+                    "elixir_category": elixir_cat,
+                    "single_aura": single_aura,
+                    "stats": sorted(stats_list),
+                    "resistance_schools": res_schools,
+                    "overwrites_stats": ow_stats,
+                }
+                if reason:
+                    rec["reason"] = reason
+                buff_entries.append(rec)
+
+    buff_entries.sort(key=lambda x: (x["scope"], x["field"]))
+    debuff_entries.sort(key=lambda x: x["field"])
+
+    # Build exclusivity_groups for buffs
+    buff_excl: dict[str, dict[str, Any]] = {}
+    for e in buff_entries:
+        if e["deprecated"]:
+            continue
+        cat = e["category"]
+        if cat:
+            g = buff_excl.setdefault(cat, {
+                "single_aura": False,
+                "shared_player_only": False,
+                "per_stat": False,
+                "fields": [],
+                "labels": [],
+                "spell_ids": [],
+            })
+            if e["single_aura"]:
+                g["single_aura"] = True
+            if e["field"] not in g["fields"]:
+                g["fields"].append(e["field"])
+            if e["label"] and e["label"] not in g["labels"]:
+                g["labels"].append(e["label"])
+            for sid in ([e["spell_id"]] if e["spell_id"] else []) + e["rank_spell_ids"]:
+                if sid not in g["spell_ids"]:
+                    g["spell_ids"].append(sid)
+        scat = e["shared_category"]
+        if scat:
+            sg = buff_excl.setdefault(scat, {
+                "single_aura": False,
+                "shared_player_only": True,
+                "per_stat": False,
+                "fields": [],
+                "labels": [],
+                "spell_ids": [],
+            })
+            if e["field"] not in sg["fields"]:
+                sg["fields"].append(e["field"])
+            if e["label"] and e["label"] not in sg["labels"]:
+                sg["labels"].append(e["label"])
+            for sid in ([e["spell_id"]] if e["spell_id"] else []) + e["rank_spell_ids"]:
+                if sid not in sg["spell_ids"]:
+                    sg["spell_ids"].append(sid)
+    for cat, g in buff_excl.items():
+        g["fields"].sort()
+        g["labels"].sort()
+        g["spell_ids"].sort()
+        if cat == "StatBuff":
+            g["per_stat"] = True
+    buff_excl = dict(sorted(buff_excl.items()))
+
+    # Build resistance_groups for buffs
+    res_groups: dict[str, dict[str, list[str]]] = {}
+    for school in ("arcane", "fire", "frost", "nature", "shadow"):
+        all_fields: list[str] = []
+        dedicated_fields: list[str] = []
+        dedicated_labels: list[str] = []
+        for e in buff_entries:
+            if e["deprecated"] or school not in e["resistance_schools"]:
+                continue
+            all_fields.append(e["field"])
+            if e["field"] != "mark_of_the_wild":
+                dedicated_fields.append(e["field"])
+                if e["label"] and e["label"] not in dedicated_labels:
+                    dedicated_labels.append(e["label"])
+        if all_fields:
+            res_groups[school] = {
+                "all_fields": sorted(set(all_fields)),
+                "dedicated_fields": sorted(set(dedicated_fields)),
+                "dedicated_labels": sorted(set(dedicated_labels)),
+            }
+
+    # Build elixir_overwrites map
+    elixir_overwrites: dict[str, dict[str, Any]] = {}
+    for e in buff_entries:
+        if e["deprecated"] or not e["overwrites_stats"]:
+            continue
+        for sk, sv in e["overwrites_stats"].items():
+            prev = elixir_overwrites.get(sk)
+            if prev is None or sv > prev["value"]:
+                elixir_overwrites[sk] = {
+                    "field": e["field"],
+                    "label": e["label"],
+                    "value": int(sv),
+                    "spell_ids": sorted(
+                        ([e["spell_id"]] if e["spell_id"] else []) + e["rank_spell_ids"]
+                    ),
+                }
+    elixir_overwrites = dict(sorted(elixir_overwrites.items()))
+
+    # Build exclusivity_groups for debuffs
+    debuff_excl: dict[str, dict[str, Any]] = {}
+    for e in debuff_entries:
+        if e["deprecated"]:
+            continue
+        cat = e["category"]
+        if not cat:
+            continue
+        g = debuff_excl.setdefault(cat, {
+            "single_aura": False,
+            "fields": [],
+            "labels": [],
+            "spell_ids": [],
+        })
+        if e["single_aura"]:
+            g["single_aura"] = True
+        if e["field"] not in g["fields"]:
+            g["fields"].append(e["field"])
+        if e["label"] and e["label"] not in g["labels"]:
+            g["labels"].append(e["label"])
+        for sid in ([e["spell_id"]] if e["spell_id"] else []) + e["rank_spell_ids"]:
+            if sid not in g["spell_ids"]:
+                g["spell_ids"].append(sid)
+    for g in debuff_excl.values():
+        g["fields"].sort()
+        g["labels"].sort()
+        g["spell_ids"].sort()
+    debuff_excl = dict(sorted(debuff_excl.items()))
+
+    buffs_payload = {
+        "entries": buff_entries,
+        "exclusivity_groups": buff_excl,
+        "resistance_groups": res_groups,
+        "elixir_overwrites": elixir_overwrites,
+    }
+    debuffs_payload = {
+        "entries": debuff_entries,
+        "exclusivity_groups": debuff_excl,
+    }
+    return buffs_payload, debuffs_payload
+
 
 # Exact proto/common.proto enum AreaType (1..17)
 AREA_TYPE_NAMES: dict[int, str] = {
@@ -993,6 +1532,10 @@ def extract_wowsims(
             "temp_enchant_id": temp_ench_id,
             "potion_classes": sorted(int(x) for x in (c.get("potionClasses") or [])),
             "stats": stats,
+            "group_key": str(c.get("groupKey") or ""),
+            "group_name": str(c.get("groupName") or ""),
+            "counts_with_elixirs": bool(c.get("countsWithElixirs")),
+            "stacks_with_elixirs": bool(c.get("stacksWithElixirs")),
         }
         zone_stats = _extract_zone_stats(c.get("zoneStats"))
         if zone_stats:
@@ -1007,18 +1550,26 @@ def extract_wowsims(
     zones_out = _extract_zones(db)
     encounters_out = _extract_encounters(db, zones_out, npcs)
 
+    # 4c. Extract buff and debuff stacking/exclusivity rules from Go/TS manifests (when present)
+    buffs_out, debuffs_out = _extract_buffs_and_debuffs(wowsims_dir)
+
     # 5. Write deterministic JSON files under reference/wowsims/
     ws_dir = ref_dir / "wowsims"
     changed_files: list[str] = []
     data_changed = False
-    for fname, payload in (
+    outputs_to_write: list[tuple[str, Any]] = [
         ("items.json", items_out),
         ("enchants.json", enchants_out),
         ("consumables.json", consumables_out),
         ("presets.json", presets_out),
         ("zones.json", zones_out),
         ("encounters.json", encounters_out),
-    ):
+    ]
+    if buffs_out is not None:
+        outputs_to_write.append(("buffs.json", buffs_out))
+    if debuffs_out is not None:
+        outputs_to_write.append(("debuffs.json", debuffs_out))
+    for fname, payload in outputs_to_write:
         fpath = ws_dir / fname
         if _write_if_changed(fpath, _canonical_json(payload), dry_run=dry_run):
             changed_files.append(str(fpath))
@@ -1085,19 +1636,24 @@ def extract_wowsims(
 
     # Write meta.json ONLY when data changed or meta.json doesn't exist yet (no noisy commit ticks)
     meta_path = ws_dir / "meta.json"
+    counts_dict: dict[str, int] = {
+        "items": len(items_out),
+        "enchants": len(enchants_out),
+        "consumables": len(consumables_out),
+        "presets": len(presets_out),
+        "wcl_specs": len(by_spec),
+        "zones": len(zones_out),
+        "encounters": len(encounters_out),
+    }
+    if buffs_out is not None:
+        counts_dict["buffs"] = len(buffs_out["entries"])
+    if debuffs_out is not None:
+        counts_dict["debuffs"] = len(debuffs_out["entries"])
     meta_payload = {
         "schema_version": 1,
         "wowsims_commit": commit,
         "wowsims_tag": tag,
-        "counts": {
-            "items": len(items_out),
-            "enchants": len(enchants_out),
-            "consumables": len(consumables_out),
-            "presets": len(presets_out),
-            "wcl_specs": len(by_spec),
-            "zones": len(zones_out),
-            "encounters": len(encounters_out),
-        },
+        "counts": counts_dict,
         "unresolved_count": len(unresolved_all),
         "unresolved_sample": unresolved_all[:10],
     }
