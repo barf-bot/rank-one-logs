@@ -328,23 +328,49 @@ def _capture_expanded_section(page: Any, selector: str, out_path: Path, max_heig
     tag = loc.evaluate("el => el.tagName.toLowerCase()")
     if tag == "details":
         loc.evaluate("el => { el.open = true; }")
-    loc.scroll_into_view_if_needed(timeout=5000)
-    page.wait_for_timeout(300)
-    box = loc.bounding_box()
-    if not box or box["width"] < 20 or box["height"] < 20:
-        return False
-    # Capture crisp viewport-clipped region if section is very tall.
-    if box["height"] > max_height:
-        clip = {
-            "x": max(0.0, box["x"]),
-            "y": max(0.0, box["y"]),
-            "width": min(box["width"], page.viewport_size["width"]),
-            "height": max_height,
-        }
-        page.screenshot(path=str(out_path), full_page=True, clip=clip)
-    else:
-        loc.screenshot(path=str(out_path))
-    return True
+    page.evaluate(
+        """() => {
+            if (!document.getElementById('__capture_unstick')) {
+                const st = document.createElement('style');
+                st.id = '__capture_unstick';
+                st.textContent = '.toolbar-sticky { position: static !important; }';
+                document.head.appendChild(st);
+            }
+        }"""
+    )
+    try:
+        loc.scroll_into_view_if_needed(timeout=5000)
+        page.wait_for_timeout(300)
+        rect = loc.evaluate(
+            """el => {
+                const r = el.getBoundingClientRect();
+                return {
+                    x: r.left + window.scrollX,
+                    y: r.top + window.scrollY,
+                    width: r.width,
+                    height: r.height,
+                    docW: document.documentElement.scrollWidth,
+                    docH: document.documentElement.scrollHeight,
+                };
+            }"""
+        )
+        if not rect or rect["width"] < 20 or rect["height"] < 20:
+            return False
+        if rect["height"] > max_height:
+            clip_x = max(0.0, float(rect["x"]))
+            clip_y = max(0.0, float(rect["y"]))
+            clip_w = min(float(rect["width"]), max(1.0, float(rect["docW"]) - clip_x))
+            clip_h = min(float(max_height), float(rect["height"]), max(1.0, float(rect["docH"]) - clip_y))
+            page.screenshot(
+                path=str(out_path),
+                full_page=True,
+                clip={"x": clip_x, "y": clip_y, "width": clip_w, "height": clip_h},
+            )
+        else:
+            loc.screenshot(path=str(out_path))
+        return True
+    finally:
+        page.evaluate("() => { const st = document.getElementById('__capture_unstick'); if (st) st.remove(); }")
 
 
 def _capture_hover_tooltip(page: Any, out_path: Path) -> bool:
@@ -464,6 +490,7 @@ def capture_site(
                                 ("details.boss-drawer:has(.boss-pulls-strip)", "boss_drawer_prog"),
                                 ("details.boss-drawer:not(:has(.boss-mech-grid))", "boss_drawer_farm"),
                                 ("#player-action-table", "player_actions"),
+                                ("#dispel-discipline", "dispel_discipline"),
                                 ("#consumes-and-enchants", "consumes_enchants"),
                                 ("#raid-buffs-cooldowns", "buffs_cooldowns"),
                             ]

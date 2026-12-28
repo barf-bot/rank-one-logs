@@ -152,6 +152,11 @@ class TestUiReviewSkill(unittest.TestCase):
         self.assertIn("broken_images=1", summary)
         self.assertIn("wowhead_title_collisions=2", summary)
 
+        capture_src = (SKILL_DIR / "scripts" / "capture_ui.py").read_text(encoding="utf-8")
+        self.assertIn('("#dispel-discipline", "dispel_discipline")', capture_src)
+        self.assertIn(".toolbar-sticky { position: static !important; }", capture_src)
+        self.assertIn("window.scrollY", capture_src)
+
 
 if __name__ == "__main__":
     unittest.main()
