@@ -927,6 +927,14 @@ class RosterLookup:
         return f"{self.player_href_prefix.rstrip('/')}/{slug}.html"
 
 
+def short_player_name(name: str) -> str:
+    """Return only the first name token for compact display (e.g. 'Firedust Asheborn' -> 'Firedust')."""
+    clean = (name or "").strip()
+    if not clean:
+        return ""
+    return clean.split(None, 1)[0]
+
+
 def render_player_chip(
     name: str,
     roster: RosterLookup,
@@ -959,11 +967,13 @@ def render_player_chip(
         icon = role_icon_html(role, size, asset_prefix=asset_prefix, eager=eager) if role else icons.class_icon_html(cls, size, eager=eager)
     cls_attr = f"player-name cls-{cls}" if cls in CLASS_NAMES else "player-name"
     spec_attr = f' data-spec="{esc(spec)}"' if spec else ""
+    display_name = short_player_name(clean)
+    title_attr = f' title="{esc(clean)}"' if display_name != clean else ""
     resolved_href = href if href is not None else (roster.player_href(clean) if link else None)
     inner_name = (
-        f'<a class="{cls_attr}" href="{esc(resolved_href)}" data-player="{esc(clean)}"{spec_attr}>{esc(clean)}</a>'
+        f'<a class="{cls_attr}" href="{esc(resolved_href)}" data-player="{esc(clean)}"{spec_attr}{title_attr}>{esc(display_name)}</a>'
         if resolved_href
-        else f'<span class="{cls_attr}" data-player="{esc(clean)}"{spec_attr}>{esc(clean)}</span>'
+        else f'<span class="{cls_attr}" data-player="{esc(clean)}"{spec_attr}{title_attr}>{esc(display_name)}</span>'
     )
     return f'<span class="icon-inline nowrap">{icon}{inner_name}{suffix}</span>'
 
@@ -3872,7 +3882,7 @@ def render_raid_report_page(
         cls = roster.cls(pname)
         phref = roster.player_href(pname) or ""
         roster_opts.append(
-            f'<option value="{esc(pname)}" data-cls="{cls}" data-href="{esc(phref)}">{esc(pname)}</option>'
+            f'<option value="{esc(pname)}" data-cls="{cls}" data-href="{esc(phref)}">{esc(short_player_name(pname))}</option>'
         )
     player_select_html = (
         f'<label class="player-picker" title="Highlight a player across all tables">'

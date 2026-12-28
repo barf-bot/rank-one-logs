@@ -690,7 +690,8 @@ class TestBuildSite(unittest.TestCase):
             self.assertLess(bd.index('id="raid-mvps"'), bd.index('id="raid-debuffs-overview"'))
             self.assertLess(bd.index('href="#raid-mvps"'), bd.index('href="#raid-debuffs-overview"'))
             self.assertIn("Sunder / Expose Armor", bd)
-            self.assertIn("Firedust Asheborn", bd)
+            self.assertIn('data-player="Firedust Asheborn"', bd)
+            self.assertIn('title="Firedust Asheborn">Firedust</a>', bd)
             self.assertNotIn("Curse of Recklessness", bd)  # ZwGK8Ba6CNmJxYWv has 0 Warlocks
             self.assertIn("debuff-caster-head", bd)  # ZwGK8Ba6CNmJxYWv has backfilled trash casts
             spell_tags = _re.findall(r'<a\b[^>]*href="https://www\.wowhead\.com/forever/spell=[^"]*"[^>]*>', bd)
