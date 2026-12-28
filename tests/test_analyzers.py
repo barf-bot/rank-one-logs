@@ -1956,6 +1956,27 @@ class UtilityRaidBuffsTests(unittest.TestCase):
         clean_award = next(a for a in res["awards"] if a["award"] == "Cleanest Mechanics")
         self.assertEqual(clean_award["player"], "Clean Mage")
 
+    def test_boss_bottleneck_flattens_nested_parens_issue_18(self):
+        eout = {
+            "bundle": {"manifest": {"wipes": 0, "best_pull": {"kill": True}}},
+            "deaths": {"early_deaths_count": 1, "category_counts": {}},
+            "mechanics": {
+                "tank_swap": {},
+                "unified": [
+                    {
+                        "flagged": True,
+                        "ability": "Chilling Blade",
+                        "label": "TANK ONLY (NT HIT)",
+                        "ratio": None,
+                        "ratio_is_inf": False,
+                    }
+                ],
+            },
+        }
+        bn, ab = analyze.boss_bottleneck_detail(eout)
+        self.assertEqual(bn, "Chilling Blade · Tank only (NT hit)")
+        self.assertEqual(ab, "Chilling Blade")
+
 
 if __name__ == "__main__":
     unittest.main()

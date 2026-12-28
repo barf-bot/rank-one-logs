@@ -978,15 +978,20 @@ def render_boss_progression_page(
                 bs.td(bs.fmt_num(item["base_nt_dpm"]) if item["base_nt_dpm"] else '<span class="muted">-</span>', "right", sort_val=item["base_nt_dpm"] or 0),
             ]
             ratios_seq: list[float] = []
+            dpm_seq: list[float] = []
+            all_inf = True
             for rc, _rd in raid_cols:
                 m = item["by_rc"].get(rc)
                 if not m:
                     cells.append(bs.td('<span class="muted">-</span>', "right", sort_val=-1))
                     continue
+                if m["our_nt_dpm"] is not None:
+                    dpm_seq.append(float(m["our_nt_dpm"]))
                 if m["ratio_is_inf"]:
                     r_txt, r_cls, r_sort, bar_pct = "NEW!", "cell-bad", 999.0, 100.0
                     ratios_seq.append(10.0)
                 elif m["baseline_ratio"] is not None:
+                    all_inf = False
                     rv = float(m["baseline_ratio"])
                     ratios_seq.append(rv)
                     r_txt = f"{rv:.2f}x" if rv < 1.0 else f"{rv:.1f}x"
@@ -997,6 +1002,7 @@ def render_boss_progression_page(
                     else:
                         bar_pct = 33.3 + 66.7 * min(1.0, math.log(rv) / math.log(20.0))
                 else:
+                    all_inf = False
                     r_txt, r_cls, r_sort, bar_pct = bs.fmt_num(m["our_nt_dpm"]), "", float(m["our_nt_dpm"] or 0), 0.0
 
                 bar_cls = "bar-bad" if r_cls == "cell-bad" else ("bar-warn" if r_cls == "cell-warn" else "bar-good")
@@ -1017,8 +1023,9 @@ def render_boss_progression_page(
                 cells.append(bs.td(cell_html, "right", sort_val=r_sort))
 
             if len(raid_cols) >= 2:
-                if len(ratios_seq) >= 2 and ratios_seq[0] > 0:
-                    delta_pct = ((ratios_seq[-1] - ratios_seq[0]) / ratios_seq[0]) * 100.0
+                seq = dpm_seq if all_inf else ratios_seq
+                if len(seq) >= 2 and seq[0] > 0:
+                    delta_pct = ((seq[-1] - seq[0]) / seq[0]) * 100.0
                     if delta_pct <= -15.0:
                         t_html = bs.render_badge(f"↓ {abs(delta_pct):.0f}% better", "pill-kill")
                     elif delta_pct >= 15.0:
@@ -1027,7 +1034,7 @@ def render_boss_progression_page(
                         t_html = bs.render_badge("→ steady", "pill-neutral")
                     t_sort = delta_pct
                 else:
-                    t_html = '<span class="muted">-</span>'
+                    t_html = '<span class="muted">—</span>'
                     t_sort = 0.0
                 cells.append(bs.td(t_html, "left", sort_val=t_sort))
 

@@ -2179,6 +2179,8 @@ def _render_dispel_card_html(
         stats_bits.append(f'<span class="flag-warn"><strong>{slow_cnt}</strong> slow &gt;{ts:g}s</span>')
 
     active_disp = [p for p in participants if int(p["dispels"] or 0) > 0]
+    if any((p["status"] or "") == "praise" for p in active_disp):
+        stats_bits.append('<span class="muted" title="Standout dispeller">★ standout</span>')
     bozo = [p for p in participants if (p["status"] or "") == "bozo"]
     low = [p for p in participants if (p["status"] or "") == "low"]
     card_players: set[str] = set()
@@ -2317,10 +2319,11 @@ def _render_boss_dispels_block(
         )
         cards.append(chtml)
         players.update(cp)
+    grid_cls = "boss-dispel-grid is-single" if len(cards) == 1 else "boss-dispel-grid"
     return (
         f'<div class="boss-block">'
         f'<div class="boss-block-label">Dispels</div>'
-        f'<div class="boss-dispel-grid">{"".join(cards)}</div>'
+        f'<div class="{grid_cls}">{"".join(cards)}</div>'
         f"</div>",
         players,
     )
@@ -2354,11 +2357,13 @@ def _render_boss_performance_block(
             return ""
         if r["rank_pct"] is not None:
             rp = int(r["rank_pct"])
-            txt = f"{rp}" if r["bracket_pct"] is None else f"{rp} ({r['bracket_pct']})"
-            return f'<span class="parse-val {wcl_parse_class(rp)}">{esc(txt)}</span>'
+            has_br = r["bracket_pct"] is not None
+            txt = f"{rp}" if not has_br else f"{rp} ({r['bracket_pct']})"
+            ptip = "WCL All-Star Parse % (iLvl Bracket %)" if has_br else "WCL All-Star Parse %"
+            return f'<span class="parse-val {wcl_parse_class(rp)}" title="{ptip}">{esc(txt)}</span>'
         if r["bench_pct"] is not None:
             bp = round(float(r["bench_pct"]))
-            return f'<span class="parse-val {wcl_parse_class(bp)}">{bp}% T50</span>'
+            return f'<span class="parse-val {wcl_parse_class(bp)}" title="Compared to Top-50 baseline">{bp}% T50</span>'
         return ""
 
     players: set[str] = set()
@@ -2417,7 +2422,10 @@ def _render_boss_performance_block(
                 f'<span class="boss-meter-right">{parse_html}<span class="boss-meter-val">{dps_val:.0f}</span></span>'
                 f"</div></div>"
             )
-        sub_parts.append(f'<div class="boss-meter-grid">{"".join(meter_items)}</div>')
+        sub_parts.append(
+            '<div class="boss-meter-col-head"><span>DPS</span><span>Parse (iLvl) · Best DPS</span></div>'
+            f'<div class="boss-meter-grid">{"".join(meter_items)}</div>'
+        )
 
     # Merged Tank cards
     tank_perf_map = {r["player_name"]: r for r in perf_rows if r["role"] == "tank"}
@@ -3132,7 +3140,8 @@ def _render_raid_bosses_panel(
                 f'title="Click to inspect {esc(bname)} details">'
                 f'<div class="boss-compact-left">{b_ic}{b_name_html}</div>'
                 f'<div class="boss-compact-right">{res_badge}'
-                f'<span class="boss-dur">{esc(fmt_dur_s(dur_s))}</span>{delta_chip}{d_lbl}</div>'
+                f'<span class="boss-dur">{esc(fmt_dur_s(dur_s))}</span>{delta_chip}{d_lbl}'
+                f'<span class="boss-compact-chev" aria-hidden="true">▾</span></div>'
                 f"</article>"
             )
             continue
@@ -5457,6 +5466,14 @@ def _render_timeline_parts(
     return bar_html, ""
 
 
+def _strip_audit_trailing_date(title: str, audit_date: str) -> str:
+    t = str(title or "").strip()
+    d = str(audit_date or "").strip()
+    if d:
+        t = re.sub(r"\s*[—–\-]\s*" + re.escape(d) + r"\s*$", "", t)
+    return t
+
+
 def render_index_page(
     conn: sqlite3.Connection,
     raids: list[sqlite3.Row],
@@ -5551,10 +5568,11 @@ def render_index_page(
                 role_override=a["player_role"], cls_override=a["player_class"],
                 asset_prefix="./assets", link=False,
             )
+        clean_title = _strip_audit_trailing_date(a["title"] or "", a["audit_date"] or "")
         audit_title_html = re.sub(
             r"(\d{4}-\d{2}-\d{2})",
             r'<span class="nowrap">\1</span>',
-            esc(a["title"]),
+            esc(clean_title),
         )
         audit_items.append(
             f'<a class="audit-row zone-audit" href="./reports/{esc(a["slug"])}.html" data-zone="audit">'

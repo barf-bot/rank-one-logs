@@ -149,8 +149,14 @@ def boss_bottleneck_detail(eout: dict[str, Any]) -> tuple[str, str]:
     flags = [r for r in eout["mechanics"]["unified"] if r["flagged"]]
     if flags:
         top = flags[0]
-        r_s = f"{top['ratio']:.1f}x" if (top["ratio"] is not None and not top["ratio_is_inf"]) else top["label"]
-        return f"{top['ability']} ({r_s})", top["ability"]
+        if top["ratio"] is not None and not top["ratio_is_inf"]:
+            return f"{top['ability']} ({top['ratio']:.1f}x)", top["ability"]
+        lbl = str(top["label"] or "").strip()
+        if "(" in lbl:
+            if lbl.upper() == "TANK ONLY (NT HIT)":
+                lbl = "Tank only (NT hit)"
+            return f"{top['ability']} · {lbl}", top["ability"]
+        return f"{top['ability']} ({lbl})", top["ability"]
     st = eout["deaths"]["category_counts"].get("starved", 0)
     if st >= 2:
         return f"Healing gaps ({st} starved)", ""

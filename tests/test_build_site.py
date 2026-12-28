@@ -982,7 +982,7 @@ class TestBuildSite(unittest.TestCase):
 
             # Boss drawer dispel cards on both farm (Sylvestris) and prog (Wild King, Anara) bosses
             sylv_drawer = hy2.split('data-boss-drawer="boss-sylvestris-dusksong"', 1)[1].split('data-boss-drawer="', 1)[0]
-            sylv_disp = sylv_drawer.split('class="boss-dispel-grid"', 1)[1].split('class="boss-block-label">Performance', 1)[0]
+            sylv_disp = sylv_drawer.split('class="boss-dispel-grid', 1)[1].split('class="boss-block-label">Performance', 1)[0]
             self.assertIn("boss-dispel-card", sylv_disp)
             self.assertIn("All Capable", sylv_disp)
             self.assertIn("Bozo (0)", sylv_disp)
@@ -1160,6 +1160,42 @@ class TestBuildSite(unittest.TestCase):
         self.assertNotIn("0 dispels ·", row_html)
         self.assertIn("Mass Insect Swarm", row_html)
         self.assertIn("0 dispels (Council of Thorns)", row_html)
+
+    def test_layout_polish_and_trends_issue_18(self) -> None:
+        real_db = Path(__file__).resolve().parent.parent / "data" / "raids.sqlite"
+        if not real_db.is_file():
+            self.skipTest("data/raids.sqlite not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "_site"
+            build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
+
+            # Home audit title strips duplicate trailing date
+            home = (out_dir / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("audit — 2026-12-23", home)
+            self.assertIn("2026-12-23", home)
+
+            # Compact boss card chevron, single dispel grid class, Parse column hint
+            hy2 = (out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
+            self.assertIn("boss-compact-chev", hy2)
+            self.assertIn("boss-dispel-grid is-single", hy2)
+            self.assertIn("boss-meter-col-head", hy2)
+            self.assertIn("★ standout", hy2)
+
+            # Player Gear & Enchants strip uses 6/6 Std · Diff → and gear-strip-body
+            oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
+            self.assertIn("gear-strip-body", oj)
+            self.assertIn("6/6 Std", oj)
+            self.assertNotIn("6/6 Ench", oj)
+
+            # Boss Detail: NEW! -> NEW! trend computes raw NT/m delta (not dummy steady)
+            anara = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
+            if "NEW!" in anara:
+                new_rows = [
+                    tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", anara, re.S)
+                    if tr.count("NEW!") >= 2
+                ]
+                if new_rows:
+                    self.assertFalse(all("→ steady" in tr for tr in new_rows), new_rows[:2])
 
 
 if __name__ == "__main__":

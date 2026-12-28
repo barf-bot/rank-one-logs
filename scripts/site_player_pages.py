@@ -1505,7 +1505,7 @@ def render_player_career_page(
             if std_ench_done == 6 and miss_ench_count_diff > 0:
                 meta_bits.append(f"6/6 Std · {miss_ench_count_diff} missing")
             else:
-                meta_bits.append(f"{std_ench_done}/6 Ench")
+                meta_bits.append(f"{std_ench_done}/6 Std")
         gear_meta_txt = " · ".join(meta_bits)
         for d in diff_rows:
             eq_id = int(d["equipped_item_id"] or 0)
@@ -1542,7 +1542,7 @@ def render_player_career_page(
             )
         gear_link = '<a class="overview-card-link boss-jump" href="#gear-bis-diff" data-jump-target="gear-bis-diff">Diff →</a>'
     elif latest_gear_rows:
-        gear_meta_txt = f"{std_ench_done}/6 Ench" if std_ench_done is not None else ""
+        gear_meta_txt = f"{std_ench_done}/6 Std" if std_ench_done is not None else ""
         for gr in latest_gear_rows:
             eq_id = int(gr["item_id"] or 0)
             eq_nm = str(gr["item_name"] or "")
@@ -1583,7 +1583,7 @@ def render_player_career_page(
             ench_line = f'<div class="gear-ench-summary"><span class="cell-warn">Missing enchants:</span> {" · ".join(miss_ench_items)}</div>'
         else:
             ench_line = '<div class="gear-ench-summary"><span class="text-kill">All standard enchants applied!</span></div>'
-        gear_body = f'<div class="gear-icon-grid">{"".join(gear_tiles)}</div>{ench_line}'
+        gear_body = f'<div class="gear-strip-body"><div class="gear-icon-grid">{"".join(gear_tiles)}</div>{ench_line}</div>'
     else:
         gear_body = '<p class="overview-empty muted">No logged gear snapshot yet.</p>'
 
@@ -1591,7 +1591,7 @@ def render_player_career_page(
         f'<span class="overview-card-meta muted">{bs.esc(gear_meta_txt)}</span>'
         if gear_meta_txt and not gear_link
         else (
-            f'<span class="overview-card-meta muted">{bs.esc(gear_meta_txt)} {gear_link}</span>'
+            f'<span class="overview-card-meta muted">{bs.esc(gear_meta_txt)} · {gear_link}</span>'
             if gear_meta_txt
             else gear_link
         )
@@ -1832,7 +1832,7 @@ def render_player_career_page(
                     f'<a class="audit-row zone-audit" href="../reports/{bs.esc(a["slug"])}.html">'
                     f'<span class="pill pill-med">{bs.esc(klbl)}</span>'
                     f"{b_ic}"
-                    f'<span class="audit-title">{bs.esc(a["title"])}</span>'
+                    f'<span class="audit-title">{bs.esc(bs._strip_audit_trailing_date(a["title"] or "", a["audit_date"] or ""))}</span>'
                     f'<span class="audit-date">{bs.esc(a["audit_date"] or "")}</span>'
                     f"</a>"
                 )
