@@ -1215,7 +1215,6 @@ def render_boss_progression_page(
                 p_html, p_sort = _parse_cell(r)
                 d_trs.append(bs.tr_row([
                     bs.td(bs.render_player_chip(r["player_name"], global_roster, icons, size=15, role_override="dps", cls_override=r["class"], spec_override=r["spec"], asset_prefix="../assets"), "left", "cell-player", sort_val=r["player_name"].lower()),
-                    bs.td(bs.render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
                     bs.td(p_html, "right", sort_val=p_sort),
                     bs.td(f"<strong>{r['best_dps']:.0f}</strong>" if r["best_dps"] is not None else "-", "right", sort_val=r["best_dps"] or 0),
                     bs.td(f"{r['boss_dps']:.0f}" if r["boss_dps"] is not None else "-", "right", sort_val=r["boss_dps"] or 0),
@@ -1225,7 +1224,7 @@ def render_boss_progression_page(
             rec_parts.append(
                 '<h4 class="sub-banner">Guild Best DPS Records</h4>'
                 + bs.render_data_table(
-                    [("Player", "left"), ("Spec", "left"), ("Parse", "right"), ("Best DPS", "right"), ("Boss DPS", "right"), ("Active%", "right"), ("Raid", "left")],
+                    [("Player", "left"), ("Parse", "right"), ("Best DPS", "right"), ("Boss DPS", "right"), ("Active%", "right"), ("Raid", "left")],
                     d_trs,
                 )
             )
@@ -1236,7 +1235,6 @@ def render_boss_progression_page(
                 p_html, p_sort = _parse_cell(r)
                 h_trs.append(bs.tr_row([
                     bs.td(bs.render_player_chip(r["player_name"], global_roster, icons, size=15, role_override="healer", cls_override=r["class"], spec_override=r["spec"], asset_prefix="../assets"), "left", "cell-player", sort_val=r["player_name"].lower()),
-                    bs.td(bs.render_spec_cell(r["spec"], r["class"], icons, show_icon=False), "left"),
                     bs.td(p_html, "right", sort_val=p_sort),
                     bs.td(f"<strong>{r['best_hps']:.0f}</strong>" if r["best_hps"] is not None else "-", "right", sort_val=r["best_hps"] or 0),
                     bs.td(f"{r['overheal_pct']:.0f}%" if r["overheal_pct"] is not None else "-", "right", sort_val=r["overheal_pct"] or 0),
@@ -1246,7 +1244,7 @@ def render_boss_progression_page(
             rec_parts.append(
                 '<h4 class="sub-banner">Guild Best Healer Records</h4>'
                 + bs.render_data_table(
-                    [("Healer", "left"), ("Spec", "left"), ("Parse", "right"), ("Best HPS", "right"), ("OH%", "right"), ("Dispels", "right"), ("Raid", "left")],
+                    [("Healer", "left"), ("Parse", "right"), ("Best HPS", "right"), ("OH%", "right"), ("Dispels", "right"), ("Raid", "left")],
                     h_trs,
                 )
             )

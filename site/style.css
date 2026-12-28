@@ -516,6 +516,62 @@ td.align-right .cell-line {
   border-color: var(--gold);
 }
 
+/* Spec-Icon Filter Strip inside sticky toolbar */
+.toolbar-spec-row {
+  padding-top: 0;
+  padding-bottom: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.spec-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+.spec-filter-label {
+  font-size: 0.679rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-right: 3px;
+}
+.spec-filter-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(148, 163, 184, 0.24);
+  margin: 0 4px;
+}
+.spec-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: #171e2d;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease, opacity 120ms ease;
+}
+.spec-filter-btn:hover {
+  border-color: var(--gold);
+  background: rgba(212, 168, 83, 0.14);
+}
+.spec-filter-btn.is-active {
+  border-color: var(--gold-bright);
+  background: rgba(212, 168, 83, 0.24);
+  box-shadow: 0 0 0 1px rgba(212, 168, 83, 0.45);
+}
+.spec-filter-bar.has-active .spec-filter-btn:not(.is-active) {
+  opacity: 0.48;
+}
+.spec-filter-bar.has-active .spec-filter-btn:not(.is-active):hover {
+  opacity: 0.92;
+}
+
 /* Index page */
 .index-main {
   padding-top: 20px;
@@ -1416,7 +1472,8 @@ details.has-player-match:not([open]) {
   border-color: rgba(232, 198, 124, 0.50);
 }
 
-tr.player-highlight {
+tr.player-highlight,
+tr.spec-highlight {
   background: rgba(212, 168, 83, 0.18) !important;
   box-shadow: inset 3px 0 0 var(--gold-bright);
 }
@@ -1425,9 +1482,15 @@ tr.boss-focus-row {
   box-shadow: inset 3px 0 0 var(--zone-accent);
   scroll-margin-top: 56px;
 }
-.player-name.is-highlighted {
+.player-name.is-highlighted,
+.player-name.is-spec-highlighted {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.filterable-card.spec-highlight {
+  background: rgba(212, 168, 83, 0.12);
+  border-color: rgba(212, 168, 83, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.25);
 }
 
 /* Editorial Annotations (raid/boss/player coaching callouts) */
@@ -2893,6 +2956,611 @@ tr.is-hidden,
   color: var(--gold-bright);
 }
 
+.filterable-card.player-highlight {
+  background: rgba(212, 168, 83, 0.12);
+  border-color: rgba(212, 168, 83, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.25);
+}
+.filterable-card.is-filtered-out {
+  display: none;
+}
+
+/* Shared Panel Chrome (Top Priorities, Raid Bosses, MVPs) */
+.prio-overview-panel,
+.boss-overview-panel,
+.mvp-overview-panel {
+  background: #141a27;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px 13px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.panel-title {
+  font-size: 0.786rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+}
+
+/* Top Priorities — HIGH+ dense 3-column horizontal cards */
+.prio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.prio-card {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.15fr) minmax(210px, 0.85fr) minmax(260px, 1.25fr);
+  gap: 12px 16px;
+  align-items: center;
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--wipe);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  min-width: 0;
+}
+.prio-card.tone-warn { border-left-color: var(--warn); }
+.prio-lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.prio-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  padding-top: 1px;
+}
+.prio-icon .wow-icon {
+  border-radius: 5px;
+}
+.prio-lead-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.prio-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.prio-boss-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-decoration: none;
+}
+a.prio-boss-link:hover {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+.prio-title {
+  font-size: 0.964rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f8fafc;
+}
+.prio-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.prio-offenders {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+.prio-offender-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.786rem;
+  min-width: 0;
+}
+.prio-offender-val {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #ffb3b3;
+}
+.prio-offender-fallback {
+  font-size: 0.786rem;
+}
+.prio-fix {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.821rem;
+  line-height: 1.38;
+  color: var(--text-dim);
+  min-width: 0;
+}
+.prio-fix-line {
+  color: var(--text-dim);
+}
+
+/* Raid Bosses — stacked detailed + compact cards & toggleable drawers */
+.boss-card-grid {
+  display: grid;
+  gap: 8px;
+}
+.boss-grid-detailed {
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+}
+.boss-grid-compact {
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+}
+.boss-card-grid + .boss-card-grid {
+  margin-top: 8px;
+}
+.boss-card {
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.boss-card:hover {
+  border-color: var(--border-strong);
+  background: #1b2436;
+}
+.boss-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.boss-card.tone-good { border-top-color: var(--kill); }
+.boss-card.tone-warn { border-top-color: var(--warn); }
+.boss-card.tone-bad  { border-top-color: var(--wipe); }
+.boss-card.is-expanded {
+  border-color: rgba(212, 168, 83, 0.65);
+  background: rgba(212, 168, 83, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.28);
+}
+.boss-card-detailed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.boss-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.boss-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.boss-card-name {
+  font-size: 0.893rem;
+  font-weight: 700;
+  color: #f8fafc;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.boss-card-name:hover {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+.boss-card-res {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.boss-dur {
+  font-size: 0.786rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.boss-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.boss-deaths {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.boss-bn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.boss-bn-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.786rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.boss-offenders {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.boss-offender-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+.boss-offender-val {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.boss-card-cue {
+  margin-top: auto;
+  font-size: 0.679rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: right;
+}
+.boss-card.is-expanded .boss-card-cue {
+  color: var(--gold-bright);
+}
+.boss-card-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+}
+.boss-compact-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.boss-compact-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+}
+.boss-drawers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.boss-drawers:has(> .boss-drawer[open]) {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.boss-drawer:not([open]) {
+  display: none;
+}
+
+/* MVPs & Prep Summary Card Panel */
+.mvp-awards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.mvp-award-card {
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.mvp-award-label {
+  font-size: 0.679rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.mvp-award-player {
+  font-size: 0.893rem;
+  font-weight: 700;
+}
+.mvp-award-detail {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  line-height: 1.35;
+}
+.mvp-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.mvp-ranks-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mvp-ranks-label {
+  font-size: 0.714rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.mvp-ranks-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mvp-rank-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #171e2d;
+  border: 1px solid var(--border);
+  font-size: 0.786rem;
+}
+.mvp-score {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.714rem;
+  margin-left: 2px;
+}
+
+/* Consumes & Enchants — exception-first player cards + Prep OK strip */
+.prep-grid-exceptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+.prep-card {
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--warn);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.prep-card.tone-bad { border-top-color: var(--wipe); }
+.prep-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.857rem;
+}
+.prep-pots {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+}
+.prep-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.prep-metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.786rem;
+}
+.prep-metric-row.is-ok .prep-label {
+  color: var(--text-muted);
+}
+.prep-metric-row.is-warn .prep-label {
+  color: #ffea9e;
+  font-weight: 600;
+}
+.prep-metric-row.is-bad .prep-label {
+  color: #ffb3b3;
+  font-weight: 700;
+}
+.prep-label {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  min-width: 62px;
+}
+.prep-val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.prep-ench-miss {
+  font-size: 0.714rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 165px;
+}
+.prep-ok-strip {
+  margin-top: 10px;
+  padding: 9px 11px;
+  background: #141a27;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-left: 3px solid var(--kill);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.prep-ok-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #79f2be;
+  flex-shrink: 0;
+}
+.prep-ok-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.prep-ok-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  font-size: 0.786rem;
+}
+
+/* Raid Buffs & Cooldowns — cards + number-only pills */
+.utility-block + .utility-block {
+  margin-top: 12px;
+}
+.buff-card-grid,
+.cd-card-grid {
+  display: grid;
+  gap: 8px;
+}
+.buff-grid-detailed {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.buff-grid-compact {
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+}
+.buff-card-grid + .buff-card-grid {
+  margin-top: 8px;
+}
+.cd-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+.buff-card,
+.cd-card {
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.buff-card.tone-good { border-top-color: var(--kill); }
+.buff-card.tone-warn, .cd-card.tone-warn { border-top-color: var(--warn); }
+.buff-card.tone-bad  { border-top-color: var(--wipe); }
+.buff-card.tone-good .debuff-uptime { color: #79f2be; }
+.buff-card.tone-warn .debuff-uptime { color: #ffea9e; }
+.buff-card.tone-bad  .debuff-uptime { color: #ffb3b3; }
+.buff-issues,
+.cd-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.786rem;
+}
+.buff-issue-row,
+.cd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.buff-issue-tag {
+  font-size: 0.714rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.cd-meta {
+  font-size: 0.714rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cd-val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.cd-stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.cd-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #171e2d;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 0.821rem;
+}
+.cd-stat-label {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.cd-stat-val {
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
 @media (max-width: 1239px) {
   .player-overview-grid {
     grid-template-columns: minmax(260px, 0.9fr) minmax(340px, 1.3fr);
@@ -2910,8 +3578,25 @@ tr.is-hidden,
   .delta-banner-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .debuff-card-grid {
+  .debuff-card-grid,
+  .boss-grid-detailed,
+  .boss-grid-compact,
+  .mvp-awards-grid,
+  .prep-grid-exceptions,
+  .buff-grid-detailed,
+  .buff-grid-compact,
+  .cd-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prio-card {
+    grid-template-columns: 1fr;
+  }
+  .prio-offenders {
+    padding: 6px 0;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
   .toolbar-jumps {
     order: 3;

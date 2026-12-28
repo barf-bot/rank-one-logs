@@ -294,7 +294,12 @@ class TestBuildSite(unittest.TestCase):
                 if "report-section" in str(d["class"]):
                     self.assertEqual(d["default_open"], "false", f"{d['id']} should default collapsed")
             self.assertNotIn('id="gear-enchant-exceptions"', rep_html)
-            self.assertIn('id="master-raid-readiness-matrix"', rep_html)
+            self.assertNotIn('id="master-raid-readiness-matrix"', rep_html)
+            self.assertNotIn('id="raid-boss-scorecard"', rep_html)
+            self.assertNotIn('id="farm-bosses-summary"', rep_html)
+            self.assertIn('id="raid-bosses"', rep_html)
+            self.assertIn('id="consumes-and-enchants"', rep_html)
+            self.assertIn('id="spec-filter-bar"', rep_html)
             self.assertIn("tldr-prep-bar", rep_html)
             open_h3 = [d for d in parser.details if "sub-section" in str(d["class"]) and d["open"]]
             self.assertEqual(open_h3, [])
@@ -378,7 +383,21 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("WCL: ZwGK8Ba6CNmJxYWv", bd)
             self.assertNotIn("zone-chip", bd)
             self.assertNotIn("Verified Finding", bd)
-            self.assertLess(bd.index(">Owner(s)<"), bd.index(">Problem<"))
+            # Reworked Raid Report card panels & no redundant Spec column
+            self.assertIn('id="top-priorities"', bd)
+            self.assertIn("prio-card", bd)
+            self.assertIn("prio-offenders", bd)
+            self.assertIn("prio-fix", bd)
+            self.assertIn('id="raid-bosses"', bd)
+            self.assertIn("boss-card", bd)
+            self.assertIn("boss-drawer", bd)
+            self.assertIn('id="raid-mvps"', bd)
+            self.assertIn("mvp-award-card", bd)
+            self.assertIn('id="spec-filter-bar"', bd)
+            self.assertIn("spec-filter-btn", bd)
+            self.assertNotIn('id="raid-boss-scorecard"', bd)
+            self.assertNotIn('id="farm-bosses-summary"', bd)
+            self.assertNotIn(">Spec<", bd)
 
             aud = (out_dir / "reports" / "2026-12-23-sonya-illinari-audit-ZwGK8Ba6CNmJxYWv.html").read_text(encoding="utf-8")
             self.assertIn("468.3", aud)
@@ -411,10 +430,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("kpi-bench", bd)
             self.assertNotIn('id="gear-enchant-exceptions"', bd)
             self.assertNotIn("mobile-cards", bd)
-            # Check death clustering on Hyjal (LaRBjCkPzcYJXM43) and condensed cooldowns
+            # Check death clustering on Hyjal (LaRBjCkPzcYJXM43)
             hy = (out_dir / "reports" / "2026-12-20-hyjal-summit-LaRBjCkPzcYJXM43.html").read_text(encoding="utf-8")
             self.assertIn("death-cluster-row", hy)
-            self.assertIn("routine cooldown(s) fully used", hy)
+            self.assertNotIn("routine cooldown(s) fully used", hy)
 
             # Delta vs. Last Raid banner removed from raid report pages
             hy1 = (out_dir / "reports" / "2026-12-13-hyjal-summit-KLkwACdrxhWfGYZ1.html").read_text(encoding="utf-8")
@@ -444,7 +463,7 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("All consumable categories ≥70% avg", p_barf)
             self.assertNotIn("consume-mini-table", p_barf)
             self.assertIn("wow-icon-item", p_ill)
-            self.assertIn("wow-icon-item", bd)
+            self.assertNotIn("wow-icon-item", bd)  # iLvl weak-slot gear popovers removed from Consumes & Enchants
             self.assertNotIn("kpi-bench", p_barf)
             self.assertIn("Avg Avoidable / Raid", p_barf)
             self.assertIn("Hyjal", p_barf)
@@ -574,27 +593,35 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("wow-icon-item", b_anara)
             self.assertIn("Need", b_anara)
             self.assertNotIn(">Trinket 1<", b_anara)
+            self.assertNotIn(">Spec<", b_anara)
             self.assertIn("wow-icon-spec", b_anara)
 
-            # Raid Report UI review fixes (P1 + P2)
+            # Raid Report card-first rework checks (Consumes & Enchants, Buffs & Cooldowns, Boss Cards)
             self.assertIn("pill-close", bd)
             self.assertIn("9 boss melee hits while armor shredded", bd)
             self.assertIn("Ench 7/10 raiders", bd)
             self.assertIn("flask drop (best pull)", bd)
             self.assertIn("no oil/stone", bd)
             self.assertIn("bar-track-empty", bd)
-            self.assertIn("Dur (Ref Med)", bd)
-            self.assertIn("prev 20.6%", bd)
-            self.assertIn("(3.0/p)", bd)
-            self.assertIn("Active (Alive)", bd)
-            self.assertIn("cell-bad", bd)
+            ce_slice = bd.split('id="consumes-and-enchants"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("Consumes &amp; Enchants", ce_slice)
+            self.assertIn("prep-grid-exceptions", ce_slice)
+            self.assertIn("prep-card", ce_slice)
+            self.assertNotIn(">iLvl<", ce_slice)
+            self.assertNotIn("Active (Alive)", ce_slice)
+            self.assertNotIn(">Early D<", ce_slice)
             self.assertIn("buff gap", bd)
             self.assertNotIn("Buffs · CD Exceptions", bd)
+            bc_slice = bd.split('id="raid-buffs-cooldowns"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("buff-card", bc_slice)
+            self.assertIn("Innervate", bc_slice)
+            self.assertIn("/pull", bc_slice)
+            self.assertIn("cd-card tone-neutral", bc_slice)
+            self.assertIn("Battle Rezzes", bc_slice)
+            for hidden_cd in ("Lay on Hands", "Tranquility", "Blessing of Protection", "Ice Block"):
+                self.assertNotIn(hidden_cd, bc_slice)
             self.assertIn("spell_shadow_ragingscream.jpg", bd)  # Shadow Protection icon in fix text
             self.assertIn("ability_rogue_shadowstrike.jpg", bd)  # Shadow Strike icon in fix text
-            self.assertIn("ench-rep-only", bd)
-            self.assertIn("metric-cell-stack", bd)
-            self.assertIn("metric-pair", bd)
             self.assertIn("pull-ref-link", bd)
             self.assertIn("Cut early deaths on", bd)
 
@@ -677,6 +704,15 @@ class TestBuildSite(unittest.TestCase):
             hy2 = hy2_path.read_text(encoding="utf-8")
             self.assertNotIn("Fastest Kill", hy2)
             self.assertIn("raid-summary-strip tiles-3", hy2)
+            self.assertIn("boss-grid-detailed", hy2)
+            self.assertIn("boss-grid-compact", hy2)
+            hy2_ce = hy2.split('id="consumes-and-enchants"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("prep-ok-strip", hy2_ce)
+            hy2_bc = hy2.split('id="raid-buffs-cooldowns"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("Battle Rezzes", hy2_bc)
+            self.assertIn("Soulstones", hy2_bc)
+            for hidden_cd in ("Lay on Hands", "Tranquility", "Blessing of Protection", "Ice Block"):
+                self.assertNotIn(hidden_cd, hy2_bc)
             panel = hy2.split('id="raid-debuffs-overview"', 1)[1].split("</section>", 1)[0]
             self.assertNotIn("debuff-totals", panel)
             self.assertNotIn("debuff-cast-sub", panel)

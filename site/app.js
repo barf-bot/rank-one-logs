@@ -134,8 +134,192 @@
 
   // Player highlighter + optional Filter-Only mode (persisted across reports via localStorage)
   let currentHighlightPlayer = "";
+  let activeSpecFilter = "";
   let filterOnlyMode = false;
   const STORAGE_FILTER_KEY = "rankOneFilterOnly";
+
+  function clearSpecFilterUI() {
+    activeSpecFilter = "";
+    const bar = document.getElementById("spec-filter-bar");
+    if (bar) {
+      bar.classList.remove("has-active");
+      bar.querySelectorAll(".spec-filter-btn").forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+    }
+    document.querySelectorAll(".player-name.is-spec-highlighted").forEach((sp) => {
+      sp.classList.remove("is-spec-highlighted");
+    });
+    document.querySelectorAll("tr.spec-highlight").forEach((tr) => tr.classList.remove("spec-highlight"));
+    document.querySelectorAll(".filterable-card.spec-highlight").forEach((c) => c.classList.remove("spec-highlight"));
+    document.querySelectorAll("details.has-spec-match").forEach((d) => d.classList.remove("has-spec-match"));
+  }
+
+  function applySpecFilter(spec) {
+    if (!spec) {
+      clearSpecFilterUI();
+      document.querySelectorAll("tr.is-filtered-out").forEach((tr) => tr.classList.remove("is-filtered-out"));
+      document.querySelectorAll(".filterable-card.is-filtered-out").forEach((c) => c.classList.remove("is-filtered-out"));
+      document.querySelectorAll("details.is-filtered-out").forEach((d) => d.classList.remove("is-filtered-out"));
+      document.body.classList.remove("is-player-filtered");
+      updatePlayerFocusUI(currentHighlightPlayer);
+      return;
+    }
+
+    // Clear single-player highlight cleanly when filtering by spec
+    if (currentHighlightPlayer) {
+      currentHighlightPlayer = "";
+      const select = document.getElementById("player-select");
+      if (select) select.value = "";
+      document.querySelectorAll("tr.player-highlight").forEach((tr) => tr.classList.remove("player-highlight"));
+      document.querySelectorAll(".player-name.is-highlighted").forEach((sp) => sp.classList.remove("is-highlighted"));
+      document.querySelectorAll("details.has-player-match").forEach((d) => d.classList.remove("has-player-match"));
+      document.querySelectorAll(".filterable-card.player-highlight, .debuff-card.player-highlight").forEach((c) => c.classList.remove("player-highlight"));
+    }
+
+    clearSpecFilterUI();
+    document.querySelectorAll("tr.is-filtered-out").forEach((tr) => tr.classList.remove("is-filtered-out"));
+    document.querySelectorAll(".filterable-card.is-filtered-out, .debuff-card.is-filtered-out").forEach((c) => c.classList.remove("is-filtered-out"));
+    document.querySelectorAll("details.is-filtered-out").forEach((d) => d.classList.remove("is-filtered-out"));
+
+    activeSpecFilter = spec;
+    const bar = document.getElementById("spec-filter-bar");
+    let specLabel = spec;
+    if (bar) {
+      bar.classList.add("has-active");
+      bar.querySelectorAll(".spec-filter-btn").forEach((b) => {
+        const match = b.dataset.specFilter === spec;
+        b.classList.toggle("is-active", match);
+        b.setAttribute("aria-pressed", match ? "true" : "false");
+        if (match && b.dataset.specLabel) specLabel = b.dataset.specLabel;
+      });
+    }
+
+    const token = "|" + spec + "|";
+    let matches = 0;
+    document.querySelectorAll("tr[data-specs]").forEach((tr) => {
+      if (tr.dataset.specs.includes(token)) {
+        tr.classList.add("spec-highlight");
+        matches += 1;
+      } else {
+        tr.classList.add("is-filtered-out");
+      }
+    });
+    document.querySelectorAll(".filterable-card[data-specs]").forEach((c) => {
+      if (c.dataset.specs.includes(token)) {
+        c.classList.add("spec-highlight");
+        matches += 1;
+      } else {
+        c.classList.add("is-filtered-out");
+      }
+    });
+    document.querySelectorAll(".player-name[data-spec]").forEach((sp) => {
+      if (sp.dataset.spec === spec) {
+        sp.classList.add("is-spec-highlighted");
+      }
+    });
+    document.querySelectorAll("details[data-specs]").forEach((d) => {
+      if (d.dataset.specs.includes(token)) {
+        d.classList.add("has-spec-match");
+      }
+    });
+
+    const filterBtn = document.getElementById("btn-filter-player");
+    const focusBar = document.getElementById("player-focus-bar");
+    if (filterBtn) filterBtn.hidden = true;
+    if (focusBar) {
+      focusBar.textContent = "";
+      const left = document.createElement("div");
+      left.className = "player-focus-info";
+      const lbl = document.createElement("span");
+      lbl.className = "muted";
+      lbl.textContent = "Filtered by spec:";
+      left.appendChild(lbl);
+      const nm = document.createElement("strong");
+      nm.textContent = specLabel;
+      left.appendChild(nm);
+      const stats = document.createElement("span");
+      stats.className = "meta-chip";
+      stats.textContent = `${matches} ${matches === 1 ? "match" : "matches"}`;
+      left.appendChild(stats);
+      const right = document.createElement("div");
+      right.className = "player-focus-actions";
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "btn btn-sm";
+      clearBtn.textContent = "Clear";
+      clearBtn.addEventListener("click", () => applySpecFilter(""));
+      right.appendChild(clearBtn);
+      focusBar.appendChild(left);
+      focusBar.appendChild(right);
+      focusBar.hidden = false;
+    }
+    document.body.classList.add("is-player-filtered");
+  }
+
+  function initSpecFilter() {
+    const bar = document.getElementById("spec-filter-bar");
+    if (!bar) return;
+    bar.querySelectorAll(".spec-filter-btn[data-spec-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sp = btn.dataset.specFilter || "";
+        applySpecFilter(activeSpecFilter === sp ? "" : sp);
+      });
+    });
+  }
+
+  function initBossCardDrawers() {
+    const cards = Array.from(document.querySelectorAll(".boss-card[data-boss-toggle]"));
+    const drawers = Array.from(document.querySelectorAll("details.boss-drawer[data-boss-drawer]"));
+    if (!cards.length || !drawers.length) return;
+
+    const cardBySlug = new Map();
+    cards.forEach((c) => cardBySlug.set(c.dataset.bossToggle, c));
+
+    function syncCard(slug, isOpen) {
+      const card = cardBySlug.get(slug);
+      if (!card) return;
+      card.classList.toggle("is-expanded", isOpen);
+      card.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    drawers.forEach((d) => {
+      syncCard(d.dataset.bossDrawer, d.open);
+      d.addEventListener("toggle", () => {
+        syncCard(d.dataset.bossDrawer, d.open);
+      });
+    });
+
+    function toggleSlug(slug, keepOthers) {
+      const target = document.getElementById(slug);
+      if (!target || target.tagName !== "DETAILS") return;
+      const willOpen = !target.open;
+      if (willOpen && !keepOthers) {
+        drawers.forEach((d) => {
+          if (d !== target && d.open) d.open = false;
+        });
+      }
+      target.open = willOpen;
+      if (willOpen) {
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("click", (ev) => {
+        if (ev.target.closest("a, button, summary, details")) return;
+        toggleSlug(card.dataset.bossToggle, ev.shiftKey);
+      });
+      card.addEventListener("keydown", (ev) => {
+        if (ev.target !== card) return;
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          toggleSlug(card.dataset.bossToggle, ev.shiftKey);
+        }
+      });
+    });
+  }
 
   function updatePlayerFocusUI(name) {
     const select = document.getElementById("player-select");
@@ -208,14 +392,17 @@
   }
 
   function applyPlayerHighlight(name) {
+    if (name && activeSpecFilter) {
+      clearSpecFilterUI();
+    }
     currentHighlightPlayer = name || "";
     document.querySelectorAll("tr.player-highlight").forEach((tr) => tr.classList.remove("player-highlight"));
     document.querySelectorAll("tr.is-filtered-out").forEach((tr) => tr.classList.remove("is-filtered-out"));
     document.querySelectorAll(".player-name.is-highlighted").forEach((sp) => sp.classList.remove("is-highlighted"));
     document.querySelectorAll("details.has-player-match").forEach((d) => d.classList.remove("has-player-match"));
     document.querySelectorAll("details.is-filtered-out").forEach((d) => d.classList.remove("is-filtered-out"));
-    document.querySelectorAll(".debuff-card.player-highlight").forEach((c) => c.classList.remove("player-highlight"));
-    document.querySelectorAll(".debuff-card.is-filtered-out").forEach((c) => c.classList.remove("is-filtered-out"));
+    document.querySelectorAll(".debuff-card.player-highlight, .filterable-card.player-highlight").forEach((c) => c.classList.remove("player-highlight"));
+    document.querySelectorAll(".debuff-card.is-filtered-out, .filterable-card.is-filtered-out").forEach((c) => c.classList.remove("is-filtered-out"));
 
     if (!name) {
       filterOnlyMode = false;
@@ -248,7 +435,7 @@
         d.classList.add("is-filtered-out");
       }
     });
-    document.querySelectorAll(".debuff-card[data-players]").forEach((c) => {
+    document.querySelectorAll(".debuff-card[data-players], .filterable-card[data-players]").forEach((c) => {
       if (c.dataset.players.includes(token)) {
         c.classList.add("player-highlight");
       } else if (filterOnlyMode) {
@@ -539,7 +726,9 @@
   function init() {
     initLocalTimes();
     initReportControls();
+    initBossCardDrawers();
     initPlayerPicker();
+    initSpecFilter();
     initSortableTables();
     initIndexFilters();
     initRosterFilters();

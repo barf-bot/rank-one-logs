@@ -461,9 +461,8 @@ def capture_site(
                         expanded_targets: list[tuple[str, str]] = []
                         if kind == "raid_report":
                             expanded_targets = [
-                                ("#top-priorities", "priorities"),
-                                ("#raid-boss-scorecard", "scorecard"),
-                                ("#master-raid-readiness-matrix", "readiness_matrix"),
+                                ("#consumes-and-enchants", "consumes_enchants"),
+                                ("#raid-buffs-cooldowns", "buffs_cooldowns"),
                             ]
                         elif kind == "player":
                             expanded_targets = [
