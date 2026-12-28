@@ -522,7 +522,7 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                             labels = "/".join(sorted({lbl for _, lbl in ow_hit}))
                             stacking_notes.append(f"{cm['name']} overwritten by {labels}")
                         else:
-                            parts = ", ".join(f"{sk.upper()} by {lbl}" for sk, lbl in ow_hit)
+                            parts = ", ".join(f"{sk.upper()} overwritten by {lbl}" for sk, lbl in ow_hit)
                             suffix = "; keeps crit" if has_crit_bonus else ""
                             stacking_notes.append(f"{cm['name']} ({parts}{suffix})")
 

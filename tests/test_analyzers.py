@@ -1807,7 +1807,7 @@ class UtilityRaidBuffsTests(unittest.TestCase):
         mag_notes = "; ".join(by_n["Mag"]["stacking_notes"])
         self.assertIn("Scroll of Intellect IV overwritten by Arcane Intellect", mag_notes)
         self.assertNotIn("Cat Familiar", mag_notes)
-        self.assertIn("Elixir of the Owl (INT by Arcane Intellect; keeps crit)", mag_notes)
+        self.assertIn("Elixir of the Owl (INT overwritten by Arcane Intellect; keeps crit)", mag_notes)
         # Non-stacking crit elixirs flagged on Rogue
         rog_notes = "; ".join(by_n["Rog"]["stacking_notes"])
         self.assertIn("Non-stacking Critical Strike: Elixir of the Grizzly + Elixir of the Mongoose", rog_notes)

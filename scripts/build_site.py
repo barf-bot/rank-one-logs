@@ -3327,7 +3327,7 @@ def _render_readiness_section(
             if miss_std:
                 ench_val = f'<span class="flag-warn">{ench_done}/6</span> <span class="prep-ench-miss">{esc(miss_std)}</span>'
             elif miss_rep:
-                ench_val = f'<span>{ench_done}/6</span> <span class="muted prep-ench-miss">Rep: {esc(miss_rep)}</span>'
+                ench_val = f'<span>{ench_done}/6</span> <span class="muted prep-ench-miss" title="Missing reputation-gated enchant: {esc(miss_rep)}">Rep ench: {esc(miss_rep)}</span>'
             else:
                 ench_val = f'<span class="muted">{ench_done}/6</span>'
 

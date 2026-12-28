@@ -72,6 +72,47 @@ def _avg(vals: list[float]) -> float | None:
     return (sum(vals) / len(vals)) if vals else None
 
 
+ELIX_TARGET_PCT = 80.0
+ELIX_BAD_PCT = 50.0
+FOOD_TARGET_PCT = 75.0
+FOOD_BAD_PCT = 50.0
+OIL_TARGET_PCT = 70.0
+OIL_BAD_PCT = 30.0
+COMBAT_RATE_TARGET_PCT = 70.0
+COMBAT_RATE_BAD_PCT = 40.0
+
+_COMBAT_POT_KEYS = frozenset({"dps_potion", "mana_potion", "rune", "explosive", "slaying_potion"})
+_SURVIVAL_CONSUME_KEYS = frozenset({"healthstone", "healing_potion", "protection_potion"})
+
+
+def _parse_combat_consume_cats(raw: str | None) -> tuple[bool, bool]:
+    """Return (has_combat_pot, has_survival) from player_readiness.combat_consumes."""
+    has_pot = False
+    has_surv = False
+    for part in str(raw or "").split(","):
+        p = part.strip()
+        if not p:
+            continue
+        key = p.split(" x", 1)[0].strip().lower()
+        if key in _COMBAT_POT_KEYS:
+            has_pot = True
+        elif key in _SURVIVAL_CONSUME_KEYS:
+            has_surv = True
+    return has_pot, has_surv
+
+
+def _slot_thresholds(slot_key: str) -> tuple[float, float]:
+    if slot_key in ("flask", "elixir_primary", "elixir_secondary"):
+        return (ELIX_TARGET_PCT, ELIX_BAD_PCT)
+    if slot_key == "food":
+        return (FOOD_TARGET_PCT, FOOD_BAD_PCT)
+    if slot_key == "weapon_imbue":
+        return (OIL_TARGET_PCT, OIL_BAD_PCT)
+    if slot_key in ("combat_potion", "survival"):
+        return (COMBAT_RATE_TARGET_PCT, COMBAT_RATE_BAD_PCT)
+    return (70.0, 50.0)
+
+
 _RATING_DIVISORS: dict[str, tuple[float, str]] = {
     "crit": (14.0, "% Crit"),
     "hit": (10.0, "% Hit"),
@@ -649,10 +690,20 @@ def render_players_index_page(
             latest_ench = max(0, 6 - int(r_rows[0]["missing_std_enchants_count"] or 0))
             miss_slots = diff_miss_ench.get(pname, [])
             if latest_ench == 6 and miss_slots:
+                ench_cls = ""
+                miss_txt = ", ".join(miss_slots)
+                ench_html = bs.stack_html([
+                    ('<span class="text-kill">6/6</span>', ""),
+                    (f'<span class="cell-warn" title="Missing optional/non-std enchant: {bs.esc(miss_txt)}">miss {bs.esc(miss_txt)}</span>', "cell-sub"),
+                ])
+            elif latest_ench == 6:
+                ench_cls = "text-kill"
+                ench_html = "6/6"
+            elif latest_ench == 5:
                 ench_cls = "cell-warn"
-                ench_html = f'<span title="Missing: {bs.esc(", ".join(miss_slots))}">6/6*</span>'
+                ench_html = f"{latest_ench}/6"
             else:
-                ench_cls = "cell-warn" if latest_ench < 6 else ""
+                ench_cls = "cell-bad"
                 ench_html = f"{latest_ench}/6"
             ench_sort = latest_ench - (0.5 if (latest_ench == 6 and miss_slots) else 0.0)
 
@@ -661,9 +712,9 @@ def render_players_index_page(
             oil_avg = _avg([float(r["weapon_enchant_pct"] or 0) for r in r_rows]) or 0.0
             pots_sum = sum(int(r["combat_consumes_total"] or 0) for r in r_rows)
             pots_per_raid = pots_sum / max(1, len(r_rows))
-            elix_tone = "is-good" if elix_avg >= 85 else ("is-bad" if elix_avg < 50 else "is-warn")
-            food_tone = "is-good" if food_avg >= 85 else ("is-bad" if food_avg < 50 else "is-warn")
-            oil_tone = "is-good" if oil_avg >= 70 else ("is-bad" if oil_avg < 30 else "is-warn")
+            elix_tone = "is-good" if elix_avg >= ELIX_TARGET_PCT else ("is-bad" if elix_avg < ELIX_BAD_PCT else "is-warn")
+            food_tone = "is-good" if food_avg >= FOOD_TARGET_PCT else ("is-bad" if food_avg < FOOD_BAD_PCT else "is-warn")
+            oil_tone = "is-good" if oil_avg >= OIL_TARGET_PCT else ("is-bad" if oil_avg < OIL_BAD_PCT else "is-warn")
             cons_html = bs.stack_html([
                 (
                     f'<span class="consume-row">'
@@ -681,6 +732,12 @@ def render_players_index_page(
             ench_html, ench_cls, ench_sort = '<span class="muted">-</span>', "", -1
             cons_html, cons_sort = '<span class="muted">-</span>', -1.0
             early_d = sum(int(p["early_deaths"] or 0) for p in p_rows)
+        early_d_per_raid = early_d / max(1, raids_cnt)
+        ed_cls = "cell-bad" if early_d_per_raid >= 3.0 else ("cell-warn" if early_d_per_raid >= 1.5 else "")
+        early_d_html = bs.stack_html([
+            (f'<strong class="{ed_cls}">{early_d_per_raid:.1f}/raid</strong>' if ed_cls else f"<strong>{early_d_per_raid:.1f}/raid</strong>", ""),
+            (f"{early_d} total", "cell-sub"),
+        ])
 
         acnt = audit_counts.get(pname, 0)
         audit_html = bs.render_badge(f"{acnt} audit" if acnt == 1 else f"{acnt} audits", "pill-gold") if acnt else '<span class="muted">-</span>'
@@ -725,7 +782,7 @@ def render_players_index_page(
             bs.td(act_html, "right", sort_val=avg_act or 0),
             bs.td(ench_html, "right", ench_cls, sort_val=ench_sort),
             bs.td(cons_html, "left", sort_val=cons_sort),
-            bs.td(str(early_d), "right", "cell-warn" if early_d >= 5 else "", sort_val=early_d),
+            bs.td(early_d_html, "right", sort_val=round(early_d_per_raid, 3)),
             bs.td(audit_html, "left", sort_val=acnt),
         ]
         tr_list.append(
@@ -736,7 +793,7 @@ def render_players_index_page(
         [
             ("Player", "left"), ("Spec(s)", "left"), ("Raids", "right"), ("iLvl", "right"),
             ("Avg Parse", "right"), ("Active%", "right"), ("Ench", "right"),
-            ("Consumes Avg", "left"), ("Early Deaths", "right"), ("Audits", "left"),
+            ("Consumes Avg", "left"), ("Early D / Raid", "right"), ("Audits", "left"),
         ],
         tr_list,
     )
@@ -1115,20 +1172,28 @@ def render_player_career_page(
         if slot_key in ("flask", "elixir_primary", "elixir_secondary"):
             if "flask" in ml or "elixir" in ml:
                 return True
-            if latest_r is not None and float(latest_r["elixir_uptime_pct"] or 0.0) < 75.0:
+            if latest_r is not None and float(latest_r["elixir_uptime_pct"] or 0.0) < ELIX_TARGET_PCT:
                 return True
         if slot_key == "food":
             if "food" in ml:
                 return True
-            if latest_r is not None and float(latest_r["food_uptime_pct"] or 0.0) < 75.0:
+            if latest_r is not None and float(latest_r["food_uptime_pct"] or 0.0) < FOOD_TARGET_PCT:
                 return True
         if slot_key == "weapon_imbue":
             if "weapon" in ml or "oil" in ml or "stone" in ml:
                 return True
-            if latest_r is not None and float(latest_r["weapon_enchant_pct"] or 0.0) < 70.0:
+            if latest_r is not None and float(latest_r["weapon_enchant_pct"] or 0.0) < OIL_TARGET_PCT:
                 return True
         if slot_key == "combat_potion":
-            return "combat" in ml or "pot" in ml or "rune" in ml or "hs" in ml
+            if latest_r is not None:
+                has_pot, _has_surv = _parse_combat_consume_cats(latest_r["combat_consumes"])
+                return not has_pot
+            return "combat" in ml or "pot" in ml or "rune" in ml
+        if slot_key == "survival":
+            if latest_r is not None:
+                _has_pot, has_surv = _parse_combat_consume_cats(latest_r["combat_consumes"])
+                return not has_surv
+            return "healthstone" in ml or "healing" in ml or "hs" in ml
         return False
 
     def _fmt_secondary_consume(detail: str) -> str:
@@ -1380,19 +1445,16 @@ def render_player_career_page(
             "</div>"
         )
 
-    CONSUME_UPTIME_THRESHOLD = 70.0
     if readiness_rows:
         elix_avg = _avg([float(r["elixir_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
         food_avg = _avg([float(r["food_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
         oil_avg = _avg([float(r["weapon_enchant_pct"] or 0) for r in readiness_rows]) or 0.0
-        combat_rate_pct = (
-            100.0
-            * sum(1 for r in readiness_rows if int(r["combat_consumes_total"] or 0) > 0)
-            / len(readiness_rows)
-        )
-        elix_cls = "text-kill" if elix_avg >= 85 else ("cell-bad" if elix_avg < 50 else "cell-warn")
-        food_cls = "text-kill" if food_avg >= 85 else ("cell-bad" if food_avg < 50 else "cell-warn")
-        oil_cls = "text-kill" if oil_avg >= 70 else ("cell-bad" if oil_avg < 30 else "cell-warn")
+        consume_cats = [_parse_combat_consume_cats(r["combat_consumes"]) for r in readiness_rows]
+        combat_pot_rate_pct = 100.0 * sum(1 for has_pot, _ in consume_cats if has_pot) / len(readiness_rows)
+        survival_rate_pct = 100.0 * sum(1 for _, has_surv in consume_cats if has_surv) / len(readiness_rows)
+        elix_cls = "text-kill" if elix_avg >= ELIX_TARGET_PCT else ("cell-bad" if elix_avg < ELIX_BAD_PCT else "cell-warn")
+        food_cls = "text-kill" if food_avg >= FOOD_TARGET_PCT else ("cell-bad" if food_avg < FOOD_BAD_PCT else "cell-warn")
+        oil_cls = "text-kill" if oil_avg >= OIL_TARGET_PCT else ("cell-bad" if oil_avg < OIL_BAD_PCT else "cell-warn")
         fl_ic = icons.consumable_icon_html("flask", 14, eager=True)
         fd_ic = icons.consumable_icon_html("food", 14, eager=True)
         ol_ic = icons.consumable_icon_html("oil", 14, eager=True)
@@ -1554,8 +1616,10 @@ def render_player_career_page(
             return (food_avg, "avg")
         if slot_key == "weapon_imbue":
             return (oil_avg, "avg")
-        if slot_key in ("combat_potion", "survival"):
-            return (combat_rate_pct, "raids")
+        if slot_key == "combat_potion":
+            return (combat_pot_rate_pct, "raids")
+        if slot_key == "survival":
+            return (survival_rate_pct, "raids")
         return (None, "")
 
     latest_r_row = readiness_rows[0] if readiness_rows else None
@@ -1565,14 +1629,15 @@ def render_player_career_page(
     gap_cnt = 0
     for cr in consume_recs:
         pct, unit = _slot_career_metric(cr["slot_key"])
+        target_pct, _bad_pct = _slot_thresholds(cr["slot_key"])
         is_miss = _slot_missing_last_raid(cr["slot_key"], latest_miss, latest_r_row)
-        is_gap = is_miss or (pct is not None and pct < CONSUME_UPTIME_THRESHOLD)
+        is_gap = is_miss or (pct is not None and pct < target_pct)
         if is_gap:
             gap_cnt += 1
         all_recs.append((cr, pct, unit, is_miss))
 
     if readiness_rows and consume_recs:
-        prefix = f"{gap_cnt} gap{'s' if gap_cnt != 1 else ''}" if gap_cnt else "All ≥70%"
+        prefix = f"{gap_cnt} gap{'s' if gap_cnt != 1 else ''}" if gap_cnt else "All on target"
         cons_meta = f"{prefix} · {base_cons_meta}" if base_cons_meta else prefix
     else:
         cons_meta = base_cons_meta
@@ -1583,6 +1648,7 @@ def render_player_career_page(
         c_rows_html = []
         any_miss_dot = False
         for cr, pct, unit, is_miss in all_recs:
+            target_pct, bad_pct = _slot_thresholds(cr["slot_key"])
             if is_miss:
                 any_miss_dot = True
             miss_dot = (
@@ -1590,12 +1656,12 @@ def render_player_career_page(
                 if is_miss
                 else ""
             )
-            is_met = (pct is not None and pct >= CONSUME_UPTIME_THRESHOLD) and not is_miss
+            is_met = (pct is not None and pct >= target_pct) and not is_miss
             avg_html = ""
             if pct is not None:
-                if pct < 50.0:
+                if pct < bad_pct:
                     avg_cls = "cell-bad"
-                elif pct < CONSUME_UPTIME_THRESHOLD:
+                elif pct < target_pct:
                     avg_cls = "cell-warn"
                 else:
                     avg_cls = "text-kill"
@@ -1969,7 +2035,14 @@ def render_player_career_page(
             miss_n = int(r["missing_std_enchants_count"] or 0)
             done = max(0, 6 - miss_n)
             if miss_n > 0:
-                ench_html = bs.stack_html([(f'<span class="cell-warn">{done}/6</span>', ""), (bs.esc(r["missing_std_enchants"] or ""), "cell-sub")])
+                e_cls = "cell-bad" if miss_n >= 2 else "cell-warn"
+                ench_html = bs.stack_html([(f'<span class="{e_cls}">{done}/6</span>', ""), (bs.esc(r["missing_std_enchants"] or ""), "cell-sub")])
+            elif r_idx == 0 and latest_missing_ench_slots:
+                opt_txt = ", ".join(latest_missing_ench_slots)
+                ench_html = bs.stack_html([
+                    ('<span class="text-kill">6/6</span>', ""),
+                    (f'<span class="cell-warn" title="Missing optional/non-std enchant: {bs.esc(opt_txt)}">+{len(latest_missing_ench_slots)} opt</span>', "cell-sub"),
+                ])
             else:
                 ench_html = '<span class="text-kill">6/6</span>'
 
@@ -2235,13 +2308,13 @@ def render_player_career_page(
                                 shop_con_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s}")
                         elif not skey:
                             shop_con_lines.append(f"- [ ] {mc_clean}")
-                for skey, col, lbl in (
-                    ("elixir_primary", "elixir_uptime_pct", "Flask/Elixir"),
-                    ("food", "food_uptime_pct", "Food"),
-                    ("weapon_imbue", "weapon_enchant_pct", "Weapon Oil/Stone"),
+                for skey, col, lbl, target_pct in (
+                    ("elixir_primary", "elixir_uptime_pct", "Flask/Elixir", ELIX_TARGET_PCT),
+                    ("food", "food_uptime_pct", "Food", FOOD_TARGET_PCT),
+                    ("weapon_imbue", "weapon_enchant_pct", "Weapon Oil/Stone", OIL_TARGET_PCT),
                 ):
                     pct_v = float(lr[col] or 0.0)
-                    if pct_v < 85.0 and skey not in seen_slots:
+                    if pct_v < target_pct and skey not in seen_slots:
                         seen_slots.add(skey)
                         slot_match = rec_by_slot.get(skey)
                         if slot_match:
@@ -2249,8 +2322,21 @@ def render_player_career_page(
                             shop_con_lines.append(f"- [ ] {slot_match['slot_label']} ({pct_v:.0f}% last raid): {bis_s}")
                         else:
                             shop_con_lines.append(f"- [ ] {lbl} ({pct_v:.0f}% last raid)")
+                lr_has_pot, lr_has_surv = _parse_combat_consume_cats(lr["combat_consumes"])
+                for skey, is_ok, lbl in (
+                    ("combat_potion", lr_has_pot, "Combat Potion"),
+                    ("survival", lr_has_surv, "Survival (Healthstone / Healing Pot)"),
+                ):
+                    if not is_ok and skey not in seen_slots:
+                        seen_slots.add(skey)
+                        slot_match = rec_by_slot.get(skey)
+                        if slot_match:
+                            bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                            shop_con_lines.append(f"- [ ] {slot_match['slot_label']} (0 used last raid): {bis_s}")
+                        else:
+                            shop_con_lines.append(f"- [ ] {lbl} (0 used last raid)")
             if shop_con_lines:
-                shop_lines.append("Consumables (missing or <85% in latest raid):")
+                shop_lines.append("Consumables (missing or below target in latest raid):")
                 shop_lines.extend(shop_con_lines)
             checklist_html = ""
             if len(shop_lines) > 1:

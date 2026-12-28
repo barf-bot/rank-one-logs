@@ -1084,6 +1084,50 @@ class TestBuildSite(unittest.TestCase):
                     self.assertIn("data-player=", offs)
                     self.assertIn("#", offs)
 
+    def test_readiness_enchants_and_consumes_issue_15(self) -> None:
+        real_db = Path(__file__).resolve().parent.parent / "data" / "raids.sqlite"
+        if not real_db.is_file():
+            self.skipTest("data/raids.sqlite not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "_site"
+            build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
+
+            # Guild Roster: no bare 6/6*, 4/6 is cell-bad, Early D / Raid normalized
+            roster_html = (out_dir / "players" / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("6/6*</span>", roster_html)
+            self.assertIn("Early D / Raid", roster_html)
+            self.assertIn("/raid</strong>", roster_html)
+            self.assertRegex(roster_html, r'class="align-right cell-bad"[^>]*>4/6<')
+
+            # Bauern Milch: Combat Potion 100% raids, Survival 0% raids (split counts)
+            bm = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
+            bm_cons = bm.split('class="player-overview-card card-consumes"', 1)[1].split('class="player-overview-card card-upgrades"', 1)[0]
+            cp_row = bm_cons.split("Combat Potion", 1)[1].split("</tr>", 1)[0]
+            sv_row = bm_cons.split("Survival", 1)[1].split("</tr>", 1)[0]
+            self.assertIn("100% raids", cp_row)
+            self.assertIn("0% raids", sv_row)
+            # Unified threshold: 76% oil is >= 70% target, so not listed in Shopping List
+            bm_shop = bm.split('class="checklist-pre"', 1)[1].split("</pre>", 1)[0] if 'class="checklist-pre"' in bm else ""
+            self.assertNotIn("Weapon Oil (76%", bm_shop)
+            self.assertIn("Survival", bm_shop)
+
+            # Oldy Jr: Combat Potion 0% raids, Survival 40% raids
+            oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
+            oj_cons = oj.split('class="player-overview-card card-consumes"', 1)[1].split('class="player-overview-card card-upgrades"', 1)[0]
+            oj_cp = oj_cons.split("Combat Potion", 1)[1].split("</tr>", 1)[0]
+            oj_sv = oj_cons.split("Survival", 1)[1].split("</tr>", 1)[0]
+            self.assertIn("0% raids", oj_cp)
+            self.assertIn("40% raids", oj_sv)
+            oj_shop = oj.split('class="checklist-pre"', 1)[1].split("</pre>", 1)[0]
+            self.assertIn("Survival", oj_shop)
+            oj_hist = oj.split('id="readiness-history"', 1)[1].split("</details>", 1)[0]
+            self.assertIn("+1 opt", oj_hist)
+
+            # Raid report Rep ench: label & Elixir of the Owl typo fix
+            hy2 = (out_dir / "reports" / "2026-12-27-hyjal-summit-zQW3hKHanc4m2vN6.html").read_text(encoding="utf-8")
+            self.assertIn("Rep ench:", hy2)
+            self.assertNotIn("INT by Arcane Intellect", hy2)
+
 
 if __name__ == "__main__":
     unittest.main()
