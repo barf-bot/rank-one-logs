@@ -461,9 +461,11 @@ def capture_site(
                         expanded_targets: list[tuple[str, str]] = []
                         if kind == "raid_report":
                             expanded_targets = [
+                                ("details.boss-drawer:has(.boss-pulls-strip)", "boss_drawer_prog"),
+                                ("details.boss-drawer:not(:has(.boss-mech-grid))", "boss_drawer_farm"),
+                                ("#player-action-table", "player_actions"),
                                 ("#consumes-and-enchants", "consumes_enchants"),
                                 ("#raid-buffs-cooldowns", "buffs_cooldowns"),
-                                ("#player-action-table", "player_actions"),
                             ]
                         elif kind == "player":
                             expanded_targets = [

@@ -272,9 +272,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn('href="../players/slacker.html"', rep_html)
             self.assertIn("Boss Progression &amp; Rules", rep_html)
             self.assertIn("Outer edge dispels", rep_html)
-            self.assertIn("data-sort=", rep_html)
+            self.assertNotIn("data-table", rep_html)
             self.assertIn("wow-icon-spec", rep_html)
             players_idx_html = (out_dir / "players" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("data-sort=", players_idx_html)
             for role in ("tank", "healer", "dps"):
                 self.assertIn(f"../assets/role-{role}.png", players_idx_html)
             self.assertIn("raid-summary-strip", rep_html)
@@ -299,6 +300,9 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn('id="farm-bosses-summary"', rep_html)
             self.assertIn('id="raid-bosses"', rep_html)
             self.assertIn('id="consumes-and-enchants"', rep_html)
+            if 'id="player-action-table"' in rep_html:
+                self.assertLess(rep_html.index('id="raid-bosses"'), rep_html.index('id="player-action-table"'))
+                self.assertLess(rep_html.index('id="player-action-table"'), rep_html.index('id="consumes-and-enchants"'))
             self.assertIn('id="spec-filter-bar"', rep_html)
             self.assertIn("tldr-prep-bar", rep_html)
             open_h3 = [d for d in parser.details if "sub-section" in str(d["class"]) and d["open"]]
@@ -392,6 +396,13 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn('id="raid-bosses"', bd)
             self.assertIn("boss-card", bd)
             self.assertIn("boss-drawer", bd)
+            self.assertNotIn("data-table", bd)
+            self.assertLess(bd.index('id="raid-bosses"'), bd.index('id="player-action-table"'))
+            self.assertLess(bd.index('id="player-action-table"'), bd.index('id="consumes-and-enchants"'))
+            self.assertLess(bd.index('id="consumes-and-enchants"'), bd.index('id="raid-buffs-cooldowns"'))
+            self.assertLess(bd.index('href="#raid-bosses"'), bd.index('href="#player-action-table"'))
+            self.assertLess(bd.index('href="#player-action-table"'), bd.index('href="#consumes-and-enchants"'))
+            self.assertLess(bd.index('href="#consumes-and-enchants"'), bd.index('href="#raid-buffs-cooldowns"'))
             self.assertIn('id="raid-mvps"', bd)
             self.assertIn("mvp-award-card", bd)
             self.assertIn('id="spec-filter-bar"', bd)
@@ -399,6 +410,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn('id="raid-boss-scorecard"', bd)
             self.assertNotIn('id="farm-bosses-summary"', bd)
             self.assertNotIn(">Spec<", bd)
+            bd_sonya = bd.split('id="boss-sonya-darkhallow"', 1)[1].split("</section>", 1)[0]
+            for tok in ("boss-drawer-bar", "boss-pulls-strip", "boss-mech-card", "boss-meter-row", "boss-role-card", "death-card", "clump-svg"):
+                self.assertIn(tok, bd_sonya)
+            self.assertNotIn("data-table", bd_sonya)
 
             aud = (out_dir / "reports" / "2026-12-23-sonya-illinari-audit-ZwGK8Ba6CNmJxYWv.html").read_text(encoding="utf-8")
             self.assertIn("468.3", aud)
@@ -775,6 +790,19 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("filterable-card", hy2_pa)
             self.assertIn("data-specs=", hy2_pa)
             self.assertNotIn("data-table", hy2_pa)
+            # Reworked boss drawer checks on hy2 (Wild King prog + Bandalar farm + zero tables)
+            self.assertNotIn("data-table", hy2)
+            self.assertLess(hy2.index('id="raid-bosses"'), hy2.index('id="player-action-table"'))
+            self.assertLess(hy2.index('id="player-action-table"'), hy2.index('id="consumes-and-enchants"'))
+            self.assertLess(hy2.index('id="consumes-and-enchants"'), hy2.index('id="raid-buffs-cooldowns"'))
+            hy2_wk_full = hy2.split('id="boss-the-wild-king"', 1)[1].split("</section>", 1)[0]
+            for tok in ("boss-drawer-bar", "boss-pulls-strip", "boss-mech-card", "boss-meter-row", "boss-role-card", "death-card", "clump-svg", "fault-log-row"):
+                self.assertIn(tok, hy2_wk_full, f"Missing {tok} in Wild King drawer")
+            self.assertNotIn("data-table", hy2_wk_full)
+            hy2_band = hy2.split('id="boss-bandalar-summit-guardian"', 1)[1].split('id="boss-', 1)[0]
+            for tok in ("boss-drawer-bar", "boss-meter-row", "boss-role-card"):
+                self.assertIn(tok, hy2_band, f"Missing {tok} in Bandalar farm drawer")
+            self.assertNotIn("data-table", hy2_band)
             for tok in ("6x", "near tank", "2x", "hit by ghost", "≥12 yd"):
                 self.assertIn(tok, hy2_pa, f"Expected compacted label token {tok!r} in hy2 Player Actions")
             pa_cards = _re.findall(r'<article class="action-card (tone-(?:bad|warn))', hy2_pa)

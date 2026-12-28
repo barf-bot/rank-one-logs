@@ -389,6 +389,23 @@ def fmt_num(val: Any) -> str:
         return str(val)
 
 
+def _fmt_compact_num(val: float | int | None) -> str:
+    if val is None:
+        return "-"
+    try:
+        v = float(val)
+    except (TypeError, ValueError):
+        return str(val)
+    av = abs(v)
+    if av >= 1_000_000:
+        return f"{v / 1_000_000:.2f}M"
+    if av >= 100_000:
+        return f"{round(v / 1_000)}k"
+    if av >= 1_000:
+        return f"{v / 1_000:.1f}k"
+    return f"{round(v)}"
+
+
 def fmt_dur_s(secs: Any) -> str:
     if secs is None:
         return "-"
@@ -1510,89 +1527,615 @@ def _cluster_deaths(rows: list[sqlite3.Row], window_s: float = 5.0) -> list[list
     return clusters
 
 
-def _render_death_table(
+def _render_boss_drawer_bar(
+    enc: sqlite3.Row,
+    boss_page_slug: str | None = None,
+) -> str:
+    facts: list[str] = []
+
+    if enc["kill_gap_hp"]:
+        ex_lbl = "exact" if enc["kill_gap_exact_hp"] else "est."
+        pct_s = f"{enc['best_hp_left_pct']:.2f}%" if enc["best_hp_left_pct"] is not None else "wipe"
+        facts.append(
+            f'<span class="boss-fact-chip tone-bad">'
+            f'<strong>Kill-Gap (#{enc["best_fight_id"]}):</strong> {pct_s} · {ex_lbl} '
+            f'<strong>{fmt_num(enc["kill_gap_hp"])} HP</strong> '
+            f'(~{enc["kill_gap_s"]}s @ {fmt_num(enc["kill_gap_raid_boss_dps"])} DPS)'
+            f"</span>"
+        )
+
+    best_dur = enc["best_duration_s"]
+    med_dur = enc["median_kill_duration_s"]
+    if best_dur and med_dur:
+        ratio = float(best_dur) / float(med_dur) if float(med_dur) > 0 else 1.0
+        p_tone = "warn" if ratio > 1.4 else ("good" if ratio <= 1.1 else "neutral")
+        facts.append(
+            f'<span class="boss-fact-chip tone-{p_tone}" title="Clean median: {esc(fmt_dur_s(med_dur))}">'
+            f'Pace <strong>{esc(fmt_dur_s(best_dur))}</strong></span>'
+        )
+
+    deaths_n = int(enc["deaths"] or 0)
+    if deaths_n > 0:
+        early_n = int(enc["early_deaths"] or 0)
+        d_tone = "bad" if early_n >= 5 else ("warn" if early_n > 0 else "neutral")
+        bits = [f"<strong>{early_n}/{deaths_n}</strong> early"]
+        cause_map = [
+            ("avoidable_deaths", "avoid"),
+            ("starved_deaths", "heal gap"),
+            ("aggro_deaths", "aggro"),
+            ("burst_deaths", "burst"),
+            ("overwhelmed_deaths", "tank"),
+            ("no_consume_slow_count", "no HS/pot"),
+        ]
+        for col, lbl in cause_map:
+            cnt = int(enc[col] or 0)
+            if cnt > 0:
+                bits.append(f"{cnt} {lbl}")
+        facts.append(f'<span class="boss-fact-chip tone-{d_tone}">{" · ".join(bits)}</span>')
+
+    link_html = (
+        f'<a class="btn btn-sm" href="../bosses/{esc(boss_page_slug)}.html">'
+        f'Boss Progression &amp; Rules →</a>'
+        if boss_page_slug
+        else ""
+    )
+    if not facts and not link_html:
+        return ""
+    facts_html = f'<div class="boss-drawer-facts">{"".join(facts)}</div>' if facts else "<div></div>"
+    return f'<div class="boss-drawer-bar">{facts_html}{link_html}</div>'
+
+
+def _render_boss_pulls_strip(
+    fights: list[sqlite3.Row],
+    enc: sqlite3.Row,
+    roster: RosterLookup,
+    icons: IconCatalog,
+) -> tuple[str, set[str]]:
+    if len(fights) < 2:
+        return "", set()
+    best_fid = enc["best_fight_id"]
+    chips: list[str] = []
+    players: set[str] = set()
+    for fl in fights:
+        is_k = bool(fl["kill"])
+        fid = fl["fight_id"]
+        is_best_wipe = (not is_k) and best_fid is not None and fid == best_fid
+        tone = "good" if is_k else ("gold" if is_best_wipe else "bad")
+        if is_k:
+            out_pill = render_badge("KILL", "pill-kill")
+        else:
+            hp_s = f"{fl['hp_left_pct']:.1f}%" if fl["hp_left_pct"] is not None else "wipe"
+            out_pill = render_badge(hp_s, "pill-pct-left")
+            if is_best_wipe:
+                out_pill += render_badge("BEST", "pill-gold pill-mini")
+
+        rp: set[str] = set()
+        fd_list = _loads(fl["first_deaths_json"], [])
+        d_rows: list[str] = []
+        for fd in fd_list[:2]:
+            pname = str(fd.get("player") or "").strip()
+            if not pname:
+                continue
+            rp.add(pname)
+            ab_nm = str(fd.get("ability") or "Unknown")
+            ab_ic = icons.ability_icon_html(ab_nm, 13, title=None)
+            off_s = fmt_dur_s(fd.get("offset_s"))
+            p_chip = render_player_chip(
+                pname, roster, icons, size=13,
+                role_override=fd.get("role"), cls_override=fd.get("class"),
+            )
+            d_rows.append(
+                f'<div class="boss-pull-death-row" title="{esc(ab_nm)} @{esc(off_s)}">'
+                f'{p_chip}<span class="boss-pull-death-ab">{ab_ic}@{esc(off_s)}</span></div>'
+            )
+        deaths_html = (
+            f'<div class="boss-pull-deaths">{"".join(d_rows)}</div>'
+            if d_rows
+            else '<div class="boss-pull-clean muted">No early deaths</div>'
+        )
+        players.update(rp)
+        dp = f' data-players="|{"|".join(sorted(rp))}|"' if rp else ""
+        ds = _specs_attr(players=rp, roster=roster)
+        chips.append(
+            f'<article class="boss-pull-chip tone-{tone} filterable-card"{dp}{ds}>'
+            f'<div class="boss-pull-head">'
+            f'<span class="boss-pull-id">#{fid}</span>'
+            f'<span class="boss-pull-badges">{out_pill}</span>'
+            f'<span class="boss-pull-dur">{esc(fmt_dur_s(fl["duration_s"]))}</span>'
+            f"</div>"
+            f"{deaths_html}"
+            f"</article>"
+        )
+    return (
+        f'<div class="boss-block">'
+        f'<div class="boss-block-label">Pulls ({len(fights)})</div>'
+        f'<div class="boss-pulls-strip">{"".join(chips)}</div>'
+        f"</div>",
+        players,
+    )
+
+
+def _render_boss_mechanics_cards(
+    conn: sqlite3.Connection,
+    code: str,
+    eid: int,
+    rule_row: sqlite3.Row | None,
+    roster: RosterLookup,
+    icons: IconCatalog,
+) -> tuple[str, set[str]]:
+    flagged_mechs = conn.execute(
+        """SELECT * FROM mechanics
+           WHERE report_code = ? AND encounter_id = ? AND flagged = 1
+           ORDER BY sort_order ASC""",
+        (code, eid),
+    ).fetchall()
+
+    shred_raw = conn.execute(
+        "SELECT * FROM tank_armor_shred WHERE report_code = ? AND encounter_id = ? ORDER BY tank_name, fight_id",
+        (code, eid),
+    ).fetchall()
+    by_tank: dict[str, dict[str, Any]] = {}
+    nt_hits_any: list[dict[str, Any]] = []
+    for sr in shred_raw:
+        tname = sr["tank_name"]
+        if not nt_hits_any and sr["non_tank_hits_json"]:
+            nt_hits_any = _loads(sr["non_tank_hits_json"], [])
+        entry = by_tank.setdefault(tname, {
+            "name": tname, "class": sr["tank_class"], "base": sr["baseline_armor"],
+            "hits": 0, "dmg": 0, "min_armor": None, "total_melee": sr["total_melee_hits"], "fights": [],
+        })
+        if (sr["shredded_hits"] or 0) > 0:
+            entry["hits"] += int(sr["shredded_hits"])
+            entry["dmg"] += int(sr["shredded_dmg"] or 0)
+            if sr["min_armor"] is not None:
+                entry["min_armor"] = sr["min_armor"] if entry["min_armor"] is None else min(entry["min_armor"], sr["min_armor"])
+            if sr["fight_id"]:
+                entry["fights"].append(f"#{sr['fight_id']}({sr['shredded_hits']}x)")
+    shred_with_hits = [v for v in by_tank.values() if v["hits"] > 0]
+
+    if not flagged_mechs and not shred_with_hits:
+        return "", set()
+
+    cards: list[str] = []
+    sec_players: set[str] = set()
+
+    for m in flagged_mechs:
+        ab_nm = m["ability_name"] or ""
+        lbl = str(m["label"] or "")
+        ratio_val = m["baseline_ratio"]
+        is_inf = bool(m["ratio_is_inf"])
+        is_bad = (
+            is_inf
+            or (ratio_val is not None and float(ratio_val) >= 2.0)
+            or "AVOIDABLE" in lbl.upper()
+            or "NT HIT" in lbl.upper()
+        )
+        tone = "bad" if is_bad else "warn"
+
+        ab_ic = icons.ability_icon_html(ab_nm, 18)
+        nt_tip = ""
+        if m["base_nt_dpm"] or m["our_nt_dpm"]:
+            nt_tip = f'Our {fmt_num(m["our_nt_dpm"])} NT/m vs Clean {fmt_num(m["base_nt_dpm"])} NT/m'
+        t_attr = f' title="{esc(nt_tip)}"' if nt_tip else ""
+        if is_inf:
+            badge_html = f'<span class="pill pill-high"{t_attr}>NEW!</span>'
+        elif ratio_val is not None and float(ratio_val) >= 1.5:
+            p_cls = "pill-high" if float(ratio_val) >= 2.0 else "pill-med"
+            badge_html = f'<span class="pill {p_cls}"{t_attr}>{float(ratio_val):.1f}x</span>'
+        else:
+            pill = mechanic_label_pill(lbl)
+            badge_html = f'<span{t_attr}>{pill}</span>' if nt_tip else pill
+
+        is_fault = (m["attribution_mode"] or "") == "fault"
+        meta_bits: list[str] = []
+        if is_fault:
+            fc_tot = int(m["fault_count_total"] or 0)
+            meta_bits.append(esc(_format_fault_count(
+                fc_tot,
+                m["fault_label_singular"] or "",
+                m["fault_label_plural"] or "",
+            )))
+        meta_bits.append(f"{esc(_fmt_compact_num(m['total_raid_dmg']))} dmg")
+        if is_fault and m["attributed_pulls"] and m["total_pulls"] and int(m["attributed_pulls"]) < int(m["total_pulls"]):
+            meta_bits.append(f"Sampled {m['attributed_pulls']}/{m['total_pulls']} pulls")
+
+        pos_html = f'<div class="boss-mech-pos muted">{esc(m["pos_note"])}</div>' if m["pos_note"] else ""
+
+        card_players: set[str] = set()
+        off_rows: list[str] = []
+        for off in _loads(m["top_offenders_json"], [])[:4]:
+            oname = str(off.get("name") or "").strip()
+            if not oname:
+                continue
+            card_players.add(oname)
+            p_chip = render_player_chip(
+                oname, roster, icons, size=14,
+                role_override=off.get("role"), cls_override=off.get("class"),
+            )
+            if is_fault and off.get("metric_label"):
+                f_tip = _fault_tooltip(
+                    int(off.get("victims_total") or 0),
+                    int(off.get("raid_dmg_caused") or 0),
+                    off.get("avg_distance_yd"),
+                )
+                ft_attr = f' title="{esc(f_tip)}"' if f_tip else ""
+                val_html = f'<span class="boss-mech-off-val"{ft_attr}>{render_metric_label_html(off["metric_label"])}</span>'
+            else:
+                val_html = f'<span class="boss-mech-off-val">{esc(_fmt_compact_num(off.get("total")))}</span>'
+            off_rows.append(f'<div class="boss-mech-off-row">{p_chip}{val_html}</div>')
+
+        off_html = f'<div class="boss-mech-offenders">{"".join(off_rows)}</div>' if off_rows else ""
+        sec_players.update(card_players)
+        dp = f' data-players="|{"|".join(sorted(card_players))}|"' if card_players else ""
+        ds = _specs_attr(players=card_players, roster=roster)
+        cards.append(
+            f'<article class="boss-mech-card tone-{tone} filterable-card"{dp}{ds}>'
+            f'<div class="boss-mech-head">'
+            f'<span class="boss-mech-title">{ab_ic}<span class="boss-mech-name">{esc(ab_nm)}</span></span>'
+            f"{badge_html}"
+            f"</div>"
+            f'<div class="boss-mech-meta">{" · ".join(meta_bits)}</div>'
+            f"{pos_html}"
+            f"{off_html}"
+            f"</article>"
+        )
+
+    if shred_with_hits:
+        ts_ab = (rule_row["tank_swap_ability"] if rule_row else "") or "Armor Shred"
+        ts_ic = icons.ability_icon_html(ts_ab, 18)
+        total_shred = sum(int(v["hits"]) for v in shred_with_hits)
+        sh_players: set[str] = set()
+        sh_rows: list[str] = []
+        for v in sorted(shred_with_hits, key=lambda x: -x["hits"]):
+            tname = v["name"]
+            sh_players.add(tname)
+            p_chip = render_player_chip(tname, roster, icons, size=14, role_override="tank", cls_override=v["class"])
+            f_txt = ", ".join(v["fights"])
+            sh_rows.append(
+                f'<div class="boss-mech-off-row">{p_chip}'
+                f'<span class="boss-mech-off-val">'
+                f'<span class="flag-bad">{v["hits"]}/{v["total_melee"]}</span>'
+                f' <span class="muted">min {fmt_num(v["min_armor"])}</span>'
+                + (f' <span class="muted">{esc(f_txt)}</span>' if f_txt else "")
+                + "</span></div>"
+            )
+        nt_html = ""
+        if nt_hits_any:
+            nt_chips: list[str] = []
+            for h in nt_hits_any[:4]:
+                nm = str(h.get("name") or "").strip()
+                if nm:
+                    sh_players.add(nm)
+                    nt_chips.append(render_player_chip(nm, roster, icons, size=13, suffix=f" ({h.get('pulls', 1)}p)"))
+            if nt_chips:
+                nt_html = f'<div class="boss-mech-pos muted">Non-tanks hit: {" ".join(nt_chips)}</div>'
+        sec_players.update(sh_players)
+        dp = f' data-players="|{"|".join(sorted(sh_players))}|"' if sh_players else ""
+        ds = _specs_attr(players=sh_players, roster=roster)
+        cards.append(
+            f'<article class="boss-mech-card tone-bad filterable-card"{dp}{ds}>'
+            f'<div class="boss-mech-head">'
+            f'<span class="boss-mech-title">{ts_ic}<span class="boss-mech-name">Tank Swap · {esc(ts_ab)}</span></span>'
+            f'{render_badge(f"{total_shred} shredded", "pill-high")}'
+            f"</div>"
+            f"{nt_html}"
+            f'<div class="boss-mech-offenders">{"".join(sh_rows)}</div>'
+            f"</article>"
+        )
+
+    return (
+        f'<div class="boss-block">'
+        f'<div class="boss-block-label">Flagged Mechanics</div>'
+        f'<div class="boss-mech-grid">{"".join(cards)}</div>'
+        f"</div>",
+        sec_players,
+    )
+
+
+def _render_boss_performance_block(
+    conn: sqlite3.Connection,
+    code: str,
+    enc: sqlite3.Row,
+    roster: RosterLookup,
+    icons: IconCatalog,
+) -> tuple[str, set[str]]:
+    eid = enc["encounter_id"]
+    perf_rows = conn.execute(
+        "SELECT * FROM player_performance WHERE report_code = ? AND encounter_id = ?",
+        (code, eid),
+    ).fetchall()
+    ts_rows = conn.execute(
+        "SELECT * FROM tank_survivability WHERE report_code = ? AND encounter_id = ? ORDER BY dmg_taken DESC",
+        (code, eid),
+    ).fetchall()
+    hd_rows = conn.execute(
+        "SELECT * FROM healer_details WHERE report_code = ? AND encounter_id = ? ORDER BY overall_hps DESC",
+        (code, eid),
+    ).fetchall()
+    if not (perf_rows or ts_rows or hd_rows):
+        return "", set()
+
+    def _parse_badge_html(r: sqlite3.Row | None) -> str:
+        if r is None:
+            return ""
+        if r["rank_pct"] is not None:
+            rp = int(r["rank_pct"])
+            txt = f"{rp}" if r["bracket_pct"] is None else f"{rp} ({r['bracket_pct']})"
+            return f'<span class="parse-val {wcl_parse_class(rp)}">{esc(txt)}</span>'
+        if r["bench_pct"] is not None:
+            bp = round(float(r["bench_pct"]))
+            return f'<span class="parse-val {wcl_parse_class(bp)}">{bp}% T50</span>'
+        return ""
+
+    players: set[str] = set()
+    sub_parts: list[str] = []
+
+    # DPS meters (2-column Details!-style bars)
+    dps_rows = sorted([r for r in perf_rows if r["role"] == "dps"], key=lambda r: -(r["best_dps"] or 0))
+    if dps_rows:
+        max_dps = max(float(r["best_dps"] or 0) for r in dps_rows) or 1.0
+        meter_items: list[str] = []
+        for r in dps_rows:
+            pname = r["player_name"]
+            players.add(pname)
+            cls_low = (r["class"] or roster.cls(pname) or "").lower()
+            cls_mod = f"cls-bar-{cls_low}" if cls_low in CLASS_NAMES else "cls-bar-default"
+            dps_val = float(r["best_dps"] or 0)
+            pct_w = max(0.0, min(100.0, dps_val / max_dps * 100.0))
+
+            tip_parts: list[str] = []
+            if r["boss_dps"] is not None:
+                tip_parts.append(f"Boss {r['boss_dps']:.0f}")
+            if r["add_dps"] is not None and float(r["add_dps"]) > 0:
+                tip_parts.append(f"Add {r['add_dps']:.0f}")
+            if r["ilvl"]:
+                tip_parts.append(f"iLvl {r['ilvl']}")
+            if r["active_pct"] is not None:
+                act_s = f"Active {r['active_pct']:.0f}%"
+                if r["alive_pct"] is not None:
+                    act_s += f" (Alive {r['alive_pct']:.0f}%)"
+                tip_parts.append(act_s)
+            if r["cpm"] is not None:
+                tip_parts.append(f"{r['cpm']:.1f} CPM")
+            tip_attr = f' title="{esc(" · ".join(tip_parts))}"' if tip_parts else ""
+
+            flag_html = ""
+            if r["flags"]:
+                non_parse_flags = [
+                    f.strip() for f in str(r["flags"]).split(";")
+                    if f.strip() and not re.match(r"^parse\s+\d+", f.strip(), re.IGNORECASE)
+                ]
+                if non_parse_flags:
+                    flag_html = f'<span class="boss-flag-chip">{esc(non_parse_flags[0])}</span>'
+
+            p_chip = render_player_chip(
+                pname, roster, icons, size=14,
+                role_override="dps", cls_override=r["class"], spec_override=r["spec"],
+            )
+            parse_html = _parse_badge_html(r)
+            dp = f' data-players="|{esc(pname)}|"'
+            ds = _specs_attr(players={pname}, roster=roster)
+            meter_items.append(
+                f'<div class="boss-meter-row {cls_mod} filterable-card"{dp}{ds}{tip_attr}>'
+                f'<span class="boss-meter-fill" style="width:{pct_w:.1f}%"></span>'
+                f'<div class="boss-meter-inner">'
+                f'<span class="boss-meter-left">{p_chip}{flag_html}</span>'
+                f'<span class="boss-meter-right">{parse_html}<span class="boss-meter-val">{dps_val:.0f}</span></span>'
+                f"</div></div>"
+            )
+        sub_parts.append(f'<div class="boss-meter-grid">{"".join(meter_items)}</div>')
+
+    # Merged Tank cards
+    tank_perf_map = {r["player_name"]: r for r in perf_rows if r["role"] == "tank"}
+    ts_map = {r["tank_name"]: r for r in ts_rows}
+    tank_names = list(dict.fromkeys([r["tank_name"] for r in ts_rows] + [r["player_name"] for r in sorted(tank_perf_map.values(), key=lambda x: -(x["best_dps"] or 0))]))
+    if tank_names:
+        t_cards: list[str] = []
+        for tname in tank_names:
+            players.add(tname)
+            tp = tank_perf_map.get(tname)
+            ts = ts_map.get(tname)
+            t_cls = (ts["class"] if ts else None) or (tp["class"] if tp else None)
+            t_spec = (ts["spec"] if ts else None) or (tp["spec"] if tp else None)
+            flags = _loads(ts["flags_json"], []) if ts else []
+            tone = "bad" if flags else "good"
+            if ts is not None:
+                st_pill = render_badge(f"{len(flags)} alert", "pill-high") if flags else render_badge("OK", "pill-ok")
+            else:
+                st_pill = ""
+            dps_s = f'<span class="boss-role-val">{tp["best_dps"]:.0f} DPS</span>' if (tp and tp["best_dps"] is not None) else ""
+            stats: list[str] = []
+            if ts is not None:
+                if ts["melee_mit_pct"] is not None:
+                    stats.append(f'<span class="boss-stat-chip">Mit <strong>{ts["melee_mit_pct"]:.0f}%</strong></span>')
+                if ts["coverage_pct"] is not None:
+                    c_cls = " is-warn" if float(ts["coverage_pct"]) < 80.0 else ""
+                    stats.append(f'<span class="boss-stat-chip{c_cls}">Cov <strong>{ts["coverage_pct"]:.0f}%</strong></span>')
+                if ts["dmg_taken"] is not None:
+                    htip = f' title="Heal Recv: {fmt_num(ts["heal_received"])}"' if ts["heal_received"] is not None else ""
+                    stats.append(f'<span class="boss-stat-chip"{htip}>Dmg <strong>{esc(_fmt_compact_num(ts["dmg_taken"]))}</strong></span>')
+                if int(ts["melee_crits"] or 0) > 0:
+                    stats.append(f'<span class="boss-stat-chip is-bad">{ts["melee_crits"]} crit</span>')
+                if int(ts["melee_crushes"] or 0) > 0:
+                    stats.append(f'<span class="boss-stat-chip is-warn">{ts["melee_crushes"]} crush</span>')
+            elif tp is not None:
+                p_html = _parse_badge_html(tp)
+                if p_html:
+                    stats.append(f'<span class="boss-stat-chip">Parse {p_html}</span>')
+                if tp["active_pct"] is not None:
+                    stats.append(f'<span class="boss-stat-chip">Active <strong>{tp["active_pct"]:.0f}%</strong></span>')
+            flags_html = (
+                f'<div class="boss-role-flags">{"".join(f"<span class=\"boss-role-flag-item\">{highlight_tag(f)}</span>" for f in flags)}</div>'
+                if flags
+                else ""
+            )
+            p_chip = render_player_chip(
+                tname, roster, icons, size=14,
+                role_override="tank", cls_override=t_cls, spec_override=t_spec,
+            )
+            dp = f' data-players="|{esc(tname)}|"'
+            ds = _specs_attr(players={tname}, roster=roster)
+            t_cards.append(
+                f'<article class="boss-role-card tone-{tone} filterable-card"{dp}{ds}>'
+                f'<div class="boss-role-head">{p_chip}<span class="boss-meter-right">{dps_s}{st_pill}</span></div>'
+                + (f'<div class="boss-role-stats">{"".join(stats)}</div>' if stats else "")
+                + flags_html
+                + "</article>"
+            )
+        sub_parts.append(f'<div class="boss-sub-label">Tanks</div><div class="boss-role-grid boss-tank-grid">{"".join(t_cards)}</div>')
+
+    # Merged Healer cards
+    heal_perf_map = {r["player_name"]: r for r in perf_rows if r["role"] == "healer"}
+    hd_map = {r["player_name"]: r for r in hd_rows}
+    healer_names = list(set(heal_perf_map.keys()) | set(hd_map.keys()))
+    if healer_names:
+        def _healer_hps(nm: str) -> float:
+            hp = heal_perf_map.get(nm)
+            hd = hd_map.get(nm)
+            if hp and hp["best_hps"] is not None:
+                return float(hp["best_hps"])
+            if hd and hd["best_hps"] is not None:
+                return float(hd["best_hps"])
+            if hd and hd["overall_hps"] is not None:
+                return float(hd["overall_hps"])
+            return 0.0
+
+        healer_names.sort(key=_healer_hps, reverse=True)
+        max_hps = max(_healer_hps(nm) for nm in healer_names) or 1.0
+        h_cards: list[str] = []
+        for hname in healer_names:
+            players.add(hname)
+            hp = heal_perf_map.get(hname)
+            hd = hd_map.get(hname)
+            h_cls = (hd["class"] if hd else None) or (hp["class"] if hp else None)
+            h_spec = (hd["spec"] if hd else None) or (hp["spec"] if hp else None)
+            hps_val = _healer_hps(hname)
+            bar_pct = max(0.0, min(100.0, hps_val / max_hps * 100.0))
+            parse_html = _parse_badge_html(hp)
+            stats = []
+            oh = (hd["overheal_pct"] if hd and hd["overheal_pct"] is not None else (hp["overheal_pct"] if hp else None))
+            if oh is not None:
+                oh_cls = " is-warn" if float(oh) >= 45.0 else ""
+                stats.append(f'<span class="boss-stat-chip{oh_cls}">OH <strong>{float(oh):.0f}%</strong></span>')
+            if hd and hd["tank_share_pct"] is not None:
+                stats.append(f'<span class="boss-stat-chip">Tank <strong>{hd["tank_share_pct"]:.0f}%</strong></span>')
+            dispels = int((hd["dispels"] if hd and hd["dispels"] is not None else (hp["dispels"] if hp else 0)) or 0)
+            if dispels > 0:
+                dtip = f' title="Schools: {esc(hd["dispel_schools"])}"' if (hd and hd["dispel_schools"]) else ""
+                stats.append(f'<span class="boss-stat-chip"{dtip}><strong>{dispels}</strong> disp</span>')
+            if hd and hd["mana_min_pct"] is not None:
+                m_cls = " is-warn" if float(hd["mana_min_pct"]) < 15.0 else ""
+                mtip = f' title="Min {hd["mana_min_pct"]:.0f}% / Med {hd["mana_med_pct"]:.0f}%"' if hd["mana_med_pct"] is not None else ""
+                stats.append(f'<span class="boss-stat-chip{m_cls}"{mtip}>Mana <strong>{hd["mana_min_pct"]:.0f}%</strong></span>')
+            if hd and int(hd["triage_attempts"] or 0) > 0:
+                tr_tip = f' title="{fmt_num(hd["triage_healing"])} triage healing"'
+                stats.append(f'<span class="boss-stat-chip"{tr_tip}>Triage <strong>{hd["triage_attempts"]}x</strong></span>')
+
+            p_chip = render_player_chip(
+                hname, roster, icons, size=14,
+                role_override="healer", cls_override=h_cls, spec_override=h_spec,
+            )
+            dp = f' data-players="|{esc(hname)}|"'
+            ds = _specs_attr(players={hname}, roster=roster)
+            h_cards.append(
+                f'<article class="boss-role-card tone-good filterable-card"{dp}{ds}>'
+                f'<div class="boss-role-head">{p_chip}<span class="boss-meter-right">{parse_html}<span class="boss-role-val">{hps_val:.0f} HPS</span></span></div>'
+                f'<div class="debuff-bar tone-good"><div class="debuff-bar-fill" style="width:{bar_pct:.1f}%"></div></div>'
+                + (f'<div class="boss-role-stats">{"".join(stats)}</div>' if stats else "")
+                + "</article>"
+            )
+        sub_parts.append(f'<div class="boss-sub-label">Healers</div><div class="boss-role-grid boss-healer-grid">{"".join(h_cards)}</div>')
+
+    bf = enc["best_fight_id"]
+    pulls_n = int(enc["pulls"] or 0)
+    lbl = f"Performance · Best Pull #{bf}" if (bf and pulls_n >= 2) else "Performance"
+    return (
+        f'<div class="boss-block">'
+        f'<div class="boss-block-label">{esc(lbl)}</div>'
+        f'{"".join(sub_parts)}'
+        f"</div>",
+        players,
+    )
+
+
+def _render_death_cards(
     rows: list[sqlite3.Row],
     roster: RosterLookup,
     icons: IconCatalog,
-    tags_header: str = "Root Cause",
+    limit: int | None = None,
 ) -> tuple[str, set[str]]:
-    tr_list: list[str] = []
+    clusters = _cluster_deaths(rows)
+    shown = clusters[:limit] if limit else clusters
+    rem = max(0, len(clusters) - len(shown))
+    cards: list[str] = []
     players: set[str] = set()
-    for cluster in _cluster_deaths(rows):
+
+    for cluster in shown:
         if len(cluster) == 1:
             d = cluster[0]
             rp: set[str] = set()
             pname = d["player_name"]
             rp.add(pname)
-            p_cell = render_player_chip(
-                pname, roster, icons, size=15,
+            p_chip = render_player_chip(
+                pname, roster, icons, size=14,
                 role_override=d["role"], cls_override=d["player_class"],
                 spec_override=d["spec"],
             )
+            danger_s = f'<span class="death-danger muted">{d["danger_s"]:.1f}s</span>' if d["danger_s"] is not None else ""
+            tags = [t for t in _loads(d["tags_json"], []) if t]
+            has_hs_tag = any("hs/pot" in str(t).lower() for t in tags)
+            tag_bits = [f'<span class="death-tag-item">{highlight_tag(t)}</span>' for t in tags[:3]]
+            if d["survival_consume"]:
+                sc_list = [s.strip() for s in str(d["survival_consume"]).split(",") if s.strip()]
+                if sc_list:
+                    sc_ic = icons.ability_icon_html(sc_list[0], 13, title=d["survival_consume"])
+                    tag_bits.append(f'<span class="boss-stat-chip">{sc_ic}{esc(sc_list[0])}</span>')
+            elif (d["danger_s"] or 0) >= 3.0 and not has_hs_tag:
+                tag_bits.append('<span class="boss-stat-chip is-warn">no HS/pot</span>')
 
             dmg_abs = _loads(d["damage_abilities_json"], [])
-            fc_lines: list[tuple[str, str]] = []
-            for a in dmg_abs[:3]:
-                ab_ic = icons.ability_icon_html(a.get("name") or "", 14)
-                fc_lines.append((
-                    f'<span class="icon-inline nowrap">{ab_ic}<span>{esc(a.get("name"))} <strong>{fmt_num(a.get("total"))}</strong></span></span>',
-                    "",
-                ))
-            fc_html = stack_html(fc_lines) if fc_lines else esc(d["fatal_chain"] or "-")
+            if dmg_abs:
+                f_bits = []
+                for a in dmg_abs[:3]:
+                    anm = a.get("name") or ""
+                    ab_ic = icons.ability_icon_html(anm, 13)
+                    f_bits.append(
+                        f'<span class="icon-inline nowrap">{ab_ic}<span>{esc(anm)} '
+                        f'<strong>{esc(_fmt_compact_num(a.get("total")))}</strong></span></span>'
+                    )
+                fatal_html = '<span class="death-fatal">' + " + ".join(f_bits) + "</span>"
+            else:
+                fatal_html = f'<span class="death-fatal">{esc(d["fatal_chain"] or "-")}</span>'
 
             htot = int(d["healing_total"] or 0)
             if htot <= 0:
-                heal_html = '<span class="flag-bad">0</span>'
+                heal_html = '<span class="death-heal"><span class="flag-bad">Healed 0</span></span>'
             else:
-                h_srcs = _loads(d["heal_sources_json"], [])
-                h_lines: list[tuple[str, str]] = [(f"<strong>{fmt_num(htot)}</strong>", "")]
-                for hs in h_srcs[:3]:
+                h_chips: list[str] = []
+                for hs in _loads(d["heal_sources_json"], [])[:2]:
                     hname = hs.get("name") or ""
                     if hname:
                         rp.add(hname)
-                        h_chip = render_player_chip(
+                        h_chips.append(render_player_chip(
                             hname, roster, icons, size=13,
                             role_override=hs.get("role"), cls_override=hs.get("class"),
-                            suffix=f" {fmt_num(hs.get('total'))}",
-                        )
-                        h_lines.append((h_chip, "cell-sub"))
-                heal_html = stack_html(h_lines)
-
-            ctx_lines: list[tuple[str, str]] = []
-            if d["healer_mana_summary"]:
-                ctx_lines.append((esc(f"mana: {d['healer_mana_summary']}"), "cell-sub"))
-            if d["survival_consume"]:
-                surv_parts = []
-                for raw_sc in str(d["survival_consume"]).split(","):
-                    sc = raw_sc.strip()
-                    if not sc:
-                        continue
-                    sc_ic = icons.ability_icon_html(sc, 14, title=sc)
-                    surv_parts.append(
-                        f'<span class="icon-inline nowrap">{sc_ic}<span>{esc(sc)}</span></span>'
-                        if sc_ic
-                        else esc(sc)
-                    )
-                ctx_lines.append((f"used {', '.join(surv_parts)}" if surv_parts else esc(f"used {d['survival_consume']}"), "cell-sub"))
-            elif (d["danger_s"] or 0) >= 3.0:
-                ctx_lines.append(('<span class="flag-warn">no HS/pot</span>', "cell-sub"))
-            ctx_html = stack_html(ctx_lines) if ctx_lines else '<span class="muted">-</span>'
-
-            tags = _loads(d["tags_json"], [])
-            t_lines = [(highlight_tag(t), "") for t in tags] if tags else [(esc(d["tags"] or "-"), "")]
-            tags_html = stack_html(t_lines)
+                        ))
+                h_tail = f' {" ".join(h_chips)}' if h_chips else ""
+                heal_html = f'<span class="death-heal">Healed <strong>{esc(_fmt_compact_num(htot))}</strong>{h_tail}</span>'
 
             players.update(rp)
-            tr_list.append(tr_row([
-                td(f"#{d['fight_id']}", "right", sort_val=d["fight_id"]),
-                td(f"@{fmt_dur_s(d['offset_s'])}", "right", sort_val=d["offset_s"] or 0),
-                td(p_cell, "left", "cell-player"),
-                td(f"{d['danger_s']:.1f}s" if d["danger_s"] is not None else "-", "right", sort_val=d["danger_s"] or 0),
-                td(fc_html, "left"),
-                td(heal_html, "left", sort_val=htot),
-                td(ctx_html, "left"),
-                td(tags_html, "left"),
-            ], players=rp, roster=roster))
+            dp = f' data-players="|{"|".join(sorted(rp))}|"'
+            ds = _specs_attr(players=rp, roster=roster)
+            cards.append(
+                f'<article class="death-card filterable-card"{dp}{ds}>'
+                f'<div class="death-card-head">'
+                f'<span class="death-pull-ref">#{d["fight_id"]} @{esc(fmt_dur_s(d["offset_s"]))}</span>'
+                f'{p_chip}{danger_s}'
+                f'<span class="death-tags">{"".join(tag_bits)}</span>'
+                f"</div>"
+                f'<div class="death-card-body">{fatal_html}{heal_html}</div>'
+                f"</article>"
+            )
             continue
 
         # Wipe-trigger death cluster (>= 2 deaths within 5s in same pull)
@@ -1602,18 +2145,17 @@ def _render_death_table(
         t_end = max(float(x["offset_s"] or 0.0) for x in cluster)
         time_lbl = f"@{fmt_dur_s(t_start)}" if int(t_start) == int(t_end) else f"@{fmt_dur_s(t_start)}–{fmt_dur_s(t_end)}"
 
-        p_lines: list[tuple[str, str]] = [(f'<span class="pill pill-high">{len(cluster)} deaths</span>', "")]
+        p_chips: list[str] = []
         ab_totals: dict[str, int] = {}
         htot = 0
         no_pot_cnt = 0
         tags_seen: list[str] = []
-        max_danger = 0.0
         for d in cluster:
             pname = d["player_name"]
             rp.add(pname)
-            p_lines.append((
-                render_player_chip(pname, roster, icons, size=14, role_override=d["role"], cls_override=d["player_class"], spec_override=d["spec"]),
-                "cell-sub",
+            p_chips.append(render_player_chip(
+                pname, roster, icons, size=13,
+                role_override=d["role"], cls_override=d["player_class"], spec_override=d["spec"],
             ))
             for a in _loads(d["damage_abilities_json"], [])[:3]:
                 anm = a.get("name") or ""
@@ -1625,46 +2167,49 @@ def _render_death_table(
                     rp.add(hs["name"])
             if not d["survival_consume"] and (d["danger_s"] or 0) >= 3.0:
                 no_pot_cnt += 1
-            max_danger = max(max_danger, float(d["danger_s"] or 0.0))
             for t in _loads(d["tags_json"], []):
                 if t and t not in tags_seen:
                     tags_seen.append(t)
 
-        fc_lines = []
+        f_bits = []
         for anm, atot in sorted(ab_totals.items(), key=lambda kv: -kv[1])[:3]:
-            ab_ic = icons.ability_icon_html(anm, 14)
-            fc_lines.append((
-                f'<span class="icon-inline nowrap">{ab_ic}<span>{esc(anm)} <strong>{fmt_num(atot)}</strong></span></span>',
-                "",
-            ))
-        fc_html = stack_html(fc_lines) if fc_lines else '<span class="muted">burst cluster</span>'
-        heal_html = '<span class="flag-bad">0</span>' if htot <= 0 else f"<strong>{fmt_num(htot)}</strong> <span class=\"cell-sub\">total</span>"
-        ctx_html = (
-            f'<span class="flag-warn">{no_pot_cnt}/{len(cluster)} no HS/pot</span>'
-            if no_pot_cnt
-            else '<span class="muted">cluster</span>'
+            ab_ic = icons.ability_icon_html(anm, 13)
+            f_bits.append(
+                f'<span class="icon-inline nowrap">{ab_ic}<span>{esc(anm)} '
+                f'<strong>{esc(_fmt_compact_num(atot))}</strong></span></span>'
+            )
+        fatal_html = (
+            '<span class="death-fatal">' + " + ".join(f_bits) + "</span>"
+            if f_bits
+            else '<span class="death-fatal muted">burst cluster</span>'
         )
-        t_lines = [(highlight_tag(t), "") for t in tags_seen[:4]] or [('<span class="muted">-</span>', "")]
-        players.update(rp)
-        tr_list.append(tr_row([
-            td(f"#{fid}", "right", sort_val=fid),
-            td(time_lbl, "right", sort_val=t_start),
-            td(stack_html(p_lines), "left", "cell-player"),
-            td(f"{max_danger:.1f}s" if max_danger > 0 else "-", "right", sort_val=max_danger),
-            td(fc_html, "left"),
-            td(heal_html, "left", sort_val=htot),
-            td(ctx_html, "left"),
-            td(stack_html(t_lines), "left"),
-        ], players=rp, row_cls="death-cluster-row", roster=roster))
+        heal_bits = (
+            ['<span class="flag-bad">Healed 0</span>']
+            if htot <= 0
+            else [f'Healed <strong>{esc(_fmt_compact_num(htot))}</strong>']
+        )
+        if no_pot_cnt:
+            heal_bits.append(f'<span class="flag-warn">{no_pot_cnt}/{len(cluster)} no HS/pot</span>')
+        heal_html = f'<span class="death-heal">{" · ".join(heal_bits)}</span>'
+        tag_bits = [f'<span class="death-tag-item">{highlight_tag(t)}</span>' for t in tags_seen[:3]]
 
-    tbl = render_data_table(
-        [
-            ("Pull", "right"), ("Time", "right"), ("Player", "left"), ("Danger", "right"),
-            ("Fatal Chain", "left"), ("Healed", "left"), ("Context", "left"), (tags_header, "left"),
-        ],
-        tr_list,
-    )
-    return tbl, players
+        players.update(rp)
+        dp = f' data-players="|{"|".join(sorted(rp))}|"'
+        ds = _specs_attr(players=rp, roster=roster)
+        cards.append(
+            f'<article class="death-card death-cluster-row filterable-card"{dp}{ds}>'
+            f'<div class="death-card-head">'
+            f'<span class="death-pull-ref">#{fid} {esc(time_lbl)}</span>'
+            f'<span class="pill pill-high">{len(cluster)} deaths</span>'
+            f'<span class="death-cluster-players">{" ".join(p_chips)}</span>'
+            f'<span class="death-tags">{"".join(tag_bits)}</span>'
+            f"</div>"
+            f'<div class="death-card-body">{fatal_html}{heal_html}</div>'
+            f"</article>"
+        )
+
+    more_html = f'<div class="debuff-caster-more muted">+{rem} more late death event(s)</div>' if rem else ""
+    return f'<div class="death-card-list">{"".join(cards)}</div>{more_html}', players
 
 
 def _render_boss_deep_dive_body(
@@ -1677,183 +2222,106 @@ def _render_boss_deep_dive_body(
     boss_annotations: list[sqlite3.Row],
     boss_page_slug: str | None = None,
 ) -> tuple[str, set[str]]:
-    eid = enc["encounter_id"]
-    bname = enc["encounter_name"] or f"Encounter {eid}"
+    eid = int(enc["encounter_id"])
     sec_players: set[str] = set()
-    intro_parts: list[str] = []
+    blocks: list[str] = []
 
-    if boss_page_slug:
-        intro_parts.append(
-            f'<div class="boss-page-bar">'
-            f'<a class="btn btn-sm" href="../bosses/{esc(boss_page_slug)}.html">'
-            f'Boss Progression &amp; Rules →</a></div>'
-        )
+    bar_html = _render_boss_drawer_bar(enc, boss_page_slug=boss_page_slug)
+    if bar_html:
+        blocks.append(bar_html)
 
-    # Annotations attached to this boss
     if boss_annotations:
         ann_html, ann_p = render_annotations_block(boss_annotations, roster, icons)
-        intro_parts.append(ann_html)
+        blocks.append(ann_html)
         sec_players.update(ann_p)
 
-    # Kill-Gap Callout
-    if enc["kill_gap_hp"]:
-        ex_lbl = "exact" if enc["kill_gap_exact_hp"] else "est."
-        intro_parts.append(
-            f'<blockquote class="callout"><strong>Kill-Gap (#{enc["best_fight_id"]}):</strong> '
-            f'{enc["best_hp_left_pct"]:.2f}% left · {ex_lbl} <strong>{fmt_num(enc["kill_gap_hp"])} HP</strong> remaining '
-            f'(~<strong>{enc["kill_gap_s"]}s</strong> at {fmt_num(enc["kill_gap_raid_boss_dps"])} boss DPS)</blockquote>'
-        )
-
-    # Pull Progression Table (if >= 2 pulls)
+    # Pulls strip (>= 2 pulls)
     fights = conn.execute(
         "SELECT * FROM fights WHERE report_code = ? AND encounter_id = ? ORDER BY fight_id ASC",
         (code, eid),
     ).fetchall()
-    if len(fights) >= 2:
-        f_trs: list[str] = []
-        for fl in fights:
-            rp: set[str] = set()
-            is_k = bool(fl["kill"])
-            res_html = render_badge("KILL", "pill-kill") if is_k else render_badge("wipe", "pill-wipe")
-            hp_txt = "0%" if is_k else (f"{fl['hp_left_pct']:.2f}%" if fl["hp_left_pct"] is not None else "-")
-            hp_sort = 0.0 if is_k else (float(fl["hp_left_pct"]) if fl["hp_left_pct"] is not None else 100.0)
-            fd_list = _loads(fl["first_deaths_json"], [])
-            if fd_list:
-                fd_lines = []
-                for fd in fd_list:
-                    pname = fd.get("player") or ""
-                    if pname:
-                        rp.add(pname)
-                    p_chip = render_player_chip(
-                        pname, roster, icons, size=14,
-                        role_override=fd.get("role"), cls_override=fd.get("class"),
-                    )
-                    ab_nm = fd.get("ability") or "Unknown"
-                    ab_ic = icons.ability_icon_html(ab_nm, 14)
-                    fd_lines.append((
-                        f'{p_chip}<span class="cell-sub inline-death nowrap">{ab_ic}{esc(ab_nm)} @{fmt_dur_s(fd.get("offset_s"))}</span>',
-                        "",
-                    ))
-                fd_html = stack_html(fd_lines, extra_cls="cell-stack-nowrap")
-            else:
-                fd_html = '<span class="muted">-</span>'
-            sec_players.update(rp)
-            f_trs.append(tr_row([
-                td(f"#{fl['fight_id']}", "right", sort_val=fl["fight_id"]),
-                td(res_html, "left", sort_val=0 if is_k else 1),
-                td(hp_txt, "right", sort_val=hp_sort),
-                td(fmt_dur_s(fl["duration_s"]), "right", sort_val=fl["duration_s"] or 0),
-                td(fd_html, "left"),
-            ], players=rp, roster=roster))
-        intro_parts.append(render_data_table(
-            [("Pull", "right"), ("Result", "left"), ("HP Left", "right"), ("Dur", "right"), ("First Deaths", "left")],
-            f_trs,
-        ))
+    pulls_html, pulls_p = _render_boss_pulls_strip(fights, enc, roster, icons)
+    if pulls_html:
+        blocks.append(pulls_html)
+        sec_players.update(pulls_p)
 
-    h3_parts: list[str] = []
+    # Flagged mechanics + tank swap cards
+    rule_row = conn.execute("SELECT tank_swap_ability FROM encounter_rules WHERE encounter_id = ?", (eid,)).fetchone()
+    mechs_html, mechs_p = _render_boss_mechanics_cards(conn, code, eid, rule_row, roster, icons)
+    if mechs_html:
+        blocks.append(mechs_html)
+        sec_players.update(mechs_p)
 
-    # H3 1: Mechanics & Positioning
-    mechs_all = conn.execute(
-        "SELECT * FROM mechanics WHERE report_code = ? AND encounter_id = ? ORDER BY sort_order ASC",
-        (code, eid),
-    ).fetchall()
-    shown_mechs = [m for m in mechs_all if not m["is_unavoidable_normal"]]
-    normal_unav = [m for m in mechs_all if m["is_unavoidable_normal"]]
-    rule_row = conn.execute("SELECT analysis_notes_json, tank_swap_ability FROM encounter_rules WHERE encounter_id = ?", (eid,)).fetchone()
-    notes = _loads(rule_row["analysis_notes_json"], []) if rule_row else []
+    # Unified Performance (DPS meters + Tank & Healer cards)
+    perf_html, perf_p = _render_boss_performance_block(conn, code, enc, roster, icons)
+    if perf_html:
+        blocks.append(perf_html)
+        sec_players.update(perf_p)
 
-    mech_body: list[str] = []
-    mech_players: set[str] = set()
-    if notes:
-        mech_body.append('<ul class="md-list">' + "".join(f"<li>{esc(n)}</li>" for n in notes) + "</ul>")
+    # Deep Forensics (collapsed sub-sections)
+    forensics: list[str] = []
 
-    if shown_mechs:
-        m_trs: list[str] = []
-        for m in shown_mechs:
-            rp: set[str] = set()
-            ab_nm = m["ability_name"]
-            ab_ic = icons.ability_icon_html(ab_nm, 16)
-            ab_cell = f'<span class="icon-inline">{ab_ic}<span>{esc(ab_nm)}</span></span>' if ab_ic else esc(ab_nm)
+    # 1. Death Autopsies
+    if (enc["deaths"] or 0) > 0:
+        d_body: list[str] = []
+        d_players: set[str] = set()
+        best_fid = enc["best_fight_id"]
+        if best_fid:
+            best_deaths = conn.execute(
+                "SELECT * FROM deaths WHERE report_code = ? AND encounter_id = ? AND fight_id = ? ORDER BY death_order ASC",
+                (code, eid, best_fid),
+            ).fetchall()
+            if best_deaths:
+                d_body.append(f'<div class="boss-sub-label">Best Pull (#{best_fid})</div>')
+                dcards, dp = _render_death_cards(best_deaths, roster, icons, limit=15)
+                d_body.append(dcards)
+                d_players.update(dp)
+        other_starved = conn.execute(
+            """SELECT * FROM deaths WHERE report_code = ? AND encounter_id = ?
+               AND is_early = 1 AND category = 'starved' AND fight_id != COALESCE(?, -1)
+               ORDER BY fight_id ASC, death_order ASC LIMIT 12""",
+            (code, eid, best_fid),
+        ).fetchall()
+        if other_starved:
+            d_body.append('<div class="boss-sub-label">Other Pulls — Healing-Gap Early Deaths</div>')
+            scards, sp = _render_death_cards(other_starved, roster, icons, limit=8)
+            d_body.append(scards)
+            d_players.update(sp)
+        if d_body:
+            dbadge_cls = "pill-high" if (enc["early_deaths"] or 0) > 0 else "pill-ok"
+            forensics.append(_render_sub_section(
+                f"{boss_slug}-forensic-death-autopsies",
+                "Death Autopsies",
+                "\n".join(d_body),
+                [(f"{enc['early_deaths']}/{enc['deaths']} early", dbadge_cls)],
+                d_players,
+                roster=roster,
+            ))
+            sec_players.update(d_players)
 
-            ratio_val = m["baseline_ratio"]
-            if m["ratio_is_inf"]:
-                ratio_txt, ratio_cls, ratio_sort = "NEW!", "cell-bad", 999.0
-            elif ratio_val is not None:
-                ratio_txt = f"{ratio_val:.1f}x"
-                ratio_cls = "cell-bad" if ratio_val >= 2.0 else ""
-                ratio_sort = ratio_val
-            else:
-                ratio_txt, ratio_cls, ratio_sort = "-", "cell-muted", -1.0
+    # 2. Spread / Clump Maps
+    clump_cols = {r[1] for r in conn.execute("PRAGMA table_info(clump_events)").fetchall()}
+    if "actors_json" in clump_cols:
+        clump_rows = conn.execute(
+            """SELECT * FROM clump_events
+               WHERE report_code = ? AND encounter_id = ?
+                 AND actors_json IS NOT NULL AND actors_json != '[]' AND actors_json != ''
+               ORDER BY min_dist_yd ASC, player_count DESC, total_dmg DESC
+               LIMIT 3""",
+            (code, eid),
+        ).fetchall()
+        clump_svgs = [s for s in (render_clump_map_svg(cr) for cr in clump_rows) if s]
+        if clump_svgs:
+            forensics.append(_render_sub_section(
+                f"{boss_slug}-clump-maps",
+                "Spread / Clump Maps",
+                f'<div class="clump-maps-grid">{"".join(clump_svgs)}</div>',
+                [(f"{len(clump_svgs)} snapshot{'s' if len(clump_svgs) != 1 else ''}", "pill-spread")],
+                set(),
+                roster=roster,
+            ))
 
-            off_lines: list[tuple[str, str]] = []
-            is_fault = (m["attribution_mode"] or "") == "fault"
-            if is_fault and m["attributed_pulls"] and m["total_pulls"] and int(m["attributed_pulls"]) < int(m["total_pulls"]):
-                scope_txt = f"Sampled {m['attributed_pulls']}/{m['total_pulls']} pulls"
-                if m["pos_note"]:
-                    off_lines.append((esc(f"{scope_txt} · {m['pos_note']}"), "cell-pos-note"))
-                else:
-                    off_lines.append((esc(scope_txt), "cell-pos-note"))
-            elif m["pos_note"]:
-                off_lines.append((esc(m["pos_note"]), "cell-pos-note"))
-            for off in _loads(m["top_offenders_json"], [])[:3]:
-                oname = off.get("name") or ""
-                if oname:
-                    rp.add(oname)
-                    if is_fault and off.get("metric_label"):
-                        suf = f" ({compact_metric_label(off['metric_label'])})"
-                    else:
-                        suf = f" ({fmt_num(off.get('total'))})"
-                    off_lines.append((
-                        render_player_chip(
-                            oname, roster, icons, size=14,
-                            role_override=off.get("role"), cls_override=off.get("class"),
-                            suffix=suf,
-                        ),
-                        "",
-                    ))
-            off_html = stack_html(off_lines) if off_lines else '<span class="muted">-</span>'
-            mech_players.update(rp)
-
-            if is_fault:
-                fc_tot = int(m["fault_count_total"] or 0)
-                fc_lbl = _format_fault_count(
-                    fc_tot,
-                    m["fault_label_singular"] or "",
-                    m["fault_label_plural"] or "",
-                )
-                ap_s = int(m["attributed_pulls"] or 0)
-                tp_s = int(m["total_pulls"] or 0)
-                tot_tip = f"{fmt_num(m['total_raid_dmg'])} total raid dmg across {tp_s} pulls · {fc_tot} faults in {ap_s}/{tp_s} sampled pulls"
-                tot_html = f'<span title="{esc(tot_tip)}">{esc(fc_lbl)}</span>'
-                tot_sort = fc_tot
-            else:
-                tot_html = fmt_num(m["total_raid_dmg"])
-                tot_sort = m["total_raid_dmg"] or 0
-
-            m_trs.append(tr_row([
-                td(ab_cell, "left"),
-                td(mechanic_label_pill(m["label"]), "left"),
-                td(fmt_num(m["base_nt_dpm"]) if m["base_nt_dpm"] else '<span class="muted">-</span>', "right", sort_val=m["base_nt_dpm"] or 0),
-                td(fmt_num(m["our_nt_dpm"]), "right", sort_val=m["our_nt_dpm"] or 0),
-                td(esc(ratio_txt), "right", ratio_cls, sort_val=ratio_sort),
-                td(tot_html, "right", sort_val=tot_sort),
-                td(off_html, "left"),
-            ], players=rp, roster=roster))
-        mech_body.append(render_data_table(
-            [
-                ("Mechanic", "left"), ("Type", "left"), ("Clean NT/m", "right"), ("Our NT/m", "right"),
-                ("Ratio", "right"), ("Total / Faults", "right"), ("Top Offenders / Pos", "left"),
-            ],
-            m_trs,
-        ))
-    if normal_unav:
-        unav_bits = ", ".join(
-            f"{u['ability_name']} ({u['baseline_ratio']:.1f}x)" if u["baseline_ratio"] is not None else u["ability_name"]
-            for u in normal_unav
-        )
-        mech_body.append(f'<p class="md-para"><em>Normal raid-wide unavoidable (within Top-Clean baseline):</em> {esc(unav_bits)}</p>')
-
-    # Priority Add Switches
+    # 3. Priority Add Switches
     add_rows = conn.execute(
         "SELECT * FROM add_switches WHERE report_code = ? AND encounter_id = ? ORDER BY add_name, total_dmg DESC",
         (code, eid),
@@ -1862,79 +2330,56 @@ def _render_boss_deep_dive_body(
         by_add: dict[str, list[sqlite3.Row]] = {}
         for ar in add_rows:
             by_add.setdefault(ar["add_name"], []).append(ar)
+        a_parts: list[str] = []
+        a_players: set[str] = set()
         for aname, alist in by_add.items():
             a0 = alist[0]
             share_s = f" · {a0['add_share_pct']:.1f}% dmg" if a0["add_share_pct"] is not None else ""
             act_s = f" · {a0['add_active_s']:.1f}s active" if a0["add_active_s"] is not None else ""
-            mech_body.append(f'<h4 class="sub-banner">Priority Add Switch: {esc(aname)} (Fight #{a0["fight_id"]}{share_s}{act_s})</h4>')
-            a_trs = []
+            a_parts.append(f'<div class="boss-sub-label">{esc(aname)} (Fight #{a0["fight_id"]}{share_s}{act_s})</div>')
+            max_admg = max(float(ar["total_dmg"] or 0) for ar in alist) or 1.0
+            a_bars: list[str] = []
             for ar in alist:
                 pname = ar["player_name"]
-                mech_players.add(pname)
-                a_trs.append(tr_row([
-                    td(render_player_chip(pname, roster, icons, size=15, role_override=ar["role"], cls_override=ar["player_class"], spec_override=ar["spec"]), "left", "cell-player"),
-                    td(f"{ar['delay_s']:.1f}s" if ar["delay_s"] is not None else "-", "right", sort_val=ar["delay_s"] if ar["delay_s"] is not None else 999),
-                    td(fmt_num(ar["total_dmg"]), "right", sort_val=ar["total_dmg"] or 0),
-                    td(str(ar["hits"]), "right", sort_val=ar["hits"] or 0),
-                ], players={pname}, roster=roster))
-            mech_body.append(render_data_table(
-                [("Player", "left"), ("Switch Delay", "right"), ("Damage", "right"), ("Hits", "right")],
-                a_trs,
-            ))
+                a_players.add(pname)
+                cls_low = (ar["player_class"] or roster.cls(pname) or "").lower()
+                cls_mod = f"cls-bar-{cls_low}" if cls_low in CLASS_NAMES else "cls-bar-default"
+                dmg_v = float(ar["total_dmg"] or 0)
+                pw = max(0.0, min(100.0, dmg_v / max_admg * 100.0))
+                d_val = ar["delay_s"]
+                if d_val is not None:
+                    df = float(d_val)
+                    d_tone = "pill-kill" if df <= 2.5 else ("pill-med" if df >= 5.0 else "pill-neutral")
+                    d_pill = f'<span class="pill {d_tone} pill-mini boss-delay-pill">{df:.1f}s</span>'
+                else:
+                    d_pill = ""
+                p_chip = render_player_chip(
+                    pname, roster, icons, size=14,
+                    role_override=ar["role"], cls_override=ar["player_class"], spec_override=ar["spec"],
+                )
+                dp = f' data-players="|{esc(pname)}|"'
+                ds = _specs_attr(players={pname}, roster=roster)
+                a_bars.append(
+                    f'<div class="boss-meter-row {cls_mod} filterable-card"{dp}{ds}>'
+                    f'<span class="boss-meter-fill" style="width:{pw:.1f}%"></span>'
+                    f'<div class="boss-meter-inner">'
+                    f'<span class="boss-meter-left">{p_chip}{d_pill}</span>'
+                    f'<span class="boss-meter-right"><span class="muted">{ar["hits"] or 0}h</span>'
+                    f'<span class="boss-meter-val">{esc(_fmt_compact_num(dmg_v))}</span></span>'
+                    f"</div></div>"
+                )
+            a_parts.append(f'<div class="boss-meter-grid">{"".join(a_bars)}</div>')
+        forensics.append(_render_sub_section(
+            f"{boss_slug}-add-switches",
+            "Priority Add Switches",
+            "\n".join(a_parts),
+            [(f"{len(by_add)} add{'s' if len(by_add) != 1 else ''}", "pill-blue")],
+            a_players,
+            roster=roster,
+        ))
+        sec_players.update(a_players)
 
-    # Tank Armor Shred
-    shred_raw = conn.execute(
-        "SELECT * FROM tank_armor_shred WHERE report_code = ? AND encounter_id = ? ORDER BY tank_name, fight_id",
-        (code, eid),
-    ).fetchall()
-    if shred_raw:
-        by_tank: dict[str, dict[str, Any]] = {}
-        nt_hits_any: list[dict[str, Any]] = []
-        for sr in shred_raw:
-            tname = sr["tank_name"]
-            if not nt_hits_any and sr["non_tank_hits_json"]:
-                nt_hits_any = _loads(sr["non_tank_hits_json"], [])
-            entry = by_tank.setdefault(tname, {
-                "name": tname, "class": sr["tank_class"], "base": sr["baseline_armor"],
-                "hits": 0, "dmg": 0, "min_armor": None, "total_melee": sr["total_melee_hits"], "fights": [],
-            })
-            if (sr["shredded_hits"] or 0) > 0:
-                entry["hits"] += int(sr["shredded_hits"])
-                entry["dmg"] += int(sr["shredded_dmg"] or 0)
-                if sr["min_armor"] is not None:
-                    entry["min_armor"] = sr["min_armor"] if entry["min_armor"] is None else min(entry["min_armor"], sr["min_armor"])
-                if sr["fight_id"]:
-                    entry["fights"].append(f"#{sr['fight_id']}({sr['shredded_hits']}x)")
-        shred_with_hits = [v for v in by_tank.values() if v["hits"] > 0]
-        if shred_with_hits:
-            ts_ab = (rule_row["tank_swap_ability"] if rule_row else "") or "Armor Shred"
-            mech_body.append(f'<h4 class="sub-banner">Tank Swap &amp; Armor Shred: {esc(ts_ab)}</h4>')
-            s_trs = []
-            for v in sorted(shred_with_hits, key=lambda x: -x["hits"]):
-                mech_players.add(v["name"])
-                s_trs.append(tr_row([
-                    td(render_player_chip(v["name"], roster, icons, size=15, role_override="tank", cls_override=v["class"]), "left", "cell-player"),
-                    td(fmt_num(v["base"]), "right", sort_val=v["base"] or 0),
-                    td(f"<strong>{v['hits']}/{v['total_melee']}</strong>", "right", "cell-bad", sort_val=v["hits"]),
-                    td(fmt_num(v["dmg"]), "right", sort_val=v["dmg"]),
-                    td(fmt_num(v["min_armor"]), "right", sort_val=v["min_armor"] or 0),
-                    td(esc(", ".join(v["fights"]) or "-"), "left"),
-                ], players={v["name"]}, roster=roster))
-            mech_body.append(render_data_table(
-                [("Tank", "left"), ("Base Armor", "right"), ("Shredded Melee Hits", "right"), ("Shredded Dmg", "right"), ("Min Armor", "right"), ("Fights", "left")],
-                s_trs,
-            ))
-            if nt_hits_any:
-                nt_bits = []
-                for h in nt_hits_any[:5]:
-                    nm = h.get("name") or ""
-                    if nm:
-                        mech_players.add(nm)
-                        nt_bits.append(render_player_chip(nm, roster, icons, size=14, suffix=f" ({h.get('pulls', 1)} pulls)"))
-                if nt_bits:
-                    mech_body.append('<p class="md-para"><strong>Non-tanks hit:</strong> ' + ", ".join(nt_bits) + "</p>")
-
-    # Mechanic Fault Log (per-event culprit log from mechanic_faults)
+    # 4. Mechanic Fault Log
     has_faults_tbl = bool(
         conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mechanic_faults'").fetchone()
     )
@@ -1948,327 +2393,47 @@ def _render_boss_deep_dive_body(
             (code, eid),
         ).fetchall()
         if mf_rows:
-            mf_trs: list[str] = []
+            mf_items: list[str] = []
+            mf_players: set[str] = set()
             for mf in mf_rows:
                 pname = mf["player_name"] or ""
                 rp_mf = {pname} if pname else set()
-                mech_players.update(rp_mf)
+                mf_players.update(rp_mf)
                 ab_nm = mf["ability_name"] or ""
                 ab_ic = icons.ability_icon_html(ab_nm, 14)
-                ab_cell = f'<span class="icon-inline">{ab_ic}<span>{esc(ab_nm)}</span></span>' if ab_ic else esc(ab_nm)
-                p_chip = render_player_chip(
-                    pname, roster, icons, size=14,
-                    role_override=mf["role"], cls_override=mf["player_class"],
-                    spec_override=mf["spec"],
-                ) if pname else '<span class="muted">-</span>'
-                mf_trs.append(tr_row([
-                    td(f"#{mf['fight_id']}", "right", sort_val=mf["fight_id"] or 0),
-                    td(fmt_dur_s(mf["offset_s"]), "right", sort_val=mf["offset_s"] or 0),
-                    td(ab_cell, "left"),
-                    td(p_chip, "left"),
-                    td(esc(mf["detail"] or "-"), "left"),
-                ], players=rp_mf, roster=roster))
-            mech_body.append('<h4 class="sub-banner">Mechanic Fault Log</h4>')
-            mech_body.append(render_data_table(
-                [("Pull", "right"), ("Time", "right"), ("Mechanic", "left"), ("Culprit", "left"), ("Details", "left")],
-                mf_trs,
-            ))
-
-    # Visual Positioning / Clump Mini-Maps (Static SVG from clump_events.actors_json)
-    clump_cols = {r[1] for r in conn.execute("PRAGMA table_info(clump_events)").fetchall()}
-    if "actors_json" in clump_cols:
-        clump_rows = conn.execute(
-            """SELECT * FROM clump_events
-               WHERE report_code = ? AND encounter_id = ?
-                 AND actors_json IS NOT NULL AND actors_json != '[]' AND actors_json != ''
-               ORDER BY min_dist_yd ASC, player_count DESC, total_dmg DESC
-               LIMIT 3""",
-            (code, eid),
-        ).fetchall()
-        clump_svgs = [s for s in (render_clump_map_svg(cr) for cr in clump_rows) if s]
-        if clump_svgs:
-            mech_body.append('<h4 class="sub-banner">Worst Spread / Clump Snapshots</h4>')
-            mech_body.append(f'<div class="clump-maps-grid">{"".join(clump_svgs)}</div>')
-
-    if mech_body:
-        flagged_cnt = sum(1 for m in shown_mechs if m["flagged"])
-        mbadges = [(f"{len(shown_mechs)} mechanics", "pill-neutral")]
-        if flagged_cnt:
-            mbadges.append((f"{flagged_cnt} flagged", "pill-high"))
-        h3_parts.append(_render_sub_section(
-            f"{boss_slug}-mechanics-positioning", "Mechanics & Positioning", "\n".join(mech_body), mbadges, mech_players, roster=roster
-        ))
-        sec_players.update(mech_players)
-
-    # H3 2: Forensic Death Autopsies
-    if (enc["deaths"] or 0) > 0:
-        d_body: list[str] = []
-        d_players: set[str] = set()
-        d_body.append(
-            f'<p class="md-para">Early wipe-trigger deaths (first 3/pull): <strong>{enc["early_deaths"]}</strong>/{enc["deaths"]} — '
-            f'Avoidable: <strong>{enc["avoidable_deaths"]}</strong> · '
-            f'Healing gap: <strong>{enc["starved_deaths"]}</strong> ({enc["zero_heal_slow_count"]} @0 heal) · '
-            f'Aggro: <strong>{enc["aggro_deaths"]}</strong> · '
-            f'Burst: <strong>{enc["burst_deaths"]}</strong> · '
-            f'Overwhelmed: <strong>{enc["overwhelmed_deaths"]}</strong> · '
-            f'Close (&lt;=10% HP OK): <strong>{enc["close_call_count"]}</strong> · '
-            f'Slow w/o HS/pot: <strong>{enc["no_consume_slow_count"]}</strong></p>'
-        )
-        best_fid = enc["best_fight_id"]
-        if best_fid:
-            best_deaths = conn.execute(
-                "SELECT * FROM deaths WHERE report_code = ? AND encounter_id = ? AND fight_id = ? ORDER BY death_order ASC",
-                (code, eid, best_fid),
-            ).fetchall()
-            if best_deaths:
-                d_body.append(f'<h4 class="sub-banner">Best Pull (#{best_fid})</h4>')
-                dtbl, dp = _render_death_table(best_deaths, roster, icons, tags_header="Root Cause")
-                d_body.append(dtbl)
-                d_players.update(dp)
-        other_starved = conn.execute(
-            """SELECT * FROM deaths WHERE report_code = ? AND encounter_id = ?
-               AND is_early = 1 AND category = 'starved' AND fight_id != COALESCE(?, -1)
-               ORDER BY fight_id ASC, death_order ASC LIMIT 12""",
-            (code, eid, best_fid),
-        ).fetchall()
-        if other_starved:
-            d_body.append('<h4 class="sub-banner">Other Pulls — Healing-Gap Early Deaths</h4>')
-            stbl, sp = _render_death_table(other_starved, roster, icons, tags_header="Tags")
-            d_body.append(stbl)
-            d_players.update(sp)
-
-        dbadge_cls = "pill-high" if (enc["early_deaths"] or 0) > 0 else "pill-ok"
-        h3_parts.append(_render_sub_section(
-            f"{boss_slug}-forensic-death-autopsies",
-            "Forensic Death Autopsies",
-            "\n".join(d_body),
-            [(f"{enc['early_deaths']}/{enc['deaths']} early", dbadge_cls)],
-            d_players,
-            roster=roster,
-        ))
-        sec_players.update(d_players)
-
-    # H3 3: Performance (Best Pull #N)
-    perf_rows = conn.execute(
-        "SELECT * FROM player_performance WHERE report_code = ? AND encounter_id = ?",
-        (code, eid),
-    ).fetchall()
-    debuff_rows = conn.execute(
-        "SELECT * FROM raid_debuffs WHERE report_code = ? AND encounter_id = ?",
-        (code, eid),
-    ).fetchall()
-    if perf_rows or debuff_rows:
-        p_body: list[str] = []
-        p_players: set[str] = set()
-        if enc["best_duration_s"] and enc["median_kill_duration_s"]:
-            p_body.append(
-                f'<ul class="md-list"><li>Kill pace: <strong>{enc["best_duration_s"]}s</strong> vs clean median '
-                f'<strong>{round(enc["median_kill_duration_s"])}s</strong>.</li></ul>'
-            )
-
-        dps_rows = sorted([r for r in perf_rows if r["role"] == "dps"], key=lambda r: -(r["best_dps"] or 0))
-        tank_rows = sorted([r for r in perf_rows if r["role"] == "tank"], key=lambda r: -(r["best_dps"] or 0))
-        heal_rows = sorted([r for r in perf_rows if r["role"] == "healer"], key=lambda r: -(r["best_hps"] or 0))
-        has_rank = bool(enc["has_rankings"])
-
-        def _parse_cell(r: sqlite3.Row) -> tuple[str, float]:
-            if r["rank_pct"] is not None:
-                rp = int(r["rank_pct"])
-                txt = f"{rp} ({r['bracket_pct']})" if r["bracket_pct"] is not None else str(rp)
-                return f'<span class="parse-val {wcl_parse_class(rp)}">{esc(txt)}</span>', float(rp)
-            if r["bench_pct"] is not None:
-                bp = round(float(r["bench_pct"]))
-                return f'<span class="parse-val {wcl_parse_class(bp)}">{bp}% T50</span>', float(bp)
-            return '<span class="muted">-</span>', -1.0
-
-        if dps_rows:
-            d_trs = []
-            for r in dps_rows:
-                pname = r["player_name"]
-                p_players.add(pname)
-                p_html, p_sort = _parse_cell(r)
-                act_s = f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-"
-                if r["alive_pct"] is not None:
-                    act_s += f" ({r['alive_pct']:.0f}%)"
-                flags_html = stack_html([(esc(f), "") for f in r["flags"].split("; ") if f]) if r["flags"] else '<span class="muted">-</span>'
-                d_trs.append(tr_row([
-                    td(render_player_chip(pname, roster, icons, size=15, role_override="dps", cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
-                    td(str(r["ilvl"] or "-"), "right", sort_val=r["ilvl"] or 0),
-                    td(p_html, "right", sort_val=p_sort),
-                    td(f"{r['boss_dps']:.0f}" if r["boss_dps"] is not None else "-", "right", sort_val=r["boss_dps"] or 0),
-                    td(f"{r['add_dps']:.0f}" if r["add_dps"] is not None else "-", "right", sort_val=r["add_dps"] or 0),
-                    td(act_s, "right", sort_val=r["active_pct"] or 0),
-                    td(f"{r['cpm']:.1f}" if r["cpm"] is not None else "-", "right", sort_val=r["cpm"] or 0),
-                    td(flags_html, "left"),
-                ], players={pname}, roster=roster))
-            parse_hdr = "Parse (iLvl%)" if has_rank else "vs Top-50"
-            p_body.append(render_data_table(
-                [
-                    ("Player", "left"), ("iLvl", "right"), (parse_hdr, "right"),
-                    ("Boss DPS", "right"), ("Add DPS", "right"), ("Active (Alive)", "right"), ("CPM", "right"), ("Notes", "left"),
-                ],
-                d_trs,
-            ))
-
-        if tank_rows:
-            t_trs = []
-            for r in tank_rows:
-                pname = r["player_name"]
-                p_players.add(pname)
-                p_html, p_sort = _parse_cell(r)
-                t_trs.append(tr_row([
-                    td(render_player_chip(pname, roster, icons, size=15, role_override="tank", cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
-                    td(str(r["ilvl"] or "-"), "right", sort_val=r["ilvl"] or 0),
-                    td(p_html, "right", sort_val=p_sort),
-                    td(f"{r['best_dps']:.0f}" if r["best_dps"] is not None else "-", "right", sort_val=r["best_dps"] or 0),
-                    td(f"{r['overall_dps']:.0f}" if r["overall_dps"] is not None else "-", "right", sort_val=r["overall_dps"] or 0),
-                    td(f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-", "right", sort_val=r["active_pct"] or 0),
-                ], players={pname}, roster=roster))
-            p_body.append(render_data_table(
-                [("Tank", "left"), ("iLvl", "right"), ("Parse", "right"), ("Best DPS", "right"), ("Avg DPS", "right"), ("Active%", "right")],
-                t_trs,
-            ))
-
-        if heal_rows:
-            h_trs = []
-            for r in heal_rows:
-                pname = r["player_name"]
-                p_players.add(pname)
-                p_html, p_sort = _parse_cell(r)
-                flags_html = stack_html([(esc(f), "") for f in r["flags"].split("; ") if f]) if r["flags"] else '<span class="muted">-</span>'
-                h_trs.append(tr_row([
-                    td(render_player_chip(pname, roster, icons, size=15, role_override="healer", cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
-                    td(str(r["ilvl"] or "-"), "right", sort_val=r["ilvl"] or 0),
-                    td(p_html, "right", sort_val=p_sort),
-                    td(f"{r['best_hps']:.0f}" if r["best_hps"] is not None else "-", "right", sort_val=r["best_hps"] or 0),
-                    td(f"{r['overall_hps']:.0f}" if r["overall_hps"] is not None else "-", "right", sort_val=r["overall_hps"] or 0),
-                    td(f"{r['overheal_pct']:.0f}%" if r["overheal_pct"] is not None else "-", "right", sort_val=r["overheal_pct"] or 0),
-                    td(str(r["dispels"] or 0), "right", sort_val=r["dispels"] or 0),
-                    td(flags_html, "left"),
-                ], players={pname}, roster=roster))
-            parse_hdr = "Parse (iLvl%)" if has_rank else "vs Top-50"
-            p_body.append(render_data_table(
-                [("Healer", "left"), ("iLvl", "right"), (parse_hdr, "right"), ("Best HPS", "right"), ("Avg HPS", "right"), ("OH%", "right"), ("Dispels", "right"), ("Notes", "left")],
-                h_trs,
-            ))
-
-        if debuff_rows:
-            rd_trs = []
-            for rd in debuff_rows:
-                d_ic = icons.ability_icon_html(rd["debuff_name"], 16)
-                d_inner = f'<span class="icon-inline">{d_ic}<span>{esc(rd["debuff_name"])}</span></span>' if d_ic else esc(rd["debuff_name"])
-                d_spell_id = rd["icon_spell_id"] if "icon_spell_id" in rd.keys() else None
-                d_cell = render_wowhead_spell_link(d_inner, d_spell_id, cls="debuff-name-link", fallback_tag="")
-                st_pill = render_badge("LOW", "pill-med") if rd["is_low"] else render_badge("OK", "pill-ok")
-                tgt = float(rd["target_pct"]) if rd["target_pct"] is not None else 80.0
-                up_html = (
-                    render_pct_bar(
-                        rd["uptime_pct"],
-                        warn_below=tgt,
-                        bad_below=max(25.0, tgt - 30.0),
-                        target_pct=rd["target_pct"],
-                        title=f"Target: {tgt:.0f}%",
+                p_chip = (
+                    render_player_chip(
+                        pname, roster, icons, size=14,
+                        role_override=mf["role"], cls_override=mf["player_class"],
+                        spec_override=mf["spec"],
                     )
-                    if rd["uptime_pct"] is not None
+                    if pname
                     else '<span class="muted">-</span>'
                 )
-                rd_trs.append(tr_row([
-                    td(d_cell, "left"),
-                    td(up_html, "right", sort_val=rd["uptime_pct"] or 0),
-                    td(f"{rd['target_pct']:.0f}%" if rd["target_pct"] is not None else "-", "right", sort_val=rd["target_pct"] or 0),
-                    td(st_pill, "left"),
-                    td(esc(rd["impact"] or "-"), "left"),
-                ]))
-            p_body.append(render_data_table(
-                [("Raid Debuff", "left"), ("Uptime", "right"), ("Target", "right"), ("Status", "left"), ("Impact", "left")],
-                rd_trs,
+                dp = f' data-players="|{"|".join(sorted(rp_mf))}|"' if rp_mf else ""
+                ds = _specs_attr(players=rp_mf, roster=roster)
+                mf_items.append(
+                    f'<div class="fault-log-row filterable-card"{dp}{ds}>'
+                    f'<span class="fault-log-ref">#{mf["fight_id"]} @{esc(fmt_dur_s(mf["offset_s"]))}</span>'
+                    f'<span class="fault-log-ab icon-inline">{ab_ic}<span>{esc(ab_nm)}</span></span>'
+                    f'<span class="fault-log-player">{p_chip}</span>'
+                    f'<span class="fault-log-detail muted">{esc(mf["detail"] or "-")}</span>'
+                    f"</div>"
+                )
+            forensics.append(_render_sub_section(
+                f"{boss_slug}-mechanic-fault-log",
+                "Mechanic Fault Log",
+                f'<div class="fault-log-list">{"".join(mf_items)}</div>',
+                [(f"{len(mf_rows)} event{'s' if len(mf_rows) != 1 else ''}", "pill-high")],
+                mf_players,
+                roster=roster,
             ))
+            sec_players.update(mf_players)
 
-        bf = enc["best_fight_id"]
-        p_title = f"Performance (Best Pull #{bf})" if bf else "Performance"
-        p_badges = [(f"Pull #{bf}", "pill-neutral")] if bf else []
-        h3_parts.append(_render_sub_section(f"{boss_slug}-performance", p_title, "\n".join(p_body), p_badges, p_players, roster=roster))
-        sec_players.update(p_players)
+    if forensics:
+        blocks.append(f'<div class="boss-forensics">{"".join(forensics)}</div>')
 
-    # H3 4: Tank Survivability
-    ts_rows = conn.execute(
-        "SELECT * FROM tank_survivability WHERE report_code = ? AND encounter_id = ? ORDER BY dmg_taken DESC",
-        (code, eid),
-    ).fetchall()
-    if ts_rows:
-        ts_trs = []
-        ts_players: set[str] = set()
-        issues = 0
-        for t in ts_rows:
-            tname = t["tank_name"]
-            ts_players.add(tname)
-            flags = _loads(t["flags_json"], [])
-            if flags:
-                issues += 1
-                fl_html = stack_html([(highlight_tag(f), "") for f in flags])
-            else:
-                fl_html = render_badge("OK", "pill-ok")
-            ts_trs.append(tr_row([
-                td(render_player_chip(tname, roster, icons, size=15, role_override="tank", cls_override=t["class"], spec_override=t["spec"]), "left", "cell-player"),
-                td(fmt_num(t["dmg_taken"]), "right", sort_val=t["dmg_taken"] or 0),
-                td(fmt_num(t["heal_received"]), "right", sort_val=t["heal_received"] or 0),
-                td(f"{t['coverage_pct']:.1f}%" if t["coverage_pct"] is not None else "-", "right", sort_val=t["coverage_pct"] or 0),
-                td(f"{t['melee_mit_pct']:.1f}%" if t["melee_mit_pct"] is not None else "-", "right", sort_val=t["melee_mit_pct"] or 0),
-                td(f"{t['melee_crits']}/{t['melee_crushes']}", "right", sort_val=t["melee_crits"] or 0),
-                td(fl_html, "left"),
-            ], players={tname}, roster=roster))
-        t_badges = [(f"{len(ts_rows)} tanks", "pill-neutral"), (f"{issues} alert", "pill-high")] if issues else [(f"{len(ts_rows)} tanks", "pill-ok")]
-        h3_parts.append(_render_sub_section(
-            f"{boss_slug}-tank-survivability",
-            "Tank Survivability",
-            render_data_table(
-                [("Tank", "left"), ("Dmg Taken", "right"), ("Heal Recv", "right"), ("Cov%", "right"), ("Mit%", "right"), ("Crits/Crush", "right"), ("Flags", "left")],
-                ts_trs,
-            ),
-            t_badges,
-            ts_players,
-            roster=roster,
-        ))
-        sec_players.update(ts_players)
-
-    # H3 5: Healer Profile
-    hd_rows = conn.execute(
-        "SELECT * FROM healer_details WHERE report_code = ? AND encounter_id = ? ORDER BY overall_hps DESC",
-        (code, eid),
-    ).fetchall()
-    if hd_rows:
-        hd_trs = []
-        hd_players: set[str] = set()
-        for h in hd_rows:
-            hname = h["player_name"]
-            hd_players.add(hname)
-            tri_s = f"{h['triage_attempts']}x ({fmt_num(h['triage_healing'])})" if h["triage_attempts"] else "0"
-            mp_s = f"{h['mana_min_pct']:.0f}%/{h['mana_med_pct']:.0f}%" if h["mana_min_pct"] is not None else "-"
-            hd_trs.append(tr_row([
-                td(render_player_chip(hname, roster, icons, size=15, role_override="healer", cls_override=h["class"], spec_override=h["spec"]), "left", "cell-player"),
-                td(f"{h['best_hps']:.0f}" if h["best_hps"] is not None else "-", "right", sort_val=h["best_hps"] or 0),
-                td(f"{h['overall_hps']:.0f}" if h["overall_hps"] is not None else "-", "right", sort_val=h["overall_hps"] or 0),
-                td(f"{h['overheal_pct']:.1f}%" if h["overheal_pct"] is not None else "-", "right", sort_val=h["overheal_pct"] or 0),
-                td(f"{h['tank_share_pct']:.0f}%" if h["tank_share_pct"] is not None else "-", "right", sort_val=h["tank_share_pct"] or 0),
-                td(f"{h['cpm']:.1f}" if h["cpm"] is not None else "-", "right", sort_val=h["cpm"] or 0),
-                td(f"{h['dispels']} ({h['dispel_schools'] or '-'})", "left", sort_val=h["dispels"] or 0),
-                td(tri_s, "left", sort_val=h["triage_attempts"] or 0),
-                td(mp_s, "left", sort_val=h["mana_min_pct"] if h["mana_min_pct"] is not None else 100),
-            ], players={hname}, roster=roster))
-        h3_parts.append(_render_sub_section(
-            f"{boss_slug}-healer-profile",
-            "Healer Profile",
-            render_data_table(
-                [("Healer", "left"), ("Best HPS", "right"), ("Avg HPS", "right"), ("OH%", "right"), ("Tank%", "right"), ("CPM", "right"), ("Dispels (Schools)", "left"), ("Triage", "left"), ("Mana (Min/Med)", "left")],
-                hd_trs,
-            ),
-            [(f"{len(hd_rows)} healers", "pill-blue")],
-            hd_players,
-            roster=roster,
-        ))
-        sec_players.update(hd_players)
-
-    return f'{"".join(intro_parts)}{"".join(h3_parts)}', sec_players
+    return "".join(blocks), sec_players
 
 
 def _render_farm_boss_drawer_body(
@@ -2280,80 +2445,22 @@ def _render_farm_boss_drawer_body(
     boss_annotations: list[sqlite3.Row],
     boss_page_slug: str | None = None,
 ) -> tuple[str, set[str]]:
-    eid = enc["encounter_id"]
     parts: list[str] = []
     sec_players: set[str] = set()
 
-    if boss_page_slug:
-        parts.append(
-            f'<div class="boss-page-bar">'
-            f'<a class="btn btn-sm" href="../bosses/{esc(boss_page_slug)}.html">'
-            f'Boss Progression &amp; Rules →</a></div>'
-        )
+    bar_html = _render_boss_drawer_bar(enc, boss_page_slug=boss_page_slug)
+    if bar_html:
+        parts.append(bar_html)
     if boss_annotations:
         ann_html, ann_p = render_annotations_block(boss_annotations, roster, icons)
         parts.append(ann_html)
         sec_players.update(ann_p)
 
-    perfs = conn.execute(
-        "SELECT * FROM player_performance WHERE report_code = ? AND encounter_id = ?",
-        (code, eid),
-    ).fetchall()
-    top_dps = sorted([r for r in perfs if r["role"] == "dps"], key=lambda r: -(r["best_dps"] or 0))
-    hlrs = sorted([r for r in perfs if r["role"] == "healer"], key=lambda r: -(r["best_hps"] or 0))
-    tanks = sorted([r for r in perfs if r["role"] == "tank"], key=lambda r: -(r["best_dps"] or 0))
-
-    if top_dps:
-        d_trs = []
-        for r in top_dps:
-            pname = r["player_name"]
-            sec_players.add(pname)
-            if r["rank_pct"] is not None:
-                rpct = int(r["rank_pct"])
-                p_html = f'<span class="parse-val {wcl_parse_class(rpct)}">{rpct}%</span>'
-                p_sort = float(rpct)
-            else:
-                p_html, p_sort = '<span class="muted">-</span>', -1.0
-            d_trs.append(tr_row([
-                td(render_player_chip(pname, roster, icons, size=15, role_override="dps", cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
-                td(p_html, "right", sort_val=p_sort),
-                td(f"{r['best_dps']:.0f}" if r["best_dps"] is not None else "-", "right", sort_val=r["best_dps"] or 0),
-                td(f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-", "right", sort_val=r["active_pct"] or 0),
-            ], players={pname}, roster=roster))
-        parts.append('<h4 class="sub-banner">DPS</h4>' + render_data_table(
-            [("Player", "left"), ("Parse", "right"), ("DPS", "right"), ("Active%", "right")],
-            d_trs,
-        ))
-    if tanks:
-        t_trs = []
-        for r in tanks:
-            pname = r["player_name"]
-            sec_players.add(pname)
-            t_trs.append(tr_row([
-                td(render_player_chip(pname, roster, icons, size=15, role_override="tank", cls_override=r["class"], spec_override=r["spec"]), "left", "cell-player"),
-                td(f"{r['best_dps']:.0f}" if r["best_dps"] is not None else "-", "right", sort_val=r["best_dps"] or 0),
-                td(f"{r['active_pct']:.0f}%" if r["active_pct"] is not None else "-", "right", sort_val=r["active_pct"] or 0),
-            ], players={pname}, roster=roster))
-        parts.append('<h4 class="sub-banner">Tanks</h4>' + render_data_table(
-            [("Tank", "left"), ("DPS", "right"), ("Active%", "right")],
-            t_trs,
-        ))
-    if hlrs:
-        h_trs = []
-        for h in hlrs:
-            hname = h["player_name"]
-            sec_players.add(hname)
-            h_trs.append(tr_row([
-                td(render_player_chip(hname, roster, icons, size=15, role_override="healer", cls_override=h["class"], spec_override=h["spec"]), "left", "cell-player"),
-                td(f"{h['best_hps']:.0f}" if h["best_hps"] is not None else "-", "right", sort_val=h["best_hps"] or 0),
-                td(f"{h['overheal_pct']:.0f}%" if h["overheal_pct"] is not None else "-", "right", sort_val=h["overheal_pct"] or 0),
-                td(str(h["dispels"] or 0), "right", sort_val=h["dispels"] or 0),
-            ], players={hname}, roster=roster))
-        parts.append('<h4 class="sub-banner">Healers</h4>' + render_data_table(
-            [("Healer", "left"), ("HPS", "right"), ("OH%", "right"), ("Dispels", "right")],
-            h_trs,
-        ))
-    if not parts:
+    perf_html, perf_p = _render_boss_performance_block(conn, code, enc, roster, icons)
+    if perf_html:
+        parts.append(perf_html)
+        sec_players.update(perf_p)
+    else:
         parts.append('<p class="md-para muted">No detailed performance breakdown logged.</p>')
     return "".join(parts), sec_players
 
@@ -3959,6 +4066,11 @@ def render_raid_report_page(
         sections_html.append(bosses_html)
         jump_items.append(("raid-bosses", "Bosses"))
 
+    pa_html, _ = _render_player_actions_section(conn, code, roster, icons)
+    if pa_html:
+        sections_html.append(pa_html)
+        jump_items.append(("player-action-table", "Actions"))
+
     r_html, _ = _render_readiness_section(readiness_rows, roster, icons)
     if r_html:
         sections_html.append(r_html)
@@ -3968,11 +4080,6 @@ def render_raid_report_page(
     if u_html:
         sections_html.append(u_html)
         jump_items.append(("raid-buffs-cooldowns", "Buffs & CDs"))
-
-    pa_html, _ = _render_player_actions_section(conn, code, roster, icons)
-    if pa_html:
-        sections_html.append(pa_html)
-        jump_items.append(("player-action-table", "Actions"))
 
     # Compact uniform raid summary strip (no multi-line footers, no duplicate header stats)
     kills = int(rep["kills"] or 0)
