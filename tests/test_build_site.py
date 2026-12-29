@@ -477,26 +477,36 @@ class TestBuildSite(unittest.TestCase):
             for rep_html_chk in (hy1, bd1, hy, bd):
                 self.assertNotIn('class="delta-banner"', rep_html_chk)
 
-            # Multi-spec player 3-card overview + collapsed-by-default sections on raid & player pages
+            # Player page: Row 1 (Summary + Shoutouts + Last Actions), Row 2 (full-width Consumes),
+            # always-open WoW Armory Gear & Upgrades panel, and collapsed-by-default <details> sections
             p_barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
             for token in (
-                "player-overview-grid",
+                "player-intro-grid has-all-3",
                 "card-summary",
-                "card-gear",
-                "gear-icon-grid",
+                "card-shoutouts",
+                "card-last-actions",
+                "player-consumes-section",
                 "card-consumes",
-                "card-upgrades",
+                "player-armory-panel",
+                "armory-col-left",
+                "armory-col-right",
+                "armory-weapons-row",
                 "wow-icon-item",
                 "Career Summary",
-                "Gear &amp; Enchants",
                 "Recommended Consumables (BiS &amp; Budget)",
-                "Top Upgrades",
-                "Full Gear Diff",
+                "Gear &amp; Upgrades",
             ):
                 self.assertIn(token, p_barf)
+            self.assertNotIn("player-overview-grid", p_barf)
+            self.assertNotIn("Gear &amp; Enchants", p_barf)
+            self.assertNotIn("Top Upgrades", p_barf)
             self.assertNotIn("skip flask on farm", p_barf)
             self.assertIn("consume-mini-table", p_barf)
             self.assertIn("consume-row-met", p_barf)
+            self.assertLess(p_barf.index("card-summary"), p_barf.index("card-shoutouts"))
+            self.assertLess(p_barf.index("card-shoutouts"), p_barf.index("card-last-actions"))
+            self.assertLess(p_barf.index("player-intro-grid"), p_barf.index("player-consumes-section"))
+            self.assertLess(p_barf.index("player-consumes-section"), p_barf.index('id="gear-bis-diff"'))
             self.assertIn("wow-icon-item", p_ill)
             self.assertNotIn("wow-icon-item", bd)  # iLvl weak-slot gear popovers removed from Consumes & Enchants
             self.assertNotIn("kpi-bench", p_barf)
@@ -591,43 +601,46 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("summary-chip-bad", bd)
             self.assertIn("summary-tile tone-bad", bd)
 
-            # Phase 1C: Gear vs WoWSims diff + checklist on player page, Guild Upgrade Drops on boss page
-            self.assertIn("Gear vs. WoWSims BiS / Pre-BiS", p_ill)
+            # Phase 1C: WoW Armory Gear & Upgrades + checklist on player page, Guild Upgrade Drops on boss page
+            self.assertIn("Gear &amp; Upgrades", p_ill)
             self.assertIn("btn-copy-checklist", p_ill)
             self.assertIn("Recommended Consumables (BiS &amp; Budget)", p_ill)
             self.assertIn("consume-icons", bd)
             self.assertIn("combat-consume-chip", bd)
             self.assertIn("consume-icons", p_ill)
             def _cons_card(html_doc: str) -> str:
-                return html_doc.split("card-consumes", 1)[1].split("card-upgrades", 1)[0]
+                return html_doc.split("player-consumes-section", 1)[1].split("</section>", 1)[0]
 
             p_mugi = (out_dir / "players" / "mugisan-xii.html").read_text(encoding="utf-8")
             p_moon = (out_dir / "players" / "moon-magic.html").read_text(encoding="utf-8")
             c_mugi = _cons_card(p_mugi)
             for tok in ("Flask of Supreme Power", "<td></td>", "Greater Arcane Elixir", "Arcane Elixir", "Baked Salmon", "consume-row-met"):
                 self.assertIn(tok, c_mugi)
-            self.assertRegex(c_mugi, r"\b\d+% avg\b")
+            self.assertRegex(c_mugi, r"consume-slot-sep[^>]*>·</span><span class=\"consume-slot-avg [^\"]+\"[^>]*>\d+%</span>")
+            self.assertNotRegex(c_mugi, r">\d+% (?:avg|raids)<")
+            self.assertNotIn("(+150 SP)", c_mugi)
+            self.assertIn("+150 SP", c_mugi)
             self.assertNotIn("skip flask on farm", c_mugi)
 
             c_ill = _cons_card(p_ill)
             for tok in ("Flask of Natural Aggression", "<td></td>", "Weapon Oil", "Combat Potion", "Mightfish Steak", "consume-row-met"):
                 self.assertIn(tok, c_ill)
-            self.assertRegex(c_ill, r"\b\d+% avg\b")
-            self.assertRegex(c_ill, r"\b\d+% raids\b")
+            self.assertRegex(c_ill, r"consume-slot-avg[^>]*>\d+%</span>")
+            self.assertNotRegex(c_ill, r">\d+% (?:avg|raids)<")
+            self.assertNotIn("in Forever zones", c_ill)
 
             c_bauern = _cons_card(p_bauern)
             for tok in ("Weapon Oil", "Flask of Distilled Wisdom", "Major Mana Potion", "consume-row-met"):
                 self.assertIn(tok, c_bauern)
-            self.assertRegex(c_bauern, r"\b\d+% avg\b")
-            # Support/Healer Top Upgrades parity with Gear Diff (Issue #19: net-negative Pre-BiS marked Sidegrade)
-            u_bauern = p_bauern.split("card-upgrades", 1)[1].split("card-gear", 1)[0]
-            self.assertIn("Sidegrade in Gear Diff", u_bauern)
-            bm_diff_sec = p_bauern.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
-            self.assertIn("Sidegrade", bm_diff_sec)
-            self.assertIn("Mooncloth Circlet", bm_diff_sec)
+            self.assertRegex(c_bauern, r"consume-slot-avg[^>]*>\d+%</span>")
+            # Support/Healer Armory parity (Issue #19: net-negative Pre-BiS marked Sidegrade, 0 Upgrades)
+            bm_arm = p_bauern.split('id="gear-bis-diff"', 1)[1].split("</section>", 1)[0]
+            self.assertIn("0 Upgrades", bm_arm)
+            self.assertIn("Sidegrade", bm_arm)
+            self.assertIn("Mooncloth Circlet", bm_arm)
 
             c_moon = _cons_card(p_moon)
-            for tok in ("Combat Potion", "Survival", "0% raids", "Flask of Supreme Power", "consume-row-met"):
+            for tok in ("Combat Potion", "Survival", ">0%<", "Flask of Supreme Power", "consume-row-met"):
                 self.assertIn(tok, c_moon)
             b_anara = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
             self.assertIn("Guild Upgrade Drops", b_anara)
@@ -1034,27 +1047,23 @@ class TestBuildSite(unittest.TestCase):
                     chips = [c.strip() for c in re.findall(r'<span class="stat-chip [^"]+">([^<]+)</span>', m.group(2))]
                     self.assertNotIn(pill, chips, f"Duplicate pill '{pill}' in {p_html_path.name}: {chips}")
 
-            # Bauern Milch: net-negative Pre-BiS items are Sidegrades, not Top Upgrades
+            # Bauern Milch: net-negative Pre-BiS items are Sidegrades (0 Upgrades) in Armory panel
             bm = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
-            bm_upg = bm.split('class="player-overview-card card-upgrades"', 1)[1].split('class="player-overview-card card-gear"', 1)[0]
-            self.assertNotIn("Brilliant Wand", bm_upg)
-            self.assertNotIn("Beads of Ogre Mojo", bm_upg)
-            bm_diff = bm.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
-            self.assertIn("0 Upgrades", bm_diff.split("</thead>", 1)[0])
-            self.assertIn("Sidegrade", bm_diff)
+            bm_arm = bm.split('id="gear-bis-diff"', 1)[1].split("</section>", 1)[0]
+            self.assertIn("0 Upgrades", bm_arm)
+            self.assertIn("Sidegrade", bm_arm)
+            self.assertIn("is-sidegrade", bm_arm)
+            self.assertNotIn("is-upgrade", bm_arm)
 
-            # Oldy Jr: Deathbringer in Top Upgrades, no [:2] truncation, normalized sources, matching counts
+            # Oldy Jr: Deathbringer + 16 Upgrades in Armory panel, no drop source text, full stat chips preserved
             oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
-            oj_upg = oj.split('class="player-overview-card card-upgrades"', 1)[1].split('class="player-overview-card card-gear"', 1)[0]
-            self.assertIn("Deathbringer", oj_upg)
-            self.assertIn("Top 5 of 16", oj_upg)
-            oj_diff = oj.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
-            self.assertIn("16 Upgrades", oj_diff.split("</thead>", 1)[0])
-            self.assertIn("Drop: Molten Core Bosses (MC)", oj_diff)
-            self.assertIn("Quest: Umbrinoth (Barrow Deeps)", oj_diff)
-            self.assertIn("Drop: Council of Thorns (Hyjal)", oj_diff)
-            # Full stat chips preserved in Gear Diff (Legs Mortal King Legguards has 4 chips)
-            legs_row = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", oj_diff, re.S) if "Mortal King Legguards" in tr][0]
+            oj_arm = oj.split('id="gear-bis-diff"', 1)[1].split("</section>", 1)[0]
+            self.assertIn("Deathbringer", oj_arm)
+            self.assertIn("16 Upgrades", oj_arm)
+            self.assertNotIn("Drop:", oj_arm)
+            self.assertNotIn("Quest:", oj_arm)
+            # Full stat chips preserved in Armory Legs slot (Mortal King Legguards)
+            legs_row = [r for r in oj_arm.split('<div class="armory-slot-row') if "Mortal King Legguards" in r][0]
             self.assertIn("+1.3% Exp", legs_row)
             self.assertIn("+16 Agi", legs_row)
 
@@ -1099,25 +1108,25 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("/raid</strong>", roster_html)
             self.assertRegex(roster_html, r'class="align-right cell-bad"[^>]*>4/6<')
 
-            # Bauern Milch: Combat Potion 100% raids, Survival 0% raids (split counts)
+            # Bauern Milch: Combat Potion 100%, Survival 0% (split counts, concise % inline next to slot name)
             bm = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
-            bm_cons = bm.split('class="player-overview-card card-consumes"', 1)[1].split('class="player-overview-card card-upgrades"', 1)[0]
+            bm_cons = bm.split("player-consumes-section", 1)[1].split("</section>", 1)[0]
             cp_row = bm_cons.split("Combat Potion", 1)[1].split("</tr>", 1)[0]
             sv_row = bm_cons.split("Survival", 1)[1].split("</tr>", 1)[0]
-            self.assertIn("100% raids", cp_row)
-            self.assertIn("0% raids", sv_row)
+            self.assertIn(">100%<", cp_row)
+            self.assertIn(">0%<", sv_row)
             # Unified threshold: 76% oil is >= 70% target, so not listed in Shopping List
             bm_shop = bm.split('class="checklist-pre"', 1)[1].split("</pre>", 1)[0] if 'class="checklist-pre"' in bm else ""
             self.assertNotIn("Weapon Oil (76%", bm_shop)
             self.assertIn("Survival", bm_shop)
 
-            # Oldy Jr: Combat Potion 0% raids, Survival 40% raids
+            # Oldy Jr: Combat Potion 0%, Survival 40%
             oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
-            oj_cons = oj.split('class="player-overview-card card-consumes"', 1)[1].split('class="player-overview-card card-upgrades"', 1)[0]
+            oj_cons = oj.split("player-consumes-section", 1)[1].split("</section>", 1)[0]
             oj_cp = oj_cons.split("Combat Potion", 1)[1].split("</tr>", 1)[0]
             oj_sv = oj_cons.split("Survival", 1)[1].split("</tr>", 1)[0]
-            self.assertIn("0% raids", oj_cp)
-            self.assertIn("40% raids", oj_sv)
+            self.assertIn(">0%<", oj_cp)
+            self.assertIn(">40%<", oj_sv)
             oj_shop = oj.split('class="checklist-pre"', 1)[1].split("</pre>", 1)[0]
             self.assertIn("Survival", oj_shop)
             oj_hist = oj.split('id="readiness-history"', 1)[1].split("</details>", 1)[0]
@@ -1182,9 +1191,9 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("boss-meter-col-head", hy2)
             self.assertIn("★ standout", hy2)
 
-            # Player Gear & Enchants strip uses 6/6 Std · Diff → and gear-strip-body
+            # Player Armory panel shows 6/6 Std · miss Neck and WoW Armory slot columns
             oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
-            self.assertIn("gear-strip-body", oj)
+            self.assertIn("player-armory-panel", oj)
             self.assertIn("6/6 Std", oj)
             self.assertNotIn("6/6 Ench", oj)
 
@@ -1206,17 +1215,16 @@ class TestBuildSite(unittest.TestCase):
             out_dir = Path(tmp) / "_site"
             build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
 
-            # Player Career: no-upgrades bento class, unified gap label, pooled Flask uptime, Sidegrade chips
+            # Player Career: unified gap label, pooled Flask uptime, Sidegrade chips in always-open Armory
             bm = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
-            self.assertIn("player-overview-grid no-upgrades", bm)
-            bm_cons = bm.split('class="player-overview-card card-consumes"', 1)[1].split('class="player-overview-card card-upgrades"', 1)[0]
+            bm_cons = bm.split("player-consumes-section", 1)[1].split("</section>", 1)[0]
             self.assertIn("1 latest · 1 avg gap · Holy", bm_cons)
             self.assertEqual(bm_cons.count("pooled ↑"), 2)
-            bm_diff = bm.split('id="gear-bis-diff"', 1)[1].split("</details>", 1)[0]
-            self.assertTrue("stat-pos" in bm_diff or "stat-neg" in bm_diff)
+            bm_arm = bm.split('id="gear-bis-diff"', 1)[1].split("</section>", 1)[0]
+            self.assertTrue("stat-pos" in bm_arm or "stat-neg" in bm_arm)
 
             oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
-            self.assertIn('class="player-overview-grid"', oj)
+            self.assertIn("player-armory-panel", oj)
             self.assertIn("Weapon / Proc", oj)
             self.assertIn("MISSING (opt)", oj)
 
@@ -1257,39 +1265,62 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("5 items · 22 needs", b_an)
             self.assertIn("raider-absent", b_an)
 
-            # Player Career: intro section (Shoutouts + Last Raid Action Items above overview cards),
+            # Player Career: Row 1 (Career Summary + Shoutouts + Last Raid Action Items),
+            # Row 2 (full-width single-line Consumes), Section 3 (always-open WoW Armory Gear & Upgrades),
             # no Historical Action Items table, >80% consumables greyed out (with grayscale CSS),
             # and Readiness/Enchants/Consumes History at the bottom of all sections.
             ken = (out_dir / "players" / "kenpachi-zaaraki.html").read_text(encoding="utf-8")
-            self.assertLess(ken.index("player-intro-grid"), ken.index("player-overview-grid"))
+            self.assertIn("player-intro-grid has-all-3", ken)
+            self.assertLess(ken.index("card-summary"), ken.index("card-shoutouts"))
+            self.assertLess(ken.index("card-shoutouts"), ken.index("card-last-actions"))
+            self.assertLess(ken.index("player-intro-grid"), ken.index("player-consumes-section"))
+            self.assertLess(ken.index("player-consumes-section"), ken.index('id="gear-bis-diff"'))
             self.assertIn("card-shoutouts", ken)
             self.assertIn("card-last-actions", ken)
             self.assertIn("×4", ken)
             self.assertIn("2026-12-27 · Hyjal", ken)
             self.assertNotIn("Historical Action Items", ken)
-            ken_intro = ken.split("player-intro-grid", 1)[1].split("player-overview-grid", 1)[0]
+            ken_intro = ken.split("player-intro-grid", 1)[1].split("player-consumes-section", 1)[0]
             self.assertNotIn("Hurricane", ken_intro)  # older raid action item excluded
             self.assertNotIn("<table", ken_intro)  # condensed card, no table
             ken_sec_ids = re.findall(r'<details[^>]*id="([^"]+)"', ken)
             self.assertEqual(ken_sec_ids[-1], "readiness-history")
+            self.assertNotIn("gear-bis-diff", ken_sec_ids)  # Armory is always-open <section>, not collapsed <details>
 
             arnok = (out_dir / "players" / "arnok-uruk.html").read_text(encoding="utf-8")
-            self.assertIn("player-intro-grid is-single", arnok)
+            self.assertIn("player-intro-grid has-summary-actions", arnok)
+            self.assertIn("card-summary", arnok)
             self.assertNotIn("card-shoutouts", arnok)
             self.assertIn("card-last-actions", arnok)
             arnok_sec_ids = re.findall(r'<details[^>]*id="([^"]+)"', arnok)
             self.assertEqual(arnok_sec_ids[-1], "readiness-history")
 
             barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
-            barf_intro = barf.split("player-intro-grid", 1)[1].split("player-overview-grid", 1)[0]
+            barf_intro = barf.split("player-intro-grid", 1)[1].split("player-consumes-section", 1)[0]
             self.assertIn("Low decurses ·", barf_intro)
             self.assertIn("Ruination", barf_intro)
             self.assertIn("Low dispels ·", barf_intro)
             self.assertIn("Malignancy", barf_intro)
             self.assertIn("8 vs 55 avg", barf_intro)
-            barf_cons = barf.split("card-consumes", 1)[1].split("card-upgrades", 1)[0]
+            barf_cons = barf.split("player-consumes-section", 1)[1].split("</section>", 1)[0]
             self.assertIn("Elixir of the Owl", barf_cons)
             self.assertIn("Crit Elixir", barf_cons)
+            self.assertIn("+2% Crit", barf_cons)
+            self.assertNotIn("overwritten by AI", barf_cons)
+            self.assertNotIn("(+47 SP)", barf_cons)
+            self.assertIn("+47 SP", barf_cons)
+            barf_arm = barf.split('id="gear-bis-diff"', 1)[1].split("</section>", 1)[0]
+            self.assertLess(barf_arm.index("armory-col-left"), barf_arm.index("armory-col-right"))
+            self.assertLess(barf_arm.index("armory-col-right"), barf_arm.index("armory-weapons-row"))
+            # Verify WoW Armory left/right slot order on Barf Yznarf
+            barf_left = barf_arm.split("armory-col-left", 1)[1].split("armory-col-right", 1)[0]
+            for a_sl, b_sl in (("Head", "Neck"), ("Neck", "Shoulder"), ("Shoulder", "Back"), ("Back", "Chest"), ("Chest", "Wrist")):
+                self.assertLess(barf_left.index(f">{a_sl}<"), barf_left.index(f">{b_sl}<"))
+            barf_right = barf_arm.split("armory-col-right", 1)[1].split("armory-weapons-row", 1)[0]
+            for a_sl, b_sl in (("Hands", "Waist"), ("Waist", "Legs"), ("Legs", "Feet"), ("Feet", "Finger 1"), ("Finger 1", "Finger 2"), ("Finger 2", "Trinket 1"), ("Trinket 1", "Trinket 2")):
+                self.assertLess(barf_right.index(f">{a_sl}<"), barf_right.index(f">{b_sl}<"))
+            self.assertNotIn("Quest:", barf_arm)
+            self.assertNotIn("Vendor:", barf_arm)
 
             css_txt = (out_dir / "assets" / "style.css").read_text(encoding="utf-8")
             self.assertIn("filter: grayscale(1);", css_txt)

@@ -239,9 +239,19 @@ _ZONE_SHORT_MAP: tuple[tuple[str, str], ...] = (
 )
 
 _STD_ENCHANT_SLOTS = {"Back", "Chest", "Wrist", "Hands", "Feet", "Main Hand"}
-_GEAR_ARMOR_SLOTS = {"Head", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet"}
-_GEAR_JEWELRY_SLOTS = {"Neck", "Finger 1", "Finger 2", "Trinket 1", "Trinket 2"}
+_ARMORY_LEFT_SLOTS: tuple[str, ...] = ("Head", "Neck", "Shoulder", "Back", "Chest", "Wrist")
+_ARMORY_RIGHT_ARMOR_SLOTS: tuple[str, ...] = ("Hands", "Waist", "Legs", "Feet")
+_ARMORY_RIGHT_JEWELRY_SLOTS: tuple[str, ...] = ("Finger 1", "Finger 2", "Trinket 1", "Trinket 2")
+_ARMORY_WEAPON_SLOTS: tuple[str, ...] = ("Main Hand", "Off Hand", "Ranged")
 _POOLED_ELIX_SLOTS = {"flask", "elixir_primary", "elixir_secondary", "elixir_crit"}
+
+
+def _short_enchant_name(name: str) -> str:
+    s = (name or "").strip()
+    if not s:
+        return ""
+    s = re.sub(r"^Enchant\s+(?:2H\s+)?[A-Za-z]+\s*-\s*", "", s)
+    return s.strip() or (name or "").strip()
 
 
 def _short_drop_source(src: str) -> str:
@@ -1254,25 +1264,42 @@ def render_player_career_page(
         raw = (detail or "").strip()
         if not raw:
             return ""
-        # Secondary item pattern e.g. "+ Dark/Demonic Rune", "+ Major Healthstone"
-        if raw.startswith("+ ") and not raw[2:3].isdigit():
-            item_txt = raw[2:].strip()
-            lookup_nm = "Demonic Rune" if "rune" in item_txt.lower() else item_txt.split(",")[0].strip()
-            if item_txt.lower() == "major healthstone":
-                lookup_nm = "Major Healthstone"
-            elif item_txt.lower() == "healthstone":
-                lookup_nm = "Healthstone"
-            sid = icons.lookup_item_id(None, lookup_nm)
-            s_ic = icons.ability_icon_html(lookup_nm, 12, title=None if sid else lookup_nm, eager=True)
-            s_lbl = bs.render_wowhead_item_link(
-                bs.esc(item_txt),
-                sid,
-                cls="item-link",
-                aria_label=lookup_nm,
-                fallback_tag="",
-            )
-            return f'<span class="consume-rec-secondary">+ {s_ic}{s_lbl}</span>'
-        return f' <span class="consume-rec-detail nowrap">({bs.esc(raw)})</span>'
+        # Secondary item pattern e.g. "+ Dark/Demonic Rune", "+ Dark/Demonic Rune / Major Spellblasting Potion +47 SP", "/ Superior Spellblasting Potion +33 SP"
+        if (raw.startswith("+ ") or raw.startswith("/ ")) and not raw[2:3].isdigit():
+            first_sep = raw[0]
+            rest = raw[2:].strip()
+            parts = [p.strip() for p in rest.split(" / ") if p.strip()]
+            out_bits: list[str] = []
+            for idx_p, part in enumerate(parts):
+                sep = first_sep if idx_p == 0 else "/"
+                stat_txt = ""
+                m_stat = re.match(r"^(.*?)(\s+[+-]\d[\w\s%]*)$", part)
+                if m_stat:
+                    item_txt = m_stat.group(1).strip()
+                    stat_txt = m_stat.group(2).strip()
+                else:
+                    item_txt = part
+                lookup_nm = "Demonic Rune" if "rune" in item_txt.lower() else item_txt.split(",")[0].strip()
+                if item_txt.lower() == "major healthstone":
+                    lookup_nm = "Major Healthstone"
+                elif item_txt.lower() == "healthstone":
+                    lookup_nm = "Healthstone"
+                sid = icons.lookup_item_id(None, lookup_nm)
+                s_ic = icons.ability_icon_html(lookup_nm, 13, title=None if sid else lookup_nm, eager=True)
+                s_lbl = bs.render_wowhead_item_link(
+                    f"{s_ic}<span>{bs.esc(item_txt)}</span>" if s_ic else bs.esc(item_txt),
+                    sid,
+                    cls="item-link icon-inline" if s_ic else "item-link",
+                    aria_label=lookup_nm,
+                    fallback_tag="span",
+                )
+                st_html = f'<span class="consume-rec-detail nowrap">{bs.esc(stat_txt)}</span>' if stat_txt else ""
+                out_bits.append(
+                    f'<span class="consume-rec-secondary">'
+                    f'<span class="consume-rec-sep">{bs.esc(sep)}</span>{s_lbl}{st_html}</span>'
+                )
+            return "".join(out_bits)
+        return f' <span class="consume-rec-detail nowrap">{bs.esc(raw)}</span>'
 
     def _fmt_rec_item_mini(name: str, detail: str) -> str:
         nm = (name or "").strip()
@@ -1296,8 +1323,8 @@ def render_player_career_page(
                 aria_label=nm,
                 fallback_tag="",
             )
-            return f'<span class="icon-inline">{ic_html}<span>{nm_html}{dt}</span></span>'
-        return f"<span>{nm_html}{dt}</span>"
+            return f'<span class="consume-rec-inline">{ic_html}{nm_html}{dt}</span>'
+        return f'<span class="consume-rec-inline">{nm_html}{dt}</span>'
 
     # Load gear diff upfront so Gear card, Top Upgrades card, and #gear-bis-diff share the query
     diff_rows: list[sqlite3.Row] = []
@@ -1486,14 +1513,14 @@ def render_player_career_page(
             )
         av_tone = "good" if avg_all_raid == 0 else ("bad" if any_bad else "neutral")
         kv_items.append(
-            f'<div class="summary-kv-item tone-{av_tone}">'
+            f'<div class="summary-kv-item summary-kv-wide tone-{av_tone}">'
             f'{av_lbl_html}'
             f'<span class="summary-kv-val summary-inline-list">{"".join(z_chips)}</span>'
             "</div>"
         )
     else:
         kv_items.append(
-            f'<div class="summary-kv-item tone-neutral">'
+            f'<div class="summary-kv-item summary-kv-wide tone-neutral">'
             f'{av_lbl_html}'
             '<span class="summary-kv-val">-</span>'
             "</div>"
@@ -1513,7 +1540,7 @@ def render_player_career_page(
         fd_ic = icons.consumable_icon_html("food", 14, eager=True)
         ol_ic = icons.consumable_icon_html("oil", 14, eager=True)
         kv_items.append(
-            '<div class="summary-kv-item tone-neutral">'
+            '<div class="summary-kv-item summary-kv-wide tone-neutral">'
             '<a class="summary-label summary-jump boss-jump" href="#readiness-history" data-jump-target="readiness-history">Consumables →</a>'
             '<span class="summary-kv-val summary-inline-list">'
             f'<span class="summary-chip" title="Flask / Elixir uptime"><span class="icon-inline">{fl_ic}<span class="{elix_cls}">{elix_avg:.0f}%</span></span></span>'
@@ -1524,7 +1551,7 @@ def render_player_career_page(
         )
     else:
         kv_items.append(
-            '<div class="summary-kv-item tone-neutral">'
+            '<div class="summary-kv-item summary-kv-wide tone-neutral">'
             '<span class="summary-label">Consumables</span>'
             '<span class="summary-kv-val">-</span>'
             "</div>"
@@ -1540,152 +1567,7 @@ def render_player_career_page(
         "</div>"
     )
 
-    # Card 1b: Compact Gear & Enchants overview card (fills left column below Career Summary)
-    std_ench_done = max(0, 6 - int(readiness_rows[0]["missing_std_enchants_count"] or 0)) if readiness_rows else None
-    gear_tiles: list[str] = []
-    miss_ench_items: list[str] = []
-    if diff_rows:
-        bis_c = sum(1 for d in diff_rows if d["status"] == "BiS")
-        pre_c = sum(1 for d in diff_rows if d["status"] == "Pre-BiS")
-        no_pre_all = all(d["status"] == "No Preset" for d in diff_rows)
-        meta_bits: list[str] = []
-        if not no_pre_all:
-            if bis_c:
-                meta_bits.append(f"{bis_c} BiS")
-            if pre_c:
-                meta_bits.append(f"{pre_c} Pre-BiS")
-        miss_ench_slots_diff = [str(d["slot"]) for d in diff_rows if not d["enchant_ok"]]
-        if std_ench_done is not None:
-            if std_ench_done == 6 and miss_ench_slots_diff:
-                if len(miss_ench_slots_diff) <= 2:
-                    meta_bits.append(f"6/6 Std · miss {', '.join(miss_ench_slots_diff)}")
-                else:
-                    meta_bits.append(f"6/6 Std · {len(miss_ench_slots_diff)} opt miss")
-            else:
-                meta_bits.append(f"{std_ench_done}/6 Std")
-        gear_meta_txt = " · ".join(meta_bits)
-
-        def _gear_group_of(sl_name: str) -> int:
-            if sl_name in _GEAR_ARMOR_SLOTS:
-                return 0
-            if sl_name in _GEAR_JEWELRY_SLOTS:
-                return 1
-            return 2
-
-        prev_group: int | None = None
-        for d in diff_rows:
-            eq_id = int(d["equipped_item_id"] or 0)
-            eq_nm = str(d["equipped_item_name"] or "")
-            sl = str(d["slot"] or "")
-            if not eq_id and not eq_nm:
-                continue
-            grp = _gear_group_of(sl)
-            if prev_group is not None and grp != prev_group:
-                gear_tiles.append('<span class="gear-group-sep" aria-hidden="true"></span>')
-            prev_group = grp
-            eq_e = str(d["equipped_enchant"] or "")
-            rec_e = str(d["recommended_enchant"] or "")
-            st = str(d["status"] or "")
-            st_cls_map = {
-                "BiS": "is-bis",
-                "Above Pre-BiS": "is-bis",
-                "Pre-BiS": "is-prebis",
-                "Upgrade Available": "is-upgrade",
-            }
-            tile_cls_extra = st_cls_map.get(st, "")
-            if not d["enchant_ok"]:
-                tile_cls_extra = f"{tile_cls_extra} is-miss-ench".strip()
-            tip = f"{sl}: {eq_nm or 'Empty'} (iLvl {d['equipped_ilvl'] or '?'}) · {eq_e or 'No enchant'}" + (f" [{st}]" if st and st != "No Preset" else "")
-            iid = icons.lookup_item_id(eq_id, eq_nm)
-            ic = icons.item_icon_html(
-                item_id=iid,
-                name=eq_nm,
-                slot=sl,
-                size=30,
-                quality=item_quality.get(eq_id),
-                eager=True,
-                title=None if iid else tip,
-            )
-            miss_dot = '<span class="gear-miss-ench-dot" aria-label="Missing enchant"></span>' if not d["enchant_ok"] else ""
-            if not d["enchant_ok"]:
-                miss_ench_items.append(f"<strong>{bs.esc(sl)}</strong>: {bs.esc(rec_e or 'missing')}")
-            gear_tiles.append(
-                bs.render_wowhead_item_link(
-                    f"{ic}{miss_dot}",
-                    iid,
-                    cls=f"gear-slot-tile {tile_cls_extra}".strip(),
-                    aria_label=tip,
-                    fallback_tag="span",
-                    fallback_title=tip,
-                )
-            )
-        gear_link = '<a class="overview-card-link boss-jump" href="#gear-bis-diff" data-jump-target="gear-bis-diff">Diff →</a>'
-    elif latest_gear_rows:
-        gear_meta_txt = f"{std_ench_done}/6 Std" if std_ench_done is not None else ""
-        for gr in latest_gear_rows:
-            eq_id = int(gr["item_id"] or 0)
-            eq_nm = str(gr["item_name"] or "")
-            sl = str(gr["slot"] or "")
-            eq_e = str(gr["enchant_name"] or "")
-            miss = bool(gr["enchant_missing"])
-            tip = f"{sl}: {eq_nm} (iLvl {gr['ilvl'] or '?'}) · {eq_e or 'No enchant'}"
-            iid = icons.lookup_item_id(eq_id, eq_nm)
-            ic = icons.item_icon_html(
-                item_id=iid,
-                name=eq_nm,
-                slot=sl,
-                size=30,
-                quality=gr["quality"],
-                eager=True,
-                title=None if iid else tip,
-            )
-            miss_dot = '<span class="gear-miss-ench-dot" aria-label="Missing enchant"></span>' if miss else ""
-            if miss:
-                miss_ench_items.append(f"<strong>{bs.esc(sl)}</strong>: missing")
-            gear_tiles.append(
-                bs.render_wowhead_item_link(
-                    f"{ic}{miss_dot}",
-                    iid,
-                    cls="gear-slot-tile is-miss-ench" if miss else "gear-slot-tile",
-                    aria_label=tip,
-                    fallback_tag="span",
-                    fallback_title=tip,
-                )
-            )
-        gear_link = ""
-    else:
-        gear_meta_txt = ""
-        gear_link = ""
-
-    if gear_tiles:
-        if miss_ench_items:
-            ench_line = f'<div class="gear-ench-summary"><span class="cell-warn">Missing enchants:</span> {" · ".join(miss_ench_items)}</div>'
-        else:
-            ench_line = '<div class="gear-ench-summary"><span class="text-kill">All standard enchants applied!</span></div>'
-        gear_body = f'<div class="gear-strip-body"><div class="gear-icon-grid">{"".join(gear_tiles)}</div>{ench_line}</div>'
-    else:
-        gear_body = '<p class="overview-empty muted">No logged gear snapshot yet.</p>'
-
-    gear_head_right = (
-        f'<span class="overview-card-meta muted">{bs.esc(gear_meta_txt)}</span>'
-        if gear_meta_txt and not gear_link
-        else (
-            f'<span class="overview-card-meta muted">{bs.esc(gear_meta_txt)} · {gear_link}</span>'
-            if gear_meta_txt
-            else gear_link
-        )
-    )
-    card_gear = (
-        '<div class="player-overview-card card-gear">'
-        '<div class="overview-card-head">'
-        '<span class="overview-card-title">Gear &amp; Enchants</span>'
-        f"{gear_head_right}"
-        "</div>"
-        f"{gear_body}"
-        "</div>"
-    )
-
-    # Card 2: Recommended Consumables (BiS & Budget)
+    # Card 2: Recommended Consumables (BiS & Budget) — full-width Row 2
     def _slot_career_metric(slot_key: str) -> tuple[float | None, str]:
         if not readiness_rows:
             return (None, "")
@@ -1755,14 +1637,14 @@ def render_player_career_page(
             if show_dot:
                 any_miss_dot = True
             miss_dot = (
-                ' <span class="consume-miss-dot" title="Missing or low uptime in latest raid" aria-label="Missing or low uptime in latest raid"></span>'
+                '<span class="consume-miss-dot" title="Missing or low uptime in latest raid" aria-label="Missing or low uptime in latest raid"></span>'
                 if show_dot
                 else ""
             )
             is_met = (pct is not None and pct > 80.0) and not is_miss
             avg_html = ""
             if is_pooled_child:
-                avg_html = '<span class="consume-slot-avg muted" title="Pooled with Flask / Elixir uptime above">pooled ↑</span>'
+                avg_html = '<span class="consume-slot-sep" aria-hidden="true">·</span><span class="consume-slot-avg muted" title="Pooled with Flask / Elixir uptime above">pooled ↑</span>'
             elif pct is not None:
                 if pct < bad_pct:
                     avg_cls = "cell-bad"
@@ -1770,14 +1652,19 @@ def render_player_career_page(
                     avg_cls = "cell-warn"
                 else:
                     avg_cls = "text-kill"
-                avg_tip = ' title="Combined Flask / Elixir uptime"' if skey == first_elix_slot else ""
-                avg_html = f'<span class="consume-slot-avg {avg_cls}"{avg_tip}>{pct:.0f}% {unit}</span>'
+                if skey == first_elix_slot:
+                    avg_tip = f' title="Combined Flask / Elixir uptime ({pct:.0f}% avg)"'
+                elif unit == "raids":
+                    avg_tip = f' title="Used in {pct:.0f}% of raids"'
+                else:
+                    avg_tip = f' title="{pct:.0f}% avg uptime"'
+                avg_html = f'<span class="consume-slot-sep" aria-hidden="true">·</span><span class="consume-slot-avg {avg_cls}"{avg_tip}>{pct:.0f}%</span>'
             bis_cell = _fmt_rec_item_mini(cr["bis_name"], cr.get("bis_detail") or "")
             chp_cell = _fmt_rec_item_mini(cr["cheap_name"], cr.get("cheap_detail") or "")
             row_cls = ' class="consume-row-met"' if is_met else ""
             c_rows_html.append(
                 f"<tr{row_cls}>"
-                f'<td class="consume-mini-slot">{bs.esc(cr["slot_label"])}{miss_dot}{avg_html}</td>'
+                f'<td class="consume-mini-slot">{bs.esc(cr["slot_label"])}{avg_html}{miss_dot}</td>'
                 f"<td>{bis_cell}</td>"
                 f"<td>{chp_cell}</td>"
                 "</tr>"
@@ -1805,7 +1692,8 @@ def render_player_career_page(
         "</div>"
     )
 
-    # Card 3: Top 5 Upgrades (stat gains + honest DPS % for calibrated DPS specs)
+    # Armory Gear & Upgrades analysis (always open below Row 2; replaces Gear & Enchants + Top Upgrades + collapsed Gear Diff)
+    std_ench_done = max(0, 6 - int(readiness_rows[0]["missing_std_enchants_count"] or 0)) if readiness_rows else None
     no_preset_all = bool(diff_rows) and all(d["status"] == "No Preset" for d in diff_rows)
     if no_preset_all:
         all_ranked_upgrades: list[dict[str, Any]] = []
@@ -1815,111 +1703,453 @@ def render_player_career_page(
         all_ranked_upgrades, sidegrade_slots, sidegrade_info = _analyze_gear_upgrades_detailed(conn, diff_rows, primary_role, p_sub, p_spec)
     all_upg_by_slot = {u["slot"]: u for u in all_ranked_upgrades}
     actionable_upg_cnt = len(all_ranked_upgrades)
-    top_upgrades = all_ranked_upgrades[:5]
-    upg_link = (
-        '<a class="overview-card-link boss-jump" href="#gear-bis-diff" data-jump-target="gear-bis-diff">Full Gear Diff →</a>'
-        if diff_rows
-        else ""
-    )
-    if no_preset_all:
-        spec_lbl = bs.format_spec_name(p_spec) or p_spec or "this spec"
-        upg_body = f'<p class="overview-empty muted">No WoWSims preset for {bs.esc(spec_lbl)} yet.</p>'
-    elif not diff_rows:
-        upg_body = '<p class="overview-empty muted">No logged gear snapshot available yet.</p>'
-    elif not top_upgrades:
-        has_above_pre = any(d["status"] == "Above Pre-BiS" for d in diff_rows)
-        has_bis_target = any(d["bis_item_id"] is not None for d in diff_rows)
-        if sidegrade_slots and not has_bis_target:
-            upg_body = '<p class="overview-empty muted">No clear stat upgrades over current gear (Pre-BiS alternates marked as Sidegrade in Gear Diff).</p>'
-        elif has_above_pre and not has_bis_target:
-            upg_body = '<p class="overview-empty muted">Above Pre-BiS in tracked slots (no Phase BiS preset yet).</p>'
-        else:
-            upg_body = '<p class="overview-empty muted">All tracked slots are BiS!</p>'
-    else:
-        u_rows_html: list[str] = []
-        for u in top_upgrades:
-            tier_cls = "pill-kill" if u["tier"] == "BiS" else "pill-ok"
-            dps_html = ""
-            shown_chips = list(u["chips"])
-            if primary_role == "dps" and u["dps_pct"] is not None:
-                dps_html = (
-                    f'<span class="dps-gain-pill" title="Estimated via WoWSims Forever {bs.esc(p_spec)} stat weights">'
-                    f'~+{u["dps_pct"]:.1f}% DPS</span>'
-                )
-            elif u.get("role_gain_lbl"):
-                dps_html = f'<span class="role-gain-pill">{bs.esc(u["role_gain_lbl"])}</span>'
-                shown_chips = _dedupe_role_gain_chips(u["role_gain_lbl"], shown_chips)
-            chip_bits = []
-            if u["prefix_lbl"]:
-                chip_bits.append(f'<span class="muted upgrade-prefix">{bs.esc(u["prefix_lbl"])}</span>')
-            for lbl, cls, _imp in shown_chips:
-                chip_bits.append(f'<span class="stat-chip {cls}">{bs.esc(lbl)}</span>')
-            src_html = (
-                f'<span class="upgrade-source" title="{bs.esc(u["source"])}">{bs.esc(u["short_source"])}</span>'
-                if u["short_source"]
-                else ""
-            )
-            eq_title = (
-                f'Replaces {u["equipped_name"]} ({u["equipped_ilvl"]})'
-                if u["equipped_name"]
-                else "Empty slot"
-            )
-            tid = icons.lookup_item_id(u.get("target_item_id"), u["target_name"])
-            u_ic = icons.item_icon_html(
-                item_id=tid,
-                name=u["target_name"],
-                slot=u["slot"],
-                size=18,
-                quality=u.get("target_quality"),
-                eager=True,
-                title=None if tid else eq_title,
-            )
-            u_link = bs.render_wowhead_item_link(
-                f'{u_ic}<strong class="upgrade-name">{bs.esc(u["target_name"])}</strong>',
-                tid,
-                cls="item-link icon-inline",
-                aria_label=f'{u["target_name"]} ({eq_title})',
-                fallback_tag="span",
-                fallback_title=eq_title,
-            )
-            u_rows_html.append(
-                '<div class="upgrade-row">'
-                '<div class="upgrade-row-top">'
-                '<div class="upgrade-item-main">'
-                f'<span class="upgrade-slot">{bs.esc(u["slot"])}</span>'
-                f"{u_link}"
-                f'<span class="upgrade-meta-pair nowrap"><span class="muted upgrade-ilvl">({u["target_ilvl"]})</span> '
-                f'<span class="pill pill-mini {tier_cls}">{bs.esc(u["tier"])}</span></span>'
-                "</div>"
-                f"{dps_html}"
-                "</div>"
-                f'<div class="upgrade-row-sub" title="{bs.esc(u["title"])}">'
-                f'<div class="upgrade-stats">{"".join(chip_bits)}</div>'
-                f"{src_html}"
-                "</div>"
-                "</div>"
-            )
-        upg_body = f'<div class="upgrade-list">{"".join(u_rows_html)}</div>'
 
-    upg_meta_txt = (
-        f"Top {len(top_upgrades)} of {actionable_upg_cnt}"
-        if actionable_upg_cnt > len(top_upgrades)
-        else (f"{actionable_upg_cnt} Upgrade{'s' if actionable_upg_cnt != 1 else ''}" if actionable_upg_cnt else "")
-    )
-    upg_head_right = (
-        f'<span class="overview-card-meta muted">{bs.esc(upg_meta_txt)} · {upg_link}</span>'
-        if upg_meta_txt and upg_link
-        else (upg_link or (f'<span class="overview-card-meta muted">{bs.esc(upg_meta_txt)}</span>' if upg_meta_txt else ""))
-    )
-    card_upgrades = (
-        '<div class="player-overview-card card-upgrades">'
-        '<div class="overview-card-head">'
-        '<span class="overview-card-title">Top Upgrades</span>'
-        f"{upg_head_right}"
-        "</div>"
-        f"{upg_body}"
-        "</div>"
-    )
+    missing_ench_lines: list[str] = []
+
+    def _render_armory_slot_from_diff(d: sqlite3.Row) -> str:
+        slot_s = str(d["slot"] or "")
+        st = str(d["status"] or "-")
+        is_sidegrade = slot_s in sidegrade_slots and st == "Upgrade Available"
+        if is_sidegrade:
+            st = "Sidegrade"
+
+        u_info = all_upg_by_slot.get(slot_s)
+        sg_info = sidegrade_info.get(slot_s) if (not u_info and is_sidegrade) else None
+        has_target_fallback = (
+            not u_info
+            and not is_sidegrade
+            and bool(d["target_item_name"])
+            and d["status"] in ("Upgrade Available", "Pre-BiS")
+        )
+        show_upgrade = bool(u_info or is_sidegrade or has_target_fallback)
+
+        eq_id_d = int(d["equipped_item_id"] or 0)
+        eq_nm_d = str(d["equipped_item_name"] or "")
+        eq_ilvl_d = d["equipped_ilvl"]
+        eq_e = str(d["equipped_enchant"] or "")
+        rec_e = str(d["recommended_enchant"] or "")
+        ench_ok = bool(d["enchant_ok"])
+
+        if not ench_ok:
+            if rec_e:
+                missing_ench_lines.append(f"- [ ] {slot_s}: {rec_e}")
+            else:
+                missing_ench_lines.append(f"- [ ] {slot_s}: Enchant missing")
+
+        # Equipped item icon + name + enchant sub-line
+        if eq_nm_d or eq_id_d:
+            eq_iid = icons.lookup_item_id(eq_id_d, eq_nm_d)
+            eq_ic = icons.item_icon_html(
+                item_id=eq_iid,
+                name=eq_nm_d,
+                slot=slot_s,
+                size=32,
+                quality=item_quality.get(eq_id_d),
+                eager=True,
+                title=None if eq_iid else f"{slot_s}: {eq_nm_d}",
+            )
+            miss_dot = '<span class="gear-miss-ench-dot" aria-label="Missing enchant"></span>' if not ench_ok else ""
+            eq_icon_wrap = bs.render_wowhead_item_link(
+                f"{eq_ic}{miss_dot}",
+                eq_iid,
+                cls="armory-icon-wrap item-link-icon",
+                aria_label=eq_nm_d or slot_s,
+                fallback_tag="span",
+            )
+            eq_name_link = bs.render_wowhead_item_link(
+                f'<span class="armory-item-name">{bs.esc(eq_nm_d or "Empty")}</span>',
+                eq_iid,
+                cls="item-link",
+                aria_label=eq_nm_d or slot_s,
+                fallback_tag="span",
+            )
+            eq_ilvl_html = f'<span class="armory-ilvl muted">{eq_ilvl_d}</span>' if eq_ilvl_d else ""
+        else:
+            eq_icon_wrap = '<span class="armory-icon-wrap armory-icon-empty" aria-hidden="true"></span>'
+            eq_name_link = '<span class="armory-item-name muted">Empty</span>'
+            eq_ilvl_html = ""
+
+        if not ench_ok:
+            miss_lbl = "MISSING" if slot_s in _STD_ENCHANT_SLOTS else "MISSING (opt)"
+            short_rec = _short_enchant_name(rec_e) if rec_e else ""
+            ench_tip = f' title="Recommended: {bs.esc(rec_e)}"' if rec_e else ""
+            rec_part = f": {bs.esc(short_rec)}" if short_rec else ""
+            ench_sub = f'<span class="armory-ench armory-ench-miss"{ench_tip}>{bs.esc(miss_lbl)}{rec_part}</span>'
+        elif eq_e:
+            ench_sub = f'<span class="armory-ench armory-ench-ok" title="{bs.esc(eq_e)}">{bs.esc(eq_e)}</span>'
+        elif st in ("2H Equipped", "2H / Optional"):
+            ench_sub = '<span class="armory-ench muted">Optional (2H)</span>'
+        else:
+            ench_sub = ""
+
+        eq_meta_sep = '<span class="armory-sub-sep" aria-hidden="true">·</span>' if ench_sub else ""
+        equipped_html = (
+            '<div class="armory-equipped">'
+            f"{eq_icon_wrap}"
+            '<div class="armory-item-text">'
+            f'<div class="armory-item-line">{eq_name_link}{eq_ilvl_html}</div>'
+            f'<div class="armory-sub-line"><span class="armory-slot-tag">{bs.esc(slot_s)}</span>{eq_meta_sep}{ench_sub}</div>'
+            "</div>"
+            "</div>"
+        )
+
+        # Tone class for left accent bar
+        if u_info or (has_target_fallback and d["status"] == "Upgrade Available"):
+            tone_cls = "is-upgrade"
+        elif is_sidegrade:
+            tone_cls = "is-sidegrade"
+        elif st in ("BiS", "Above Pre-BiS"):
+            tone_cls = "is-bis"
+        elif st == "Pre-BiS":
+            tone_cls = "is-prebis"
+        else:
+            tone_cls = "is-neutral"
+        if not ench_ok:
+            tone_cls = f"{tone_cls} is-miss-ench"
+
+        if show_upgrade:
+            tgt_id_d = int((u_info.get("target_item_id") if u_info else d["target_item_id"]) or 0)
+            tgt_nm_d = str((u_info.get("target_name") if u_info else d["target_item_name"]) or "")
+            tgt_ilvl_d = (u_info.get("target_ilvl") if u_info else d["target_ilvl"])
+            if is_sidegrade:
+                tier_lbl, tier_cls = "Sidegrade", "pill-neutral"
+            elif u_info:
+                tier_lbl = str(u_info["tier"])
+                tier_cls = "pill-kill" if tier_lbl == "BiS" else "pill-ok"
+            else:
+                tier_lbl = "BiS" if (d["bis_item_id"] and tgt_id_d == int(d["bis_item_id"])) else "Pre-BiS"
+                tier_cls = "pill-kill" if tier_lbl == "BiS" else "pill-ok"
+
+            tgt_iid = icons.lookup_item_id(tgt_id_d, tgt_nm_d)
+            tgt_ic = icons.item_icon_html(
+                item_id=tgt_iid,
+                name=tgt_nm_d,
+                slot=slot_s,
+                size=22,
+                quality=item_quality.get(tgt_id_d),
+                eager=True,
+                title=None if tgt_iid else tgt_nm_d,
+            )
+            tgt_link = bs.render_wowhead_item_link(
+                f'{tgt_ic}<strong class="armory-target-name">{bs.esc(tgt_nm_d)}</strong>',
+                tgt_iid,
+                cls="item-link icon-inline armory-target-link",
+                aria_label=tgt_nm_d,
+                fallback_tag="span",
+            )
+            tgt_ilvl_html = f'<span class="armory-ilvl muted">{tgt_ilvl_d}</span>' if tgt_ilvl_d else ""
+            upg_block = (
+                '<div class="armory-upgrade">'
+                f'<div class="armory-item-line">{tgt_link}{tgt_ilvl_html}</div>'
+                f'<div class="armory-sub-line"><span class="pill pill-mini {tier_cls}">{bs.esc(tier_lbl)}</span></div>'
+                "</div>"
+            )
+
+            # Gain block (DPS % / role gain pill + short stat chips)
+            gain_bits: list[str] = []
+            gain_title = ""
+            if u_info:
+                shown_chips = list(u_info.get("chips") or [])
+                if primary_role == "dps" and u_info.get("dps_pct") is not None:
+                    gain_bits.append(
+                        f'<span class="dps-gain-pill" title="Estimated via WoWSims Forever {bs.esc(p_spec)} stat weights">'
+                        f'~+{u_info["dps_pct"]:.1f}% DPS</span>'
+                    )
+                elif u_info.get("role_gain_lbl"):
+                    gain_bits.append(f'<span class="role-gain-pill">{bs.esc(u_info["role_gain_lbl"])}</span>')
+                    shown_chips = _dedupe_role_gain_chips(u_info["role_gain_lbl"], shown_chips)
+                if u_info.get("prefix_lbl"):
+                    gain_bits.append(f'<span class="muted upgrade-prefix">{bs.esc(u_info["prefix_lbl"])}</span>')
+                for clbl, ccls, _imp in shown_chips[:4]:
+                    gain_bits.append(f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>')
+                gain_title = str(u_info.get("title") or "")
+                if primary_role == "dps" and u_info.get("dps_pct") is None and ("Trinket" in slot_s or slot_s == "Ranged"):
+                    note = "On-use/proc effect — DPS % requires full WoWSims sim"
+                    gain_title = f"{gain_title} · {note}" if gain_title else note
+            elif sg_info and sg_info.get("chips"):
+                for clbl, ccls, _imp in sg_info["chips"][:4]:
+                    gain_bits.append(f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>')
+                gain_title = str(sg_info.get("title") or "")
+            else:
+                ilvl_diff = int(tgt_ilvl_d or 0) - int(eq_ilvl_d or 0)
+                if ilvl_diff > 0:
+                    gain_bits.append(f'<span class="stat-chip stat-meta">+{ilvl_diff} iLvl</span>')
+                if slot_s == "Ranged":
+                    gain_bits.append('<span class="stat-chip stat-meta">Relic / Proc</span>')
+                elif "Trinket" in slot_s:
+                    gain_bits.append('<span class="stat-chip stat-meta">Proc / Use</span>')
+                    gain_title = "On-use/proc effect — DPS % requires full WoWSims sim"
+
+            gain_tip_attr = f' title="{bs.esc(gain_title)}"' if gain_title else ""
+            gain_block = f'<div class="armory-gain"{gain_tip_attr}>{"".join(gain_bits)}</div>'
+            arrow_cls = "armory-arrow is-muted" if is_sidegrade else "armory-arrow"
+            return (
+                f'<div class="armory-slot-row has-upgrade {tone_cls}">'
+                f"{equipped_html}"
+                f'<span class="{arrow_cls}" aria-hidden="true">→</span>'
+                f"{upg_block}"
+                f"{gain_block}"
+                "</div>"
+            )
+
+        st_cls_map = {
+            "BiS": "pill-kill",
+            "Pre-BiS": "pill-ok",
+            "Above Pre-BiS": "pill-ok",
+            "2H Equipped": "pill-neutral",
+            "2H / Optional": "pill-neutral",
+        }
+        status_end = (
+            f'<div class="armory-status-end">{bs.render_badge(st, st_cls_map.get(st, "pill-neutral"))}</div>'
+            if (st and st not in ("-", "No Preset"))
+            else ""
+        )
+        return (
+            f'<div class="armory-slot-row {tone_cls}">'
+            f"{equipped_html}"
+            f"{status_end}"
+            "</div>"
+        )
+
+    def _render_armory_slot_from_gear(gr: sqlite3.Row) -> str:
+        slot_s = str(gr["slot"] or "")
+        eq_id = int(gr["item_id"] or 0)
+        eq_nm = str(gr["item_name"] or "")
+        eq_e = str(gr["enchant_name"] or "")
+        miss = bool(gr["enchant_missing"])
+        iid = icons.lookup_item_id(eq_id, eq_nm)
+        ic = icons.item_icon_html(
+            item_id=iid,
+            name=eq_nm,
+            slot=slot_s,
+            size=32,
+            quality=gr["quality"],
+            eager=True,
+            title=None if iid else f"{slot_s}: {eq_nm}",
+        )
+        miss_dot = '<span class="gear-miss-ench-dot" aria-label="Missing enchant"></span>' if miss else ""
+        icon_wrap = bs.render_wowhead_item_link(
+            f"{ic}{miss_dot}",
+            iid,
+            cls="armory-icon-wrap item-link-icon",
+            aria_label=eq_nm or slot_s,
+            fallback_tag="span",
+        )
+        name_link = bs.render_wowhead_item_link(
+            f'<span class="armory-item-name">{bs.esc(eq_nm or "Empty")}</span>',
+            iid,
+            cls="item-link",
+            aria_label=eq_nm or slot_s,
+            fallback_tag="span",
+        )
+        ilvl_html = f'<span class="armory-ilvl muted">{gr["ilvl"]}</span>' if gr["ilvl"] else ""
+        if miss:
+            ench_sub = '<span class="armory-ench armory-ench-miss">MISSING</span>'
+        elif eq_e:
+            ench_sub = f'<span class="armory-ench armory-ench-ok" title="{bs.esc(eq_e)}">{bs.esc(eq_e)}</span>'
+        else:
+            ench_sub = ""
+        sep = '<span class="armory-sub-sep" aria-hidden="true">·</span>' if ench_sub else ""
+        tone_cls = "is-neutral is-miss-ench" if miss else "is-neutral"
+        return (
+            f'<div class="armory-slot-row {tone_cls}">'
+            '<div class="armory-equipped">'
+            f"{icon_wrap}"
+            '<div class="armory-item-text">'
+            f'<div class="armory-item-line">{name_link}{ilvl_html}</div>'
+            f'<div class="armory-sub-line"><span class="armory-slot-tag">{bs.esc(slot_s)}</span>{sep}{ench_sub}</div>'
+            "</div>"
+            "</div>"
+            "</div>"
+        )
+
+    armory_section_html = ""
+    if diff_rows:
+        diff_by_slot = {str(d["slot"] or ""): d for d in diff_rows}
+        bis_cnt = sum(1 for d in diff_rows if d["status"] == "BiS")
+        pre_cnt = sum(1 for d in diff_rows if d["status"] == "Pre-BiS")
+        above_pre_cnt = sum(1 for d in diff_rows if d["status"] == "Above Pre-BiS")
+        miss_ench_slots_diff = [str(d["slot"]) for d in diff_rows if not d["enchant_ok"]]
+
+        left_rows_html = [_render_armory_slot_from_diff(diff_by_slot[s]) for s in _ARMORY_LEFT_SLOTS if s in diff_by_slot]
+        right_armor_html = [_render_armory_slot_from_diff(diff_by_slot[s]) for s in _ARMORY_RIGHT_ARMOR_SLOTS if s in diff_by_slot]
+        right_jewelry_html = [_render_armory_slot_from_diff(diff_by_slot[s]) for s in _ARMORY_RIGHT_JEWELRY_SLOTS if s in diff_by_slot]
+        weapon_rows_html = [_render_armory_slot_from_diff(diff_by_slot[s]) for s in _ARMORY_WEAPON_SLOTS if s in diff_by_slot]
+
+        known_armory_slots = set(_ARMORY_LEFT_SLOTS) | set(_ARMORY_RIGHT_ARMOR_SLOTS) | set(_ARMORY_RIGHT_JEWELRY_SLOTS) | set(_ARMORY_WEAPON_SLOTS)
+        for d in diff_rows:
+            sl_extra = str(d["slot"] or "")
+            if sl_extra and sl_extra not in known_armory_slots:
+                weapon_rows_html.append(_render_armory_slot_from_diff(d))
+
+        # Copyable shopping list (enchants + missing or below-target consumes from latest raid)
+        shop_lines: list[str] = [f"Shopping List — {player_name} ({diff_rows[0]['spec']})"]
+        if missing_ench_lines:
+            shop_lines.append("Enchants:")
+            shop_lines.extend(missing_ench_lines)
+        rec_by_slot = {cr["slot_key"]: cr for cr in consume_recs}
+        shop_con_lines: list[str] = []
+        seen_slots: set[str] = set()
+        if readiness_rows:
+            lr = readiness_rows[0]
+            if lr["missing_consumes"]:
+                for mc in str(lr["missing_consumes"]).split("; "):
+                    mc_clean = mc.strip()
+                    if not mc_clean:
+                        continue
+                    ml = mc_clean.lower()
+                    skey = ""
+                    if "flask" in ml or "elixir" in ml:
+                        skey = "elixir_primary"
+                    elif "food" in ml:
+                        skey = "food"
+                    elif "weapon" in ml or "oil" in ml or "stone" in ml:
+                        skey = "weapon_imbue"
+                    elif "combat" in ml or "pot" in ml or "rune" in ml or "hs" in ml:
+                        skey = "combat_potion"
+                    slot_match = rec_by_slot.get(skey) if skey else None
+                    if slot_match and skey not in seen_slots:
+                        seen_slots.add(skey)
+                        bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                        if slot_match.get("cheap_name"):
+                            chp_s = f"{slot_match['cheap_name']} ({slot_match['cheap_detail']})" if slot_match.get("cheap_detail") else slot_match["cheap_name"]
+                            shop_con_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s} [budget: {chp_s}]")
+                        else:
+                            shop_con_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s}")
+                    elif not skey:
+                        shop_con_lines.append(f"- [ ] {mc_clean}")
+            for skey, col, lbl, target_pct in (
+                ("elixir_primary", "elixir_uptime_pct", "Flask/Elixir", ELIX_TARGET_PCT),
+                ("food", "food_uptime_pct", "Food", FOOD_TARGET_PCT),
+                ("weapon_imbue", "weapon_enchant_pct", "Weapon Oil/Stone", OIL_TARGET_PCT),
+            ):
+                pct_v = float(lr[col] or 0.0)
+                if pct_v < target_pct and skey not in seen_slots:
+                    seen_slots.add(skey)
+                    slot_match = rec_by_slot.get(skey)
+                    if slot_match:
+                        bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                        shop_con_lines.append(f"- [ ] {slot_match['slot_label']} ({pct_v:.0f}% last raid): {bis_s}")
+                    else:
+                        shop_con_lines.append(f"- [ ] {lbl} ({pct_v:.0f}% last raid)")
+            lr_has_pot, lr_has_surv = _parse_combat_consume_cats(lr["combat_consumes"])
+            for skey, is_ok, lbl in (
+                ("combat_potion", lr_has_pot, "Combat Potion"),
+                ("survival", lr_has_surv, "Survival (Healthstone / Healing Pot)"),
+            ):
+                if not is_ok and skey not in seen_slots:
+                    seen_slots.add(skey)
+                    slot_match = rec_by_slot.get(skey)
+                    if slot_match:
+                        bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                        shop_con_lines.append(f"- [ ] {slot_match['slot_label']} (0 used last raid): {bis_s}")
+                    else:
+                        shop_con_lines.append(f"- [ ] {lbl} (0 used last raid)")
+        if shop_con_lines:
+            shop_lines.append("Consumables (missing or below target in latest raid):")
+            shop_lines.extend(shop_con_lines)
+
+        checklist_html = ""
+        shop_item_cnt = len(missing_ench_lines) + len(shop_con_lines)
+        if len(shop_lines) > 1:
+            checklist_txt = "\n".join(shop_lines)
+            checklist_html = (
+                '<div class="checklist-card armory-checklist">'
+                '<details class="armory-shop-details">'
+                '<summary class="armory-shop-summary">'
+                '<span class="chev" aria-hidden="true"></span>'
+                '<span class="checklist-title">Enchant &amp; Consumable Shopping List</span>'
+                f'{bs.render_badge(f"{shop_item_cnt} item" if shop_item_cnt == 1 else f"{shop_item_cnt} items", "pill-neutral")}'
+                "</summary>"
+                f'<pre class="checklist-pre">{bs.esc(checklist_txt)}</pre>'
+                "</details>"
+                '<button type="button" class="btn btn-sm btn-copy-checklist">Copy Checklist</button>'
+                "</div>"
+            )
+
+        ench_badge = ""
+        if std_ench_done is not None:
+            if std_ench_done == 6 and not miss_ench_slots_diff:
+                ench_badge = bs.render_badge("6/6 Std Ench", "pill-kill")
+            elif std_ench_done == 6 and miss_ench_slots_diff:
+                short_miss = ", ".join(miss_ench_slots_diff[:2]) + (f" +{len(miss_ench_slots_diff) - 2}" if len(miss_ench_slots_diff) > 2 else "")
+                ench_badge = bs.render_badge(f"6/6 Std · miss {short_miss}", "pill-med")
+            else:
+                ench_badge = bs.render_badge(f"{std_ench_done}/6 Std Ench", "pill-high" if std_ench_done <= 4 else "pill-med")
+
+        if no_preset_all:
+            spec_lbl = bs.format_spec_name(p_spec) or p_spec or "this spec"
+            armory_badges = bs.render_badge("No WoWSims Preset", "pill-neutral") + ench_badge
+            armory_notice = f'<div class="armory-notice muted">No WoWSims preset for {bs.esc(spec_lbl)} yet.</div>'
+        else:
+            armory_badges = (
+                (bs.render_badge(f"{bis_cnt} BiS", "pill-kill") if bis_cnt else "")
+                + (bs.render_badge(f"{pre_cnt} Pre-BiS", "pill-ok") if pre_cnt else "")
+                + (bs.render_badge(f"{above_pre_cnt} Above Pre-BiS", "pill-ok") if above_pre_cnt else "")
+                + bs.render_badge(f"{actionable_upg_cnt} Upgrade{'s' if actionable_upg_cnt != 1 else ''}", "pill-med" if actionable_upg_cnt else "pill-neutral")
+                + (bs.render_badge(f"{len(sidegrade_slots)} Sidegrade{'s' if len(sidegrade_slots) != 1 else ''}", "pill-neutral") if sidegrade_slots else "")
+                + ench_badge
+            )
+            armory_notice = ""
+
+        right_sep = '<div class="armory-group-divider" aria-hidden="true"></div>' if (right_armor_html and right_jewelry_html) else ""
+        wep_cols_cls = f"cols-{min(3, max(1, len(weapon_rows_html)))}"
+        weapons_html = (
+            f'<div class="armory-weapons-row {wep_cols_cls}">{"".join(weapon_rows_html)}</div>'
+            if weapon_rows_html
+            else ""
+        )
+        armory_section_html = (
+            '<section class="player-overview-card player-armory-panel" id="gear-bis-diff" aria-label="Gear and upgrades">'
+            '<div class="overview-card-head armory-head">'
+            '<span class="overview-card-title">Gear &amp; Upgrades</span>'
+            f'<span class="badge-group armory-badges">{armory_badges}</span>'
+            "</div>"
+            f"{armory_notice}"
+            '<div class="armory-grid">'
+            f'<div class="armory-col armory-col-left">{"".join(left_rows_html)}</div>'
+            f'<div class="armory-col armory-col-right">{"".join(right_armor_html)}{right_sep}{"".join(right_jewelry_html)}</div>'
+            "</div>"
+            f"{weapons_html}"
+            f"{checklist_html}"
+            "</section>"
+        )
+    elif latest_gear_rows:
+        gear_by_slot = {str(gr["slot"] or ""): gr for gr in latest_gear_rows}
+        left_rows_html = [_render_armory_slot_from_gear(gear_by_slot[s]) for s in _ARMORY_LEFT_SLOTS if s in gear_by_slot]
+        right_armor_html = [_render_armory_slot_from_gear(gear_by_slot[s]) for s in _ARMORY_RIGHT_ARMOR_SLOTS if s in gear_by_slot]
+        right_jewelry_html = [_render_armory_slot_from_gear(gear_by_slot[s]) for s in _ARMORY_RIGHT_JEWELRY_SLOTS if s in gear_by_slot]
+        weapon_rows_html = [_render_armory_slot_from_gear(gear_by_slot[s]) for s in _ARMORY_WEAPON_SLOTS if s in gear_by_slot]
+        ench_badge = bs.render_badge(f"{std_ench_done}/6 Std Ench", "pill-kill" if std_ench_done == 6 else "pill-med") if std_ench_done is not None else ""
+        right_sep = '<div class="armory-group-divider" aria-hidden="true"></div>' if (right_armor_html and right_jewelry_html) else ""
+        wep_cols_cls = f"cols-{min(3, max(1, len(weapon_rows_html)))}"
+        weapons_html = (
+            f'<div class="armory-weapons-row {wep_cols_cls}">{"".join(weapon_rows_html)}</div>'
+            if weapon_rows_html
+            else ""
+        )
+        armory_section_html = (
+            '<section class="player-overview-card player-armory-panel" id="gear-bis-diff" aria-label="Equipped gear">'
+            '<div class="overview-card-head armory-head">'
+            '<span class="overview-card-title">Gear &amp; Upgrades</span>'
+            f'<span class="badge-group armory-badges">{ench_badge}</span>'
+            "</div>"
+            '<div class="armory-grid">'
+            f'<div class="armory-col armory-col-left">{"".join(left_rows_html)}</div>'
+            f'<div class="armory-col armory-col-right">{"".join(right_armor_html)}{right_sep}{"".join(right_jewelry_html)}</div>'
+            "</div>"
+            f"{weapons_html}"
+            "</section>"
+        )
+    else:
+        armory_section_html = (
+            '<section class="player-overview-card player-armory-panel" id="gear-bis-diff" aria-label="Gear and upgrades">'
+            '<div class="overview-card-head armory-head">'
+            '<span class="overview-card-title">Gear &amp; Upgrades</span>'
+            "</div>"
+            '<p class="overview-empty muted">No logged gear snapshot yet.</p>'
+            "</section>"
+        )
 
     # Intro card section above all cards: Raid Shoutouts + Last Raid Action Items (same height)
     card_shoutouts = ""
@@ -2027,20 +2257,30 @@ def render_player_career_page(
         )
 
     sections: list[str] = []
-    if card_shoutouts or card_last_actions:
-        intro_cls = "player-intro-grid" if (card_shoutouts and card_last_actions) else "player-intro-grid is-single"
-        sections.append(
-            f'<section class="{intro_cls}" aria-label="Raid shoutouts and last raid action items">'
-            f"{card_shoutouts}{card_last_actions}"
-            f"</section>"
-        )
-
-    grid_cls = "player-overview-grid" if top_upgrades else "player-overview-grid no-upgrades"
+    # Row 1: Career Summary (first) + Raid Shoutouts (same width as Summary) + Last Raid Action Items
+    if card_shoutouts and card_last_actions:
+        intro_cls = "player-intro-grid has-all-3"
+    elif card_last_actions:
+        intro_cls = "player-intro-grid has-summary-actions"
+    elif card_shoutouts:
+        intro_cls = "player-intro-grid has-2-eq"
+    else:
+        intro_cls = "player-intro-grid is-single"
     sections.append(
-        f'<section class="{grid_cls}" aria-label="Player overview">'
-        f"{card_summary}{card_consumes}{card_upgrades}{card_gear}"
+        f'<section class="{intro_cls}" aria-label="Career summary, raid shoutouts, and last raid action items">'
+        f"{card_summary}{card_shoutouts}{card_last_actions}"
         f"</section>"
     )
+
+    # Row 2: Full-width Recommended Consumables card
+    sections.append(
+        f'<section class="player-consumes-section" aria-label="Recommended consumables">'
+        f"{card_consumes}"
+        f"</section>"
+    )
+
+    # Section 3 (always open): WoW Armory Gear & Upgrades panel
+    sections.append(armory_section_html)
 
     # 1. Linked Audits & Coaching Notes
     if audits or annotations:
@@ -2374,234 +2614,6 @@ def render_player_career_page(
             f'<div class="section-body">{r_tbl}{footnote}</div>'
             f"</details>"
         )
-
-    # 3b. Gear vs. WoWSims BiS / Pre-BiS Diff + Shopping List
-    if diff_rows:
-            bis_cnt = sum(1 for d in diff_rows if d["status"] == "BiS")
-            pre_cnt = sum(1 for d in diff_rows if d["status"] == "Pre-BiS")
-            above_pre_cnt = sum(1 for d in diff_rows if d["status"] == "Above Pre-BiS")
-            no_preset = all(d["status"] == "No Preset" for d in diff_rows)
-
-            d_trs: list[str] = []
-            missing_ench_lines: list[str] = []
-            for d in diff_rows:
-                slot_s = str(d["slot"] or "")
-                st = d["status"] or "-"
-                if slot_s in sidegrade_slots and st == "Upgrade Available":
-                    st = "Sidegrade"
-                st_cls = {
-                    "BiS": "pill-kill",
-                    "Pre-BiS": "pill-ok",
-                    "Above Pre-BiS": "pill-ok",
-                    "Upgrade Available": "pill-med",
-                    "Sidegrade": "pill-neutral",
-                    "2H Equipped": "pill-neutral",
-                    "2H / Optional": "pill-neutral",
-                }.get(st, "pill-neutral")
-                st_sort = {"Upgrade Available": 0, "Pre-BiS": 1, "Sidegrade": 2, "Above Pre-BiS": 3, "BiS": 3}.get(st, 4)
-
-                eq_id_d = int(d["equipped_item_id"] or 0)
-                if d["equipped_item_name"]:
-                    eq_nm_d = str(d["equipped_item_name"] or "")
-                    eq_iid = icons.lookup_item_id(eq_id_d, eq_nm_d)
-                    eq_ic = icons.item_icon_html(
-                        item_id=eq_iid,
-                        name=eq_nm_d,
-                        slot=str(d["slot"] or ""),
-                        size=16,
-                        quality=item_quality.get(eq_id_d),
-                    )
-                    eq_link = bs.render_wowhead_item_link(
-                        f"{eq_ic}<span>{bs.esc(eq_nm_d)}</span>",
-                        eq_iid,
-                        cls="item-link gear-diff-link",
-                        aria_label=eq_nm_d,
-                    )
-                    eq_html = f'<span class="gear-diff-item">{eq_link} <span class="muted nowrap">({d["equipped_ilvl"]})</span></span>'
-                else:
-                    eq_html = "-"
-                if d["target_item_name"]:
-                    tgt_id_d = int(d["target_item_id"] or 0)
-                    tgt_nm_d = str(d["target_item_name"] or "")
-                    tgt_iid = icons.lookup_item_id(tgt_id_d, tgt_nm_d)
-                    tgt_ic = icons.item_icon_html(
-                        item_id=tgt_iid,
-                        name=tgt_nm_d,
-                        slot=str(d["slot"] or ""),
-                        size=16,
-                        quality=item_quality.get(tgt_id_d),
-                    )
-                    tgt_link = bs.render_wowhead_item_link(
-                        f"{tgt_ic}<strong>{bs.esc(tgt_nm_d)}</strong>",
-                        tgt_iid,
-                        cls="item-link gear-diff-link",
-                        aria_label=tgt_nm_d,
-                    )
-                    tgt_lines = [(f'<span class="gear-diff-item">{tgt_link} <span class="muted nowrap">({d["target_ilvl"]})</span></span>', "")]
-                    if d["target_source"]:
-                        src_norm = _short_drop_source(str(d["target_source"]))
-                        tgt_lines.append((bs.esc(src_norm), "cell-sub"))
-                    tgt_html = bs.stack_html(tgt_lines)
-                else:
-                    tgt_html = '<span class="muted">-</span>'
-
-                u_info = all_upg_by_slot.get(slot_s)
-                sg_info = sidegrade_info.get(slot_s) if (not u_info and slot_s in sidegrade_slots) else None
-                if u_info:
-                    g_bits: list[str] = []
-                    raw_chips = list(u_info.get("chips") or [])
-                    if primary_role == "dps" and u_info.get("dps_pct") is not None:
-                        g_bits.append(f'<span class="dps-gain-pill">~+{u_info["dps_pct"]:.1f}% DPS</span>')
-                        g_sort = float(u_info["dps_pct"])
-                    elif u_info.get("role_gain_lbl"):
-                        g_bits.append(f'<span class="role-gain-pill">{bs.esc(u_info["role_gain_lbl"])}</span>')
-                        raw_chips = _dedupe_role_gain_chips(u_info["role_gain_lbl"], raw_chips)
-                        g_sort = float(u_info.get("ilvl_delta") or 0)
-                    else:
-                        g_sort = float(u_info.get("ilvl_delta") or 0)
-                    for clbl, ccls, _imp in raw_chips:
-                        g_bits.append(f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>')
-                    gain_html = f'<div class="upgrade-stats">{"".join(g_bits)}</div>'
-                elif sg_info and sg_info.get("chips"):
-                    sg_bits = [f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>' for clbl, ccls, _imp in sg_info["chips"]]
-                    gain_html = f'<div class="upgrade-stats" title="{bs.esc(sg_info.get("title") or "")}">{"".join(sg_bits)}</div>'
-                    g_sort = float(sg_info.get("ilvl_delta") or 0) - 50.0
-                else:
-                    gain_html = '<span class="muted">-</span>'
-                    g_sort = -99.0
-
-                eq_e = d["equipped_enchant"] or ""
-                rec_e = d["recommended_enchant"] or ""
-                if not d["enchant_ok"]:
-                    miss_lbl = "MISSING" if slot_s in _STD_ENCHANT_SLOTS else "MISSING (opt)"
-                    ench_lines = [(f'<span class="cell-warn">{bs.esc(eq_e or miss_lbl)}</span>', "")]
-                    if rec_e:
-                        ench_lines.append((f"Rec: {bs.esc(rec_e)}", "cell-sub"))
-                        missing_ench_lines.append(f"- [ ] {d['slot']}: {rec_e}")
-                    else:
-                        missing_ench_lines.append(f"- [ ] {d['slot']}: Enchant missing")
-                    ench_html = bs.stack_html(ench_lines)
-                elif eq_e:
-                    if st in ("2H Equipped", "2H / Optional"):
-                        ench_html = bs.stack_html([(f'<span class="text-kill">{bs.esc(eq_e)}</span>', ""), ('<span class="muted">Optional with 2H</span>', "cell-sub")])
-                    else:
-                        ench_html = f'<span class="text-kill">{bs.esc(eq_e)}</span>'
-                elif st in ("2H Equipped", "2H / Optional"):
-                    ench_html = f'<span class="muted">Optional (2H)</span>'
-                else:
-                    ench_html = '<span class="muted">-</span>'
-
-                d_trs.append(bs.tr_row([
-                    bs.td(f"<strong>{bs.esc(d['slot'])}</strong>", "left", sort_val=d["wcl_slot"] if d["wcl_slot"] is not None else 99),
-                    bs.td(eq_html, "left"),
-                    bs.td(bs.render_badge(st, st_cls), "left", sort_val=st_sort),
-                    bs.td(tgt_html, "left"),
-                    bs.td(gain_html, "left", sort_val=g_sort),
-                    bs.td(ench_html, "left", sort_val=0 if not d["enchant_ok"] else 1),
-                ]))
-
-            diff_tbl = bs.render_data_table(
-                [("Slot", "left"), ("Equipped (iLvl)", "left"), ("Status", "left"), ("Upgrade & Drop Source", "left"), ("Est. Gain", "left"), ("Enchant", "left")],
-                d_trs,
-            )
-
-            # Copyable shopping list (enchants + missing or <85% uptime consumes from latest raid)
-            shop_lines: list[str] = [f"Shopping List — {player_name} ({diff_rows[0]['spec']})"]
-            if missing_ench_lines:
-                shop_lines.append("Enchants:")
-                shop_lines.extend(missing_ench_lines)
-            rec_by_slot = {cr["slot_key"]: cr for cr in consume_recs}
-            shop_con_lines: list[str] = []
-            seen_slots: set[str] = set()
-            if readiness_rows:
-                lr = readiness_rows[0]
-                if lr["missing_consumes"]:
-                    for mc in str(lr["missing_consumes"]).split("; "):
-                        mc_clean = mc.strip()
-                        if not mc_clean:
-                            continue
-                        ml = mc_clean.lower()
-                        skey = ""
-                        if "flask" in ml or "elixir" in ml:
-                            skey = "elixir_primary"
-                        elif "food" in ml:
-                            skey = "food"
-                        elif "weapon" in ml or "oil" in ml or "stone" in ml:
-                            skey = "weapon_imbue"
-                        elif "combat" in ml or "pot" in ml or "rune" in ml or "hs" in ml:
-                            skey = "combat_potion"
-                        slot_match = rec_by_slot.get(skey) if skey else None
-                        if slot_match and skey not in seen_slots:
-                            seen_slots.add(skey)
-                            bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
-                            if slot_match.get("cheap_name"):
-                                chp_s = f"{slot_match['cheap_name']} ({slot_match['cheap_detail']})" if slot_match.get("cheap_detail") else slot_match["cheap_name"]
-                                shop_con_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s} [budget: {chp_s}]")
-                            else:
-                                shop_con_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s}")
-                        elif not skey:
-                            shop_con_lines.append(f"- [ ] {mc_clean}")
-                for skey, col, lbl, target_pct in (
-                    ("elixir_primary", "elixir_uptime_pct", "Flask/Elixir", ELIX_TARGET_PCT),
-                    ("food", "food_uptime_pct", "Food", FOOD_TARGET_PCT),
-                    ("weapon_imbue", "weapon_enchant_pct", "Weapon Oil/Stone", OIL_TARGET_PCT),
-                ):
-                    pct_v = float(lr[col] or 0.0)
-                    if pct_v < target_pct and skey not in seen_slots:
-                        seen_slots.add(skey)
-                        slot_match = rec_by_slot.get(skey)
-                        if slot_match:
-                            bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
-                            shop_con_lines.append(f"- [ ] {slot_match['slot_label']} ({pct_v:.0f}% last raid): {bis_s}")
-                        else:
-                            shop_con_lines.append(f"- [ ] {lbl} ({pct_v:.0f}% last raid)")
-                lr_has_pot, lr_has_surv = _parse_combat_consume_cats(lr["combat_consumes"])
-                for skey, is_ok, lbl in (
-                    ("combat_potion", lr_has_pot, "Combat Potion"),
-                    ("survival", lr_has_surv, "Survival (Healthstone / Healing Pot)"),
-                ):
-                    if not is_ok and skey not in seen_slots:
-                        seen_slots.add(skey)
-                        slot_match = rec_by_slot.get(skey)
-                        if slot_match:
-                            bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
-                            shop_con_lines.append(f"- [ ] {slot_match['slot_label']} (0 used last raid): {bis_s}")
-                        else:
-                            shop_con_lines.append(f"- [ ] {lbl} (0 used last raid)")
-            if shop_con_lines:
-                shop_lines.append("Consumables (missing or below target in latest raid):")
-                shop_lines.extend(shop_con_lines)
-            checklist_html = ""
-            if len(shop_lines) > 1:
-                checklist_txt = "\n".join(shop_lines)
-                checklist_html = (
-                    '<div class="checklist-card">'
-                    '<div class="checklist-head">'
-                    '<span class="checklist-title">Enchant &amp; Consumable Shopping List</span>'
-                    '<button type="button" class="btn btn-sm btn-copy-checklist">Copy Checklist</button>'
-                    '</div>'
-                    f'<pre class="checklist-pre">{bs.esc(checklist_txt)}</pre>'
-                    '</div>'
-                )
-
-            if no_preset:
-                diff_badges = bs.render_badge("No WoWSims Preset", "pill-neutral")
-            else:
-                diff_badges = (
-                    bs.render_badge(f"{bis_cnt} BiS", "pill-kill")
-                    + bs.render_badge(f"{pre_cnt} Pre-BiS", "pill-ok")
-                    + (bs.render_badge(f"{above_pre_cnt} Above Pre-BiS", "pill-ok") if above_pre_cnt else "")
-                    + bs.render_badge(f"{actionable_upg_cnt} Upgrades", "pill-med" if actionable_upg_cnt else "pill-neutral")
-                    + (bs.render_badge(f"{len(sidegrade_slots)} Sidegrade{'s' if len(sidegrade_slots) != 1 else ''}", "pill-neutral") if sidegrade_slots else "")
-                )
-            sections.append(
-                f'<details class="report-section kind-gear" id="gear-bis-diff" data-default-open="false">'
-                f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
-                f'<span class="section-title-wrap"><span class="section-title">Gear vs. WoWSims BiS / Pre-BiS</span></span>'
-                f'<span class="badge-group">{diff_badges}</span></summary>'
-                f'<div class="section-body">{diff_tbl}{checklist_html}</div>'
-                f"</details>"
-            )
 
     # 4. Deaths & Avoidable Damage History
     if offender_rows or death_rows:
