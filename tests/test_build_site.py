@@ -1282,7 +1282,9 @@ class TestBuildSite(unittest.TestCase):
 
             barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
             barf_intro = barf.split("player-intro-grid", 1)[1].split("player-overview-grid", 1)[0]
+            self.assertIn("Low decurses ·", barf_intro)
             self.assertIn("Ruination", barf_intro)
+            self.assertIn("Low dispels ·", barf_intro)
             self.assertIn("Malignancy", barf_intro)
             self.assertIn("8 vs 55 avg", barf_intro)
             barf_cons = barf.split("card-consumes", 1)[1].split("card-upgrades", 1)[0]

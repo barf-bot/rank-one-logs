@@ -655,7 +655,7 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             _apps, top_boss, top_ab, top_sch = items[0]
             verb = _dispel_school_verb(top_sch)
             if len(items) == 1:
-                gaps.append({"kind": "dispel", "text": f"0 dispels on {top_ab} ({top_boss})", "ability_name": top_ab})
+                gaps.append({"kind": "dispel", "text": f"0 dispels on {top_ab} ({top_boss})", "ability_name": top_ab, "school": top_sch})
                 if not fixes:
                     fixes.append(f"Help {verb} ({top_ab}) on {top_boss}")
             else:
@@ -665,6 +665,7 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
                     "kind": "dispel",
                     "text": f"0 dispels on {len(distinct_bosses)} bosses ({', '.join(top2_abs)})",
                     "ability_name": top_ab,
+                    "school": top_sch,
                 })
                 if not fixes:
                     fixes.append(f"Help {verb} ({top_ab}) on {top_boss}")
@@ -672,7 +673,7 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
             items_l = sorted(low_dispels[nm], key=lambda x: -x[0])
             _sf, boss_short, d_ab, d_sch, dcnt, fs = items_l[0]
             verb = _dispel_school_verb(d_sch)
-            gaps.append({"kind": "dispel", "text": f"Low dispels on {d_ab} ({dcnt} vs {fs:.0f} avg)", "ability_name": d_ab})
+            gaps.append({"kind": "dispel", "text": f"Low dispels on {d_ab} ({dcnt} vs {fs:.0f} avg)", "ability_name": d_ab, "school": d_sch})
             if not fixes:
                 fixes.append(f"Help {verb} ({d_ab}) on {boss_short}")
         gr = gear_map.get(nm) or {}

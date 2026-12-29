@@ -3983,20 +3983,22 @@ def _render_action_gap_row(gap: dict[str, Any], icons: IconCatalog, player_role:
                 f"Fast dispel · {d_lbl}",
                 f'<span class="action-gap-val flag-bad">{esc(detail_s)}</span>',
             )
+        sch = str(gap.get("school") or "").strip().lower()
+        dispel_noun = "decurses" if sch == "curse" else "dispels"
         m0 = re.match(r"^0 dispels on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
         if m0:
             left_s, detail_s = m0.group(1).strip(), m0.group(2).strip()
             if re.match(r"^\d+\s+bosses?$", left_s, re.IGNORECASE):
                 return _pair_row(
                     ic,
-                    esc(detail_s),
+                    f"Low {dispel_noun} · {esc(detail_s)}",
                     f'<span class="action-gap-val flag-bad">0 dispels ({esc(left_s)})</span>',
                 )
             l_sid = icons.lookup_spell_id(left_s) or ab_sid
             l_lbl = render_wowhead_spell_link(esc(left_s), l_sid, cls="spell-link", fallback_tag="") if l_sid else esc(left_s)
             return _pair_row(
                 ic,
-                l_lbl,
+                f"Low {dispel_noun} · {l_lbl}",
                 f'<span class="action-gap-val flag-bad">0 dispels ({esc(detail_s)})</span>',
             )
         ml = re.match(r"^Low dispels on (.+?)\s*\(([^()]+)\)$", text, re.IGNORECASE)
@@ -4006,7 +4008,7 @@ def _render_action_gap_row(gap: dict[str, Any], icons: IconCatalog, player_role:
             d_lbl = render_wowhead_spell_link(esc(d_ab), d_sid, cls="spell-link", fallback_tag="") if d_sid else esc(d_ab)
             return _pair_row(
                 ic,
-                f"Low dispels · {d_lbl}",
+                f"Low {dispel_noun} · {d_lbl}",
                 f'<span class="action-gap-val flag-warn">{esc(detail_s)}</span>',
             )
         return _full_row(ic, esc(text))
