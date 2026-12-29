@@ -384,9 +384,19 @@
           "notes": ""
         },
         {
+          "slot_key": "elixir_crit",
+          "slot_label": "Crit Elixir",
+          "sort_order": 4,
+          "bis_name": "Elixir of the Owl",
+          "bis_detail": "+2% Crit (+25 Int overwritten by AI)",
+          "cheap_name": "",
+          "cheap_detail": "",
+          "notes": ""
+        },
+        {
           "slot_key": "food",
           "slot_label": "Food",
-          "sort_order": 4,
+          "sort_order": 5,
           "bis_name": "Baked Salmon",
           "bis_detail": "+28 SP",
           "cheap_name": "Nightfin Soup",
@@ -396,7 +406,7 @@
         {
           "slot_key": "weapon_imbue",
           "slot_label": "Weapon Oil",
-          "sort_order": 5,
+          "sort_order": 6,
           "bis_name": "Wizard Oil",
           "bis_detail": "+24 SP",
           "cheap_name": "Lesser Wizard Oil",
@@ -406,7 +416,7 @@
         {
           "slot_key": "combat_potion",
           "slot_label": "Combat Potion",
-          "sort_order": 6,
+          "sort_order": 7,
           "bis_name": "Major Mana Potion",
           "bis_detail": "+ Dark/Demonic Rune, or Major Spellblasting Potion (+47 SP)",
           "cheap_name": "Superior Mana Potion",
@@ -416,7 +426,7 @@
         {
           "slot_key": "survival",
           "slot_label": "Survival",
-          "sort_order": 7,
+          "sort_order": 8,
           "bis_name": "Major Healing Potion",
           "bis_detail": "+ Major Healthstone",
           "cheap_name": "Superior Healing Potion",

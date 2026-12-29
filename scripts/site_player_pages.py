@@ -102,7 +102,7 @@ def _parse_combat_consume_cats(raw: str | None) -> tuple[bool, bool]:
 
 
 def _slot_thresholds(slot_key: str) -> tuple[float, float]:
-    if slot_key in ("flask", "elixir_primary", "elixir_secondary"):
+    if slot_key in ("flask", "elixir_primary", "elixir_secondary", "elixir_crit"):
         return (ELIX_TARGET_PCT, ELIX_BAD_PCT)
     if slot_key == "food":
         return (FOOD_TARGET_PCT, FOOD_BAD_PCT)
@@ -241,7 +241,7 @@ _ZONE_SHORT_MAP: tuple[tuple[str, str], ...] = (
 _STD_ENCHANT_SLOTS = {"Back", "Chest", "Wrist", "Hands", "Feet", "Main Hand"}
 _GEAR_ARMOR_SLOTS = {"Head", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet"}
 _GEAR_JEWELRY_SLOTS = {"Neck", "Finger 1", "Finger 2", "Trinket 1", "Trinket 2"}
-_POOLED_ELIX_SLOTS = {"flask", "elixir_primary", "elixir_secondary"}
+_POOLED_ELIX_SLOTS = {"flask", "elixir_primary", "elixir_secondary", "elixir_crit"}
 
 
 def _short_drop_source(src: str) -> str:
@@ -1223,7 +1223,7 @@ def render_player_career_page(
 
     def _slot_missing_last_raid(slot_key: str, miss_text: str, latest_r: sqlite3.Row | None) -> bool:
         ml = (miss_text or "").lower()
-        if slot_key in ("flask", "elixir_primary", "elixir_secondary"):
+        if slot_key in ("flask", "elixir_primary", "elixir_secondary", "elixir_crit"):
             if "flask" in ml or "elixir" in ml:
                 return True
             if latest_r is not None and float(latest_r["elixir_uptime_pct"] or 0.0) < ELIX_TARGET_PCT:
@@ -1689,7 +1689,7 @@ def render_player_career_page(
     def _slot_career_metric(slot_key: str) -> tuple[float | None, str]:
         if not readiness_rows:
             return (None, "")
-        if slot_key in ("flask", "elixir_primary", "elixir_secondary"):
+        if slot_key in ("flask", "elixir_primary", "elixir_secondary", "elixir_crit"):
             return (elix_avg, "avg")
         if slot_key == "food":
             return (food_avg, "avg")
@@ -1993,8 +1993,8 @@ def render_player_career_page(
                 "</div>"
             )
         else:
-            shown_gaps = non_clean[:3]
-            extra_gaps = non_clean[3:]
+            shown_gaps = non_clean[:4]
+            extra_gaps = non_clean[4:]
             gap_rows_html = "".join(
                 bs._render_action_gap_row(g, icons, player_role=last_action["role"] or primary_role)
                 for g in shown_gaps

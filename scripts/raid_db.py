@@ -4743,7 +4743,7 @@ def query_gear(
         if crecs:
             miss_low = miss_raw.lower()
             def _slot_flag(sk: str) -> str:
-                if sk in ("flask", "elixir_primary", "elixir_secondary") and ("flask" in miss_low or "elixir" in miss_low):
+                if sk in ("flask", "elixir_primary", "elixir_secondary", "elixir_crit") and ("flask" in miss_low or "elixir" in miss_low):
                     return " [MISSING]"
                 if sk == "food" and "food" in miss_low:
                     return " [MISSING]"

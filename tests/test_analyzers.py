@@ -728,11 +728,13 @@ class TestV4NewFeatures(unittest.TestCase):
         self.assertIn("budget:", txt)
         self.assertEqual(icon, "Greater Arcane Elixir")
 
-        # Spec override for Balance Druid secondary elixir
+        # Spec override for Balance Druid secondary elixir + Crit Elixir (Elixir of the Owl)
         recs = consumes_mod.resolve_consume_recommendations(ref_cons, "caster_dps", "Druid-Balance")
         sec = next(r for r in recs if r["slot_key"] == "elixir_secondary")
         self.assertEqual(sec["bis_name"], "Elixir of Nature Power")
         self.assertEqual(sec["cheap_name"], "Arcane Elixir")
+        crit = next(r for r in recs if r["slot_key"] == "elixir_crit")
+        self.assertEqual(crit["bis_name"], "Elixir of the Owl")
 
         # Temp enchant ID 2626 resolves to Lesser Wizard Oil (not Temp#2626)
         bundle = {

@@ -668,7 +668,7 @@ def build_player_action_rows(root_out: dict[str, Any], enc_outs: list[dict[str, 
                 })
                 if not fixes:
                     fixes.append(f"Help {verb} ({top_ab}) on {top_boss}")
-        elif low_dispels.get(nm):
+        if low_dispels.get(nm):
             items_l = sorted(low_dispels[nm], key=lambda x: -x[0])
             _sf, boss_short, d_ab, d_sch, dcnt, fs = items_l[0]
             verb = _dispel_school_verb(d_sch)

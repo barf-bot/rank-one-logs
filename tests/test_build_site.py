@@ -1280,6 +1280,15 @@ class TestBuildSite(unittest.TestCase):
             arnok_sec_ids = re.findall(r'<details[^>]*id="([^"]+)"', arnok)
             self.assertEqual(arnok_sec_ids[-1], "readiness-history")
 
+            barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
+            barf_intro = barf.split("player-intro-grid", 1)[1].split("player-overview-grid", 1)[0]
+            self.assertIn("Ruination", barf_intro)
+            self.assertIn("Malignancy", barf_intro)
+            self.assertIn("8 vs 55 avg", barf_intro)
+            barf_cons = barf.split("card-consumes", 1)[1].split("card-upgrades", 1)[0]
+            self.assertIn("Elixir of the Owl", barf_cons)
+            self.assertIn("Crit Elixir", barf_cons)
+
             css_txt = (out_dir / "assets" / "style.css").read_text(encoding="utf-8")
             self.assertIn("filter: grayscale(1);", css_txt)
 
