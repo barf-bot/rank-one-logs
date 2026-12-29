@@ -1257,6 +1257,32 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("5 items · 22 needs", b_an)
             self.assertIn("raider-absent", b_an)
 
+            # Player Career: intro section (Shoutouts + Last Raid Action Items above overview cards),
+            # no Historical Action Items table, >80% consumables greyed out (with grayscale CSS),
+            # and Readiness/Enchants/Consumes History at the bottom of all sections.
+            ken = (out_dir / "players" / "kenpachi-zaaraki.html").read_text(encoding="utf-8")
+            self.assertLess(ken.index("player-intro-grid"), ken.index("player-overview-grid"))
+            self.assertIn("card-shoutouts", ken)
+            self.assertIn("card-last-actions", ken)
+            self.assertIn("×4", ken)
+            self.assertIn("2026-12-27 · Hyjal", ken)
+            self.assertNotIn("Historical Action Items", ken)
+            ken_intro = ken.split("player-intro-grid", 1)[1].split("player-overview-grid", 1)[0]
+            self.assertNotIn("Hurricane", ken_intro)  # older raid action item excluded
+            self.assertNotIn("<table", ken_intro)  # condensed card, no table
+            ken_sec_ids = re.findall(r'<details[^>]*id="([^"]+)"', ken)
+            self.assertEqual(ken_sec_ids[-1], "readiness-history")
+
+            arnok = (out_dir / "players" / "arnok-uruk.html").read_text(encoding="utf-8")
+            self.assertIn("player-intro-grid is-single", arnok)
+            self.assertNotIn("card-shoutouts", arnok)
+            self.assertIn("card-last-actions", arnok)
+            arnok_sec_ids = re.findall(r'<details[^>]*id="([^"]+)"', arnok)
+            self.assertEqual(arnok_sec_ids[-1], "readiness-history")
+
+            css_txt = (out_dir / "assets" / "style.css").read_text(encoding="utf-8")
+            self.assertIn("filter: grayscale(1);", css_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

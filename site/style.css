@@ -1716,6 +1716,66 @@ tr.boss-focus-row {
   color: var(--text-dim);
 }
 
+/* Player Career intro card section (Shoutouts + Last Raid Action Items, equal height) */
+.player-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 10px;
+}
+.player-intro-grid.is-single {
+  grid-template-columns: 1fr;
+}
+.intro-card-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.shoutout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.shoutout-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+}
+.shoutout-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.shoutout-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shoutout-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.821rem;
+  color: var(--text);
+  min-width: 0;
+}
+.shoutout-detail {
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.card-last-actions .action-gaps {
+  border-top: none;
+  padding-top: 0;
+}
+.player-action-clean {
+  font-size: 0.821rem;
+  padding: 2px 0;
+}
+
 /* Player Career overview grid (3-col bento with Upgrades; 2-col compact bento without Upgrades) */
 .player-overview-grid {
   display: grid;
@@ -1860,10 +1920,13 @@ tr.boss-focus-row {
   padding-top: 2px;
 }
 .consume-mini-table tr.consume-row-met td {
-  opacity: 0.84;
+  opacity: 0.45;
+  filter: grayscale(1);
+  transition: opacity 120ms ease, filter 120ms ease;
 }
 .consume-mini-table tr.consume-row-met:hover td {
-  opacity: 1;
+  opacity: 0.92;
+  filter: grayscale(0.15);
 }
 .upgrade-meta-pair {
   display: inline-flex;
@@ -4700,6 +4763,7 @@ a.dispel-ab-link:hover .dispel-ab-sub {
   .boss-meter-grid {
     grid-template-columns: 1fr;
   }
+  .player-intro-grid,
   .player-overview-grid,
   .player-overview-grid.no-upgrades {
     grid-template-columns: 1fr;

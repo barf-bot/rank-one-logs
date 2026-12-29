@@ -1108,20 +1108,20 @@ def render_player_career_page(
     ).fetchall()
 
     action_rows = conn.execute(
-        """SELECT pa.*, r.zone, r.slug AS report_slug
+        """SELECT pa.*, r.zone, r.slug AS report_slug, r.start_ms
            FROM player_actions pa
            JOIN reports r ON r.code = pa.report_code
            WHERE pa.player_name = ?
-           ORDER BY pa.raid_date DESC""",
+           ORDER BY pa.raid_date DESC, COALESCE(r.start_ms, 0) DESC""",
         (player_name,),
     ).fetchall()
 
     mvp_rows = conn.execute(
-        """SELECT m.*, r.zone, r.slug AS report_slug
+        """SELECT m.*, r.zone, r.slug AS report_slug, r.start_ms
            FROM mvp_awards m
            JOIN reports r ON r.code = m.report_code
            WHERE m.player_name = ?
-           ORDER BY m.raid_date DESC, m.sort_order ASC""",
+           ORDER BY m.raid_date DESC, COALESCE(r.start_ms, 0) DESC, m.sort_order ASC""",
         (player_name,),
     ).fetchall()
 
@@ -1759,7 +1759,7 @@ def render_player_career_page(
                 if show_dot
                 else ""
             )
-            is_met = (pct is not None and pct >= target_pct) and not is_miss
+            is_met = (pct is not None and pct > 80.0) and not is_miss
             avg_html = ""
             if is_pooled_child:
                 avg_html = '<span class="consume-slot-avg muted" title="Pooled with Flask / Elixir uptime above">pooled ↑</span>'
@@ -1921,12 +1921,126 @@ def render_player_career_page(
         "</div>"
     )
 
+    # Intro card section above all cards: Raid Shoutouts + Last Raid Action Items (same height)
+    card_shoutouts = ""
+    if mvp_rows:
+        grouped_mvps: dict[str, list[sqlite3.Row]] = {}
+        for m in mvp_rows:
+            grouped_mvps.setdefault(str(m["award"] or "MVP"), []).append(m)
+        sh_rows: list[str] = []
+        for award_lbl, m_list in grouped_mvps.items():
+            latest_m = m_list[0]
+            cnt = len(m_list)
+            cnt_badge = f' {bs.render_badge(f"×{cnt}", "pill-gold")}' if cnt > 1 else ""
+            z_short = (latest_m["zone"] or "").replace(" Summit", "").replace("The ", "")
+            r_href = f'../reports/{bs.esc(latest_m["report_slug"])}.html'
+            r_lbl = f'{latest_m["raid_date"]} · {z_short}' if z_short else str(latest_m["raid_date"] or "")
+            detail_s = str(latest_m["detail"] or "").strip()
+            detail_html = f'<div class="shoutout-detail muted">{bs.esc(detail_s)}</div>' if detail_s else ""
+            sh_rows.append(
+                '<div class="shoutout-row">'
+                '<div class="shoutout-row-top">'
+                f'<span class="shoutout-award"><strong>{bs.esc(award_lbl)}</strong>{cnt_badge}</span>'
+                f'<a class="overview-card-link nowrap" href="{r_href}">{bs.esc(r_lbl)}</a>'
+                "</div>"
+                f"{detail_html}"
+                "</div>"
+            )
+        mvp_cnt_lbl = f'{len(mvp_rows)} MVP{"s" if len(mvp_rows) != 1 else ""}'
+        card_shoutouts = (
+            '<div class="player-overview-card card-shoutouts">'
+            '<div class="overview-card-head">'
+            '<span class="overview-card-title">Raid Shoutouts</span>'
+            f'<span class="overview-card-meta muted">{bs.esc(mvp_cnt_lbl)}</span>'
+            "</div>"
+            f'<div class="shoutout-list">{"".join(sh_rows)}</div>'
+            "</div>"
+        )
+
+    latest_report_code = rp_rows[0]["report_code"] if rp_rows else None
+    last_action = None
+    if action_rows:
+        if latest_report_code:
+            for a in action_rows:
+                if a["report_code"] == latest_report_code:
+                    last_action = a
+                    break
+        else:
+            last_action = action_rows[0]
+
+    card_last_actions = ""
+    if last_action is not None:
+        la_gaps = _loads(last_action["gaps_json"], [])
+        non_clean = [
+            g for g in la_gaps
+            if (g.get("kind") or "").lower() != "clean" and (g.get("text") or "").strip()
+        ]
+        is_clean, _la_tone, _la_rank, (la_pill_lbl, la_pill_cls) = bs._classify_player_action(la_gaps)
+        z_short = (last_action["zone"] or "").replace(" Summit", "").replace("The ", "")
+        la_href = f'../reports/{bs.esc(last_action["report_slug"])}.html'
+        la_lbl = f'{last_action["raid_date"]} · {z_short}' if z_short else str(last_action["raid_date"] or "")
+        la_head_right = (
+            '<span class="intro-card-head-right">'
+            f'<a class="overview-card-link nowrap" href="{la_href}">{bs.esc(la_lbl)}</a>'
+            f'{bs.render_badge(la_pill_lbl, la_pill_cls)}'
+            "</span>"
+        )
+        if is_clean:
+            la_body = (
+                '<div class="player-action-clean">'
+                '<span class="text-kill">Clean / consistent</span>'
+                '<span class="muted"> · Keep current routine</span>'
+                "</div>"
+            )
+        else:
+            shown_gaps = non_clean[:3]
+            extra_gaps = non_clean[3:]
+            gap_rows_html = "".join(
+                bs._render_action_gap_row(g, icons, player_role=last_action["role"] or primary_role)
+                for g in shown_gaps
+            )
+            if extra_gaps:
+                extra_tip = "; ".join(str(g.get("text") or "").strip() for g in extra_gaps)
+                gap_rows_html += (
+                    f'<div class="action-gap-more muted" title="{bs.esc(extra_tip)}">'
+                    f'+{len(extra_gaps)} more: {bs.esc(str(extra_gaps[0].get("text") or "").strip())}'
+                    "</div>"
+                )
+            fix_raw = str(last_action["fix_text"] or "").strip()
+            fix_clean = fix_raw.replace(">=", "≥").replace("<=", "≤").rstrip(".")
+            fix_inner = bs.inject_ability_icons_html(fix_clean, icons, size=13) if fix_clean else '<span class="muted">-</span>'
+            fix_html = (
+                '<div class="action-fix">'
+                '<span class="action-fix-arrow" aria-hidden="true">→</span>'
+                f"<span>{fix_inner}</span>"
+                "</div>"
+            )
+            la_body = f'<div class="action-gaps">{gap_rows_html}</div>{fix_html}'
+        card_last_actions = (
+            '<div class="player-overview-card card-last-actions">'
+            '<div class="overview-card-head">'
+            '<span class="overview-card-title">Last Raid Action Items</span>'
+            f"{la_head_right}"
+            "</div>"
+            f"{la_body}"
+            "</div>"
+        )
+
+    sections: list[str] = []
+    if card_shoutouts or card_last_actions:
+        intro_cls = "player-intro-grid" if (card_shoutouts and card_last_actions) else "player-intro-grid is-single"
+        sections.append(
+            f'<section class="{intro_cls}" aria-label="Raid shoutouts and last raid action items">'
+            f"{card_shoutouts}{card_last_actions}"
+            f"</section>"
+        )
+
     grid_cls = "player-overview-grid" if top_upgrades else "player-overview-grid no-upgrades"
-    sections: list[str] = [
+    sections.append(
         f'<section class="{grid_cls}" aria-label="Player overview">'
         f"{card_summary}{card_consumes}{card_upgrades}{card_gear}"
         f"</section>"
-    ]
+    )
 
     # 1. Linked Audits & Coaching Notes
     if audits or annotations:
@@ -2129,7 +2243,8 @@ def render_player_career_page(
             f"</details>"
         )
 
-    # 3. Readiness, Enchants & Consumables History
+    # 3. Readiness, Enchants & Consumables History (appended at bottom of all sections)
+    readiness_section_html = ""
     if readiness_rows:
         r_trs: list[str] = []
         has_miss_best = False
@@ -2251,7 +2366,7 @@ def render_player_career_page(
             if has_miss_best
             else ""
         )
-        sections.append(
+        readiness_section_html = (
             f'<details class="report-section kind-readiness" id="readiness-history" data-default-open="false">'
             f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
             f'<span class="section-title-wrap"><span class="section-title">Readiness, Enchants &amp; Consumables History</span></span>'
@@ -2618,88 +2733,47 @@ def render_player_career_page(
             f"</details>"
         )
 
-    # 5. Action Items, MVPs & Tank Survivability
-    if action_rows or mvp_rows or tank_rows:
-        misc_parts: list[str] = []
-        if mvp_rows:
-            items = [
-                f'<li><a href="../reports/{bs.esc(m["report_slug"])}.html">{bs.esc(m["raid_date"])} ({bs.esc(m["zone"])})</a> — '
-                f'<strong>{bs.esc(m["award"])}:</strong> {bs.esc(m["detail"])}</li>'
-                for m in mvp_rows
-            ]
-            misc_parts.append('<h4 class="sub-banner">Raid MVP Shoutouts</h4><ul class="md-list">' + "".join(items) + "</ul>")
-        if action_rows:
-            a_trs = []
-            for a in action_rows:
-                gaps = _loads(a["gaps_json"], [])
-                g_lines = []
-                for g in gaps:
-                    ab = g.get("ability_name") or ""
-                    g_txt = g.get("text") or ""
-                    ab_sid = icons.lookup_spell_id(ab) if ab else None
-                    ic = icons.ability_icon_html(ab, 14, title=None) if ab else ""
-                    if ic and ab_sid:
-                        ic = bs.render_wowhead_spell_link(ic, ab_sid, cls="spell-link-icon", aria_label=ab, fallback_tag="")
-                    if ab and ab_sid and ab.lower() in g_txt.lower():
-                        m_g = re.search(re.escape(ab), g_txt, re.IGNORECASE)
-                        txt_html = (
-                            bs.esc(g_txt[:m_g.start()])
-                            + bs.render_wowhead_spell_link(bs.esc(m_g.group(0)), ab_sid, cls="spell-link", fallback_tag="")
-                            + bs.esc(g_txt[m_g.end():])
-                        )
-                    else:
-                        txt_html = bs.esc(g_txt)
-                    g_lines.append((f"{ic}<span>{txt_html}</span>" if ic else txt_html, ""))
-                fix_html = bs.inject_ability_icons_html(a["fix_text"], icons, 13) if a["fix_text"] else "-"
-                a_trs.append(bs.tr_row([
-                    bs.td(f'<a href="../reports/{bs.esc(a["report_slug"])}.html">{bs.esc(a["raid_date"])}</a>', "left", sort_val=a["raid_date"] or ""),
-                    bs.td(bs.esc(a["zone"] or ""), "left"),
-                    bs.td(bs.stack_html(g_lines) if g_lines else '<span class="muted">-</span>', "left"),
-                    bs.td(fix_html, "left"),
-                ]))
-            misc_parts.append(
-                '<h4 class="sub-banner">Historical Action Items</h4>'
-                + bs.render_data_table([("Raid", "left"), ("Zone", "left"), ("Verified Gap", "left"), ("#1 Fix Next Raid", "left")], a_trs)
+    # 5. Tank Survivability History (tanks only)
+    if tank_rows:
+        t_trs = []
+        for t in tank_rows:
+            eid = int(t["encounter_id"])
+            bname = t["encounter_name"] or f"Encounter {eid}"
+            bslug = boss_slugs.get(eid)
+            b_ic = icons.boss_icon_html(bname, 16, encounter_id=eid)
+            b_cell = (
+                f'<span class="icon-inline">{b_ic}<a class="boss-jump" href="../bosses/{bs.esc(bslug)}.html">{bs.esc(bname)}</a></span>'
+                if bslug
+                else bs.esc(bname)
             )
-        if tank_rows:
-            t_trs = []
-            for t in tank_rows:
-                eid = int(t["encounter_id"])
-                bname = t["encounter_name"] or f"Encounter {eid}"
-                bslug = boss_slugs.get(eid)
-                b_ic = icons.boss_icon_html(bname, 16, encounter_id=eid)
-                b_cell = (
-                    f'<span class="icon-inline">{b_ic}<a class="boss-jump" href="../bosses/{bs.esc(bslug)}.html">{bs.esc(bname)}</a></span>'
-                    if bslug
-                    else bs.esc(bname)
-                )
-                flags = _loads(t["flags_json"], [])
-                fl_html = bs.stack_html([(bs.highlight_tag(f), "") for f in flags]) if flags else bs.render_badge("OK", "pill-ok")
-                t_trs.append(bs.tr_row([
-                    bs.td(f'<a href="../reports/{bs.esc(t["report_slug"])}.html">{bs.esc(t["raid_date"])}</a>', "left", sort_val=t["raid_date"] or ""),
-                    bs.td(b_cell, "left", "cell-boss"),
-                    bs.td(bs.fmt_num(t["dmg_taken"]), "right", sort_val=t["dmg_taken"] or 0),
-                    bs.td(f"{t['coverage_pct']:.1f}%" if t["coverage_pct"] is not None else "-", "right", sort_val=t["coverage_pct"] or 0),
-                    bs.td(f"{t['melee_mit_pct']:.1f}%" if t["melee_mit_pct"] is not None else "-", "right", sort_val=t["melee_mit_pct"] or 0),
-                    bs.td(f"{t['melee_crits']}/{t['melee_crushes']}", "right", sort_val=t["melee_crits"] or 0),
-                    bs.td(str(t["shredded_hits"] or 0), "right", "cell-bad" if (t["shredded_hits"] or 0) > 0 else "", sort_val=t["shredded_hits"] or 0),
-                    bs.td(fl_html, "left"),
-                ]))
-            misc_parts.append(
-                '<h4 class="sub-banner">Tank Survivability History</h4>'
-                + bs.render_data_table(
-                    [("Raid", "left"), ("Boss", "left"), ("Dmg Taken", "right"), ("Cov%", "right"), ("Mit%", "right"), ("Crits/Crush", "right"), ("Shredded", "right"), ("Flags", "left")],
-                    t_trs,
-                )
-            )
+            flags = _loads(t["flags_json"], [])
+            fl_html = bs.stack_html([(bs.highlight_tag(f), "") for f in flags]) if flags else bs.render_badge("OK", "pill-ok")
+            t_trs.append(bs.tr_row([
+                bs.td(f'<a href="../reports/{bs.esc(t["report_slug"])}.html">{bs.esc(t["raid_date"])}</a>', "left", sort_val=t["raid_date"] or ""),
+                bs.td(b_cell, "left", "cell-boss"),
+                bs.td(bs.fmt_num(t["dmg_taken"]), "right", sort_val=t["dmg_taken"] or 0),
+                bs.td(f"{t['coverage_pct']:.1f}%" if t["coverage_pct"] is not None else "-", "right", sort_val=t["coverage_pct"] or 0),
+                bs.td(f"{t['melee_mit_pct']:.1f}%" if t["melee_mit_pct"] is not None else "-", "right", sort_val=t["melee_mit_pct"] or 0),
+                bs.td(f"{t['melee_crits']}/{t['melee_crushes']}", "right", sort_val=t["melee_crits"] or 0),
+                bs.td(str(t["shredded_hits"] or 0), "right", "cell-bad" if (t["shredded_hits"] or 0) > 0 else "", sort_val=t["shredded_hits"] or 0),
+                bs.td(fl_html, "left"),
+            ]))
+        tank_tbl = bs.render_data_table(
+            [("Raid", "left"), ("Boss", "left"), ("Dmg Taken", "right"), ("Cov%", "right"), ("Mit%", "right"), ("Crits/Crush", "right"), ("Shredded", "right"), ("Flags", "left")],
+            t_trs,
+        )
         sections.append(
-            f'<details class="report-section kind-actions" id="actions-awards" data-default-open="false">'
+            f'<details class="report-section kind-actions" id="tank-survivability" data-default-open="false">'
             f'<summary class="section-summary"><span class="chev" aria-hidden="true"></span>'
-            f'<span class="section-title-wrap"><span class="section-title">Action Items, MVPs &amp; Role Logs</span></span>'
-            f'<span class="badge-group">{bs.render_badge(f"{len(action_rows) + len(mvp_rows) + len(tank_rows)} entries", "pill-neutral")}</span></summary>'
-            f'<div class="section-body">{"".join(misc_parts)}</div>'
+            f'<span class="section-title-wrap"><span class="section-title">Tank Survivability History</span></span>'
+            f'<span class="badge-group">{bs.render_badge(f"{len(tank_rows)} logs", "pill-neutral")}</span></summary>'
+            f'<div class="section-body">{tank_tbl}</div>'
             f"</details>"
         )
+
+    # 6. Readiness, Enchants & Consumables History at the bottom of all sections
+    if readiness_section_html:
+        sections.append(readiness_section_html)
 
     # Hero pills & header
     char_to_main, main_to_alts, _roster_members = _load_roster_links(conn)
