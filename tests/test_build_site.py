@@ -1336,11 +1336,11 @@ class TestBuildSite(unittest.TestCase):
             t1_row = [r for r in barf_arm.split('<div class="armory-slot-row') if "Weakness Analyzer" in r][0]
             self.assertIn("dps-gain-sim", t1_row)
             self.assertIn("WoWSims Forever", t1_row)
-            # Trinket 2 (Cleansed Vilebranch Icon -> Eye of the Beast) sims negative in Hyjal Forest/Grassland -> Sidegrade
+            # Trinket 2 (Cleansed Vilebranch Icon -> Eye of the Beast) sims positive on neutral encounter (no Forest bonus)
             t2_row = [r for r in barf_arm.split('<div class="armory-slot-row') if "Eye of the Beast" in r][0]
             self.assertIn("+0.5% Crit", t2_row)
             self.assertIn("-8 SP", t2_row)
-            self.assertIn("Sidegrade", t2_row)
+            self.assertIn("dps-gain-sim", t2_row)
             self.assertIn("WoWSims Forever", t2_row)
             # Agnes Sunflame: Eye of the Beast (+1% spell crit) vs Weakness Analyzer (+18 SP) shows real WoWSims DPS% & -1% Crit
             agnes = (out_dir / "players" / "agnes-sunflame.html").read_text(encoding="utf-8")

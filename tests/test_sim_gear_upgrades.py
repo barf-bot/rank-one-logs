@@ -19,6 +19,22 @@ import watch_raids  # noqa: E402
 
 
 class TestSimGearUpgrades(unittest.TestCase):
+    def test_neutralize_encounter_strips_conditional_bonuses(self) -> None:
+        enc = {
+            "duration": 180,
+            "zoneId": 16597,
+            "areaTypes": ["AreaTypeForestGrassland", "AreaTypeMountainous"],
+            "targets": [{"id": 31146, "mobType": "MobTypeBeast", "creatureFamily": "CreatureFamilyOrc"}],
+        }
+        neutral = sgu.neutralize_encounter(enc)
+        self.assertEqual(neutral["zoneId"], 0)
+        self.assertEqual(neutral["areaTypes"], [])
+        self.assertEqual(neutral["targets"][0]["mobType"], "MobTypeUnknown")
+        self.assertEqual(neutral["targets"][0]["creatureFamily"], "CreatureFamilyUnknown")
+        # Original dict is not mutated
+        self.assertEqual(enc["zoneId"], 16597)
+        self.assertEqual(enc["targets"][0]["mobType"], "MobTypeBeast")
+
     def test_compute_gear_hash_sensitivity(self) -> None:
         base = [{"id": 100 + i, "enchant": 10 + i} for i in range(17)]
         h1 = sgu.compute_gear_hash("v1.0.163", 1500, "Druid-Balance", base)

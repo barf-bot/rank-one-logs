@@ -47,6 +47,27 @@ import calibrate_stat_weights as csw  # noqa: E402
 DEFAULT_DB_PATH = REPO_ROOT / "data" / "raids.sqlite"
 DEFAULT_OUT_PATH = REPO_ROOT / "reference" / "wowsims" / "player_gear_sims.json"
 DEFAULT_ITERATIONS = 1500
+ENCOUNTER_PROFILE = "neutral"  # no zone/terrain (Forest, etc.) or mob-type (Beasts, etc.) bonuses
+
+
+def neutralize_encounter(enc: dict[str, Any] | None) -> dict[str, Any]:
+    """Strip zone/area/mob-type/creature-family fields so conditional bonuses do not fire."""
+    out = dict(enc) if isinstance(enc, dict) and enc else dict(csw._default_encounter_obj())
+    out["zoneId"] = 0
+    out["areaTypes"] = []
+    raw_targets = out.get("targets")
+    if isinstance(raw_targets, list):
+        clean_targets = []
+        for t in raw_targets:
+            if isinstance(t, dict):
+                tc = dict(t)
+                tc["mobType"] = "MobTypeUnknown"
+                tc["creatureFamily"] = "CreatureFamilyUnknown"
+                clean_targets.append(tc)
+            else:
+                clean_targets.append(t)
+        out["targets"] = clean_targets
+    return out
 
 # WCL slot name -> WoWSims proto equipment.items 17-slot array index
 WCL_SLOT_TO_WOWSIMS_IDX: dict[str, int] = {
@@ -212,6 +233,7 @@ def compute_gear_hash(
         {
             "v": wowsims_version,
             "it": int(iterations),
+            "enc": ENCOUNTER_PROFILE,
             "spec": spec,
             "eq": canonical,
         },
@@ -463,7 +485,9 @@ def run_roster_sims(
         tp = time.monotonic()
         try:
             if spec not in spec_iss_cache:
-                spec_iss_cache[spec] = csw._load_spec_sim_settings(cli_bin, wowsims_repo, spec)
+                loaded_iss = dict(csw._load_spec_sim_settings(cli_bin, wowsims_repo, spec))
+                loaded_iss["encounter"] = neutralize_encounter(loaded_iss.get("encounter"))
+                spec_iss_cache[spec] = loaded_iss
             spec_iss = spec_iss_cache[spec]
             with tempfile.TemporaryDirectory(prefix="gear_sim_") as tmp_dir:
                 iss_base = dict(spec_iss)
@@ -524,6 +548,7 @@ def run_roster_sims(
     payload = {
         "source": "wowsimcli",
         "wowsims_version": wowsims_version,
+        "encounter_profile": ENCOUNTER_PROFILE,
         "iterations": int(iterations),
         "players": dict(sorted(out_players.items())),
     }
