@@ -364,6 +364,8 @@ class TestRaidDb(unittest.TestCase):
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM sim_debuffs").fetchone()[0], 0)
             self.assertGreater(conn.execute("SELECT COUNT(*) FROM sim_consumables WHERE group_key != ''").fetchone()[0], 0)
             self.assertIn("consume_notes", raid_db._table_cols(conn, "player_readiness"))
+            self.assertIn("slot_uptimes_json", raid_db._table_cols(conn, "player_readiness"))
+            self.assertIn("buff_uptimes_json", raid_db._table_cols(conn, "player_readiness"))
             trash_ac = conn.execute(
                 "SELECT casts FROM ability_casts WHERE report_code = ? AND encounter_id = -1 AND player_name = ?",
                 (code, druid["name"]),

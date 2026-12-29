@@ -575,6 +575,8 @@ CREATE TABLE player_readiness (
     flasks TEXT,
     elixirs TEXT,
     elixir_uptime_pct REAL,
+    slot_uptimes_json TEXT DEFAULT '{}',
+    buff_uptimes_json TEXT DEFAULT '[]',
     food_uptime_pct REAL,
     best_has_flask_or_elix INTEGER,
     best_has_food INTEGER,
@@ -1919,6 +1921,10 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
     pr_cols = _table_cols(cur, "player_readiness")
     if pr_cols and "consume_notes" not in pr_cols:
         cur.execute("ALTER TABLE player_readiness ADD COLUMN consume_notes TEXT DEFAULT ''")
+    if pr_cols and "slot_uptimes_json" not in pr_cols:
+        cur.execute("ALTER TABLE player_readiness ADD COLUMN slot_uptimes_json TEXT DEFAULT '{}'")
+    if pr_cols and "buff_uptimes_json" not in pr_cols:
+        cur.execute("ALTER TABLE player_readiness ADD COLUMN buff_uptimes_json TEXT DEFAULT '[]'")
 
     for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_buffs", "sim_debuffs", "sim_zones", "sim_encounters", "sim_presets", "sim_stat_weights", "player_gear_sim"):
         cur.execute(f"DELETE FROM {tbl}")
@@ -2908,6 +2914,8 @@ def _ingest_report_conn(
             ", ".join(cp.get("flasks") or []),
             ", ".join(cp.get("elixirs") or []),
             cp.get("elixir_uptime_pct"),
+            json.dumps(cp.get("slot_uptimes") or {}, ensure_ascii=False),
+            json.dumps(cp.get("buff_uptimes") or [], ensure_ascii=False),
             cp.get("food_uptime_pct"),
             1 if cp.get("best_has_flask_or_elix", True) else 0,
             1 if cp.get("best_has_food", True) else 0,
@@ -2928,11 +2936,11 @@ def _ingest_report_conn(
             ref_median_ilvl, missing_std_enchants_count, missing_std_enchants,
             missing_rep_enchants, weak_items_count, weak_items, weak_items_json,
             prebis_matches, prebis_checked, prebis_pct, prebis_source,
-            consume_score, flasks, elixirs, elixir_uptime_pct, food_uptime_pct,
+            consume_score, flasks, elixirs, elixir_uptime_pct, slot_uptimes_json, buff_uptimes_json, food_uptime_pct,
             best_has_flask_or_elix, best_has_food, weapon_enchants, weapon_enchant_pct,
             combat_consumes_total, combat_consumes, missing_consumes, consume_notes,
             active_pct, alive_pct, early_deaths, avoidable_per_pull
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         readiness_rows,
     )
 
@@ -4799,7 +4807,7 @@ def query_gear(
         # Missing consumables reminder from latest player_readiness + consume_recommendations
         notes: list[str] = []
         rrow = conn.execute(
-            "SELECT subrole, spec, elixir_uptime_pct, food_uptime_pct, weapon_enchant_pct, missing_consumes FROM player_readiness WHERE player_name = ? ORDER BY raid_date DESC LIMIT 1",
+            "SELECT subrole, spec, elixir_uptime_pct, slot_uptimes_json, food_uptime_pct, weapon_enchant_pct, missing_consumes FROM player_readiness WHERE player_name = ? ORDER BY raid_date DESC LIMIT 1",
             (chosen_p,),
         ).fetchone()
         miss_raw = str(rrow["missing_consumes"] or "") if rrow else ""
@@ -4812,7 +4820,20 @@ def query_gear(
         crecs = get_consume_recommendations(conn, p_sub, p_spec)
         if crecs:
             miss_low = miss_raw.lower()
+            latest_slot_ups: dict[str, float] = {}
+            if rrow and rrow["slot_uptimes_json"]:
+                try:
+                    raw_su = json.loads(rrow["slot_uptimes_json"])
+                    if isinstance(raw_su, dict):
+                        latest_slot_ups = {str(k): float(v) for k, v in raw_su.items() if v is not None}
+                except (ValueError, TypeError):
+                    pass
             def _slot_flag(sk: str) -> str:
+                if sk in latest_slot_ups:
+                    pct = latest_slot_ups[sk]
+                    if pct < 80.0:
+                        return f" [{pct:.0f}% last raid]"
+                    return ""
                 if sk in ("flask", "elixir_primary", "elixir_secondary", "elixir_crit") and ("flask" in miss_low or "elixir" in miss_low):
                     return " [MISSING]"
                 if sk == "food" and "food" in miss_low:

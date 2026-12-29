@@ -759,6 +759,69 @@ class TestV4NewFeatures(unittest.TestCase):
         res = consumes_mod.analyze(bundle)
         self.assertEqual(res["players"][0]["weapon_enchants"], ["Lesser Wizard Oil"])
 
+    def test_consume_per_slot_and_buff_uptimes(self):
+        with open(os.path.join(ROOT, "reference", "consumes.json"), encoding="utf-8") as fh:
+            ref_cons = json.load(fh)
+        with open(os.path.join(ROOT, "reference", "wowsims", "consumables.json"), encoding="utf-8") as fh:
+            ref_ws_cons = json.load(fh)
+
+        bundle = {
+            "ref_consumes": ref_cons,
+            "ref_wowsims_consumables": ref_ws_cons,
+            "total_boss_ms": 100000,
+            "boss_fights": [{"id": 1, "startTime": 0, "endTime": 100000}],
+            "boss_fights_by_id": {1: {"id": 1, "startTime": 0, "endTime": 100000}},
+            "manifest": {"best_pull": {"fight": 1}},
+            "tables": {
+                "player_buffs": {
+                    # Balance Druid: Flask 96%, Arcane Elixir 30% (must NOT credit elixir_secondary!),
+                    # no Nature Power, no Owl/2% crit
+                    "1": [
+                        {"guid": 17628, "name": "Supreme Power", "totalUptime": 96000, "totalUses": 10},
+                        {"guid": 11390, "name": "Arcane Elixir", "totalUptime": 30000, "totalUses": 4},
+                        {"guid": 1250948, "name": "Greater Mageblood Elixir", "totalUptime": 50000, "totalUses": 6},
+                    ],
+                    # Ele Shaman: switches Flasks (35% + 65% = 100%) and 2% crit elixirs (45% Mongoose + 40% Owl = 85%)
+                    "2": [
+                        {"guid": 17628, "name": "Supreme Power", "totalUptime": 35000, "totalUses": 5},
+                        {"guid": 17627, "name": "Distilled Wisdom", "totalUptime": 65000, "totalUses": 7},
+                        {"guid": 17539, "name": "Greater Arcane Elixir", "totalUptime": 50000, "totalUses": 6},
+                        {"guid": 11390, "name": "Arcane Elixir", "totalUptime": 20000, "totalUses": 2},
+                        {"guid": 1250972, "name": "Elixir of Nature Power", "totalUptime": 80000, "totalUses": 9},
+                        {"guid": 17538, "name": "Elixir of the Mongoose", "totalUptime": 45000, "totalUses": 5},
+                        {"guid": 1250940, "name": "Elixir of the Owl", "totalUptime": 40000, "totalUses": 4},
+                    ],
+                },
+                "healing": [],
+            },
+            "best_pull": {"player_buffs": {}},
+            "events": {"combatant_info": [], "consumable_casts": []},
+            "abilities_by_id": {},
+            "players": [
+                {"id": 1, "name": "Boomy", "role": "dps", "subrole": "caster_dps", "spec": "Druid-Balance"},
+                {"id": 2, "name": "Ele", "role": "dps", "subrole": "caster_dps", "spec": "Shaman-Elemental"},
+            ],
+        }
+        res = consumes_mod.analyze(bundle)
+        by_name = {p["name"]: p for p in res["players"]}
+
+        boomy = by_name["Boomy"]
+        self.assertEqual(boomy["slot_uptimes"], {
+            "flask": 96.0,
+            "elixir_primary": 30.0,
+            "elixir_secondary": 0.0,
+            "elixir_crit": 0.0,
+        })
+        self.assertTrue(any(b["name"] == "Supreme Power" and b["uptime_pct"] == 96.0 for b in boomy["buff_uptimes"]))
+
+        ele = by_name["Ele"]
+        self.assertEqual(ele["slot_uptimes"], {
+            "flask": 100.0,
+            "elixir_primary": 70.0,
+            "elixir_secondary": 80.0,
+            "elixir_crit": 85.0,
+        })
+
     def test_raid_debuffs_comp_aware_and_trash_casters(self):
         ref_debuffs = {
             "debuffs": [

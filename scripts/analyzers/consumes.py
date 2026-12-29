@@ -21,6 +21,47 @@ _OVERWRITE_BUFF_ALIASES: dict[str, set[str]] = {
     "sta": {"power word: fortitude", "prayer of fortitude"},
 }
 
+# Maps WCL buff names / recommendation aliases to canonical WoWSims consumable names
+_CONSUMABLE_NAME_ALIASES: dict[str, str] = {
+    "supreme power": "flask of supreme power",
+    "distilled wisdom": "flask of distilled wisdom",
+    "elixir of firepower": "elixir of fire power",
+    "fire power": "elixir of fire power",
+    "shadow power": "elixir of shadow power",
+    "frost power": "elixir of frost power",
+    "greater agility": "elixir of greater agility",
+    "agility": "elixir of agility",
+    "greater strength": "elixir of greater strength",
+    "strength": "elixir of strength",
+    "greater armor": "elixir of greater defense",
+    "armor": "elixir of defense",
+    "elixir of the sages": "elixir of the sages",
+}
+
+# Fallback metadata for Forever / Classic elixirs absent from WoWSims consumables.json
+_EXTRA_CONSUMABLE_META: dict[str, dict[str, Any]] = {
+    "elixir of greater firepower": {
+        "name": "Elixir of Greater Firepower",
+        "buff_id": 26276,
+        "category": "elixir",
+        "stats": {"fire_sp": 40},
+        "group_key": "13/4",
+        "group_name": "Fire Spell Power",
+        "counts_with_elixirs": False,
+        "stacks_with_elixirs": False,
+    },
+    "greater firepower": {
+        "name": "Elixir of Greater Firepower",
+        "buff_id": 26276,
+        "category": "elixir",
+        "stats": {"fire_sp": 40},
+        "group_key": "13/4",
+        "group_name": "Fire Spell Power",
+        "counts_with_elixirs": False,
+        "stacks_with_elixirs": False,
+    },
+}
+
 
 def _strip_rank(name: str | None) -> str:
     return _RANK_SUFFIX_RE.sub("", (name or "").strip()).strip().lower()
@@ -38,8 +79,10 @@ def _index_wowsims_stacking(
         nm = str(item.get("name") or "").strip()
         if not nm:
             continue
+        bid = item.get("buff_id")
         rec = {
             "name": nm,
+            "buff_id": bid if isinstance(bid, int) and bid > 0 else None,
             "category": str(item.get("category") or ""),
             "stats": item.get("stats") or {},
             "group_key": str(item.get("group_key") or ""),
@@ -48,10 +91,169 @@ def _index_wowsims_stacking(
             "stacks_with_elixirs": bool(item.get("stacks_with_elixirs")),
         }
         by_name[_strip_rank(nm)] = rec
-        bid = item.get("buff_id")
         if isinstance(bid, int) and bid > 0:
             by_id[bid] = rec
+    for alias, meta in _EXTRA_CONSUMABLE_META.items():
+        if alias not in by_name:
+            by_name[alias] = dict(meta)
+        bid = meta.get("buff_id")
+        if isinstance(bid, int) and bid > 0 and bid not in by_id:
+            by_id[bid] = dict(meta)
     return by_id, by_name
+
+
+def _resolve_cons_meta(
+    gid: int | None,
+    name: str | None,
+    by_id: dict[int, dict[str, Any]],
+    by_name: dict[str, dict[str, Any]],
+) -> dict[str, Any] | None:
+    if isinstance(gid, int) and gid in by_id:
+        return by_id[gid]
+    low = _strip_rank(name)
+    if not low:
+        return None
+    if low in by_name:
+        return by_name[low]
+    alias = _CONSUMABLE_NAME_ALIASES.get(low)
+    if alias and alias in by_name:
+        return by_name[alias]
+    return None
+
+
+def _compute_slot_uptimes(
+    recs: list[dict[str, Any]],
+    flasks_all: list[dict[str, Any]],
+    elixirs_all: list[dict[str, Any]],
+    by_id: dict[int, dict[str, Any]],
+    by_name: dict[str, dict[str, Any]],
+) -> dict[str, float]:
+    """Compute per-slot uptime percentages for flask and elixir recommendation slots."""
+    out: dict[str, float] = {}
+    if not recs:
+        return out
+
+    # Deduplicate buff lists by (guid, lowercase_name) keeping max uptime
+    def _dedupe(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        best: dict[tuple[int | None, str], dict[str, Any]] = {}
+        for x in entries:
+            key = (x.get("guid"), _strip_rank(x.get("name")))
+            prev = best.get(key)
+            if prev is None or float(x.get("uptime_pct") or 0.0) > float(prev.get("uptime_pct") or 0.0):
+                best[key] = x
+        return list(best.values())
+
+    flasks = _dedupe(flasks_all)
+    elixirs = _dedupe(elixirs_all)
+
+    # Pre-resolve elixir_primary's targets so elixir_secondary doesn't double-count
+    # a shared cheap_name (e.g., Arcane Elixir on Balance/Ele/Shadow/Warlock).
+    primary_rec = next((r for r in recs if r.get("slot_key") == "elixir_primary"), None)
+    primary_gks: set[str] = set()
+    primary_ids: set[int] = set()
+    primary_names: set[str] = set()
+    if primary_rec:
+        for fld in ("bis_name", "cheap_name"):
+            nm = str(primary_rec.get(fld) or "").strip()
+            if not nm:
+                continue
+            low = _strip_rank(nm)
+            primary_names.add(low)
+            alias = _CONSUMABLE_NAME_ALIASES.get(low)
+            if alias:
+                primary_names.add(alias)
+            cm = _resolve_cons_meta(None, nm, by_id, by_name)
+            if cm:
+                if cm.get("group_key"):
+                    primary_gks.add(str(cm["group_key"]))
+                if isinstance(cm.get("buff_id"), int):
+                    primary_ids.add(int(cm["buff_id"]))
+
+    for cr in recs:
+        skey = str(cr.get("slot_key") or "")
+        if skey == "flask":
+            out["flask"] = round(min(100.0, sum(float(x.get("uptime_pct") or 0.0) for x in flasks)), 1)
+            continue
+        if not skey.startswith("elixir_"):
+            continue
+
+        bis_nm = str(cr.get("bis_name") or "").strip()
+        chp_nm = str(cr.get("cheap_name") or "").strip()
+        bis_cm = _resolve_cons_meta(None, bis_nm, by_id, by_name) if bis_nm else None
+        chp_cm = _resolve_cons_meta(None, chp_nm, by_id, by_name) if chp_nm else None
+
+        # Skip cheap_name on elixir_secondary if it belongs to elixir_primary's group/buff
+        include_cheap = bool(chp_nm)
+        if include_cheap and skey == "elixir_secondary":
+            chp_low = _strip_rank(chp_nm)
+            chp_alias = _CONSUMABLE_NAME_ALIASES.get(chp_low, chp_low)
+            if chp_cm:
+                chp_gk = str(chp_cm.get("group_key") or "")
+                chp_bid = chp_cm.get("buff_id")
+                if (chp_gk and chp_gk in primary_gks) or (isinstance(chp_bid, int) and chp_bid in primary_ids):
+                    include_cheap = False
+            elif chp_low in primary_names or chp_alias in primary_names:
+                include_cheap = False
+
+        target_gks: set[str] = set()
+        target_ids: set[int] = set()
+        target_names: set[str] = set()
+        for nm, cm, use_it in ((bis_nm, bis_cm, bool(bis_nm)), (chp_nm, chp_cm, include_cheap)):
+            if not use_it:
+                continue
+            low = _strip_rank(nm)
+            target_names.add(low)
+            alias = _CONSUMABLE_NAME_ALIASES.get(low)
+            if alias:
+                target_names.add(alias)
+            if cm:
+                if cm.get("group_key"):
+                    target_gks.add(str(cm["group_key"]))
+                if isinstance(cm.get("buff_id"), int):
+                    target_ids.add(int(cm["buff_id"]))
+                target_names.add(_strip_rank(cm.get("name")))
+
+        # Match active elixirs and group by group_key (mutually exclusive within group)
+        by_group: dict[str, float] = collections.defaultdict(float)
+        for ex in elixirs:
+            gid = ex.get("guid")
+            enm = str(ex.get("name") or "")
+            elow = _strip_rank(enm)
+            ealias = _CONSUMABLE_NAME_ALIASES.get(elow, elow)
+            ecm = _resolve_cons_meta(gid if isinstance(gid, int) else None, enm, by_id, by_name)
+            egk = str(ecm.get("group_key") or "") if ecm else ""
+            ebid = ecm.get("buff_id") if ecm else (gid if isinstance(gid, int) else None)
+            matched = (
+                (egk and egk in target_gks)
+                or (isinstance(ebid, int) and ebid in target_ids)
+                or (isinstance(gid, int) and gid in target_ids)
+                or (elow in target_names)
+                or (ealias in target_names)
+            )
+            if not matched:
+                continue
+            gkey = egk or (f"id:{ebid}" if isinstance(ebid, int) else f"nm:{ealias}")
+            by_group[gkey] = min(100.0, by_group[gkey] + float(ex.get("uptime_pct") or 0.0))
+
+        if not by_group:
+            out[skey] = 0.0
+        elif len(by_group) == 1:
+            out[skey] = round(next(iter(by_group.values())), 1)
+        else:
+            # If bis and cheap share a group_key or any stat key (e.g. Juju Power + Greater Strength,
+            # Mongoose + Greater Agility, Phalanx + Greater Defense), they are mutually exclusive
+            # alternatives; otherwise (e.g. Frost Power + Mageblood) they can overlap so take max.
+            bis_stats = set((bis_cm.get("stats") or {}).keys()) if bis_cm else set()
+            chp_stats = set((chp_cm.get("stats") or {}).keys()) if (include_cheap and chp_cm) else set()
+            bis_gk = str(bis_cm.get("group_key") or "") if bis_cm else ""
+            chp_gk = str(chp_cm.get("group_key") or "") if (include_cheap and chp_cm) else ""
+            mutually_exclusive = bool((bis_gk and bis_gk == chp_gk) or (bis_stats & chp_stats))
+            if mutually_exclusive:
+                out[skey] = round(min(100.0, sum(by_group.values())), 1)
+            else:
+                out[skey] = round(max(by_group.values()), 1)
+
+    return out
 
 
 def _match_category(
@@ -357,7 +559,7 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                 gid = a.get("guid")
                 nm = a.get("name") or ""
                 uptime_pct = round(min(100.0, (a.get("totalUptime") or 0) / max(1, denom_ms) * 100.0), 1)
-                entry = {"name": nm, "uptime_pct": uptime_pct, "uses": a.get("totalUses") or 0}
+                entry = {"name": nm, "guid": gid, "uptime_pct": uptime_pct, "uses": a.get("totalUses") or 0}
                 zf = _lookup_conditional(gid, nm, zone_by_id, zone_by_name)
                 if zf is not None:
                     if active_zone_id and zf["zone_ids"] and int(active_zone_id) not in zf["zone_ids"]:
@@ -447,10 +649,40 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
         if total_combat_uses == 0:
             missing.append("0 combat pots/runes/HS")
 
-        # Unique names seen
+        # Unique names seen & per-buff / per-slot uptime breakdown
         flask_names = sorted({x["name"] for x in flasks_all})
         elixir_names = sorted({x["name"] for x in elixirs_all})
         weap_names = sorted(ci_weap_names.get(pid, set()))
+
+        buff_uptimes_map: dict[tuple[str, int | None, str], dict[str, Any]] = {}
+        for ck_lbl, items_list in (
+            ("flask", flasks_all),
+            ("elixir_physical", found_all.get("elixir_physical", [])),
+            ("elixir_caster", found_all.get("elixir_caster", [])),
+            ("elixir_defensive", found_all.get("elixir_defensive", [])),
+        ):
+            for x in items_list:
+                gid = x.get("guid") if isinstance(x.get("guid"), int) else None
+                nm = str(x.get("name") or "")
+                cm = _resolve_cons_meta(gid, nm, cons_meta_by_id, cons_meta_by_name)
+                bkey = (ck_lbl, gid, _strip_rank(nm))
+                prev = buff_uptimes_map.get(bkey)
+                if prev is None or float(x["uptime_pct"]) > float(prev["uptime_pct"]):
+                    buff_uptimes_map[bkey] = {
+                        "name": nm,
+                        "buff_id": gid,
+                        "category": ck_lbl,
+                        "group_key": str(cm.get("group_key") or "") if cm else "",
+                        "uptime_pct": round(float(x["uptime_pct"]), 1),
+                    }
+        buff_uptimes = sorted(
+            buff_uptimes_map.values(),
+            key=lambda b: (0 if b["category"] == "flask" else 1, -float(b["uptime_pct"]), b["name"]),
+        )
+        p_recs = resolve_consume_recommendations(ref, subrole, p.get("spec") or "")
+        slot_uptimes = _compute_slot_uptimes(
+            p_recs, flasks_all, elixirs_all, cons_meta_by_id, cons_meta_by_name
+        )
 
         score = 100
         if not overall_has_flask_or_elix:
@@ -564,6 +796,8 @@ def analyze(bundle: dict[str, Any]) -> dict[str, Any]:
                 "flasks": flask_names,
                 "elixirs": elixir_names,
                 "elixir_uptime_pct": round(overall_elix_uptime, 1),
+                "slot_uptimes": slot_uptimes,
+                "buff_uptimes": buff_uptimes,
                 "food_uptime_pct": round(overall_food_uptime, 1),
                 "drinks": sorted({x["name"] for x in drink_all}),
                 "weapon_enchants": weap_names,

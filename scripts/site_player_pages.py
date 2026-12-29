@@ -283,7 +283,23 @@ _ARMORY_LEFT_SLOTS: tuple[str, ...] = ("Head", "Neck", "Shoulder", "Back", "Ches
 _ARMORY_RIGHT_ARMOR_SLOTS: tuple[str, ...] = ("Hands", "Waist", "Legs", "Feet")
 _ARMORY_RIGHT_JEWELRY_SLOTS: tuple[str, ...] = ("Finger 1", "Finger 2", "Trinket 1", "Trinket 2")
 _ARMORY_WEAPON_SLOTS: tuple[str, ...] = ("Main Hand", "Off Hand", "Ranged")
-_POOLED_ELIX_SLOTS = {"flask", "elixir_primary", "elixir_secondary", "elixir_crit"}
+_ELIX_SLOTS: tuple[str, ...] = ("flask", "elixir_primary", "elixir_secondary", "elixir_crit")
+
+
+def _parse_slot_uptimes(row: sqlite3.Row | None) -> dict[str, float]:
+    """Parse per-slot consumable uptime JSON from a player_readiness row."""
+    if row is None or "slot_uptimes_json" not in row.keys():
+        return {}
+    raw = row["slot_uptimes_json"]
+    if not raw:
+        return {}
+    try:
+        data = json.loads(raw)
+        if isinstance(data, dict):
+            return {str(k): float(v) for k, v in data.items() if v is not None}
+    except (ValueError, TypeError):
+        pass
+    return {}
 
 
 def _short_enchant_name(name: str) -> str:
@@ -1406,9 +1422,14 @@ def render_player_career_page(
                 merged_recs[cr["slot_key"]] = dict(cr)
         consume_recs = sorted(merged_recs.values(), key=lambda x: (int(x.get("sort_order") or 0), str(x.get("slot_key") or "")))
 
+    row_slot_uptimes = [_parse_slot_uptimes(r) for r in readiness_rows]
+    latest_slot_ups = row_slot_uptimes[0] if row_slot_uptimes else {}
+
     def _slot_missing_last_raid(slot_key: str, miss_text: str, latest_r: sqlite3.Row | None) -> bool:
         ml = (miss_text or "").lower()
-        if slot_key in ("flask", "elixir_primary", "elixir_secondary", "elixir_crit"):
+        if slot_key in _ELIX_SLOTS:
+            if slot_key in latest_slot_ups:
+                return latest_slot_ups[slot_key] < ELIX_TARGET_PCT
             if "flask" in ml or "elixir" in ml:
                 return True
             if latest_r is not None and float(latest_r["elixir_uptime_pct"] or 0.0) < ELIX_TARGET_PCT:
@@ -1743,48 +1764,41 @@ def render_player_career_page(
     )
 
     # Card 2: Recommended Consumables (BiS & Budget) — full-width Row 2
-    def _slot_career_metric(slot_key: str) -> tuple[float | None, str]:
+    def _slot_career_metric(slot_key: str) -> tuple[float | None, str, int]:
         if not readiness_rows:
-            return (None, "")
-        if slot_key in ("flask", "elixir_primary", "elixir_secondary", "elixir_crit"):
-            return (elix_avg, "avg")
+            return (None, "", 0)
+        if slot_key in _ELIX_SLOTS:
+            vals = [su[slot_key] for su in row_slot_uptimes if slot_key in su]
+            if vals:
+                return (_avg(vals), "avg", len(vals))
+            return (elix_avg, "avg", len(readiness_rows))
         if slot_key == "food":
-            return (food_avg, "avg")
+            return (food_avg, "avg", len(readiness_rows))
         if slot_key == "weapon_imbue":
-            return (oil_avg, "avg")
+            return (oil_avg, "avg", len(readiness_rows))
         if slot_key == "combat_potion":
-            return (combat_pot_rate_pct, "raids")
+            return (combat_pot_rate_pct, "raids", len(readiness_rows))
         if slot_key == "survival":
-            return (survival_rate_pct, "raids")
-        return (None, "")
+            return (survival_rate_pct, "raids", len(readiness_rows))
+        return (None, "", 0)
 
     latest_r_row = readiness_rows[0] if readiness_rows else None
     latest_miss = str(latest_r_row["missing_consumes"] or "") if latest_r_row else ""
     base_cons_meta = bs.format_spec_name(p_spec) or p_sub.replace("_", " ").title()
-    all_recs: list[tuple[dict[str, Any], float | None, str, bool]] = []
+    all_recs: list[tuple[dict[str, Any], float | None, str, int, bool]] = []
     latest_gap_cnt = 0
     avg_only_gap_cnt = 0
-    pooled_counted = False
-    first_elix_slot = next((cr["slot_key"] for cr in consume_recs if cr["slot_key"] in _POOLED_ELIX_SLOTS), "")
     for cr in consume_recs:
         skey = cr["slot_key"]
-        pct, unit = _slot_career_metric(skey)
+        pct, unit, n_raids = _slot_career_metric(skey)
         target_pct, _bad_pct = _slot_thresholds(skey)
         is_miss = _slot_missing_last_raid(skey, latest_miss, latest_r_row)
         is_avg_gap = pct is not None and pct < target_pct
-        if skey in _POOLED_ELIX_SLOTS:
-            if not pooled_counted:
-                pooled_counted = True
-                if is_miss:
-                    latest_gap_cnt += 1
-                elif is_avg_gap:
-                    avg_only_gap_cnt += 1
-        else:
-            if is_miss:
-                latest_gap_cnt += 1
-            elif is_avg_gap:
-                avg_only_gap_cnt += 1
-        all_recs.append((cr, pct, unit, is_miss))
+        if is_miss:
+            latest_gap_cnt += 1
+        elif is_avg_gap:
+            avg_only_gap_cnt += 1
+        all_recs.append((cr, pct, unit, n_raids, is_miss))
 
     if readiness_rows and consume_recs:
         if latest_gap_cnt > 0 and avg_only_gap_cnt > 0:
@@ -1804,33 +1818,29 @@ def render_player_career_page(
     else:
         c_rows_html = []
         any_miss_dot = False
-        for cr, pct, unit, is_miss in all_recs:
+        for cr, pct, unit, n_raids, is_miss in all_recs:
             skey = cr["slot_key"]
             target_pct, bad_pct = _slot_thresholds(skey)
-            is_pooled_child = skey in _POOLED_ELIX_SLOTS and skey != first_elix_slot
-            show_dot = is_miss and not is_pooled_child
-            if show_dot:
+            if is_miss:
                 any_miss_dot = True
             miss_dot = (
                 '<span class="consume-miss-dot" title="Missing or low uptime in latest raid" aria-label="Missing or low uptime in latest raid"></span>'
-                if show_dot
+                if is_miss
                 else ""
             )
             is_met = (pct is not None and pct > 80.0) and not is_miss
             avg_html = ""
-            if is_pooled_child:
-                avg_html = '<span class="consume-slot-sep" aria-hidden="true">·</span><span class="consume-slot-avg muted" title="Pooled with Flask / Elixir uptime above">pooled ↑</span>'
-            elif pct is not None:
+            if pct is not None:
                 if pct < bad_pct:
                     avg_cls = "cell-bad"
                 elif pct < target_pct:
                     avg_cls = "cell-warn"
                 else:
                     avg_cls = "text-kill"
-                if skey == first_elix_slot:
-                    avg_tip = f' title="Combined Flask / Elixir uptime ({pct:.0f}% avg)"'
-                elif unit == "raids":
+                if unit == "raids":
                     avg_tip = f' title="Used in {pct:.0f}% of raids"'
+                elif n_raids > 0 and n_raids != len(readiness_rows):
+                    avg_tip = f' title="{pct:.0f}% avg uptime ({n_raids} raid{"s" if n_raids != 1 else ""})"'
                 else:
                     avg_tip = f' title="{pct:.0f}% avg uptime"'
                 avg_html = f'<span class="consume-slot-sep" aria-hidden="true">·</span><span class="consume-slot-avg {avg_cls}"{avg_tip}>{pct:.0f}%</span>'
@@ -2174,6 +2184,7 @@ def render_player_career_page(
         seen_slots: set[str] = set()
         if readiness_rows:
             lr = readiness_rows[0]
+            has_per_slot_elix = any(sk in latest_slot_ups for sk in _ELIX_SLOTS)
             if lr["missing_consumes"]:
                 for mc in str(lr["missing_consumes"]).split("; "):
                     mc_clean = mc.strip()
@@ -2182,6 +2193,8 @@ def render_player_career_page(
                     ml = mc_clean.lower()
                     skey = ""
                     if "flask" in ml or "elixir" in ml:
+                        if has_per_slot_elix:
+                            continue
                         skey = "elixir_primary"
                     elif "food" in ml:
                         skey = "food"
@@ -2200,8 +2213,34 @@ def render_player_career_page(
                             shop_con_lines.append(f"- [ ] {slot_match['slot_label']}: {bis_s}")
                     elif not skey:
                         shop_con_lines.append(f"- [ ] {mc_clean}")
+            if has_per_slot_elix:
+                for skey in _ELIX_SLOTS:
+                    if skey not in latest_slot_ups or skey in seen_slots:
+                        continue
+                    pct_v = latest_slot_ups[skey]
+                    if pct_v < ELIX_TARGET_PCT:
+                        seen_slots.add(skey)
+                        slot_match = rec_by_slot.get(skey)
+                        if slot_match:
+                            bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                            if slot_match.get("cheap_name"):
+                                chp_s = f"{slot_match['cheap_name']} ({slot_match['cheap_detail']})" if slot_match.get("cheap_detail") else slot_match["cheap_name"]
+                                shop_con_lines.append(f"- [ ] {slot_match['slot_label']} ({pct_v:.0f}% last raid): {bis_s} [budget: {chp_s}]")
+                            else:
+                                shop_con_lines.append(f"- [ ] {slot_match['slot_label']} ({pct_v:.0f}% last raid): {bis_s}")
+                        else:
+                            shop_con_lines.append(f"- [ ] {skey} ({pct_v:.0f}% last raid)")
+            else:
+                pct_v = float(lr["elixir_uptime_pct"] or 0.0)
+                if pct_v < ELIX_TARGET_PCT and "elixir_primary" not in seen_slots:
+                    seen_slots.add("elixir_primary")
+                    slot_match = rec_by_slot.get("elixir_primary")
+                    if slot_match:
+                        bis_s = f"{slot_match['bis_name']} ({slot_match['bis_detail']})" if slot_match.get("bis_detail") else slot_match["bis_name"]
+                        shop_con_lines.append(f"- [ ] {slot_match['slot_label']} ({pct_v:.0f}% last raid): {bis_s}")
+                    else:
+                        shop_con_lines.append(f"- [ ] Flask/Elixir ({pct_v:.0f}% last raid)")
             for skey, col, lbl, target_pct in (
-                ("elixir_primary", "elixir_uptime_pct", "Flask/Elixir", ELIX_TARGET_PCT),
                 ("food", "food_uptime_pct", "Food", FOOD_TARGET_PCT),
                 ("weapon_imbue", "weapon_enchant_pct", "Weapon Oil/Stone", OIL_TARGET_PCT),
             ):

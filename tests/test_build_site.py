@@ -1215,13 +1215,24 @@ class TestBuildSite(unittest.TestCase):
             out_dir = Path(tmp) / "_site"
             build_site.build_site(real_db, out_dir, REPO_ROOT / "site")
 
-            # Player Career: unified gap label, pooled Flask uptime, Sidegrade chips in always-open Armory
+            # Player Career: unified gap label, per-slot Flask/Elixir uptimes (no pooled ↑), Sidegrade chips in always-open Armory
             bm = (out_dir / "players" / "bauern-milch.html").read_text(encoding="utf-8")
             bm_cons = bm.split("player-consumes-section", 1)[1].split("</section>", 1)[0]
-            self.assertIn("1 latest · 1 avg gap · Holy", bm_cons)
-            self.assertEqual(bm_cons.count("pooled ↑"), 2)
+            self.assertIn("3 latest · 1 avg gap · Holy", bm_cons)
+            self.assertNotIn("pooled ↑", bm_cons)
+            self.assertIn("Flask", bm_cons)
+            self.assertIn("88%", bm_cons)
+            self.assertIn("33%", bm_cons)
+            self.assertIn("30%", bm_cons)
             bm_arm = bm.split('id="gear-bis-diff"', 1)[1].split("</section>", 1)[0]
             self.assertTrue("stat-pos" in bm_arm or "stat-neg" in bm_arm)
+
+            barf = (out_dir / "players" / "barf-yznarf.html").read_text(encoding="utf-8")
+            barf_cons = barf.split("player-consumes-section", 1)[1].split("</section>", 1)[0]
+            self.assertNotIn("pooled ↑", barf_cons)
+            self.assertIn("Crit Elixir", barf_cons)
+            self.assertIn("0%", barf_cons)
+            self.assertIn("Elixir of the Owl", barf)
 
             oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
             self.assertIn("player-armory-panel", oj)
