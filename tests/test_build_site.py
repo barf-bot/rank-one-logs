@@ -1273,7 +1273,8 @@ class TestBuildSite(unittest.TestCase):
             # Boss Detail: collapsed tooltip details + items/needs badge
             b_an = (out_dir / "bosses" / "3341-anara-chillwind.html").read_text(encoding="utf-8")
             self.assertIn("mech-spell-details", b_an)
-            self.assertIn("5 items · 22 needs", b_an)
+            self.assertRegex(b_an, r"\d+ items · \d+ needs")
+            self.assertIn("7 items · 36 needs", b_an)
             self.assertIn("raider-absent", b_an)
 
             # Player Career: Row 1 (Career Summary + Shoutouts + Last Raid Action Items),
@@ -1332,16 +1333,16 @@ class TestBuildSite(unittest.TestCase):
                 self.assertLess(barf_right.index(f">{a_sl}<"), barf_right.index(f">{b_sl}<"))
             self.assertNotIn("Quest:", barf_arm)
             self.assertNotIn("Vendor:", barf_arm)
-            # Barf Yznarf: Trinket 1 (Blackhand's Breadth -> Weakness Analyzer) gets a real WoWSims DPS% gain
+            # Barf Yznarf: full Phase 1 BiS targets populated (from druid/balance/defaults.siml) with real WoWSims DPS% gains
             t1_row = [r for r in barf_arm.split('<div class="armory-slot-row') if "Weakness Analyzer" in r][0]
             self.assertIn("dps-gain-sim", t1_row)
             self.assertIn("WoWSims Forever", t1_row)
-            # Trinket 2 (Cleansed Vilebranch Icon -> Eye of the Beast) sims positive on neutral encounter (no Forest bonus)
-            t2_row = [r for r in barf_arm.split('<div class="armory-slot-row') if "Eye of the Beast" in r][0]
-            self.assertIn("+0.5% Crit", t2_row)
-            self.assertIn("-8 SP", t2_row)
+            self.assertIn(">BiS<", t1_row)
+            t2_row = [r for r in barf_arm.split('<div class="armory-slot-row') if "Prism of Duality" in r][0]
             self.assertIn("dps-gain-sim", t2_row)
             self.assertIn("WoWSims Forever", t2_row)
+            mh_row = [r for r in barf_arm.split('<div class="armory-slot-row') if "Soulrip Staff" in r][0]
+            self.assertIn("dps-gain-sim", mh_row)
             # Agnes Sunflame: Eye of the Beast (+1% spell crit) vs Weakness Analyzer (+18 SP) shows real WoWSims DPS% & -1% Crit
             agnes = (out_dir / "players" / "agnes-sunflame.html").read_text(encoding="utf-8")
             ag_t1 = [r for r in agnes.split('<div class="armory-slot-row') if "Weakness Analyzer" in r][0]

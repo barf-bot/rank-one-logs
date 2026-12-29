@@ -1263,7 +1263,16 @@ def _pick_best_item(cands: list[dict[str, Any]]) -> dict[str, Any]:
     return sorted(cands, key=lambda x: (-_extract_ilvl(x), -int(x.get("phase") or 0), int(x.get("id") or 0)))[0]
 
 
-def _resolve_siml_item(tok: str, items_by_slug: dict[str, list[dict[str, Any]]]) -> dict[str, Any] | None:
+def _resolve_siml_item(
+    tok: str,
+    items_by_slug: dict[str, list[dict[str, Any]]],
+    items_by_id: dict[int, dict[str, Any]] | None = None,
+    siml_item_names: dict[str, int] | None = None,
+) -> dict[str, Any] | None:
+    if siml_item_names and items_by_id and tok in siml_item_names:
+        it = items_by_id.get(int(siml_item_names[tok]))
+        if it is not None:
+            return it
     if tok in items_by_slug:
         return _pick_best_item(items_by_slug[tok])
     # Try stripping trailing _ilvlNN and picking closest/highest ilvl match
@@ -1277,7 +1286,17 @@ def _resolve_siml_item(tok: str, items_by_slug: dict[str, list[dict[str, Any]]])
     return None
 
 
-def _resolve_siml_enchant(tok: str, ench_by_slug: dict[str, list[dict[str, Any]]]) -> dict[str, Any] | None:
+def _resolve_siml_enchant(
+    tok: str,
+    ench_by_slug: dict[str, list[dict[str, Any]]],
+    ench_by_id: dict[int, list[dict[str, Any]]] | None = None,
+    siml_ench_names: dict[str, int] | None = None,
+    wcl_slot: int | None = None,
+) -> dict[str, Any] | None:
+    if siml_ench_names and ench_by_id and tok in siml_ench_names:
+        cands = ench_by_id.get(int(siml_ench_names[tok]))
+        if cands:
+            return _pick_enchant_for_slot(cands, wcl_slot) if wcl_slot is not None else cands[0]
     if tok in ench_by_slug:
         return ench_by_slug[tok][0]
     return None
@@ -1339,16 +1358,20 @@ def _parse_gear_json(
     return out, unresolved
 
 
-def _parse_gear_siml(
-    path: Path,
+def _parse_gear_siml_lines(
+    lines: list[str],
     items_by_slug: dict[str, list[dict[str, Any]]],
     ench_by_slug: dict[str, list[dict[str, Any]]],
+    items_by_id: dict[int, dict[str, Any]] | None = None,
+    ench_by_id: dict[int, list[dict[str, Any]]] | None = None,
+    siml_item_names: dict[str, int] | None = None,
+    siml_ench_names: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     out: list[dict[str, Any]] = []
     unresolved: list[str] = []
     seen_slots: set[int] = set()
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.split("#", 1)[0].strip()
+    for raw_line in lines:
+        line = raw_line.split("//", 1)[0].split("#", 1)[0].strip()
         if not line or line.startswith("siml "):
             continue
         parts = line.split(None, 1)
@@ -1362,7 +1385,7 @@ def _parse_gear_siml(
         item_tok = item_part.strip().split()[0]
         if item_tok in ("empty", "none", "-"):
             continue
-        it = _resolve_siml_item(item_tok, items_by_slug)
+        it = _resolve_siml_item(item_tok, items_by_slug, items_by_id, siml_item_names)
         if not it:
             unresolved.append(f"siml:{item_tok}")
             continue
@@ -1371,7 +1394,7 @@ def _parse_gear_siml(
         ename = ""
         if ench_part and ench_part.strip():
             etok = ench_part.strip().split()[0]
-            en = _resolve_siml_enchant(etok, ench_by_slug)
+            en = _resolve_siml_enchant(etok, ench_by_slug, ench_by_id, siml_ench_names, wcl_slot)
             if en:
                 eid = int(en["effectId"])
                 ename = str(en.get("name") or "")
@@ -1385,6 +1408,62 @@ def _parse_gear_siml(
             "enchant_name": ename,
         })
     return out, unresolved
+
+
+def _parse_gear_siml(
+    path: Path,
+    items_by_slug: dict[str, list[dict[str, Any]]],
+    ench_by_slug: dict[str, list[dict[str, Any]]],
+    items_by_id: dict[int, dict[str, Any]] | None = None,
+    ench_by_id: dict[int, list[dict[str, Any]]] | None = None,
+    siml_item_names: dict[str, int] | None = None,
+    siml_ench_names: dict[str, int] | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    return _parse_gear_siml_lines(
+        path.read_text(encoding="utf-8").splitlines(),
+        items_by_slug,
+        ench_by_slug,
+        items_by_id,
+        ench_by_id,
+        siml_item_names,
+        siml_ench_names,
+    )
+
+
+def _parse_defaults_siml_gear(
+    path: Path,
+    items_by_slug: dict[str, list[dict[str, Any]]],
+    ench_by_slug: dict[str, list[dict[str, Any]]],
+    items_by_id: dict[int, dict[str, Any]] | None = None,
+    ench_by_id: dict[int, list[dict[str, Any]]] | None = None,
+    siml_item_names: dict[str, int] | None = None,
+    siml_ench_names: dict[str, int] | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Extract the top-level `gear:` block from a spec `defaults.siml` file."""
+    gear_lines: list[str] = []
+    in_gear = False
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        stripped = raw_line.split("//", 1)[0].split("#", 1)[0].strip()
+        if not in_gear:
+            if stripped == "gear:":
+                in_gear = True
+            continue
+        if not stripped:
+            continue
+        if not raw_line[:1].isspace():
+            break
+        gear_lines.append(raw_line)
+    if not gear_lines:
+        return [], []
+    return _parse_gear_siml_lines(
+        gear_lines,
+        items_by_slug,
+        ench_by_slug,
+        items_by_id,
+        ench_by_id,
+        siml_item_names,
+        siml_ench_names,
+    )
 
 
 def _git_info(wowsims_dir: Path) -> tuple[str, str]:
@@ -1443,6 +1522,14 @@ def extract_wowsims(
         if n.get("id")
     }
     items_by_id, items_by_slug, ench_by_id, ench_by_slug = _build_lookups(db, leftover_db)
+    siml_names_path = wowsims_dir / "sim" / "siml" / "names.json"
+    siml_names = json.loads(siml_names_path.read_text(encoding="utf-8")) if siml_names_path.is_file() else {}
+    siml_item_names = {
+        str(k): int(v) for k, v in (siml_names.get("items") or {}).items() if isinstance(v, int)
+    }
+    siml_ench_names = {
+        str(k): int(v) for k, v in (siml_names.get("enchants") or {}).items() if isinstance(v, int)
+    }
 
     # 1. Parse all ui/specs/**/*.gear.{json,siml} presets
     preset_paths = sorted(
@@ -1463,7 +1550,9 @@ def extract_wowsims(
             slots, unres = _parse_gear_json(p, items_by_id, ench_by_id)
             preset_name = p.name[:-len(".gear.json")]
         else:
-            slots, unres = _parse_gear_siml(p, items_by_slug, ench_by_slug)
+            slots, unres = _parse_gear_siml(
+                p, items_by_slug, ench_by_slug, items_by_id, ench_by_id, siml_item_names, siml_ench_names
+            )
             preset_name = p.name[:-len(".gear.siml")]
         for u in unres:
             unresolved_all.append(f"{rel}: {u}")
@@ -1474,6 +1563,34 @@ def extract_wowsims(
                 "wcl_spec": wspec,
                 "preset_name": preset_name,
                 "tier": tier,
+                "source_file": rel,
+                "slots": sorted(slots, key=lambda x: x["wcl_slot"]),
+            })
+
+    # 1b. Parse inline `gear:` Phase 1 BiS blocks from ui/specs/**/defaults.siml
+    defaults_siml_paths = sorted(
+        glob.glob(str(wowsims_dir / "ui" / "specs" / "**" / "defaults.siml"), recursive=True)
+    )
+    for p_str in defaults_siml_paths:
+        p = Path(p_str)
+        rel = os.path.relpath(p, wowsims_dir).replace("\\", "/")
+        wcl_specs, _tier = map_preset_to_wcl_specs(rel)
+        if not wcl_specs:
+            continue
+        slots, unres = _parse_defaults_siml_gear(
+            p, items_by_slug, ench_by_slug, items_by_id, ench_by_id, siml_item_names, siml_ench_names
+        )
+        if not slots:
+            continue
+        for u in unres:
+            unresolved_all.append(f"{rel}: {u}")
+        for s in slots:
+            preset_item_ids.add(int(s["item_id"]))
+        for wspec in wcl_specs:
+            presets_out.append({
+                "wcl_spec": wspec,
+                "preset_name": "p1_bis",
+                "tier": "bis",
                 "source_file": rel,
                 "slots": sorted(slots, key=lambda x: x["wcl_slot"]),
             })

@@ -1,5 +1,157 @@
 [
   {
+    "preset_name": "p1_bis",
+    "slots": [
+      {
+        "enchant_id": 2543,
+        "enchant_name": "Arcanum of Rapidity",
+        "ilvl": 70,
+        "item_id": 278457,
+        "item_name": "Starsong Circlet",
+        "slot_name": "Head",
+        "wcl_slot": 0
+      },
+      {
+        "enchant_id": 8218,
+        "enchant_name": "Enchant Necklace - Spell Power",
+        "ilvl": 72,
+        "item_id": 278495,
+        "item_name": "King's Covenant",
+        "slot_name": "Neck",
+        "wcl_slot": 1
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 72,
+        "item_id": 278946,
+        "item_name": "Deepburn Mantle",
+        "slot_name": "Shoulder",
+        "wcl_slot": 2
+      },
+      {
+        "enchant_id": 8492,
+        "enchant_name": "Mystic Rugged Armor Kit",
+        "ilvl": 65,
+        "item_id": 278307,
+        "item_name": "Starshaper Vestments",
+        "slot_name": "Chest",
+        "wcl_slot": 4
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 62,
+        "item_id": 18405,
+        "item_name": "Belt of the Archmage",
+        "slot_name": "Waist",
+        "wcl_slot": 5
+      },
+      {
+        "enchant_id": 2543,
+        "enchant_name": "Arcanum of Rapidity",
+        "ilvl": 65,
+        "item_id": 278414,
+        "item_name": "Miststalker Leggings",
+        "slot_name": "Legs",
+        "wcl_slot": 6
+      },
+      {
+        "enchant_id": 8492,
+        "enchant_name": "Mystic Rugged Armor Kit",
+        "ilvl": 70,
+        "item_id": 278274,
+        "item_name": "Summitrider Footpads",
+        "slot_name": "Feet",
+        "wcl_slot": 7
+      },
+      {
+        "enchant_id": 7665,
+        "enchant_name": "Enchant Bracer - Greater Spellpower",
+        "ilvl": 72,
+        "item_id": 280208,
+        "item_name": "Bracers of the Unmade King",
+        "slot_name": "Wrist",
+        "wcl_slot": 8
+      },
+      {
+        "enchant_id": 7647,
+        "enchant_name": "Enchant Gloves - Arcane Power",
+        "ilvl": 70,
+        "item_id": 278941,
+        "item_name": "Songwood Grasps",
+        "slot_name": "Hands",
+        "wcl_slot": 9
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 70,
+        "item_id": 275982,
+        "item_name": "Warden's Signet of Brilliance",
+        "slot_name": "Finger 1",
+        "wcl_slot": 10
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 72,
+        "item_id": 278981,
+        "item_name": "Signet of Darkhallow",
+        "slot_name": "Finger 2",
+        "wcl_slot": 11
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278304,
+        "item_name": "Prism of Duality",
+        "slot_name": "Trinket 1",
+        "wcl_slot": 12
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 272438,
+        "item_name": "Weakness Analyzer",
+        "slot_name": "Trinket 2",
+        "wcl_slot": 13
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278270,
+        "item_name": "Decayer's Drape",
+        "slot_name": "Back",
+        "wcl_slot": 14
+      },
+      {
+        "enchant_id": 7662,
+        "enchant_name": "Enchant 2H Weapon - Spellblasting",
+        "ilvl": 70,
+        "item_id": 278229,
+        "item_name": "Soulrip Staff",
+        "slot_name": "Main Hand",
+        "wcl_slot": 15
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 272430,
+        "item_name": "Swarming Idol",
+        "slot_name": "Ranged",
+        "wcl_slot": 17
+      }
+    ],
+    "source_file": "ui/specs/druid/balance/defaults.siml",
+    "tier": "bis",
+    "wcl_spec": "Druid-Balance"
+  },
+  {
     "preset_name": "pre_raid",
     "slots": [
       {
@@ -466,6 +618,15 @@
         "item_name": "Feralheart Faceguard",
         "slot_name": "Head",
         "wcl_slot": 0
+      },
+      {
+        "enchant_id": 925,
+        "enchant_name": "Enchant Necklace - Deflection",
+        "ilvl": 61,
+        "item_id": 275736,
+        "item_name": "Horn of Ve'han",
+        "slot_name": "Neck",
+        "wcl_slot": 1
       },
       {
         "enchant_id": 2488,
@@ -6515,6 +6676,15 @@
       {
         "enchant_id": null,
         "enchant_name": "",
+        "ilvl": 61,
+        "item_id": 275736,
+        "item_name": "Horn of Ve'han",
+        "slot_name": "Neck",
+        "wcl_slot": 1
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
         "ilvl": 60,
         "item_id": 272745,
         "item_name": "Premier Chevalier Shoulders",
@@ -7741,6 +7911,158 @@
     "source_file": "ui/specs/priest/healer/gear_sets/preraid.gear.json",
     "tier": "prebis",
     "wcl_spec": "Priest-Holy"
+  },
+  {
+    "preset_name": "p1_bis",
+    "slots": [
+      {
+        "enchant_id": 2544,
+        "enchant_name": "Arcanum of Focus",
+        "ilvl": 65,
+        "item_id": 278615,
+        "item_name": "Crown of the Hollow Queen",
+        "slot_name": "Head",
+        "wcl_slot": 0
+      },
+      {
+        "enchant_id": 8218,
+        "enchant_name": "Enchant Necklace - Spell Power",
+        "ilvl": 70,
+        "item_id": 278546,
+        "item_name": "Shockseed Amulet",
+        "slot_name": "Neck",
+        "wcl_slot": 1
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 72,
+        "item_id": 278946,
+        "item_name": "Deepburn Mantle",
+        "slot_name": "Shoulder",
+        "wcl_slot": 2
+      },
+      {
+        "enchant_id": 8492,
+        "enchant_name": "Mystic Rugged Armor Kit",
+        "ilvl": 68,
+        "item_id": 278541,
+        "item_name": "Vest of Unshackled Beasts",
+        "slot_name": "Chest",
+        "wcl_slot": 4
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 62,
+        "item_id": 18405,
+        "item_name": "Belt of the Archmage",
+        "slot_name": "Waist",
+        "wcl_slot": 5
+      },
+      {
+        "enchant_id": 2544,
+        "enchant_name": "Arcanum of Focus",
+        "ilvl": 75,
+        "item_id": 279495,
+        "item_name": "Leggings of Overwhelming Power",
+        "slot_name": "Legs",
+        "wcl_slot": 6
+      },
+      {
+        "enchant_id": 8492,
+        "enchant_name": "Mystic Rugged Armor Kit",
+        "ilvl": 70,
+        "item_id": 278463,
+        "item_name": "Shriekstep Slippers",
+        "slot_name": "Feet",
+        "wcl_slot": 7
+      },
+      {
+        "enchant_id": 7665,
+        "enchant_name": "Enchant Bracer - Greater Spellpower",
+        "ilvl": 72,
+        "item_id": 280208,
+        "item_name": "Bracers of the Unmade King",
+        "slot_name": "Wrist",
+        "wcl_slot": 8
+      },
+      {
+        "enchant_id": 8492,
+        "enchant_name": "Mystic Rugged Armor Kit",
+        "ilvl": 70,
+        "item_id": 278971,
+        "item_name": "Gloves of Distant Self",
+        "slot_name": "Hands",
+        "wcl_slot": 9
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 72,
+        "item_id": 278981,
+        "item_name": "Signet of Darkhallow",
+        "slot_name": "Finger 1",
+        "wcl_slot": 10
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 70,
+        "item_id": 275982,
+        "item_name": "Warden's Signet of Brilliance",
+        "slot_name": "Finger 2",
+        "wcl_slot": 11
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 272438,
+        "item_name": "Weakness Analyzer",
+        "slot_name": "Trinket 1",
+        "wcl_slot": 12
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278304,
+        "item_name": "Prism of Duality",
+        "slot_name": "Trinket 2",
+        "wcl_slot": 13
+      },
+      {
+        "enchant_id": 804,
+        "enchant_name": "Enchant Cloak - Lesser Shadow Resistance",
+        "ilvl": 65,
+        "item_id": 278270,
+        "item_name": "Decayer's Drape",
+        "slot_name": "Back",
+        "wcl_slot": 14
+      },
+      {
+        "enchant_id": 7662,
+        "enchant_name": "Enchant 2H Weapon - Spellblasting",
+        "ilvl": 70,
+        "item_id": 278229,
+        "item_name": "Soulrip Staff",
+        "slot_name": "Main Hand",
+        "wcl_slot": 15
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 70,
+        "item_id": 278226,
+        "item_name": "Wand of Forgotten Wails",
+        "slot_name": "Ranged",
+        "wcl_slot": 17
+      }
+    ],
+    "source_file": "ui/specs/priest/dps/defaults.siml",
+    "tier": "bis",
+    "wcl_spec": "Priest-Shadow"
   },
   {
     "preset_name": "pre_raid",
@@ -9344,6 +9666,167 @@
     "wcl_spec": "Rogue-Subtlety"
   },
   {
+    "preset_name": "p1_bis",
+    "slots": [
+      {
+        "enchant_id": 2543,
+        "enchant_name": "Arcanum of Rapidity",
+        "ilvl": 70,
+        "item_id": 278457,
+        "item_name": "Starsong Circlet",
+        "slot_name": "Head",
+        "wcl_slot": 0
+      },
+      {
+        "enchant_id": 8218,
+        "enchant_name": "Enchant Necklace - Spell Power",
+        "ilvl": 72,
+        "item_id": 278495,
+        "item_name": "King's Covenant",
+        "slot_name": "Neck",
+        "wcl_slot": 1
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278959,
+        "item_name": "Skyhowl Spaulder",
+        "slot_name": "Shoulder",
+        "wcl_slot": 2
+      },
+      {
+        "enchant_id": 8492,
+        "enchant_name": "Mystic Rugged Armor Kit",
+        "ilvl": 65,
+        "item_id": 278307,
+        "item_name": "Starshaper Vestments",
+        "slot_name": "Chest",
+        "wcl_slot": 4
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 68,
+        "item_id": 279489,
+        "item_name": "Starcaller Cord",
+        "slot_name": "Waist",
+        "wcl_slot": 5
+      },
+      {
+        "enchant_id": 2543,
+        "enchant_name": "Arcanum of Rapidity",
+        "ilvl": 65,
+        "item_id": 278414,
+        "item_name": "Miststalker Leggings",
+        "slot_name": "Legs",
+        "wcl_slot": 6
+      },
+      {
+        "enchant_id": 8492,
+        "enchant_name": "Mystic Rugged Armor Kit",
+        "ilvl": 65,
+        "item_id": 278301,
+        "item_name": "Phasewalkers",
+        "slot_name": "Feet",
+        "wcl_slot": 7
+      },
+      {
+        "enchant_id": 7665,
+        "enchant_name": "Enchant Bracer - Greater Spellpower",
+        "ilvl": 75,
+        "item_id": 279494,
+        "item_name": "Vambraces of Echoing Stone",
+        "slot_name": "Wrist",
+        "wcl_slot": 8
+      },
+      {
+        "enchant_id": 8213,
+        "enchant_name": "Enchant Gloves - Natural Power",
+        "ilvl": 72,
+        "item_id": 278988,
+        "item_name": "Legionmaster's Handgrips",
+        "slot_name": "Hands",
+        "wcl_slot": 9
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 72,
+        "item_id": 278981,
+        "item_name": "Signet of Darkhallow",
+        "slot_name": "Finger 1",
+        "wcl_slot": 10
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 72,
+        "item_id": 278395,
+        "item_name": "Band of the Bound Wyrm",
+        "slot_name": "Finger 2",
+        "wcl_slot": 11
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 272438,
+        "item_name": "Weakness Analyzer",
+        "slot_name": "Trinket 1",
+        "wcl_slot": 12
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278304,
+        "item_name": "Prism of Duality",
+        "slot_name": "Trinket 2",
+        "wcl_slot": 13
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278270,
+        "item_name": "Decayer's Drape",
+        "slot_name": "Back",
+        "wcl_slot": 14
+      },
+      {
+        "enchant_id": 8217,
+        "enchant_name": "Enchant Weapon - Revelation",
+        "ilvl": 70,
+        "item_id": 278209,
+        "item_name": "Bandalar's Grasp",
+        "slot_name": "Main Hand",
+        "wcl_slot": 15
+      },
+      {
+        "enchant_id": 7664,
+        "enchant_name": "Enchant Shield - Critical Strike",
+        "ilvl": 70,
+        "item_id": 278658,
+        "item_name": "Crystalline Rampart",
+        "slot_name": "Off Hand",
+        "wcl_slot": 16
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 23199,
+        "item_name": "Totem of the Storm",
+        "slot_name": "Ranged",
+        "wcl_slot": 17
+      }
+    ],
+    "source_file": "ui/specs/shaman/elemental/defaults.siml",
+    "tier": "bis",
+    "wcl_spec": "Shaman-Elemental"
+  },
+  {
     "preset_name": "pre_raid",
     "slots": [
       {
@@ -9646,6 +10129,158 @@
     "source_file": "ui/specs/shaman/elemental/gear_sets/pre_raid_budget.gear.siml",
     "tier": "prebis",
     "wcl_spec": "Shaman-Elemental"
+  },
+  {
+    "preset_name": "p1_bis",
+    "slots": [
+      {
+        "enchant_id": 2543,
+        "enchant_name": "Arcanum of Rapidity",
+        "ilvl": 70,
+        "item_id": 280957,
+        "item_name": "Spiritcaller Crown",
+        "slot_name": "Head",
+        "wcl_slot": 0
+      },
+      {
+        "enchant_id": 856,
+        "enchant_name": "Enchant Necklace - Strength",
+        "ilvl": 75,
+        "item_id": 279498,
+        "item_name": "Locket of Forbidden Love",
+        "slot_name": "Neck",
+        "wcl_slot": 1
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 70,
+        "item_id": 280956,
+        "item_name": "Spiritcaller Spaulders",
+        "slot_name": "Shoulder",
+        "wcl_slot": 2
+      },
+      {
+        "enchant_id": 1891,
+        "enchant_name": "Enchant Chest - Greater Stats",
+        "ilvl": 72,
+        "item_id": 280955,
+        "item_name": "Spiritcaller Armor",
+        "slot_name": "Chest",
+        "wcl_slot": 4
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278308,
+        "item_name": "Moonsplitter Cord",
+        "slot_name": "Waist",
+        "wcl_slot": 5
+      },
+      {
+        "enchant_id": 2543,
+        "enchant_name": "Arcanum of Rapidity",
+        "ilvl": 72,
+        "item_id": 280954,
+        "item_name": "Spiritcaller Leggings",
+        "slot_name": "Legs",
+        "wcl_slot": 6
+      },
+      {
+        "enchant_id": 8737,
+        "enchant_name": "Enchant Boots - Speed",
+        "ilvl": 70,
+        "item_id": 280953,
+        "item_name": "Spiritcaller Treads",
+        "slot_name": "Feet",
+        "wcl_slot": 7
+      },
+      {
+        "enchant_id": 7665,
+        "enchant_name": "Enchant Bracer - Greater Spellpower",
+        "ilvl": 72,
+        "item_id": 278948,
+        "item_name": "Destructive Bindings",
+        "slot_name": "Wrist",
+        "wcl_slot": 8
+      },
+      {
+        "enchant_id": 2563,
+        "enchant_name": "Enchant Gloves - Superior Strength",
+        "ilvl": 70,
+        "item_id": 278941,
+        "item_name": "Songwood Grasps",
+        "slot_name": "Hands",
+        "wcl_slot": 9
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278921,
+        "item_name": "Ring of Violet Diamonds",
+        "slot_name": "Finger 1",
+        "wcl_slot": 10
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 278311,
+        "item_name": "Ring of Last Light",
+        "slot_name": "Finger 2",
+        "wcl_slot": 11
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 61,
+        "item_id": 22321,
+        "item_name": "Heart of Wyrmthalak",
+        "slot_name": "Trinket 1",
+        "wcl_slot": 12
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 19289,
+        "item_name": "Darkmoon Card: Maelstrom",
+        "slot_name": "Trinket 2",
+        "wcl_slot": 13
+      },
+      {
+        "enchant_id": 7667,
+        "enchant_name": "Enchant Cloak - Agility",
+        "ilvl": 68,
+        "item_id": 278539,
+        "item_name": "Astral Veil",
+        "slot_name": "Back",
+        "wcl_slot": 14
+      },
+      {
+        "enchant_id": 7662,
+        "enchant_name": "Enchant 2H Weapon - Spellblasting",
+        "ilvl": 70,
+        "item_id": 278217,
+        "item_name": "Wyr'raendor, the Rotcleaver",
+        "slot_name": "Main Hand",
+        "wcl_slot": 15
+      },
+      {
+        "enchant_id": null,
+        "enchant_name": "",
+        "ilvl": 65,
+        "item_id": 272432,
+        "item_name": "Totem of the Maelstrom",
+        "slot_name": "Ranged",
+        "wcl_slot": 17
+      }
+    ],
+    "source_file": "ui/specs/shaman/enhancement/defaults.siml",
+    "tier": "bis",
+    "wcl_spec": "Shaman-Enhancement"
   },
   {
     "preset_name": "pre_raid",

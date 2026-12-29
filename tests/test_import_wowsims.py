@@ -488,6 +488,44 @@ var Debuffs = []BuffSpec{
             self.assertEqual(by_id[13965]["stats"], {"melee_crit_pct": 1, "ranged_crit_pct": 1})
             self.assertEqual(by_id[13968]["stats"], {"spell_crit_pct": 1})
 
+    def test_parse_defaults_siml_gear_and_names_table(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "defaults.siml"
+            p.write_text(
+                "\n".join([
+                    "siml 1",
+                    "spec balance_druid",
+                    "gear:",
+                    "  head       starsong_circlet + arcanum_of_rapidity",
+                    "  finger1    brilliant_watchers_signet_ilvl65 // comment",
+                    "item_swap:",
+                    "  head       wrong_swap_item",
+                ]),
+                encoding="utf-8",
+            )
+            items_by_id = {
+                1001: {"id": 1001, "name": "Starsong Circlet", "ilvl": 70},
+                275982: {"id": 275982, "name": "Warden's Signet of Brilliance", "ilvl": 70},
+                9999: {"id": 9999, "name": "Wrong Swap Item", "ilvl": 70},
+            }
+            items_by_slug = {"starsong_circlet": [items_by_id[1001]], "wrong_swap_item": [items_by_id[9999]]}
+            ench_by_id = {2543: [{"effectId": 2543, "name": "Arcanum of Rapidity", "type": 1}]}
+            ench_by_slug = {"arcanum_of_rapidity": ench_by_id[2543]}
+            siml_item_names = {"brilliant_watchers_signet_ilvl65": 275982}
+            slots, unres = import_wowsims._parse_defaults_siml_gear(
+                p, items_by_slug, ench_by_slug, items_by_id, ench_by_id, siml_item_names, {}
+            )
+            self.assertEqual(unres, [])
+            self.assertEqual([s["item_id"] for s in slots], [1001, 275982])
+            self.assertEqual(slots[0]["enchant_id"], 2543)
+
+        real_presets = REPO_ROOT / "reference" / "wowsims" / "presets.json"
+        if real_presets.is_file():
+            presets = json.loads(real_presets.read_text(encoding="utf-8"))
+            bis_specs = {p["wcl_spec"] for p in presets if p.get("tier") == "bis"}
+            for sp in ("Druid-Balance", "Priest-Shadow", "Shaman-Elemental", "Shaman-Enhancement"):
+                self.assertIn(sp, bis_specs)
+
 
 if __name__ == "__main__":
     unittest.main()
