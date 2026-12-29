@@ -343,9 +343,23 @@ def _run_archive_pipeline(code: str, git_push: bool = False) -> None:
                 check=False,
             )
     subprocess.run([sys.executable, str(SCRIPT_DIR / "raid_db.py"), "build"], check=True)
+    sim_script = SCRIPT_DIR / "sim_gear_upgrades.py"
+    sim_cache = REPO_ROOT / "reference" / "wowsims" / "player_gear_sims.json"
+    if sim_script.is_file():
+        prev_mtime = sim_cache.stat().st_mtime if sim_cache.is_file() else None
+        sim_res = subprocess.run(
+            [sys.executable, str(sim_script), "--skip-if-missing"],
+            check=False,
+        )
+        new_mtime = sim_cache.stat().st_mtime if sim_cache.is_file() else None
+        if sim_res.returncode == 0 and new_mtime is not None and new_mtime != prev_mtime:
+            subprocess.run([sys.executable, str(SCRIPT_DIR / "raid_db.py"), "build"], check=True)
     subprocess.run([sys.executable, str(SCRIPT_DIR / "raid_db.py"), "validate-editorial"], check=True)
     if git_push:
-        subprocess.run(["git", "-C", str(REPO_ROOT), "add", f"data/{code}", "reference/encounters", "editorial"], check=True)
+        add_paths = [f"data/{code}", "reference/encounters", "editorial"]
+        if sim_cache.is_file():
+            add_paths.append("reference/wowsims/player_gear_sims.json")
+        subprocess.run(["git", "-C", str(REPO_ROOT), "add", *add_paths], check=True)
         subprocess.run(["git", "-C", str(REPO_ROOT), "commit", "-m", f"Archive raid report {code}"], check=False)
         subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], check=True)
 

@@ -335,6 +335,26 @@ CREATE TABLE sim_stat_weights (
     PRIMARY KEY (wcl_spec, stat_key)
 );
 
+CREATE TABLE player_gear_sim (
+    player_name TEXT NOT NULL,
+    spec TEXT NOT NULL,
+    report_code TEXT,
+    slot TEXT NOT NULL,
+    equipped_item_id INTEGER,
+    target_item_id INTEGER NOT NULL,
+    base_dps REAL NOT NULL DEFAULT 0.0,
+    cand_dps REAL NOT NULL DEFAULT 0.0,
+    delta_dps REAL NOT NULL DEFAULT 0.0,
+    delta_pct REAL NOT NULL DEFAULT 0.0,
+    iterations INTEGER NOT NULL DEFAULT 0,
+    wowsims_version TEXT,
+    gear_hash TEXT,
+    clears_offhand INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (player_name, spec, slot, target_item_id)
+);
+
+CREATE INDEX idx_player_gear_sim_player ON player_gear_sim (player_name, spec);
+
 CREATE INDEX idx_sim_items_name ON sim_items (name COLLATE NOCASE);
 CREATE INDEX idx_sim_items_slot_ilvl ON sim_items (slot, ilvl);
 CREATE INDEX idx_sim_enchants_slot ON sim_enchants (slot);
@@ -1861,6 +1881,16 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
             dps_per_pt REAL NOT NULL DEFAULT 0.0, pct_dps_per_pt REAL NOT NULL DEFAULT 0.0,
             base_dps REAL NOT NULL DEFAULT 0.0, PRIMARY KEY (wcl_spec, stat_key)
         );
+        CREATE TABLE IF NOT EXISTS player_gear_sim (
+            player_name TEXT NOT NULL, spec TEXT NOT NULL, report_code TEXT,
+            slot TEXT NOT NULL, equipped_item_id INTEGER, target_item_id INTEGER NOT NULL,
+            base_dps REAL NOT NULL DEFAULT 0.0, cand_dps REAL NOT NULL DEFAULT 0.0,
+            delta_dps REAL NOT NULL DEFAULT 0.0, delta_pct REAL NOT NULL DEFAULT 0.0,
+            iterations INTEGER NOT NULL DEFAULT 0, wowsims_version TEXT, gear_hash TEXT,
+            clears_offhand INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY (player_name, spec, slot, target_item_id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_player_gear_sim_player ON player_gear_sim (player_name, spec);
         CREATE INDEX IF NOT EXISTS idx_sim_zones_name ON sim_zones (name COLLATE NOCASE);
         CREATE INDEX IF NOT EXISTS idx_sim_encounters_name ON sim_encounters (name COLLATE NOCASE);
         CREATE INDEX IF NOT EXISTS idx_sim_buffs_cat ON sim_buffs (category);
@@ -1890,7 +1920,7 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
     if pr_cols and "consume_notes" not in pr_cols:
         cur.execute("ALTER TABLE player_readiness ADD COLUMN consume_notes TEXT DEFAULT ''")
 
-    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_buffs", "sim_debuffs", "sim_zones", "sim_encounters", "sim_presets", "sim_stat_weights"):
+    for tbl in ("sim_items", "sim_enchants", "sim_consumables", "sim_buffs", "sim_debuffs", "sim_zones", "sim_encounters", "sim_presets", "sim_stat_weights", "player_gear_sim"):
         cur.execute(f"DELETE FROM {tbl}")
 
     ws_dir = os.path.join(ref_dir, "wowsims")
@@ -2164,6 +2194,46 @@ def _ingest_wowsims_reference(cur: sqlite3.Cursor, ref_dir: str) -> None:
                 wcl_spec, stat_key, dps_per_pt, pct_dps_per_pt, base_dps
             ) VALUES (?, ?, ?, ?, ?)""",
             sw_rows,
+        )
+
+    gs_data = common.load_json(os.path.join(ws_dir, "player_gear_sims.json"), {}) or {}
+    gs_iters = int(gs_data.get("iterations") or 0)
+    gs_ver = str(gs_data.get("wowsims_version") or "")
+    gs_rows = []
+    for pname, pinfo in sorted((gs_data.get("players") or {}).items()):
+        if not isinstance(pinfo, dict):
+            continue
+        pspec = str(pinfo.get("spec") or "")
+        rc = str(pinfo.get("report_code") or "")
+        gh = str(pinfo.get("gear_hash") or "")
+        base_dps = float(pinfo.get("base_dps") or 0.0)
+        for sl_name, sinfo in sorted((pinfo.get("slots") or {}).items()):
+            if not isinstance(sinfo, dict) or not sinfo.get("target_item_id"):
+                continue
+            gs_rows.append((
+                str(pname),
+                pspec,
+                rc,
+                str(sl_name),
+                int(sinfo["equipped_item_id"]) if sinfo.get("equipped_item_id") is not None else None,
+                int(sinfo["target_item_id"]),
+                base_dps,
+                float(sinfo.get("cand_dps") or 0.0),
+                float(sinfo.get("delta_dps") or 0.0),
+                float(sinfo.get("delta_pct") or 0.0),
+                gs_iters,
+                gs_ver,
+                gh,
+                1 if sinfo.get("clears_offhand") else 0,
+            ))
+    if gs_rows:
+        cur.executemany(
+            """INSERT OR REPLACE INTO player_gear_sim (
+                player_name, spec, report_code, slot, equipped_item_id, target_item_id,
+                base_dps, cand_dps, delta_dps, delta_pct, iterations, wowsims_version,
+                gear_hash, clears_offhand
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            gs_rows,
         )
 
     meta = common.load_json(os.path.join(ws_dir, "meta.json"), {}) or {}

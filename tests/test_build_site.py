@@ -1225,7 +1225,7 @@ class TestBuildSite(unittest.TestCase):
 
             oj = (out_dir / "players" / "oldy-jr.html").read_text(encoding="utf-8")
             self.assertIn("player-armory-panel", oj)
-            self.assertIn("Weapon / Proc", oj)
+            self.assertIn("dps-gain-sim", oj)
             self.assertIn("MISSING (opt)", oj)
 
             # Raid Report: accurate consumes pills, tank-aware action coaching, no Oldy combat-pot contradiction
@@ -1321,21 +1321,29 @@ class TestBuildSite(unittest.TestCase):
                 self.assertLess(barf_right.index(f">{a_sl}<"), barf_right.index(f">{b_sl}<"))
             self.assertNotIn("Quest:", barf_arm)
             self.assertNotIn("Vendor:", barf_arm)
-            # Eye of the Beast (+1% spell crit pseudoStat) shows +0.5% Crit vs Cleansed Vilebranch Icon (+0.5% crit, +8 SP)
+            # Barf Yznarf: Trinket 1 (Blackhand's Breadth -> Weakness Analyzer) gets a real WoWSims DPS% gain
+            t1_row = [r for r in barf_arm.split('<div class="armory-slot-row') if "Weakness Analyzer" in r][0]
+            self.assertIn("dps-gain-sim", t1_row)
+            self.assertIn("WoWSims Forever", t1_row)
+            # Trinket 2 (Cleansed Vilebranch Icon -> Eye of the Beast) sims negative in Hyjal Forest/Grassland -> Sidegrade
             t2_row = [r for r in barf_arm.split('<div class="armory-slot-row') if "Eye of the Beast" in r][0]
             self.assertIn("+0.5% Crit", t2_row)
             self.assertIn("-8 SP", t2_row)
-            self.assertIn("Proc / Use", t2_row)
-            # Agnes Sunflame: Eye of the Beast (+1% spell crit) vs Weakness Analyzer (+18 SP) shows ~+0.4% DPS & -1% Crit
+            self.assertIn("Sidegrade", t2_row)
+            self.assertIn("WoWSims Forever", t2_row)
+            # Agnes Sunflame: Eye of the Beast (+1% spell crit) vs Weakness Analyzer (+18 SP) shows real WoWSims DPS% & -1% Crit
             agnes = (out_dir / "players" / "agnes-sunflame.html").read_text(encoding="utf-8")
             ag_t1 = [r for r in agnes.split('<div class="armory-slot-row') if "Weakness Analyzer" in r][0]
-            self.assertIn("dps-gain-pill", ag_t1)
+            self.assertIn("dps-gain-sim", ag_t1)
             self.assertIn("-1% Crit", ag_t1)
-            # Nyuki One (melee): Blackhand's Breadth (+1% melee crit) vs Adaptive Combat Assistant shows -1% Crit & DPS%
+            # Nyuki One (melee): Blackhand's Breadth (+1% melee crit) vs Adaptive Combat Assistant shows -1% Crit & WoWSims delta,
+            # while Drazhuul (2H weapon) gets a real WoWSims +DPS% pill
             nyuki = (out_dir / "players" / "nyuki-one.html").read_text(encoding="utf-8")
             ny_t1 = [r for r in nyuki.split('<div class="armory-slot-row') if "Adaptive Combat Assistant" in r][0]
-            self.assertIn("dps-gain-pill", ny_t1)
+            self.assertIn("WoWSims Forever", ny_t1)
             self.assertIn("-1% Crit", ny_t1)
+            ny_mh = [r for r in nyuki.split('<div class="armory-slot-row') if "Drazhuul" in r][0]
+            self.assertIn("dps-gain-sim", ny_mh)
 
             css_txt = (out_dir / "assets" / "style.css").read_text(encoding="utf-8")
             self.assertIn("filter: grayscale(1);", css_txt)

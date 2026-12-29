@@ -374,6 +374,18 @@ def _analyze_gear_upgrades_detailed(
             sw_dps[str(r["stat_key"])] = float(r["dps_per_pt"] or 0.0)
             sw_pct[str(r["stat_key"])] = float(r["pct_dps_per_pt"] or 0.0)
 
+    player_name_row = str(diff_rows[0]["player_name"] or "") if diff_rows else ""
+    sim_by_slot: dict[tuple[str, int], dict[str, Any]] = {}
+    if primary_role == "dps" and p_spec and player_name_row and _has_table(conn, "player_gear_sim"):
+        for r in conn.execute(
+            """SELECT slot, equipped_item_id, target_item_id, base_dps, cand_dps,
+                      delta_dps, delta_pct, iterations, wowsims_version, clears_offhand
+               FROM player_gear_sim
+               WHERE player_name = ? AND spec = ?""",
+            (player_name_row, p_spec),
+        ).fetchall():
+            sim_by_slot[(str(r["slot"] or ""), int(r["target_item_id"] or 0))] = dict(r)
+
     has_cal_weights = bool(sw_dps)
     role_key = p_sub if p_sub in _FALLBACK_ROLE_WEIGHTS else (
         "tank" if primary_role == "tank" else ("healer" if primary_role == "healer" else "melee_dps")
@@ -416,9 +428,128 @@ def _analyze_gear_upgrades_detailed(
         chips: list[tuple[str, str, float]] = []  # (label, cls, impact)
         all_delta_title: list[str] = []
         dps_pct: float | None = None
+        dps_source = ""
+        sim_note = ""
         ep_delta = 0.0
         sort_tier = 0
         sort_score = 0.0
+
+        sim_row = sim_by_slot.get((slot, tgt_id)) if primary_role == "dps" else None
+        if (
+            sim_row is not None
+            and sim_row.get("equipped_item_id") is not None
+            and int(sim_row["equipped_item_id"]) != eq_id
+        ):
+            sim_row = None
+
+        if sim_row is not None:
+            sim_base = float(sim_row.get("base_dps") or 0.0)
+            sim_cand = float(sim_row.get("cand_dps") or 0.0)
+            sim_ddps = float(sim_row.get("delta_dps") or 0.0)
+            sim_dpct = float(sim_row.get("delta_pct") or 0.0)
+            sim_iters = int(sim_row.get("iterations") or 0)
+            sim_ver = str(sim_row.get("wowsims_version") or "")
+            sim_clears_oh = bool(sim_row.get("clears_offhand"))
+            ver_s = f" {sim_ver}" if sim_ver else ""
+            iter_s = f", {sim_iters} iters" if sim_iters else ""
+            sim_note = (
+                f"WoWSims Forever{ver_s} ({p_spec}{iter_s}): "
+                f"{sim_base:.1f} → {sim_cand:.1f} DPS ({sim_ddps:+.1f} DPS, {sim_dpct:+.1f}%)"
+            )
+            if sim_clears_oh:
+                sim_note += " · replaces 1H + Off Hand"
+
+            # Gather stat-delta chips for display alongside the real simmed DPS gain
+            stat_chips_sim: list[tuple[str, str, float]] = []
+            stat_titles_sim: list[str] = []
+            prefix_lbl_sim = ""
+            if eq_real and tgt_real:
+                eq_filt = _filter_role_stats(eq_raw, role_key, p_spec)
+                tgt_filt = _filter_role_stats(tgt_raw, role_key, p_spec)
+                keys = sorted(set(eq_filt.keys()) | set(tgt_filt.keys()))
+                deltas = {k: tgt_filt.get(k, 0.0) - eq_filt.get(k, 0.0) for k in keys}
+                deltas = {k: v for k, v in deltas.items() if abs(v) >= 0.5}
+                ranked_d = sorted(
+                    deltas.items(),
+                    key=lambda kv: (-abs(kv[1]) * max(ep_weights.get(kv[0], 0.05), 0.05), -abs(kv[1])),
+                )
+                for k, dv in ranked_d:
+                    txt = _fmt_stat_val(k, dv)
+                    stat_titles_sim.append(txt)
+                    stat_chips_sim.append(
+                        (txt, "stat-pos" if dv > 0 else "stat-neg", abs(dv) * max(ep_weights.get(k, 0.05), 0.05))
+                    )
+            elif not eq_real and tgt_real:
+                tgt_filt = _filter_role_stats(tgt_raw, role_key, p_spec)
+                ranked_t = sorted(
+                    tgt_filt.items(),
+                    key=lambda kv: (-abs(kv[1]) * max(ep_weights.get(kv[0], 0.05), 0.05), -abs(kv[1])),
+                )
+                for k, tv in ranked_t:
+                    txt = _fmt_stat_val(k, tv)
+                    stat_titles_sim.append(f"Target {txt}")
+                    stat_chips_sim.append((txt, "stat-meta", abs(tv)))
+                if stat_chips_sim:
+                    prefix_lbl_sim = "Target:"
+            elif ilvl_delta > 0:
+                stat_chips_sim.append((f"iLvl +{ilvl_delta}", "stat-meta", float(ilvl_delta)))
+                stat_titles_sim.append(f"iLvl {eq_ilvl} → {tgt_ilvl} (+{ilvl_delta})")
+
+            is_upg_avail = d["status"] == "Upgrade Available"
+            if tier != "BiS" and sim_dpct < 0.05:
+                if is_upg_avail:
+                    sidegrade_slots.add(slot)
+                    sg_chips: list[tuple[str, str, float]] = []
+                    sim_chip_lbl = "~0% DPS" if abs(sim_dpct) < 0.05 else f"{sim_dpct:+.1f}% DPS"
+                    sim_chip_cls = "stat-neg" if sim_dpct <= -0.1 else "stat-meta"
+                    sg_chips.append((sim_chip_lbl, sim_chip_cls, 100.0))
+                    if ilvl_delta != 0:
+                        sg_sign = "+" if ilvl_delta > 0 else ""
+                        sg_chips.append((f"{sg_sign}{ilvl_delta} iLvl", "stat-meta", 99.0))
+                    sg_chips.extend(stat_chips_sim)
+                    sg_title_parts = [sim_note] + stat_titles_sim
+                    sidegrade_info[slot] = {
+                        "chips": sg_chips[:5],
+                        "ilvl_delta": ilvl_delta,
+                        "title": " · ".join(sg_title_parts),
+                    }
+                continue
+
+            dps_source = "wowsims"
+            if sim_dpct >= 0.05:
+                dps_pct = sim_dpct
+                sort_tier = 3
+                sort_score = sim_dpct
+                chips = stat_chips_sim
+            else:
+                # BiS target whose solo 1-slot swap sims <= 0% (e.g., 2H->1H without OH or hit-cap shift)
+                sort_tier = 1
+                sort_score = float(ilvl_delta)
+                solo_lbl = "~0% solo" if abs(sim_dpct) < 0.05 else f"{sim_dpct:+.1f}% solo"
+                chips = [(solo_lbl, "stat-meta", 100.0)] + stat_chips_sim
+            all_delta_title = [sim_note] + stat_titles_sim
+            results.append({
+                "slot": slot,
+                "target_item_id": tgt_id,
+                "target_quality": quality_by_id.get(tgt_id),
+                "target_name": tgt_name,
+                "target_ilvl": tgt_ilvl,
+                "equipped_name": str(d["equipped_item_name"] or ""),
+                "equipped_ilvl": eq_ilvl,
+                "ilvl_delta": ilvl_delta,
+                "tier": tier,
+                "dps_pct": dps_pct,
+                "dps_source": dps_source,
+                "sim_note": sim_note,
+                "role_gain_lbl": "",
+                "chips": chips[:5],
+                "prefix_lbl": prefix_lbl_sim,
+                "title": " · ".join(all_delta_title),
+                "source": tgt_source,
+                "short_source": _short_drop_source(tgt_source),
+                "sort_key": (sort_tier, sort_score, ilvl_delta, -int(d["wcl_slot"] or 99)),
+            })
+            continue
 
         if eq_real and tgt_real:
             eq_filt = _filter_role_stats(eq_raw, role_key, p_spec)
@@ -1895,10 +2026,17 @@ def render_player_career_page(
             if u_info:
                 shown_chips = list(u_info.get("chips") or [])
                 if primary_role == "dps" and u_info.get("dps_pct") is not None:
-                    gain_bits.append(
-                        f'<span class="dps-gain-pill" title="Estimated via WoWSims Forever {bs.esc(p_spec)} stat weights">'
-                        f'~+{u_info["dps_pct"]:.1f}% DPS</span>'
-                    )
+                    if u_info.get("dps_source") == "wowsims":
+                        sim_tip = str(u_info.get("sim_note") or f"Simulated via WoWSims Forever ({p_spec})")
+                        gain_bits.append(
+                            f'<span class="dps-gain-pill dps-gain-sim" title="{bs.esc(sim_tip)}">'
+                            f'+{u_info["dps_pct"]:.1f}% DPS</span>'
+                        )
+                    else:
+                        gain_bits.append(
+                            f'<span class="dps-gain-pill" title="Estimated via WoWSims Forever {bs.esc(p_spec)} stat weights">'
+                            f'~+{u_info["dps_pct"]:.1f}% DPS</span>'
+                        )
                 elif u_info.get("role_gain_lbl"):
                     gain_bits.append(f'<span class="role-gain-pill">{bs.esc(u_info["role_gain_lbl"])}</span>')
                     shown_chips = _dedupe_role_gain_chips(u_info["role_gain_lbl"], shown_chips)
@@ -1907,7 +2045,7 @@ def render_player_career_page(
                 for clbl, ccls, _imp in shown_chips[:4]:
                     gain_bits.append(f'<span class="stat-chip {ccls}">{bs.esc(clbl)}</span>')
                 gain_title = str(u_info.get("title") or "")
-                if primary_role == "dps" and u_info.get("dps_pct") is None and ("Trinket" in slot_s or slot_s == "Ranged"):
+                if primary_role == "dps" and u_info.get("dps_pct") is None and u_info.get("dps_source") != "wowsims" and ("Trinket" in slot_s or slot_s == "Ranged"):
                     note = "On-use/proc effect — DPS % requires full WoWSims sim"
                     gain_title = f"{gain_title} · {note}" if gain_title else note
             elif sg_info and sg_info.get("chips"):
