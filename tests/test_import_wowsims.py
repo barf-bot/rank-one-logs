@@ -468,6 +468,26 @@ var Debuffs = []BuffSpec{
                 self.assertNotIn("battle_shout", rb["exclusivity_groups"]["BlessingOfMight"]["fields"])
                 self.assertEqual(set(rb["elixir_overwrites"].keys()), {"int", "spi", "sta"})
 
+    def test_extract_item_pseudo_stats(self) -> None:
+        ps_bh = [0] * 40
+        ps_bh[14] = 1
+        ps_bh[25] = 1
+        self.assertEqual(
+            import_wowsims._extract_item_stats({"id": 13965, "pseudoStats": ps_bh}),
+            {"melee_crit_pct": 1, "ranged_crit_pct": 1},
+        )
+        ps_eb = [0] * 40
+        ps_eb[15] = 1
+        self.assertEqual(
+            import_wowsims._extract_item_stats({"id": 13968, "pseudoStats": ps_eb}),
+            {"spell_crit_pct": 1},
+        )
+        real_items = REPO_ROOT / "reference" / "wowsims" / "items.json"
+        if real_items.is_file():
+            by_id = {int(it["id"]): it for it in json.loads(real_items.read_text(encoding="utf-8"))}
+            self.assertEqual(by_id[13965]["stats"], {"melee_crit_pct": 1, "ranged_crit_pct": 1})
+            self.assertEqual(by_id[13968]["stats"], {"spell_crit_pct": 1})
+
 
 if __name__ == "__main__":
     unittest.main()

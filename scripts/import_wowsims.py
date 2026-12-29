@@ -75,6 +75,24 @@ STAT_NAMES: dict[int, str] = {
     39: "hp5",
 }
 
+# Exact proto/common.proto enum PseudoStat indices for passive item stats
+PSEUDO_STAT_NAMES: dict[int, str] = {
+    4: "dodge_pct",
+    5: "parry_pct",
+    12: "melee_hit_pct",
+    13: "spell_hit_pct",
+    14: "melee_crit_pct",
+    15: "spell_crit_pct",
+    16: "block_pct",
+    20: "melee_haste_pct",
+    21: "ranged_haste_pct",
+    22: "spell_haste_pct",
+    24: "ranged_hit_pct",
+    25: "ranged_crit_pct",
+    27: "exp_pct",
+    37: "feral_skill",
+}
+
 # proto/common.proto ItemType -> WCL CombatantInfo slot integer
 ITEM_TYPE_TO_WCL_SLOT: dict[int, int] = {
     1: 0,    # Head
@@ -1046,13 +1064,33 @@ def _extract_stats_from_unit_stats(unit_stats: Any) -> dict[str, int | float]:
     return dict(sorted(out.items()))
 
 
+def _extract_pseudo_stats_from_list(raw_list: Any) -> dict[str, int | float]:
+    out: dict[str, int | float] = {}
+    if not isinstance(raw_list, list):
+        return out
+    for idx, v in enumerate(raw_list):
+        if not v:
+            continue
+        nm = PSEUDO_STAT_NAMES.get(idx)
+        if not nm:
+            continue
+        val = int(v) if isinstance(v, (int, float)) and float(v).is_integer() else round(float(v), 2)
+        out[nm] = val
+    return dict(sorted(out.items()))
+
+
 def _extract_item_stats(item: dict[str, Any]) -> dict[str, int | float]:
+    out: dict[str, int | float] = {}
     sc = item.get("scalingOptions")
-    if isinstance(sc, dict):
-        opt0 = sc.get("0")
-        if isinstance(opt0, dict) and isinstance(opt0.get("stats"), dict):
-            return _extract_stats_from_map(opt0["stats"])
-    return _extract_stats_from_map(item.get("stats"))
+    opt0 = sc.get("0") if isinstance(sc, dict) else None
+    if isinstance(opt0, dict) and isinstance(opt0.get("stats"), dict):
+        out.update(_extract_stats_from_map(opt0["stats"]))
+    else:
+        out.update(_extract_stats_from_map(item.get("stats")))
+    ps_raw = (opt0.get("pseudoStats") if isinstance(opt0, dict) else None) or item.get("pseudoStats")
+    if ps_raw:
+        out.update(_extract_pseudo_stats_from_list(ps_raw))
+    return dict(sorted(out.items()))
 
 
 def _format_source(

@@ -151,6 +151,46 @@ _FLAT_STAT_LABELS: dict[str, str] = {
 
 _NON_REAL_STAT_KEYS = {"armor", "arc_res", "fire_res", "frost_res", "nat_res", "shad_res"}
 
+_PSEUDO_STAT_KEYS = frozenset({
+    "dodge_pct", "parry_pct", "block_pct",
+    "melee_hit_pct", "spell_hit_pct", "ranged_hit_pct",
+    "melee_crit_pct", "spell_crit_pct", "ranged_crit_pct",
+    "melee_haste_pct", "ranged_haste_pct", "spell_haste_pct",
+    "exp_pct", "feral_skill",
+})
+
+
+def _normalize_pseudo_stats(
+    raw: dict[str, float],
+    subrole: str,
+) -> dict[str, float]:
+    """Fold role-applicable WoWSims pseudoStats into standard rating equivalents."""
+    if not raw or not any(k in _PSEUDO_STAT_KEYS for k in raw):
+        return raw
+    out = {k: v for k, v in raw.items() if k not in _PSEUDO_STAT_KEYS}
+
+    def _add(key: str, pts: float) -> None:
+        if abs(pts) > 1e-6:
+            out[key] = out.get(key, 0.0) + pts
+
+    if subrole in ("caster_dps", "healer"):
+        _add("crit", float(raw.get("spell_crit_pct") or 0.0) * 14.0)
+        _add("hit", float(raw.get("spell_hit_pct") or 0.0) * 10.0)
+        _add("haste", float(raw.get("spell_haste_pct") or 0.0) * 10.0)
+    elif subrole == "ranged_physical":
+        _add("crit", float(raw.get("ranged_crit_pct") or 0.0) * 14.0)
+        _add("hit", float(raw.get("ranged_hit_pct") or 0.0) * 10.0)
+        _add("haste", float(raw.get("ranged_haste_pct") or 0.0) * 10.0)
+    else:  # melee_dps / tank
+        _add("crit", float(raw.get("melee_crit_pct") or 0.0) * 14.0)
+        _add("hit", float(raw.get("melee_hit_pct") or 0.0) * 10.0)
+        _add("haste", float(raw.get("melee_haste_pct") or 0.0) * 10.0)
+        _add("exp", float(raw.get("exp_pct") or 0.0) * 10.0)
+        _add("dodge", float(raw.get("dodge_pct") or 0.0) * 12.0)
+        _add("parry", float(raw.get("parry_pct") or 0.0) * 15.0)
+        _add("block", float(raw.get("block_pct") or 0.0) * 5.0)
+    return out
+
 _FALLBACK_ROLE_WEIGHTS: dict[str, dict[str, float]] = {
     "caster_dps": {
         "sp": 1.0, "fire_sp": 0.9, "frost_sp": 0.9, "arc_sp": 0.9, "shad_sp": 0.9, "nat_sp": 0.9,
@@ -354,8 +394,8 @@ def _analyze_gear_upgrades_detailed(
         tgt_source = str(d["target_source"] or "")
         tier = "BiS" if (d["bis_item_id"] and tgt_id == int(d["bis_item_id"])) else "Pre-BiS"
 
-        eq_raw = stats_by_id.get(eq_id, {})
-        tgt_raw = stats_by_id.get(tgt_id, {})
+        eq_raw = _normalize_pseudo_stats(stats_by_id.get(eq_id, {}), role_key)
+        tgt_raw = _normalize_pseudo_stats(stats_by_id.get(tgt_id, {}), role_key)
         eq_real = _has_real_stats(eq_raw)
         tgt_real = _has_real_stats(tgt_raw)
 
@@ -389,8 +429,10 @@ def _analyze_gear_upgrades_detailed(
             deltas = {k: v for k, v in deltas.items() if abs(v) >= 0.5}
             ep_delta = _score_vec(tgt_raw, ep_weights) - _score_vec(eq_raw, ep_weights)
             is_upg_avail = d["status"] == "Upgrade Available"
+            is_trinket = slot in ("Trinket 1", "Trinket 2")
             # Treat Pre-BiS-only comparisons with non-positive stat weight delta as sidegrades
-            if tier != "BiS" and ep_delta <= 0:
+            # (except higher-iLvl trinkets, whose main value often lives in an on-use/proc effect)
+            if tier != "BiS" and ep_delta <= 0 and not (is_trinket and is_upg_avail and ilvl_delta > 0):
                 if is_upg_avail:
                     sidegrade_slots.add(slot)
                     sg_chips: list[tuple[str, str, float]] = []
@@ -423,6 +465,8 @@ def _analyze_gear_upgrades_detailed(
                     sort_tier = 1
                     sort_score = float(ilvl_delta)
                     chips.append((f"iLvl +{ilvl_delta}", "stat-meta", 100.0))
+                    if is_trinket:
+                        chips.append(("Proc / Use", "stat-meta", 99.0))
                 else:
                     continue
             elif is_phys_weapon:

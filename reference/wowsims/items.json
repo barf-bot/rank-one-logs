@@ -10049,6 +10049,7 @@
     "stats": {
       "agi": 18,
       "armor": 122,
+      "feral_skill": 1,
       "spi": 11
     }
   },
@@ -27700,7 +27701,8 @@
     "source": "Drop: Shadow Hunter Vosh'gajin (Blackrock Spire)",
     "stats": {
       "armor": 218,
-      "phys_dmg": 1
+      "phys_dmg": 1,
+      "ranged_hit_pct": 3
     }
   },
   {
@@ -29699,7 +29701,10 @@
     "slot": 12,
     "slot_name": "Trinket 1",
     "source": "Quest: For The Horde!",
-    "stats": {}
+    "stats": {
+      "melee_crit_pct": 1,
+      "ranged_crit_pct": 1
+    }
   },
   {
     "icon": "inv_jewelry_talisman_09.jpg",
@@ -29742,7 +29747,9 @@
     "slot": 12,
     "slot_name": "Trinket 1",
     "source": "Quest: For The Horde!",
-    "stats": {}
+    "stats": {
+      "spell_crit_pct": 1
+    }
   },
   {
     "icon": "inv_bracer_16.jpg",
@@ -48327,6 +48334,7 @@
       "agi": 20,
       "armor": 263,
       "int": 8,
+      "ranged_hit_pct": 1,
       "spi": 10
     }
   },
@@ -49073,6 +49081,7 @@
     "stats": {
       "agi": 12,
       "armor": 146,
+      "ranged_hit_pct": 1,
       "sta": 8
     }
   },
@@ -50231,7 +50240,9 @@
     "slot": 17,
     "slot_name": "Ranged",
     "source": "Drop: Prince Tortheldrin (Dire Maul)",
-    "stats": {}
+    "stats": {
+      "ranged_hit_pct": 1
+    }
   },
   {
     "icon": "inv_misc_cape_01.jpg",
@@ -68037,6 +68048,7 @@
       "agi": 15,
       "armor": 199,
       "int": 6,
+      "ranged_hit_pct": 1,
       "sta": 14
     }
   },
@@ -110856,6 +110868,7 @@
     "source": "Drop: Valdrus Blackthorne (Hyjal Summit)",
     "stats": {
       "agi": 25,
+      "feral_skill": 1,
       "int": 16,
       "sta": 19,
       "str": 17
@@ -111791,6 +111804,9 @@
     "stats": {
       "armor": 364,
       "int": 17,
+      "melee_crit_pct": 1,
+      "ranged_crit_pct": 1,
+      "spell_crit_pct": 1,
       "sta": 18,
       "str": 26
     }
@@ -115356,6 +115372,7 @@
     "source": "Drop: Venomridge (The Shaper's Terrace)",
     "stats": {
       "armor": 176,
+      "feral_skill": 1,
       "sta": 24,
       "str": 18
     }
@@ -118262,6 +118279,7 @@
       "agi": 13,
       "armor": 215,
       "def": 8,
+      "feral_skill": 1,
       "nat_res": 10,
       "sta": 29,
       "str": 18
@@ -121642,7 +121660,8 @@
     "source": "Drop: Ravasaur Matriarch (Un'Goro Crater)",
     "stats": {
       "agi": 11,
-      "armor": 94
+      "armor": 94,
+      "feral_skill": 1
     }
   },
   {
