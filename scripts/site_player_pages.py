@@ -1564,7 +1564,7 @@ def render_player_career_page(
             if gr["item_id"] and gr["quality"] is not None:
                 item_quality.setdefault(int(gr["item_id"]), int(gr["quality"]))
 
-    # Card 1: Consolidated Career Summary (all 6 metrics in 1 compact card)
+    # Card 1: Consolidated Career Summary (5 metrics in 1 compact card)
     kv_items: list[str] = []
     kv_items.append(
         '<div class="summary-kv-item tone-neutral">'
@@ -1722,37 +1722,6 @@ def render_player_career_page(
             "</div>"
         )
 
-    if readiness_rows:
-        elix_avg = _avg([float(r["elixir_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
-        food_avg = _avg([float(r["food_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
-        oil_avg = _avg([float(r["weapon_enchant_pct"] or 0) for r in readiness_rows]) or 0.0
-        consume_cats = [_parse_combat_consume_cats(r["combat_consumes"]) for r in readiness_rows]
-        combat_pot_rate_pct = 100.0 * sum(1 for has_pot, _ in consume_cats if has_pot) / len(readiness_rows)
-        survival_rate_pct = 100.0 * sum(1 for _, has_surv in consume_cats if has_surv) / len(readiness_rows)
-        elix_cls = "text-kill" if elix_avg >= ELIX_TARGET_PCT else ("cell-bad" if elix_avg < ELIX_BAD_PCT else "cell-warn")
-        food_cls = "text-kill" if food_avg >= FOOD_TARGET_PCT else ("cell-bad" if food_avg < FOOD_BAD_PCT else "cell-warn")
-        oil_cls = "text-kill" if oil_avg >= OIL_TARGET_PCT else ("cell-bad" if oil_avg < OIL_BAD_PCT else "cell-warn")
-        fl_ic = icons.consumable_icon_html("flask", 14, eager=True)
-        fd_ic = icons.consumable_icon_html("food", 14, eager=True)
-        ol_ic = icons.consumable_icon_html("oil", 14, eager=True)
-        kv_items.append(
-            '<div class="summary-kv-item summary-kv-wide tone-neutral">'
-            '<a class="summary-label summary-jump boss-jump" href="#readiness-history" data-jump-target="readiness-history">Consumables →</a>'
-            '<span class="summary-kv-val summary-inline-list">'
-            f'<span class="summary-chip" title="Flask / Elixir uptime"><span class="icon-inline">{fl_ic}<span class="{elix_cls}">{elix_avg:.0f}%</span></span></span>'
-            f'<span class="summary-chip" title="Food uptime"><span class="icon-inline">{fd_ic}<span class="{food_cls}">{food_avg:.0f}%</span></span></span>'
-            f'<span class="summary-chip" title="Weapon Oil / Stone uptime"><span class="icon-inline">{ol_ic}<span class="{oil_cls}">{oil_avg:.0f}%</span></span></span>'
-            "</span>"
-            "</div>"
-        )
-    else:
-        kv_items.append(
-            '<div class="summary-kv-item summary-kv-wide tone-neutral">'
-            '<span class="summary-label">Consumables</span>'
-            '<span class="summary-kv-val">-</span>'
-            "</div>"
-        )
-
     card_summary = (
         '<div class="player-overview-card card-summary">'
         '<div class="overview-card-head">'
@@ -1764,6 +1733,15 @@ def render_player_career_page(
     )
 
     # Card 2: Recommended Consumables (BiS & Budget) — full-width Row 2
+    if readiness_rows:
+        elix_avg = _avg([float(r["elixir_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
+        food_avg = _avg([float(r["food_uptime_pct"] or 0) for r in readiness_rows]) or 0.0
+        oil_avg = _avg([float(r["weapon_enchant_pct"] or 0) for r in readiness_rows]) or 0.0
+        consume_cats = [_parse_combat_consume_cats(r["combat_consumes"]) for r in readiness_rows]
+        combat_pot_rate_pct = 100.0 * sum(1 for has_pot, _ in consume_cats if has_pot) / len(readiness_rows)
+        survival_rate_pct = 100.0 * sum(1 for _, has_surv in consume_cats if has_surv) / len(readiness_rows)
+    else:
+        elix_avg = food_avg = oil_avg = combat_pot_rate_pct = survival_rate_pct = 0.0
     def _slot_career_metric(slot_key: str) -> tuple[float | None, str, int]:
         if not readiness_rows:
             return (None, "", 0)
